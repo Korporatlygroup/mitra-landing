@@ -1593,6 +1593,7 @@
     "backToRequest": "Kembali ke permintaan",
     "noQuoteHint": "Apabila perniagaan menghantar sebut harga, ia akan muncul di sini, bersebelahan.",
     "quoteStatus": {
+      "revision_requested": "Perubahan diminta",
       "sent": "Dihantar",
       "accepted": "Diterima",
       "declined": "Ditolak",

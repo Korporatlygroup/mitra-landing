@@ -2,10 +2,12 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import ActionForm from '@/components/ActionForm';
 import BookingTerms from '@/components/deals/BookingTerms';
+import QuoteSums from '@/components/deals/QuoteSums';
 import StatusBadge from '@/components/shared/StatusBadge';
 import { Link } from '@/i18n/navigation';
 import { decodeIssueNote, ISSUE_REASONS } from '@/lib/issue-note';
 import { pageTitle } from '@/lib/metadata';
+import { formatAmount } from '@/lib/money';
 import { uuidSchema } from '@/lib/schemas';
 import { formatMyt } from '@/lib/time';
 import { getEnquiryParties } from '@/server/services/directory';
@@ -29,8 +31,9 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
   const parties = await getEnquiryParties(s.supabase, o.enquiry_id);
   if (!parties.ok) notFound();
   const side = parties.data.you_are;
+  // The agreement stores the total only; the breakdown comes from the accepted (immutable) quotation version.
+  const { data: quoted } = await s.supabase.from('quotation_versions').select('subtotal,delivery_fee,tax_amount,tax_treatment').eq('id', o.quote_version_id).maybeSingle();
   const events = (await listDealEvents(s.supabase, o.enquiry_id)).filter((e) => e.order_id === o.id);
-  const money = (v: string) => { const [w, f = ''] = String(v).split('.'); return `${w}.${f.padEnd(2, '0')}`; };
   const noteText = (n: string) => { const x = decodeIssueNote(n); return x.reason ? `${d(`ir_${x.reason}`)}: ${x.details}` : n; };
   const tone = o.status === 'completed' ? 'green' : o.status === 'disputed' ? 'red' : o.status === 'cancelled' ? 'neutral' : 'gold';
   const mine: { action: OrderAction; note?: 'required' | 'optional' }[] = [];
@@ -65,8 +68,9 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
           </>
         ) : null}
         <p>{o.scope_text}</p>
-        <ul className="qcard-lines">{o.items.map((i, n) => <li key={n}><span>{i.description} · {i.quantity} {i.unit} × {money(i.unit_price)}</span><span>{o.currency} {money(i.line_total)}</span></li>)}</ul>
-        <p className="qcard-total"><span>{d('agreedTotal')}</span><strong>{o.currency} {money(o.total)}</strong></p>
+        <ul className="qcard-lines">{o.items.map((i, n) => <li key={n}><span>{i.description} · {i.quantity} {i.unit} × {formatAmount(i.unit_price)}</span><span>{o.currency} {formatAmount(i.line_total)}</span></li>)}</ul>
+        {quoted ? <QuoteSums currency={o.currency} subtotal={quoted.subtotal} deliveryFee={quoted.delivery_fee} taxAmount={quoted.tax_amount} taxTreatment={quoted.tax_treatment} /> : null}
+        <p className="qcard-total"><span>{d('agreedTotal')}</span><strong>{o.currency} {formatAmount(o.total)}</strong></p>
         {o.terms_text || o.exclusions ? <><h3>{d('orderTerms')}</h3>{o.terms_text ? <p>{o.terms_text}</p> : null}{o.exclusions ? <p className="mut">{d('quoteExclusions')}: {o.exclusions}</p> : null}</> : null}
         <p className="mut">{d('notPromise')}</p>
       </section>

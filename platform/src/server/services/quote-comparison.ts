@@ -8,7 +8,7 @@ export type QuoteSummary = {
   unit: string;
   quantity: string;
   validUntil: string;
-  status: 'sent' | 'accepted' | 'declined' | 'withdrawn' | 'expired';
+  status: 'sent' | 'revision_requested' | 'accepted' | 'declined' | 'withdrawn' | 'expired';
 };
 
 export type QuoteComparison = {
