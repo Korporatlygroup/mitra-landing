@@ -3,7 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { saveGovProfileAction } from '@/app/[locale]/business-help/actions';
 import ActionForm from '@/components/ActionForm';
-import { GOV_NEEDS } from '@/lib/gov-ui';
+import { HALAL, INDUSTRIES } from '@/lib/gov-ui';
+import { INTERESTS, MARKETS } from '@/lib/gov-relevance';
 import type { GovProfile } from '@/server/services/gov';
 
 /**
@@ -13,6 +14,7 @@ import type { GovProfile } from '@/server/services/gov';
  */
 export default function ProfileForm({ locale, orgId, profile, need }: { locale: string; orgId: string; profile: GovProfile | null; need: string | null }) {
   const t = useTranslations('gov');
+  const countries = new Intl.DisplayNames([locale], { type: 'region' });
   const v = profile ?? ({ version: 0 } as Partial<GovProfile>);
   const sel = (name: string, label: string, options: string[], current?: string | null, group = 'f') => (
     <div className="field">
@@ -27,24 +29,35 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
       </select>
     </div>
   );
+  const num = (name: string, label: string, value: number | null | undefined, max: number, min = 0) => (
+    <div className="field">
+      <label htmlFor={`gp-${name}`}>{label}</label>
+      <input id={`gp-${name}`} name={name} type="number" inputMode="numeric" min={min} max={max} defaultValue={value ?? ''} />
+    </div>
+  );
+  const checks = (name: string, options: readonly string[], chosen: string[] | undefined, label: (o: string) => string) => (
+    <div className="check-grid">
+      {options.map((o) => (
+        <div key={o} className="field check">
+          <input id={`gp-${name}-${o}`} type="checkbox" name={name} value={o} defaultChecked={chosen?.includes(o)} />
+          <label htmlFor={`gp-${name}-${o}`}>{label(o)}</label>
+        </div>
+      ))}
+    </div>
+  );
+  // A visitor who came from "I need a grant" starts with that interest ticked.
+  const interests = v.interests?.length ? v.interests : need === 'grant' ? ['grants'] : need === 'financing' ? ['financing'] : need === 'training' ? ['training'] : [];
   return (
     <ActionForm action={saveGovProfileAction} submitLabel={t('find.save')}>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="orgId" value={orgId} />
       <input type="hidden" name="version" value={String(v.version ?? 0)} />
+      {need ? <input type="hidden" name="need" value={need} /> : null}
       <fieldset>
-        <legend>{t('find.step1')}</legend>
-        <div className="field">
-          <label htmlFor="gp-need">{t('find.step1')}</label>
-          <select id="gp-need" name="need" defaultValue={need ?? v.needs?.[0] ?? ''}>
-            <option value="">{t('find.anyNeed')}</option>
-            {GOV_NEEDS.map((n) => (
-              <option key={n} value={n}>
-                {t(`need.${n}`)}
-              </option>
-            ))}
-          </select>
-        </div>
+        <legend>{t('biz.interests')}</legend>
+        <p className="muted">{t('biz.interestsHint')}</p>
+        {checks('interests', INTERESTS, interests, (o) => t(`biz.interest.${o}`))}
+        {num('funding_amount', t('biz.amount'), v.funding_amount, 100000000)}
       </fieldset>
       <fieldset>
         <legend>{t('find.step2')}</legend>
@@ -64,10 +77,34 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
           <input id="gp-state" name="state" type="text" maxLength={60} defaultValue={v.state ?? ''} autoComplete="off" />
         </div>
       </fieldset>
+      <details>
+        <summary style={{ fontWeight: 700, cursor: 'pointer', minHeight: 32 }}>{t('biz.more')}</summary>
+        <fieldset>
+          <legend>{t('biz.industries')}</legend>
+          {checks('industries', INDUSTRIES, v.industries?.length ? v.industries : v.sector ? [v.sector] : [], (o) => t(`biz.industry.${o}`))}
+        </fieldset>
+        <fieldset>
+          <legend>{t('biz.markets')}</legend>
+          {checks('target_markets', MARKETS, v.target_markets, (o) => countries.of(o) ?? o)}
+        </fieldset>
+        {num('year_established', t('biz.yearEstablished'), v.year_established, 2100, 1900)}
+        {sel('sells_online', t('biz.sellsOnline'), ['yes', 'no'], v.sells_online === true ? 'yes' : v.sells_online === false ? 'no' : '', 'biz.yesno')}
+        <div className="field">
+          <label htmlFor="gp-platforms">{t('biz.platforms')}</label>
+          <input id="gp-platforms" name="online_platforms" type="text" maxLength={200} defaultValue={v.online_platforms ?? ''} />
+        </div>
+        <div className="field">
+          <label htmlFor="gp-memberships">{t('biz.memberships')}</label>
+          <input id="gp-memberships" name="memberships_note" type="text" maxLength={200} defaultValue={v.memberships_note ?? ''} />
+        </div>
+        {sel('halal', t('biz.halal'), [...HALAL], v.halal, 'biz.halalStatus')}
+        {num('paid_up_capital', t('biz.paidUp'), v.paid_up_capital, 2000000000)}
+        {num('annual_turnover', t('biz.turnover'), v.annual_turnover, 2000000000)}
+      </details>
       <fieldset>
         <legend>{t('f.community')}</legend>
         <p className="muted">{t('find.sensitive')}</p>
-        {sel('community', t('f.community'), ['indian', 'other', 'prefer_not'], v.community)}
+        {sel('community', t('f.community'), ['indian', 'bumiputera', 'other', 'prefer_not'], v.community)}
         {sel('citizenship', t('f.citizenship'), ['malaysian', 'other', 'prefer_not'], v.citizenship)}
         <div className="field">
           <label htmlFor="gp-age">{t('f.age')}</label>

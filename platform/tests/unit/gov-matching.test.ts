@@ -95,8 +95,8 @@ describe('banned claims', () => {
 
 describe('nothing checkable', () => {
   it('a programme with no rules, or only agency-assessed notes, is not a match', () => {
-    expect(matchProgramme(programme({ data: { rules: [] } }), full).label).toBe('unconfirmed_programme');
-    expect(matchProgramme(programme({ data: { rules: [{ field: 'note', op: 'note', quote: 'Syarat lain' }] } }), full).label).toBe('unconfirmed_programme');
+    expect(matchProgramme(programme({ data: { rules: [] } }), full).label).toBe('requirements_not_documented');
+    expect(matchProgramme(programme({ data: { rules: [{ field: 'note', op: 'note', quote: 'Syarat lain' }] } }), full).label).toBe('requirements_not_documented');
   });
 });
 

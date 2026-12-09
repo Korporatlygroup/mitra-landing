@@ -7,7 +7,7 @@
  * rule is evaluated only from what the business owner voluntarily declared, and only because the agency published it.
  */
 
-export type MatchLabel = 'potential_match' | 'more_information_needed' | 'known_requirement_not_met' | 'unconfirmed_programme' | 'for_organisations';
+export type MatchLabel = 'potential_match' | 'more_information_needed' | 'known_requirement_not_met' | 'requirements_not_documented' | 'unconfirmed_programme' | 'for_organisations';
 export type RuleStatus = 'met' | 'not_met' | 'unknown' | 'agency';
 
 export interface MatchRule {
@@ -28,6 +28,21 @@ export interface AssistanceProfile {
   community?: string | null;
   citizenship?: string | null;
   owner_age?: number | null;
+  /** What the business says it is looking for (purposes, plus 'grants', 'financing', 'events'). Used for relevance, never eligibility. */
+  interests?: string[];
+  funding_amount?: number | null;
+  industries?: string[];
+  target_markets?: string[];
+  year_established?: number | null;
+  halal?: string | null;
+  paid_up_capital?: number | null;
+  annual_turnover?: number | null;
+}
+
+/** Years in business: the stated number, otherwise derived from the year of establishment. */
+export function yearsOperating(p: AssistanceProfile, today = new Date()): number | null {
+  if (typeof p.years_operating === 'number') return p.years_operating;
+  return typeof p.year_established === 'number' ? Math.max(0, today.getFullYear() - p.year_established) : null;
 }
 
 export interface MatchProgramme {
@@ -97,17 +112,29 @@ export function evaluateRule(rule: MatchRule, p: AssistanceProfile): RuleStatus 
     case 'employees_max':
       return cmp(num(p.employees), rule.value);
     case 'years_operating_min':
-      return cmp(num(p.years_operating), rule.value);
+    case 'years_operating_max':
+      return cmp(num(yearsOperating(p)), rule.value);
+    case 'paid_up_capital_min':
+      return cmp(num(p.paid_up_capital), rule.value);
+    case 'annual_turnover_max':
+      return cmp(num(p.annual_turnover), rule.value);
     case 'registration': {
       const have = declared(p.registration);
       if (!have) return 'unknown';
       if (list(rule.value).includes('licensed_or_registered')) return have === 'registered' || have === 'licensed' ? 'met' : 'not_met';
       return list(rule.value).includes(have) ? 'met' : 'not_met';
     }
+    case 'sector': {
+      const have = [declared(p.sector), ...(p.industries ?? []).map(declared)].filter((v): v is string => Boolean(v));
+      if (have.length === 0) return 'unknown';
+      const want = list(rule.value);
+      if (want.length === 0) return 'agency';
+      return have.some((h) => want.includes(h)) ? 'met' : 'not_met';
+    }
     case 'community':
     case 'citizenship':
     case 'business_size':
-    case 'sector':
+    case 'halal':
     case 'state': {
       const have = declared(p[rule.field as keyof AssistanceProfile] as string | null | undefined);
       if (!have) return 'unknown';
@@ -121,7 +148,7 @@ export function evaluateRule(rule: MatchRule, p: AssistanceProfile): RuleStatus 
 }
 
 const PROFILE_FIELD: Record<string, keyof AssistanceProfile> = {
-  age_min: 'owner_age', age_max: 'owner_age', employees_min: 'employees', employees_max: 'employees', years_operating_min: 'years_operating',
+  age_min: 'owner_age', age_max: 'owner_age', employees_min: 'employees', employees_max: 'employees', years_operating_min: 'years_operating', years_operating_max: 'years_operating', paid_up_capital_min: 'paid_up_capital', annual_turnover_max: 'annual_turnover', halal: 'halal',
   registration: 'registration', community: 'community', citizenship: 'citizenship', business_size: 'business_size', sector: 'sector', state: 'state',
 };
 const VOLUNTARY = new Set(['community', 'citizenship']);
@@ -147,13 +174,15 @@ export function matchProgramme(programme: MatchProgramme, profile: AssistancePro
   const pick = (s: RuleStatus) => rules.filter((r) => r.status === s);
   // Nothing checkable (no rules, or only conditions the agency alone can assess) is not a match: we have not compared anything.
   const checkable = rules.filter((r) => r.status !== 'agency').length;
-  const unconfirmed = programme.verification_status !== 'verified' || programme.is_stale || checkable === 0;
+  const unconfirmed = programme.verification_status !== 'verified' || programme.is_stale;
   const notMet = pick('not_met');
   const unknown = pick('unknown');
   const label: MatchLabel = programme.beneficiary_type === 'organisation'
     ? 'for_organisations'
     : unconfirmed
     ? 'unconfirmed_programme'
+    : checkable === 0
+    ? 'requirements_not_documented'
     : notMet.length > 0
       ? 'known_requirement_not_met'
       : unknown.length > 0
@@ -171,7 +200,7 @@ export function matchProgramme(programme: MatchProgramme, profile: AssistancePro
   };
 }
 
-const LABEL_RANK: Record<MatchLabel, number> = { potential_match: 0, more_information_needed: 1, unconfirmed_programme: 2, known_requirement_not_met: 3, for_organisations: 4 };
+const LABEL_RANK: Record<MatchLabel, number> = { potential_match: 0, more_information_needed: 1, requirements_not_documented: 2, unconfirmed_programme: 3, known_requirement_not_met: 4, for_organisations: 5 };
 
 /** Sort key: label, then relevance to the declared need, then open before others, then nearest published deadline. */
 export function rankMatches<T extends { match: MatchResult; programme: MatchProgramme }>(items: T[], today = new Date()): T[] {

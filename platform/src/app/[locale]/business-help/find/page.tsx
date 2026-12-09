@@ -3,10 +3,11 @@ import ProfileForm from '@/components/gov/ProfileForm';
 import ProgrammeCard from '@/components/gov/ProgrammeCard';
 import { Link } from '@/i18n/navigation';
 import { matchProgramme, rankMatches, type AssistanceProfile } from '@/lib/gov-matching';
+import { toProgramme } from '@/lib/gov-relevance';
 import { CATEGORIES } from '@/lib/gov-status';
 import { eligibleAssistOrgs, GOV_NEEDS, NEED_TO_FUNDING, parseNeed } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
-import { getGovProfile, listGovProgrammes, listMyGovSaved } from '@/server/services/gov';
+import { getMatchProfile, listGovProgrammes, listMyGovSaved } from '@/server/services/gov';
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
 import EmptyState from '@/components/shared/EmptyState';
@@ -43,7 +44,7 @@ export default async function FindPage({
   const wanted = one('org');
   const org = (wanted && uuid.test(wanted) ? orgs.find((m) => m.org.id === wanted) : null) ?? orgs[0] ?? null;
 
-  const profileRes = supabase && org ? await getGovProfile(supabase, org.org.id) : null;
+  const profileRes = supabase && org ? await getMatchProfile(supabase, org.org.id) : null;
   const profile = profileRes?.ok ? profileRes.data : null;
   const savedRes = supabase && user ? await listMyGovSaved(supabase) : null;
   const savedIds = new Set(savedRes?.ok ? savedRes.data.map((s) => s.programme_id) : []);
@@ -56,8 +57,8 @@ export default async function FindPage({
   const ranked = rankMatches(
     rows.map((p) => ({
       p,
-      programme: { verification_status: p.verification_status, application_status: p.application_status, is_stale: p.is_stale, funding_type: p.funding_type, closes_on: p.closes_on, beneficiary_type: p.beneficiary_type, info_url: p.info_url, data: { rules: p.rules } },
-      match: matchProgramme({ verification_status: p.verification_status, application_status: p.application_status, is_stale: p.is_stale, funding_type: p.funding_type, beneficiary_type: p.beneficiary_type, info_url: p.info_url, data: { rules: p.rules } }, { ...prof, needs: need ? [need] : prof.needs }),
+      programme: toProgramme(p),
+      match: matchProgramme(toProgramme(p), { ...prof, needs: need ? [need] : prof.needs }),
     })),
   );
 

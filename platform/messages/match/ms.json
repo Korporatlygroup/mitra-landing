@@ -1,0 +1,152 @@
+{
+ "gov": {
+  "biz": {
+   "interest": {
+    "equipment": "Membeli peralatan",
+    "machinery": "Membeli jentera",
+    "working_capital": "Modal kerja",
+    "expansion": "Mengembangkan perniagaan",
+    "renovation": "Pengubahsuaian",
+    "digitalisation": "Pendigitalan",
+    "marketing": "Pemasaran",
+    "ai_adoption": "Menggunakan AI",
+    "training": "Latihan pekerja",
+    "export": "Eksport",
+    "import_sourcing": "Import dan sumber bekalan",
+    "grants": "Geran",
+    "financing": "Pembiayaan perniagaan",
+    "events": "Pameran perdagangan dan acara rangkaian"
+   },
+   "kind": {
+    "grant": "Geran kerajaan",
+    "government_financing": "Pembiayaan disokong kerajaan",
+    "bank_financing": "Pembiayaan bank",
+    "subsidy": "Subsidi",
+    "training": "Latihan",
+    "digitalisation": "Inisiatif pendigitalan",
+    "ai_adoption": "Program AI",
+    "seminar": "Seminar perniagaan",
+    "trade_fair": "Pameran perdagangan",
+    "export": "Peluang eksport",
+    "sourcing": "Peluang sumber bekalan",
+    "development_programme": "Program pembangunan usahawan"
+   },
+   "industry": {
+    "food-beverage": "Makanan dan minuman",
+    "retail-shop": "Kedai runcit",
+    "tailoring-apparel": "Jahitan dan pakaian",
+    "beauty-wellness": "Kecantikan dan kesihatan",
+    "home-services": "Perkhidmatan rumah dan baik pulih",
+    "education-training": "Pendidikan dan latihan",
+    "tech-digital": "Teknologi dan digital",
+    "manufacturing": "Pembuatan dan kraf",
+    "agriculture": "Pertanian",
+    "transport-logistics": "Pengangkutan dan logistik",
+    "events-hospitality": "Acara dan hospitaliti",
+    "professional-services": "Perkhidmatan profesional"
+   },
+   "halalStatus": {
+    "certified": "Diperakui halal",
+    "applying": "Sedang memohon",
+    "not_certified": "Tiada pensijilan",
+    "not_applicable": "Tidak berkaitan"
+   },
+   "yesno": {
+    "yes": "Ya",
+    "no": "Tidak"
+   },
+   "reason": {
+    "purpose": "Diterbitkan untuk keperluan anda: {values}",
+    "type": "Sepadan dengan minat anda: {values}",
+    "industry": "Untuk industri anda: {values}",
+    "state": "Meliputi negeri anda: {values}",
+    "market": "Sepadan dengan pasaran yang anda mahu: {values}",
+    "general": "Tidak terhad kepada satu industri atau negeri",
+    "purpose_unstated": "Penyedia tidak menyatakan ia boleh digunakan untuk keperluan anda",
+    "amount_fits": "Jumlah anda berada dalam julat yang diterbitkan",
+    "amount_above_max": "Anda memerlukan lebih daripada jumlah maksimum yang diterbitkan",
+    "amount_below_min": "Anda memerlukan kurang daripada jumlah minimum yang diterbitkan",
+    "status_unconfirmed": "INOK tidak dapat mengesahkannya baru-baru ini",
+    "conditions_undocumented": "Syarat penyedia tidak diterbitkan sepenuhnya. Tanya mereka dahulu",
+    "missing": "Tambah pada profil anda untuk disemak: {values}"
+   },
+   "interests": "Apa yang anda cari?",
+   "interestsHint": "Pilih semua yang berkenaan. Semua soalan di sini adalah pilihan.",
+   "amount": "Anggaran pembiayaan yang diperlukan? (RM, pilihan)",
+   "more": "Lagi tentang perniagaan anda (pilihan)",
+   "industries": "Industri anda (sehingga 3)",
+   "markets": "Negara yang anda mahu jual, beli atau berkembang",
+   "yearEstablished": "Tahun perniagaan bermula",
+   "sellsOnline": "Adakah anda menjual dalam talian?",
+   "platforms": "Kedai dalam talian atau media sosial yang anda gunakan",
+   "memberships": "Dewan perniagaan atau persatuan yang anda sertai",
+   "halal": "Status halal",
+   "paidUp": "Modal berbayar (RM, pilihan)",
+   "turnover": "Jualan tahunan (RM, pilihan)",
+   "moreFilters": "Lagi penapis",
+   "fKind": "Jenis peluang",
+   "fPurpose": "Apa yang dibiayai",
+   "fIndustry": "Industri",
+   "fState": "Negeri",
+   "fStatus": "Status permohonan",
+   "fProvider": "Penyedia",
+   "matchesTitle": "Sepadan dengan keperluan anda",
+   "altTitle": "Mungkin berkaitan",
+   "altNote": "Ini belum disahkan untuk keperluan anda. Semak syarat dengan penyedia.",
+   "noMatches": "Belum ada peluang yang disahkan dalam senarai kami yang menyatakan ia meliputi keperluan anda. Senarai ini masih berkembang.",
+   "needsUnset": "Beritahu kami keperluan anda untuk cadangan yang lebih baik.",
+   "basedOn": "Berdasarkan keperluan anda: {needs}.",
+   "update": "Kemas kini keperluan saya",
+   "repayable": "Perlu dibayar balik",
+   "notRepayable": "Tidak perlu dibayar balik",
+   "why": "Mengapa anda melihat ini"
+  },
+  "opps": {
+   "tabAll": "Semua peluang",
+   "tabRec": "Disyorkan untuk saya"
+  },
+  "match": {
+   "requirements_not_documented": "Syarat tidak diterbitkan",
+   "explain": {
+    "requirements_not_documented": "Penyedia tidak menerbitkan syarat yang boleh kami semak. Tanya mereka sebelum memohon."
+   },
+   "field": {
+    "paid_up_capital_min": "Modal berbayar",
+    "annual_turnover_max": "Jualan tahunan",
+    "halal": "Status halal",
+    "years_operating_max": "Tahun beroperasi"
+   }
+  },
+  "admin": {
+   "manual": {
+    "opportunity_type": "Jenis peluang",
+    "tagsHint": "Tag di bawah menentukan padanan. Tandakan hanya apa yang dinyatakan pada halaman penyedia.",
+    "funding_purposes": "Apa yang boleh dibiayai",
+    "target_markets": "Pasaran berkaitan",
+    "repayment_required": "Perlukah dibayar balik?",
+    "financing_rate": "Kadar pembiayaan",
+    "fees": "Yuran",
+    "event_location": "Lokasi acara",
+    "rf": {
+     "years_operating_max": "Tahun beroperasi (maksimum)",
+     "paid_up_capital_min": "Modal berbayar (minimum, RM)",
+     "annual_turnover_max": "Jualan tahunan (maksimum, RM)",
+     "halal": "Status halal"
+    }
+   },
+   "fields": {
+    "opportunity_type": "Jenis peluang",
+    "funding_purposes": "Apa yang boleh dibiayai",
+    "target_markets": "Pasaran berkaitan",
+    "repayment_required": "Perlukah dibayar balik?",
+    "financing_rate": "Kadar pembiayaan",
+    "fees": "Yuran",
+    "event_location": "Lokasi acara",
+    "grant_repayable": "Perlukah dibayar balik?"
+   }
+  },
+  "f": {
+   "bumiputera": "Orang Bumiputera"
+  }
+ }
+}

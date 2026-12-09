@@ -134,11 +134,11 @@ test('B + C personalised matching, saving and self-reported application tracking
 
   // Another state: the same programme now "may not meet".
   await page.goto(`/en/business-help/find?org=${orgId}`);
-  await page.locator('summary').click();
+  await page.locator('#gov-profile-h').click();
   await page.locator('#gp-state').fill('Johor');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
   await expect(card(page, 'grant')).toContainText(t('en', 'match.known_requirement_not_met'));
-  await page.locator('summary').click();
+  await page.locator('#gov-profile-h').click();
   await page.locator('#gp-state').fill('Selangor');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
 
