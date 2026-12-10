@@ -37,3 +37,7 @@ An address is suppressed after a permanent bounce or a complaint. To lift one af
 
 ## Publication dependency
 Publishing programmes needs two different administrators. Production has one staff membership, so **no new programme can be published yet**. The owner must name a second person, who creates their own account, enrols MFA and receives the `admin_super` or `admin_content` role (both include publishing). The same account must never be shared. This control is not to be bypassed.
+
+## Tested version
+
+Browser, database and unit tests ran on the combined commit `cee6a4dedc0b8a61f117e55065f1ddb5b9022cfa` (local branch `test/matching-quotation-integration`, 10 December 2026). The release commit is the merge commit on `release/inok-final` whose `platform/` application files equal the tested ones; verify with `git diff cee6a4d <merge> -- platform/src platform/supabase`.
