@@ -3,17 +3,21 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
 import BookingTerms from '@/components/deals/BookingTerms';
 import QuoteDialog from '@/components/deals/QuoteDialog';
+import QuoteSums from '@/components/deals/QuoteSums';
+import UnsavedGuard from '@/components/deals/UnsavedGuard';
 import { Link } from '@/i18n/navigation';
 import { decodeIssueNote } from '@/lib/issue-note';
+import { formatAmount } from '@/lib/money';
+import { draftFromVersion } from '@/lib/quote-draft';
 import { formatMyt } from '@/lib/time';
 import { CANCELLATION_OPTIONS, listDealEvents } from '@/server/services/deals';
 import { getEnquiryWorkspace, type QuoteVersionRow } from '@/server/services/enquiries';
 import { calculateQuote } from '@/server/services/quote-calculation';
+import { canDraftQuote, effectiveStatus, type QuoteStatus } from '@/server/services/quote-state';
 import type { Db } from '@/server/services/result';
 import { messageAction, saveQuoteAction, sendQuoteAction, respondQuoteAction, withdrawQuoteAction } from './actions';
 
 const field = (value: unknown) => (typeof value === 'string' ? value : '');
-const amount = (value: string | number) => { const [whole, fraction = ''] = String(value).split('.'); return `${whole}.${fraction.padEnd(2, '0')}`; };
 
 type Item =
   | { at: string; kind: 'msg'; id: string; body: string; fromBuyer: boolean }
@@ -35,20 +39,27 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
   const noteText = (n: string) => { const x = decodeIssueNote(n); return x.reason ? `${d(`ir_${x.reason}`)}: ${x.details}` : n; };
   const [w, events] = await Promise.all([getEnquiryWorkspace(db, enquiryId, before), listDealEvents(db, enquiryId)]);
   const draft = w.draft;
-  const draftLines = Array.isArray(draft?.lines) ? (draft.lines as Record<string, unknown>[]) : [];
-  const nowMs = new Date().getTime();
-  let preview: string | null = null;
-  if (draft && draftLines.length) {
+  const linesOf = (data: Record<string, unknown> | null) => (Array.isArray(data?.lines) ? (data.lines as Record<string, unknown>[]) : []);
+  const savedLines = linesOf(draft);
+  const now = new Date();
+  const current = w.versions.find((v) => v.id === w.quote?.current_version_id);
+  // The editor starts from the saved draft, else from the version the buyer last saw. The preview and Send use the saved draft only.
+  const initial = draft ?? (current ? draftFromVersion(current, w.items.filter((i) => i.quote_version_id === current.id), new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10)) : null);
+  const draftLines = linesOf(initial);
+  let preview: ReturnType<typeof calculateQuote> | null = null;
+  if (draft && savedLines.length) {
     try {
-      preview = calculateQuote({ currency: 'MYR', lines: draftLines.map((l) => ({ description: field(l.description), quantity: field(l.quantity), unit: field(l.unit), unitPrice: field(l.unit_price) })),
-        deliveryFee: field(draft.delivery_fee), taxAmount: field(draft.tax_amount) }).total;
+      preview = calculateQuote({ currency: 'MYR', lines: savedLines.map((l) => ({ description: field(l.description), quantity: field(l.quantity), unit: field(l.unit), unitPrice: field(l.unit_price) })),
+        deliveryFee: field(draft.delivery_fee), taxAmount: field(draft.tax_amount) });
     } catch { /* an invalid saved draft stays editable; the server rejects sending it */ }
   }
 
   const firstShown = w.messages[0]?.created_at ?? null;
   const items: Item[] = [
     ...w.messages.map((m): Item => ({ at: m.created_at, kind: 'msg', id: m.id, body: m.body, fromBuyer: m.sender_org_id === buyerOrgId })),
-    ...events.filter((e) => !(w.hasEarlier || before) || !firstShown || e.created_at >= firstShown).flatMap((e): Item[] => {
+    // The latest page always keeps the current quotation card, however many messages came after it.
+    ...events.filter((e) => !(w.hasEarlier || before) || !firstShown || e.created_at >= firstShown
+      || (!before && e.kind === 'quote.sent' && e.ref_id === w.quote?.current_version_id)).flatMap((e): Item[] => {
       if (e.kind === 'quote.sent') {
         const v = w.versions.find((x) => x.id === e.ref_id);
         return v ? [{ at: e.created_at, kind: 'quote', id: e.id, version: v }] : [];
@@ -59,8 +70,8 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
 
   const statusOf = (v: QuoteVersionRow): { key: string; actionable: boolean } => {
     if (v.id !== w.quote?.current_version_id) return { key: 'outdated', actionable: false };
-    if (w.quote.status === 'sent' && new Date(v.valid_until).getTime() <= nowMs) return { key: 'expired', actionable: false };
-    return { key: w.quote.status, actionable: w.quote.status === 'sent' };
+    const key = effectiveStatus(w.quote.status, v.valid_until, now);
+    return { key, actionable: key === 'sent' };
   };
 
   const quoteCard = (v: QuoteVersionRow, id: string) => {
@@ -74,8 +85,9 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
         </header>
         <p className="mut qcard-sub">{d('quoteBy', { name: sellerName })} · {d('validUntil', { date: fmt.dateTime(new Date(v.valid_until), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }) })}</p>
         <p style={{ margin: '0 0 8px' }}>{v.scope_text}</p>
-        <ul className="qcard-lines">{lines.map((i) => <li key={i.id}><span>{i.description} · {i.quantity} {i.unit} × {amount(i.unit_price)}</span><span>{v.currency} {amount(i.line_total)}</span></li>)}</ul>
-        <p className="qcard-total"><span>{d('quoteTotal')}</span><strong>{v.currency} {amount(v.total)}</strong></p>
+        <ul className="qcard-lines">{lines.map((i) => <li key={i.id}><span>{i.description} · {i.quantity} {i.unit} × {formatAmount(i.unit_price)}</span><span>{v.currency} {formatAmount(i.line_total)}</span></li>)}</ul>
+        <QuoteSums currency={v.currency} subtotal={v.subtotal} deliveryFee={v.delivery_fee} taxAmount={v.tax_amount} taxTreatment={v.tax_treatment} />
+        <p className="qcard-total"><span>{d('quoteTotal')}</span><strong>{v.currency} {formatAmount(v.total)}</strong></p>
         <p className="mut" style={{ margin: 0 }}>{d('quoteDelivery')}: {v.delivery_timing}</p>
         <BookingTerms terms={v} headingLevel={4} />
         {v.terms_text ? <p className="mut" style={{ margin: '4px 0 0' }}>{d('quoteTerms')}: {v.terms_text}</p> : null}
@@ -94,7 +106,7 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
             ))}
             <details>
               <summary className="btn btn-secondary">{d('requestChanges')}</summary>
-              <ActionForm action={respondQuoteAction} submitLabel={d('requestChanges')} variant="secondary">
+              <ActionForm action={respondQuoteAction} submitLabel={d('requestChanges')} variant="secondary" restore>
                 <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="quotationId" value={w.quote.id} />
                 <input type="hidden" name="versionId" value={v.id} /><input type="hidden" name="expectedVersion" value={w.quote.version} />
                 <input type="hidden" name="decision" value="request_revision" />
@@ -115,12 +127,11 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
     );
   };
 
-  const canEditQuote = side === 'seller' && (!w.quote || ['draft', 'revision_requested'].includes(w.quote.status));
-  const editor = (
-    <>
-      <ActionForm action={saveQuoteAction} submitLabel={t('saveDraft')} variant="secondary">
+  const canEditQuote = side === 'seller' && (!w.quote || canDraftQuote(w.quote.status as QuoteStatus, current?.valid_until ?? null, now));
+  const form = (
+      <ActionForm action={saveQuoteAction} submitLabel={t('saveDraft')} variant="secondary" restore>
         <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="expectedVersion" value={w.quote?.version ?? 0} />
-        <div className="field"><label htmlFor="scope">{t('scope')}</label><textarea id="scope" name="scope" minLength={3} maxLength={2000} required defaultValue={field(draft?.scope)} /></div>
+        <div className="field"><label htmlFor="scope">{t('scope')}</label><textarea id="scope" name="scope" minLength={3} maxLength={2000} required defaultValue={field(initial?.scope)} /></div>
         {[1, 2, 3, 4, 5].map((n) => {
           const line = draftLines[n - 1] ?? {};
           return <fieldset key={n}><legend>{t('description')} {n}</legend>
@@ -130,34 +141,47 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
             <div className="field"><label htmlFor={`unitPrice${n}`}>{t('unitPrice')}</label><input id={`unitPrice${n}`} name={`unitPrice${n}`} inputMode="decimal" required={n === 1} defaultValue={field(line.unit_price)} /></div>
           </fieldset>;
         })}
-        <div className="field"><label htmlFor="deliveryFee">{t('deliveryFee')}</label><input id="deliveryFee" name="deliveryFee" inputMode="decimal" defaultValue={field(draft?.delivery_fee) || '0'} /></div>
-        <div className="field"><label htmlFor="taxAmount">{t('taxAmount')}</label><input id="taxAmount" name="taxAmount" inputMode="decimal" defaultValue={field(draft?.tax_amount) || '0'} /></div>
-        <div className="field"><label htmlFor="taxTreatment">{t('taxTreatment')}</label><input id="taxTreatment" name="taxTreatment" minLength={3} maxLength={500} required defaultValue={field(draft?.tax_treatment)} /></div>
-        <div className="field"><label htmlFor="deliveryTiming">{t('deliveryTiming')}</label><input id="deliveryTiming" name="deliveryTiming" minLength={3} maxLength={500} required defaultValue={field(draft?.delivery_timing)} /></div>
-        <div className="field"><label htmlFor="validUntil">{t('validUntil')}</label><input id="validUntil" type="date" name="validUntil" required defaultValue={field(draft?.valid_until).slice(0, 10)} /></div>
+        <div className="field"><label htmlFor="deliveryFee">{t('deliveryFee')}</label><input id="deliveryFee" name="deliveryFee" inputMode="decimal" defaultValue={field(initial?.delivery_fee) || '0'} /></div>
+        <div className="field"><label htmlFor="taxAmount">{t('taxAmount')}</label><input id="taxAmount" name="taxAmount" inputMode="decimal" defaultValue={field(initial?.tax_amount) || '0'} /></div>
+        <div className="field"><label htmlFor="taxTreatment">{t('taxTreatment')}</label><input id="taxTreatment" name="taxTreatment" minLength={3} maxLength={500} required defaultValue={field(initial?.tax_treatment)} /></div>
+        <div className="field"><label htmlFor="deliveryTiming">{t('deliveryTiming')}</label><input id="deliveryTiming" name="deliveryTiming" minLength={3} maxLength={500} required defaultValue={field(initial?.delivery_timing)} /></div>
+        <div className="field"><label htmlFor="validUntil">{t('validUntil')}</label><input id="validUntil" type="date" name="validUntil" required defaultValue={field(initial?.valid_until).slice(0, 10)} /></div>
         <fieldset className="booking-fields">
           <legend>{d('termsTitle')}</legend>
           <p className="mut">{d('termsHelp')}</p>
-          <div className="field"><label htmlFor="bookingDate">{d('bookingDate')}</label><input id="bookingDate" type="date" name="bookingDate" required defaultValue={field(draft?.booking_date)} /></div>
-          <div className="field"><label htmlFor="completionBy">{d('completionBy')}</label><input id="completionBy" type="date" name="completionBy" defaultValue={field(draft?.completion_by)} /></div>
-          <div className="field"><label htmlFor="depositTerms">{d('depositTerms')}</label><textarea id="depositTerms" name="depositTerms" minLength={3} maxLength={500} required defaultValue={field(draft?.deposit_terms)} /><small className="mut">{d('depositHint')}</small></div>
+          <div className="field"><label htmlFor="bookingDate">{d('bookingDate')}</label><input id="bookingDate" type="date" name="bookingDate" required defaultValue={field(initial?.booking_date)} /></div>
+          <div className="field"><label htmlFor="completionBy">{d('completionBy')}</label><input id="completionBy" type="date" name="completionBy" defaultValue={field(initial?.completion_by)} /></div>
+          <div className="field"><label htmlFor="depositTerms">{d('depositTerms')}</label><textarea id="depositTerms" name="depositTerms" minLength={3} maxLength={500} required defaultValue={field(initial?.deposit_terms)} /><small className="mut">{d('depositHint')}</small></div>
           <div className="field"><label htmlFor="cancellationOption">{d('cancellation')}</label>
-            <select id="cancellationOption" name="cancellationOption" required defaultValue={field(draft?.cancellation_option)}>
+            <select key={field(initial?.cancellation_option)} id="cancellationOption" name="cancellationOption" required defaultValue={field(initial?.cancellation_option)}>
               <option value="" disabled>{d('cancellationChoose')}</option>
               {CANCELLATION_OPTIONS.map((o) => <option key={o} value={o}>{d(`canc_${o}`)}</option>)}
             </select>
           </div>
-          <div className="field"><label htmlFor="cancellationText">{d('cancellationText')}</label><textarea id="cancellationText" name="cancellationText" maxLength={500} defaultValue={field(draft?.cancellation_text)} /></div>
+          <div className="field"><label htmlFor="cancellationText">{d('cancellationText')}</label><textarea id="cancellationText" name="cancellationText" maxLength={500} defaultValue={field(initial?.cancellation_text)} /></div>
         </fieldset>
-        <div className="field"><label htmlFor="terms">{t('terms')}</label><textarea id="terms" name="terms" maxLength={2000} defaultValue={field(draft?.terms)} /></div>
-        <div className="field"><label htmlFor="exclusions">{t('exclusions')}</label><textarea id="exclusions" name="exclusions" maxLength={2000} defaultValue={field(draft?.exclusions)} /></div>
+        <div className="field"><label htmlFor="terms">{t('terms')}</label><textarea id="terms" name="terms" maxLength={2000} defaultValue={field(initial?.terms)} /></div>
+        <div className="field"><label htmlFor="exclusions">{t('exclusions')}</label><textarea id="exclusions" name="exclusions" maxLength={2000} defaultValue={field(initial?.exclusions)} /></div>
       </ActionForm>
+  );
+  const editor = (
+    <UnsavedGuard savedKey={draft ? `v${w.quote?.version}` : 'none'} message={d('unsavedChanges')} editor={form}>
       {draft && w.quote ? (
         <div className="qcard" style={{ marginTop: 12 }}>
           <strong>{d('previewTitle')}</strong>
           <p className="mut" style={{ margin: '4px 0' }}>{d('previewNote')}</p>
           <p style={{ margin: '0 0 6px' }}>{field(draft.scope)}</p>
-          <p className="qcard-total"><span>{d('quoteTotal')}</span><strong>MYR {preview ?? '—'}</strong></p>
+          {preview ? (
+            <>
+              <ul className="qcard-lines">{preview.lines.map((l, i) => <li key={i}><span>{l.description} · {l.quantity} {l.unit} × {formatAmount(l.unitPrice)}</span><span>MYR {l.lineTotal}</span></li>)}</ul>
+              <QuoteSums currency="MYR" subtotal={preview.subtotal} deliveryFee={preview.deliveryFee} taxAmount={preview.taxAmount} taxTreatment={field(draft.tax_treatment)} />
+            </>
+          ) : null}
+          <p className="qcard-total"><span>{d('quoteTotal')}</span><strong>MYR {preview?.total ?? '—'}</strong></p>
+          <p className="mut" style={{ margin: 0 }}>{d('quoteDelivery')}: {field(draft.delivery_timing)}</p>
+          <p className="mut" style={{ margin: '4px 0 0' }}>{d('validUntil', { date: field(draft.valid_until) ? fmt.dateTime(new Date(field(draft.valid_until)), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }) : '—' })}</p>
+          {field(draft.terms) ? <p className="mut" style={{ margin: '4px 0 0' }}>{d('quoteTerms')}: {field(draft.terms)}</p> : null}
+          {field(draft.exclusions) ? <p className="mut" style={{ margin: '4px 0 0' }}>{d('quoteExclusions')}: {field(draft.exclusions)}</p> : null}
           <BookingTerms headingLevel={4} terms={{ booking_date: field(draft.booking_date) || null, completion_by: field(draft.completion_by) || null, deposit_terms: field(draft.deposit_terms) || null,
             cancellation_option: field(draft.cancellation_option) || null, cancellation_text: field(draft.cancellation_text) || null }} />
           {draft.booking_date ? null : <p className="message message-error" role="note">{d('termsMissing')}</p>}
@@ -167,7 +191,7 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
           </ActionForm>
         </div>
       ) : null}
-    </>
+    </UnsavedGuard>
   );
 
   return (
@@ -195,13 +219,13 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
         })}
       </div>
       <div className="msg-composer">
-        <ActionForm action={messageAction} submitLabel={d('send')}>
+        <ActionForm action={messageAction} submitLabel={d('send')} restore>
           <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="key" value={randomUUID()} />
           <label htmlFor="reply-body">{d('composerLabel')}</label><textarea id="reply-body" name="body" maxLength={4000} required rows={2} />
         </ActionForm>
         {canEditQuote ? (
           <p style={{ margin: '8px 0 0' }}>
-            <QuoteDialog buttonLabel={draft ? d('editQuote') : d('createQuote')} title={d('quoteEditorTitle')} hint={d('quoteEditorHint')} closeLabel={d('close')}>{editor}</QuoteDialog>
+            <QuoteDialog buttonLabel={initial ? d('editQuote') : d('createQuote')} title={d('quoteEditorTitle')} hint={d('quoteEditorHint')} closeLabel={d('close')}>{editor}</QuoteDialog>
           </p>
         ) : null}
       </div>
