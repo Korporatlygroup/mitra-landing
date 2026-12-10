@@ -86,7 +86,7 @@ test.describe.serial('business workspace journey', () => {
     // A news post for this kind of business gives the dashboard a card to dismiss.
     const cat = (await sql<{ id: string }>(`select category_id as id from public.business_profiles where org_id = $1`, [orgId]))[0]!.id;
     const catSlug = (await sql<{ slug: string }>(`select slug from public.business_categories where id = $1`, [cat]))[0]!.slug;
-    await sql(`insert into public.news_posts (title, summary, body, category, sectors, status, publish_at) values ($1, 'A summary that is long enough.', 'A body that is long enough to be valid.', 'grants', $2, 'published', now() - interval '1 hour')`,
+    await sql(`insert into public.news_posts (title, summary, body, category, sectors, status, publish_at) values ($1, 'A summary that is long enough.', 'A body that is long enough to be valid.', 'grants', $2, 'published', now())`,
       [`Grant news ${tag}`, [catSlug]]);
 
     await page.goto(`/en/orgs/${orgId}/business`);
@@ -317,7 +317,7 @@ test.describe('news and bulletins', () => {
     await v.goto('/en/news');
     await expect(v.getByRole('heading', { level: 2, name: title })).toBeVisible();
     await expect(v.getByText('Upcoming deadlines')).toBeVisible().catch(() => undefined);
-    await v.getByRole('link', { name: t('news2.read'), exact: true }).first().click();
+    await v.getByRole('heading', { level: 2, name: title }).getByRole('link').click();
     await expect(v.getByRole('heading', { level: 1, name: title })).toBeVisible();
     await expect(v.getByText('The full text of the bulletin')).toBeVisible();
 

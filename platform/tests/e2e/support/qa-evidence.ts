@@ -18,6 +18,8 @@ export interface Meta {
   observed: string;
   lang?: 'en' | 'ms' | 'ta';
   widths?: number[];
+  /** Capture the whole page, not only the first screen. */
+  full?: boolean;
   commit?: string;
 }
 
@@ -34,7 +36,7 @@ export async function shot(page: Page, m: Meta): Promise<void> {
     await page.setViewportSize({ width: w, height: w < 500 ? 844 : w >= 1920 ? 1080 : 900 });
     await page.waitForLoadState('networkidle').catch(() => undefined);
     const file = `${slug(m.step)}__${m.lang ?? 'en'}__${w}.png`;
-    await page.screenshot({ path: path.join(dir, file) });
+    await page.screenshot({ path: path.join(dir, file), fullPage: m.full });
     fs.appendFileSync(path.join(EVIDENCE_DIR, 'index.jsonl'), JSON.stringify({ ...m, widths: undefined, width: w, lang: m.lang ?? 'en', route, file: `${slug(m.role)}/${slug(m.journey)}/${file}` }) + '\n');
   }
   await page.setViewportSize(original);

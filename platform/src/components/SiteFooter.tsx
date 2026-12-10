@@ -10,6 +10,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
           {t('ws.footerLine')}
         </span>
         <nav className="pub-foot-links" aria-label={t('ws.footerNav')}>
+          <Link href="/news">{t('news.nav')}</Link>
           <Link href="/terms">{t('nav.terms')}</Link>
           <Link href="/privacy">{t('nav.privacy')}</Link>
           <Link href="/marketplace-policy">{t('nav.marketplace')}</Link>

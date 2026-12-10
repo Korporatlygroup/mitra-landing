@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useFormStatus } from 'react-dom';
 import { saveNewsPostAction } from '@/app/[locale]/admin/news/actions';
+import ImagePicker from '@/components/admin/ImagePicker';
 import { FormMessage, useRestoringAction } from '@/components/ActionForm';
 import type { NewsCategory } from '@/server/services/news';
 
@@ -23,7 +24,25 @@ export interface EditorPost {
   sectors: string[];
   states: string[];
   tags?: string[];
-  status: 'draft' | 'published' | 'archived' | 'new';
+  status: 'draft' | 'in_review' | 'published' | 'archived' | 'new';
+  keywords?: string[];
+  markets?: string[];
+  featured?: boolean;
+  social_summary?: string;
+  business_slug?: string;
+  consent_confirmed?: boolean;
+  cover_path?: string;
+  programme_ids?: string[];
+  cover_alt?: string;
+  cover_caption?: string;
+  cover_credit?: string;
+  video_url?: string;
+  event_starts_on?: string;
+  event_ends_on?: string;
+  event_venue?: string;
+  event_organiser?: string;
+  event_fee?: string;
+  event_url?: string;
 }
 
 function Btn({ intent, kind, children }: { intent: string; kind: 'primary' | 'secondary' | 'danger'; children: string }) {
@@ -36,7 +55,8 @@ function Btn({ intent, kind, children }: { intent: string; kind: 'primary' | 'se
 }
 
 /** Editor for one news post: text, category, language, deadline, who it is for, and publish / schedule / draft / archive. */
-export default function NewsEditor({ post, categories, states, sectorLabels }: { post: EditorPost; categories: { value: NewsCategory; label: string }[]; states: string[]; sectorLabels: { slug: string; label: string }[] }) {
+export default function NewsEditor({ post, categories, states, sectorLabels, programmes, markets, canPublish }: { post: EditorPost; categories: { value: NewsCategory; label: string }[]; states: string[]; sectorLabels: { slug: string; label: string }[]; programmes: { id: string; name: string }[]; markets: { value: string; label: string }[]; canPublish: boolean }) {
+  const hub = useTranslations('news2.hubAdmin');
   const t = useTranslations('news2.admin');
   const topic = useTranslations('news2');
   const c = useTranslations('common');
@@ -57,7 +77,8 @@ export default function NewsEditor({ post, categories, states, sectorLabels }: {
       </div>
       <div className="field">
         <label htmlFor="np-body">{t('fBody')}</label>
-        <textarea id="np-body" name="body" rows={10} required minLength={10} maxLength={20000} defaultValue={post.body} />
+        <textarea id="np-body" name="body" rows={14} required minLength={10} maxLength={20000} defaultValue={post.body} aria-describedby="np-body-hint" />
+        <p className="hint" id="np-body-hint">{hub('bodyHint')}</p>
       </div>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         <div className="field" style={{ flex: '1 1 200px' }}>
@@ -89,6 +110,103 @@ export default function NewsEditor({ post, categories, states, sectorLabels }: {
           <input id="np-pub" name="publish_at" type="datetime-local" defaultValue={post.publish_at} />
         </div>
       </div>
+      <ImagePicker id="np-cover" name="cover" label={hub('cover')} hint={hub('coverHint')} crop />
+      {post.cover_path ? (
+        <label className="radio">
+          <input type="checkbox" name="remove_cover" value="1" />
+          {hub('removeCover')}
+        </label>
+      ) : null}
+      {(
+        [
+          ['cover_alt', 200, hub('coverAlt')],
+          ['cover_caption', 200, hub('coverCaption')],
+          ['cover_credit', 160, hub('coverCredit')],
+        ] as const
+      ).map(([name, max, label]) => (
+        <div className="field" key={name}>
+          <label htmlFor={`np-${name}`}>{label}</label>
+          <input id={`np-${name}`} name={name} type="text" maxLength={max} defaultValue={post[name]} />
+        </div>
+      ))}
+      <div className="field">
+        <label htmlFor="np-video">{hub('video')}</label>
+        <input id="np-video" name="video_url" type="url" maxLength={200} placeholder="https://www.youtube.com/watch?v=" defaultValue={post.video_url} />
+      </div>
+      <details open={post.category === 'trade_fairs' || post.category === 'training' || Boolean(post.event_starts_on)}>
+        <summary style={{ cursor: 'pointer', minHeight: 44, display: 'flex', alignItems: 'center', fontWeight: 700 }}>{hub('eventTitle')}</summary>
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          <div className="field" style={{ flex: '1 1 200px' }}>
+            <label htmlFor="np-estart">{hub('eventStart')}</label>
+            <input id="np-estart" name="event_starts_on" type="date" defaultValue={post.event_starts_on} />
+          </div>
+          <div className="field" style={{ flex: '1 1 200px' }}>
+            <label htmlFor="np-eend">{hub('eventEnd')}</label>
+            <input id="np-eend" name="event_ends_on" type="date" defaultValue={post.event_ends_on} />
+          </div>
+        </div>
+        {(
+          [
+            ['event_venue', 200, hub('venue'), 'text'],
+            ['event_organiser', 120, hub('organiser'), 'text'],
+            ['event_fee', 80, hub('fee'), 'text'],
+            ['event_url', 500, hub('eventUrl'), 'url'],
+          ] as const
+        ).map(([name, max, label, type]) => (
+          <div className="field" key={name}>
+            <label htmlFor={`np-${name}`}>{label}</label>
+            <input id={`np-${name}`} name={name} type={type} maxLength={max} defaultValue={post[name]} />
+          </div>
+        ))}
+      </details>
+      <div className="field">
+        <label htmlFor="np-keywords">{hub('keywords')}</label>
+        <input id="np-keywords" name="keywords" type="text" maxLength={400} defaultValue={(post.keywords ?? []).join(', ')} aria-describedby="np-keywords-hint" />
+        <p className="hint" id="np-keywords-hint">{hub('keywordsHint')}</p>
+      </div>
+      <div className="field">
+        <label htmlFor="np-social">{hub('socialSummary')}</label>
+        <textarea id="np-social" name="social_summary" rows={2} maxLength={280} defaultValue={post.social_summary} />
+      </div>
+      <label className="radio">
+        <input type="checkbox" name="featured" value="1" defaultChecked={post.featured} />
+        {hub('featured')}
+      </label>
+      <fieldset>
+        <legend>{hub('programmes')}</legend>
+        <p className="hint">{hub('programmesHint')}</p>
+        {programmes.length === 0 ? <p className="hint">{hub('noProgrammes')}</p> : null}
+        <div style={{ maxHeight: '14rem', overflowY: 'auto' }}>
+          {programmes.map((g) => (
+            <label key={g.id} className="radio" style={{ cursor: 'pointer' }}>
+              <input type="checkbox" name="programme_ids" value={g.id} defaultChecked={post.programme_ids?.includes(g.id)} />
+              {g.name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{hub('story')}</legend>
+        <div className="field">
+          <label htmlFor="np-business">{hub('businessSlug')}</label>
+          <input id="np-business" name="business_slug" type="text" maxLength={100} pattern="[a-z0-9\-]{2,100}" defaultValue={post.business_slug} />
+        </div>
+        <label className="radio">
+          <input type="checkbox" name="consent_confirmed" value="1" defaultChecked={post.consent_confirmed} />
+          {hub('consent')}
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>{hub('markets')}</legend>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(11rem, 1fr))', gap: 4 }}>
+          {markets.map((m) => (
+            <label key={m.value} className="radio" style={{ cursor: 'pointer' }}>
+              <input type="checkbox" name="markets" value={m.value} defaultChecked={post.markets?.includes(m.value)} />
+              {m.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <fieldset>
         <legend>{t('fSourceTitle')}</legend>
         <p className="hint">{t('fSourceHint')}</p>
@@ -151,15 +269,22 @@ export default function NewsEditor({ post, categories, states, sectorLabels }: {
         <Btn intent="save" kind="secondary">
           {t('save')}
         </Btn>
-        <Btn intent="publish" kind="primary">
-          {t('publish')}
-        </Btn>
-        {post.status === 'published' ? (
+        {post.status !== 'published' ? (
+          <Btn intent="review" kind={canPublish ? 'secondary' : 'primary'}>
+            {hub('sendForReview')}
+          </Btn>
+        ) : null}
+        {canPublish ? (
+          <Btn intent="publish" kind="primary">
+            {t('publish')}
+          </Btn>
+        ) : null}
+        {post.status === 'published' && canPublish ? (
           <Btn intent="draft" kind="secondary">
             {t('unpublish')}
           </Btn>
         ) : null}
-        {post.id && post.status !== 'archived' ? (
+        {post.id && post.status !== 'archived' && (canPublish || post.status !== 'published') ? (
           <Btn intent="archive" kind="danger">
             {t('archive')}
           </Btn>

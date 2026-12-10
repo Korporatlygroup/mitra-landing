@@ -221,7 +221,8 @@
     "admin_content": "Pentadbir kandungan",
     "admin_support": "Pentadbir sokongan",
     "admin_ops": "Pentadbir operasi",
-    "admin_super": "Pentadbir utama"
+    "admin_super": "Pentadbir utama",
+    "admin_editor": "Editor kandungan"
   },
   "apphome": {
     "discoverTitle": "Teroka INOK",
@@ -662,7 +663,17 @@
     "amount_too_large": "Jumlah terlalu besar untuk sebut harga.",
     "invalid_details": "Sila terangkan permintaan anda (sehingga 2,000 aksara).",
     "invalid_request_type": "Sila pilih jenis permintaan.",
-    "note_required": "Sila tulis jawapan sebelum menutup permintaan."
+    "note_required": "Sila tulis jawapan sebelum menutup permintaan.",
+    "cover_too_large": "Imej muka melebihi 800 KB.",
+    "invalid_video": "Hanya alamat video YouTube bermula https boleh digunakan.",
+    "alt_required": "Terangkan gambar dengan beberapa patah perkataan.",
+    "label_required": "Beri nama dokumen.",
+    "pdf_only": "Hanya dokumen PDF diterima.",
+    "document_too_large": "Dokumen melebihi 5 MB.",
+    "scanner_unavailable": "Fail tidak dapat diimbas virus sekarang, jadi tiada apa dimuat naik.",
+    "too_many_files": "Satu artikel boleh ada paling banyak 12 gambar dan dokumen.",
+    "business_consent_required": "Perniagaan yang ditampilkan memerlukan persetujuan direkodkan sebelum diterbitkan.",
+    "too_many_programmes": "Pautkan paling banyak lima program."
   },
   "consent": {
     "title": "Semak dan terima terma serta privasi",
@@ -914,7 +925,8 @@
       "sourcing_counter_response": "Rakan menjawab cadangan harga anda",
       "sourcing_sample_requested": "Pembeli meminta sampel",
       "sourcing_document_uploaded": "Dokumen peribadi telah dikongsi",
-      "sourcing_quote_reminder": "Sila hantar tawaran untuk permintaan yang diterima"
+      "sourcing_quote_reminder": "Sila hantar tawaran untuk permintaan yang diterima",
+      "news_reminder": "Tarikh yang anda minta diingatkan sudah dekat"
     },
     "sub": "Apa yang berlaku dalam ruang kerja anda, terbaharu dahulu.",
     "tAll": "Semua",

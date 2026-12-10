@@ -14,10 +14,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageTitle((await params).locale, 'news2.admin.title');
 }
 
-const KINDS = ['draft', 'scheduled', 'published', 'archived'] as const;
+const KINDS = ['draft', 'review', 'scheduled', 'published', 'archived'] as const;
 type Kind = (typeof KINDS)[number];
-const TONE: Record<Kind, BadgeTone> = { draft: 'gold', scheduled: 'brand', published: 'green', archived: 'neutral' };
-const LABEL: Record<Kind, string> = { draft: 'sDraft', scheduled: 'sScheduled', published: 'sPublished', archived: 'sArchived' };
+const TONE: Record<Kind, BadgeTone> = { draft: 'gold', review: 'brand', scheduled: 'brand', published: 'green', archived: 'neutral' };
+const LABEL: Record<Kind, string> = { draft: 'sDraft', review: 'sReview', scheduled: 'sScheduled', published: 'sPublished', archived: 'sArchived' };
 
 /** News administration: tabs per state with counts, a table, and the editor on the next page. Nothing publishes from this list. */
 export default async function AdminNewsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ status?: string }> }) {
@@ -28,7 +28,7 @@ export default async function AdminNewsPage({ params, searchParams }: { params: 
   const fmt = await getFormatter({ locale });
   const mine = s.memberships.find((m) => m.org.type === 'mitra');
   const perms = mine ? await getRolePermissions(s.supabase, mine.role) : new Set<string>();
-  if (!perms.has('programme:publish')) {
+  if (!perms.has('content:edit')) {
     return (
       <>
         <PageHeader title={t('news2.admin.title')} />
@@ -40,12 +40,12 @@ export default async function AdminNewsPage({ params, searchParams }: { params: 
   }
   const res = await adminListNews(s.supabase);
   const rows = res.ok ? res.data : [];
-  const kindOf = (r: (typeof rows)[number]): Kind => (r.status === 'published' ? (r.live ? 'published' : 'scheduled') : r.status === 'archived' ? 'archived' : 'draft');
-  const counts: Record<Kind, number> = { draft: 0, scheduled: 0, published: 0, archived: 0 };
+  const kindOf = (r: (typeof rows)[number]): Kind => (r.status === 'published' ? (r.live ? 'published' : 'scheduled') : r.status === 'archived' ? 'archived' : r.status === 'in_review' ? 'review' : 'draft');
+  const counts: Record<Kind, number> = { draft: 0, review: 0, scheduled: 0, published: 0, archived: 0 };
   for (const r of rows) counts[kindOf(r)] += 1;
   const tab = (KINDS as readonly string[]).includes(String(sp.status)) ? (sp.status as Kind) : null;
   const shown = tab ? rows.filter((r) => kindOf(r) === tab) : rows;
-  const catLabel = (c: string) => t(`news2.chip${c[0]!.toUpperCase()}${c.slice(1)}`);
+  const catLabel = (c: string) => t(`news2.hub.cat.${c}`);
   return (
     <>
       <PageHeader

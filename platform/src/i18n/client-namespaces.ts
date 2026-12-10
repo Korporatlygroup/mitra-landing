@@ -193,6 +193,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "mfa"
   ],
   "news": [
+    "@actions",
     "news2",
     "orgs.create",
     "ws.browse",
@@ -420,6 +421,8 @@ export const ACTION_PATHS: string[] = [
   "members.roleChanged",
   "news2.admin.saved",
   "news2.admin.statusDone",
+  "news2.hub.reportDone",
+  "news2.hubAdmin.added",
   "orgs.dupSent",
   "p4.handoffOpened",
   "p4.reviewModerated",

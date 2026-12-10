@@ -38,6 +38,7 @@ export const KNOWN_KINDS = new Set([
   'order_completed',
   'order_cancelled',
   'order_disputed',
+  'news_reminder',
 ]);
 
 export const GOV_CATEGORIES = new Set(['new_match', 'opens', 'deadline', 'rule_change', 'unavailable', 'reminder', 'recheck']);
@@ -45,6 +46,7 @@ export const GOV_CATEGORIES = new Set(['new_match', 'opens', 'deadline', 'rule_c
 /** Locale-less path a notification points at (null when there is nothing to open). */
 export function notificationTarget(n: NotificationRow): string | null {
   if (n.entity_type === 'gov_programme') return '/business-help/saved';
+  if (n.entity_type === 'news_post' && n.entity_id) return `/news/${n.entity_id}`;
   if (n.entity_type === 'verification_claim' && n.org_id) return `/orgs/${n.org_id}/business/verification`;
   if (n.entity_type === 'listing' && n.org_id) return `/orgs/${n.org_id}/business/listing`;
   if (n.entity_type === 'org_join_request' && n.org_id) return `/orgs/${n.org_id}/members`;

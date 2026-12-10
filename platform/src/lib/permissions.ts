@@ -1,7 +1,7 @@
 /** Mirrors the seed in supabase/migrations/20260701000003_permissions.sql EXACTLY (checked by a unit test). */
 
 export const ORG_ROLES = ['owner', 'manager', 'staff', 'viewer'] as const;
-export const ADMIN_ROLES = ['admin_review', 'admin_content', 'admin_support', 'admin_ops', 'admin_super'] as const;
+export const ADMIN_ROLES = ['admin_review', 'admin_content', 'admin_support', 'admin_ops', 'admin_super', 'admin_editor'] as const;
 export const MEMBER_ROLES = [...ORG_ROLES, ...ADMIN_ROLES] as const;
 export type MemberRole = (typeof MEMBER_ROLES)[number];
 export type OrgType = 'business' | 'buyer' | 'partner' | 'mitra';
@@ -61,11 +61,13 @@ export const ROLE_PERMISSIONS: Record<MemberRole, readonly string[]> = {
     'gov:publish',
     'gov:view',
     'privacy:handle',
+    'content:edit',
   ],
   admin_ops: ['audit:read', 'report:view', 'gov:source_admin', 'gov:view'],
   admin_review: ['verification:review', 'verification:decide', 'listing:review', 'review:moderate', 'supplier:review', 'catalogue:review', 'partner:manage', 'gov:review', 'gov:view'],
-  admin_content: ['programme:publish', 'gov:publish', 'gov:view'],
+  admin_content: ['programme:publish', 'gov:publish', 'gov:view', 'content:edit'],
   admin_support: ['case:reply', 'request:moderate', 'catalogue:moderate'],
+  admin_editor: ['content:edit'],
 };
 
 /** Mirrors private.role_rank. */

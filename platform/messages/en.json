@@ -221,7 +221,8 @@
     "admin_content": "Content administrator",
     "admin_support": "Support administrator",
     "admin_ops": "Operations administrator",
-    "admin_super": "Super administrator"
+    "admin_super": "Super administrator",
+    "admin_editor": "Content editor"
   },
   "apphome": {
     "discoverTitle": "Explore INOK",
@@ -662,7 +663,17 @@
     "request_response_limit": "This request already has enough replies.",
     "invalid_details": "Please describe your request (up to 2,000 characters).",
     "invalid_request_type": "Please choose a type of request.",
-    "note_required": "Please write an answer before closing the request."
+    "note_required": "Please write an answer before closing the request.",
+    "cover_too_large": "The cover image is larger than 800 KB.",
+    "invalid_video": "Only a YouTube video address starting with https can be used.",
+    "alt_required": "Describe the picture in a few words.",
+    "label_required": "Give the document a name.",
+    "pdf_only": "Only PDF documents are accepted.",
+    "document_too_large": "The document is larger than 5 MB.",
+    "scanner_unavailable": "Files cannot be checked for viruses right now, so nothing was uploaded.",
+    "too_many_files": "An article can have at most 12 pictures and documents.",
+    "business_consent_required": "A featured business needs recorded consent before publishing.",
+    "too_many_programmes": "Link at most five programmes."
   },
   "consent": {
     "title": "Review and accept terms and privacy",
@@ -914,7 +925,8 @@
       "sourcing_counter_response": "A partner answered your price suggestion",
       "sourcing_sample_requested": "The buyer asked for a sample",
       "sourcing_document_uploaded": "A private sourcing document was shared",
-      "sourcing_quote_reminder": "Please send an offer for your accepted request"
+      "sourcing_quote_reminder": "Please send an offer for your accepted request",
+      "news_reminder": "A date you asked to be reminded of is near"
     },
     "sub": "What happened in your workspace, newest first.",
     "tAll": "All",

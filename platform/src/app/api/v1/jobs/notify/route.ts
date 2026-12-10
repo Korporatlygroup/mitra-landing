@@ -24,9 +24,11 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     if (!(err instanceof MailConfigError)) throw err;
   }
+  // Due article reminders become in-app notices (never email). A failure here must not stop the email run.
+  const reminders = await priv.newsRemindersRpc().catch(() => 0);
   try {
     const summary = await runNotificationEmailsOnce({ rpc: priv.notifyEmailRpc, mailer, siteUrl: process.env.SITE_URL ?? 'http://127.0.0.1:3000' });
-    return new Response(JSON.stringify({ ok: true, ...summary }), { status: 200, headers });
+    return new Response(JSON.stringify({ ok: true, reminders, ...summary }), { status: 200, headers });
   } catch (err) {
     console.error('notification email run failed', { name: (err as Error).name });
     return new Response(JSON.stringify({ ok: false }), { status: 500, headers });
