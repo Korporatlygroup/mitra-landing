@@ -1,11 +1,12 @@
 {
   // Landing page (inok.my): the Astro build output, served as static files.
-  // Without this file only `wrangler deploy` works (it guesses the setup), so Cloudflare's branch builds,
-  // which run `wrangler versions upload`, failed on every non-production branch.
+  // Cloudflare builds other branches with `wrangler preview`, which needs this file and a "previews" block
+  // (empty: a static site has no settings that differ from production).
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mitra-landing",
   "compatibility_date": "2026-11-13",
   // Builds the site before any upload or deploy, so it does not depend on the dashboard having a build command.
   "build": { "command": "npm run build" },
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  "previews": {}
 }
