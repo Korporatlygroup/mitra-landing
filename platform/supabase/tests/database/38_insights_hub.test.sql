@@ -19,7 +19,7 @@ create function pg_temp.act(p_n text) returns void language sql as
 $$ select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-4000-8000-0000000003' || p_n, 'role', 'authenticated', 'aal', 'aal2')::text, true); $$;
 
 create temp table t (id uuid, slug text);
-grant all on t to authenticated, anon;
+grant all on t to authenticated, anon, service_role;
 
 select pg_temp.act('81');
 set local role authenticated;

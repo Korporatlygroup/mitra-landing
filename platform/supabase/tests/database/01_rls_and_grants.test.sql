@@ -356,7 +356,7 @@ select throws_ok($$ select token_hash from public.invitations $$, '42501', null,
 select tt.pg();
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
-  94, 'S6.6 inventory: exactly the 94 expected public tables exist (35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
+  96, 'S6.6 inventory: exactly the 96 expected public tables exist (news_programmes, content_stats, 35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
 
 select * from finish();
 rollback;

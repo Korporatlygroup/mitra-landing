@@ -341,7 +341,8 @@
       "none": "No posts yet",
       "noAccess": "You do not have access to News & bulletins.",
       "preview": "Open the public post",
-      "fTags": "Extra topics"
+      "fTags": "Extra topics",
+      "sReview": "Waiting for review"
     },
     "digest": {
       "subject": "Your INOK news summary",

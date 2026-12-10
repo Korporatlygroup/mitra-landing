@@ -341,7 +341,8 @@
       "none": "Belum ada siaran",
       "noAccess": "Anda tidak mempunyai akses ke Berita & buletin.",
       "preview": "Buka siaran awam",
-      "fTags": "Topik tambahan"
+      "fTags": "Topik tambahan",
+      "sReview": "Menunggu semakan"
     },
     "digest": {
       "subject": "Ringkasan berita INOK anda",

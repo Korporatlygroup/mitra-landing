@@ -23,6 +23,12 @@ describe('recommendation reasons (relevance only, never eligibility)', () => {
     expect(recommend([general], { ...farmer, sectors: ['retail'], interests: [] })).toEqual([{ item: general, reasons: [] }]);
   });
 
+  it('stops recommending what has closed', () => {
+    const closed = { ...article({ category: 'equipment' }), deadline_on: '2026-12-01' };
+    expect(recommend([closed], farmer, '2026-12-10')).toEqual([]);
+    expect(recommend([{ ...closed, deadline_on: '2026-12-10' }], farmer, '2026-12-10')).toHaveLength(1);
+  });
+
   it('does not recommend what is limited to another industry or state', () => {
     expect(recommend([article({ sectors: ['construction'], category: 'equipment' })], farmer)).toEqual([]);
     expect(recommend([article({ states: ['Johor'] })], farmer)).toEqual([]);

@@ -127,8 +127,13 @@ export function isGeneral(a: Pick<NewsItem, 'sectors' | 'states'> & { markets?: 
   return !a.sectors.length && !a.states.length && !(a.markets ?? []).some((m) => m !== 'MY');
 }
 
-export function recommend<T extends Parameters<typeof relevanceReasons>[0]>(items: T[], p: ReaderProfile): { item: T; reasons: Reason[] }[] {
+/** Today in Malaysia, as YYYY-MM-DD. */
+export const todayMy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
+
+/** Closed items are never recommended; they stay readable and are marked as closed. */
+export function recommend<T extends Parameters<typeof relevanceReasons>[0] & { deadline_on?: string | null }>(items: T[], p: ReaderProfile, today = todayMy()): { item: T; reasons: Reason[] }[] {
   return items
+    .filter((item) => !item.deadline_on || item.deadline_on >= today)
     .map((item) => ({ item, reasons: relevanceReasons(item, p) }))
     .filter((x) => x.reasons.length || isGeneral(x.item))
     .sort((a, b) => b.reasons.length - a.reasons.length);

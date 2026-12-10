@@ -299,6 +299,7 @@ exception when check_violation then
 end;
 $$;
 
+revoke all on function private.news_slug(text, uuid), private.news_guard() from public, anon, authenticated, service_role;
 revoke all on function public.admin_insight_save(uuid, jsonb), public.admin_insight_detail(uuid), public.insight_get(text),
   public.insights_search(text, text, integer), public.stats_record(uuid, text, text) from public, anon, authenticated;
 grant execute on function public.admin_insight_save(uuid, jsonb), public.admin_insight_detail(uuid) to authenticated;

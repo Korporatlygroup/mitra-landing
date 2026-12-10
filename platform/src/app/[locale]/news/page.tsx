@@ -4,7 +4,7 @@ import Icon from '@/components/ui/Icon';
 import { CAT_STYLE } from '@/components/workspace/NewsCategoryTile';
 import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
-import { coverUrl, recommend, siteOrigin, type Reason, type ReaderProfile } from '@/lib/insights';
+import { coverUrl, recommend, siteOrigin, todayMy, type Reason, type ReaderProfile } from '@/lib/insights';
 import { getOptionalUser } from '@/server/session';
 import { getMatchProfile } from '@/server/services/gov';
 import { getNewsPrefs, listNews, newsDeadlines, searchInsights, NEWS_CATEGORIES, NEWS_PAGE, NEWS_TAGS, type NewsCategory, type NewsItem, type NewsTag } from '@/server/services/news';
@@ -85,7 +85,7 @@ export default async function NewsPage({
   }
   const pages = Math.max(1, Math.ceil(data.total / NEWS_PAGE));
   const [deadlines, latest] = await Promise.all([newsDeadlines(supabase, 5), listNews(supabase, { limit: 50 })]);
-  const featured = latest.ok ? latest.data.items.filter((n) => n.featured).slice(0, 3) : [];
+  const featured = latest.ok ? latest.data.items.filter((n) => n.featured && (!n.deadline_on || n.deadline_on >= todayMy())).slice(0, 3) : [];
   const href = (tp: string, p = 1) => `/news?topic=${tp}${p > 1 ? `&page=${p}` : ''}`;
   const day = (d: string) => fmt.dateTime(new Date(d), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' });
   const topicLabel = (k: string) => (k in TAG_LABEL ? t(`news2.${TAG_LABEL[k as keyof typeof TAG_LABEL]}`) : t(`news2.hub.cat.${k as NewsCategory}`));

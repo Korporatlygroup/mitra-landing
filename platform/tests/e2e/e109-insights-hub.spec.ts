@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { sql, uniq } from './support/db';
+import { serviceClient, sql, uniq } from './support/db';
 import { msg } from './support/i18n';
-import { actorGoto, createAdmin } from './support/p5-admin';
+import { actorGoto, call, createAdmin } from './support/p5-admin';
 import { PNG_1X1, axeClean } from './support/p5-buyer';
 import { shot } from './support/qa-evidence';
 import { expectNoHorizontalScroll } from './support/ui';
@@ -81,4 +81,38 @@ test('private pages stay out of search and the counter endpoint accepts only kno
   const [row] = await sql<{ id: string }>(`insert into public.news_posts (title, summary, body, category, status, publish_at) values ($1, 'Synthetic counter test article.', 'Synthetic test body.', 'news', 'published', now()) returning id`, [`Counter ${uniq('c')}`]);
   expect((await send({ postId: row!.id, metric: 'view', utm: 'facebook' })).status()).toBe(204);
   await expect.poll(async () => (await sql(`select source, total from public.content_stats where post_id = $1`, [row!.id]))[0]).toEqual({ source: 'facebook', total: 1 });
+});
+
+test('a correction to a programme record shows on the article that links it', async ({ page }) => {
+  // Synthetic fixture, published and corrected through the real review step, in the local database only.
+  const tag = uniq('g109').replace(/-/g, '');
+  const admin = await createAdmin('admin_super', 'g109adm');
+  await sql(`update public.gov_settings set enabled = true where key = 'publishing_enabled'`);
+  const agency = (await sql<{ id: string }>(`insert into public.gov_agencies(code,name,domain) values ($1,$2,'fixture.example.test') returning id`, [`H9${tag.slice(-8).toUpperCase()}`, `Test Agency ${tag}`]))[0]!.id;
+  const source = (await sql<{ id: string }>(
+    `insert into public.gov_sources(agency_id,name,source_type,adapter,allowed_hosts,approved_urls,enabled,freshness_hours)
+     values ($1,$2,'manual','manual','{fixture.example.test}','{}',false,720) returning id`,
+    [agency, `Source ${tag}`],
+  ))[0]!.id;
+  const publish = async (name: string) => {
+    const q = await serviceClient().rpc('gov_submit_candidate', { p_source: source, p_result: null, p_external_key: 'linked', p_candidate: { info_url: 'https://fixture.example.test/linked', application_status: 'open', extraction_status: 'complete', name, funding_type: 'grant' } });
+    expect(q.error).toBeNull();
+    const proposal = (await sql<{ id: string }>(`select id from public.gov_change_proposals where source_id = $1 and status = 'pending'`, [source]))[0]!.id;
+    await call(admin.client, 'gov_decide_proposal', { p_proposal: proposal, p_decision: 'approve', p_reason: 'synthetic fixture for local test' });
+  };
+  try {
+    await publish(`Linked Grant ${tag}`);
+    const programme = (await sql<{ id: string }>(`select id from public.gov_programmes where source_id = $1`, [source]))[0]!.id;
+    const post = (await sql<{ id: string; slug: string }>(`insert into public.news_posts (title, summary, body, category, status, publish_at) values ($1, 'Synthetic article linked to a programme.', 'Synthetic test body.', 'grants', 'published', now()) returning id, slug`, [`Linked ${tag}`]))[0]!;
+    await sql(`insert into public.news_programmes (post_id, programme_id) values ($1, $2)`, [post.id, programme]);
+    await page.goto(`/en/news/${post.slug}`);
+    await expect(page.getByRole('heading', { name: `Linked Grant ${tag}` })).toBeVisible();
+    await publish(`Linked Grant corrected ${tag}`);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: `Linked Grant corrected ${tag}` })).toBeVisible();
+    await expect(page.getByText(`Linked Grant ${tag}`, { exact: true })).toHaveCount(0);
+  } finally {
+    await sql(`update public.gov_settings set enabled = false where key = 'publishing_enabled'`);
+    await sql(`update public.gov_programmes set publication_state = 'archived' where source_id = $1`, [source]);
+  }
 });

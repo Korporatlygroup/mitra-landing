@@ -6,7 +6,7 @@ import ArticleBody from '@/components/insights/ArticleBody';
 import { ArticleBeacon, ShareBar } from '@/components/insights/ShareBar';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { articlePath, coverUrl, siteOrigin } from '@/lib/insights';
+import { articlePath, coverUrl, siteOrigin, todayMy } from '@/lib/insights';
 import { listGovProgrammes } from '@/server/services/gov';
 import { getInsight } from '@/server/services/news';
 import { getOptionalUser } from '@/server/session';
@@ -49,9 +49,7 @@ export default async function NewsPostPage({ params }: { params: Promise<{ local
   const fmt = await getFormatter({ locale });
   const date = (d: string) => fmt.dateTime(new Date(d.length === 10 ? `${d}T00:00:00Z` : d), { dateStyle: 'long', timeZone: d.length === 10 ? 'UTC' : 'Asia/Kuala_Lumpur' });
 
-  // Today in Malaysia.
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
-  const expired = Boolean(n.deadline_on && n.deadline_on < today);
+  const expired = Boolean(n.deadline_on && n.deadline_on < todayMy());
   // Programme facts are read from the catalogue every time, so a correction there shows here too.
   const programmes = n.programmes.length ? await listGovProgrammes(supabase, { limit: 100 }) : null;
   const linked = programmes?.ok ? programmes.data.filter((p) => n.programmes.includes(p.slug)) : [];
