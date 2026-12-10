@@ -5,5 +5,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "mitra-landing",
   "compatibility_date": "2026-11-13",
+  // Builds the site before any upload or deploy, so it does not depend on the dashboard having a build command.
+  "build": { "command": "npm run build" },
   "assets": { "directory": "./dist" }
 }
