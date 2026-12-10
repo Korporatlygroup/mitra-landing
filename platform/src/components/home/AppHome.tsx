@@ -69,7 +69,7 @@ export default async function AppHome({ locale }: { locale: string }) {
   const date = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' });
   const money = (min: string | null, max: string | null) =>
     min || max ? [min, max].filter(Boolean).map((v) => `RM ${fmt.number(Number(v))}`).join(' – ') : t('apphome.amountNone');
-  const catLabel = (c: string) => t(`news2.chip${c[0]!.toUpperCase()}${c.slice(1)}`);
+  const catLabel = (c: string) => t(`news2.hub.cat.${c}`);
 
   // Seller Home (WP1): short and about the next step. Business 360 stays the detailed workspace, one tap away.
   if (biz) {

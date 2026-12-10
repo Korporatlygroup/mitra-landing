@@ -13,6 +13,8 @@ export function buildCsp(opts: { nonce: string; isDev: boolean; supabaseOrigin: 
     "style-src 'self' 'unsafe-inline'",
     ['img-src', "'self'", 'data:', opts.supabaseOrigin].filter(Boolean).join(' '),
     "font-src 'self'",
+    // Videos load only after the reader presses play (components/insights/VideoEmbed).
+    'frame-src https://www.youtube-nocookie.com',
     `connect-src ${connect.join(' ')}`,
     "object-src 'none'",
     "frame-ancestors 'none'",

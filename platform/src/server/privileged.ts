@@ -193,7 +193,8 @@ export async function recordRejectedUpload(
 
 export const MEDIA_BUCKET = 'catalogue-media';
 export const COVERS_BUCKET = 'insight-covers';
-export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET;
+export const FILES_BUCKET = 'insight-files';
+export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET;
 
 export async function uploadToBucket(bucket: StorageBucket, path: string, bytes: Uint8Array, contentType: string): Promise<{ ok: boolean }> {
   try {
@@ -439,4 +440,14 @@ export async function statsRpc(name: (typeof STATS_RPCS)[number], args: Record<s
   } catch {
     return { ok: false };
   }
+}
+
+/** Turns due "remind me" marks into in-app notices. Returns how many were made. */
+export async function newsRemindersRpc(): Promise<number> {
+  const { data, error } = await serviceClient().rpc('news_send_reminders');
+  if (error) {
+    console.error('news reminders failed', { code: error.code });
+    return 0;
+  }
+  return Number(data) || 0;
 }

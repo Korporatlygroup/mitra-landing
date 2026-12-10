@@ -43,7 +43,7 @@ begin
     perform private.raise_error('forbidden');
   end if;
   if new.status = 'published' and (new.category = 'stories' or new.business_slug is not null) and not new.consent_confirmed then
-    perform private.raise_error('invalid', 'consent_required');
+    perform private.raise_error('invalid', 'business_consent_required');
   end if;
   return new;
 end;
@@ -127,8 +127,8 @@ begin
     perform private.raise_error('invalid', 'invalid_data');
   end if;
   if p_id is null then
-    insert into public.news_posts (title, summary, body, category, sectors, states, language, deadline_on, publish_at, author_id, source_url, publisher, source_published_on, retrieved_on)
-    values (v_title, v_summary, v_body, v_cat, v_sectors, v_states, v_lang, v_deadline, v_publish, auth.uid(), v_src, v_pub, v_srcdate, v_ret) returning * into n;
+    insert into public.news_posts (title, summary, body, category, sectors, states, language, deadline_on, publish_at, author_id, source_url, publisher, source_published_on, retrieved_on, consent_confirmed)
+    values (v_title, v_summary, v_body, v_cat, v_sectors, v_states, v_lang, v_deadline, v_publish, auth.uid(), v_src, v_pub, v_srcdate, v_ret, coalesce((p_data ->> 'consent_confirmed') = 'true', false)) returning * into n;
     perform private.write_audit('news.created', null, 'news_post', n.id::text, jsonb_build_object('category', v_cat));
   else
     select * into n from public.news_posts where id = p_id for update;
@@ -136,6 +136,7 @@ begin
     if n.version <> p_expected_version then perform private.raise_error('conflict', 'stale_version'); end if;
     update public.news_posts set title = v_title, summary = v_summary, body = v_body, category = v_cat, sectors = v_sectors, states = v_states,
       language = v_lang, deadline_on = v_deadline, publish_at = v_publish, source_url = v_src, publisher = v_pub, source_published_on = v_srcdate, retrieved_on = v_ret,
+      consent_confirmed = case when p_data ? 'consent_confirmed' then (p_data ->> 'consent_confirmed') = 'true' else consent_confirmed end,
       version = version + 1, updated_at = now()
     where id = p_id returning * into n;
     perform private.write_audit('news.updated', null, 'news_post', n.id::text, jsonb_build_object('category', v_cat));
@@ -194,7 +195,8 @@ begin
   perform private.assert_news_staff();
   return jsonb_build_object(
     'programme_ids', coalesce((select jsonb_agg(programme_id) from public.news_programmes where post_id = p_id), '[]'::jsonb),
-    'programmes', coalesce((select jsonb_agg(jsonb_build_object('id', g.id, 'name', g.name) order by g.name) from public.gov_programmes g where g.publication_state = 'published'), '[]'::jsonb),
+    'programmes', coalesce((select jsonb_agg(jsonb_build_object('id', g.id, 'name', g.name) order by g.name) from public.gov_programmes g
+      where g.publication_state = 'published' or g.id in (select l.programme_id from public.news_programmes l where l.post_id = p_id)), '[]'::jsonb),
     'history', coalesce((select jsonb_agg(jsonb_build_object('action', a.action, 'at', a.at) order by a.at desc)
       from (select action, at from public.audit_log where entity_type = 'news_post' and entity_id = p_id::text order by at desc limit 20) a), '[]'::jsonb),
     'stats', coalesce((select jsonb_agg(jsonb_build_object('metric', s.metric, 'source', s.source, 'total', s.total) order by s.metric, s.total desc)
@@ -265,7 +267,9 @@ begin
   v_q := '%' || replace(replace(replace(v_q, '\', '\\'), '%', '\%'), '_', '\_') || '%';
   return coalesce((select jsonb_agg(jsonb_build_object('id', x.id, 'slug', x.slug, 'title', x.title, 'summary', x.summary, 'category', x.category, 'tags', x.tags,
       'sectors', x.sectors, 'states', x.states, 'markets', x.markets, 'featured', x.featured, 'cover_path', x.cover_path, 'language', x.language, 'deadline_on', x.deadline_on,
-      'publisher', x.publisher, 'published_at', x.at, 'programmes', '[]'::jsonb, 'saved', false) order by x.at desc)
+      'publisher', x.publisher, 'published_at', x.at,
+      'programmes', coalesce((select jsonb_agg(g.slug) from public.news_programmes l join public.gov_programmes g on g.id = l.programme_id where l.post_id = x.id and g.publication_state = 'published'), '[]'::jsonb),
+      'saved', auth.uid() is not null and exists (select 1 from public.news_saved s where s.post_id = x.id and s.user_id = auth.uid())) order by x.at desc)
     from (select n.*, coalesce(n.publish_at, n.created_at) at from public.news_posts n
           where private.news_visible(n) and (p_language is null or n.language = p_language)
             and (n.title ilike v_q or n.summary ilike v_q or n.body ilike v_q or array_to_string(n.keywords, ' ') ilike v_q)

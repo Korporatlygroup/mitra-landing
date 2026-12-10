@@ -544,7 +544,7 @@
     "invalid_language": "Sila pilih bahasa.",
     "login_failed": "E-mel atau kata laluan tidak betul. Jika anda baru membuat akaun, sahkan e-mel anda dahulu.",
     "email_failed": "Jemputan telah disimpan tetapi e-mel tidak dapat dihantar. Batalkan dan cuba lagi.",
-    "consent_required": "Perniagaan yang ditampilkan memerlukan persetujuan direkodkan sebelum diterbitkan.",
+    "consent_required": "Sila terima Terma Penggunaan dan Notis Privasi dahulu (Akaun saya).",
     "invalid_consent": "Berlaku masalah. Sila cuba lagi.",
     "invalid_preference": "Berlaku masalah. Sila cuba lagi.",
     "invalid_throttle": "Berlaku masalah. Sila cuba lagi.",
@@ -664,7 +664,16 @@
     "invalid_details": "Sila terangkan permintaan anda (sehingga 2,000 aksara).",
     "invalid_request_type": "Sila pilih jenis permintaan.",
     "note_required": "Sila tulis jawapan sebelum menutup permintaan.",
-    "cover_too_large": "Imej muka melebihi 800 KB."
+    "cover_too_large": "Imej muka melebihi 800 KB.",
+    "invalid_video": "Hanya alamat video YouTube bermula https boleh digunakan.",
+    "alt_required": "Terangkan gambar dengan beberapa patah perkataan.",
+    "label_required": "Beri nama dokumen.",
+    "pdf_only": "Hanya dokumen PDF diterima.",
+    "document_too_large": "Dokumen melebihi 5 MB.",
+    "scanner_unavailable": "Fail tidak dapat diimbas virus sekarang, jadi tiada apa dimuat naik.",
+    "too_many_files": "Satu artikel boleh ada paling banyak 12 gambar dan dokumen.",
+    "business_consent_required": "Perniagaan yang ditampilkan memerlukan persetujuan direkodkan sebelum diterbitkan.",
+    "too_many_programmes": "Pautkan paling banyak lima program."
   },
   "consent": {
     "title": "Semak dan terima terma serta privasi",
@@ -916,7 +925,8 @@
       "sourcing_counter_response": "Rakan menjawab cadangan harga anda",
       "sourcing_sample_requested": "Pembeli meminta sampel",
       "sourcing_document_uploaded": "Dokumen peribadi telah dikongsi",
-      "sourcing_quote_reminder": "Sila hantar tawaran untuk permintaan yang diterima"
+      "sourcing_quote_reminder": "Sila hantar tawaran untuk permintaan yang diterima",
+      "news_reminder": "Tarikh yang anda minta diingatkan sudah dekat"
     },
     "sub": "Apa yang berlaku dalam ruang kerja anda, terbaharu dahulu.",
     "tAll": "Semua",

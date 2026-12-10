@@ -15,6 +15,62 @@ export function coverUrl(path: string | null | undefined, base = process.env.NEX
   return path && base ? `${base.replace(/\/+$/, '')}/storage/v1/object/public/insight-covers/${path}` : null;
 }
 
+/** The small copy of a cover, when one was made (paths ending "-w" have a "-s" sibling). */
+export function coverSrcSet(path: string | null | undefined, base = process.env.NEXT_PUBLIC_SUPABASE_URL): string | undefined {
+  const wide = coverUrl(path, base);
+  return wide && /-w\.[a-z]+$/.test(wide) ? `${wide.replace(/-w(\.[a-z]+)$/, '-s$1')} 640w, ${wide} 1600w` : undefined;
+}
+
+export function fileUrl(path: string, downloadAs?: string, base = process.env.NEXT_PUBLIC_SUPABASE_URL): string | null {
+  return base ? `${base.replace(/\/+$/, '')}/storage/v1/object/public/insight-files/${path}${downloadAs ? `?download=${encodeURIComponent(downloadAs)}` : ''}` : null;
+}
+
+/** The video id of a YouTube address, or null. Only YouTube is an approved provider. */
+/** A date and time typed into the editor is Malaysia time (UTC+8, no daylight saving), whatever the server clock says. */
+export function malaysiaTimeToIso(value: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+  const when = new Date(`${value}:00+08:00`);
+  return Number.isNaN(when.getTime()) ? null : when.toISOString();
+}
+
+export function youtubeId(input: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(input.trim());
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:') return null;
+  const host = u.hostname.replace(/^(www|m)\./, '');
+  const id = host === 'youtu.be' ? u.pathname.slice(1) : host === 'youtube.com' ? (u.pathname === '/watch' ? u.searchParams.get('v') : (/^\/(shorts|embed|live)\/([^/]+)$/.exec(u.pathname)?.[2] ?? null)) : null;
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+
+export type Template = 'funding' | 'event' | 'guide' | 'story' | 'announcement' | 'news';
+export function templateOf(category: NewsCategory): Template {
+  if (category === 'grants' || category === 'financing' || category === 'equipment' || category === 'deadlines') return 'funding';
+  if (category === 'trade_fairs' || category === 'training') return 'event';
+  if (category === 'guides') return 'guide';
+  if (category === 'stories') return 'story';
+  if (category === 'policy') return 'announcement';
+  return 'news';
+}
+
+/** An all-day calendar entry (RFC 5545) with a reminder the day before. */
+export function calendarFile(e: { uid: string; title: string; starts: string; ends?: string | null; location?: string | null; url: string }): string {
+  const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+  const day = (d: string) => d.replace(/-/g, '');
+  const next = new Date(`${e.ends || e.starts}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//INOK//Business insights//EN', 'BEGIN:VEVENT',
+    `UID:${e.uid}@inok.my`, `DTSTAMP:${day(e.starts)}T000000Z`,
+    `DTSTART;VALUE=DATE:${day(e.starts)}`, `DTEND;VALUE=DATE:${day(next.toISOString().slice(0, 10))}`,
+    `SUMMARY:${esc(e.title)}`, ...(e.location ? [`LOCATION:${esc(e.location)}`] : []), `URL:${e.url}`,
+    'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${esc(e.title)}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', '',
+  ].join('\r\n');
+}
+
 export const CHANNELS = ['linkedin', 'facebook', 'instagram', 'whatsapp'] as const;
 export type Channel = (typeof CHANNELS)[number];
 
@@ -130,11 +186,18 @@ export function isGeneral(a: Pick<NewsItem, 'sectors' | 'states'> & { markets?: 
 /** Today in Malaysia, as YYYY-MM-DD. */
 export const todayMy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
 
+/** The reader's own "useful / not relevant" answers. They only order or hide what that reader sees. */
+export interface Feedback {
+  hidden: ReadonlySet<string>;
+  liked: ReadonlySet<string>;
+}
+
 /** Closed items are never recommended; they stay readable and are marked as closed. */
-export function recommend<T extends Parameters<typeof relevanceReasons>[0] & { deadline_on?: string | null }>(items: T[], p: ReaderProfile, today = todayMy()): { item: T; reasons: Reason[] }[] {
+export function recommend<T extends Parameters<typeof relevanceReasons>[0] & { id?: string; deadline_on?: string | null; over?: boolean }>(items: T[], p: ReaderProfile, today = todayMy(), feedback?: Feedback): { item: T; reasons: Reason[] }[] {
+  const score = (x: { item: T; reasons: Reason[] }) => x.reasons.length + (feedback?.liked.has(x.item.category) ? 0.5 : 0);
   return items
-    .filter((item) => !item.deadline_on || item.deadline_on >= today)
+    .filter((item) => !item.over && (!item.deadline_on || item.deadline_on >= today) && !(item.id && feedback?.hidden.has(item.id)))
     .map((item) => ({ item, reasons: relevanceReasons(item, p) }))
     .filter((x) => x.reasons.length || isGeneral(x.item))
-    .sort((a, b) => b.reasons.length - a.reasons.length);
+    .sort((a, b) => score(b) - score(a));
 }

@@ -25,7 +25,7 @@ test('an editor prepares an article, a publisher publishes it, and a visitor rea
   await expect(page).toHaveURL(/\/admin\/news\/[0-9a-f-]{36}/);
   const [row] = await sql<{ id: string; slug: string; status: string; cover_path: string }>(`select id, slug, status, cover_path from public.news_posts where title = $1`, [title]);
   expect(row!.status).toBe('in_review');
-  expect(row!.cover_path).toMatch(/\.png$/);
+  expect(row!.cover_path).toMatch(/-w.webp$/);
 
   // Not public until published.
   expect((await page.request.get(`/en/news/${row!.slug}`, { headers: { cookie: '' } })).status()).toBe(404);
@@ -41,9 +41,9 @@ test('an editor prepares an article, a publisher publishes it, and a visitor rea
   // A visitor with no account reads it, with sharing metadata and a way to register.
   await page.context().clearCookies();
   await page.goto('/en/news');
-  await expect(page.getByRole('link', { name: title })).toBeVisible();
+  await expect(page.getByRole('link', { name: title }).first()).toBeVisible();
   await shot(page, { role: 'visitor', journey: 'insights', step: 'hub', title: 'Business insights hub', expected: 'Public list with search and topics', observed: 'Article listed without signing in', widths: [360, 1280] });
-  await page.getByRole('link', { name: title }).click();
+  await page.getByRole('link', { name: title }).first().click();
   await expect(page).toHaveURL(new RegExp(`/en/news/${row!.slug}`));
   await expect(page.getByRole('heading', { name: 'Papers to gather' })).toBeVisible();
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
@@ -65,7 +65,7 @@ test('an editor prepares an article, a publisher publishes it, and a visitor rea
 
   // Search, and the page in the other two languages.
   await page.goto(`/en/news?q=${tag}`);
-  await expect(page.getByRole('link', { name: title })).toBeVisible();
+  await expect(page.getByRole('link', { name: title }).first()).toBeVisible();
   for (const locale of ['ms', 'ta'] as const) {
     await page.goto(`/${locale}/news/${row!.slug}`);
     await expect(page.locator('main').getByRole('link', { name: msg(locale, 'news2.hub.register') })).toBeVisible();

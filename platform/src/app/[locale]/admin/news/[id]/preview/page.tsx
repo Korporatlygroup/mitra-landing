@@ -1,13 +1,15 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import ArticleBody from '@/components/insights/ArticleBody';
+import ScopedMessages from '@/components/ScopedMessages';
+import ArticleView from '@/components/insights/ArticleView';
 import { Link } from '@/i18n/navigation';
-import { coverUrl } from '@/lib/insights';
 import { uuidSchema } from '@/lib/schemas';
-import { adminGetNews } from '@/server/services/news';
+import { listGovProgrammes } from '@/server/services/gov';
+import { adminGetNews, adminInsightDetail, adminNewsTags, type Insight } from '@/server/services/news';
 import { requireSession } from '@/server/session';
+import '@/app/insights.css';
 
-/** How the saved article will read. The database returns drafts only to people who may edit content. */
+/** How the saved article will look, with the same layout as the public page. The database returns drafts to editors only. */
 export default async function PreviewPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   if (!uuidSchema.safeParse(id).success) notFound();
@@ -15,24 +17,30 @@ export default async function PreviewPage({ params }: { params: Promise<{ locale
   const r = await adminGetNews(s.supabase, id);
   if (!r.ok) notFound();
   const d = r.data as Record<string, unknown>;
+  const [detail, tags, programmes] = await Promise.all([adminInsightDetail(s.supabase, id), adminNewsTags(s.supabase, id), listGovProgrammes(s.supabase, { limit: 100 })]);
+  const ids = detail.ok ? detail.data.programme_ids : [];
+  const n = {
+    ...(d as unknown as Insight),
+    id,
+    tags: tags.ok ? tags.data : [],
+    saved: false,
+    published_at: String(d.publish_at ?? d.created_at ?? d.updated_at),
+    business_slug: d.consent_confirmed ? ((d.business_slug as string | null) ?? null) : null,
+    programmes: programmes.ok ? programmes.data.filter((p) => ids.includes(p.id)).map((p) => p.slug) : [],
+    related: [],
+  } satisfies Insight;
   const t = await getTranslations({ locale, namespace: 'news2.hubAdmin' });
-  const cover = coverUrl(d.cover_path as string | null);
   return (
-    <article style={{ maxWidth: '48rem', display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <p className="message message-ok" role="status">{t('previewNote')}</p>
-      <Link href={`/admin/news/${id}`} className="btn btn-secondary btn-sm" style={{ alignSelf: 'flex-start' }}>
-        {t('backToEditor')}
-      </Link>
-      <h1 style={{ margin: 0 }} lang={String(d.language)}>{String(d.title)}</h1>
-      {cover ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={cover} alt="" width={1200} height={630} style={{ width: '100%', height: 'auto', borderRadius: 14 }} />
-      ) : null}
-      <div className="card" style={{ padding: 24 }} lang={String(d.language)}>
-        <p style={{ fontWeight: 600 }}>{String(d.summary)}</p>
-        <ArticleBody text={String(d.body)} />
+    <ScopedMessages area="news" locale={locale}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <p className="message message-ok" role="status">
+          {t('previewNote')}
+        </p>
+        <Link href={`/admin/news/${id}`} className="btn btn-secondary btn-sm" style={{ alignSelf: 'flex-start' }}>
+          {t('backToEditor')}
+        </Link>
+        <ArticleView locale={locale} found={{ n, supabase: s.supabase, user: s.user }} preview />
       </div>
-      {d.source_url ? <p className="muted">{String(d.publisher)}: {String(d.source_url)}</p> : null}
-    </article>
+    </ScopedMessages>
   );
 }

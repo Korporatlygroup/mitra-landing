@@ -116,3 +116,72 @@ export const adminSetNewsStatus = (db: Db, id: string, status: 'draft' | 'in_rev
   rpc<null>(db, 'admin_news_set_status', { p_id: id, p_status: status, p_publish_at: publishAt, p_expected_version: expectedVersion });
 export const adminNewsTags = (db: Db, id: string) => rpc<NewsTag[]>(db, 'admin_news_tags', { p_id: id });
 export const adminSetNewsTags = (db: Db, id: string, tags: string[]) => rpc<null>(db, 'admin_news_set_tags', { p_id: id, p_tags: tags });
+
+export interface InsightMedia {
+  id: string;
+  kind: 'image' | 'document';
+  path: string;
+  alt: string | null;
+  caption: string | null;
+  credit: string | null;
+  label: string | null;
+}
+export interface InsightExtra {
+  cover_alt: string | null;
+  cover_caption: string | null;
+  cover_credit: string | null;
+  video_id: string | null;
+  event_starts_on: string | null;
+  event_ends_on: string | null;
+  event_venue: string | null;
+  event_organiser: string | null;
+  event_fee: string | null;
+  event_url: string | null;
+  media: InsightMedia[];
+  mark: { useful: boolean | null; remind: boolean; checked: number[] } | null;
+}
+export interface NewsMark {
+  post_id: string;
+  useful: boolean | null;
+  remind: boolean;
+  category: NewsCategory;
+  slug: string;
+  title: string;
+  on: string | null;
+}
+export interface UpcomingItem {
+  slug: string;
+  title: string;
+  category: NewsCategory;
+  on: string;
+  ends_on: string | null;
+  event: boolean;
+  venue: string | null;
+  language: NewsLanguage;
+}
+export interface TrendingItem {
+  slug: string;
+  title: string;
+  category: NewsCategory;
+  cover_path: string | null;
+  language: NewsLanguage;
+}
+export interface NewsFeedback {
+  useful: number;
+  not_relevant: number;
+  reports: { id: string; reason: string; detail: string | null; at: string }[];
+}
+export type CardMeta = Record<string, { event_starts_on: string | null; event_ends_on?: string | null; event_venue: string | null; video: boolean }>;
+
+export const getInsightExtra = (db: Db, id: string) => rpc<InsightExtra>(db, 'insight_extra', { p_id: id });
+export const cardMeta = (db: Db, ids: string[]) => rpc<CardMeta>(db, 'insights_card_meta', { p_ids: ids });
+export const upcomingInsights = (db: Db, language: NewsLanguage | null, limit = 6) => rpc<UpcomingItem[]>(db, 'insights_upcoming', { p_language: language, p_limit: limit });
+export const trendingInsights = (db: Db, language: NewsLanguage | null, limit = 4) => rpc<TrendingItem[]>(db, 'insights_trending', { p_language: language, p_limit: limit });
+export const markNews = (db: Db, id: string, data: { useful?: boolean | null; remind?: boolean; checked?: number[] }) => rpc<null>(db, 'news_mark', { p_post: id, p_data: data });
+export const myNewsMarks = (db: Db) => rpc<NewsMark[]>(db, 'news_my_marks', {});
+export const reportNews = (db: Db, id: string, reason: string, detail: string) => rpc<null>(db, 'news_report', { p_post: id, p_reason: reason, p_detail: detail });
+export const adminSaveInsightExtra = (db: Db, id: string, data: Record<string, unknown>) => rpc<null>(db, 'admin_insight_extra_save', { p_id: id, p_data: data });
+export const adminAddMedia = (db: Db, post: string, data: Record<string, unknown>) => rpc<string>(db, 'admin_news_media_add', { p_post: post, p_data: data });
+export const adminRemoveMedia = (db: Db, post: string, media: string) => rpc<{ kind: 'image' | 'document'; path: string }>(db, 'admin_news_media_remove', { p_post: post, p_media: media });
+export const adminNewsFeedback = (db: Db, post: string) => rpc<NewsFeedback>(db, 'admin_news_feedback', { p_post: post });
+export const adminResolveReport = (db: Db, report: string) => rpc<null>(db, 'admin_news_report_resolve', { p_report: report });

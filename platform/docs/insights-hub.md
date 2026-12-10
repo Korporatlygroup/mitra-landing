@@ -24,6 +24,20 @@ and any article counts.
   published article. A featured business needs recorded consent.
 - **Counts** are daily totals per article, event and source. No visitor identifier or cookie.
 
+## Second pass: design, media and reader actions (migration 000245)
+
+- Hub: large lead story, picture cards, "Recommended for you" with reasons, calendar view, "Coming up", most read (real
+  counts only, hidden below five views), saved articles, topic follow button.
+- Media: browser-side crop and resize of covers (large and small copy), up to 12 pictures or PDFs per article, YouTube
+  embed loaded only on request.
+- Readers: reminders (in-app notice, never email), calendar file, document checklist, Useful / Not relevant, reports.
+- Reader answers change only that reader's ordering and hiding. They never affect eligibility or programme records.
+
+## Independent review
+
+A separate AI review of the code reported 15 findings. Fixed: all except two, kept as limitations below ("Most read" can be
+inflated; draft and archived uploads stay reachable by address).
+
 ## Not done
 
 - No newsletter for visitors without an account (it needs its own consent and email confirmation flow).
@@ -34,17 +48,27 @@ and any article counts.
 - Article text is written once, in one language. There is no automatic translation.
 - Information discovery stays manual or uses the existing source monitor; articles are not generated automatically.
 - Deadline alerts and digests are not switched on in production.
+- Reminders appear inside INOK only (the calendar file covers phone alerts), and need the notification job to run.
+- PDF uploads need the virus scanner (`CLAMD_HOST`) in the environment; without it they are refused. Pictures and covers
+  do not need it.
+- Covers are cropped to 16:9 in the editor; pictures inside articles are resized but not cropped.
+- A removed or replaced cover file stays in storage; nothing links to it.
 
 ## Deployment (each step needs approval; follows the matching and subscriptions release)
 
 1. Confirm a database backup exists.
-2. Apply `20260701000243_content_editor_role.sql`, then `20260701000244_insights_hub.sql`. 243 adds a role value, which
+2. Apply `20260701000243_content_editor_role.sql`, `20260701000244_insights_hub.sql`, then
+   `20260701000245_insights_media_engagement.sql` (it creates the public `insight-files` bucket). 243 adds a role value, which
    PostgreSQL cannot remove again; it is harmless when unused.
 3. Merge, then deploy the application Worker. Check `/en/news`, one article, `/sitemap.xml` and `/robots.txt`.
 4. Deploy the public website for the new "Business insights" menu link (after step 3, so the link works).
 5. Give staff the Content editor role; publishing stays with content administrators.
 6. Submit the sitemap to search consoles when management wants the site indexed. Indexing does not promise ranking or
    traffic.
+
+Note on the root `wrangler.jsonc`: it fixes the "Workers Builds: mitra-landing" check on branches (there was no
+Wrangler configuration for `wrangler versions upload`). It also becomes the configuration used when the public website
+is next deployed, serving the built `dist/` folder.
 
 **Rollback:** redeploy the previous Worker version and the previous website build. The new columns and tables can stay.
 The old Worker does not show the new categories well: before rolling back, move published articles in new categories to

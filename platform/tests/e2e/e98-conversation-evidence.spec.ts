@@ -105,6 +105,8 @@ test('Buyer and seller hold a real conversation and a quotation', async ({ page,
   await page.getByRole('button', { name: t('p4.saveDraft') }).click();
   await expect(page.locator('body')).toContainText('MYR 240.00');
   await page.getByRole('button', { name: t('p4.sendQuote') }).click();
+  // The buyer reloads next, so wait until the quotation is recorded as sent.
+  await expect.poll(async () => (await sql(`select 1 from public.quotations where enquiry_id=$1 and status='sent'`, [enquiryId])).length).toBe(1);
   await shot(page, 'seller', '09-seller-sent-quotation');
 
   // --- buyer reviews and accepts ---
