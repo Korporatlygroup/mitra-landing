@@ -14,3 +14,4 @@ supabase/.temp/
 .open-next/
 .wrangler/
 .dev.vars
+reports/
