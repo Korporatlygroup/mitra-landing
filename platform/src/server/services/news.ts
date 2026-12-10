@@ -1,4 +1,5 @@
 import { failFrom, ok, type Db, type Result } from './result';
+import type { ConditionSet } from '@/lib/conditions';
 
 /** News and bulletins: published feed (public), saved posts, topic preferences, and staff publishing. */
 
@@ -174,6 +175,18 @@ export interface NewsFeedback {
 export type CardMeta = Record<string, { event_starts_on: string | null; event_ends_on?: string | null; event_venue: string | null; video: boolean }>;
 
 export const getInsightExtra = (db: Db, id: string) => rpc<InsightExtra>(db, 'insight_extra', { p_id: id });
+export const newsConditions = (db: Db, ids: string[]) => rpc<Record<string, ConditionSet>>(db, 'news_conditions', { p_ids: ids });
+export interface AdminConditions {
+  conditions: ConditionSet | null;
+  notify: boolean;
+  effective: ConditionSet | null;
+  sectors: string[];
+  states: string[];
+  distribution: { distributed_at: string; matched: number; incomplete: number; not_matched: number; notices: number } | null;
+}
+export const adminNewsConditions = (db: Db, id: string) => rpc<AdminConditions>(db, 'admin_news_conditions', { p_id: id });
+export const adminSetNewsConditions = (db: Db, id: string, conditions: ConditionSet | null, notify: boolean) =>
+  rpc<null>(db, 'admin_news_set_conditions', { p_id: id, p_conditions: conditions, p_notify: notify });
 export const cardMeta = (db: Db, ids: string[]) => rpc<CardMeta>(db, 'insights_card_meta', { p_ids: ids });
 export const upcomingInsights = (db: Db, language: NewsLanguage | null, limit = 6) => rpc<UpcomingItem[]>(db, 'insights_upcoming', { p_language: language, p_limit: limit });
 export const trendingInsights = (db: Db, language: NewsLanguage | null, limit = 4) => rpc<TrendingItem[]>(db, 'insights_trending', { p_language: language, p_limit: limit });

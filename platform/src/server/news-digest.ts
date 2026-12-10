@@ -1,4 +1,6 @@
 import { messagesFor, type Locale } from '@/i18n/messages';
+import { assess, type ConditionSet } from '@/lib/conditions';
+import type { AssistanceProfile } from '@/lib/gov-matching';
 import { unsubscribeUrls } from './email-links';
 import type { MailerLike } from './gov/notify';
 import type { GovRpc } from './gov/worker';
@@ -15,6 +17,8 @@ export interface DigestDeps {
   mailer: MailerLike | null;
   siteUrl: string;
   now?: Date;
+  /** The business answers of one reader, for opportunities that state provider conditions. */
+  profilesFor?: (userId: string) => Promise<AssistanceProfile[]>;
 }
 export interface DigestSummary {
   candidates: number;
@@ -95,7 +99,11 @@ export async function runNewsDigestOnce(deps: DigestDeps): Promise<DigestSummary
       p_sectors: c.sectors ?? [],
       p_states: c.states ?? [],
     });
-    const posts = (postsRes.data ?? []) as Post[];
+    // The same matcher as the hub and the notices: an opportunity with provider conditions is only emailed to a reader whose
+    // own business matches them. A missing answer is not a match.
+    const all = (postsRes.data ?? []) as (Post & { conditions?: ConditionSet | null })[];
+    const profiles = deps.profilesFor && all.some((p) => p.conditions) ? await deps.profilesFor(c.user_id) : [];
+    const posts = all.filter((p) => !p.conditions || profiles.some((profile) => assess({ conditions: p.conditions }, profile).outcome === 'match')).slice(0, 8);
     if (postsRes.error || posts.length === 0) {
       out.skippedNoPosts++;
       continue;

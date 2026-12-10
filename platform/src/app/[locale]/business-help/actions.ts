@@ -16,7 +16,7 @@ const localeOf = (raw: Record<string, string>) => (['en', 'ta', 'ms'].includes(r
 export async function saveGovProfileAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const raw = formToObject(formData);
   // Checkbox groups arrive as repeated keys, which the flat object helper would collapse to one value.
-  const lists = Object.fromEntries(['interests', 'industries', 'target_markets'].map((k) => [k, formData.getAll(k).map(String)]));
+  const lists = Object.fromEntries(['interests', 'industries', 'target_markets', 'online_presence', 'selling_platforms', 'chambers'].map((k) => [k, formData.getAll(k).map(String)]));
   const p = govProfileSchema.safeParse({ ...raw, ...lists });
   if (!p.success) return failure('invalid_data', nonSecretValues(raw));
   const { supabase, user } = await actionUser();
@@ -50,6 +50,9 @@ export async function saveGovProfileAction(_prev: FormState, formData: FormData)
       online_platforms: d.online_platforms ?? '',
       memberships_note: d.memberships_note ?? '',
       halal: d.halal ?? '',
+      online_presence: d.online_presence,
+      selling_platforms: d.selling_platforms,
+      chambers: d.chambers,
       paid_up_capital: d.paid_up_capital ?? '',
       annual_turnover: d.annual_turnover ?? '',
     },

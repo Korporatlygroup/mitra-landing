@@ -32,6 +32,7 @@ export const KNOWN_MESSAGE_KEYS = [
   'user_not_found_or_unconfirmed',
   'consent_required',
   'business_consent_required',
+  'invalid_conditions',
   'too_many_programmes',
   'invalid_consent',
   'invalid_preference',

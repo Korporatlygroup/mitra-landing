@@ -673,7 +673,8 @@
     "scanner_unavailable": "Files cannot be checked for viruses right now, so nothing was uploaded.",
     "too_many_files": "An article can have at most 12 pictures and documents.",
     "business_consent_required": "A featured business needs recorded consent before publishing.",
-    "too_many_programmes": "Link at most five programmes."
+    "too_many_programmes": "Link at most five programmes.",
+    "invalid_conditions": "A condition is incomplete. Choose a value and add the provider’s wording."
   },
   "consent": {
     "title": "Review and accept terms and privacy",
@@ -926,7 +927,8 @@
       "sourcing_sample_requested": "The buyer asked for a sample",
       "sourcing_document_uploaded": "A private sourcing document was shared",
       "sourcing_quote_reminder": "Please send an offer for your accepted request",
-      "news_reminder": "A date you asked to be reminded of is near"
+      "news_reminder": "A date you asked to be reminded of is near",
+      "news_match": "A new opportunity may be relevant to your business"
     },
     "sub": "What happened in your workspace, newest first.",
     "tAll": "All",

@@ -8,10 +8,12 @@ import { localeSchema, MY_STATES, uuidSchema } from '@/lib/schemas';
 import { detectImageKind, stripImage, validateImageUpload } from '@/lib/image-upload';
 import { malaysiaTimeToIso, youtubeId } from '@/lib/insights';
 import { MARKETS } from '@/lib/gov-relevance';
+import { parseConditions } from '@/lib/conditions';
+import { announceOpportunities, previewOpportunity } from '@/server/opportunity-distribution';
 import { actionUser } from '@/server/action-user';
-import { COVERS_BUCKET, deleteFromBucket, FILES_BUCKET, uploadToBucket } from '@/server/privileged';
+import { COVERS_BUCKET, deleteFromBucket, FILES_BUCKET, opportunityRpc, uploadToBucket } from '@/server/privileged';
 import { scanBytes } from '@/server/scanner';
-import { adminGetNews, adminSaveNews, adminSetNewsStatus, NEWS_CATEGORIES, adminSetNewsTags, adminInsightDetail, adminSaveInsight, adminSaveInsightExtra, adminAddMedia, adminRemoveMedia, adminResolveReport, NEWS_TAGS } from '@/server/services/news';
+import { adminGetNews, adminSaveNews, adminSetNewsStatus, NEWS_CATEGORIES, adminSetNewsTags, adminInsightDetail, adminSaveInsight, adminSaveInsightExtra, adminAddMedia, adminRemoveMedia, adminResolveReport, adminSetNewsConditions, adminNewsConditions, NEWS_TAGS } from '@/server/services/news';
 
 const schema = z.object({
   locale: localeSchema,
@@ -80,6 +82,8 @@ export async function saveNewsPostAction(_prev: FormState, f: FormData): Promise
   if (videoId === null) return failure('invalid_video');
   if (d.event_url && !d.event_url.startsWith('https://')) return failure('invalid_input');
   if (d.event_ends_on && (!d.event_starts_on || d.event_ends_on < d.event_starts_on)) return failure('invalid_date');
+  const conditions = parseConditions(String(f.get('conditions') ?? ''));
+  if (conditions === undefined) return failure('invalid_conditions', { title: d.title, summary: d.summary, body: d.body });
   const { supabase, user } = await actionUser();
   if (!user) return failure('unauthenticated');
   // Checked before anything is saved, so a refused publish does not leave a duplicate draft behind. The database enforces it too.
@@ -143,14 +147,27 @@ export async function saveNewsPostAction(_prev: FormState, f: FormData): Promise
   if (!details.ok) return partial(details.errorKey);
   const tagged = await adminSetNewsTags(supabase, saved.data.id, f.getAll('tags').map(String).filter((v) => (NEWS_TAGS as readonly string[]).includes(v)));
   if (!tagged.ok) return partial(tagged.errorKey);
+  const matched = await adminSetNewsConditions(supabase, saved.data.id, conditions, Boolean(f.get('notify_matches')));
+  if (!matched.ok) return partial(matched.errorKey);
   const status = d.intent === 'review' ? 'in_review' : d.intent === 'publish' ? 'published' : d.intent === 'draft' ? 'draft' : d.intent === 'archive' ? 'archived' : null;
   if (status) {
     const r = await adminSetNewsStatus(supabase, saved.data.id, status, status === 'published' ? publishAt : null, saved.data.version);
     if (!r.ok) return partial(r.errorKey);
   }
+  // In-app notices only. A scheduled article is picked up by the cron job once it is visible.
+  if (status === 'published' && f.get('notify_matches')) await announceOpportunities(opportunityRpc);
   revalidatePath('/', 'layout');
   if (!d.id) redirect(`/${d.locale}/admin/news/${saved.data.id}?saved=1`);
   return success(status ? 'news2.admin.statusDone' : 'news2.admin.saved');
+}
+
+/** Counts only. The staff check is the database's: the read below fails for anyone without the content permission. */
+export async function previewMatchingAction(postId: string) {
+  const { supabase, user } = await actionUser();
+  if (!user || !uuidSchema.safeParse(postId).success) return null;
+  const saved = await adminNewsConditions(supabase, postId);
+  if (!saved.ok) return null;
+  return { saved: saved.data, counts: await previewOpportunity(opportunityRpc, { sectors: saved.data.sectors, states: saved.data.states, conditions: saved.data.effective }) };
 }
 
 const MAX_DOCUMENT = 5 * 1024 * 1024;

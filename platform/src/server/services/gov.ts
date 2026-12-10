@@ -1,6 +1,7 @@
 import { failFrom, ok, type Db, type Result } from './result';
 import type { MatchRule, AssistanceProfile } from '@/lib/gov-matching';
 import type { OpportunityAttrs } from '@/lib/gov-relevance';
+import { withBusinessFacts } from '@/lib/gov-matching';
 
 /** Phase 7 service wrappers for the government-assistance RPCs (public reads work without a session). */
 
@@ -133,12 +134,7 @@ export async function getMatchProfile(db: Db, org: string): Promise<Result<GovPr
   ]);
   if (!res.ok || !biz.data) return res;
   const category = (biz.data.business_categories as unknown as { slug: string } | null)?.slug;
-  return ok({
-    ...res.data,
-    sector: res.data.sector ?? (category && category !== 'other' ? category : null),
-    state: res.data.state ?? biz.data.state,
-    registration: res.data.registration ?? (biz.data.registration_status === 'registered' ? 'registered' : biz.data.registration_status === 'unregistered' ? 'none' : null),
-  });
+  return ok(withBusinessFacts(res.data, { state: biz.data.state, registration_status: biz.data.registration_status, category: category ?? null }));
 }
 export const saveGovProfile = (db: Db, org: string, data: Record<string, unknown>, expectedVersion: number) =>
   rpc<number>(db, 'gov_save_profile', { p_org: org, p_data: data, p_expected_version: expectedVersion });

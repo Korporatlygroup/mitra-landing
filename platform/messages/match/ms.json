@@ -162,6 +162,110 @@
   },
   "f": {
    "bumiputera": "Orang Bumiputera"
+  },
+  "cond": {
+   "title": "Syarat penyedia",
+   "hint": "Rekodkan hanya apa yang diterbitkan penyedia, dengan ayat mereka. Biarkan kosong untuk peluang umum yang terbuka kepada semua.",
+   "all": "Semua mesti dipenuhi",
+   "any": "Sekurang-kurangnya satu mesti dipenuhi",
+   "betweenGroups": "Antara kumpulan",
+   "inGroup": "Dalam kumpulan ini",
+   "group": "Kumpulan syarat {n}",
+   "fieldLabel": "Syarat ini tentang apa",
+   "compare": "Perbandingan",
+   "value": "Nilai",
+   "onOrAfter": "Pada atau selepas",
+   "onOrBefore": "Pada atau sebelum",
+   "atLeast": "Sekurang-kurangnya",
+   "atMost": "Paling banyak",
+   "anyOf": "Mana-mana daripada ini",
+   "quote": "Ayat penyedia",
+   "remove": "Buang syarat",
+   "addCondition": "Tambah syarat ke kumpulan ini",
+   "addGroup": "Tambah kumpulan lain",
+   "addFirst": "Tambah syarat",
+   "previewTitle": "Pratonton padanan",
+   "previewHint": "Berdasarkan artikel yang disimpan. Hanya jumlah ditunjukkan; tiada perniagaan dinamakan.",
+   "fromProgramme": "Tiada syarat ditaip, jadi syarat program yang dipautkan digunakan (memenuhi mana-mana satu program sudah memadai).",
+   "cMatch": "Sepadan",
+   "cIncomplete": "Maklumat tidak lengkap",
+   "cNoMatch": "Tidak sepadan",
+   "totals": "{total} perniagaan berdaftar. {email} perniagaan sepadan telah meminta kemas kini e-mel (tiada e-mel dihantar dari sini).",
+   "missingTitle": "Jawapan yang paling kerap tiada",
+   "announced": "Diumumkan dalam aplikasi: {n} notis.",
+   "notAnnounced": "Belum diumumkan.",
+   "providerTitle": "Apa yang diminta penyedia",
+   "anyGroup": "Memenuhi mana-mana satu set sudah memadai.",
+   "allGroups": "Semua set di bawah terpakai.",
+   "anyOfThese": "Sekurang-kurangnya satu daripada ini:",
+   "allOfThese": "Semua ini:",
+   "missingList": "Masih diperlukan: {list}.",
+   "disclaimer": "INOK menyampaikan maklumat ini. Penyedia yang menentukan siapa diterima.",
+   "updateProfile": "Kemas kini butiran perniagaan saya",
+   "outcome": {
+    "match": "Jawapan anda tidak bercanggah dengan syarat yang boleh dibandingkan.",
+    "incomplete": "Kami belum boleh membandingkan.",
+    "no_match": "Berdasarkan jawapan anda, sekurang-kurangnya satu syarat tidak dipenuhi."
+   },
+   "state": {
+    "met": "jawapan anda sesuai",
+    "not_met": "tidak sesuai dengan jawapan anda",
+    "unknown": "belum dijawab",
+    "agency": "penyedia menentukan"
+   },
+   "field": {
+    "country_of_incorporation": "Negara pemerbadanan",
+    "state_of_incorporation": "Negeri pemerbadanan",
+    "state": "Negeri tempat perniagaan beroperasi",
+    "incorporated_on": "Tarikh pemerbadanan",
+    "years_operating": "Tahun beroperasi",
+    "sector": "Kategori produk atau perniagaan",
+    "paid_up_capital": "Modal berbayar (RM)",
+    "annual_turnover": "Perolehan tahunan (RM)",
+    "employees": "Bilangan pekerja",
+    "registration": "Pendaftaran perniagaan",
+    "online_presence": "Kehadiran dalam talian",
+    "selling_platform": "Platform jualan dalam talian",
+    "chamber": "Keahlian dewan perniagaan",
+    "halal": "Pensijilan halal (pengakuan sendiri)",
+    "target_market": "Negara sasaran",
+    "interest": "Minat pembangunan perniagaan",
+    "community": "Komuniti (hanya jika dinyatakan penyedia)",
+    "citizenship": "Kewarganegaraan",
+    "owner_age": "Umur pemilik",
+    "note": "Syarat lain yang dinilai penyedia"
+   },
+   "opt": {
+    "licensed_or_registered": "Berdaftar atau berlesen",
+    "online_presence": {
+     "website": "Laman web sendiri",
+     "social_media": "Halaman media sosial",
+     "marketplace": "Kedai di pasaran dalam talian",
+     "none": "Tiada kehadiran dalam talian"
+    },
+    "selling_platform": {
+     "own_website": "Laman web sendiri",
+     "shopee": "Platform Shopee",
+     "lazada": "Platform Lazada",
+     "tiktok_shop": "Platform TikTok Shop",
+     "facebook": "Platform Facebook",
+     "instagram": "Platform Instagram",
+     "whatsapp": "Platform WhatsApp",
+     "food_delivery": "Aplikasi penghantaran makanan",
+     "other": "Platform lain"
+    },
+    "chamber": {
+     "maicci": "MAICCI (dewan perniagaan India)",
+     "acccim": "ACCCIM (dewan perniagaan Cina)",
+     "dpmm": "DPMM (Dewan Perniagaan Melayu)",
+     "micci": "MICCI (dewan antarabangsa)",
+     "nccim": "NCCIM (dewan kebangsaan)",
+     "fmm": "FMM (pengilang)",
+     "sme_association": "Persatuan PKS",
+     "other": "Dewan atau persatuan lain",
+     "none": "Bukan ahli mana-mana"
+    }
+   }
   }
  }
 }

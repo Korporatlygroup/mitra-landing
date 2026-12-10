@@ -673,7 +673,8 @@
     "scanner_unavailable": "Fail tidak dapat diimbas virus sekarang, jadi tiada apa dimuat naik.",
     "too_many_files": "Satu artikel boleh ada paling banyak 12 gambar dan dokumen.",
     "business_consent_required": "Perniagaan yang ditampilkan memerlukan persetujuan direkodkan sebelum diterbitkan.",
-    "too_many_programmes": "Pautkan paling banyak lima program."
+    "too_many_programmes": "Pautkan paling banyak lima program.",
+    "invalid_conditions": "Satu syarat tidak lengkap. Pilih nilai dan tambah ayat penyedia."
   },
   "consent": {
     "title": "Semak dan terima terma serta privasi",
@@ -926,7 +927,8 @@
       "sourcing_sample_requested": "Pembeli meminta sampel",
       "sourcing_document_uploaded": "Dokumen peribadi telah dikongsi",
       "sourcing_quote_reminder": "Sila hantar tawaran untuk permintaan yang diterima",
-      "news_reminder": "Tarikh yang anda minta diingatkan sudah dekat"
+      "news_reminder": "Tarikh yang anda minta diingatkan sudah dekat",
+      "news_match": "Peluang baharu mungkin berkaitan dengan perniagaan anda"
     },
     "sub": "Apa yang berlaku dalam ruang kerja anda, terbaharu dahulu.",
     "tAll": "Semua",

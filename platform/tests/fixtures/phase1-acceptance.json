@@ -1,0 +1,190 @@
+{
+ "profiles": [
+  {
+   "key": "meera",
+   "name": "Test Meera Spices",
+   "category": "food-beverage",
+   "state": "Selangor",
+   "registration": "registered",
+   "assist": {
+    "community": "indian",
+    "citizenship": "malaysian",
+    "owner_age": 38,
+    "halal": "certified",
+    "paid_up_capital": 100000,
+    "annual_turnover": 300000,
+    "incorporated_on": "2019-03-01",
+    "target_markets": [
+     "AE",
+     "IN"
+    ],
+    "interests": [
+     "export",
+     "events"
+    ]
+   }
+  },
+  {
+   "key": "aiman",
+   "name": "Test Aiman Kitchen",
+   "category": "food-beverage",
+   "state": "Johor",
+   "registration": "registered",
+   "assist": {
+    "community": "bumiputera",
+    "citizenship": "malaysian",
+    "owner_age": 45,
+    "halal": "not_certified",
+    "paid_up_capital": 50000,
+    "annual_turnover": 40000,
+    "incorporated_on": "2025-09-01",
+    "target_markets": [
+     "SG"
+    ],
+    "interests": [
+     "working_capital"
+    ]
+   }
+  },
+  {
+   "key": "chen",
+   "name": "Test Chen Software",
+   "category": "tech-digital",
+   "state": "W.P. Kuala Lumpur",
+   "registration": "registered",
+   "assist": {
+    "community": "other",
+    "citizenship": "malaysian",
+    "owner_age": 29,
+    "halal": "not_applicable",
+    "paid_up_capital": 500000,
+    "annual_turnover": 2000000,
+    "incorporated_on": "2015-06-15",
+    "target_markets": [
+     "US"
+    ],
+    "interests": [
+     "digitalisation"
+    ]
+   }
+  },
+  {
+   "key": "siti",
+   "name": "Test Siti Tailoring",
+   "category": "tailoring-apparel",
+   "state": "Kedah",
+   "registration": "registered",
+   "assist": {
+    "community": "bumiputera",
+    "citizenship": "malaysian",
+    "owner_age": 68,
+    "halal": "not_applicable",
+    "paid_up_capital": 10000,
+    "annual_turnover": 80000,
+    "incorporated_on": "2010-01-20",
+    "target_markets": [
+     "BN"
+    ],
+    "interests": [
+     "equipment"
+    ]
+   }
+  },
+  {
+   "key": "ravi",
+   "name": "Test Ravi Engineering",
+   "category": "manufacturing",
+   "state": "Pulau Pinang",
+   "registration": "registered",
+   "assist": {
+    "community": "indian",
+    "citizenship": "malaysian",
+    "owner_age": 50,
+    "halal": "applying",
+    "paid_up_capital": 800000,
+    "annual_turnover": 1200000,
+    "incorporated_on": "2012-11-05",
+    "target_markets": [
+     "IN"
+    ],
+    "interests": [
+     "machinery"
+    ]
+   }
+  },
+  {
+   "key": "newshop",
+   "name": "Test New Shop",
+   "category": "retail-shop",
+   "state": "Perak",
+   "registration": "registered",
+   "assist": null
+  }
+ ],
+ "expected": {
+  "tekun-niaga": {
+   "meera": "no_match",
+   "aiman": "match",
+   "chen": "no_match",
+   "siti": "no_match",
+   "ravi": "no_match",
+   "newshop": "incomplete"
+  },
+  "tekun-spumi": {
+   "meera": "match",
+   "aiman": "no_match",
+   "chen": "no_match",
+   "siti": "no_match",
+   "ravi": "no_match",
+   "newshop": "incomplete"
+  },
+  "bsn-digital-grant": {
+   "meera": "match",
+   "aiman": "no_match",
+   "chen": "match",
+   "siti": "match",
+   "ravi": "match",
+   "newshop": "incomplete"
+  },
+  "bnm-sme-srf": {
+   "meera": "match",
+   "aiman": "match",
+   "chen": "match",
+   "siti": "match",
+   "ravi": "match",
+   "newshop": "match"
+  },
+  "fmm-esg-101": {
+   "meera": "match",
+   "aiman": "match",
+   "chen": "match",
+   "siti": "match",
+   "ravi": "match",
+   "newshop": "match"
+  },
+  "mihas-2027": {
+   "meera": "match",
+   "aiman": "match",
+   "chen": "match",
+   "siti": "match",
+   "ravi": "match",
+   "newshop": "match"
+  },
+  "gulfood-2027": {
+   "meera": "match",
+   "aiman": "no_match",
+   "chen": "no_match",
+   "siti": "no_match",
+   "ravi": "no_match",
+   "newshop": "no_match"
+  },
+  "midf-hati": {
+   "meera": "match",
+   "aiman": "match",
+   "chen": "match",
+   "siti": "match",
+   "ravi": "match",
+   "newshop": "incomplete"
+  }
+ }
+}

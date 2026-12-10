@@ -37,11 +37,41 @@ export interface AssistanceProfile {
   halal?: string | null;
   paid_up_capital?: number | null;
   annual_turnover?: number | null;
+  country_of_incorporation?: string | null;
+  state_of_incorporation?: string | null;
+  incorporated_on?: string | null;
+  sells_online?: boolean | null;
+  online_presence?: string[];
+  selling_platforms?: string[];
+  chambers?: string[];
 }
 
-/** Years in business: the stated number, otherwise derived from the year of establishment. */
+/** What the business registration already told INOK. */
+export interface BusinessFacts {
+  state: string | null;
+  registration_status: string | null;
+  category: string | null;
+}
+
+/** Assistance answers with gaps filled from the business profile, so nobody is asked the same question twice. */
+export function withBusinessFacts<T extends AssistanceProfile>(p: T, biz: BusinessFacts | null): T {
+  if (!biz) return p;
+  return {
+    ...p,
+    sector: p.sector ?? (biz.category && biz.category !== 'other' ? biz.category : null),
+    state: p.state ?? biz.state,
+    registration: p.registration ?? (biz.registration_status === 'registered' ? 'registered' : biz.registration_status === 'unregistered' ? 'none' : null),
+  };
+}
+
+/** Years in business: the stated number, otherwise completed years since incorporation, otherwise since the year of establishment. */
 export function yearsOperating(p: AssistanceProfile, today = new Date()): number | null {
   if (typeof p.years_operating === 'number') return p.years_operating;
+  if (p.incorporated_on) {
+    const [y = 0, m = 1, d = 1] = p.incorporated_on.split('-').map(Number);
+    const before = today.getMonth() + 1 < m || (today.getMonth() + 1 === m && today.getDate() < d);
+    return Math.max(0, today.getFullYear() - y - (before ? 1 : 0));
+  }
   return typeof p.year_established === 'number' ? Math.max(0, today.getFullYear() - p.year_established) : null;
 }
 
@@ -95,7 +125,14 @@ function declared(v: string | null | undefined): string | null {
   return n === '' || n === 'prefer_not' ? null : n;
 }
 
-export function evaluateRule(rule: MatchRule, p: AssistanceProfile): RuleStatus {
+/** Any of the wanted values among what the business has. No answer is "unknown", never a match. */
+function anyOf(have: string[], want: string[]): RuleStatus {
+  if (want.length === 0) return 'agency';
+  if (have.length === 0) return 'unknown';
+  return have.some((h) => want.includes(h)) ? 'met' : 'not_met';
+}
+
+export function evaluateRule(rule: MatchRule, p: AssistanceProfile, today = new Date()): RuleStatus {
   if (rule.op === 'note' || rule.field === 'note') return 'agency';
   const num = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
   const cmp = (have: number | null, want: unknown): RuleStatus => {
@@ -113,7 +150,7 @@ export function evaluateRule(rule: MatchRule, p: AssistanceProfile): RuleStatus 
       return cmp(num(p.employees), rule.value);
     case 'years_operating_min':
     case 'years_operating_max':
-      return cmp(num(yearsOperating(p)), rule.value);
+      return cmp(num(yearsOperating(p, today)), rule.value);
     case 'paid_up_capital_min':
       return cmp(num(p.paid_up_capital), rule.value);
     case 'annual_turnover_max':
@@ -131,11 +168,35 @@ export function evaluateRule(rule: MatchRule, p: AssistanceProfile): RuleStatus 
       if (want.length === 0) return 'agency';
       return have.some((h) => want.includes(h)) ? 'met' : 'not_met';
     }
+    case 'incorporated_on': {
+      // ISO dates compare correctly as text.
+      const have = p.incorporated_on;
+      const want = String(rule.value ?? '');
+      if (!have) return 'unknown';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(want)) return 'agency';
+      return (rule.op === 'gte' ? have >= want : rule.op === 'lte' ? have <= want : have === want) ? 'met' : 'not_met';
+    }
+    case 'target_market':
+      return anyOf((p.target_markets ?? []).map(norm), list(rule.value));
+    case 'interest':
+      return anyOf((p.interests ?? []).map(norm), list(rule.value));
+    case 'online_presence':
+      return anyOf((p.online_presence ?? []).map(norm), list(rule.value));
+    case 'selling_platform': {
+      const have = (p.selling_platforms ?? []).map(norm);
+      // "We do not sell online" answers the question even with no platform ticked.
+      if (have.length === 0 && p.sells_online === false) return 'not_met';
+      return anyOf(have, list(rule.value));
+    }
+    case 'chamber':
+      return anyOf((p.chambers ?? []).map(norm), list(rule.value));
     case 'community':
     case 'citizenship':
     case 'business_size':
     case 'halal':
-    case 'state': {
+    case 'state':
+    case 'state_of_incorporation':
+    case 'country_of_incorporation': {
       const have = declared(p[rule.field as keyof AssistanceProfile] as string | null | undefined);
       if (!have) return 'unknown';
       const want = list(rule.value);
@@ -150,6 +211,8 @@ export function evaluateRule(rule: MatchRule, p: AssistanceProfile): RuleStatus 
 const PROFILE_FIELD: Record<string, keyof AssistanceProfile> = {
   age_min: 'owner_age', age_max: 'owner_age', employees_min: 'employees', employees_max: 'employees', years_operating_min: 'years_operating', years_operating_max: 'years_operating', paid_up_capital_min: 'paid_up_capital', annual_turnover_max: 'annual_turnover', halal: 'halal',
   registration: 'registration', community: 'community', citizenship: 'citizenship', business_size: 'business_size', sector: 'sector', state: 'state',
+  incorporated_on: 'incorporated_on', state_of_incorporation: 'state_of_incorporation', country_of_incorporation: 'country_of_incorporation',
+  target_market: 'target_markets', interest: 'interests', online_presence: 'online_presence', selling_platform: 'selling_platforms', chamber: 'chambers',
 };
 const VOLUNTARY = new Set(['community', 'citizenship']);
 
@@ -157,12 +220,14 @@ function describe(rule: MatchRule, status: RuleStatus, p: AssistanceProfile, sou
   const key = PROFILE_FIELD[rule.field];
   const raw = key ? p[key] : null;
   const present = key !== undefined && raw !== null && raw !== undefined && String(raw).trim() !== '' && norm(raw) !== 'prefer_not';
+  // Lists are shown by the profile screen, not echoed back in an explanation.
+  const scalar = typeof raw === 'string' || typeof raw === 'number';
   return {
     field: rule.field,
     status,
     quote: rule.quote,
     used: key && present ? String(key) : null,
-    usedValue: key && present && !VOLUNTARY.has(rule.field) ? (raw as string | number) : null,
+    usedValue: key && present && scalar && !VOLUNTARY.has(rule.field) ? raw : null,
     reason: status === 'met' ? 'meets' : status === 'not_met' ? 'does_not_meet' : status === 'unknown' ? 'not_answered' : 'agency_only',
     sourceUrl,
   };

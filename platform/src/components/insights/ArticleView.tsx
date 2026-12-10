@@ -4,14 +4,16 @@ import ProgrammeCard from '@/components/gov/ProgrammeCard';
 import ArticleBody, { headings, placedImages } from '@/components/insights/ArticleBody';
 import Cover from '@/components/insights/Cover';
 import { Checklist, ReportForm, VideoEmbed } from '@/components/insights/Interactive';
+import ProviderConditions from '@/components/insights/ProviderConditions';
 import { ArticleBeacon, ShareBar } from '@/components/insights/ShareBar';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import { articlePath, coverUrl, fileUrl, siteOrigin, templateOf, todayMy } from '@/lib/insights';
 import { listPublicProducts } from '@/server/services/biz-products';
 import { getListing } from '@/server/services/directory';
-import { getGovProgramme, listGovProgrammes, listMyGovSaved } from '@/server/services/gov';
-import { getInsight, getInsightExtra, type Insight, type InsightExtra, type InsightMedia } from '@/server/services/news';
+import { getGovProgramme, getMatchProfile, listGovProgrammes, listMyGovSaved } from '@/server/services/gov';
+import { listMyMemberships } from '@/server/services/orgs';
+import { getInsight, getInsightExtra, newsConditions, type Insight, type InsightExtra, type InsightMedia } from '@/server/services/news';
 import { getOptionalUser } from '@/server/session';
 
 const KEY = /^[a-z0-9-]{3,100}$/;
@@ -40,6 +42,11 @@ export default async function ArticleView({ locale, found, preview = false }: { 
   const extraResult = await getInsightExtra(supabase, n.id);
   const x = extraResult.ok ? extraResult.data : NO_EXTRA;
   const today = todayMy();
+  const conditionsResult = await newsConditions(supabase, [n.id]);
+  const conditions = conditionsResult.ok ? (conditionsResult.data[n.id] ?? null) : null;
+  // The reader's own business answers, only to show that reader how they compare.
+  const myBusiness = conditions && user ? (await listMyMemberships(supabase, user.id)).find((m) => m.org.type === 'business') : null;
+  const myProfile = myBusiness ? await getMatchProfile(supabase, myBusiness.org.id) : null;
   const lastDay = x.event_ends_on ?? x.event_starts_on;
   const closed = Boolean(n.deadline_on && n.deadline_on < today);
   const over = Boolean(lastDay && lastDay < today);
@@ -152,6 +159,7 @@ export default async function ArticleView({ locale, found, preview = false }: { 
           ) : null}
         </section>
       ) : null}
+      {conditions ? <ProviderConditions locale={locale} conditions={conditions} sectors={n.sectors} states={n.states} facts={myProfile?.ok ? myProfile.data : null} /> : null}
       {kind === 'announcement' && n.publisher ? (
         <section className="ia-facts">
           {facts([

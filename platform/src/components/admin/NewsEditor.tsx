@@ -3,7 +3,9 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useFormStatus } from 'react-dom';
 import { saveNewsPostAction } from '@/app/[locale]/admin/news/actions';
+import ConditionBuilder from '@/components/admin/ConditionBuilder';
 import ImagePicker from '@/components/admin/ImagePicker';
+import type { ConditionSet } from '@/lib/conditions';
 import { FormMessage, useRestoringAction } from '@/components/ActionForm';
 import type { NewsCategory } from '@/server/services/news';
 
@@ -33,6 +35,8 @@ export interface EditorPost {
   consent_confirmed?: boolean;
   cover_path?: string;
   programme_ids?: string[];
+  conditions?: ConditionSet | null;
+  notify_matches?: boolean;
   cover_alt?: string;
   cover_caption?: string;
   cover_credit?: string;
@@ -185,6 +189,11 @@ export default function NewsEditor({ post, categories, states, sectorLabels, pro
           ))}
         </div>
       </fieldset>
+      <ConditionBuilder initial={post.conditions ?? null} />
+      <label className="radio">
+        <input type="checkbox" name="notify_matches" value="1" defaultChecked={post.notify_matches} />
+        {hub('notifyMatches')}
+      </label>
       <fieldset>
         <legend>{hub('story')}</legend>
         <div className="field">

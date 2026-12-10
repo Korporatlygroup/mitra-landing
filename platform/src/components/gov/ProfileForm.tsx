@@ -3,7 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { saveGovProfileAction } from '@/app/[locale]/business-help/actions';
 import { FormMessage, SubmitButton, useRestoringAction } from '@/components/ActionForm';
-import { HALAL, INDUSTRIES } from '@/lib/gov-ui';
+import { CHAMBERS, HALAL, INDUSTRIES, ONLINE_PRESENCE, SELLING_PLATFORMS } from '@/lib/gov-ui';
+import { MY_STATES } from '@/lib/schemas';
 import { INTERESTS, MARKETS } from '@/lib/gov-relevance';
 import type { GovProfile } from '@/server/services/gov';
 
@@ -47,6 +48,24 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
       ))}
     </div>
   );
+  // A state is picked from the list so it compares reliably; an older typed value is kept until changed.
+  const stateSelect = (name: string, label: string, current: string | null | undefined) => {
+    const known = (MY_STATES as readonly string[]).find((s) => s.toLowerCase() === (current ?? '').trim().toLowerCase());
+    return (
+      <div className="field">
+        <label htmlFor={`gp-${name}`}>{label}</label>
+        <select id={`gp-${name}`} name={name} defaultValue={known ?? current ?? ''}>
+          <option value="">{t('f.unsure')}</option>
+          {current && !known ? <option value={current}>{current}</option> : null}
+          {MY_STATES.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </select>
+      </div>
+    );
+  };
   // A visitor who came from "I need a grant" starts with that interest ticked.
   // Profiles saved before interests existed hold only "kind of help": show those ticked, so saving again does not erase them.
   const fromNeed: Record<string, string> = { grant: 'grants', financing: 'financing', training: 'training', growth: 'expansion' };
@@ -77,10 +96,7 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
           <input id="gp-years" name="years_operating" type="number" inputMode="numeric" min={0} max={200} defaultValue={v.years_operating ?? ''} />
         </div>
         {sel('registration', t('f.registration'), ['registered', 'licensed', 'none'], v.registration)}
-        <div className="field">
-          <label htmlFor="gp-state">{t('f.state')}</label>
-          <input id="gp-state" name="state" type="text" maxLength={60} defaultValue={v.state ?? ''} autoComplete="off" />
-        </div>
+        {stateSelect('state', t('f.state'), v.state)}
       </fieldset>
       <details>
         <summary style={{ fontWeight: 700, cursor: 'pointer', minHeight: 32 }}>{t('biz.more')}</summary>
@@ -97,10 +113,7 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
           <label htmlFor="gp-incorporated_on">{t('biz.incorporatedOn')}</label>
           <input id="gp-incorporated_on" name="incorporated_on" type="date" defaultValue={v.incorporated_on ?? ''} />
         </div>
-        <div className="field">
-          <label htmlFor="gp-state_of_incorporation">{t('biz.stateInc')}</label>
-          <input id="gp-state_of_incorporation" name="state_of_incorporation" type="text" maxLength={40} defaultValue={v.state_of_incorporation ?? ''} autoComplete="off" />
-        </div>
+        {stateSelect('state_of_incorporation', t('biz.stateInc'), v.state_of_incorporation)}
         <div className="field">
           <label htmlFor="gp-country_of_incorporation">{t('biz.countryInc')}</label>
           <select id="gp-country_of_incorporation" name="country_of_incorporation" defaultValue={v.country_of_incorporation ?? ''}>
@@ -121,6 +134,18 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
           <label htmlFor="gp-memberships">{t('biz.memberships')}</label>
           <input id="gp-memberships" name="memberships_note" type="text" maxLength={200} defaultValue={v.memberships_note ?? ''} />
         </div>
+        <fieldset>
+          <legend>{t('cond.field.online_presence')}</legend>
+          {checks('online_presence', ONLINE_PRESENCE, v.online_presence, (o) => t(`cond.opt.online_presence.${o}`))}
+        </fieldset>
+        <fieldset>
+          <legend>{t('cond.field.selling_platform')}</legend>
+          {checks('selling_platforms', SELLING_PLATFORMS, v.selling_platforms, (o) => t(`cond.opt.selling_platform.${o}`))}
+        </fieldset>
+        <fieldset>
+          <legend>{t('cond.field.chamber')}</legend>
+          {checks('chambers', CHAMBERS, v.chambers, (o) => t(`cond.opt.chamber.${o}`))}
+        </fieldset>
         {sel('halal', t('biz.halal'), [...HALAL], v.halal, 'biz.halalStatus')}
         {num('paid_up_capital', t('biz.paidUp'), v.paid_up_capital, 2000000000)}
         {num('annual_turnover', t('biz.turnover'), v.annual_turnover, 2000000000)}

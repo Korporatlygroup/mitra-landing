@@ -466,7 +466,9 @@
       "reportDetail": "Details (optional)",
       "reportSend": "Send report",
       "reportDone": "Thank you. An editor will check it.",
-      "signInToReport": "Sign in to rate this or report a mistake"
+      "signInToReport": "Sign in to rate this or report a mistake",
+      "rConditions": "Fits the stated conditions we can compare",
+      "rCheck": "Add details to compare"
     },
     "hubAdmin": {
       "bodyHint": "Leave a blank line between paragraphs. Start a line with \"## \" for a heading or \"- \" for a list item. Write in your own words and name the official source below.",
@@ -560,7 +562,8 @@
         "in_review": "Sent for review",
         "published": "Published",
         "archived": "Archived"
-      }
+      },
+      "notifyMatches": "Send an in-app notice to matching businesses when this is published (no email)"
     },
     "chipFinancing": "Business financing",
     "chipEquipment": "Equipment and machinery",
