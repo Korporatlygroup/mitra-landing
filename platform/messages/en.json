@@ -1607,6 +1607,7 @@
     "backToRequest": "Back to request",
     "noQuoteHint": "When businesses send a quotation it appears here, side by side.",
     "quoteStatus": {
+      "revision_requested": "Changes requested",
       "sent": "Sent",
       "accepted": "Accepted",
       "declined": "Declined",

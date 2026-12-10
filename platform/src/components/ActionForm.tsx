@@ -44,18 +44,20 @@ export function FormMessage({ state }: { state: FormState }) {
  * useActionState that also puts back what the person typed after a failed submit (React 19 resets uncontrolled fields after every
  * action). Reads the submitted FormData itself, so the server action needs no `values`. Password and file fields are never restored.
  */
-export function useRestoringAction(action: (prev: FormState, formData: FormData) => Promise<FormState>) {
+export function useRestoringAction(action: (prev: FormState, formData: FormData) => Promise<FormState>, restore = true) {
   const ref = useRef<HTMLFormElement>(null);
   const sent = useRef<FormData | null>(null);
-  const [state, formAction] = useActionState(async (prev: FormState, fd: FormData) => {
+  const remember = async (prev: FormState, fd: FormData) => {
     sent.current = fd;
     return action(prev, fd);
-  }, idle);
+  };
+  // Without `restore` the server action is passed through untouched, so the form still posts before the page has hydrated.
+  const [state, formAction] = useActionState(restore ? remember : action, idle);
 
   useEffect(() => {
     const form = ref.current;
     const fd = sent.current;
-    if (!form || !fd || state.status !== 'error') return;
+    if (!restore || !form || !fd || state.status !== 'error') return;
     for (const el of Array.from(form.elements)) {
       if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) || !el.name) continue;
       if (el instanceof HTMLInputElement && ['hidden', 'password', 'file', 'submit', 'button'].includes(el.type)) continue;
@@ -66,7 +68,7 @@ export function useRestoringAction(action: (prev: FormState, formData: FormData)
         if (typeof v === 'string') el.value = v;
       }
     }
-  }, [state]);
+  }, [state, restore]);
 
   return [state, formAction, ref] as const;
 }
@@ -79,12 +81,13 @@ interface Props {
   className?: string;
   /** Optional second submit button (e.g. "Save and finish later"), sent as intent=<value>. */
   secondary?: { label: string; value: string };
+  /** Put back everything typed (not secrets or files) after a failed submit, without the action returning it. */
+  restore?: boolean;
 }
 
 /** Generic form wrapper: pending state, announced result, and restoring non-secret values React resets after an action. */
-export default function ActionForm({ action, submitLabel, children, variant = 'primary', className, secondary }: Props) {
-  const [state, formAction] = useActionState(action, idle);
-  const ref = useRef<HTMLFormElement>(null);
+export default function ActionForm({ action, submitLabel, children, variant = 'primary', className, secondary, restore = false }: Props) {
+  const [state, formAction, ref] = useRestoringAction(action, restore);
 
   useEffect(() => {
     const form = ref.current;
@@ -104,7 +107,7 @@ export default function ActionForm({ action, submitLabel, children, variant = 'p
         el.value = value;
       }
     }
-  }, [state]);
+  }, [state, ref]);
 
   return (
     <form ref={ref} action={formAction} className={className ?? 'form'}>
