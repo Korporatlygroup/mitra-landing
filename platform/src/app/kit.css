@@ -337,20 +337,18 @@ dt { overflow-wrap: normal; word-break: normal; }
 .pub-top { background: #fffcf6; backdrop-filter: none; }
 .ws-top { background: #fff; backdrop-filter: none; }
 
-/* Public header on phones: two rows. Row 1: logo (its own column, never overlapped), language, Sign in. Row 2: the nav strip and the main call-to-action. */
+/* Public header on phones: logo, language and Sign in first; below them the links and the call-to-action wrap so that none is out of sight. */
 @media (max-width: 720px) {
-  .pub-top .pub-wrap { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto auto; gap: 4px 6px; align-items: center; padding-top: 6px; padding-bottom: 6px; }
-  .pub-top .logo { width: auto; grid-column: 1; grid-row: 1; min-height: 40px; }
-  .pub-top .pub-actions { display: contents; }
-  .pub-top .pub-actions > :first-child { grid-row: 1; grid-column: 3; justify-self: end; }
-  .pub-top .pub-actions > .btn-secondary { grid-row: 1; grid-column: 4; white-space: nowrap; }
-  .pub-top .pub-actions > .btn-dark { grid-row: 2; grid-column: 3 / 5; justify-self: end; max-width: 11rem; white-space: normal; text-align: center; line-height: 1.2; height: auto; min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
-  .pub-top .pub-actions > :not(:first-child):not(.btn-secondary):not(.btn-dark) { grid-row: 1; grid-column: 4; }
-  .pub-top .pub-nav { grid-row: 2; grid-column: 1 / 3; flex: none; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
-  .pub-top .pub-nav::-webkit-scrollbar { display: none; }
-  .pub-top .nl { min-height: 40px; padding: 0 12px; white-space: nowrap; }
-  /* The strip scrolls; the business insights link comes first so it is never out of sight. */
-  .pub-top .pub-nav .nl[href$='/news'] { order: -1; }
+  /* Several rows tall here, so it scrolls away instead of covering the page. */
+  header.pub-top { position: relative; }
+  .pub-top .pub-wrap { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding-top: 6px; padding-bottom: 6px; }
+  .pub-top .logo { width: auto; margin-right: auto; min-height: 40px; }
+  .pub-top .pub-actions, .pub-top .pub-nav { display: contents; }
+  .pub-top .pub-actions > .btn-secondary { white-space: nowrap; }
+  /* A full-width break: what is ordered after it starts on the next line. */
+  .pub-top .pub-wrap::after { content: ''; order: 1; width: 100%; }
+  .pub-top .nl { order: 2; min-height: 36px; padding: 0 10px; font-size: 0.875rem; white-space: nowrap; }
+  .pub-top .pub-actions > .btn-dark { order: 3; margin-left: auto; white-space: normal; text-align: center; line-height: 1.2; height: auto; min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
 }
 @media (max-width: 400px) {
   .pub-top .pub-wrap { padding-left: 12px; padding-right: 12px; }
@@ -509,7 +507,6 @@ input[type='file']::file-selector-button:hover { border-color: var(--brand); col
 .ga-hero :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .ga-needs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
 @media (min-width: 700px) { .ga-needs { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-@media (max-width: 479px) { .ga-needs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ga-need { flex-direction: row; justify-content: flex-start; min-height: 52px; text-align: left; font-size: 0.8125rem; } .ga-need svg { flex: none; } }
 /* Deadlines and the folded help sit above the cards, which then use the full width. */
 .ga-stack { display: flex; flex-direction: column; gap: 16px; }
 .ga-aside { order: -1; display: flex; flex-direction: column; gap: 10px; }
@@ -517,6 +514,9 @@ input[type='file']::file-selector-button:hover { border-color: var(--brand); col
 .ga-need svg { color: var(--brand); }
 .ga-need:hover { border-color: var(--brand); color: var(--brand); }
 .ga-need[aria-current] { border: 2px solid var(--brand); background: var(--brand-tint); color: var(--brand); }
+@media (max-width: 479px) { .ga-needs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ga-need { flex-direction: row; justify-content: flex-start; min-height: 52px; text-align: left; font-size: 0.8125rem; } .ga-need svg { flex: none; } }
+/* The three view tabs wrap on phones instead of sliding out of sight (Malay and Tamil labels are long). */
+@media (max-width: 479px) { .ga-needs ~ .tabs-x { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; } .ga-needs ~ .tabs-x .tab-x { padding: 10px 10px; } }
 .ga-search .opps-more { flex-basis: 100%; }
 .ga-dates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 10px; }
 .ga-dates li { display: flex; flex-direction: column; border-left: 3px solid var(--gold); padding-left: 10px; font-size: 0.875rem; }
