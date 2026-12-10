@@ -5,6 +5,7 @@ import StatusBadge from '@/components/shared/StatusBadge';
 import DealsTabs from '@/components/deals/DealsTabs';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
+import { formatAmount } from '@/lib/money';
 import { listOrders } from '@/server/services/deals';
 import { requireSession } from '@/server/session';
 
@@ -31,7 +32,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
             <li key={o.id} className="card">
               <Link href={`/orders/${o.id}`}><strong>{o.reference}</strong></Link>
               <span className="mut">{o.scope_text}</span>
-              <span>{o.currency} {o.total}</span>
+              <span>{o.currency} {formatAmount(o.total)}</span>
               <StatusBadge label={d(`os_${o.status}`)} tone={o.status === 'completed' ? 'green' : o.status === 'disputed' ? 'red' : o.status === 'cancelled' ? 'neutral' : 'gold'} />
               <time className="mut" dateTime={o.created_at}>{fmt.dateTime(new Date(o.created_at), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' })}</time>
             </li>

@@ -58,7 +58,10 @@ describe('notification email content', () => {
   });
   it('never builds a path from a malformed id', () => {
     expect(linkPath(row({ entity_type: 'enquiry', entity_id: '../../admin?x=1' }))).toBe('/notifications');
-    expect(linkPath(row({ entity_type: 'quotation' }))).toBe('/notifications');
+    expect(linkPath(row({ entity_type: 'quotation', entity_id: 'x/../y' }))).toBe('/notifications');
+  });
+  it('opens a quotation notification through the quotation link page', () => {
+    expect(linkPath(row())).toBe('/enquiries/quotation/22222222-2222-4222-8222-222222222222');
   });
   it('refuses an address with control characters or several recipients', () => {
     expect(() => buildNotificationEmail(row({ email: 'a@example.test\r\nbcc:x@y.test' }), 'https://x.test')).toThrow();

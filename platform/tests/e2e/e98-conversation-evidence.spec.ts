@@ -105,6 +105,7 @@ test('Buyer and seller hold a real conversation and a quotation', async ({ page,
   await page.getByRole('button', { name: t('p4.saveDraft') }).click();
   await expect(page.locator('body')).toContainText('MYR 240.00');
   await page.getByRole('button', { name: t('p4.sendQuote') }).click();
+  await expect(page.locator('main .qcard')).toHaveCount(1); // sent, not just calculated on screen
   await shot(page, 'seller', '09-seller-sent-quotation');
 
   // --- buyer reviews and accepts ---

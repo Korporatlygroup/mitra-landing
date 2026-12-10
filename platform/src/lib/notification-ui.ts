@@ -53,6 +53,7 @@ export function notificationTarget(n: NotificationRow): string | null {
     return n.kind === 'request.invited' && n.org_id ? `/orgs/${n.org_id}/business/requests/${n.entity_id}` : `/requests/${n.entity_id}`;
   }
   if (n.entity_type === 'order' && n.entity_id) return `/orders/${n.entity_id}`;
+  if (n.entity_type === 'quotation' && n.entity_id) return `/enquiries/quotation/${n.entity_id}`;
   if (n.entity_type === 'enquiry' && n.entity_id) return `/enquiries/${n.entity_id}`;
   if (n.entity_type === 'sourcing_rfq' && n.entity_id && n.org_id) return `/sourcing/${n.entity_id}?partner=${n.org_id}`;
   return null;
