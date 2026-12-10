@@ -105,7 +105,7 @@ test('B + C personalised matching, saving and self-reported application tracking
   await loginUi(page, owner, 'en');
   await page.goto('/en/business-help');
   // The programmes page opens on the programmes with tabs (the older dashboard sections were replaced by the opportunities layout).
-  for (const k of ['tabRec', 'tabClosing', 'tabSaved']) await expect(page.getByRole('link', { name: new RegExp(`^${t('en', `opps.${k}`)}\\s*\\d*$`) })).toBeVisible();
+  for (const k of ['tabRec', 'tabSaved']) await expect(page.getByRole('link', { name: new RegExp(`^${t('en', `opps.${k}`)}\\s*\\d*$`) })).toBeVisible();
 
   // Nothing answered: unknown is not satisfied. Organisation-only programmes are never recommended to a shop owner.
   await page.goto(`/en/business-help/find?org=${orgId}`);

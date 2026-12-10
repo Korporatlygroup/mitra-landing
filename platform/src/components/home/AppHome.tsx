@@ -8,7 +8,7 @@ import EmptyState from '@/components/shared/EmptyState';
 import SectionHeader from '@/components/shared/SectionHeader';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { displayStatus } from '@/lib/gov-status';
+import { publicStatus } from '@/lib/gov-status';
 import { formatRm } from '@/lib/gov-ui';
 import { initialsOf } from '@/components/ui/Tag';
 import { getOwnerListing, listSellerRequests, searchListings } from '@/server/services/directory';
@@ -212,7 +212,7 @@ export default async function AppHome({ locale }: { locale: string }) {
           ) : (
             <div className="xgrid">
               {programmes.map((p) => {
-                const st = displayStatus({ publication_state: 'published', verification_status: p.verification_status, application_status: p.application_status, closes_on: p.closes_on, is_stale: p.is_stale });
+                const st = publicStatus({ publication_state: 'published', verification_status: p.verification_status, application_status: p.application_status, closes_on: p.closes_on, is_stale: p.is_stale });
                 return (
                   <OpportunityCard
                     key={p.id}
@@ -220,7 +220,7 @@ export default async function AppHome({ locale }: { locale: string }) {
                     name={p.name}
                     agency={p.agency_name}
                     type={p.funding_type ? t(`gov.type.${p.funding_type}`) : t('apphome.typeOther')}
-                    status={t(`gov.dstatus.${st}`)}
+                    status={t(`gov.pstatus.${st}`)}
                     amount={p.amount_max ? (p.amount_min && p.amount_min !== p.amount_max ? `${formatRm(p.amount_min)} – ${formatRm(p.amount_max)}` : money(null, p.amount_max)) : t('apphome.amountNone')}
                     deadline={p.closes_on ? date(`${p.closes_on}T00:00:00Z`) : null}
                     detailsLabel={t('apphome.viewDetails')}
