@@ -46,11 +46,10 @@ Matches: 8 (0 stated open). Alternatives: 2.
 
 ## Manufacturer, machinery, RM200,000
 
-Matches: 8 (0 stated open). Alternatives: 4.
+Matches: 7 (0 stated open). Alternatives: 4.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
-| Services Biz Financing (SBF) | bank_financing | unknown | repayable | potential match | purpose, industry, amount fits | https://www.growyourbusiness.com.my/financing/services-biz-financing |
 | BNM SME Automation and Digitalisation Facility (ADF) | bank_financing | unknown | repayable | potential match | purpose, general, amount fits | https://www.bnm.gov.my/funds4sme/adf |
 | Soft Financing Scheme for Automation & Modernisation (SFSAM) | bank_financing | unknown | repayable | potential match | purpose, general, amount fits | https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-automation-and-modernisation |
 | Soft Financing Scheme for Digital & Technology (SFDT) | bank_financing | unknown | repayable | potential match | purpose, general, amount fits | https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-digital-technology |

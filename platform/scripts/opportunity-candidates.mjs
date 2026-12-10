@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const FUNDING = { grant: 'grant', subsidy: 'subsidy', government_financing: 'financing', bank_financing: 'financing', training: 'training' };
 const SECTOR = [
+  [/related services/i, 'other'],
   [/agri|agro|dairy|poultry|horticult|farm/i, 'agriculture'], [/food/i, 'food-beverage'], [/manufactur|packaging|^machinery$/i, 'manufacturing'],
   [/touris|hospitality|event/i, 'events-hospitality'], [/logistic|transport/i, 'transport-logistics'], [/digital|technology|ict/i, 'tech-digital'], [/retail/i, 'retail-shop'],
 ];

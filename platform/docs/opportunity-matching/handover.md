@@ -24,3 +24,6 @@ See `../opportunity-research/source-register.md`. Cadence proposed: weekly disco
 
 ## Remaining dependencies
 Second administrator; named catalogue owner; SME Corp, SME Bank, EXIM and chamber sources checked by hand; fluent language review; external UAT participants; escrow partner.
+
+## Acceptance evidence
+`docs/acceptance/` holds the report (PDF, DOCX), traceability matrix and test workbook. Both branches were tested together on a local integration branch `test/matching-quotation-integration`: unit and integration 1,240 passed, database 2,526 passed, browser 475 (472 on the full run, the other 3 on rerun).
