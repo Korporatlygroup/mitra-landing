@@ -66,9 +66,10 @@ inflated; draft and archived uploads stay reachable by address).
 6. Submit the sitemap to search consoles when management wants the site indexed. Indexing does not promise ranking or
    traffic.
 
-Note on the root `wrangler.jsonc`: it fixes the "Workers Builds: mitra-landing" check on branches (there was no
-Wrangler configuration for `wrangler versions upload`). It also becomes the configuration used when the public website
-is next deployed, serving the built `dist/` folder.
+**Open: the Cloudflare check "Workers Builds: mitra-landing" still fails.** The root `wrangler.jsonc` fixes two causes
+reproduced locally (branches run `wrangler versions upload`, which had no configuration and no built `dist/`). The check
+fails regardless; read the build log in the Cloudflare dashboard (link on the check) before releasing the public website.
+The file is also used by the next website deployment: it runs `npm run build` and serves `dist/`.
 
 **Rollback:** redeploy the previous Worker version and the previous website build. The new columns and tables can stay.
 The old Worker does not show the new categories well: before rolling back, move published articles in new categories to
