@@ -16,7 +16,9 @@
         "stale": "Published programmes not rechecked in time",
         "pages": "Page changes waiting for a person",
         "proposals": "Proposed changes waiting for a decision",
-        "open": "Open"
+        "open": "Open",
+        "expired": "Published programmes past their closing date",
+        "closing": "Published programmes closing within 30 days"
       },
       "edit": "Edit",
       "archiveHelp": "Archiving removes the programme from public view and cannot be undone. A reason is required.",
@@ -301,7 +303,8 @@
         "recheck": "Request a check now",
         "recheckQueued": "A check has been queued. The next monitoring run will fetch it.",
         "recheckNone": "No new check was queued (one was already requested in the last 10 minutes)."
-      }
+      },
+      "closesOn": "Closes on"
     }
   }
 }

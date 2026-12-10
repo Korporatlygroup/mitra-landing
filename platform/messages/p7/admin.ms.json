@@ -16,7 +16,9 @@
         "stale": "Program diterbitkan yang tidak disemak semula tepat pada masanya",
         "pages": "Perubahan halaman menunggu semakan",
         "proposals": "Cadangan perubahan menunggu keputusan",
-        "open": "Buka"
+        "open": "Buka",
+        "expired": "Program diterbitkan yang sudah melepasi tarikh tutup",
+        "closing": "Program diterbitkan yang ditutup dalam 30 hari"
       },
       "edit": "Sunting",
       "archiveHelp": "Pengarkiban mengeluarkan program daripada paparan awam dan tidak boleh dibatalkan. Sebab diperlukan.",
@@ -301,7 +303,8 @@
         "recheck": "Minta semakan sekarang",
         "recheckQueued": "Semakan telah dimasukkan ke dalam baris gilir. Larian pemantauan seterusnya akan mengambilnya.",
         "recheckNone": "Tiada semakan baharu dimasukkan (satu telah diminta dalam 10 minit lepas)."
-      }
+      },
+      "closesOn": "Ditutup pada"
     }
   }
 }
