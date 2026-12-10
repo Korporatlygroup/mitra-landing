@@ -9,6 +9,7 @@ import { freshContext, loginUi } from './support/ui';
 // notification, checks that the figures add up, sends a message with several lines and accepts.
 const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 let demo: DemoData;
+const shot = (p: import('@playwright/test').Page, name: string) => p.screenshot({ path: `docs/qa-evidence-quotation/${test.info().project.name}-${name}.png`, fullPage: true });
 test.beforeAll(async () => { test.setTimeout(900_000); demo = await seedDemo(); });
 
 test('E106 enquiry, quotation with full totals, notification link, multi-line message and acceptance', async ({ page, browser }) => {
@@ -67,6 +68,7 @@ test('E106 enquiry, quotation with full totals, notification link, multi-line me
   await expect(sp.getByRole('dialog')).toContainText(dl('unsavedChanges'));
   await sp.getByRole('button', { name: msg('en', 'p4.saveDraft') }).click();
   await expect(send).toBeEnabled();
+  await shot(sp, '01-seller-quotation-draft');
   await send.click();
   await expect(sp.locator('main .qcard')).toHaveCount(1);
 
@@ -79,6 +81,8 @@ test('E106 enquiry, quotation with full totals, notification link, multi-line me
   for (const text of [dl('quoteSubtotal'), 'MYR 250.00', dl('quoteDeliveryFee'), 'MYR 20.00', dl('quoteTax'), 'MYR 16.20', 'SST added to goods', 'MYR 286.20']) {
     await expect(card).toContainText(text);
   }
+
+  await shot(page, '02-buyer-reviews-quotation');
 
   // a message with several lines
   await page.locator('#reply-body').fill('Thank you.\nPlease deliver in the morning.');
@@ -93,5 +97,6 @@ test('E106 enquiry, quotation with full totals, notification link, multi-line me
   expect((await sql<{ status: string }>('select status from public.enquiries where id=$1', [enquiryId]))[0]!.status).toBe('awaiting_seller');
   await page.goto(`/en/orders/${order.id}`);
   for (const text of ['MYR 250.00', 'MYR 20.00', 'MYR 16.20', 'MYR 286.20']) await expect(page.locator('main')).toContainText(text);
+  await shot(page, '03-agreed-order');
   await sctx.close();
 });

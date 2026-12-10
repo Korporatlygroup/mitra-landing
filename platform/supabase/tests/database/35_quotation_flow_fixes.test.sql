@@ -25,7 +25,7 @@ begin
   insert into auth.users (id, aud, role, email, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
   values (v_user, 'authenticated', 'authenticated', p_user || '@example.test', now(), '{}'::jsonb,
     '{"consents":{"terms":"2026-07","privacy":"2026-07"}}'::jsonb, now(), now());
-  insert into public.organisations (type, name, created_by) values (p_type, p_org, v_user) returning id into v_org;
+  insert into public.organisations (type, name, created_by) values (p_type, p_org || ' test business', v_user) returning id into v_org;
   insert into public.memberships (org_id, user_id, role) values (v_org, v_user, 'owner');
   perform tt.reg(p_user, v_user);
   perform tt.reg(p_org, v_org);
