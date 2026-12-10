@@ -60,6 +60,10 @@ export default async function NewsPage({
   const pages = Math.max(1, Math.ceil(data.total / NEWS_PAGE));
   const [deadlines, prefs] = await Promise.all([newsDeadlines(supabase, 5), user ? getNewsPrefs(supabase) : Promise.resolve(null)]);
   const matches = (n: NewsItem) => Boolean((sector && n.sectors.includes(sector)) || (state && n.states.includes(state)));
+  // Posts tagged with a topic the person chose to follow are labelled, and lead the "For you" view. (The four basic topics start
+  // switched on for everyone, so only the extra ones say anything about this person.)
+  const follows = (n: NewsItem) => Boolean(prefs?.ok && n.tags?.some((k) => prefs.data[k]));
+  if (topic === 'for-you') data.items = [...data.items].sort((a, b) => Number(follows(b)) - Number(follows(a)));
   const href = (tp: string, p = 1) => `/news?topic=${tp}${p > 1 ? `&page=${p}` : ''}`;
   const chips: { key: string; label: string }[] = [
     ...(personal ? [{ key: 'for-you', label: t('news2.chipFor') }] : [{ key: 'all', label: t('news2.chipAll') }]),
@@ -99,6 +103,7 @@ export default async function NewsPage({
                     <div className="meta">
                       <span className="chip-x brand">{t(`news2.${CAT_STYLE[n.category].label}`)}</span>
                       {matches(n) ? <span className="chip-x green">{t('news2.matches')}</span> : null}
+                      {follows(n) ? <span className="chip-x green">{t('news2.followed')}</span> : null}
                       <span>
                         {[n.publisher, fmt.dateTime(new Date(n.published_at), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' }), ...n.states.filter(Boolean)].filter(Boolean).join(' · ')}
                       </span>

@@ -54,6 +54,11 @@ test('a person subscribes, receives only followed topics once, and unsubscribes 
   await run();
   expect((await sql(`select count(*)::int n from public.news_digests where user_id = $1`, [user.id]))[0].n).toBe(1);
 
+  // On screen, the post on a followed topic is labelled.
+  await page.goto('/en/news');
+  await expect(page.locator('article', { hasText: followed }).getByText(msg('en', 'news2.followed'))).toBeVisible();
+  await expect(page.locator('article', { hasText: other }).getByText(msg('en', 'news2.followed'))).toHaveCount(0);
+
   // Opening the link changes nothing; pressing the button unsubscribes.
   const path = new URL(link).pathname + new URL(link).search;
   await page.goto(path);
