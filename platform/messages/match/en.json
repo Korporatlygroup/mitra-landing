@@ -56,10 +56,10 @@
     "no": "No"
    },
    "reason": {
-    "purpose": "Published for what you need: {values}",
+    "purpose": "Matches your funding need: {values}",
     "type": "Matches your interest: {values}",
-    "industry": "For your industry: {values}",
-    "state": "Covers your state: {values}",
+    "industry": "Relevant to your industry: {values}",
+    "state": "Available to businesses in your state: {values}",
     "market": "Matches a market you want: {values}",
     "general": "Not limited to one industry or state",
     "purpose_unstated": "The provider has not said this can be used for what you need",

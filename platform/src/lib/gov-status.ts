@@ -48,3 +48,20 @@ export function daysUntil(date: string | null | undefined, today: Date = new Dat
   const ms = Date.parse(date) - Date.parse(dayKey(today));
   return Number.isFinite(ms) && ms >= 0 ? Math.round(ms / 86_400_000) : null;
 }
+
+/**
+ * The five words the public sees. Everything INOK has not confirmed recently (stale, under review, no dates) is "check with
+ * the provider": it is never presented as an open opportunity. The detailed statuses stay in the admin screens.
+ */
+export type PublicStatus = 'open' | 'closing_soon' | 'upcoming' | 'check' | 'closed';
+export const PUBLIC_STATUSES: readonly PublicStatus[] = ['open', 'closing_soon', 'upcoming', 'check', 'closed'];
+export const CLOSING_SOON_DAYS = 30;
+
+export function publicStatus(p: StatusInput, today: Date = new Date()): PublicStatus {
+  const s = displayStatus(p, today);
+  if (s === 'closed' || s === 'archived') return 'closed';
+  if (s === 'upcoming') return 'upcoming';
+  if (s !== 'open') return 'check';
+  const days = daysUntil(p.closes_on, today);
+  return days !== null && days <= CLOSING_SOON_DAYS ? 'closing_soon' : 'open';
+}

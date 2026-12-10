@@ -44,7 +44,26 @@
       "matchTitle": "Cari bantuan yang sesuai dengan perniagaan anda",
       "matchText": "Jawab beberapa soalan dan lihat program yang mungkin sesuai, beserta sebabnya. Pilihan.",
       "matchCta": "Mula padanan",
-      "results": "{n} program"
+      "results": "{n} program",
+      "heroTitle": "Cari bantuan yang sesuai dengan perniagaan anda",
+      "heroText": "Jawab beberapa soalan pilihan tentang perniagaan anda dan lihat program yang mungkin berkaitan serta sebabnya.",
+      "heroReadyTitle": "Dipilih untuk perniagaan anda",
+      "heroSee": "Lihat cadangan ({n})",
+      "updateInterests": "Kemas kini minat saya",
+      "needsTitle": "Apakah keperluan perniagaan anda?",
+      "need": {
+        "equipment": "Peralatan dan jentera",
+        "grants": "Geran",
+        "financing": "Pembiayaan perniagaan",
+        "working_capital": "Modal kerja",
+        "expansion": "Pengembangan perniagaan",
+        "renovation": "Pengubahsuaian",
+        "digitalisation": "Pendigitalan",
+        "training": "Latihan",
+        "export": "Peluang eksport"
+      },
+      "deadlines": "Tarikh tutup permohonan akan datang",
+      "deadlinesNone": "Tiada tarikh tutup diterbitkan buat masa ini."
     },
     "dstatus": {
       "open": "Dibuka",
@@ -151,7 +170,9 @@
       "opensLabel": "Dibuka",
       "closesLabel": "Ditutup",
       "sourceTitle": "Sumber maklumat ini",
-      "notVerifiedYet": "Belum disahkan oleh INOK."
+      "notVerifiedYet": "Belum disahkan oleh INOK.",
+      "reminder": "Tetapkan peringatan",
+      "stale": "Semak dengan penyedia sebelum merancang: kami belum mengesahkan maklumat ini baru-baru ini."
     },
     "saved": {
       "status": {
@@ -174,6 +195,16 @@
     },
     "notif": {
       "recheck": "Program yang anda simpan perlu disemak semula. Statusnya tidak dapat disahkan baru-baru ini."
+    },
+    "pstatus": {
+      "open": "Permohonan dibuka",
+      "closing_soon": "Akan ditutup tidak lama lagi",
+      "upcoming": "Akan dibuka tidak lama lagi",
+      "check": "Semak dengan penyedia",
+      "closed": "Permohonan ditutup"
+    },
+    "card": {
+      "contactProvider": "Jumlah: hubungi penyedia"
     }
   },
   "errors": {

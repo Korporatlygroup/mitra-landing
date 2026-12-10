@@ -1,16 +1,16 @@
 import { getTranslations } from 'next-intl/server';
-import { DISPLAY_STATUS_TONE, displayStatus, type StatusInput } from '@/lib/gov-status';
+import { publicStatus, type PublicStatus, type StatusInput } from '@/lib/gov-status';
 
-const CLASS: Record<string, string> = { green: 'chip chip-good', gold: 'chip chip-warn', coral: 'chip chip-bad', blue: 'chip', gray: 'chip' };
+const CLASS: Record<PublicStatus, string> = { open: 'chip chip-good', closing_soon: 'chip chip-warn', upcoming: 'chip', check: 'chip', closed: 'chip' };
 
 /** The status shown to the public. The words carry the meaning; the colour only reinforces it. */
-export default async function StatusBadge({ locale, input, label = true }: { locale: string; input: StatusInput; label?: boolean }) {
+export default async function StatusBadge({ locale, input }: { locale: string; input: StatusInput }) {
   const t = await getTranslations({ locale, namespace: 'gov' });
-  const s = displayStatus(input);
+  const s = publicStatus(input);
   return (
-    <span className={CLASS[DISPLAY_STATUS_TONE[s]]} data-status={s}>
-      {label ? `${t('card.status')}: ` : ''}
-      {t(`dstatus.${s}`)}
+    <span className={CLASS[s]} data-status={s}>
+      <span className="p5b-sr">{t('card.status')}: </span>
+      {t(`pstatus.${s}`)}
     </span>
   );
 }

@@ -38,3 +38,8 @@
 | Insights media: cover crop, pictures with captions, PDF documents, YouTube | editor, ImagePicker | 000245 | Editors add media without a developer | E110, pgTAP 39 | browser run | Done | PDF upload needs the virus scanner in production |
 | Insights layouts by type: funding, event, guide, announcement, featured business, news | ArticleView | 000245 | Each type shows its own facts | E110 | screens | Done |  |
 | Insights reader actions: save, follow, reminder, calendar file, checklist, Useful / Not relevant, report | news actions | 000245 | Every button works | E110, pgTAP 39 | browser run | Done | Reminders are notices inside INOK, not email or phone alerts |
+| Phase 1: provider conditions with AND/OR, numbers and dates | ConditionBuilder, lib/conditions.ts | 000246 | Editor records conditions without a developer | unit, pgTAP 40, E111 | database and browser tests | Done | Not released |
+| Phase 1: profile answers used by conditions | business profile form | 000246 | No duplicate questions; changes affect results | E111 | browser run | Done |  |
+| Phase 1: matching preview and recipient selection | admin news | 000246 | Counts only; nothing sent outside INOK | E111, pgTAP 40 | browser run | Done | Email or WhatsApp awaits a management decision |
+| Phase 1: 8 prepared opportunity posts | docs/phase1-opportunity-posts.md | none | Real provider terms, not published | E111 | document | Partly | Publication needs an editor and a re-check of each source |
+| Assistance redesign: discovery panel, need filters, cards, plain statuses, programme page | business-help pages | none | Find, understand and act | E112, E80, E81, E107 | screens, before and after | Done | No agency logos; no permission held |

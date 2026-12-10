@@ -56,10 +56,10 @@
     "no": "Tidak"
    },
    "reason": {
-    "purpose": "Diterbitkan untuk keperluan anda: {values}",
+    "purpose": "Sepadan dengan keperluan pembiayaan anda: {values}",
     "type": "Sepadan dengan minat anda: {values}",
-    "industry": "Untuk industri anda: {values}",
-    "state": "Meliputi negeri anda: {values}",
+    "industry": "Berkaitan dengan industri anda: {values}",
+    "state": "Tersedia untuk perniagaan di negeri anda: {values}",
     "market": "Sepadan dengan pasaran yang anda mahu: {values}",
     "general": "Tidak terhad kepada satu industri atau negeri",
     "purpose_unstated": "Penyedia tidak menyatakan ia boleh digunakan untuk keperluan anda",

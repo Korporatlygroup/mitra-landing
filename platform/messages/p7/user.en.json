@@ -44,7 +44,26 @@
       "matchTitle": "Find assistance that suits your business",
       "matchText": "Answer a few questions and see programmes that may fit, with the reasons. Optional.",
       "matchCta": "Start matching",
-      "results": "{n} programmes"
+      "results": "{n} programmes",
+      "heroTitle": "Find assistance that fits your business",
+      "heroText": "Answer a few optional questions about your business and see which programmes may be relevant, and why.",
+      "heroReadyTitle": "Picked for your business",
+      "heroSee": "See recommendations ({n})",
+      "updateInterests": "Update my interests",
+      "needsTitle": "What does your business need?",
+      "need": {
+        "equipment": "Equipment and machinery",
+        "grants": "Grants",
+        "financing": "Business financing",
+        "working_capital": "Working capital",
+        "expansion": "Business expansion",
+        "renovation": "Renovation",
+        "digitalisation": "Digitalisation",
+        "training": "Training",
+        "export": "Export opportunities"
+      },
+      "deadlines": "Upcoming application deadlines",
+      "deadlinesNone": "No published closing dates at the moment."
     },
     "dstatus": {
       "open": "Open",
@@ -151,7 +170,9 @@
       "opensLabel": "Opens",
       "closesLabel": "Closes",
       "sourceTitle": "Where this comes from",
-      "notVerifiedYet": "Not confirmed by INOK yet."
+      "notVerifiedYet": "Not confirmed by INOK yet.",
+      "reminder": "Set a reminder",
+      "stale": "Check with the provider before you plan: we have not confirmed this information recently."
     },
     "saved": {
       "status": {
@@ -174,6 +195,16 @@
     },
     "notif": {
       "recheck": "A programme you saved needs rechecking. Its current status could not be confirmed recently."
+    },
+    "pstatus": {
+      "open": "Applications open",
+      "closing_soon": "Closing soon",
+      "upcoming": "Opening soon",
+      "check": "Check with provider",
+      "closed": "Applications closed"
+    },
+    "card": {
+      "contactProvider": "Amount: contact the provider"
     }
   },
   "errors": {

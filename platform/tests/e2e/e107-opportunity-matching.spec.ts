@@ -75,7 +75,7 @@ test('E107 an owner states a need and sees what answers it, with reasons, and th
   await expect(group(page, 'matches')).toContainText(`Equipment Grant ${tag}`);
   await expect(card(page, 'equip').locator('[data-reason="purpose"]')).toContainText(t('biz.interest.equipment'));
   await expect(card(page, 'equip').locator('[data-reason="amount_fits"]')).toBeVisible();
-  await expect(card(page, 'equip')).toContainText(t('biz.notRepayable'));
+  await expect(card(page, 'equip')).not.toContainText(t('biz.repayable'));
   // Training and a loan published for another purpose are never offered as equipment funding.
   await expect(group(page, 'matches')).not.toContainText(`Farm Marketing Training ${tag}`);
   await expect(card(page, 'loan')).toHaveCount(0);

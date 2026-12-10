@@ -66,7 +66,7 @@ const card = (page: import('@playwright/test').Page, s: string) => page.locator(
 test('E80 anonymous: browse, see published facts and evidence dates, no account needed; nothing claims approval', async ({ page }) => {
   await page.goto('/en/business-help');
   await expect(page.getByRole('heading', { level: 1, name: t('en', 'opps.title') })).toBeVisible();
-  for (const k of ['tabAll', 'tabRec', 'tabNew', 'tabClosing', 'tabSaved']) await expect(page.getByRole('link', { name: new RegExp(`^${t('en', `opps.${k}`)}\\s*\\d*$`) })).toBeVisible();
+  for (const k of ['tabAll', 'tabRec', 'tabSaved']) await expect(page.getByRole('link', { name: new RegExp(`^${t('en', `opps.${k}`)}\\s*\\d*$`) })).toBeVisible();
   await expect(page.locator('main')).toContainText(t('en', 'independent'));
   await axeClean(page, 'en home');
 
@@ -74,8 +74,8 @@ test('E80 anonymous: browse, see published facts and evidence dates, no account 
   const c = card(page, slug);
   await expect(c).toContainText(`SPUMI ${tag}`);
   await expect(c).toContainText('RM 1,000 to RM 100,000');
-  await expect(c).toContainText(`${t('en', 'card.status')}: ${t('en', 'status.unknown')}`); // never claimed open without evidence
-  await expect(c).toContainText('Last checked');
+  await expect(c).toContainText(`${t('en', 'card.status')}: ${t('en', 'pstatus.check')}`); // never claimed open without evidence
+  await expect(c).not.toContainText(/re-?check|Last checked/i); // freshness detail stays on the programme page
   await expect(page.locator('main')).not.toContainText(/guaranteed|approved by|100% eligible/i);
   await axeClean(page, 'en find');
 
@@ -91,7 +91,7 @@ test('E80 anonymous: browse, see published facts and evidence dates, no account 
   const apply = page.getByRole('link', { name: t('en', 'detail.applyLink') });
   await expect(apply).toHaveAttribute('href', 'https://tekunonline.tekun.gov.my/login');
   await expect(apply).toHaveAttribute('rel', /noopener/);
-  await expect(page.locator('main')).toContainText(t('en', 'status.open'));
+  await expect(page.locator('main')).toContainText(t('en', 'pstatus.open'));
 
   await page.goto('/en/business-help/not-a-real-programme');
   await expect(page.locator('body')).toContainText(/404|not found/i);

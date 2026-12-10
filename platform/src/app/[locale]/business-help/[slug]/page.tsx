@@ -6,8 +6,8 @@ import MatchExplanation from '@/components/gov/MatchExplanation';
 import StatusBadge from '@/components/gov/StatusBadge';
 import { Link } from '@/i18n/navigation';
 import { matchProgramme } from '@/lib/gov-matching';
-import { categoryOf, displayStatus } from '@/lib/gov-status';
-import { eligibleAssistOrgs, formatRm, safeHttpsUrl, textLang } from '@/lib/gov-ui';
+import { categoryOf, publicStatus } from '@/lib/gov-status';
+import { eligibleAssistOrgs, formatRm, INDUSTRIES, safeHttpsUrl, textLang } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
 import { getMatchProfile, getGovProgramme, listMyGovSaved } from '@/server/services/gov';
 import { listMyMemberships } from '@/server/services/orgs';
@@ -72,7 +72,7 @@ export default async function ProgrammePage({
   const answered = Boolean(profile && (profile.business_size || profile.employees != null || profile.years_operating != null || profile.registration || profile.state));
 
   const statusInput = { verification_status: p.verification_status, application_status: p.application_status, closes_on: d.closes_on ?? null, is_stale: p.is_stale };
-  const shown = displayStatus(statusInput);
+  const shown = publicStatus(statusInput);
   const apply = safeHttpsUrl(d.application_url);
   const info = safeHttpsUrl(d.info_url);
   const channel = d.application_channel && ['online', 'branch', 'form', 'enquiry', 'unknown'].includes(d.application_channel) ? d.application_channel : 'unknown';
@@ -96,7 +96,7 @@ export default async function ProgrammePage({
           </Link>
         }
         title={p.name}
-        sub={`${t('card.agency')}: ${p.agency} · ${t('detail.version', { n: p.version_no })}`}
+        sub={`${t('card.agency')}: ${p.agency}`}
         actions={
           <>
             {org && answered ? (
@@ -120,6 +120,11 @@ export default async function ProgrammePage({
                 srName={p.name}
               />
             ) : null}
+            {saved && org && shown !== 'closed' ? (
+              <Link href="/business-help/saved" locale={locale} className="btn btn-secondary">
+                {t('detail.reminder')}
+              </Link>
+            ) : null}
             {canApplyOnline ? (
               <a href={apply} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
                 {t('detail.applyOfficial')}
@@ -133,20 +138,16 @@ export default async function ProgrammePage({
         }
       />
       <p className="pcard-chips" style={{ margin: '0 0 12px' }}>
-        <span className="chip-x brand">{t(`category.${categoryOf({ category: d.category, funding_type: d.funding_type })}`)}</span>
+        <span className="chip-x brand">{d.funding_type ? t(`type.${d.funding_type}`) : t(`category.${categoryOf({ category: d.category, funding_type: d.funding_type })}`)}</span>
         <StatusBadge locale={locale} input={statusInput} />
         {d.beneficiary_type === 'organisation' ? <span className="chip-x gold">{t('match.for_organisations')}</span> : null}
-        <span className="mut" style={{ fontSize: '0.8125rem' }}>
-          {p.last_checked_at ? t('card.checked', { date: date(p.last_checked_at) }) : t('card.neverChecked')}
-          {p.last_verified_at ? ` · ${t('card.verified', { date: date(p.last_verified_at) })}` : ''}
-        </span>
       </p>
       {shown === 'closed' ? (
         <p className="message message-error" role="note">
           {t('detail.closedNote')}
         </p>
       ) : p.is_stale ? (
-        <p className="message message-error" role="note">
+        <p className="banner" role="note">
           {t('detail.stale')}
         </p>
       ) : null}
@@ -200,10 +201,18 @@ export default async function ProgrammePage({
         <dl className="catalogue-facts">
           <dt>{t('detail.beneficiaryLabel')}</dt>
           <dd>{beneficiary}</dd>
-          <dt>{t('detail.sectors')}</dt>
-          <dd>{d.sectors?.length ? d.sectors.join(', ') : notConfirmed}</dd>
-          <dt>{t('detail.states')}</dt>
-          <dd>{d.states?.length ? d.states.join(', ') : notConfirmed}</dd>
+          {d.sectors?.length ? (
+            <>
+              <dt>{t('detail.sectors')}</dt>
+              <dd>{d.sectors.map((k) => ((INDUSTRIES as readonly string[]).includes(k) ? t(`biz.industry.${k}`) : k)).join(', ')}</dd>
+            </>
+          ) : null}
+          {d.states?.length ? (
+            <>
+              <dt>{t('detail.states')}</dt>
+              <dd>{d.states.join(', ')}</dd>
+            </>
+          ) : null}
         </dl>
         {d.beneficiary_type === 'organisation' ? (
           <p className="message" role="note">

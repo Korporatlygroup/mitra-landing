@@ -43,7 +43,7 @@ test('sidebar keeps 248px across modules, collapses only on request, remembers i
     await a.goto('/en/business-help');
     await expect(a.page.getByRole('heading', { level: 1, name: t('gov.opps.title') })).toBeVisible();
     for (const k of ['cardRec', 'cardNew', 'cardClosing', 'cardSaved']) await expect(a.page.locator('.opps-card').filter({ hasText: t(`gov.opps.${k}`) })).toBeVisible();
-    for (const k of ['tabAll', 'tabRec', 'tabNew', 'tabClosing', 'tabSaved']) await expect(a.page.getByRole('link', { name: t(`gov.opps.${k}`), exact: true })).toBeVisible();
+    for (const k of ['tabAll', 'tabRec', 'tabSaved']) await expect(a.page.getByRole('link', { name: t(`gov.opps.${k}`), exact: true })).toBeVisible();
     await expect(a.page.getByRole('heading', { name: t('gov.opps.howTitle') })).toBeVisible();
     await expect(a.page.locator('main')).toContainText(t('gov.independent'));
   });
