@@ -29,6 +29,8 @@ and any article counts.
 - No newsletter for visitors without an account (it needs its own consent and email confirmation flow).
 - Completed registrations and enquiries are not attributed to an article; only the button click is counted.
 - Social share images use the cover image or the INOK mark; no generated promotional graphics.
+- View and click counts come from a public endpoint: they can be inflated and include staff visits. Treat them as a rough guide.
+- "Recommended for me" looks at the newest 50 articles only.
 - Article text is written once, in one language. There is no automatic translation.
 - Information discovery stays manual or uses the existing source monitor; articles are not generated automatically.
 - Deadline alerts and digests are not switched on in production.
