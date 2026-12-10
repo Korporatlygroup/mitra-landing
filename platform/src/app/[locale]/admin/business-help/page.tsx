@@ -15,6 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3600_000).toISOString();
+// Closing dates are Malaysia dates.
+const day = (offset: number) => new Date(Date.now() + (8 + offset * 24) * 3600_000).toISOString().slice(0, 10);
 const olderThanHours = (iso: string | null, h: number) => !iso || Date.parse(iso) < Date.now() - h * 3600_000;
 
 interface SourceRow { id: string; name: string; health: string; enabled: boolean; last_checked_at: string | null; last_success_at: string | null; next_check_at: string | null; consecutive_failures: number; freshness_hours: number }
@@ -51,8 +53,6 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
     if (p.publication_state !== 'published') return false;
     return olderThanHours(p.last_checked_at, freshness.get(p.source_id) ?? 72);
   }).length;
-  // Closing dates are Malaysia dates.
-  const day = (offset: number) => new Date(Date.now() + (8 + offset * 24) * 3600_000).toISOString().slice(0, 10);
   const published = progRows.filter((p) => p.publication_state === 'published' && p.closes_on);
   const expiredCount = published.filter((p) => p.closes_on! < day(0)).length;
   const closingCount = published.filter((p) => p.closes_on! >= day(0) && p.closes_on! <= day(30)).length;

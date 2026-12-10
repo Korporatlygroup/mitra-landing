@@ -5,9 +5,9 @@ export const dynamic = 'force-dynamic';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TEXT = {
-  en: { ask: 'Stop INOK news and programme emails?', button: 'Unsubscribe', done: 'You will not receive these emails any more. Account and order emails are not affected.', bad: 'This link is not valid. You can change email choices in your account.' },
-  ms: { ask: 'Hentikan e-mel berita dan program INOK?', button: 'Berhenti melanggan', done: 'Anda tidak akan menerima e-mel ini lagi. E-mel akaun dan pesanan tidak terjejas.', bad: 'Pautan ini tidak sah. Anda boleh menukar pilihan e-mel dalam akaun anda.' },
-  ta: { ask: 'INOK செய்தி மற்றும் திட்ட மின்னஞ்சல்களை நிறுத்தவா?', button: 'சந்தாவை நிறுத்து', done: 'இந்த மின்னஞ்சல்கள் இனி வராது. கணக்கு மற்றும் ஆர்டர் மின்னஞ்சல்கள் பாதிக்கப்படாது.', bad: 'இந்த இணைப்பு செல்லாது. உங்கள் கணக்கில் மின்னஞ்சல் விருப்பங்களை மாற்றலாம்.' },
+  en: { ask: 'Stop INOK news and programme emails?', button: 'Unsubscribe', done: 'You will not receive these emails any more. Account and order emails are not affected.', later: 'Something went wrong. Please try again shortly.', bad: 'This link is not valid. You can change email choices in your account.' },
+  ms: { ask: 'Hentikan e-mel berita dan program INOK?', button: 'Berhenti melanggan', done: 'Anda tidak akan menerima e-mel ini lagi. E-mel akaun dan pesanan tidak terjejas.', later: 'Berlaku ralat. Sila cuba lagi sebentar lagi.', bad: 'Pautan ini tidak sah. Anda boleh menukar pilihan e-mel dalam akaun anda.' },
+  ta: { ask: 'INOK செய்தி மற்றும் திட்ட மின்னஞ்சல்களை நிறுத்தவா?', button: 'சந்தாவை நிறுத்து', done: 'இந்த மின்னஞ்சல்கள் இனி வராது. கணக்கு மற்றும் ஆர்டர் மின்னஞ்சல்கள் பாதிக்கப்படாது.', later: 'பிழை ஏற்பட்டது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.', bad: 'இந்த இணைப்பு செல்லாது. உங்கள் கணக்கில் மின்னஞ்சல் விருப்பங்களை மாற்றலாம்.' },
 };
 
 function params(request: NextRequest) {
@@ -38,5 +38,7 @@ export async function POST(request: NextRequest) {
   const t = TEXT[lang];
   if (!token) return page(lang, `<p>${t.bad}</p>`, 400);
   const r = await priv.emailRpc('email_unsubscribe', { p_token: token });
-  return r.error || r.data !== true ? page(lang, `<p>${t.bad}</p>`, 400) : page(lang, `<p>${t.done}</p>`);
+  // A temporary failure answers 503, so a mail program tries again instead of treating the link as dead.
+  if (r.error) return page(lang, `<p>${t.later}</p>`, 503);
+  return r.data === true ? page(lang, `<p>${t.done}</p>`) : page(lang, `<p>${t.bad}</p>`, 400);
 }

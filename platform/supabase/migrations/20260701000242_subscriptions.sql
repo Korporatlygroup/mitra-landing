@@ -127,7 +127,7 @@ create or replace function public.news_digest_candidates() returns jsonb
 language sql stable security definer set search_path = '' as
 $$
   select coalesce(jsonb_agg(jsonb_build_object('user_id', p.user_id, 'email', u.email, 'language', p.language, 'frequency', p.digest_frequency,
-    'token', p.unsubscribe_token, 'sectors', coalesce(b.sectors, '{}'), 'states', coalesce(b.states, '{}'),
+    'token', p.unsubscribe_token, 'last_sent', (select max(d.claimed_at) from public.news_digests d where d.user_id = p.user_id), 'sectors', coalesce(b.sectors, '{}'), 'states', coalesce(b.states, '{}'),
     'topics', array_remove(array[case when p.grants then 'grants' end, case when p.training then 'training' end,
       case when p.deadlines then 'deadlines' end, case when p.community then 'community' end, case when p.equipment then 'equipment' end,
       case when p.financing then 'financing' end, case when p.trade_fairs then 'trade_fairs' end, case when p.ai_adoption then 'ai_adoption' end,

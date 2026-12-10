@@ -185,7 +185,7 @@ export async function proposeManualAction(_prev: FormState, formData: FormData):
     const { data: pr } = await supabase.from('gov_programmes').select('current_version_id').eq('id', d.programmeId).maybeSingle();
     const { data: ver } = pr?.current_version_id ? await supabase.from('gov_programme_versions').select('data').eq('id', pr.current_version_id).maybeSingle() : { data: null };
     const old = (ver?.data ?? {}) as Record<string, unknown>;
-    for (const k of ['terms', 'review_notes', 'extraction_status', 'provider_country', 'eligible_countries', 'published_on']) if (old[k] !== undefined) carried[k] = old[k];
+    for (const k of ['terms', 'review_notes', 'extraction_status', 'provider_country', 'eligible_countries', 'published_on', 'focus', 'restricted_to', 'is_guarantee']) if (old[k] !== undefined) carried[k] = old[k];
   }
   const candidate: Record<string, unknown> = { ...carried, name: d.name, info_url: d.info_url, category: d.category, application_status: d.application_status };
   if (d.beneficiary_type) candidate.beneficiary_type = d.beneficiary_type;

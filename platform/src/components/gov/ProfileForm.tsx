@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { saveGovProfileAction } from '@/app/[locale]/business-help/actions';
-import ActionForm from '@/components/ActionForm';
+import { FormMessage, SubmitButton, useRestoringAction } from '@/components/ActionForm';
 import { HALAL, INDUSTRIES } from '@/lib/gov-ui';
 import { INTERESTS, MARKETS } from '@/lib/gov-relevance';
 import type { GovProfile } from '@/server/services/gov';
@@ -14,6 +14,8 @@ import type { GovProfile } from '@/server/services/gov';
  */
 export default function ProfileForm({ locale, orgId, profile, need }: { locale: string; orgId: string; profile: GovProfile | null; need: string | null }) {
   const t = useTranslations('gov');
+  // Restores ticked boxes too if a save is refused.
+  const [state, formAction, formRef] = useRestoringAction(saveGovProfileAction);
   const countries = new Intl.DisplayNames([locale], { type: 'region' });
   const v = profile ?? ({ version: 0 } as Partial<GovProfile>);
   const sel = (name: string, label: string, options: string[], current?: string | null, group = 'f') => (
@@ -46,9 +48,12 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
     </div>
   );
   // A visitor who came from "I need a grant" starts with that interest ticked.
-  const interests = v.interests?.length ? v.interests : need === 'grant' ? ['grants'] : need === 'financing' ? ['financing'] : need === 'training' ? ['training'] : [];
+  // Profiles saved before interests existed hold only "kind of help": show those ticked, so saving again does not erase them.
+  const fromNeed: Record<string, string> = { grant: 'grants', financing: 'financing', training: 'training', growth: 'expansion' };
+  const stored = [...(v.needs ?? []), ...(need ? [need] : [])].map((n) => fromNeed[n]).filter((n): n is string => Boolean(n));
+  const interests = v.interests?.length ? v.interests : [...new Set(stored)];
   return (
-    <ActionForm action={saveGovProfileAction} submitLabel={t('find.save')}>
+    <form ref={formRef} action={formAction} className="form">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="orgId" value={orgId} />
       <input type="hidden" name="version" value={String(v.version ?? 0)} />
@@ -130,6 +135,8 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
           <input id="gp-age" name="owner_age" type="number" inputMode="numeric" min={16} max={100} defaultValue={v.owner_age ?? ''} />
         </div>
       </fieldset>
-    </ActionForm>
+      <FormMessage state={state} />
+      <SubmitButton>{t('find.save')}</SubmitButton>
+    </form>
   );
 }

@@ -31,6 +31,7 @@ interface Candidate {
   language: Locale;
   frequency?: 'weekly' | 'fortnightly';
   token: string;
+  last_sent?: string | null;
   topics: string[];
   sectors?: string[];
   states?: string[];
@@ -58,6 +59,9 @@ const dig = (locale: Locale, key: string): string => {
 };
 const langOf = (l: string): Locale => ((['en', 'ta', 'ms'] as const).includes(l as Locale) ? (l as Locale) : 'en');
 
+/** One run stays inside the Worker's limits; whoever is left is picked up by the next run. */
+const MAX_PER_RUN = 20;
+
 export function buildDigest(c: Pick<Candidate, 'language' | 'token'>, posts: Post[], siteUrl: string) {
   const lang = langOf(c.language);
   const base = siteUrl.replace(/\/+$/, '');
@@ -77,13 +81,15 @@ export async function runNewsDigestOnce(deps: DigestDeps): Promise<DigestSummary
   const list = (cand.data ?? []) as Candidate[];
   out.candidates = list.length;
   for (const c of list) {
+    if (out.sent + out.failed >= MAX_PER_RUN) break;
     if (c.topics.length === 0) {
       out.skippedNoPosts++;
       continue;
     }
     const days = c.frequency === 'fortnightly' ? 14 : 7;
     const postsRes = await deps.rpc('news_digest_items', {
-      p_since: new Date(now.getTime() - days * 86400000).toISOString(),
+      // Since the last email (so nothing repeats), at most 30 days back; a first email covers one period.
+      p_since: new Date(c.last_sent ? Math.max(Date.parse(c.last_sent), now.getTime() - 30 * 86400000) : now.getTime() - days * 86400000).toISOString(),
       p_language: langOf(c.language),
       p_topics: c.topics,
       p_sectors: c.sectors ?? [],

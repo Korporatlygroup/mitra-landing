@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   } catch {
     return new Response(null, { status: 400 });
   }
-  const reason = event.type === 'email.complained' ? 'complained' : event.type === 'email.bounced' && event.data?.bounce?.type !== 'Transient' ? 'bounced' : null;
+  const reason = event.type === 'email.complained' ? 'complained' : event.type === 'email.bounced' && event.data?.bounce?.type === 'Permanent' ? 'bounced' : null;
   if (reason) {
     const to = event.data?.to;
     for (const email of (Array.isArray(to) ? to : [to]).filter((v): v is string => typeof v === 'string' && v.includes('@')).slice(0, 20)) {
