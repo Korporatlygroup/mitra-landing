@@ -5,12 +5,14 @@ import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import { Link } from '@/i18n/navigation';
+import { formatAmount } from '@/lib/money';
 import { uuidSchema } from '@/lib/schemas';
 import { requireSession } from '@/server/session';
 import { getBuyerRequest, getEnquiryParties } from '@/server/services/directory';
 import { compareQuotes, type QuoteSummary } from '@/server/services/quote-comparison';
+import { effectiveStatus } from '@/server/services/quote-state';
 
-const TONE: Record<QuoteSummary['status'], BadgeTone> = { sent: 'brand', accepted: 'green', declined: 'neutral', withdrawn: 'neutral', expired: 'gold' };
+const TONE: Record<QuoteSummary['status'], BadgeTone> = { sent: 'brand', revision_requested: 'gold', accepted: 'green', declined: 'neutral', withdrawn: 'neutral', expired: 'gold' };
 
 /** Quotations for one request, side by side. The table never ranks offers: it shows scope, quantity, total, validity and status so they can be compared fairly. */
 export default async function CompareQuotesPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
@@ -55,7 +57,7 @@ export default async function CompareQuotesPage({ params }: { params: Promise<{ 
         unit: lines.length === 1 ? lines[0].unit : 'mixed',
         quantity: lines.length === 1 ? String(lines[0].quantity) : 'multiple',
         validUntil: v.valid_until,
-        status: q.status as QuoteSummary['status'],
+        status: effectiveStatus(q.status as QuoteSummary['status'], v.valid_until, new Date()),
       },
     ];
   });
@@ -88,7 +90,7 @@ export default async function CompareQuotesPage({ params }: { params: Promise<{ 
               qty: c.quantity === 'multiple' ? t('col.multiple') : `${c.quantity} ${c.unit}`,
               total: (
                 <strong>
-                  {c.currency} {c.total}
+                  {c.currency} {formatAmount(c.total)}
                 </strong>
               ),
               valid: new Date(c.validUntil).toLocaleDateString(locale),

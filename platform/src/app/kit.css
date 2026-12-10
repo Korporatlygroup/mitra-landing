@@ -397,6 +397,8 @@ input[type='file']::file-selector-button:hover { border-color: var(--brand); col
 .qcard { align-self: stretch; max-width: 34rem; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 14px 16px; margin: 6px 0; }
 .qcard-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .qcard-sub { margin: 2px 0 8px; font-size: 0.8125rem; }
+.qcard-sums { list-style: none; margin: 0 0 4px; padding: 0; font-size: 0.875rem; }
+.qcard-sums li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
 .qcard-lines { list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.875rem; }
 .qcard-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
 .qcard-total { display: flex; justify-content: space-between; margin: 6px 0; font-size: 1.0625rem; }

@@ -20,6 +20,16 @@ export type QuoteCommand = {
   now: Date;
 };
 
+/** What a quotation is today: one still marked 'sent' past its validity has expired. */
+export function effectiveStatus<S extends string>(status: S, validUntil: string | Date | null, now: Date): S | 'expired' {
+  return status === 'sent' && validUntil !== null && new Date(validUntil).getTime() <= now.getTime() ? 'expired' : status;
+}
+
+/** A new version may be drafted and sent unless one is waiting for the buyer or was accepted (the database enforces the same rule). */
+export function canDraftQuote(status: QuoteStatus, validUntil: string | Date | null, now: Date): boolean {
+  return !['sent', 'accepted'].includes(effectiveStatus(status, validUntil, now));
+}
+
 export function transitionQuote(state: QuoteState, command: QuoteCommand): QuoteState {
   if (!Number.isSafeInteger(state.version) || state.version < 0 || state.version !== command.expectedVersion) {
     throw new Error('quote_conflict');
@@ -31,7 +41,7 @@ export function transitionQuote(state: QuoteState, command: QuoteCommand): Quote
 
   switch (command.action) {
     case 'send':
-      if (command.actor !== 'seller' || !['draft', 'revision_requested'].includes(state.status) ||
+      if (command.actor !== 'seller' || !canDraftQuote(state.status, state.validUntil, command.now) ||
           !command.versionId || !command.validUntil || Number.isNaN(command.validUntil.getTime()) ||
           command.validUntil <= command.now || command.versionId === state.currentVersionId) {
         throw new Error('invalid_quote_transition');

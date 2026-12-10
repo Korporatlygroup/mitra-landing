@@ -9,7 +9,8 @@ import { CANCELLATION_OPTIONS } from '@/server/services/deals';
 import { calculateQuote } from '@/server/services/quote-calculation';
 import { postMessage, saveQuoteDraft, sendQuoteVersion, respondToQuote, withdrawQuote, recordLead, proposeReferral, respondToReferral, submitReview, respondToReview } from '@/server/services/enquiries';
 
-const text = (f: FormData, key: string) => String(f.get(key) ?? '').trim();
+// Browsers submit textarea line breaks as CR LF; store and count them as one character, as the field limits do.
+const text = (f: FormData, key: string) => String(f.get(key) ?? '').replace(/\r\n?/g, '\n').trim();
 const base = z.object({ enquiryId: uuidSchema });
 const failResult = (r: { ok: false; errorKey: string } | { ok: true }) => r.ok ? success('p4.saved') : failure(r.errorKey);
 const refresh = (id: string) => revalidatePath(`/enquiries/${id}`);
