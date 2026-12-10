@@ -38,13 +38,13 @@
        {
         "field": "age_min",
         "op": "gte",
-        "quote": "Berumur 18 hingga 65 tahun",
+        "quote": "Berumur 18 – 65 tahun",
         "value": 18
        },
        {
         "field": "age_max",
         "op": "lte",
-        "quote": "Berumur 18 hingga 65 tahun",
+        "quote": "Berumur 18 – 65 tahun",
         "value": 65
        },
        {
@@ -102,13 +102,13 @@
        {
         "field": "age_min",
         "op": "gte",
-        "quote": "Berumur 18 hingga 65 tahun",
+        "quote": "Berumur 18 – 65 tahun",
         "value": 18
        },
        {
         "field": "age_max",
         "op": "lte",
-        "quote": "Berumur 18 hingga 65 tahun",
+        "quote": "Berumur 18 – 65 tahun",
         "value": 65
        },
        {
