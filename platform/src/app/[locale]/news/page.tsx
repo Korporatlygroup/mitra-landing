@@ -171,9 +171,10 @@ export default async function NewsPage({
         </button>
       </form>
 
-      <nav aria-label={t('news2.filters')} className="fchip-row">
+      {/* One swipeable line: there are too many topics to wrap on a phone. */}
+      <nav aria-label={t('news2.filters')} className="fchip-row" style={{ flexWrap: 'nowrap', overflowX: 'auto', whiteSpace: 'nowrap', paddingBottom: 4 }}>
         {chips.map((c) => (
-          <Link key={c.key} href={href(c.key)} className="fchip" aria-current={!q && topic === c.key ? 'true' : undefined}>
+          <Link key={c.key} href={href(c.key)} className="fchip" style={{ flex: 'none' }} aria-current={!q && topic === c.key ? 'true' : undefined}>
             {c.label}
           </Link>
         ))}

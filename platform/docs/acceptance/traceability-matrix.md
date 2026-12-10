@@ -24,3 +24,13 @@
 | Quotations: send, revise, open from message, agreement | components/deals | 000241 | Quote, change, accept | E100, E104, E106, pgTAP 35 | screens | Done | Not a payment |
 | International supplier discovery and bulk sourcing | Products from India, sourcing | existing | Search, request price, send bulk requirement | E60, E80 | screens | Partly | Works with INOK-approved supplier partners (India). Not checked with real suppliers on the live site |
 | Payment protection / escrow | not built |  |  |  |  | Blocked | Partner decision |
+| Insights hub: public articles, categories, search, featured, related, sharing, sign-up links | news pages | 000244 | Read and search without an account | E109, pgTAP 38 | screens | Done | Not released. Hosted on app.inok.my; inok.my only links to it |
+| Insights hub: programme facts come from one record | news_programmes | 000244 | Correction shows on the article | E109 | browser run | Done |  |
+| Insights hub: editor, review, publisher, preview, history, schedule | admin news | 000243, 000244 | Staff publish without developer help | E109, pgTAP 38 | screens | Done | Scheduling uses the existing publication date; not separately browser tested |
+| Insights hub: relevance reasons and "Recommended for me" | lib/insights.ts | profile | See why an item is shown | unit | unit | Partly | Looks at the newest 50 articles; matching tested with unit tests, not in the browser |
+| Insights hub: social media kit and preview metadata | SocialKit, article page | none | Copy captions and tracked links | unit, E109 | screens | Done | Preview not checked on real LinkedIn or Facebook; no generated graphics |
+| Insights hub: search engine basics (addresses, sitemap, robots, article data) | sitemap.ts, robots.ts | none | Pages can be indexed | E109 | browser run | Done | No promise of ranking; speed not measured |
+| Insights hub: featured businesses with consent | editor | 000244 | Link a listing; consent required | pgTAP 38 | database tests | Done | Consent is a tick by staff; keep the written agreement |
+| Insights hub: counts of views and clicks | event route | 000244 | See totals by source | E109, pgTAP 38 | database tests | Partly | Registrations and enquiries are not traced to an article; counts can be inflated and include staff |
+| Insights hub: newsletter for visitors without an account | not built |  |  |  |  | Missing | Optional in the request; needs consent and email confirmation |
+| Insights hub: information collection schedule and editorial guide | docs | manual | Weekly and two-weekly routine | document | document | Partly | Manual; no owner named; no social media account is connected |
