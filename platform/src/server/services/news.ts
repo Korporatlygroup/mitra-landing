@@ -4,6 +4,9 @@ import { failFrom, ok, type Db, type Result } from './result';
 
 export const NEWS_CATEGORIES = ['grants', 'training', 'deadlines', 'community'] as const;
 export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
+/** Finer topics a post can be tagged with, and a person can follow. */
+export const NEWS_TAGS = ['equipment', 'financing', 'trade_fairs', 'ai_adoption', 'international'] as const;
+export type NewsTag = (typeof NEWS_TAGS)[number];
 export type NewsLanguage = 'en' | 'ta' | 'ms';
 
 export interface NewsItem {
@@ -11,6 +14,7 @@ export interface NewsItem {
   title: string;
   summary: string;
   category: NewsCategory;
+  tags?: NewsTag[];
   sectors: string[];
   states: string[];
   language: NewsLanguage;
@@ -30,7 +34,13 @@ export interface NewsPrefs {
   training: boolean;
   deadlines: boolean;
   community: boolean;
+  equipment: boolean;
+  financing: boolean;
+  trade_fairs: boolean;
+  ai_adoption: boolean;
+  international: boolean;
   weekly_email: boolean;
+  digest_frequency: 'weekly' | 'fortnightly';
   language: NewsLanguage;
 }
 export interface AdminNewsRow {
@@ -56,7 +66,7 @@ async function rpc<T>(db: Db, fn: string, args: Record<string, unknown>): Promis
 
 export const NEWS_PAGE = 12;
 
-export const listNews = (db: Db, f: { category?: NewsCategory | null; language?: NewsLanguage | null; sector?: string | null; state?: string | null; savedOnly?: boolean; page?: number }) =>
+export const listNews = (db: Db, f: { category?: NewsCategory | NewsTag | null; language?: NewsLanguage | null; sector?: string | null; state?: string | null; savedOnly?: boolean; page?: number }) =>
   rpc<{ total: number; items: NewsItem[] }>(db, 'news_list', {
     p_category: f.category ?? null,
     p_language: f.language ?? null,
@@ -79,3 +89,5 @@ export const adminSaveNews = (db: Db, id: string | null, data: Record<string, un
   rpc<{ id: string; version: number; status: string }>(db, 'admin_news_save', { p_id: id, p_data: data, p_expected_version: expectedVersion });
 export const adminSetNewsStatus = (db: Db, id: string, status: 'draft' | 'published' | 'archived', publishAt: string | null, expectedVersion: number) =>
   rpc<null>(db, 'admin_news_set_status', { p_id: id, p_status: status, p_publish_at: publishAt, p_expected_version: expectedVersion });
+export const adminNewsTags = (db: Db, id: string) => rpc<NewsTag[]>(db, 'admin_news_tags', { p_id: id });
+export const adminSetNewsTags = (db: Db, id: string, tags: string[]) => rpc<null>(db, 'admin_news_set_tags', { p_id: id, p_tags: tags });

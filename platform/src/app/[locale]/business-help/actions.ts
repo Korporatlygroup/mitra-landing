@@ -41,7 +41,11 @@ export async function saveGovProfileAction(_prev: FormState, formData: FormData)
       industries: d.industries,
       target_markets: d.target_markets,
       funding_amount: d.funding_amount ?? '',
-      year_established: d.year_established ?? '',
+      // The year used for "years in business" follows from the date when only the date was given.
+      year_established: d.year_established ?? (d.incorporated_on ? Number(d.incorporated_on.slice(0, 4)) : ''),
+      incorporated_on: d.incorporated_on ?? '',
+      state_of_incorporation: d.state_of_incorporation ?? '',
+      country_of_incorporation: d.country_of_incorporation ?? '',
       sells_online: d.sells_online ? d.sells_online === 'yes' : '',
       online_platforms: d.online_platforms ?? '',
       memberships_note: d.memberships_note ?? '',

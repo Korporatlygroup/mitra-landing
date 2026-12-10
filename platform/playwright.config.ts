@@ -41,7 +41,8 @@ export default defineConfig({
     command: `${buildStep}npx next start -p ${PORT} -H 127.0.0.1`,
     url: `${BASE_URL}/api/v1/health`,
     // A reused server must have been started with the same CLAMD_* / CRON_SECRET (global-setup checks the secret).
-    env: { CLAMD_HOST: '127.0.0.1', CLAMD_PORT, CRON_SECRET },
+    // Throwaway values for the local test server only.
+    env: { CLAMD_HOST: '127.0.0.1', CLAMD_PORT, CRON_SECRET, GOV_WORKER_SECRET: process.env.GOV_WORKER_SECRET ?? 'e2e-gov-worker-secret-0123456789abcdef', RESEND_WEBHOOK_SECRET: `whsec_${Buffer.from('e2e-webhook-key-0123456789abcdef').toString('base64')}` },
     reuseExistingServer: !CI,
     timeout: 600_000,
     stdout: 'ignore',

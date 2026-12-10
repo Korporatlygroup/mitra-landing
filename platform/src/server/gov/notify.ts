@@ -1,3 +1,4 @@
+import { unsubscribeUrls } from '../email-links';
 import type { GovRpc } from './worker';
 
 /**
@@ -8,7 +9,7 @@ import type { GovRpc } from './worker';
  */
 
 export interface MailerLike {
-  send(message: { to: string; subject: string; text: string; html?: string; idempotencyKey?: string }): Promise<unknown>;
+  send(message: { to: string; subject: string; text: string; html?: string; idempotencyKey?: string; headers?: Record<string, string> }): Promise<unknown>;
 }
 
 export interface NotifyDeps {
@@ -53,16 +54,26 @@ export async function runNotificationsOnce(deps: NotifyDeps): Promise<NotifySumm
       await deps.rpc('gov_mark_email', { p_outbox: job.outbox_id, p_accepted: false, p_error: 'mailer_not_configured' });
       continue;
     }
+    // No token means the address bounced or complained: nothing more is sent to it.
+    const recipient = await deps.rpc('email_recipient', { p_email: job.email });
+    if (recipient.error || typeof recipient.data !== 'string') {
+      await deps.rpc('gov_mark_email', { p_outbox: job.outbox_id, p_accepted: false, p_error: 'recipient_suppressed' });
+      out.emailsFailed += 1;
+      continue;
+    }
+    const stop = unsubscribeUrls(deps.siteUrl, recipient.data);
     try {
       await deps.mailer.send({
         to: job.email,
+        headers: stop.headers,
+        idempotencyKey: `gov:${job.outbox_id}`,
         subject: 'INOK: an update about business help',
         text:
           `${BODY[job.category] ?? 'There is an update'}.\n\n${job.programme_name}\n` +
           `${deps.siteUrl}/en/business-help/${job.programme_slug}\n\n` +
           'INOK is an independent platform. It is not a government agency and cannot apply on your behalf. ' +
           'Check requirements and apply only on the official agency channel.\n\n' +
-          'You can change or stop these emails in your notification settings.',
+          `You can change these emails in your notification settings, or stop them here: ${stop.page}`,
       });
       await deps.rpc('gov_mark_email', { p_outbox: job.outbox_id, p_accepted: true });
       out.emailsAccepted += 1;

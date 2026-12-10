@@ -55,6 +55,8 @@ describe('privileged (service-role) boundary', () => {
       // Phase 7: monitoring worker (whitelisted RPCs only)
       'notifyEmailRpc',
       'govWorkerRpc',
+      // Unsubscribe link and provider bounce reports (two whitelisted RPCs only)
+      'emailRpc',
     ]);
   });
 

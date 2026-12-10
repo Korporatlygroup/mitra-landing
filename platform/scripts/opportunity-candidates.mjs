@@ -37,6 +37,17 @@ export function rulesFor(conditions = []) {
   return rules.slice(0, 40);
 }
 
+// A narrow field or a restricted group is read from the record's own title (and its "group" condition), for an editor to confirm.
+export function focusOf(r) {
+  const f = [/digital|automation/i.test(r.title) && 'digitalisation', /export|market development/i.test(r.title) && 'export', /\bgreen\b|sustainab/i.test(r.title) && 'green'].filter(Boolean);
+  return f.length ? f : undefined;
+}
+export function restrictedTo(r) {
+  const text = `${r.title} ${(r.conditions ?? []).filter((c) => c.field === 'group').map((c) => `${c.value} ${c.quote}`).join(' ')}`;
+  const g = [/\bwomen\b|wanita/i.test(text) && 'women', /\byouth\b|belia/i.test(text) && 'youth', /\bOKU\b|disabilit/i.test(text) && 'persons_with_disabilities'].filter(Boolean);
+  return g.length ? g : undefined;
+}
+
 export function toCandidate(r) {
   const sectors = [...new Set((r.industries ?? []).map((i) => SECTOR.find(([re]) => re.test(i))?.[1] ?? 'other'))];
   const money = r.currency === 'MYR';
@@ -56,6 +67,7 @@ export function toCandidate(r) {
     repayment_required: typeof r.repayment_required === 'boolean' ? r.repayment_required : undefined,
     financing_rate: clip(r.financing_rate, 300) ?? undefined, fees: clip(typeof r.fees === 'string' ? r.fees : undefined, 300),
     published_on: r.published_on ?? undefined, rules: rulesFor(r.conditions),
+    focus: focusOf(r), restricted_to: restrictedTo(r), is_guarantee: /guarantee/i.test(r.title) || undefined,
   };
   if (!c.target_markets.length) delete c.target_markets;
   return Object.fromEntries(Object.entries(c).filter(([, v]) => v !== undefined && v !== null));

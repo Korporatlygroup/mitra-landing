@@ -22,6 +22,7 @@ export interface EditorPost {
   retrieved_on: string;
   sectors: string[];
   states: string[];
+  tags?: string[];
   status: 'draft' | 'published' | 'archived' | 'new';
 }
 
@@ -37,6 +38,7 @@ function Btn({ intent, kind, children }: { intent: string; kind: 'primary' | 'se
 /** Editor for one news post: text, category, language, deadline, who it is for, and publish / schedule / draft / archive. */
 export default function NewsEditor({ post, categories, states, sectorLabels }: { post: EditorPost; categories: { value: NewsCategory; label: string }[]; states: string[]; sectorLabels: { slug: string; label: string }[] }) {
   const t = useTranslations('news2.admin');
+  const topic = useTranslations('news2');
   const c = useTranslations('common');
   const locale = useLocale();
   const [state, action, formRef] = useRestoringAction(saveNewsPostAction);
@@ -107,6 +109,17 @@ export default function NewsEditor({ post, categories, states, sectorLabels }: {
             <label htmlFor="np-retrieved">{t('fRetrievedOn')}</label>
             <input id="np-retrieved" name="retrieved_on" type="date" defaultValue={post.retrieved_on} />
           </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{t('fTags')}</legend>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(14rem, 1fr))', gap: 4 }}>
+          {(['equipment', 'financing', 'trade_fairs', 'ai_adoption', 'international'] as const).map((k) => (
+            <label key={k} className="radio" style={{ cursor: 'pointer' }}>
+              <input type="checkbox" name="tags" value={k} defaultChecked={post.tags?.includes(k)} />
+              {topic(({ equipment: 'topicEquipment', financing: 'topicFinancing', trade_fairs: 'topicTradeFairs', ai_adoption: 'topicAi', international: 'topicInternational' } as const)[k])}
+            </label>
+          ))}
         </div>
       </fieldset>
       <fieldset>

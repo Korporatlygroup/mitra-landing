@@ -8,7 +8,7 @@ import { servePublicPage } from './public-page-cache.mjs';
 
 export * from './.open-next/worker.js';
 
-const OPEN_PATHS = new Set(['/api/v1/health', '/api/v1/jobs/gov', '/api/v1/jobs/rescan']);
+const OPEN_PATHS = new Set(['/api/v1/health', '/api/v1/jobs/gov', '/api/v1/jobs/rescan', '/api/v1/email/unsubscribe', '/api/v1/webhooks/resend']);
 
 async function sameSecret(a, b) {
   const enc = new TextEncoder();
@@ -37,12 +37,19 @@ function presentedKey(request) {
 }
 
 export default {
-  // Cron Trigger (see wrangler config): runs the transactional notification email job inside this same Worker. The request goes straight to
-  // the application handler (not through the public gate) and carries the job secret, so only this code path can start a run.
+  // Cron Trigger (see wrangler config): runs the account notification email job inside this same Worker, and, only when
+  // SCHEDULE_GOV_JOBS is "on", the programme monitoring job (reminders, new-match notices, news digest). Optional email therefore
+  // starts only when a person switches it on. The request goes straight to the application handler and carries the job secret.
   async scheduled(_event, env, ctx) {
-    if (!env.CRON_SECRET || !env.SITE_URL) return;
-    const req = new Request(`${env.SITE_URL}/api/v1/jobs/notify`, { method: 'POST', headers: { authorization: `Bearer ${env.CRON_SECRET}` } });
-    ctx.waitUntil(app.fetch(req, env, ctx).then(async (r) => { if (!r.ok) console.error('notify job failed', { status: r.status }); }));
+    if (!env.SITE_URL) return;
+    const jobs = [['notify', env.CRON_SECRET]];
+    // The programme job is heavier: once every ten minutes is enough.
+    if (env.SCHEDULE_GOV_JOBS === 'on' && new Date(_event.scheduledTime).getUTCMinutes() % 10 === 0) jobs.push(['gov', env.GOV_WORKER_SECRET]);
+    for (const [name, secret] of jobs) {
+      if (!secret) continue;
+      const req = new Request(`${env.SITE_URL}/api/v1/jobs/${name}`, { method: 'POST', headers: { authorization: `Bearer ${secret}` } });
+      ctx.waitUntil(app.fetch(req, env, ctx).then(async (r) => { if (!r.ok) console.error(`${name} job failed`, { status: r.status }); }));
+    }
   },
   async fetch(request, env, ctx) {
     if (env.ACCESS_GATE === 'required') {

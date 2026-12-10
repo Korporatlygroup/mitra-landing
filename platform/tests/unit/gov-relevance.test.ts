@@ -129,3 +129,29 @@ describe("management's agropreneur example and variations", () => {
     expect(run({ ...p, interests: [], target_markets: [] }).alternatives).toContain('generalFinancing'); // general finance stays visible
   });
 });
+
+describe('relevance: narrow, restricted and guarantee items are never direct matches', () => {
+  const base = { verification_status: 'verified', application_status: 'open', is_stale: false, funding_type: 'financing', data: { rules: [] } };
+  const run = (attrs: Record<string, unknown>, interests: string[], extra: Record<string, unknown> = {}) => {
+    const p = { ...base, ...extra, attrs };
+    const profile = { interests, sector: 'food-beverage' } as never;
+    return relevance(p, profile, matchProgramme(p, profile), new Date('2026-12-10'));
+  };
+  it('does not recommend an export-only item to someone with other needs', () => {
+    expect(run({ focus: ['export'], funding_purposes: ['marketing'] }, ['grants'], { funding_type: 'grant' }).group).toBe('none');
+    expect(run({ focus: ['export'], funding_purposes: ['export'] }, ['export']).group).toBe('matches');
+  });
+  it('shows a digital-only facility to an equipment seeker only as an alternative, with the reason', () => {
+    const r = run({ focus: ['digitalisation'], funding_purposes: ['equipment'] }, ['equipment']);
+    expect(r.group).toBe('alternative');
+    expect(r.reasons).toContainEqual({ code: 'focus', values: ['digitalisation'] });
+  });
+  it('never assumes a restricted group and never calls a guarantee a direct match', () => {
+    expect(run({ restricted_to: ['women'], funding_purposes: ['equipment'] }, ['equipment']).group).toBe('alternative');
+    expect(run({ is_guarantee: true, funding_purposes: ['equipment'] }, ['equipment']).group).toBe('alternative');
+  });
+  it('says when applications are not confirmed open', () => {
+    const r = run({ funding_purposes: ['equipment'] }, ['equipment'], { application_status: 'unknown' });
+    expect(r.reasons).toContainEqual({ code: 'applications_not_confirmed' });
+  });
+});

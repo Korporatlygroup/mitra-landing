@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
 import { pageTitle } from '@/lib/metadata';
 import { getOptionalUser } from '@/server/session';
-import { getNewsPrefs, listNews, newsDeadlines, NEWS_CATEGORIES, NEWS_PAGE, type NewsCategory, type NewsItem } from '@/server/services/news';
+import { getNewsPrefs, listNews, newsDeadlines, NEWS_CATEGORIES, NEWS_PAGE, NEWS_TAGS, type NewsCategory, type NewsItem, type NewsTag } from '@/server/services/news';
 import { getBusinessProfile, listCategories } from '@/server/services/verification';
 import { getWorkspace } from '@/server/workspace';
 import { toggleSaveNewsAction } from './actions';
@@ -45,11 +45,12 @@ export default async function NewsPage({
   const personal = Boolean(sector || state);
 
   const raw = typeof sp.topic === 'string' ? sp.topic : '';
-  const topic: 'for-you' | 'saved' | NewsCategory | 'all' = raw === 'saved' && user ? 'saved' : raw === 'for-you' && personal ? 'for-you' : (NEWS_CATEGORIES as readonly string[]).includes(raw) ? (raw as NewsCategory) : personal && !raw ? 'for-you' : 'all';
+  const topics: readonly string[] = [...NEWS_CATEGORIES, ...NEWS_TAGS];
+  const topic: 'for-you' | 'saved' | NewsCategory | NewsTag | 'all' = raw === 'saved' && user ? 'saved' : raw === 'for-you' && personal ? 'for-you' : topics.includes(raw) ? (raw as NewsCategory | NewsTag) : personal && !raw ? 'for-you' : 'all';
   const page = Math.max(1, Math.min(80, Number(typeof sp.page === 'string' ? sp.page : '1') || 1));
 
   const res = await listNews(supabase, {
-    category: (NEWS_CATEGORIES as readonly string[]).includes(topic) ? (topic as NewsCategory) : null,
+    category: topics.includes(topic) ? (topic as NewsCategory | NewsTag) : null,
     sector: topic === 'for-you' ? sector : null,
     state: topic === 'for-you' ? state : null,
     savedOnly: topic === 'saved',
@@ -63,6 +64,7 @@ export default async function NewsPage({
   const chips: { key: string; label: string }[] = [
     ...(personal ? [{ key: 'for-you', label: t('news2.chipFor') }] : [{ key: 'all', label: t('news2.chipAll') }]),
     ...NEWS_CATEGORIES.map((c) => ({ key: c, label: t(`news2.${CAT_STYLE[c].label}`) })),
+    ...NEWS_TAGS.map((k) => ({ key: k, label: t(`news2.${({ equipment: 'topicEquipment', financing: 'topicFinancing', trade_fairs: 'topicTradeFairs', ai_adoption: 'topicAi', international: 'topicInternational' } as const)[k]}`) })),
     ...(user ? [{ key: 'saved', label: t('news2.chipSaved') }] : []),
   ];
 

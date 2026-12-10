@@ -6,8 +6,11 @@ import { updateNewsPrefsAction } from '@/app/[locale]/news/actions';
 import { Switch } from '@/components/ui/Overlay';
 import type { NewsPrefs } from '@/server/services/news';
 
-const TOPICS = ['grants', 'training', 'deadlines', 'community'] as const;
-const TOPIC_KEY = { grants: 'topicGrants', training: 'topicTraining', deadlines: 'topicDeadlines', community: 'topicCommunity' } as const;
+const TOPICS = ['grants', 'equipment', 'financing', 'training', 'trade_fairs', 'ai_adoption', 'international', 'deadlines', 'community'] as const;
+const TOPIC_KEY = {
+  grants: 'topicGrants', equipment: 'topicEquipment', financing: 'topicFinancing', training: 'topicTraining', trade_fairs: 'topicTradeFairs',
+  ai_adoption: 'topicAi', international: 'topicInternational', deadlines: 'topicDeadlines', community: 'topicCommunity',
+} as const;
 
 /** "Your bulletin": one switch per topic, the weekly email switch and the language. Each change is saved at once. */
 export default function BulletinPrefs({ initial }: { initial: NewsPrefs }) {
@@ -47,6 +50,20 @@ export default function BulletinPrefs({ initial }: { initial: NewsPrefs }) {
         <span>{t('weeklySwitch')}</span>
         <Switch checked={p.weekly_email} onChange={(v) => change({ weekly_email: v })} label={t('weeklySwitch')} />
       </div>
+      {p.weekly_email ? (
+        <div style={{ marginBottom: 4 }}>
+          <span className="lbl" id="bp-freq">
+            {t('frequency')}
+          </span>
+          <div className="seg" role="group" aria-labelledby="bp-freq">
+            {(['weekly', 'fortnightly'] as const).map((f) => (
+              <button key={f} type="button" className="seg-btn" aria-pressed={p.digest_frequency === f} onClick={() => change({ digest_frequency: f })}>
+                {t(f)}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
       {TOPICS.map((k) => (
         <div key={k} className="sw-row">
           <span>{t(TOPIC_KEY[k])}</span>

@@ -7,6 +7,8 @@ export interface MailMessage {
   html?: string;
   /** Lets the provider drop a repeated send of the same message (Resend honours it for 24 hours). */
   idempotencyKey?: string;
+  /** Extra message headers (the unsubscribe headers on optional emails). */
+  headers?: Record<string, string>;
 }
 
 export interface Mailer {
@@ -50,7 +52,7 @@ export function createSmtpMailer(env: Record<string, string | undefined> = proce
   const transport = nodemailer.createTransport(smtpUrl);
   return {
     async send(message) {
-      await transport.sendMail({ from, to: message.to, subject: message.subject, text: message.text, html: message.html });
+      await transport.sendMail({ from, to: message.to, subject: message.subject, text: message.text, html: message.html, headers: message.headers });
     },
   };
 }
@@ -76,7 +78,7 @@ export function createResendMailer(env: Record<string, string | undefined> = pro
             'Content-Type': 'application/json',
             ...(message.idempotencyKey ? { 'Idempotency-Key': message.idempotencyKey.slice(0, 256) } : {}),
           },
-          body: JSON.stringify({ from, to: [message.to], subject: message.subject, text: message.text, ...(message.html ? { html: message.html } : {}) }),
+          body: JSON.stringify({ from, to: [message.to], subject: message.subject, text: message.text, ...(message.html ? { html: message.html } : {}), ...(message.headers ? { headers: message.headers } : {}) }),
           signal: AbortSignal.timeout(15_000),
         });
       } catch {

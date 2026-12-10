@@ -379,6 +379,8 @@ export async function listUnscannedProductMedia(limit: number): Promise<{ id: st
 // ---------------------------------------------------------------------------------------------------------------
 
 const GOV_WORKER_RPCS = [
+  'news_digest_items',
+  'email_recipient',
   'gov_enqueue_due_jobs', 'gov_claim_jobs', 'gov_job_source', 'gov_complete_job', 'gov_fail_job', 'gov_submit_candidate', 'gov_mark_missing',
   'gov_enqueue_reminders', 'gov_dispatch_outbox', 'gov_mark_email',
   'gov_last_validators', 'gov_record_page', 'gov_mark_unchanged',
@@ -411,5 +413,17 @@ export async function govWorkerRpc(
     return { data, error: error ? { code: error.code, message: error.message } : null };
   } catch {
     return { data: null, error: { message: 'worker_unavailable' } };
+  }
+}
+
+const EMAIL_RPCS = ['email_unsubscribe', 'email_suppress'] as const;
+/** The unsubscribe page and the provider's bounce reports: nobody is signed in, so the service role calls exactly these two. */
+export async function emailRpc(name: (typeof EMAIL_RPCS)[number], args: Record<string, unknown>): Promise<{ data: unknown; error: { message: string } | null }> {
+  if (!EMAIL_RPCS.includes(name)) return { data: null, error: { message: 'rpc_not_allowed' } };
+  try {
+    const { data, error } = await serviceClient().rpc(name, args);
+    return { data, error: error ? { message: error.message } : null };
+  } catch {
+    return { data: null, error: { message: 'unavailable' } };
   }
 }

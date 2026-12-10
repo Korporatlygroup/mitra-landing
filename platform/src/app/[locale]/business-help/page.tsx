@@ -240,6 +240,11 @@ export default async function BusinessHelpHome({
               <p className="mut" role="status" style={{ margin: '0 0 12px', fontSize: '0.875rem' }}>
                 {t('opps.results', { n: shown.length })}
               </p>
+              {tab === 'recommended' && answered && groups.some((g) => g.key === 'matches' && g.items.length > 0 && !g.items.some((e) => e.p.application_status === 'open')) ? (
+                <p className="banner" role="note" data-testid="none-open">
+                  {t('biz.noneOpen')}
+                </p>
+              ) : null}
               {groups.map((g) =>
                 g.items.length === 0 && !g.empty ? null : (
                   <section key={g.key} data-group={g.key} aria-label={g.title ?? undefined}>

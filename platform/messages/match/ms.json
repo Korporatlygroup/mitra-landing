@@ -68,7 +68,11 @@
     "amount_below_min": "Anda memerlukan kurang daripada jumlah minimum yang diterbitkan",
     "status_unconfirmed": "INOK tidak dapat mengesahkannya baru-baru ini",
     "conditions_undocumented": "Syarat penyedia tidak diterbitkan sepenuhnya. Tanya mereka dahulu",
-    "missing": "Tambah pada profil anda untuk disemak: {values}"
+    "missing": "Tambah pada profil anda untuk disemak: {values}",
+    "focus": "Hanya untuk: {values}",
+    "restricted": "Hanya untuk kumpulan tertentu: {values}. Sahkan kelayakan anda",
+    "guarantee": "Ini sokongan kredit bagi pinjaman bank. Ia tidak memberi anda wang dengan sendirinya",
+    "applications_not_confirmed": "Permohonan belum disahkan dibuka. Tanya penyedia"
    },
    "interests": "Apa yang anda cari?",
    "interestsHint": "Pilih semua yang berkenaan. Semua soalan di sini adalah pilihan.",
@@ -99,7 +103,18 @@
    "update": "Kemas kini keperluan saya",
    "repayable": "Perlu dibayar balik",
    "notRepayable": "Tidak perlu dibayar balik",
-   "why": "Mengapa anda melihat ini"
+   "why": "Mengapa anda melihat ini",
+   "group": {
+    "women": "perniagaan milik wanita",
+    "youth": "golongan belia",
+    "persons_with_disabilities": "orang kurang upaya",
+    "other_group": "kumpulan yang dinamakan penyedia",
+    "green": "projek hijau atau kelestarian"
+   },
+   "noneOpen": "Tiada padanan yang disahkan dibuka untuk permohonan sekarang. Semak dengan penyedia dahulu.",
+   "incorporatedOn": "Tarikh diperbadankan atau didaftarkan (pilihan)",
+   "stateInc": "Negeri diperbadankan (pilihan)",
+   "countryInc": "Negara diperbadankan (pilihan)"
   },
   "opps": {
    "tabAll": "Semua peluang",

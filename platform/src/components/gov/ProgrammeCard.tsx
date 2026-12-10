@@ -36,7 +36,7 @@ export default async function ProgrammeCard({
   const t = await getTranslations({ locale, namespace: 'gov' });
   const fmt = await getFormatter({ locale });
   const label = (code: string, v: string) =>
-    code === 'purpose' || code === 'type' ? t(`biz.interest.${v}`) : code === 'industry' ? t(`biz.industry.${v}`) : code === 'market' ? (new Intl.DisplayNames([locale], { type: 'region' }).of(v) ?? v) : v;
+    code === 'purpose' || code === 'type' ? t(`biz.interest.${v}`) : code === 'industry' ? t(`biz.industry.${v}`) : code === 'restricted' || v === 'green' ? t(`biz.group.${v}`) : code === 'focus' ? t(`biz.interest.${v}`) : code === 'market' ? (new Intl.DisplayNames([locale], { type: 'region' }).of(v) ?? v) : v;
   const date = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: 'UTC' });
   const amount = p.amount_max ? (p.amount_min && p.amount_min !== p.amount_max ? t('card.amountRange', { min: formatRm(p.amount_min), max: formatRm(p.amount_max) }) : t('card.upTo', { max: formatRm(p.amount_max) })) : t('card.amountUnknown');
   const statusInput = { publication_state: 'published', verification_status: p.verification_status, application_status: p.application_status, closes_on: p.closes_on, is_stale: p.is_stale };

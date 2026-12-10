@@ -12,6 +12,8 @@ alter table public.gov_assistance_profiles
   add column industries text[] not null default '{}' check (cardinality(industries) <= 3),
   add column target_markets text[] not null default '{}' check (cardinality(target_markets) <= 16 and target_markets <@ array['MY', 'IN', 'SG', 'ID', 'TH', 'VN', 'BN', 'CN', 'JP', 'KR', 'AE', 'SA', 'LK', 'GB', 'AU', 'US']::text[]),
   add column year_established integer check (year_established between 1900 and 2100),
+  add column incorporated_on date,
+  add column state_of_incorporation text check (char_length(state_of_incorporation) <= 40),
   add column sells_online boolean,
   add column online_platforms text check (char_length(online_platforms) <= 200),
   add column memberships_note text check (char_length(memberships_note) <= 200),
@@ -35,17 +37,17 @@ begin
   begin
     -- Fields that are absent from the request keep their stored value; an empty string or empty list clears them.
     r := jsonb_populate_record(cur, (select coalesce(jsonb_object_agg(k, case when p_data -> k = to_jsonb(''::text) then 'null'::jsonb else p_data -> k end), '{}'::jsonb)
-      from unnest(array['interests', 'funding_amount', 'industries', 'target_markets', 'year_established', 'sells_online', 'online_platforms', 'memberships_note', 'halal', 'paid_up_capital', 'annual_turnover', 'country_of_incorporation']) k where p_data ? k));
+      from unnest(array['interests', 'funding_amount', 'industries', 'target_markets', 'year_established', 'sells_online', 'online_platforms', 'memberships_note', 'halal', 'paid_up_capital', 'annual_turnover', 'country_of_incorporation', 'incorporated_on', 'state_of_incorporation']) k where p_data ? k));
     insert into public.gov_assistance_profiles as t (org_id, needs, business_size, employees, years_operating, registration, sector, state,
-      community, citizenship, owner_age, updated_by, interests, funding_amount, industries, target_markets, year_established, sells_online, online_platforms, memberships_note, halal, paid_up_capital, annual_turnover, country_of_incorporation)
+      community, citizenship, owner_age, updated_by, interests, funding_amount, industries, target_markets, year_established, sells_online, online_platforms, memberships_note, halal, paid_up_capital, annual_turnover, country_of_incorporation, incorporated_on, state_of_incorporation)
     values (p_org, v_needs, nullif(p_data ->> 'business_size', ''), (nullif(p_data ->> 'employees', ''))::int,
       (nullif(p_data ->> 'years_operating', ''))::int, nullif(p_data ->> 'registration', ''), nullif(left(p_data ->> 'sector', 80), ''),
       nullif(left(p_data ->> 'state', 60), ''), nullif(p_data ->> 'community', ''), nullif(p_data ->> 'citizenship', ''),
-      (nullif(p_data ->> 'owner_age', ''))::int, auth.uid(), coalesce(r.interests, '{}'), r.funding_amount, coalesce(r.industries, '{}'), coalesce(r.target_markets, '{}'), r.year_established, r.sells_online, r.online_platforms, r.memberships_note, r.halal, r.paid_up_capital, r.annual_turnover, r.country_of_incorporation)
+      (nullif(p_data ->> 'owner_age', ''))::int, auth.uid(), coalesce(r.interests, '{}'), r.funding_amount, coalesce(r.industries, '{}'), coalesce(r.target_markets, '{}'), r.year_established, r.sells_online, r.online_platforms, r.memberships_note, r.halal, r.paid_up_capital, r.annual_turnover, r.country_of_incorporation, r.incorporated_on, r.state_of_incorporation)
     on conflict (org_id) do update set needs = excluded.needs, business_size = excluded.business_size, employees = excluded.employees,
       years_operating = excluded.years_operating, registration = excluded.registration, sector = excluded.sector, state = excluded.state,
       community = excluded.community, citizenship = excluded.citizenship, owner_age = excluded.owner_age,
-      interests = excluded.interests, funding_amount = excluded.funding_amount, industries = excluded.industries, target_markets = excluded.target_markets, year_established = excluded.year_established, sells_online = excluded.sells_online, online_platforms = excluded.online_platforms, memberships_note = excluded.memberships_note, halal = excluded.halal, paid_up_capital = excluded.paid_up_capital, annual_turnover = excluded.annual_turnover, country_of_incorporation = excluded.country_of_incorporation,
+      interests = excluded.interests, funding_amount = excluded.funding_amount, industries = excluded.industries, target_markets = excluded.target_markets, year_established = excluded.year_established, sells_online = excluded.sells_online, online_platforms = excluded.online_platforms, memberships_note = excluded.memberships_note, halal = excluded.halal, paid_up_capital = excluded.paid_up_capital, annual_turnover = excluded.annual_turnover, country_of_incorporation = excluded.country_of_incorporation, incorporated_on = excluded.incorporated_on, state_of_incorporation = excluded.state_of_incorporation,
       version = t.version + 1, updated_by = auth.uid(), updated_at = now()
     returning version into v_new;
   exception when check_violation or invalid_text_representation or numeric_value_out_of_range then
@@ -70,7 +72,7 @@ $$
         else p_c -> k end as v
     from unnest(array['name', 'description', 'funding_type', 'amount_min', 'amount_max', 'currency', 'application_channel',
       'application_url', 'info_url', 'opens_on', 'closes_on', 'application_status', 'documents', 'terms', 'rules', 'review_notes', 'extraction_status',
-      'category', 'beneficiary_type', 'sectors', 'states', 'opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on']) k
+      'category', 'beneficiary_type', 'sectors', 'states', 'opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on', 'focus', 'restricted_to', 'is_guarantee']) k
     where p_c ? k and jsonb_typeof(p_c -> k) <> 'null'
   ) t
 $$;
@@ -110,9 +112,14 @@ begin
      or exists (select 1 from jsonb_array_elements(coalesce(p_c -> 'funding_purposes', '[]'::jsonb)) e
        where jsonb_typeof(e) <> 'string' or (e #>> '{}') not in ('equipment', 'machinery', 'working_capital', 'expansion', 'renovation', 'digitalisation', 'marketing', 'ai_adoption', 'training', 'export', 'import_sourcing')) then return 'funding_purposes'; end if;
   if jsonb_typeof(coalesce(p_c -> 'repayment_required', 'null'::jsonb)) not in ('boolean', 'null') then return 'repayment_required'; end if;
+  if jsonb_typeof(coalesce(p_c -> 'is_guarantee', 'null'::jsonb)) not in ('boolean', 'null') then return 'is_guarantee'; end if;
+  if jsonb_typeof(coalesce(p_c -> 'focus', '[]'::jsonb)) <> 'array' or exists (select 1 from jsonb_array_elements(coalesce(p_c -> 'focus', '[]'::jsonb)) e
+       where jsonb_typeof(e) <> 'string' or (e #>> '{}') not in ('digitalisation', 'ai_adoption', 'export', 'green')) then return 'focus'; end if;
+  if jsonb_typeof(coalesce(p_c -> 'restricted_to', '[]'::jsonb)) <> 'array' or exists (select 1 from jsonb_array_elements(coalesce(p_c -> 'restricted_to', '[]'::jsonb)) e
+       where jsonb_typeof(e) <> 'string' or (e #>> '{}') not in ('women', 'youth', 'persons_with_disabilities', 'other_group')) then return 'restricted_to'; end if;
   -- A grant is never repayable; financing must not be presented as a grant.
   if (p_c ->> 'funding_type') = 'grant' and p_c -> 'repayment_required' = 'true'::jsonb then return 'grant_repayable'; end if;
-  foreach k in array array['event_location', 'provider_country', 'financing_rate', 'fees', 'published_on'] loop
+  foreach k in array array['event_location', 'provider_country', 'financing_rate', 'fees', 'published_on', 'focus', 'restricted_to', 'is_guarantee'] loop
     if char_length(coalesce(p_c ->> k, '')) > 300 then return k; end if;
   end loop;
   foreach k in array array['sectors', 'states', 'documents', 'target_markets', 'eligible_countries'] loop
@@ -147,7 +154,7 @@ begin
   end if;
   v_canon := private.gov_canonical(p_candidate);
   if base.id is not null then
-    foreach k in array array['category', 'beneficiary_type', 'sectors', 'states', 'opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on'] loop
+    foreach k in array array['category', 'beneficiary_type', 'sectors', 'states', 'opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on', 'focus', 'restricted_to', 'is_guarantee'] loop
       if not (v_canon ? k) and base.data ? k then v_canon := v_canon || jsonb_build_object(k, base.data -> k); end if;
     end loop;
   end if;
@@ -162,7 +169,7 @@ begin
     end if;
     foreach k in array array['name', 'description', 'funding_type', 'amount_min', 'amount_max', 'currency', 'application_channel',
       'application_url', 'info_url', 'opens_on', 'closes_on', 'application_status', 'documents', 'terms', 'rules',
-      'category', 'beneficiary_type', 'sectors', 'states', 'opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on'] loop
+      'category', 'beneficiary_type', 'sectors', 'states', 'opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on', 'focus', 'restricted_to', 'is_guarantee'] loop
       if base.data -> k is distinct from v_canon -> k then
         v_diff := v_diff || jsonb_build_object(k, jsonb_build_object('old', base.data -> k, 'new', v_canon -> k));
       end if;
@@ -233,7 +240,7 @@ begin
     if base.data_sha256 = v_sha then perform private.raise_error('conflict', 'no_change'); end if;
     foreach k in array array['name', 'description', 'funding_type', 'amount_min', 'amount_max', 'currency', 'application_channel',
       'application_url', 'info_url', 'opens_on', 'closes_on', 'application_status', 'documents', 'terms', 'rules',
-      'category', 'beneficiary_type', 'sectors', 'states', 'opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on'] loop
+      'category', 'beneficiary_type', 'sectors', 'states', 'opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on', 'focus', 'restricted_to', 'is_guarantee'] loop
       if base.data -> k is distinct from v_canon -> k then
         v_diff := v_diff || jsonb_build_object(k, jsonb_build_object('old', base.data -> k, 'new', v_canon -> k));
       end if;
@@ -321,7 +328,7 @@ $$
     (p.last_checked_at is null or p.last_checked_at < now() - make_interval(hours => s.freshness_hours)),
     coalesce(v.data -> 'rules', '[]'::jsonb), p.verification_status, p.category, p.beneficiary_type,
     coalesce(v.data -> 'sectors', '[]'::jsonb), coalesce(v.data -> 'states', '[]'::jsonb),
-    coalesce((select jsonb_object_agg(k, v.data -> k) from unnest(array['opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on']) k where v.data ? k), '{}'::jsonb)
+    coalesce((select jsonb_object_agg(k, v.data -> k) from unnest(array['opportunity_type', 'funding_purposes', 'target_markets', 'event_location', 'provider_country', 'eligible_countries', 'repayment_required', 'financing_rate', 'fees', 'published_on', 'focus', 'restricted_to', 'is_guarantee']) k where v.data ? k), '{}'::jsonb)
   from public.gov_programmes p
   join public.gov_programme_versions v on v.id = p.current_version_id
   join public.gov_sources s on s.id = p.source_id

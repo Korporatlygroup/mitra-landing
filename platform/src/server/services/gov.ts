@@ -88,7 +88,7 @@ export interface GovSavedRow {
   verification_status: string;
 }
 
-export type GovProfile = AssistanceProfile & { org_id: string; version: number; sells_online?: boolean | null; online_platforms?: string | null; memberships_note?: string | null };
+export type GovProfile = AssistanceProfile & { org_id: string; version: number; sells_online?: boolean | null; online_platforms?: string | null; memberships_note?: string | null; incorporated_on?: string | null; state_of_incorporation?: string | null; country_of_incorporation?: string | null };
 
 export interface GovPrefs {
   new_match: boolean;

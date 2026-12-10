@@ -68,7 +68,11 @@
     "amount_below_min": "You need less than the published minimum",
     "status_unconfirmed": "INOK has not been able to confirm this recently",
     "conditions_undocumented": "The provider's conditions are not fully published. Ask them first",
-    "missing": "Add to your profile to check: {values}"
+    "missing": "Add to your profile to check: {values}",
+    "focus": "Only for: {values}",
+    "restricted": "Only for a particular group: {values}. Confirm that you qualify",
+    "guarantee": "This is a guarantee that supports a loan from a bank. It does not pay you money by itself",
+    "applications_not_confirmed": "Applications are not confirmed open. Ask the provider"
    },
    "interests": "What are you looking for?",
    "interestsHint": "Choose everything that applies. Every question here is optional.",
@@ -99,7 +103,18 @@
    "update": "Update my needs",
    "repayable": "Repayable",
    "notRepayable": "Not repayable",
-   "why": "Why you see this"
+   "why": "Why you see this",
+   "group": {
+    "women": "women-owned businesses",
+    "youth": "young people",
+    "persons_with_disabilities": "persons with disabilities",
+    "other_group": "a group named by the provider",
+    "green": "green or sustainability projects"
+   },
+   "noneOpen": "None of the matches is confirmed open for applications now. Check with the provider before you plan.",
+   "incorporatedOn": "Date of incorporation or registration (optional)",
+   "stateInc": "State of incorporation (optional)",
+   "countryInc": "Country of incorporation (optional)"
   },
   "opps": {
    "tabAll": "All opportunities",

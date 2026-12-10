@@ -22,6 +22,11 @@ export interface OpportunityAttrs {
   financing_rate?: string;
   fees?: string;
   published_on?: string;
+  /** The money or help is only for this field (for example a digital-only facility, or an export-only grant). */
+  focus?: string[];
+  /** A group the provider limits it to that INOK does not ask about. It is never assumed either way. */
+  restricted_to?: string[];
+  is_guarantee?: boolean;
 }
 
 export interface RelevanceProgramme extends MatchProgramme {
@@ -34,11 +39,12 @@ export interface RelevanceProgramme extends MatchProgramme {
 
 export type Reason =
   | { code: 'purpose'; values: string[] }
+  | { code: 'focus' | 'restricted'; values: string[] }
   | { code: 'type'; values: string[] }
   | { code: 'industry'; values: string[] }
   | { code: 'state'; values: string[] }
   | { code: 'market'; values: string[] }
-  | { code: 'general' | 'purpose_unstated' | 'amount_fits' | 'amount_above_max' | 'amount_below_min' | 'status_unconfirmed' | 'conditions_undocumented' };
+  | { code: 'general' | 'purpose_unstated' | 'amount_fits' | 'amount_above_max' | 'amount_below_min' | 'status_unconfirmed' | 'conditions_undocumented' | 'guarantee' | 'applications_not_confirmed' };
 
 export interface Relevance {
   /** matches: answers what the business asked for. alternative: possibly useful, clearly labelled. none: not recommended. */
@@ -83,6 +89,12 @@ export function relevance(p: RelevanceProgramme, profile: AssistanceProfile, mat
   // Domestic reach is the normal case, so only markets outside Malaysia count as an international interest.
   const marketHit = both(attrs.target_markets, (profile.target_markets ?? []).filter((m) => m !== 'MY'));
 
+  // Limited to a field the business did not ask about: an export-only item is not recommended to someone with other needs.
+  const focus = attrs.focus ?? [];
+  const asksFocus = focus.some((f) => interests.includes(f) || (f === 'export' && (interests.includes('events') || marketHit.length > 0)));
+  const outsideFocus = focus.length > 0 && interests.length > 0 && !asksFocus;
+  if (outsideFocus && focus.includes('export')) return none;
+
   const reasons: Reason[] = [];
   if (purposeHit.length) reasons.push({ code: 'purpose', values: purposeHit });
   if (typeHit.length) reasons.push({ code: 'type', values: typeHit });
@@ -115,6 +127,11 @@ export function relevance(p: RelevanceProgramme, profile: AssistanceProfile, mat
     if (group === 'alternative' && industryHit.length === 0 && wanted.length > 0 && !wanted.some((i) => NOT_MONEY.has(i))) return none;
   }
   if (amountOut) group = 'alternative';
+  // A narrower field, a restricted group and a guarantee are shown with the reason, never as a direct match.
+  if (outsideFocus) (group = 'alternative'), reasons.push({ code: 'focus', values: focus });
+  if (attrs.restricted_to?.length) (group = 'alternative'), reasons.push({ code: 'restricted', values: attrs.restricted_to });
+  if (attrs.is_guarantee) (group = 'alternative'), reasons.push({ code: 'guarantee' });
+  if (!closed && p.application_status !== 'open') reasons.push({ code: 'applications_not_confirmed' });
   if (match.label === 'unconfirmed_programme') (group = 'alternative'), reasons.push({ code: 'status_unconfirmed' });
   if (match.label === 'requirements_not_documented') reasons.push({ code: 'conditions_undocumented' });
 

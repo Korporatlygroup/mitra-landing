@@ -88,6 +88,25 @@ export default function ProfileForm({ locale, orgId, profile, need }: { locale: 
           {checks('target_markets', MARKETS, v.target_markets, (o) => countries.of(o) ?? o)}
         </fieldset>
         {num('year_established', t('biz.yearEstablished'), v.year_established, 2100, 1900)}
+        <div className="field">
+          <label htmlFor="gp-incorporated_on">{t('biz.incorporatedOn')}</label>
+          <input id="gp-incorporated_on" name="incorporated_on" type="date" defaultValue={v.incorporated_on ?? ''} />
+        </div>
+        <div className="field">
+          <label htmlFor="gp-state_of_incorporation">{t('biz.stateInc')}</label>
+          <input id="gp-state_of_incorporation" name="state_of_incorporation" type="text" maxLength={40} defaultValue={v.state_of_incorporation ?? ''} autoComplete="off" />
+        </div>
+        <div className="field">
+          <label htmlFor="gp-country_of_incorporation">{t('biz.countryInc')}</label>
+          <select id="gp-country_of_incorporation" name="country_of_incorporation" defaultValue={v.country_of_incorporation ?? ''}>
+            <option value="">{t('f.unsure')}</option>
+            {MARKETS.map((o) => (
+              <option key={o} value={o}>
+                {countries.of(o) ?? o}
+              </option>
+            ))}
+          </select>
+        </div>
         {sel('sells_online', t('biz.sellsOnline'), ['yes', 'no'], v.sells_online === true ? 'yes' : v.sells_online === false ? 'no' : '', 'biz.yesno')}
         <div className="field">
           <label htmlFor="gp-platforms">{t('biz.platforms')}</label>
