@@ -44,7 +44,7 @@ export async function tokenOf(client: SupabaseClient): Promise<string> {
   return data.session!.access_token;
 }
 
-export async function createAdmin(role: 'admin_review' | 'admin_support' | 'admin_ops' | 'admin_super' | 'admin_content', prefix = 'adm'): Promise<Admin> {
+export async function createAdmin(role: 'admin_review' | 'admin_support' | 'admin_ops' | 'admin_super' | 'admin_content' | 'admin_editor', prefix = 'adm'): Promise<Admin> {
   const u = await createUser(`${prefix}-${role}`, { name: `Admin ${uniq(prefix)}` });
   await addMitraMember(u.id, role);
   return { ...(await enrolClient(u)), role };

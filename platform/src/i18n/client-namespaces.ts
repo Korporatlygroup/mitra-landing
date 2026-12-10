@@ -193,6 +193,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "mfa"
   ],
   "news": [
+    "@actions",
     "news2",
     "orgs.create",
     "ws.browse",

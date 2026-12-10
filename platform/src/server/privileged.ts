@@ -192,7 +192,8 @@ export async function recordRejectedUpload(
 // ---------------------------------------------------------------------------------------------------------------
 
 export const MEDIA_BUCKET = 'catalogue-media';
-export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET;
+export const COVERS_BUCKET = 'insight-covers';
+export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET;
 
 export async function uploadToBucket(bucket: StorageBucket, path: string, bytes: Uint8Array, contentType: string): Promise<{ ok: boolean }> {
   try {
@@ -425,5 +426,17 @@ export async function emailRpc(name: (typeof EMAIL_RPCS)[number], args: Record<s
     return { data, error: error ? { message: error.message } : null };
   } catch {
     return { data: null, error: { message: 'unavailable' } };
+  }
+}
+
+const STATS_RPCS = ['stats_record'] as const;
+/** Anonymous article counters: the visitor has no session, so the service role calls exactly this one. */
+export async function statsRpc(name: (typeof STATS_RPCS)[number], args: Record<string, unknown>): Promise<{ ok: boolean }> {
+  if (!STATS_RPCS.includes(name)) return { ok: false };
+  try {
+    const { error } = await serviceClient().rpc(name, args);
+    return { ok: !error };
+  } catch {
+    return { ok: false };
   }
 }

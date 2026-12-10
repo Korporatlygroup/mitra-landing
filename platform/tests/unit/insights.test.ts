@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { campaignLink, isGeneral, recommend, relevanceReasons, socialKit, trafficSource, type ReaderProfile } from '@/lib/insights';
+
+const farmer: ReaderProfile = { sectors: ['agriculture'], state: 'Perak', interests: ['equipment'], markets: ['IN'], follows: [] };
+const article = (over: Partial<Parameters<typeof relevanceReasons>[0]> = {}) => ({ category: 'news' as const, sectors: [] as string[], states: [] as string[], tags: [] as string[], markets: [] as string[], ...over });
+
+describe('recommendation reasons (relevance only, never eligibility)', () => {
+  it('recommends an agricultural opportunity to an agropreneur', () => {
+    expect(relevanceReasons(article({ category: 'grants', sectors: ['agriculture'] }), farmer)).toContain('industry');
+  });
+
+  it('brings an equipment financing article to a business seeking equipment', () => {
+    expect(relevanceReasons(article({ category: 'equipment' }), farmer)).toContain('interest');
+  });
+
+  it('matches an international trade fair on industry and target market', () => {
+    expect(relevanceReasons(article({ category: 'trade_fairs', sectors: ['agriculture'], markets: ['IN'] }), farmer)).toEqual(['industry', 'market']);
+  });
+
+  it('keeps a general Malaysian opportunity for any industry, without inventing a reason', () => {
+    const general = article({ category: 'grants', markets: ['MY'] });
+    expect(isGeneral(general)).toBe(true);
+    expect(recommend([general], { ...farmer, sectors: ['retail'], interests: [] })).toEqual([{ item: general, reasons: [] }]);
+  });
+
+  it('does not recommend what is limited to another industry or state', () => {
+    expect(recommend([article({ sectors: ['construction'], category: 'equipment' })], farmer)).toEqual([]);
+    expect(recommend([article({ states: ['Johor'] })], farmer)).toEqual([]);
+  });
+});
+
+describe('sharing and traffic sources', () => {
+  const kit = socialKit({ title: 'Loans for machines', summary: 'What to prepare before applying.', slug: 'loans-for-machines-abc123', language: 'en', keywords: ['Agriculture', 'small business'], category: 'equipment' }, 'https://app.inok.my');
+
+  it('builds one address per article and a tracked link per channel', () => {
+    expect(kit.url).toBe('https://app.inok.my/en/news/loans-for-machines-abc123');
+    expect(kit.links.facebook).toBe(campaignLink(kit.url, 'facebook', 'loans-for-machines-abc123'));
+    expect(kit.links.facebook).toContain('utm_source=facebook&utm_medium=social');
+    expect(kit.hashtags).toBe('#INOK #Agriculture #SmallBusiness');
+  });
+
+  it('uses only what the editor wrote', () => {
+    expect(kit.captions.linkedin).toContain('What to prepare before applying.');
+    expect(kit.captions.instagram).not.toContain('http');
+  });
+
+  it('classifies where a reader came from', () => {
+    expect(trafficSource('linkedin', '', 'app.inok.my')).toBe('linkedin');
+    expect(trafficSource(null, '', 'app.inok.my')).toBe('direct');
+    expect(trafficSource(null, 'https://www.google.com.my/', 'app.inok.my')).toBe('search');
+    expect(trafficSource(null, 'https://app.inok.my/en/news', 'app.inok.my')).toBe('internal');
+    expect(trafficSource('<script>', 'https://example.org/', 'app.inok.my')).toBe('other');
+  });
+});

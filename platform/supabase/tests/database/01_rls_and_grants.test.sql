@@ -138,7 +138,7 @@ select is_empty(
 select is(
   (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'EXECUTE')),
-  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'gov_get_programme', 'gov_list_programmes', 'list_published_business_reviews', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
+  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'gov_get_programme', 'gov_list_programmes', 'insight_get', 'insights_search', 'list_published_business_reviews', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
   'S7.3 anon can execute only the three public directory reads, the four public catalogue reads the Phase 7 public programme list and the redesign public reads (news feed, live business products), nothing else in public or private');
 
 select is_empty(
@@ -252,6 +252,7 @@ select is(
         'admin_biz_products(p_status text)', 'admin_biz_product_decide(p_id uuid, p_decision text, p_note text, p_expected_version integer)', 'public_biz_products(p_slug text)',
         'news_list(p_category text, p_language text, p_sector text, p_state text, p_saved_only boolean, p_limit integer, p_offset integer)', 'news_get(p_id uuid)', 'news_deadlines(p_limit integer)',
         'news_save(p_id uuid)', 'news_unsave(p_id uuid)', 'news_get_prefs()', 'news_set_prefs(p_data jsonb)', 'admin_news_list()', 'admin_news_get(p_id uuid)',
+        'admin_insight_save(p_id uuid, p_data jsonb)', 'admin_insight_detail(p_id uuid)', 'insight_get(p_key text)', 'insights_search(p_query text, p_language text, p_limit integer)',
         'admin_news_set_tags(p_id uuid, p_tags text[])', 'admin_news_tags(p_id uuid)',
         'admin_news_save(p_id uuid, p_data jsonb, p_expected_version integer)', 'admin_news_set_status(p_id uuid, p_status text, p_publish_at timestamp with time zone, p_expected_version integer)',
         'dash_dismiss(p_org uuid, p_key text)', 'dash_active_dismissals(p_org uuid)',
@@ -275,7 +276,7 @@ select is(
   (select array_agg(p.proname::text order by p.proname)
    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and has_function_privilege('service_role', p.oid, 'EXECUTE')),
-  array['bootstrap_first_admin', 'claim_notification_emails', 'email_recipient', 'email_suppress', 'email_unsubscribe', 'gov_claim_jobs', 'gov_complete_job', 'gov_dispatch_outbox', 'gov_enqueue_due_jobs', 'gov_enqueue_reminders', 'gov_fail_job', 'gov_job_source', 'gov_last_validators', 'gov_mark_email', 'gov_mark_missing', 'gov_mark_unchanged', 'gov_record_page', 'gov_submit_candidate', 'mark_notification_email', 'news_digest_candidates', 'news_digest_claim', 'news_digest_items', 'news_digest_posts', 'news_digest_release', 'service_auth_attempt', 'service_complete_sourcing_cleanup', 'service_list_sourcing_cleanup', 'service_list_unscanned_documents', 'service_list_unscanned_product_media', 'service_list_unscanned_supplier_documents', 'service_org_recipient_emails', 'service_queue_sourcing_cleanup', 'service_record_auth_event', 'service_record_rejected_upload', 'service_register_document', 'service_register_product_media', 'service_register_sourcing_document', 'service_register_supplier_document', 'service_send_sourcing_reminders', 'service_set_product_media_scan', 'service_set_scan_result', 'service_set_supplier_document_scan'],
+  array['bootstrap_first_admin', 'claim_notification_emails', 'email_recipient', 'email_suppress', 'email_unsubscribe', 'gov_claim_jobs', 'gov_complete_job', 'gov_dispatch_outbox', 'gov_enqueue_due_jobs', 'gov_enqueue_reminders', 'gov_fail_job', 'gov_job_source', 'gov_last_validators', 'gov_mark_email', 'gov_mark_missing', 'gov_mark_unchanged', 'gov_record_page', 'gov_submit_candidate', 'mark_notification_email', 'news_digest_candidates', 'news_digest_claim', 'news_digest_items', 'news_digest_posts', 'news_digest_release', 'service_auth_attempt', 'service_complete_sourcing_cleanup', 'service_list_sourcing_cleanup', 'service_list_unscanned_documents', 'service_list_unscanned_product_media', 'service_list_unscanned_supplier_documents', 'service_org_recipient_emails', 'service_queue_sourcing_cleanup', 'service_record_auth_event', 'service_record_rejected_upload', 'service_register_document', 'service_register_product_media', 'service_register_sourcing_document', 'service_register_supplier_document', 'service_send_sourcing_reminders', 'service_set_product_media_scan', 'service_set_scan_result', 'service_set_supplier_document_scan', 'stats_record'],
   'S7.8 service_role executes exactly the 42 allow-listed service_* / bootstrap / worker functions from public (8 up to Phase 4, 6 from Phase 5, 9 from Phase 6, 10 Phase 7 worker RPCs, 4 weekly digest RPCs, 2 notification email RPCs)');
 
 select is_empty(

@@ -34,7 +34,9 @@ describe('permissions map', () => {
   it('covers every member_role enum value declared in the foundation migration', () => {
     const foundation = sql[0].text;
     const enumBody = foundation.match(/create type public\.member_role as enum \(([^)]*)\)/)![1];
-    const roles = [...enumBody.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]).sort();
+    // Plus the roles added by later migrations.
+    const added = sql.flatMap((f) => [...f.text.matchAll(/alter type public\.member_role add value (?:if not exists )?'([a-z_]+)'/g)].map((m) => m[1]));
+    const roles = [...[...enumBody.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]), ...added].sort();
     expect([...MEMBER_ROLES].sort()).toEqual(roles);
     expect(Object.keys(ROLE_PERMISSIONS).sort()).toEqual(roles);
   });
@@ -47,7 +49,7 @@ describe('permissions map', () => {
   });
 
   it('mirrors is_admin_role and requires_mfa', () => {
-    expect(MEMBER_ROLES.filter(isAdminRole).sort()).toEqual(['admin_content', 'admin_ops', 'admin_review', 'admin_super', 'admin_support']);
+    expect(MEMBER_ROLES.filter(isAdminRole).sort()).toEqual(['admin_content', 'admin_editor', 'admin_ops', 'admin_review', 'admin_super', 'admin_support']);
     expect(requiresMfa('owner', 'partner')).toBe(true);
     expect(requiresMfa('manager', 'partner')).toBe(false);
     expect(requiresMfa('owner', 'business')).toBe(false);

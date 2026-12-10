@@ -81,8 +81,8 @@ describe('organisation and member schemas', () => {
     expect(orgTypeSchema.safeParse('mitra').success).toBe(false);
     for (const t of ['business', 'buyer', 'partner']) expect(orgTypeSchema.safeParse(t).success).toBe(true);
   });
-  it('role enum has exactly the nine database roles', () => {
-    expect(memberRoleSchema.options).toHaveLength(9);
+  it('role enum has exactly the ten database roles', () => {
+    expect(memberRoleSchema.options).toHaveLength(10);
     expect(memberRoleSchema.safeParse('root').success).toBe(false);
     expect(firstMessage(memberRoleSchema.safeParse('root'))).toBe('invalid_role');
   });

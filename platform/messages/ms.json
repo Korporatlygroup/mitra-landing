@@ -221,7 +221,8 @@
     "admin_content": "Pentadbir kandungan",
     "admin_support": "Pentadbir sokongan",
     "admin_ops": "Pentadbir operasi",
-    "admin_super": "Pentadbir utama"
+    "admin_super": "Pentadbir utama",
+    "admin_editor": "Editor kandungan"
   },
   "apphome": {
     "discoverTitle": "Teroka INOK",
@@ -543,7 +544,7 @@
     "invalid_language": "Sila pilih bahasa.",
     "login_failed": "E-mel atau kata laluan tidak betul. Jika anda baru membuat akaun, sahkan e-mel anda dahulu.",
     "email_failed": "Jemputan telah disimpan tetapi e-mel tidak dapat dihantar. Batalkan dan cuba lagi.",
-    "consent_required": "Sila terima Terma Penggunaan dan Notis Privasi dahulu (Akaun saya).",
+    "consent_required": "Perniagaan yang ditampilkan memerlukan persetujuan direkodkan sebelum diterbitkan.",
     "invalid_consent": "Berlaku masalah. Sila cuba lagi.",
     "invalid_preference": "Berlaku masalah. Sila cuba lagi.",
     "invalid_throttle": "Berlaku masalah. Sila cuba lagi.",
@@ -662,7 +663,8 @@
     "amount_too_large": "Jumlah terlalu besar untuk sebut harga.",
     "invalid_details": "Sila terangkan permintaan anda (sehingga 2,000 aksara).",
     "invalid_request_type": "Sila pilih jenis permintaan.",
-    "note_required": "Sila tulis jawapan sebelum menutup permintaan."
+    "note_required": "Sila tulis jawapan sebelum menutup permintaan.",
+    "cover_too_large": "Imej muka melebihi 800 KB."
   },
   "consent": {
     "title": "Semak dan terima terma serta privasi",

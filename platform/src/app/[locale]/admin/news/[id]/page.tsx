@@ -3,9 +3,12 @@ import { notFound } from 'next/navigation';
 import NewsEditor, { type EditorPost } from '@/components/admin/NewsEditor';
 import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
+import SocialKit from '@/components/insights/SocialKit';
+import { MARKETS } from '@/lib/gov-relevance';
+import { socialKit } from '@/lib/insights';
 import { pageTitle } from '@/lib/metadata';
 import { MY_STATES, uuidSchema } from '@/lib/schemas';
-import { adminGetNews, adminNewsTags, NEWS_CATEGORIES } from '@/server/services/news';
+import { adminGetNews, adminInsightDetail, adminNewsTags, NEWS_CATEGORIES } from '@/server/services/news';
 import { getRolePermissions } from '@/server/services/orgs';
 import { listCategories } from '@/server/services/verification';
 import { requireSession } from '@/server/session';
@@ -38,15 +41,20 @@ export default async function AdminNewsPostPage({
   const t = await getTranslations({ locale });
   const mine = s.memberships.find((m) => m.org.type === 'mitra');
   const perms = mine ? await getRolePermissions(s.supabase, mine.role) : new Set<string>();
-  if (!perms.has('programme:publish')) {
+  if (!perms.has('content:edit')) {
     return (
       <p className="message message-error" role="alert">
         {t('news2.admin.noAccess')}
       </p>
     );
   }
+  const canPublish = perms.has('programme:publish');
   const cats = await listCategories(s.supabase);
+  const names = new Intl.DisplayNames([locale], { type: 'region' });
   let post: EditorPost = { id: null, version: null, title: '', summary: '', body: '', category: 'grants', language: 'en', deadline_on: '', publish_at: '', source_url: '', publisher: '', source_published_on: '', retrieved_on: '', sectors: [], states: [], status: 'new' };
+  const detail = await adminInsightDetail(s.supabase, isNew ? '00000000-0000-0000-0000-000000000000' : id);
+  const info = detail.ok ? detail.data : { programme_ids: [], programmes: [], history: [], stats: [] };
+  let slug = '';
   if (!isNew) {
     const r = await adminGetNews(s.supabase, id);
     if (!r.ok) notFound();
@@ -69,8 +77,17 @@ export default async function AdminNewsPostPage({
       sectors: (d.sectors as string[]) ?? [],
       states: (d.states as string[]) ?? [],
       tags: tags.ok ? tags.data : [],
+      keywords: (d.keywords as string[]) ?? [],
+      markets: (d.markets as string[]) ?? [],
+      featured: Boolean(d.featured),
+      social_summary: typeof d.social_summary === 'string' ? d.social_summary : '',
+      business_slug: typeof d.business_slug === 'string' ? d.business_slug : '',
+      consent_confirmed: Boolean(d.consent_confirmed),
+      cover_path: typeof d.cover_path === 'string' ? d.cover_path : '',
+      programme_ids: info.programme_ids,
       status: d.status as EditorPost['status'],
     };
+    slug = String(d.slug ?? '');
   }
   return (
     <>
@@ -87,8 +104,8 @@ export default async function AdminNewsPostPage({
           <Link href="/admin/news" className="btn btn-secondary btn-sm">
             {t('news2.admin.title')}
           </Link>
-          {post.id && post.status === 'published' ? (
-            <Link href={`/news/${post.id}`} className="btn btn-secondary btn-sm">
+          {post.id ? (
+            <Link href={`/admin/news/${post.id}/preview`} className="btn btn-secondary btn-sm">
               {t('news2.admin.preview')}
             </Link>
           ) : null}
@@ -96,10 +113,39 @@ export default async function AdminNewsPostPage({
       </div>
       <NewsEditor
         post={post}
-        categories={NEWS_CATEGORIES.map((c) => ({ value: c, label: t(`news2.chip${c[0]!.toUpperCase()}${c.slice(1)}`) }))}
+        categories={NEWS_CATEGORIES.map((c) => ({ value: c, label: t(`news2.hub.cat.${c}`) }))}
+        programmes={info.programmes}
+        markets={MARKETS.map((m) => ({ value: m, label: names.of(m) ?? m }))}
+        canPublish={canPublish}
         states={[...MY_STATES]}
         sectorLabels={cats.map((c) => ({ slug: c.slug, label: catName(locale, c) }))}
       />
+      {post.status === 'published' ? <SocialKit locale={locale} kit={socialKit({ ...post, slug, keywords: post.keywords ?? [] })} cover={post.cover_path ?? ''} /> : null}
+      {info.stats.length ? (
+        <section style={{ maxWidth: '46rem' }}>
+          <h2>{t('news2.hubAdmin.stats')}</h2>
+          <p className="hint">{t('news2.hubAdmin.statsHint')}</p>
+          <ul>
+            {info.stats.map((x) => (
+              <li key={`${x.metric}-${x.source}`}>
+                {t(`news2.hubAdmin.metric.${x.metric}`)} · {x.source}: <strong>{x.total}</strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {info.history.length ? (
+        <section style={{ maxWidth: '46rem' }}>
+          <h2>{t('news2.hubAdmin.history')}</h2>
+          <ul>
+            {info.history.map((h, i) => (
+              <li key={i}>
+                {h.action} · {new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' }).format(new Date(h.at))}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </>
   );
 }

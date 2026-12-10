@@ -39,6 +39,7 @@ describe('privileged (service-role) boundary', () => {
       'recordRejectedUpload',
       // Phase 5: supplier evidence and product images
       'MEDIA_BUCKET',
+      'COVERS_BUCKET',
       'uploadToBucket',
       'downloadFromBucket',
       'deleteFromBucket',
@@ -57,6 +58,7 @@ describe('privileged (service-role) boundary', () => {
       'govWorkerRpc',
       // Unsubscribe link and provider bounce reports (two whitelisted RPCs only)
       'emailRpc',
+      'statsRpc',
     ]);
   });
 
