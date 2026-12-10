@@ -117,7 +117,7 @@ test('B + C personalised matching, saving and self-reported application tracking
 
   // Answer the one question this programme asks.
   await page.goto(`/en/business-help/find?org=${orgId}`);
-  await page.locator('#gp-state').fill('Selangor');
+  await page.locator('#gp-state').selectOption('Selangor');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
   await expect(page.getByText(t('en', 'find.saved'))).toBeVisible();
   await expect(card(page, 'grant')).toContainText(t('en', 'match.potential_match'));
@@ -135,11 +135,11 @@ test('B + C personalised matching, saving and self-reported application tracking
   // Another state: the same programme now "may not meet".
   await page.goto(`/en/business-help/find?org=${orgId}`);
   await page.locator('#gov-profile-h').click();
-  await page.locator('#gp-state').fill('Johor');
+  await page.locator('#gp-state').selectOption('Johor');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
   await expect(card(page, 'grant')).toContainText(t('en', 'match.known_requirement_not_met'));
   await page.locator('#gov-profile-h').click();
-  await page.locator('#gp-state').fill('Selangor');
+  await page.locator('#gp-state').selectOption('Selangor');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
 
   // Save it, then record the self-reported stages. The note says these are not agency updates.

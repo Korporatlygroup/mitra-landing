@@ -162,6 +162,110 @@
   },
   "f": {
    "bumiputera": "Bumiputera"
+  },
+  "cond": {
+   "title": "Provider's conditions",
+   "hint": "Record only what the provider publishes, with their wording. Leave empty for a general opportunity open to everyone.",
+   "all": "All must be met",
+   "any": "At least one must be met",
+   "betweenGroups": "Between the groups",
+   "inGroup": "Inside this group",
+   "group": "Condition group {n}",
+   "fieldLabel": "What the condition is about",
+   "compare": "Comparison",
+   "value": "Value",
+   "onOrAfter": "On or after",
+   "onOrBefore": "On or before",
+   "atLeast": "At least",
+   "atMost": "At most",
+   "anyOf": "Any of these",
+   "quote": "Provider's wording",
+   "remove": "Remove condition",
+   "addCondition": "Add condition to this group",
+   "addGroup": "Add another group",
+   "addFirst": "Add a condition",
+   "previewTitle": "Matching preview",
+   "previewHint": "Based on the saved article. Only totals are shown; no business is named.",
+   "fromProgramme": "No conditions were typed, so those of the linked programmes are used (meeting any one programme is enough).",
+   "cMatch": "Match",
+   "cIncomplete": "Information missing",
+   "cNoMatch": "Do not match",
+   "totals": "{total} registered businesses. {email} matching businesses have asked for email updates (no email is sent from here).",
+   "missingTitle": "Answers most often missing",
+   "announced": "Announced in the app: {n} notices.",
+   "notAnnounced": "Not announced yet.",
+   "providerTitle": "What the provider asks for",
+   "anyGroup": "Meeting any one of these sets is enough.",
+   "allGroups": "Every set below applies.",
+   "anyOfThese": "At least one of these:",
+   "allOfThese": "All of these:",
+   "missingList": "Still needed: {list}.",
+   "disclaimer": "INOK passes this information on. The provider decides who is accepted.",
+   "updateProfile": "Update my business details",
+   "outcome": {
+    "match": "Your answers do not conflict with the conditions that can be compared.",
+    "incomplete": "We cannot compare yet.",
+    "no_match": "Based on your answers, at least one condition is not met."
+   },
+   "state": {
+    "met": "your answer fits",
+    "not_met": "does not fit your answer",
+    "unknown": "not answered yet",
+    "agency": "the provider decides"
+   },
+   "field": {
+    "country_of_incorporation": "Country of incorporation",
+    "state_of_incorporation": "State of incorporation",
+    "state": "State where the business operates",
+    "incorporated_on": "Date of incorporation",
+    "years_operating": "Years in operation",
+    "sector": "Product or business category",
+    "paid_up_capital": "Paid-up capital (RM)",
+    "annual_turnover": "Annual turnover (RM)",
+    "employees": "Number of employees",
+    "registration": "Business registration",
+    "online_presence": "Online presence",
+    "selling_platform": "Online selling platforms",
+    "chamber": "Business chamber membership",
+    "halal": "Halal certification (self-declared)",
+    "target_market": "Target countries",
+    "interest": "Business development interest",
+    "community": "Community (only if the provider states it)",
+    "citizenship": "Citizenship",
+    "owner_age": "Owner's age",
+    "note": "Other condition the provider assesses"
+   },
+   "opt": {
+    "licensed_or_registered": "Registered or licensed",
+    "online_presence": {
+     "website": "Own website",
+     "social_media": "Social media page",
+     "marketplace": "Marketplace shop",
+     "none": "No online presence"
+    },
+    "selling_platform": {
+     "own_website": "Own website",
+     "shopee": "Shopee",
+     "lazada": "Lazada",
+     "tiktok_shop": "TikTok Shop",
+     "facebook": "Facebook",
+     "instagram": "Instagram",
+     "whatsapp": "WhatsApp",
+     "food_delivery": "Food delivery apps",
+     "other": "Another platform"
+    },
+    "chamber": {
+     "maicci": "MAICCI (Indian chambers)",
+     "acccim": "ACCCIM (Chinese chambers)",
+     "dpmm": "DPMM (Malay chamber)",
+     "micci": "MICCI (international chamber)",
+     "nccim": "NCCIM (national chamber)",
+     "fmm": "FMM (manufacturers)",
+     "sme_association": "SME association",
+     "other": "Another chamber or association",
+     "none": "Not a member of any"
+    }
+   }
   }
  }
 }

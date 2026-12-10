@@ -442,6 +442,21 @@ export async function statsRpc(name: (typeof STATS_RPCS)[number], args: Record<s
   }
 }
 
+const OPPORTUNITY_RPCS = ['opportunity_audience', 'opportunity_pending', 'opportunity_record'] as const;
+/**
+ * Facts about registered businesses for server-side matching, and the in-app notices that follow. The caller must already have
+ * checked who is asking (the preview requires the content permission; announcements run after publishing or from the cron job).
+ */
+export async function opportunityRpc<T>(name: (typeof OPPORTUNITY_RPCS)[number], args: Record<string, unknown> = {}): Promise<T | null> {
+  if (!OPPORTUNITY_RPCS.includes(name)) return null;
+  const { data, error } = await serviceClient().rpc(name, args);
+  if (error) {
+    console.error('opportunity call failed', { name, code: error.code });
+    return null;
+  }
+  return data as T;
+}
+
 /** Turns due "remind me" marks into in-app notices. Returns how many were made. */
 export async function newsRemindersRpc(): Promise<number> {
   const { data, error } = await serviceClient().rpc('news_send_reminders');

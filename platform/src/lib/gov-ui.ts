@@ -5,6 +5,10 @@ import { INTERESTS, MARKETS } from './gov-relevance';
 export const HALAL = ['certified', 'applying', 'not_certified', 'not_applicable'] as const;
 export const INDUSTRIES = ['food-beverage', 'retail-shop', 'tailoring-apparel', 'beauty-wellness', 'home-services', 'education-training', 'tech-digital', 'manufacturing', 'agriculture', 'transport-logistics', 'events-hospitality', 'professional-services'] as const;
 
+export const ONLINE_PRESENCE = ['website', 'social_media', 'marketplace', 'none'] as const;
+export const SELLING_PLATFORMS = ['own_website', 'shopee', 'lazada', 'tiktok_shop', 'facebook', 'instagram', 'whatsapp', 'food_delivery', 'other'] as const;
+export const CHAMBERS = ['maicci', 'acccim', 'dpmm', 'micci', 'nccim', 'fmm', 'sme_association', 'other', 'none'] as const;
+
 export const GOV_NEEDS = ['financing', 'grant', 'training', 'growth'] as const;
 export type GovNeed = (typeof GOV_NEEDS)[number];
 
@@ -59,6 +63,9 @@ export const govProfileSchema = z.object({
   online_platforms: z.string().trim().max(200).optional(),
   memberships_note: z.string().trim().max(200).optional(),
   halal: optEnum([...HALAL]),
+  online_presence: z.array(z.enum(ONLINE_PRESENCE)).default([]),
+  selling_platforms: z.array(z.enum(SELLING_PLATFORMS)).default([]),
+  chambers: z.array(z.enum(CHAMBERS)).default([]),
   paid_up_capital: optInt(0, 2000000000),
   annual_turnover: optInt(0, 2000000000),
 });

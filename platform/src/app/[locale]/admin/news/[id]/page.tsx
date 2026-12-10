@@ -5,11 +5,12 @@ import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
 import SocialKit from '@/components/insights/SocialKit';
 import ArticleExtras from '@/components/admin/ArticleExtras';
+import MatchingPreview from '@/components/admin/MatchingPreview';
 import { MARKETS } from '@/lib/gov-relevance';
 import { socialKit } from '@/lib/insights';
 import { pageTitle } from '@/lib/metadata';
 import { MY_STATES, uuidSchema } from '@/lib/schemas';
-import { adminGetNews, adminInsightDetail, adminNewsFeedback, adminNewsTags, getInsightExtra, NEWS_CATEGORIES, type InsightMedia } from '@/server/services/news';
+import { adminGetNews, adminInsightDetail, adminNewsConditions, adminNewsFeedback, adminNewsTags, getInsightExtra, NEWS_CATEGORIES, type InsightMedia } from '@/server/services/news';
 import { getRolePermissions } from '@/server/services/orgs';
 import { listCategories } from '@/server/services/verification';
 import { requireSession } from '@/server/session';
@@ -93,6 +94,10 @@ export default async function AdminNewsPostPage({
       status: d.status as EditorPost['status'],
     };
     slug = String(d.slug ?? '');
+    const c = await adminNewsConditions(s.supabase, id);
+    if (c.ok) {
+      post = { ...post, conditions: c.data.conditions, notify_matches: c.data.notify };
+    }
     const x = await getInsightExtra(s.supabase, id);
     if (x.ok) {
       media = x.data.media;
@@ -141,6 +146,7 @@ export default async function AdminNewsPostPage({
         states={[...MY_STATES]}
         sectorLabels={cats.map((c) => ({ slug: c.slug, label: catName(locale, c) }))}
       />
+      {post.id ? <MatchingPreview locale={locale} postId={post.id} /> : null}
       {post.id ? <ArticleExtras locale={locale} postId={post.id} media={media} feedback={await adminNewsFeedback(s.supabase, post.id)} /> : null}
       {post.status === 'published' ? <SocialKit locale={locale} kit={socialKit({ ...post, slug, keywords: post.keywords ?? [] })} cover={post.cover_path ?? ''} /> : null}
       {info.stats.length ? (

@@ -39,6 +39,7 @@ export const KNOWN_KINDS = new Set([
   'order_cancelled',
   'order_disputed',
   'news_reminder',
+  'news_match',
 ]);
 
 export const GOV_CATEGORIES = new Set(['new_match', 'opens', 'deadline', 'rule_change', 'unavailable', 'reminder', 'recheck']);

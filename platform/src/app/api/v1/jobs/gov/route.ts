@@ -3,6 +3,7 @@ import { bearerMatches } from '@/lib/http-safety';
 import { getMailer, MailConfigError } from '@/server/mailer';
 import { runNotificationsOnce, type MailerLike } from '@/server/gov/notify';
 import { runNewsDigestOnce } from '@/server/news-digest';
+import { loadAudience } from '@/server/opportunity-distribution';
 import { safeFetch } from '@/server/gov/safe-fetch';
 import { runWorkerOnce } from '@/server/gov/worker';
 import * as priv from '@/server/privileged';
@@ -49,7 +50,9 @@ export async function POST(request: NextRequest) {
       siteUrl: process.env.SITE_URL ?? 'http://127.0.0.1:3000',
     });
     // The weekly news digest rides on the same bounded call (at most one email per person per ISO week).
-    const digest = await runNewsDigestOnce({ rpc: priv.govWorkerRpc, mailer, siteUrl: process.env.SITE_URL ?? 'http://127.0.0.1:3000' });
+    let audience: ReturnType<typeof loadAudience> | null = null;
+    const profilesFor = async (userId: string) => (await (audience ??= loadAudience(priv.opportunityRpc))).filter((b) => b.users.includes(userId)).map((b) => b.profile);
+    const digest = await runNewsDigestOnce({ rpc: priv.govWorkerRpc, mailer, siteUrl: process.env.SITE_URL ?? 'http://127.0.0.1:3000', profilesFor });
     return new Response(JSON.stringify({ ok: true, ...summary, notifications, digest }), { status: 200, headers });
   } catch (err) {
     console.error('gov worker run failed', { name: (err as Error).name });

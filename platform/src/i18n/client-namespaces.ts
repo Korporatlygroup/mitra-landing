@@ -44,6 +44,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "@actions",
     "adm2",
     "adminVer",
+    "gov",
     "news2",
     "ws"
   ],

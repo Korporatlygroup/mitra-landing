@@ -466,7 +466,9 @@
       "reportDetail": "Butiran (pilihan)",
       "reportSend": "Hantar laporan",
       "reportDone": "Terima kasih. Editor akan menyemaknya.",
-      "signInToReport": "Log masuk untuk menilai atau melaporkan kesilapan"
+      "signInToReport": "Log masuk untuk menilai atau melaporkan kesilapan",
+      "rConditions": "Sesuai dengan syarat yang boleh dibandingkan",
+      "rCheck": "Tambah butiran untuk dibandingkan"
     },
     "hubAdmin": {
       "bodyHint": "Tinggalkan baris kosong antara perenggan. Mulakan baris dengan \"## \" untuk tajuk atau \"- \" untuk senarai. Tulis dengan ayat sendiri dan namakan sumber rasmi di bawah.",
@@ -560,7 +562,8 @@
         "in_review": "Dihantar untuk semakan",
         "published": "Diterbitkan",
         "archived": "Diarkibkan"
-      }
+      },
+      "notifyMatches": "Hantar notis dalam aplikasi kepada perniagaan sepadan apabila diterbitkan (tiada e-mel)"
     },
     "chipFinancing": "Pembiayaan perniagaan",
     "chipEquipment": "Peralatan dan jentera",

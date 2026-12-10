@@ -487,3 +487,14 @@ input[type='file']::file-selector-button:hover { border-color: var(--brand); col
 
 /* UX review: on phones and tablets the short "next actions" list comes before the long readiness details, not after them */
 @media (max-width: 1099px) { .split-x > .b360-aside { order: -1; } }
+
+/* Provider conditions: editor rows, preview counts and the article summary */
+.cond-group, .cond-choices { border: 1px solid var(--line, #e5e0d8); border-radius: 10px; padding: 12px; margin: 0 0 12px; }
+.cond-row { display: flex; flex-direction: column; gap: 8px; padding-block: 10px; border-bottom: 1px solid var(--line, #e5e0d8); align-items: flex-start; }
+.cond-row > .field, .cond-row > fieldset, .cond-pair { width: 100%; }
+.cond-pair { display: flex; flex-wrap: wrap; gap: 12px; }
+.cond-pair > .field { flex: 1 1 180px; }
+.cond-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 12px; }
+.cond-counts > div { border: 1px solid var(--line, #e5e0d8); border-radius: 10px; padding: 12px; }
+.cond-counts dd { margin: 0; font-size: 1.75rem; font-weight: 700; }
+.cond-outcome { font-weight: 700; }

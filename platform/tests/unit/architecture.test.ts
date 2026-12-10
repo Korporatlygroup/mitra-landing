@@ -60,6 +60,7 @@ describe('privileged (service-role) boundary', () => {
       // Unsubscribe link and provider bounce reports (two whitelisted RPCs only)
       'emailRpc',
       'statsRpc',
+      'opportunityRpc',
       'newsRemindersRpc',
     ]);
   });

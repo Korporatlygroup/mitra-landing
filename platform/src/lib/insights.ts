@@ -1,4 +1,6 @@
 import type { NewsCategory, NewsItem, NewsTag } from '@/server/services/news';
+import { assess, type ConditionSet } from './conditions';
+import type { AssistanceProfile } from './gov-matching';
 
 /** Pure helpers for the Business Insights hub: public addresses, recommendation reasons, social text and traffic sources. */
 
@@ -139,6 +141,8 @@ export interface ReaderProfile {
   interests: string[];
   markets: string[];
   follows: NewsTag[];
+  /** The business's own answers, compared with any conditions a provider states. */
+  facts?: AssistanceProfile;
 }
 
 const INTEREST_TOPICS: Record<string, string[]> = {
@@ -158,7 +162,8 @@ const INTEREST_TOPICS: Record<string, string[]> = {
   marketing: [],
 };
 
-export type Reason = 'industry' | 'state' | 'interest' | 'market' | 'followed';
+/** 'conditions': the profile does not conflict with the provider's stated conditions. 'check': an answer is missing. */
+export type Reason = 'industry' | 'state' | 'interest' | 'market' | 'followed' | 'conditions' | 'check';
 
 /**
  * Why an article may be useful to this business. This is relevance only: it never says the business is eligible for anything.
@@ -193,11 +198,18 @@ export interface Feedback {
 }
 
 /** Closed items are never recommended; they stay readable and are marked as closed. */
-export function recommend<T extends Parameters<typeof relevanceReasons>[0] & { id?: string; deadline_on?: string | null; over?: boolean }>(items: T[], p: ReaderProfile, today = todayMy(), feedback?: Feedback): { item: T; reasons: Reason[] }[] {
-  const score = (x: { item: T; reasons: Reason[] }) => x.reasons.length + (feedback?.liked.has(x.item.category) ? 0.5 : 0);
+export function recommend<T extends Parameters<typeof relevanceReasons>[0] & { id?: string; deadline_on?: string | null; over?: boolean; conditions?: ConditionSet | null }>(items: T[], p: ReaderProfile, today = todayMy(), feedback?: Feedback): { item: T; reasons: Reason[] }[] {
+  const score = (x: { item: T; reasons: Reason[] }) => x.reasons.filter((r) => r !== 'check').length + (feedback?.liked.has(x.item.category) ? 0.5 : 0);
   return items
     .filter((item) => !item.over && (!item.deadline_on || item.deadline_on >= today) && !(item.id && feedback?.hidden.has(item.id)))
-    .map((item) => ({ item, reasons: relevanceReasons(item, p) }))
-    .filter((x) => x.reasons.length || isGeneral(x.item))
+    .flatMap((item) => {
+      const reasons = relevanceReasons(item, p);
+      if (item.conditions) {
+        const a = assess({ sectors: item.sectors, states: item.states, conditions: item.conditions }, p.facts ?? {}, new Date(`${today}T12:00:00+08:00`));
+        if (a.outcome === 'no_match') return [];
+        reasons.push(a.outcome === 'match' ? 'conditions' : 'check');
+      }
+      return reasons.length || isGeneral(item) ? [{ item, reasons }] : [];
+    })
     .sort((a, b) => score(b) - score(a));
 }

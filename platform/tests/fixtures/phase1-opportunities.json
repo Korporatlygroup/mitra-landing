@@ -1,0 +1,311 @@
+{
+ "checkedOn": "2026-12-10",
+ "posts": [
+  {
+   "key": "tekun-niaga",
+   "kind": [
+    "financing",
+    "general business"
+   ],
+   "category": "financing",
+   "title": "TEKUN Niaga financing for Bumiputera business owners",
+   "organiser": "TEKUN Nasional",
+   "summary": "Shariah business financing from RM1,000 to RM100,000. The page says applications are made at a TEKUN branch.",
+   "source_url": "https://www.tekun.gov.my/?page_id=281",
+   "deadline_on": null,
+   "conditions": {
+    "match": "all",
+    "groups": [
+     {
+      "match": "all",
+      "rules": [
+       {
+        "field": "community",
+        "op": "in",
+        "quote": "Bumiputera dan Warganegara Malaysia",
+        "value": [
+         "bumiputera"
+        ]
+       },
+       {
+        "field": "citizenship",
+        "op": "in",
+        "quote": "Bumiputera dan Warganegara Malaysia",
+        "value": [
+         "malaysian"
+        ]
+       },
+       {
+        "field": "age_min",
+        "op": "gte",
+        "quote": "Berumur 18 – 65 tahun",
+        "value": 18
+       },
+       {
+        "field": "age_max",
+        "op": "lte",
+        "quote": "Berumur 18 – 65 tahun",
+        "value": 65
+       },
+       {
+        "field": "paid_up_capital_min",
+        "op": "lte",
+        "quote": "Had modal berbayar tidak melebihi RM300,000",
+        "value": 300000
+       },
+       {
+        "field": "registration",
+        "op": "in",
+        "quote": "Mempunyai Lesen / Permit / Daftar Perniagaan (SSM)",
+        "value": [
+         "licensed_or_registered"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "tekun-spumi",
+   "kind": [
+    "financing"
+   ],
+   "category": "financing",
+   "title": "TEKUN SPUMI financing for Malaysian Indian entrepreneurs",
+   "organiser": "TEKUN Nasional",
+   "summary": "RM1,000 to RM100,000 reserved for Malaysian Indian entrepreneurs, with repayment up to 10 years. Applications are taken at TEKUN branches.",
+   "source_url": "https://www.tekun.gov.my/?page_id=339",
+   "deadline_on": null,
+   "conditions": {
+    "match": "all",
+    "groups": [
+     {
+      "match": "all",
+      "rules": [
+       {
+        "field": "community",
+        "op": "in",
+        "quote": "Masyarakat India dan Warganegara Malaysia",
+        "value": [
+         "indian"
+        ]
+       },
+       {
+        "field": "citizenship",
+        "op": "in",
+        "quote": "Masyarakat India dan Warganegara Malaysia",
+        "value": [
+         "malaysian"
+        ]
+       },
+       {
+        "field": "age_min",
+        "op": "gte",
+        "quote": "Berumur 18 – 65 tahun",
+        "value": 18
+       },
+       {
+        "field": "age_max",
+        "op": "lte",
+        "quote": "Berumur 18 – 65 tahun",
+        "value": 65
+       },
+       {
+        "field": "paid_up_capital_min",
+        "op": "lte",
+        "quote": "Had modal berbayar tidak melebihi RM300,000",
+        "value": 300000
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "bsn-digital-grant",
+   "kind": [
+    "grant"
+   ],
+   "category": "grants",
+   "title": "BSN MSME Digital Grant MADANI",
+   "organiser": "Bank Simpanan Nasional",
+   "summary": "A matching grant of up to 50% (at most RM5,000) for digital services from listed providers. No application dates are published: confirm with BSN that funds remain.",
+   "source_url": "https://www.bsn.com.my/page/MSMEMadani",
+   "deadline_on": null,
+   "conditions": {
+    "match": "all",
+    "groups": [
+     {
+      "match": "all",
+      "rules": [
+       {
+        "field": "annual_turnover_max",
+        "op": "gte",
+        "quote": "annual average sales turnover of at least RM50,000",
+        "value": 50000
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "owned by at least 60% Malaysian citizens"
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "in operation for a minimum of six (6) months"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "bnm-sme-srf",
+   "kind": [
+    "financing",
+    "general business"
+   ],
+   "category": "financing",
+   "title": "BNM SME Stabilisation Relief Facility",
+   "organiser": "Bank Negara Malaysia",
+   "summary": "Short-term working capital up to RM750,000 through participating banks for SMEs affected by trade disruption. Banks make the credit decision.",
+   "source_url": "https://www.bnm.gov.my/our-roles/financial-inclusion/sme-financing/bnms-fund-for-smes/",
+   "deadline_on": "2026-12-31",
+   "conditions": {
+    "match": "all",
+    "groups": [
+     {
+      "match": "all",
+      "rules": [
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "experiencing financial stress due to trade and supply chain disruptions linked to the West Asian conflict"
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "Have at least 51% Malaysian shareholding by Malaysians residing in Malaysia (as stated by a participating bank)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "fmm-esg-101",
+   "kind": [
+    "training"
+   ],
+   "category": "training",
+   "title": "FMM ESG 101 one-day programme, Shah Alam",
+   "organiser": "Federation of Malaysian Manufacturers",
+   "summary": "Paid one-day introduction to environmental, social and governance topics on 27 January 2027. Fee RM756 for FMM members, RM864 for others.",
+   "source_url": "https://www.fmm.org.my/event/esg-101-understanding-environment-social-governance-for-business-success-e-2246",
+   "deadline_on": "2027-01-20",
+   "event_starts_on": "2027-01-27",
+   "event_venue": "Shah Alam, Selangor",
+   "conditions": null
+  },
+  {
+   "key": "mihas-2027",
+   "kind": [
+    "domestic trade fair"
+   ],
+   "category": "trade_fairs",
+   "title": "MIHAS 2027 halal trade show, Kuala Lumpur",
+   "organiser": "MATRADE",
+   "summary": "Malaysia International Halal Showcase at MITEC, 4 to 7 August 2027. Check the official site before booking space.",
+   "source_url": "https://www.mihas.com.my/",
+   "deadline_on": null,
+   "event_starts_on": "2027-08-04",
+   "event_ends_on": "2027-08-07",
+   "event_venue": "MITEC, Kuala Lumpur",
+   "conditions": null
+  },
+  {
+   "key": "gulfood-2027",
+   "kind": [
+    "international trade fair",
+    "industry specific"
+   ],
+   "category": "trade_fairs",
+   "title": "MATRADE Malaysia Pavilion at Gulfood 2027, Dubai",
+   "organiser": "MATRADE",
+   "summary": "Booth in the Malaysia Pavilion for food and beverage companies, 15 to 19 March 2027. Participation fee RM30,000 plus RM5,000 exhibitor fee; travel is not covered.",
+   "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+   "deadline_on": "2026-12-25",
+   "event_starts_on": "2027-03-15",
+   "event_ends_on": "2027-03-19",
+   "event_venue": "Dubai World Trade Centre",
+   "conditions": {
+    "match": "all",
+    "groups": [
+     {
+      "match": "all",
+      "rules": [
+       {
+        "field": "sector",
+        "op": "in",
+        "quote": "Malaysian food and beverage companies",
+        "value": [
+         "food-beverage"
+        ]
+       },
+       {
+        "field": "halal",
+        "op": "in",
+        "quote": "Submit valid Halal certificate products intended to be promoted at Gulfood 2027",
+        "value": [
+         "certified"
+        ]
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "will not accept any confectionery, candy, or chocolate products"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "midf-hati",
+   "kind": [
+    "financing",
+    "industry specific"
+   ],
+   "category": "financing",
+   "title": "MIDF Halal Accreditation and Technology Improvement (HATI) financing",
+   "organiser": "MIDF (MBSB group)",
+   "summary": "Shariah financing of RM100,000 to RM5,000,000 for halal SMEs: machinery, premises, working capital, IT and vehicles.",
+   "source_url": "https://www.growyourbusiness.com.my/financing/halal-business-financing",
+   "deadline_on": null,
+   "conditions": {
+    "match": "all",
+    "groups": [
+     {
+      "match": "any",
+      "rules": [
+       {
+        "field": "halal",
+        "op": "in",
+        "quote": "Business must be Shariah-compliant or JAKIM Halal certified",
+        "value": [
+         "certified"
+        ]
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "Business must be Shariah-compliant or JAKIM Halal certified"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

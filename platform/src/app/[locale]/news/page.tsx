@@ -8,7 +8,7 @@ import { recommend, siteOrigin, todayMy, type Feedback, type Reason, type Reader
 import { getOptionalUser } from '@/server/session';
 import { getMatchProfile } from '@/server/services/gov';
 import {
-  cardMeta, getNewsPrefs, listNews, myNewsMarks, searchInsights, trendingInsights, upcomingInsights,
+  cardMeta, newsConditions, getNewsPrefs, listNews, myNewsMarks, searchInsights, trendingInsights, upcomingInsights,
   NEWS_CATEGORIES, NEWS_PAGE, NEWS_TAGS, type CardMeta, type NewsCategory, type NewsItem, type NewsTag, type UpcomingItem,
 } from '@/server/services/news';
 import { getBusinessProfile, listCategories } from '@/server/services/verification';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const TAG_LABEL = { equipment: 'topicEquipment', financing: 'topicFinancing', trade_fairs: 'topicTradeFairs', ai_adoption: 'topicAi', international: 'topicInternational' } as const;
-const REASON_LABEL: Record<Reason, string> = { industry: 'rIndustry', state: 'rState', interest: 'rInterest', market: 'rMarket', followed: 'rFollowed' };
+const REASON_LABEL: Record<Reason, string> = { industry: 'rIndustry', state: 'rState', interest: 'rInterest', market: 'rMarket', followed: 'rFollowed', conditions: 'rConditions', check: 'rCheck' };
 /** Which followable preference each topic chip stands for. */
 const FOLLOW_KEY: Record<string, 'grants' | 'training' | 'deadlines' | 'community' | NewsTag> = {
   grants: 'grants', training: 'training', deadlines: 'deadlines', community: 'community', news: 'community', policy: 'community', guides: 'community', stories: 'community',
@@ -67,6 +67,7 @@ export default async function NewsPage({
       interests: [...(m?.interests ?? []), ...(m?.needs ?? [])],
       markets: m?.target_markets ?? [],
       follows: prefs?.ok ? NEWS_TAGS.filter((k) => prefs.data[k]) : [],
+      facts: m ?? undefined,
     };
   }
   const personal = Boolean(reader && (reader.sectors.length || reader.state || reader.interests.length || reader.follows.length));
@@ -85,10 +86,11 @@ export default async function NewsPage({
   const listed = latest.ok ? latest.data.items : [];
   // A finished event is over even without a closing date.
   const listedMeta = listed.length ? await cardMeta(supabase, listed.map((n) => n.id)) : null;
+  const conditions = listed.length ? await newsConditions(supabase, listed.map((n) => n.id)) : null;
   const recent = listed.map((n) => {
     const e = listedMeta?.ok ? listedMeta.data[n.id] : undefined;
     const last = e?.event_ends_on ?? e?.event_starts_on;
-    return { ...n, over: Boolean(last && last < todayMy()) };
+    return { ...n, over: Boolean(last && last < todayMy()), conditions: conditions?.ok ? (conditions.data[n.id] ?? null) : null };
   });
   if (q) {
     const found = await searchInsights(supabase, q, null);
