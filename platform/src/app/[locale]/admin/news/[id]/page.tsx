@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
 import { pageTitle } from '@/lib/metadata';
 import { MY_STATES, uuidSchema } from '@/lib/schemas';
-import { adminGetNews, NEWS_CATEGORIES } from '@/server/services/news';
+import { adminGetNews, adminNewsTags, NEWS_CATEGORIES } from '@/server/services/news';
 import { getRolePermissions } from '@/server/services/orgs';
 import { listCategories } from '@/server/services/verification';
 import { requireSession } from '@/server/session';
@@ -51,6 +51,7 @@ export default async function AdminNewsPostPage({
     const r = await adminGetNews(s.supabase, id);
     if (!r.ok) notFound();
     const d = r.data as Record<string, unknown>;
+    const tags = await adminNewsTags(s.supabase, id);
     post = {
       id,
       version: Number(d.version),
@@ -67,6 +68,7 @@ export default async function AdminNewsPostPage({
       retrieved_on: typeof d.retrieved_on === 'string' ? d.retrieved_on : '',
       sectors: (d.sectors as string[]) ?? [],
       states: (d.states as string[]) ?? [],
+      tags: tags.ok ? tags.data : [],
       status: d.status as EditorPost['status'],
     };
   }

@@ -1,11 +1,13 @@
 import { messagesFor, type Locale } from '@/i18n/messages';
+import { unsubscribeUrls } from './email-links';
 import type { MailerLike } from './gov/notify';
 import type { GovRpc } from './gov/worker';
 
 /**
- * Weekly news digest. For every person who switched the weekly email on, take the posts published in the last seven days
- * for their topics and language and send one plain-text email. A claim row (user + ISO week) makes the send at-most-once;
- * if the mail provider refuses the message the claim is released so the next run tries again. No posts means no email.
+ * News digest, weekly or fortnightly as each person chose. The database returns only people who consented, are not
+ * suppressed and have not been emailed inside their own period. Posts follow their topics, language, industry and state.
+ * A claim row (user + ISO week) makes the send at-most-once; if the provider refuses, the claim is released so the next run
+ * tries again. No posts means no email. Every email carries a one-click unsubscribe link.
  */
 
 export interface DigestDeps {
@@ -27,7 +29,12 @@ interface Candidate {
   user_id: string;
   email: string;
   language: Locale;
+  frequency?: 'weekly' | 'fortnightly';
+  token: string;
+  last_sent?: string | null;
   topics: string[];
+  sectors?: string[];
+  states?: string[];
 }
 interface Post {
   id: string;
@@ -50,33 +57,45 @@ const dig = (locale: Locale, key: string): string => {
   const tree = (messagesFor(locale) as { news2?: { digest?: Record<string, string> } }).news2?.digest;
   return tree?.[key] ?? '';
 };
+const langOf = (l: string): Locale => ((['en', 'ta', 'ms'] as const).includes(l as Locale) ? (l as Locale) : 'en');
 
-export function buildDigest(c: Pick<Candidate, 'language'>, posts: Post[], siteUrl: string): { subject: string; text: string } {
-  const lang: Locale = (['en', 'ta', 'ms'] as const).includes(c.language) ? c.language : 'en';
+/** One run stays inside the Worker's limits; whoever is left is picked up by the next run. */
+const MAX_PER_RUN = 20;
+
+export function buildDigest(c: Pick<Candidate, 'language' | 'token'>, posts: Post[], siteUrl: string) {
+  const lang = langOf(c.language);
   const base = siteUrl.replace(/\/+$/, '');
+  const stop = unsubscribeUrls(base, c.token, lang);
   const lines = [dig(lang, 'intro'), ''];
   for (const p of posts) lines.push(p.title, p.summary, `${dig(lang, 'read')}: ${base}/${lang}/news/${p.id}`, '');
-  lines.push('--', `${dig(lang, 'unsubscribeNote')} ${base}/${lang}/news`);
-  return { subject: dig(lang, 'subject'), text: lines.join('\n') };
+  lines.push('--', `${dig(lang, 'unsubscribeNote')} ${base}/${lang}/news`, `${dig(lang, 'unsubscribeLink')} ${stop.page}`);
+  return { subject: dig(lang, 'subject'), text: lines.join('\n'), headers: stop.headers };
 }
 
 export async function runNewsDigestOnce(deps: DigestDeps): Promise<DigestSummary> {
   const out: DigestSummary = { candidates: 0, sent: 0, skippedNoPosts: 0, skippedAlreadySent: 0, failed: 0, email_unavailable: false };
   const now = deps.now ?? new Date();
   const week = isoWeekKey(now);
-  const since = new Date(now.getTime() - 7 * 86400000).toISOString();
   const cand = await deps.rpc('news_digest_candidates');
   if (cand.error) throw new Error(`digest: ${cand.error.message}`);
   const list = (cand.data ?? []) as Candidate[];
   out.candidates = list.length;
   for (const c of list) {
+    if (out.sent + out.failed >= MAX_PER_RUN) break;
     if (c.topics.length === 0) {
       out.skippedNoPosts++;
       continue;
     }
-    const lang: Locale = (['en', 'ta', 'ms'] as const).includes(c.language) ? c.language : 'en';
-    const postsRes = await deps.rpc('news_digest_posts', { p_since: since, p_language: lang, p_topics: c.topics });
-    const posts = ((postsRes.data ?? []) as Post[]) ?? [];
+    const days = c.frequency === 'fortnightly' ? 14 : 7;
+    const postsRes = await deps.rpc('news_digest_items', {
+      // Since the last email (so nothing repeats), at most 30 days back; a first email covers one period.
+      p_since: new Date(c.last_sent ? Math.max(Date.parse(c.last_sent), now.getTime() - 30 * 86400000) : now.getTime() - days * 86400000).toISOString(),
+      p_language: langOf(c.language),
+      p_topics: c.topics,
+      p_sectors: c.sectors ?? [],
+      p_states: c.states ?? [],
+    });
+    const posts = (postsRes.data ?? []) as Post[];
     if (postsRes.error || posts.length === 0) {
       out.skippedNoPosts++;
       continue;
@@ -92,7 +111,7 @@ export async function runNewsDigestOnce(deps: DigestDeps): Promise<DigestSummary
     }
     try {
       const mail = buildDigest(c, posts, deps.siteUrl);
-      await deps.mailer.send({ to: c.email, subject: mail.subject, text: mail.text });
+      await deps.mailer.send({ to: c.email, ...mail, idempotencyKey: `digest:${c.user_id}:${week}` });
       out.sent++;
     } catch {
       out.failed++;

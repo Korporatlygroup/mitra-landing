@@ -1,5 +1,9 @@
 import { z } from 'zod';
 import type { OrgMembership } from './buyer-orgs';
+import { INTERESTS, MARKETS } from './gov-relevance';
+
+export const HALAL = ['certified', 'applying', 'not_certified', 'not_applicable'] as const;
+export const INDUSTRIES = ['food-beverage', 'retail-shop', 'tailoring-apparel', 'beauty-wellness', 'home-services', 'education-training', 'tech-digital', 'manufacturing', 'agriculture', 'transport-logistics', 'events-hospitality', 'professional-services'] as const;
 
 export const GOV_NEEDS = ['financing', 'grant', 'training', 'growth'] as const;
 export type GovNeed = (typeof GOV_NEEDS)[number];
@@ -40,9 +44,23 @@ export const govProfileSchema = z.object({
   years_operating: optInt(0, 200),
   registration: optEnum(['registered', 'licensed', 'none']),
   state: z.preprocess((v) => (v === '' ? undefined : v), z.string().max(60).optional()),
-  community: optEnum(['indian', 'other', 'prefer_not']),
+  community: optEnum(['indian', 'bumiputera', 'other', 'prefer_not']),
   citizenship: optEnum(['malaysian', 'other', 'prefer_not']),
   owner_age: optInt(16, 100),
+  interests: z.array(z.enum(INTERESTS)).default([]),
+  industries: z.array(z.enum(INDUSTRIES)).max(3).default([]),
+  target_markets: z.array(z.enum(MARKETS)).default([]),
+  funding_amount: optInt(0, 100000000),
+  year_established: optInt(1900, 2100),
+  incorporated_on: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional()),
+  state_of_incorporation: z.string().trim().max(40).optional(),
+  country_of_incorporation: optEnum([...MARKETS]),
+  sells_online: optEnum(['yes', 'no']),
+  online_platforms: z.string().trim().max(200).optional(),
+  memberships_note: z.string().trim().max(200).optional(),
+  halal: optEnum([...HALAL]),
+  paid_up_capital: optInt(0, 2000000000),
+  annual_turnover: optInt(0, 2000000000),
 });
 
 export const govTrackingSchema = z.object({

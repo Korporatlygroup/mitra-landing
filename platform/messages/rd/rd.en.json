@@ -266,7 +266,7 @@
     "chipCommunity": "Community",
     "chipSaved": "Saved",
     "filters": "Filter news",
-    "matches": "Matches your business",
+    "matches": "Matches your business", "followed": "A topic you follow",
     "read": "Read",
     "save": "Save",
     "unsave": "Saved",
@@ -286,9 +286,9 @@
     "published": "Published {date}",
     "langTag": "Written in {lang}",
     "bulletin": "Your bulletin",
-    "weeklyOn": "Weekly email · {n, plural, one {# topic} other {# topics}} on",
+    "weeklyOn": "Email summary on · {n, plural, one {# topic} other {# topics}}",
     "weeklyOff": "Weekly email is off",
-    "weeklySwitch": "Send me a weekly email",
+    "weeklySwitch": "Email me a news summary",
     "topicGrants": "Grants & financing",
     "topicTraining": "Training & workshops",
     "topicDeadlines": "Deadline reminders",
@@ -339,15 +339,25 @@
       "statusDone": "Status updated.",
       "none": "No posts yet",
       "noAccess": "You do not have access to News & bulletins.",
-      "preview": "Open the public post"
+      "preview": "Open the public post",
+      "fTags": "Extra topics"
     },
     "digest": {
-      "subject": "Your INOK weekly bulletin",
-      "intro": "Here is what INOK published this week for the topics you chose.",
+      "subject": "Your INOK news summary",
+      "intro": "Here is what INOK published recently for the topics you chose.",
       "read": "Read more",
       "unsubscribe": "Stop these emails",
-      "unsubscribeNote": "You can turn the weekly email off at any time in your bulletin settings:"
-    }
+      "unsubscribeNote": "You can turn the weekly email off at any time in your bulletin settings:",
+      "unsubscribeLink": "Unsubscribe:"
+    },
+    "topicEquipment": "Equipment and machinery",
+    "topicFinancing": "Financing",
+    "topicTradeFairs": "Trade fairs",
+    "topicAi": "Using AI",
+    "topicInternational": "International opportunities",
+    "frequency": "How often",
+    "weekly": "Every week",
+    "fortnightly": "Every two weeks"
   },
   "onb2": {
     "saveExit": "Save and exit",

@@ -1,0 +1,167 @@
+{
+ "gov": {
+  "biz": {
+   "interest": {
+    "equipment": "Buying equipment",
+    "machinery": "Buying machinery",
+    "working_capital": "Working capital",
+    "expansion": "Business expansion",
+    "renovation": "Renovation",
+    "digitalisation": "Going digital",
+    "marketing": "Marketing",
+    "ai_adoption": "Using AI",
+    "training": "Staff training",
+    "export": "Exporting",
+    "import_sourcing": "Importing and sourcing",
+    "grants": "Grants",
+    "financing": "Business financing",
+    "events": "Trade fairs and networking events"
+   },
+   "kind": {
+    "grant": "Government grant",
+    "government_financing": "Government-backed financing",
+    "bank_financing": "Bank financing",
+    "subsidy": "Subsidy",
+    "training": "Training",
+    "digitalisation": "Digitalisation initiative",
+    "ai_adoption": "AI programme",
+    "seminar": "Seminar",
+    "trade_fair": "Trade fair or exhibition",
+    "export": "Export opportunity",
+    "sourcing": "Sourcing opportunity",
+    "development_programme": "Business development programme"
+   },
+   "industry": {
+    "food-beverage": "Food and beverage",
+    "retail-shop": "Retail shop",
+    "tailoring-apparel": "Tailoring and apparel",
+    "beauty-wellness": "Beauty and wellness",
+    "home-services": "Home and repair services",
+    "education-training": "Education and training",
+    "tech-digital": "Technology and digital",
+    "manufacturing": "Manufacturing and crafts",
+    "agriculture": "Agriculture",
+    "transport-logistics": "Transport and logistics",
+    "events-hospitality": "Events and hospitality",
+    "professional-services": "Professional services"
+   },
+   "halalStatus": {
+    "certified": "Halal certified",
+    "applying": "Applying",
+    "not_certified": "Not certified",
+    "not_applicable": "Not applicable"
+   },
+   "yesno": {
+    "yes": "Yes",
+    "no": "No"
+   },
+   "reason": {
+    "purpose": "Published for what you need: {values}",
+    "type": "Matches your interest: {values}",
+    "industry": "For your industry: {values}",
+    "state": "Covers your state: {values}",
+    "market": "Matches a market you want: {values}",
+    "general": "Not limited to one industry or state",
+    "purpose_unstated": "The provider has not said this can be used for what you need",
+    "amount_fits": "Your amount is within the published range",
+    "amount_above_max": "You need more than the published maximum",
+    "amount_below_min": "You need less than the published minimum",
+    "status_unconfirmed": "INOK has not been able to confirm this recently",
+    "conditions_undocumented": "The provider's conditions are not fully published. Ask them first",
+    "missing": "Add to your profile to check: {values}",
+    "focus": "Only for: {values}",
+    "restricted": "Only for a particular group: {values}. Confirm that you qualify",
+    "guarantee": "This is a guarantee that supports a loan from a bank. It does not pay you money by itself",
+    "applications_not_confirmed": "Applications are not confirmed open. Ask the provider"
+   },
+   "interests": "What are you looking for?",
+   "interestsHint": "Choose everything that applies. Every question here is optional.",
+   "amount": "About how much funding do you need? (RM, optional)",
+   "more": "More about your business (optional)",
+   "industries": "Your industries (up to 3)",
+   "markets": "Countries you want to sell to, buy from or grow into",
+   "yearEstablished": "Year the business started",
+   "sellsOnline": "Do you sell online?",
+   "platforms": "Online shops or social media you sell on",
+   "memberships": "Chambers or associations you belong to",
+   "halal": "Halal status",
+   "paidUp": "Paid-up capital (RM, optional)",
+   "turnover": "Yearly sales (RM, optional)",
+   "moreFilters": "More filters",
+   "fKind": "Opportunity type",
+   "fPurpose": "What it pays for",
+   "fIndustry": "Industry",
+   "fState": "State",
+   "fStatus": "Status",
+   "fProvider": "Provider",
+   "matchesTitle": "Matches your needs",
+   "altTitle": "Possibly relevant",
+   "altNote": "These are not confirmed for your need. Check the conditions with the provider.",
+   "noMatches": "We have no confirmed opportunity in our list that says it covers your need yet. The list is still growing.",
+   "needsUnset": "Tell us what you need to get better recommendations.",
+   "basedOn": "Based on your needs: {needs}.",
+   "update": "Update my needs",
+   "repayable": "Repayable",
+   "notRepayable": "Not repayable",
+   "why": "Why you see this",
+   "group": {
+    "women": "women-owned businesses",
+    "youth": "young people",
+    "persons_with_disabilities": "persons with disabilities",
+    "other_group": "a group named by the provider",
+    "green": "green or sustainability projects"
+   },
+   "noneOpen": "None of the matches is confirmed open for applications now. Check with the provider before you plan.",
+   "incorporatedOn": "Date of incorporation or registration (optional)",
+   "stateInc": "State of incorporation (optional)",
+   "countryInc": "Country of incorporation (optional)"
+  },
+  "opps": {
+   "tabAll": "All opportunities",
+   "tabRec": "Recommended for me"
+  },
+  "match": {
+   "requirements_not_documented": "Requirements not published",
+   "explain": {
+    "requirements_not_documented": "The provider has not published conditions we can check. Ask them before you apply."
+   },
+   "field": {
+    "paid_up_capital_min": "Paid-up capital",
+    "annual_turnover_max": "Yearly sales",
+    "halal": "Halal status",
+    "years_operating_max": "Years in business"
+   }
+  },
+  "admin": {
+   "manual": {
+    "opportunity_type": "Opportunity type",
+    "tagsHint": "Tags below drive matching. Tick only what the provider's own page states.",
+    "funding_purposes": "What it can pay for",
+    "target_markets": "Markets it relates to",
+    "repayment_required": "Does it have to be repaid?",
+    "financing_rate": "Financing rate",
+    "fees": "Fees",
+    "event_location": "Event location",
+    "rf": {
+     "years_operating_max": "Years in business (maximum)",
+     "paid_up_capital_min": "Paid-up capital (minimum, RM)",
+     "annual_turnover_max": "Yearly sales (maximum, RM)",
+     "halal": "Halal status"
+    }
+   },
+   "fields": {
+    "opportunity_type": "Opportunity type",
+    "funding_purposes": "What it can pay for",
+    "target_markets": "Markets it relates to",
+    "repayment_required": "Does it have to be repaid?",
+    "financing_rate": "Financing rate",
+    "fees": "Fees",
+    "event_location": "Event location",
+    "grant_repayable": "Does it have to be repaid?"
+   }
+  },
+  "f": {
+   "bumiputera": "Bumiputera"
+  }
+ }
+}

@@ -11,4 +11,15 @@ Every 14 days (and sooner for a known deadline), by an INOK editor, with an auth
 7. **Record** the sources, retrieval date and decision (the admin screens write the audit trail).
 8. **Archive** closed programmes and outdated news instead of deleting them.
 
+## Cadence and what is automated
+
+| Task | How often | Who |
+|---|---|---|
+| Look for new opportunities (discovery) | Weekly | Editor, by hand |
+| Full review of published programmes and news | Every two weeks | Editor and a second administrator |
+| Programmes closing within 30 days (shown in Admin) | Weekly, then every few days in the last week | Editor |
+| Programmes past their closing date (shown in Admin) | Same day | Editor closes or archives |
+
+**Nothing is collected automatically in production today.** The scheduled job that reads registered sources, sends reminders and sends the news digest runs only when the Worker variable `SCHEDULE_GOV_JOBS` is `on` and the Monitoring switch is on. Even then it only proposes changes; people approve them. Do not describe it as automatic until a scheduled run has been seen in the admin source health. Sources that refuse automated reading are checked by hand (see `opportunity-research/source-register.md`).
+
 Switches: Publishing may stay on for reviewed content; Monitoring and Notifications stay off until their operational checks pass and the administrator approves.

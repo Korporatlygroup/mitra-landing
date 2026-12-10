@@ -24,7 +24,7 @@ export function msg(locale: 'en' | 'ta' | 'ms', key: string, vars: Record<string
     // Phase 7 completion strings (messages/p7/<area>.<locale>.json) extend the gov namespace
     const withP7 = ['user', 'admin'].reduce((acc, x) => merge(acc, read(`p7/${x}.${locale}.json`)), withRd);
     // deals strings (labels the plan changed) are merged last, exactly as src/i18n/messages.ts does
-    cache[locale] = merge(withP7, read(`deals/${locale}.json`));
+    cache[locale] = merge(merge(withP7, read(`deals/${locale}.json`)), read(`match/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];
   for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;

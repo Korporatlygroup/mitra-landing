@@ -15,11 +15,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3600_000).toISOString();
+// Closing dates are Malaysia dates.
+const day = (offset: number) => new Date(Date.now() + (8 + offset * 24) * 3600_000).toISOString().slice(0, 10);
 const olderThanHours = (iso: string | null, h: number) => !iso || Date.parse(iso) < Date.now() - h * 3600_000;
 
 interface SourceRow { id: string; name: string; health: string; enabled: boolean; last_checked_at: string | null; last_success_at: string | null; next_check_at: string | null; consecutive_failures: number; freshness_hours: number }
 interface ProposalRow { id: string; kind: string; external_key: string; flags: string[]; created_at: string; candidate: { name?: string } }
-interface ProgRow { id: string; source_id: string; name: string | null; publication_state: string; application_status: string; last_checked_at: string | null }
+interface ProgRow { id: string; source_id: string; name: string | null; publication_state: string; application_status: string; last_checked_at: string | null; closes_on: string | null }
 
 /** Operations overview: switches, source health, review queue, programmes. All numbers come from real rows (RLS limits them to staff). */
 export default async function GovAdminHome({ params }: { params: Promise<{ locale: string }> }) {
@@ -36,7 +38,7 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
     db.from('gov_settings').select('key, enabled').order('key'),
     db.from('gov_sources').select('id, name, health, enabled, last_checked_at, last_success_at, next_check_at, consecutive_failures, freshness_hours').order('name'),
     db.from('gov_change_proposals').select('id, kind, external_key, flags, created_at, candidate').in('status', ['pending', 'needs_info']).order('created_at').limit(50),
-    db.from('gov_programmes').select('id, source_id, name, publication_state, application_status, last_checked_at').order('name').limit(100),
+    db.from('gov_programmes').select('id, source_id, name, publication_state, application_status, last_checked_at, closes_on').order('name').limit(100),
     db.from('gov_fetch_results').select('outcome').gte('fetched_at', since).limit(1000),
     db.from('gov_fetch_jobs').select('id', { count: 'exact', head: true }).eq('status', 'dead'),
     db.from('gov_page_changes').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
@@ -51,7 +53,12 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
     if (p.publication_state !== 'published') return false;
     return olderThanHours(p.last_checked_at, freshness.get(p.source_id) ?? 72);
   }).length;
+  const published = progRows.filter((p) => p.publication_state === 'published' && p.closes_on);
+  const expiredCount = published.filter((p) => p.closes_on! < day(0)).length;
+  const closingCount = published.filter((p) => p.closes_on! >= day(0) && p.closes_on! <= day(30)).length;
   const attention = [
+    { key: 'expired', n: expiredCount, href: '#gv-prog-h' },
+    { key: 'closing', n: closingCount, href: '#gv-prog-h' },
     { key: 'sources', n: sourceRows.filter((s) => s.health === 'degraded' || s.health === 'failing').length, href: '/admin/business-help/sources' },
     { key: 'dead', n: dead.count ?? 0, href: '/admin/business-help/sources' },
     { key: 'stale', n: staleCount, href: '#gv-prog-h' },
@@ -236,6 +243,11 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
                 <span>
                   {t('admin.lastChecked')}: {when(p.last_checked_at)}
                 </span>
+                {p.closes_on ? (
+                  <span>
+                    {t('admin.closesOn')}: {fmt.dateTime(new Date(p.closes_on), { dateStyle: 'medium', timeZone: 'UTC' })}
+                  </span>
+                ) : null}
               </div>
               <div className="gv-controls">
                 {ctx.canPublish && p.publication_state !== 'archived' && p.publication_state !== 'hidden' ? (

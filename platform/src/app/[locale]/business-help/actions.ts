@@ -15,12 +15,15 @@ const localeOf = (raw: Record<string, string>) => (['en', 'ta', 'ms'].includes(r
 
 export async function saveGovProfileAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const raw = formToObject(formData);
-  const p = govProfileSchema.safeParse(raw);
+  // Checkbox groups arrive as repeated keys, which the flat object helper would collapse to one value.
+  const lists = Object.fromEntries(['interests', 'industries', 'target_markets'].map((k) => [k, formData.getAll(k).map(String)]));
+  const p = govProfileSchema.safeParse({ ...raw, ...lists });
   if (!p.success) return failure('invalid_data', nonSecretValues(raw));
   const { supabase, user } = await actionUser();
   if (!user) return failure('unauthenticated');
   const d = p.data;
-  const needs = d.need ? [d.need] : [];
+  // The older "kind of help" answer (used for new-programme notices) follows from the interests, so it is asked only once.
+  const needs = [...new Set([d.need, d.interests.includes('grants') ? 'grant' : null, d.interests.includes('financing') ? 'financing' : null, d.interests.includes('training') ? 'training' : null, d.interests.includes('expansion') ? 'growth' : null].filter((n): n is NonNullable<typeof n> => Boolean(n)))];
   const r = await saveGovProfile(
     supabase,
     d.orgId,
@@ -34,6 +37,21 @@ export async function saveGovProfileAction(_prev: FormState, formData: FormData)
       community: d.community ?? '',
       citizenship: d.citizenship ?? '',
       owner_age: d.owner_age ?? '',
+      interests: d.interests,
+      industries: d.industries,
+      target_markets: d.target_markets,
+      funding_amount: d.funding_amount ?? '',
+      // The year used for "years in business" follows from the date when only the date was given.
+      year_established: d.year_established ?? (d.incorporated_on ? Number(d.incorporated_on.slice(0, 4)) : ''),
+      incorporated_on: d.incorporated_on ?? '',
+      state_of_incorporation: d.state_of_incorporation ?? '',
+      country_of_incorporation: d.country_of_incorporation ?? '',
+      sells_online: d.sells_online ? d.sells_online === 'yes' : '',
+      online_platforms: d.online_platforms ?? '',
+      memberships_note: d.memberships_note ?? '',
+      halal: d.halal ?? '',
+      paid_up_capital: d.paid_up_capital ?? '',
+      annual_turnover: d.annual_turnover ?? '',
     },
     d.version,
   );

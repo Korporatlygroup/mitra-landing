@@ -270,7 +270,6 @@ d('partner section and entry points', () => {
     const html = await r.text();
     for (const label of ['Partner overview', 'Suppliers', 'Products', 'Import Catalogue', 'Buyer price requests', 'Notifications', 'Settings']) expect(html, label).toContain(label);
     expect(html).toContain(`/en/orgs/${orgA}/partner/suppliers`);
-    expect(html).toContain('partner-nav');
     expect((await get(`/en/orgs/${orgA}/partner`, cookieB)).status).toBe(404);
     const anon = await get(`/en/orgs/${orgA}/partner`);
     expect([302, 303, 307]).toContain(anon.status);

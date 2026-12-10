@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { failure, success, type FormState } from '@/lib/form-state';
 import { localeSchema, MY_STATES, uuidSchema } from '@/lib/schemas';
 import { actionUser } from '@/server/action-user';
-import { adminSaveNews, adminSetNewsStatus, NEWS_CATEGORIES } from '@/server/services/news';
+import { adminSaveNews, adminSetNewsStatus, NEWS_CATEGORIES, adminSetNewsTags, NEWS_TAGS } from '@/server/services/news';
 
 const schema = z.object({
   locale: localeSchema,
@@ -55,6 +55,8 @@ export async function saveNewsPostAction(_prev: FormState, f: FormData): Promise
     const r = await adminSetNewsStatus(supabase, saved.data.id, status, status === 'published' ? publishAt : null, saved.data.version);
     if (!r.ok) return failure(r.errorKey);
   }
+  const tagged = await adminSetNewsTags(supabase, saved.data.id, f.getAll('tags').map(String).filter((v) => (NEWS_TAGS as readonly string[]).includes(v)));
+  if (!tagged.ok) return failure(tagged.errorKey);
   revalidatePath('/', 'layout');
   if (!d.id) redirect(`/${d.locale}/admin/news/${saved.data.id}?saved=1`);
   return success(status ? 'news2.admin.statusDone' : 'news2.admin.saved');

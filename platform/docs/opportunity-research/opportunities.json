@@ -1,0 +1,4372 @@
+[
+  {
+    "title": "Skim Pembiayaan TEKUN Niaga",
+    "provider": "TEKUN Nasional",
+    "provider_domain": "tekun.gov.my",
+    "opportunity_type": "government_financing",
+    "description": "Shariah (Tawarruq) business financing from RM1,000 to RM100,000 in micro, small and medium tiers for Bumiputera business owners. Applications are made over the counter at a TEKUN branch.",
+    "source_url": "https://www.tekun.gov.my/?page_id=281",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "machinery"
+    ],
+    "business_size": null,
+    "amount_min": 1000,
+    "amount_max": 100000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% of financing value per year",
+    "fees": "Wakalah fee RM50-RM500 by amount; compulsory savings 5% per year; takaful",
+    "conditions": [
+      {
+        "field": "ownership",
+        "operator": "eq",
+        "value": "Bumiputera and Malaysian citizen",
+        "quote": "Bumiputera dan Warganegara Malaysia",
+        "source_url": "https://www.tekun.gov.my/?page_id=281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "applicant_age",
+        "operator": "between",
+        "value": [
+          18,
+          65
+        ],
+        "quote": "Berumur 18 – 65 tahun",
+        "source_url": "https://www.tekun.gov.my/?page_id=281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "registration",
+        "operator": "required",
+        "value": "licence, permit, SSM or accepted informal confirmation",
+        "quote": "Mempunyai Lesen / Permit / Daftar Perniagaan (SSM)",
+        "source_url": "https://www.tekun.gov.my/?page_id=281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "paid_up_capital",
+        "operator": "lte",
+        "value": 300000,
+        "quote": "Had modal berbayar tidak melebihi RM300,000",
+        "source_url": "https://www.tekun.gov.my/?page_id=281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "heavy_machinery_financing_share",
+        "operator": "eq",
+        "value": "10% of price",
+        "quote": "jumlah pembiayaan adalah 10% daripada harga kenderaan komersial / jentera berat",
+        "source_url": "https://www.tekun.gov.my/?page_id=281",
+        "verification": "verified_on_official_page",
+        "note": "Subject to cash flow and financial position."
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "Bumiputera only",
+        "quote": "Bumiputera dan Warganegara Malaysia",
+        "source_url": "https://www.tekun.gov.my/?page_id=281",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "General equipment purposes are not stated; machinery appears only in a restriction on commercial vehicles and heavy machinery. The site menu says TEKUN Online applications are open, but this page says over the counter only.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Skim Pembangunan Usahawan Masyarakat India (SPUMI)",
+    "provider": "TEKUN Nasional",
+    "provider_domain": "tekun.gov.my",
+    "opportunity_type": "government_financing",
+    "description": "TEKUN financing of RM1,000 to RM100,000 reserved for Malaysian Indian entrepreneurs. Repayment runs up to 10 years and applications are taken at TEKUN branches.",
+    "source_url": "https://www.tekun.gov.my/?page_id=339",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "machinery"
+    ],
+    "business_size": null,
+    "amount_min": 1000,
+    "amount_max": 100000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% of financing value per year",
+    "fees": "Wakalah fee RM50-RM500; savings 5% per year; takaful",
+    "conditions": [
+      {
+        "field": "ownership",
+        "operator": "eq",
+        "value": "Malaysian Indian community and Malaysian citizen",
+        "quote": "Masyarakat India dan Warganegara Malaysia",
+        "source_url": "https://www.tekun.gov.my/?page_id=339",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "applicant_age",
+        "operator": "between",
+        "value": [
+          18,
+          65
+        ],
+        "quote": "Berumur 18 – 65 tahun",
+        "source_url": "https://www.tekun.gov.my/?page_id=339",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "paid_up_capital",
+        "operator": "lte",
+        "value": 300000,
+        "quote": "Had modal berbayar tidak melebihi RM300,000",
+        "source_url": "https://www.tekun.gov.my/?page_id=339",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "heavy_machinery_financing_share",
+        "operator": "eq",
+        "value": "10% of price",
+        "quote": "jumlah pembiayaan adalah 10% daripada harga kenderaan komersial / jentera berat",
+        "source_url": "https://www.tekun.gov.my/?page_id=339",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "Malaysian Indian only",
+        "quote": "Masyarakat India dan Warganegara Malaysia",
+        "source_url": "https://www.tekun.gov.my/?page_id=339",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Machinery is mentioned only as a financing-share restriction.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Skim Pembiayaan TEMAN TEKUN (group financing)",
+    "provider": "TEKUN Nasional",
+    "provider_domain": "tekun.gov.my",
+    "opportunity_type": "government_financing",
+    "description": "Group-based micro financing of RM1,000 to RM50,000 with weekly repayments. Borrowers form groups of five, attend training and weekly meetings.",
+    "source_url": "https://www.tekun.gov.my/?p=744",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": 1000,
+    "amount_max": 50000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% management charge per year",
+    "fees": "Savings 5% per year; insurance",
+    "conditions": [
+      {
+        "field": "ownership",
+        "operator": "in",
+        "value": [
+          "Bumiputera",
+          "Indian community (SPUMI fund)"
+        ],
+        "quote": "Bumiputera or Indian community (through the SPUMI Fund)",
+        "source_url": "https://www.tekun.gov.my/?p=744",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "applicant_age",
+        "operator": "between",
+        "value": [
+          18,
+          60
+        ],
+        "quote": "Aged 18 – 60 years old",
+        "source_url": "https://www.tekun.gov.my/?p=744",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "existing_financing",
+        "operator": "lte",
+        "value": 50000,
+        "quote": "Existing business financing does not exceed RM50,000",
+        "source_url": "https://www.tekun.gov.my/?p=744",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "borrower_group_size",
+        "operator": "required",
+        "value": 5,
+        "quote": "Form a group of 5 trustworthy members",
+        "source_url": "https://www.tekun.gov.my/?p=744",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "Bumiputera or Indian community only",
+        "quote": "Bumiputera or Indian community (through the SPUMI Fund)",
+        "source_url": "https://www.tekun.gov.my/?p=744",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "MARA Business Financing Scheme (SPiM)",
+    "provider": "Majlis Amanah Rakyat (MARA)",
+    "provider_domain": "mara.gov.my",
+    "opportunity_type": "government_financing",
+    "description": "Financing for Bumiputera trade, services and manufacturing businesses, covering revolving capital, machinery and equipment, and premises renovation. Sole proprietors and partnerships can get up to RM250,000 and Sdn Bhd companies up to RM500,000.",
+    "source_url": "https://www.mara.gov.my/en/ent-business-finance/spim/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital",
+      "renovation"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": 500000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% profit rate",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "ownership",
+        "operator": "eq",
+        "value": "Malaysian Bumiputera",
+        "quote": "Malaysian citizen and Bumiputera",
+        "source_url": "https://www.mara.gov.my/en/ent-business-finance/spim/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "applicant_age",
+        "operator": "between",
+        "value": [
+          18,
+          60
+        ],
+        "quote": "Aged between 18-60 years",
+        "source_url": "https://www.mara.gov.my/en/ent-business-finance/spim/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_months",
+        "operator": "gte",
+        "value": 6,
+        "quote": "Have been operating the business for at least six (6) months",
+        "source_url": "https://www.mara.gov.my/en/ent-business-finance/spim/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "own_contribution",
+        "operator": "gte",
+        "value": "10% of project cost",
+        "quote": "contribute own capital of not less than 10% of the project cost",
+        "source_url": "https://www.mara.gov.my/en/ent-business-finance/spim/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "funding_use",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Purchase of machinery and equipment",
+        "source_url": "https://www.mara.gov.my/en/ent-business-finance/spim/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "Bumiputera only",
+        "quote": "Malaysian citizen and Bumiputera",
+        "source_url": "https://www.mara.gov.my/en/ent-business-finance/spim/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Objectives exclude agriculture and livestock farming.",
+    "fetch_ok": true
+  },
+  {
+    "title": "MARA Technology Entrepreneur Financing Scheme (SPiM Tekno)",
+    "provider": "Majlis Amanah Rakyat (MARA)",
+    "provider_domain": "mara.gov.my",
+    "opportunity_type": "government_financing",
+    "description": "Financing for Bumiputera technology entrepreneurs under the Techno Entrepreneur Development Programme, covering revolving capital, machinery and equipment, and premises renovation. Sole proprietors and partnerships can get up to RM250,000 and Sdn Bhd companies up to RM500,000.",
+    "source_url": "https://www.mara.gov.my/?p=20281",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital",
+      "renovation"
+    ],
+    "business_size": null,
+    "amount_min": 50000,
+    "amount_max": 500000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% profit rate",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "ownership",
+        "operator": "eq",
+        "value": "Malaysian Bumiputera",
+        "quote": "Malaysian citizen and Bumiputera",
+        "source_url": "https://www.mara.gov.my/?p=20281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "applicant_age",
+        "operator": "between",
+        "value": [
+          18,
+          60
+        ],
+        "quote": "Aged between 18-60 years",
+        "source_url": "https://www.mara.gov.my/?p=20281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_months",
+        "operator": "gte",
+        "value": 6,
+        "quote": "Have been operating the business for at least six (6) months",
+        "source_url": "https://www.mara.gov.my/?p=20281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "own_contribution",
+        "operator": "gte",
+        "value": "10% of project cost",
+        "quote": "contribute own capital of not less than 10% of the project cost",
+        "source_url": "https://www.mara.gov.my/?p=20281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "funding_use",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Purchase of machinery and equipment",
+        "source_url": "https://www.mara.gov.my/?p=20281",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "Bumiputera only",
+        "quote": "Malaysian citizen and Bumiputera",
+        "source_url": "https://www.mara.gov.my/?p=20281",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Also requires passing a psychometric test (55% and above).",
+    "fetch_ok": true
+  },
+  {
+    "title": "AGRO Machinery & Equipment Financing-i (MAEF-i)",
+    "provider": "Agrobank",
+    "provider_domain": "agrobank.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Islamic financing for agricultural and manufacturing machinery, equipment or utility vehicles used in producing, processing or marketing agro products. New, reconditioned and used (up to five years old) assets are covered.",
+    "source_url": "https://www.agrobank.com.my/product/machinery-equipment-financing-i-maef-i/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "agriculture",
+      "agro-based manufacturing"
+    ],
+    "funding_purposes": [
+      "equipment",
+      "machinery"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Minimum 7.00% or 10.00% (two columns, apparently new/recon vs used)",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_use",
+        "operator": "includes",
+        "value": "machinery, equipment, utility vehicles",
+        "quote": "finance the purchase of agricultural and manufacturing machineries, equipment or utility vehicles",
+        "source_url": "https://www.agrobank.com.my/product/machinery-equipment-financing-i-maef-i/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "used_asset_age_years",
+        "operator": "lte",
+        "value": 5,
+        "quote": "Age of machinery or equipment used must not exceed five (5) years",
+        "source_url": "https://www.agrobank.com.my/product/machinery-equipment-financing-i-maef-i/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "tenure_years",
+        "operator": "lte",
+        "value": 9,
+        "quote": "Up to maximum of nine (9) years (108 months)",
+        "source_url": "https://www.agrobank.com.my/product/machinery-equipment-financing-i-maef-i/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Margin shown as up to 90% or 80%; the layout does not clearly tie each to new or used assets.",
+    "fetch_ok": true
+  },
+  {
+    "title": "AGRO Industrial Hire Purchase-i (IHP-i)",
+    "provider": "Agrobank",
+    "provider_domain": "agrobank.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Hire purchase of machinery, equipment and commercial vehicles for agriculture and agro-based businesses. Up to 90% of asset cost can be financed over as long as nine years.",
+    "source_url": "https://www.agrobank.com.my/product/agro-industrial-hire-purchase-agro-ihp-i/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "agriculture",
+      "agro-based"
+    ],
+    "funding_purposes": [
+      "equipment",
+      "machinery"
+    ],
+    "business_size": null,
+    "amount_min": 5000,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "sector",
+        "operator": "eq",
+        "value": "agriculture or agro-based",
+        "quote": "entities involved in the agriculture or agro-based activities",
+        "source_url": "https://www.agrobank.com.my/product/agro-industrial-hire-purchase-agro-ihp-i/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "margin",
+        "operator": "lte",
+        "value": "90% of asset cost",
+        "quote": "Up to 90% from the Cost of Asset",
+        "source_url": "https://www.agrobank.com.my/product/agro-industrial-hire-purchase-agro-ihp-i/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "minimum_financing",
+        "operator": "gte",
+        "value": 5000,
+        "quote": "Minimum : RM5,000",
+        "source_url": "https://www.agrobank.com.my/product/agro-industrial-hire-purchase-agro-ihp-i/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "AGRO Jentani (Program Skim Pembiayaan Jentera Tani)",
+    "provider": "Agrobank",
+    "provider_domain": "agrobank.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Financing for micro and small agri entrepreneurs to buy tractors, harvesters and other farm machinery and equipment, including drones. Amounts run from RM5,000 to RM500,000.",
+    "source_url": "https://www.agrobank.com.my/product/agro-jentani-2/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "agriculture",
+      "agro-food"
+    ],
+    "funding_purposes": [
+      "equipment",
+      "machinery"
+    ],
+    "business_size": "micro and small",
+    "amount_min": 5000,
+    "amount_max": 500000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "KABP + 0.25% per year",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "business_size",
+        "operator": "in",
+        "value": [
+          "micro",
+          "small"
+        ],
+        "quote": "usahawan tani Mikro dan Kecil untuk pembelian dan pemilikan mesin",
+        "source_url": "https://www.agrobank.com.my/product/agro-jentani-2/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "applicant_age",
+        "operator": "between",
+        "value": [
+          21,
+          70
+        ],
+        "quote": "Warganegara Malaysia yang berumur 21 tahun (semasa permohonan) sehingga 70 tahun",
+        "source_url": "https://www.agrobank.com.my/product/agro-jentani-2/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_years",
+        "operator": "gte",
+        "value": 2,
+        "quote": "Perniagaan hendaklah beroperasi sekurang-kurangnya dua (2) tahun",
+        "source_url": "https://www.agrobank.com.my/product/agro-jentani-2/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "AGRO Term Financing-i",
+    "provider": "Agrobank",
+    "provider_domain": "agrobank.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Term financing for activities and projects related to agriculture. It can be used to buy assets, goods or services, for working capital, refinancing or restructuring.",
+    "source_url": "https://www.agrobank.com.my/product/term-financing-i/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "agriculture"
+    ],
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "sector",
+        "operator": "eq",
+        "value": "agriculture-related",
+        "quote": "activities or projects that have relevance to the agricultural sector",
+        "source_url": "https://www.agrobank.com.my/product/term-financing-i/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "funding_use",
+        "operator": "includes",
+        "value": "working capital",
+        "quote": "To obtain the working capital.",
+        "source_url": "https://www.agrobank.com.my/product/term-financing-i/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "No amount or rate on the page; 'assets' is not specified as equipment.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Bank Rakyat Term Financing-i",
+    "provider": "Bank Rakyat",
+    "provider_domain": "bankrakyat.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Shariah term financing for working capital to expand a business. The disclosure sheet gives a floating-rate illustration over 10 years.",
+    "source_url": "https://www.bankrakyat.com.my/PDS/Corporate%20Banking/Business%20Financing-i/Term%20Financing-i/PDS%20-%20Term%20Financing-i%20-%20Eng.pdf",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital",
+      "expansion"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Illustration: BFR + 1.50% p.a.; ceiling BFR + 4%",
+    "fees": "Stamp duty 0.5%; trading fee; legal fees",
+    "conditions": [
+      {
+        "field": "funding_use",
+        "operator": "eq",
+        "value": "working capital for expansion",
+        "quote": "finance working capital requirements for business expansion",
+        "source_url": "https://www.bankrakyat.com.my/PDS/Corporate%20Banking/Business%20Financing-i/Term%20Financing-i/PDS%20-%20Term%20Financing-i%20-%20Eng.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Sheet dated Mar 2026; figures are illustrative, no stated limits or eligibility.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Bank Rakyat Micro Financing-i MUsk",
+    "provider": "Bank Rakyat",
+    "provider_domain": "bankrakyat.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Micro financing for working capital to expand a business. The disclosure sheet illustrates RM100,000 over seven years at a flat rate.",
+    "source_url": "https://www.bankrakyat.com.my/PDS/Corporate%20Banking/Micro%20Financing-i/Micro%20Financing-i%20MUsk/PDS%20Micro%20Financing-i%20MUsk%20-%20Eng.pdf",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital",
+      "expansion"
+    ],
+    "business_size": "micro",
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Illustration: 7.5% p.a. flat (13.32% effective)",
+    "fees": "Wakalah fee RM28.30",
+    "conditions": [
+      {
+        "field": "funding_use",
+        "operator": "eq",
+        "value": "working capital for expansion",
+        "quote": "finance working capital requirements for business expansion",
+        "source_url": "https://www.bankrakyat.com.my/PDS/Corporate%20Banking/Micro%20Financing-i/Micro%20Financing-i%20MUsk/PDS%20Micro%20Financing-i%20MUsk%20-%20Eng.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "No stated amount limits or eligibility criteria.",
+    "fetch_ok": true
+  },
+  {
+    "title": "BNM SME Automation and Digitalisation Facility (ADF)",
+    "provider": "Bank Negara Malaysia",
+    "provider_domain": "bnm.gov.my",
+    "opportunity_type": "bank_financing",
+    "description": "Central-bank funded financing, delivered through participating banks, for SMEs buying equipment, machinery, IT and software to raise productivity. Refinancing is not allowed.",
+    "source_url": "https://www.bnm.gov.my/funds4sme/adf",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "digitalisation"
+    ],
+    "business_size": "SME",
+    "amount_min": null,
+    "amount_max": 3000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Up to 4% p.a. including guarantee fee",
+    "fees": "Guarantee fee 0.5% p.a. (80% cover)",
+    "conditions": [
+      {
+        "field": "funding_use",
+        "operator": "includes",
+        "value": "equipment, machinery, computer hardware/software, IT services",
+        "quote": "Purchase of equipment, machinery, computer hardware and",
+        "source_url": "https://www.bnm.gov.my/funds4sme/adf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Malaysian",
+        "quote": "At least 51% shares held by Malaysians",
+        "source_url": "https://www.bnm.gov.my/funds4sme/adf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "channel",
+        "operator": "eq",
+        "value": "participating financial institution",
+        "quote": "Submit application directly to PFIs",
+        "source_url": "https://www.bnm.gov.my/funds4sme/adf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 3000000,
+        "quote": "RM3 million",
+        "source_url": "https://www.bnm.gov.my/funds4sme/adf",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Brochure says available until full utilisation, but ADF is not on BNM's current SME funds page and SJPP lists its ADF scheme as archived. Confirm with a bank before showing as available.",
+    "fetch_ok": true
+  },
+  {
+    "title": "BNM Agrofood Facility (AF)",
+    "provider": "Bank Negara Malaysia",
+    "provider_domain": "bnm.gov.my",
+    "opportunity_type": "bank_financing",
+    "description": "Financing through participating banks for SMEs increasing agrofood production, covering capital expenditure, working capital and project development. Half of total production must be sold domestically.",
+    "source_url": "https://www.bnm.gov.my/funds4sme/af",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "agriculture",
+      "agro-food"
+    ],
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": "SME",
+    "amount_min": null,
+    "amount_max": 5000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Up to 3.75% p.a. including guarantee fee",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "sector",
+        "operator": "eq",
+        "value": "agrofood",
+        "quote": "viable projects involving",
+        "source_url": "https://www.bnm.gov.my/funds4sme/af",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "domestic_sales_share",
+        "operator": "gte",
+        "value": "50%",
+        "quote": "the total production is sold in the domestic market",
+        "source_url": "https://www.bnm.gov.my/funds4sme/af",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 5000000,
+        "quote": "RM5 million",
+        "source_url": "https://www.bnm.gov.my/funds4sme/af",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Not on BNM's current SME funds page; brochure file last modified 2024. Capital expenditure is stated but equipment is not named.",
+    "fetch_ok": true
+  },
+  {
+    "title": "BNM Micro Enterprises Facility (MEF)",
+    "provider": "Bank Negara Malaysia",
+    "provider_domain": "bnm.gov.my",
+    "opportunity_type": "bank_financing",
+    "description": "Financing up to RM100,000 for microenterprises and self-employed Malaysians through participating institutions. It can fund working capital or capital expenditure.",
+    "source_url": "https://www.bnm.gov.my/media/ixbhgji4/mef_broc_en_v5.pdf",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": "microenterprise",
+    "amount_min": null,
+    "amount_max": 100000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Determined by participating institution",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "business_size",
+        "operator": "in",
+        "value": [
+          "micro",
+          "self-employed"
+        ],
+        "quote": "Self-employed individuals, including",
+        "source_url": "https://www.bnm.gov.my/media/ixbhgji4/mef_broc_en_v5.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "funding_use",
+        "operator": "includes",
+        "value": "working capital / capital expenditure",
+        "quote": "Working capital; and/or",
+        "source_url": "https://www.bnm.gov.my/media/ixbhgji4/mef_broc_en_v5.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 100000,
+        "quote": "Up to RM100,000",
+        "source_url": "https://www.bnm.gov.my/media/ixbhgji4/mef_broc_en_v5.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "tenure_years",
+        "operator": "lte",
+        "value": 7,
+        "quote": "Up to seven years",
+        "source_url": "https://www.bnm.gov.my/media/ixbhgji4/mef_broc_en_v5.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "BNM Relief and Adaptation Facility (RAFt)",
+    "provider": "Bank Negara Malaysia",
+    "provider_domain": "bnm.gov.my",
+    "opportunity_type": "bank_financing",
+    "description": "Relief financing for flood-affected SMEs and adaptation financing for flood-proofing investments, each up to RM1 million. Applications go to participating financial institutions.",
+    "source_url": "https://www.bnm.gov.my/media/ufblxhsc/raft_brochure_1225_en.pdf",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2027-06-30",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": "SME",
+    "amount_min": null,
+    "amount_max": 1000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Up to 3.5% / 3% p.a. (brochure columns)",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "availability",
+        "operator": "lte",
+        "value": "2027-06-30",
+        "quote": "Available until 30 June 2027 or full utilisation",
+        "source_url": "https://www.bnm.gov.my/media/ufblxhsc/raft_brochure_1225_en.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 1000000,
+        "quote": "Maximum RM1 million",
+        "source_url": "https://www.bnm.gov.my/media/ufblxhsc/raft_brochure_1225_en.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Malaysian",
+        "quote": "At least 51% share of the ownership is held by Malaysians",
+        "source_url": "https://www.bnm.gov.my/media/ufblxhsc/raft_brochure_1225_en.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Text extraction does not show which rate belongs to relief or adaptation. Relief applications must be within 12 months of a flood.",
+    "fetch_ok": true
+  },
+  {
+    "title": "BNM Tourism Financing (PTF) Facility",
+    "provider": "Bank Negara Malaysia",
+    "provider_domain": "bnm.gov.my",
+    "opportunity_type": "bank_financing",
+    "description": "Non-relief financing of up to RM500,000 encouraging SMEs in tourism-related activities to expand and invest. Applications are made through participating financial institutions.",
+    "source_url": "https://www.bnm.gov.my/our-roles/financial-inclusion/sme-financing/bnms-fund-for-smes/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "tourism"
+    ],
+    "funding_purposes": [
+      "expansion"
+    ],
+    "business_size": "SME",
+    "amount_min": null,
+    "amount_max": 500000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "sector",
+        "operator": "eq",
+        "value": "tourism",
+        "quote": "SMEs involved in tourism sectors or activities listed under the National Tourism Policy 2020-2030",
+        "source_url": "https://www.bnm.gov.my/our-roles/financial-inclusion/sme-financing/bnms-fund-for-smes/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 500000,
+        "quote": "enjoy financing up to RM500,000",
+        "source_url": "https://www.bnm.gov.my/our-roles/financial-inclusion/sme-financing/bnms-fund-for-smes/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "The linked brochure still carries COVID-era wording; rate and tenure were not taken from it.",
+    "fetch_ok": true
+  },
+  {
+    "title": "BNM SME Stabilisation Relief Facility (SME SRF)",
+    "provider": "Bank Negara Malaysia",
+    "provider_domain": "bnm.gov.my",
+    "opportunity_type": "bank_financing",
+    "description": "Short-term working capital up to RM750,000 for SMEs hurt by trade disruption from the West Asia conflict. Refinancing is excluded and banks make the credit decision.",
+    "source_url": "https://www.bnm.gov.my/media/g1adcmsu/smesrf-broc-en.pdf",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": "2026-05-15",
+    "closes_on": "2026-12-31",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": "SME",
+    "amount_min": null,
+    "amount_max": 750000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Up to 3.75% p.a. including 0.5% guarantee fee",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "availability",
+        "operator": "between",
+        "value": [
+          "2026-05-15",
+          "2026-12-31"
+        ],
+        "quote": "Available from 15 May 2026 until 31 December 2026 (or until full utilisation)",
+        "source_url": "https://www.bnm.gov.my/media/g1adcmsu/smesrf-broc-en.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 750000,
+        "quote": "RM750,000",
+        "source_url": "https://www.bnm.gov.my/media/g1adcmsu/smesrf-broc-en.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "funding_use",
+        "operator": "eq",
+        "value": "working capital",
+        "quote": "Working capital (excludes refinancing)",
+        "source_url": "https://www.bnm.gov.my/media/g1adcmsu/smesrf-broc-en.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "application_window",
+        "operator": "between",
+        "value": [
+          "2026-05-15",
+          "2026-12-31"
+        ],
+        "quote": "open for applications from 15 May 2026 to 31 December 2026 or full utilisation",
+        "source_url": "https://www.bnm.gov.my/our-roles/financial-inclusion/sme-financing/bnms-fund-for-smes/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Malaysian",
+        "quote": "Have at least 51% Malaysian shareholding by Malaysians residing in Malaysia",
+        "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/sme-srf.page",
+        "verification": "verified_on_official_page",
+        "note": "As stated by a participating bank (Maybank)."
+      },
+      {
+        "field": "impact",
+        "operator": "required",
+        "value": "affected by West Asia conflict trade and supply chain disruption",
+        "quote": "experiencing financial stress due to trade and supply chain disruptions linked to the West Asian conflict",
+        "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/sme-srf.page",
+        "verification": "verified_on_official_page",
+        "note": "As stated by a participating bank (Maybank)."
+      }
+    ],
+    "ambiguities": "Closes 31 December 2026, or earlier if fully used. Re-verified on the BNM page on 2026-12-10.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Government Guarantee Scheme MADANI 2026 (GGSM4)",
+    "provider": "SJPP (government guarantee)",
+    "provider_domain": "sjpp.com.my",
+    "opportunity_type": "government_financing",
+    "description": "A government guarantee that helps MSMEs and export-oriented mid-tier firms borrow from participating banks. Funds are for new working capital or capital expenditure.",
+    "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-2026-ggsm-4",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2027-06-30",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": "MSME (mid-tier up to RM30m)",
+    "amount_min": null,
+    "amount_max": 20000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Not above BLR/BFR + 2.0%",
+    "fees": "Guarantee fee 0.5% to 1.0% p.a.",
+    "conditions": [
+      {
+        "field": "availability",
+        "operator": "lte",
+        "value": "2027-06-30",
+        "quote": "Applications are open until 30 June 2027 or until full utilisation of the scheme limit",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-2026-ggsm-4",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Malaysian",
+        "quote": "Companies with at least fifty-one per cent (51%) shares held and controlled by Malaysian Citizens.",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-2026-ggsm-4",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 20000000,
+        "quote": "Up to RM20.0 million per company for MSME.",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-2026-ggsm-4",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "government guarantee, not itself a loan",
+        "quote": "extending Government guarantees to participating FIs",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-2026-ggsm-4",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Capital expenditure is allowed but equipment is not named.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Government Guarantee Scheme MADANI 3 (GGSM3)",
+    "provider": "SJPP (government guarantee)",
+    "provider_domain": "sjpp.com.my",
+    "opportunity_type": "government_financing",
+    "description": "Guarantee cover for SME financing across all sectors with focus on Bumiputera, high technology, halal and tourism. It supports working capital and capital expenditure up to RM20 million.",
+    "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-ggsm-3",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2026-12-31",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": "SME",
+    "amount_min": null,
+    "amount_max": 20000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Not above BLR/BFR + 2%",
+    "fees": "Guarantee fee 0.75% to 1.0% p.a.",
+    "conditions": [
+      {
+        "field": "availability",
+        "operator": "lte",
+        "value": "2026-12-31",
+        "quote": "Applications are open until 31 December 2026 or until full utilisation",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-ggsm-3",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 20000000,
+        "quote": "Up to RM20 million per company for all sectors.",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-ggsm-3",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "guarantee_cover",
+        "operator": "lte",
+        "value": "80% focus sectors",
+        "quote": "Focus Sectors: up to 80% guarantee on approved financing",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-ggsm-3",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "government guarantee, not itself a loan",
+        "quote": "by providing Government guarantees to the participating Financial Institutions (FIs)",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-ggsm-3",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Malaysian",
+        "quote": "Companies with at least 51% shares held and controlled by Malaysian Citizens",
+        "source_url": "https://www.sjpp.com.my/schemes/government-guarantee-scheme-madani-ggsm-3",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Closes 31 December 2026, three weeks after checking; re-verified on the page on 2026-12-10.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Government Guarantee Relief Scheme MADANI (GGRSM)",
+    "provider": "SJPP (government guarantee)",
+    "provider_domain": "sjpp.com.my",
+    "opportunity_type": "government_financing",
+    "description": "Guarantee for SMEs in tourism, agri-food, construction and logistics affected by geopolitical and energy disruption. It covers new working capital or capital expenditure financing only.",
+    "source_url": "https://www.sjpp.com.my/schemes/ggrsm",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2026-12-31",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "tourism",
+      "agriculture",
+      "construction",
+      "logistics"
+    ],
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": "SME and micro (micro cap RM50,000)",
+    "amount_min": null,
+    "amount_max": 20000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Not above BLR/BFR + 2.0%",
+    "fees": "Guarantee fee 0.75% p.a.",
+    "conditions": [
+      {
+        "field": "availability",
+        "operator": "lte",
+        "value": "2026-12-31",
+        "quote": "Applications are open until 31 December 2026",
+        "source_url": "https://www.sjpp.com.my/schemes/ggrsm",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 20000000,
+        "quote": "Up to RM20 million for each Small and Medium Enterprise",
+        "source_url": "https://www.sjpp.com.my/schemes/ggrsm",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "sector",
+        "operator": "in",
+        "value": [
+          "tourism",
+          "agriculture and agri food",
+          "construction",
+          "logistics and transportation"
+        ],
+        "quote": "Open to SMEs from the 4 sectors mentioned above",
+        "source_url": "https://www.sjpp.com.my/schemes/ggrsm",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "government guarantee, not itself a loan",
+        "quote": "by providing Government guarantees to the Financial Institutions (FIs)",
+        "source_url": "https://www.sjpp.com.my/schemes/ggrsm",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Closes 31 December 2026, three weeks after checking; re-verified on the page on 2026-12-10.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Automation & Digital Guarantee Scheme (ADGS)",
+    "provider": "SJPP (government guarantee)",
+    "provider_domain": "sjpp.com.my",
+    "opportunity_type": "government_financing",
+    "description": "Government guarantee named for automation and digital financing from participating institutions. Facilities support working capital and capital expenditure.",
+    "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/adgs",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2035-12-31",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": null,
+    "amount_min": 100000,
+    "amount_max": 10000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Determined by participating institution",
+    "fees": "Guarantee fee 0.75% p.a.; cover 80%",
+    "conditions": [
+      {
+        "field": "application_period_end",
+        "operator": "lte",
+        "value": "2035-12-31",
+        "quote": "upon expiry of guarantee tenure on 31st December 2035",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/adgs",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "minimum_financing",
+        "operator": "gte",
+        "value": 100000,
+        "quote": "Minimum: RM100,000 only",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/adgs",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 10000000,
+        "quote": "Maximum: RM10 million only",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/adgs",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "government guarantee, not itself a loan",
+        "quote": "80% guarantee of the financing obtained from the participating financial institutions",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/adgs",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Ends earlier if the scheme limit is used up. Sector or ownership eligibility is not on this page. Equipment and digital purposes are not expressly listed.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Working Capital Guarantee Scheme (WCGS)",
+    "provider": "SJPP (government guarantee)",
+    "provider_domain": "sjpp.com.my",
+    "opportunity_type": "government_financing",
+    "description": "General government guarantee for SME financing from participating institutions. It covers working capital and capital expenditure, not refinancing.",
+    "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2035-12-31",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": null,
+    "amount_min": 100000,
+    "amount_max": 10000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Determined by participating institution",
+    "fees": "Guarantee fee 1% p.a.; cover 70%",
+    "conditions": [
+      {
+        "field": "application_period_end",
+        "operator": "lte",
+        "value": "2035-12-31",
+        "quote": "upon expiry of guarantee tenure on 31st December 2035",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "minimum_financing",
+        "operator": "gte",
+        "value": 100000,
+        "quote": "Minimum: RM100,000 only",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 10000000,
+        "quote": "Maximum: RM10 million only",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "government guarantee, not itself a loan",
+        "quote": "70% guarantee of the financing obtained from the participating financial institutions",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Ends earlier if the scheme limit is used up. Sector or ownership eligibility is not on this page. Equipment and digital purposes are not expressly listed.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Working Capital Guarantee Scheme - Export (WCGS-X)",
+    "provider": "SJPP (government guarantee)",
+    "provider_domain": "sjpp.com.my",
+    "opportunity_type": "government_financing",
+    "description": "Government guarantee under the export variant of the working capital scheme. It covers new working capital and capital expenditure financing.",
+    "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-x",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2035-12-31",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": null,
+    "amount_min": 100000,
+    "amount_max": 10000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Determined by participating institution",
+    "fees": "Guarantee fee 0.75% p.a.; cover 80%",
+    "conditions": [
+      {
+        "field": "application_period_end",
+        "operator": "lte",
+        "value": "2035-12-31",
+        "quote": "upon expiry of guarantee tenure on 31st December 2035",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-x",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "minimum_financing",
+        "operator": "gte",
+        "value": 100000,
+        "quote": "Minimum: RM100,000 only",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-x",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 10000000,
+        "quote": "Maximum: RM10 million only",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-x",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "government guarantee, not itself a loan",
+        "quote": "80% guarantee of the financing obtained from the participating financial institutions",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-x",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Ends earlier if the scheme limit is used up. Sector or ownership eligibility is not on this page. Equipment and digital purposes are not expressly listed.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Working Capital Guarantee Scheme - Women (WCGS-W)",
+    "provider": "SJPP (government guarantee)",
+    "provider_domain": "sjpp.com.my",
+    "opportunity_type": "government_financing",
+    "description": "Government guarantee under the women's variant of the working capital scheme. Financing ranges from RM100,000 to RM1 million.",
+    "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-w",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2035-12-31",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": null,
+    "amount_min": 100000,
+    "amount_max": 1000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "Determined by participating institution",
+    "fees": "Guarantee fee 0.75% p.a.; cover 80%",
+    "conditions": [
+      {
+        "field": "application_period_end",
+        "operator": "lte",
+        "value": "2035-12-31",
+        "quote": "upon expiry of guarantee tenure on 31st December 2035",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-w",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "minimum_financing",
+        "operator": "gte",
+        "value": 100000,
+        "quote": "Minimum: RM100,000 only",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-w",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 1000000,
+        "quote": "Maximum: RM1 million only",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-w",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "government guarantee, not itself a loan",
+        "quote": "80% guarantee of the financing obtained from the participating financial institutions",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-w",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "women's scheme",
+        "quote": "Working Capital Guarantee Scheme (WCGS - Women)",
+        "source_url": "https://www.sjpp.com.my/schemes/working-capital-guarantee-scheme-wcgs/wcgs-w",
+        "verification": "verified_on_official_page",
+        "note": "Taken from the scheme title; the page does not define who qualifies."
+      }
+    ],
+    "ambiguities": "Ends earlier if the scheme limit is used up. Sector or ownership eligibility is not on this page. Equipment and digital purposes are not expressly listed.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Soft Financing Scheme for Automation & Modernisation (SFSAM)",
+    "provider": "MIDF (MBSB group)",
+    "provider_domain": "growyourbusiness.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Soft financing helping manufacturing and manufacturing-related firms automate and modernise. It finances machinery, IT, premises, vehicles, working capital and export enhancement.",
+    "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-automation-and-modernisation",
+    "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital",
+      "export"
+    ],
+    "business_size": null,
+    "amount_min": 50000,
+    "amount_max": 20000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% p.a. SMEs; 5% non-SMEs",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_item",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Machinery & Equipment",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-automation-and-modernisation",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "annual_turnover",
+        "operator": "gt",
+        "value": 200000,
+        "quote": "turnover more than RM200,000",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-automation-and-modernisation",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Malaysian",
+        "quote": "At least 51% equity held by Malaysians",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-automation-and-modernisation",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_years",
+        "operator": "gte",
+        "value": 2,
+        "quote": "In operation for at least 2 years",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-automation-and-modernisation",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "sector",
+        "operator": "in",
+        "value": [
+          "manufacturing",
+          "manufacturing related services"
+        ],
+        "quote": "Manufacturing and Manufacturing Related Services(MRS) sectors",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-automation-and-modernisation",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Soft Financing Scheme for Digital & Technology (SFDT)",
+    "provider": "MIDF (MBSB group)",
+    "provider_domain": "growyourbusiness.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Soft financing for SMEs in any sector adopting e-commerce and digital technology. Machinery, IT, vehicles and working capital can be financed up to 90%.",
+    "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-digital-technology",
+    "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital",
+      "digitalisation"
+    ],
+    "business_size": "SME",
+    "amount_min": 30000,
+    "amount_max": 1000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% p.a. SMEs",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_item",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Machinery & Equipment",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-digital-technology",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "objective",
+        "operator": "includes",
+        "value": "digital adoption",
+        "quote": "adoption of e-commerce and digital technologies",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-digital-technology",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "60% Malaysian",
+        "quote": "At least 60% equity held by Malaysians",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-digital-technology",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_months",
+        "operator": "gt",
+        "value": 6,
+        "quote": "In operation for more than 6 months",
+        "source_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-digital-technology",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Future Ready Financing (FRF)",
+    "provider": "MIDF (MBSB group)",
+    "provider_domain": "growyourbusiness.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Financing with advisory support and access to technology solution providers for manufacturing SMEs. A quotation from a panel technology provider is required.",
+    "source_url": "https://www.growyourbusiness.com.my/financing/future-ready-financing",
+    "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital"
+    ],
+    "business_size": "SME",
+    "amount_min": 50000,
+    "amount_max": 20000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% p.a. SMEs",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_item",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Machinery & Equipment",
+        "source_url": "https://www.growyourbusiness.com.my/financing/future-ready-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "vendor_quotation",
+        "operator": "required",
+        "value": "panel technology solution provider",
+        "quote": "A quotation from a panel technology solution provider is mandatory.",
+        "source_url": "https://www.growyourbusiness.com.my/financing/future-ready-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Malaysian",
+        "quote": "At least 51% Malaysian ownership.",
+        "source_url": "https://www.growyourbusiness.com.my/financing/future-ready-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Halal Accreditation & Technology Improvement (HATI)",
+    "provider": "MIDF (MBSB group)",
+    "provider_domain": "growyourbusiness.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Shariah financing for halal SMEs covering growth, certification, global expansion and technology adoption. Machinery, premises, working capital, IT and vehicles are eligible items.",
+    "source_url": "https://www.growyourbusiness.com.my/financing/halal-business-financing",
+    "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "halal"
+    ],
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital",
+      "expansion"
+    ],
+    "business_size": "SME",
+    "amount_min": 100000,
+    "amount_max": 5000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% - 6% p.a.",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_item",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Machinery & Equipment",
+        "source_url": "https://www.growyourbusiness.com.my/financing/halal-business-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "halal",
+        "operator": "required",
+        "value": "Shariah-compliant or JAKIM halal",
+        "quote": "Business must be Shariah-compliant or JAKIM Halal certified",
+        "source_url": "https://www.growyourbusiness.com.my/financing/halal-business-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "SME Transformation Financing (SMETF)",
+    "provider": "MIDF (MBSB group)",
+    "provider_domain": "growyourbusiness.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Financing for SMEs transforming through automation, digitalisation and ESG practices. Rates differ for premises, machinery and working capital.",
+    "source_url": "https://www.growyourbusiness.com.my/financing/sme-transformation-financing",
+    "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital",
+      "digitalisation"
+    ],
+    "business_size": "SME",
+    "amount_min": 100000,
+    "amount_max": 5000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% premises; 5% machinery; 6% working capital",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_item",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Machinery & Equipment",
+        "source_url": "https://www.growyourbusiness.com.my/financing/sme-transformation-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "objective",
+        "operator": "includes",
+        "value": "automation, digitalisation, ESG",
+        "quote": "transform through automation, digitalisation and ESG practices",
+        "source_url": "https://www.growyourbusiness.com.my/financing/sme-transformation-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "60% Malaysian",
+        "quote": "At least 60% equity held by Malaysians",
+        "source_url": "https://www.growyourbusiness.com.my/financing/sme-transformation-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "M-WiSE Women SME Financing (MIDF/MBSB)",
+    "provider": "MIDF (MBSB group)",
+    "provider_domain": "growyourbusiness.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Financing for viable women-owned SMEs in manufacturing, related services and services. It covers working capital and machinery or equipment at a 3% rate.",
+    "source_url": "https://www.growyourbusiness.com.my/financing/women-entrepreneurs-financing",
+    "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital"
+    ],
+    "business_size": "SME",
+    "amount_min": 50000,
+    "amount_max": 1000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "3% p.a.",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_item",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Machinery & Equipment",
+        "source_url": "https://www.growyourbusiness.com.my/financing/women-entrepreneurs-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% women or qualifying woman CEO",
+        "quote": "At least 51% equity held by a Malaysian woman/women",
+        "source_url": "https://www.growyourbusiness.com.my/financing/women-entrepreneurs-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_years",
+        "operator": "gte",
+        "value": 2,
+        "quote": "In operation for at least 2 years",
+        "source_url": "https://www.growyourbusiness.com.my/financing/women-entrepreneurs-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "women-owned businesses only",
+        "quote": "At least 51% equity held by a Malaysian woman/women",
+        "source_url": "https://www.growyourbusiness.com.my/financing/women-entrepreneurs-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Sustainable Green Biz Financing (SGBF)",
+    "provider": "MIDF (MBSB group)",
+    "provider_domain": "growyourbusiness.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Green financing for technology and energy efficiency projects in manufacturing and services. Machinery, IT, premises and working capital are financeable.",
+    "source_url": "https://www.growyourbusiness.com.my/financing/green-financing",
+    "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital"
+    ],
+    "business_size": null,
+    "amount_min": 100000,
+    "amount_max": 10000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "3% p.a. SMEs; 5% non-SMEs",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_item",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Machinery & Equipment",
+        "source_url": "https://www.growyourbusiness.com.my/financing/green-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "objective",
+        "operator": "includes",
+        "value": "green technology / energy efficiency",
+        "quote": "green technology and energy efficiency projects",
+        "source_url": "https://www.growyourbusiness.com.my/financing/green-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "annual_turnover",
+        "operator": "gt",
+        "value": 200000,
+        "quote": "turnover more than RM200,000",
+        "source_url": "https://www.growyourbusiness.com.my/financing/green-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Services Biz Financing (SBF)",
+    "provider": "MIDF (MBSB group)",
+    "provider_domain": "growyourbusiness.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Financing to raise competitiveness of services firms through digitalisation, sustainability and value chain integration. It covers premises, machinery, IT and working capital.",
+    "source_url": "https://www.growyourbusiness.com.my/financing/services-biz-financing",
+    "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "services",
+      "manufacturing-related services"
+    ],
+    "funding_purposes": [
+      "equipment",
+      "machinery",
+      "working_capital",
+      "digitalisation"
+    ],
+    "business_size": null,
+    "amount_min": 50000,
+    "amount_max": 5000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "4% p.a. SMEs; 5% non-SMEs",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "funding_item",
+        "operator": "includes",
+        "value": "machinery and equipment",
+        "quote": "Machinery & Equipment",
+        "source_url": "https://www.growyourbusiness.com.my/financing/services-biz-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "objective",
+        "operator": "includes",
+        "value": "digitalisation",
+        "quote": "through digitalisation, sustainable transformation",
+        "source_url": "https://www.growyourbusiness.com.my/financing/services-biz-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Malaysian",
+        "quote": "At least 51% equity held by Malaysians",
+        "source_url": "https://www.growyourbusiness.com.my/financing/services-biz-financing",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Hijrah Selangor NIAGA PLUS / SURI PLUS",
+    "provider": "Yayasan Hijrah Selangor",
+    "provider_domain": "hijrahselangor.com",
+    "opportunity_type": "government_financing",
+    "description": "State micro financing of up to RM50,000 for Selangor business owners, applied for in groups of five; SURI PLUS is for women. Funds may add working capital, buy assets or renovate premises.",
+    "source_url": "https://hijrahselangor.com/pages/soalan-lazim-pembiayaan-hijrah-selangor",
+    "application_url": "https://hijrahselangor.com/pages/cara-permohonan-pembiayaan",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": [
+      "Selangor"
+    ],
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital",
+      "renovation"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": 50000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 50000,
+        "quote": "Had pembiayaan maksima sehingga RM 50,000",
+        "source_url": "https://hijrahselangor.com/pages/soalan-lazim-pembiayaan-hijrah-selangor",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "applicant_age",
+        "operator": "between",
+        "value": [
+          18,
+          65
+        ],
+        "quote": "Berumur 18 tahun sehingga 65 tahun.",
+        "source_url": "https://hijrahselangor.com/pages/soalan-lazim-pembiayaan-hijrah-selangor",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_years",
+        "operator": "gte",
+        "value": 1,
+        "quote": "Perniagaan telah beroperasi minima satu (1) tahun",
+        "source_url": "https://hijrahselangor.com/pages/soalan-lazim-pembiayaan-hijrah-selangor",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "residency",
+        "operator": "eq",
+        "value": "Selangor voter, resident and business",
+        "quote": "mengundi dan bermastautin serta menjalankan perniagaan di Selangor",
+        "source_url": "https://hijrahselangor.com/pages/soalan-lazim-pembiayaan-hijrah-selangor",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Asset purchase is allowed but equipment is not named. Group requirement applies.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Domestic Investment Accelerator Fund (DIAF) - ESG Adoption",
+    "provider": "MIDA",
+    "provider_domain": "mida.gov.my",
+    "opportunity_type": "grant",
+    "description": "50:50 matching grant up to RM500,000 for Malaysian SMEs and mid-tier firms adopting ESG practices. It pays certification, tracking software and training, and expressly excludes automation machinery.",
+    "source_url": "https://www.mida.gov.my/wp-content/uploads/2026/10/Guidelines_DIAF-ESG_as_at-19-October-2026.pdf",
+    "application_url": null,
+    "published_on": "2026-10-19",
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2026-11-30",
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "digitalisation",
+      "training"
+    ],
+    "business_size": "SME and mid-tier",
+    "amount_min": null,
+    "amount_max": 500000,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "deadline",
+        "operator": "lte",
+        "value": "2026-11-30",
+        "quote": "until 30 November 2026 will be eligible for consideration",
+        "source_url": "https://www.mida.gov.my/wp-content/uploads/2026/10/Guidelines_DIAF-ESG_as_at-19-October-2026.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "matching_ratio",
+        "operator": "eq",
+        "value": "50:50",
+        "quote": "given on a matching basis of 50:50",
+        "source_url": "https://www.mida.gov.my/wp-content/uploads/2026/10/Guidelines_DIAF-ESG_as_at-19-October-2026.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "excluded_cost",
+        "operator": "excludes",
+        "value": "automation machines/equipment",
+        "quote": "Rental/purchase of automation machine/ equipment/refurbish/",
+        "source_url": "https://www.mida.gov.my/wp-content/uploads/2026/10/Guidelines_DIAF-ESG_as_at-19-October-2026.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_years",
+        "operator": "gte",
+        "value": 3,
+        "quote": "has been in operation for at least 3 years",
+        "source_url": "https://www.mida.gov.my/wp-content/uploads/2026/10/Guidelines_DIAF-ESG_as_at-19-October-2026.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Dana Usahawan NCER (DU@NCER)",
+    "provider": "Northern Corridor Implementation Authority (NCIA)",
+    "provider_domain": "ncer.com.my",
+    "opportunity_type": "grant",
+    "description": "Former reimbursement grant of up to 15% of project cost (maximum RM2 million) for Bumiputera SMEs investing in the northern region. NCIA says it is no longer open to applications.",
+    "source_url": "https://www.ncer.com.my/invest-in-ncer/ecosystem-support-incentives/dana-usahawan-ncer-duncer",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2025-10-01",
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [],
+    "business_size": "SME",
+    "amount_min": null,
+    "amount_max": 2000000,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "status",
+        "operator": "eq",
+        "value": "withdrawn 2025-10-01",
+        "quote": "no longer be available for application, effective 1st October 2025",
+        "source_url": "https://www.ncer.com.my/invest-in-ncer/ecosystem-support-incentives/dana-usahawan-ncer-duncer",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% Bumiputera",
+        "quote": "effective Bumiputera shareholding of at least 51%",
+        "source_url": "https://www.ncer.com.my/invest-in-ncer/ecosystem-support-incentives/dana-usahawan-ncer-duncer",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "Bumiputera only",
+        "quote": "effective Bumiputera shareholding of at least 51%",
+        "source_url": "https://www.ncer.com.my/invest-in-ncer/ecosystem-support-incentives/dana-usahawan-ncer-duncer",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "NCER Entrepreneur Sustainable Transformation (NEST)",
+    "provider": "Northern Corridor Implementation Authority (NCIA)",
+    "provider_domain": "ncer.com.my",
+    "opportunity_type": "development_programme",
+    "description": "Development programme assessing technical, business, financial and leadership capability of companies in the northern corridor. It targets revenue, jobs and export growth.",
+    "source_url": "https://www.ncer.com.my/ecosystem-development/ncer-entrepreneur-sustainable-transformation-nest",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "manufacturing",
+      "services",
+      "agriculture"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "sectors",
+        "operator": "in",
+        "value": [
+          "high-value manufacturing",
+          "advanced services",
+          "modern agriculture"
+        ],
+        "quote": "Pembuatan Bernilai Tinggi",
+        "source_url": "https://www.ncer.com.my/ecosystem-development/ncer-entrepreneur-sustainable-transformation-nest",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "outcome",
+        "operator": "includes",
+        "value": "export market penetration",
+        "quote": "Penembusan Pasaran Eksport",
+        "source_url": "https://www.ncer.com.my/ecosystem-development/ncer-entrepreneur-sustainable-transformation-nest",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "No eligibility, fee or dates published on the page.",
+    "fetch_ok": true
+  },
+  {
+    "title": "IPR-INTAN modern agri-entrepreneur initiative",
+    "provider": "Northern Corridor Implementation Authority (NCIA)",
+    "provider_domain": "ncer.com.my",
+    "opportunity_type": "development_programme",
+    "description": "Initiative developing skilled farm workers and modern agri entrepreneurs using IoT and automated irrigation. It also strengthens anchor SMEs along the agri value chain.",
+    "source_url": "https://www.ncer.com.my/ecosystem-development/inisiatif-pendapatan-rakyat-inisiatif-usahawan-tani-ipr-intan",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "agriculture"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "component",
+        "operator": "includes",
+        "value": "modern agri-entrepreneur development",
+        "quote": "Skim Pembangunan Usahawan Tani Moden",
+        "source_url": "https://www.ncer.com.my/ecosystem-development/inisiatif-pendapatan-rakyat-inisiatif-usahawan-tani-ipr-intan",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Page does not say how to apply or whether intake is open.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Market Development Grant (MDG)",
+    "provider": "MATRADE",
+    "provider_domain": "matrade.gov.my",
+    "opportunity_type": "export",
+    "description": "Reimbursable grant for Malaysian SMEs and trade bodies to promote exports through trade fairs, missions and conferences. The lifetime limit is RM300,000 and payment depends on government funds.",
+    "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/market-development-grant-mdg",
+    "application_url": "https://madanitrade.com",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "export",
+      "marketing"
+    ],
+    "business_size": "SMEs, professional service providers, associations, co-operatives",
+    "amount_min": null,
+    "amount_max": 300000,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "lifetime_limit",
+        "operator": "lte",
+        "value": 300000,
+        "quote": "The lifetime limit of MDG is RM300,000",
+        "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/market-development-grant-mdg",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "funding",
+        "operator": "note",
+        "value": "subject to government funds",
+        "quote": "subject to the availability of the government funds",
+        "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/market-development-grant-mdg",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "equity",
+        "operator": "gte",
+        "value": "60% Malaysian",
+        "quote": "With at least 60% equity owned by Malaysians and corporate bodies",
+        "source_url": "https://www.matrade.gov.my/index.php?option=com_edocman&task=document.download&id=4",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "claim_deadline_days",
+        "operator": "lte",
+        "value": 30,
+        "quote": "Within 30 calendar days after the last date of event",
+        "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/market-development-grant-mdg",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "2025 guidelines cap approved trade fairs at RM5,000 in Malaysia and RM25,000 overseas.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Services Export Fund (SEF)",
+    "provider": "MATRADE",
+    "provider_domain": "matrade.gov.my",
+    "opportunity_type": "export",
+    "description": "Former reimbursable grant for Malaysian service providers expanding abroad. MATRADE has closed it because the allocation was fully used.",
+    "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/services-export-fund-sef",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "export"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "status",
+        "operator": "eq",
+        "value": "closed",
+        "quote": "fully closed following the full utilisation of the fund allocation",
+        "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/services-export-fund-sef",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "new_allocation_2026",
+        "operator": "eq",
+        "value": false,
+        "quote": "no new allocation has been provided",
+        "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/services-export-fund-sef",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "eTRADE 2.0 Programme incentive",
+    "provider": "MATRADE",
+    "provider_domain": "matrade.gov.my",
+    "opportunity_type": "export",
+    "description": "Incentive supporting exporters on cross-border e-commerce platforms. New applications are suspended until further notice.",
+    "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/etrade-programme",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "export"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "status",
+        "operator": "eq",
+        "value": "suspended",
+        "quote": "temporarily suspended with immediate effect until further notice",
+        "source_url": "https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/etrade-programme",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Suspension may be lifted; recheck.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Malaysia Digital Acceleration Grant - AI (MDAG-AI)",
+    "provider": "MDEC",
+    "provider_domain": "mdec.my",
+    "opportunity_type": "ai_adoption",
+    "description": "Grant for Malaysia Digital status companies that develop and commercialise AI solutions, covering up to 70% or RM2 million. The published round has closed.",
+    "source_url": "https://mdec.my/grants/mdag-ai",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2025-07-18",
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "digital technology"
+    ],
+    "funding_purposes": [
+      "ai_adoption"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": 2000000,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "deadline",
+        "operator": "lte",
+        "value": "2025-07-18",
+        "quote": "Application open until 18th July 2025",
+        "source_url": "https://mdec.my/grants/mdag-ai",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "company_status",
+        "operator": "required",
+        "value": "Malaysia Digital or MSC",
+        "quote": "must be Malaysia Digital (MD) or MSC Malaysia status company",
+        "source_url": "https://mdec.my/grants/mdag-ai",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "paid_up_capital",
+        "operator": "gte",
+        "value": 50000,
+        "quote": "Minimum issued share capital of at least RM50,000.00.",
+        "source_url": "https://mdec.my/grants/mdag-ai",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "amount",
+        "operator": "lte",
+        "value": "70% or RM2m",
+        "quote": "Up to 70% of the total cost or up to RM2 Million",
+        "source_url": "https://mdec.my/grants/mdag-ai",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "For AI developers, not for SMEs buying AI tools.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Business Digitalisation Initiative (BDI)",
+    "provider": "MDEC",
+    "provider_domain": "mdec.my",
+    "opportunity_type": "digitalisation",
+    "description": "MDEC initiative pointing businesses to digitalisation guidance and financing partners. It is a signposting programme rather than a stated grant.",
+    "source_url": "https://www.mdec.my/initiatives-grants",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "service",
+        "operator": "includes",
+        "value": "guidance and financing links",
+        "quote": "Gain access to guidance on digitalisation, financing and many more.",
+        "source_url": "https://www.mdec.my/initiatives-grants",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "The programme detail page did not render readable text.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Uyarvu MADANI startup grant 2026",
+    "provider": "MITRA (Malaysian Indian Transformation Unit)",
+    "provider_domain": "mitra.gov.my",
+    "opportunity_type": "grant",
+    "description": "MITRA grant for B40 and M40 Malaysian Indian entrepreneurs. The MITRA portal lists the 2026 allocation and recipient lists, which indicates the round has concluded.",
+    "source_url": "https://www.mitra.gov.my/ms/modal-insan",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "target",
+        "operator": "in",
+        "value": [
+          "B40",
+          "M40"
+        ],
+        "quote": "Usahawan Masyarakat India B40/M40 (Uyarvu MADANI) Tahun 2026",
+        "source_url": "https://www.mitra.gov.my/ms/modal-insan",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "Malaysian Indian B40/M40 only",
+        "quote": "Usahawan Masyarakat India B40/M40 (Uyarvu MADANI) Tahun 2026",
+        "source_url": "https://www.mitra.gov.my/ms/modal-insan",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Closed status is inferred from published recipient lists. News reports (unconfirmed) give RM20,000-RM50,000 and applications from 29 June to 13 July 2026.",
+    "fetch_ok": true
+  },
+  {
+    "title": "INSKEN BANGKIT coaching programme",
+    "provider": "Institut Keusahawanan Negara (INSKEN)",
+    "provider_domain": "insken.gov.my",
+    "opportunity_type": "training",
+    "description": "Three-month one-to-one coaching with an industry coach, with workshops and experiential learning. It is for active businesses with at least two years of operation.",
+    "source_url": "https://www.insken.gov.my/insken-bangkit/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "training"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": "Industry list shows RM500 beside each industry",
+    "conditions": [
+      {
+        "field": "operating_years",
+        "operator": "gte",
+        "value": 2,
+        "quote": "Aktif menjalankan perniagaan minimum dua (2) tahun",
+        "source_url": "https://www.insken.gov.my/insken-bangkit/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "sales_record",
+        "operator": "required",
+        "value": true,
+        "quote": "Mempunyai rekod jualan sepanjang tempoh perniagaan",
+        "source_url": "https://www.insken.gov.my/insken-bangkit/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Intake dates are not published.",
+    "fetch_ok": true
+  },
+  {
+    "title": "INSKEN Masterclass: family business succession (Klang Valley)",
+    "provider": "Institut Keusahawanan Negara (INSKEN)",
+    "provider_domain": "insken.gov.my",
+    "opportunity_type": "seminar",
+    "description": "Free seminar on succession planning for family businesses, capped at 100 participants with a participation certificate. It was scheduled for 8:00 on 10 December 2026, the day of checking.",
+    "source_url": "https://www.insken.gov.my/mc_perniagaan_keluarga/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": "Klang Valley, Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "training"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": "Free",
+    "conditions": [
+      {
+        "field": "date",
+        "operator": "eq",
+        "value": "2026-12-10",
+        "quote": "10 Dec 2026 08:00:AM",
+        "source_url": "https://www.insken.gov.my/mc_perniagaan_keluarga/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "capacity",
+        "operator": "lte",
+        "value": 100,
+        "quote": "Program adalah terhad kepada 100 orang sahaja.",
+        "source_url": "https://www.insken.gov.my/mc_perniagaan_keluarga/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "fee",
+        "operator": "eq",
+        "value": 0,
+        "quote": "PENDAFTARAN PERCUMA",
+        "source_url": "https://www.insken.gov.my/mc_perniagaan_keluarga/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Marked closed because the session starts on the check date, although the page still showed a register button.",
+    "fetch_ok": true
+  },
+  {
+    "title": "MIHAS 2026 - Malaysia International Halal Showcase",
+    "provider": "MATRADE",
+    "provider_domain": "matrade.gov.my",
+    "opportunity_type": "trade_fair",
+    "description": "Large halal trade show at MITEC connecting exporters and international buyers. The 2026 edition has passed; the 2027 edition is listed separately.",
+    "source_url": "https://www.matrade.gov.my/en/about-matrade/press-release/matrade-appoints-new-event-management-team-to-elevate-mihas-as-the-world-s-premier-halal-trade-showcase",
+    "application_url": null,
+    "published_on": "2026-03-17",
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": "MITEC, Kuala Lumpur, Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "halal",
+      "food and beverage"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2026-09-23",
+          "2026-09-26"
+        ],
+        "quote": "scheduled to take place from 23 to 26 September 2026",
+        "source_url": "https://www.matrade.gov.my/en/about-matrade/press-release/matrade-appoints-new-event-management-team-to-elevate-mihas-as-the-world-s-premier-halal-trade-showcase",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "AgriTech India 2027",
+    "provider": "AgriTech India organiser",
+    "provider_domain": "agritechindia.com",
+    "opportunity_type": "trade_fair",
+    "description": "Exhibition on farm machinery, dairy, poultry, cold chain and agri processing technology in Bengaluru. The organiser site offers stall booking and visitor registration.",
+    "source_url": "https://www.agritechindia.com/",
+    "application_url": "https://www.agritechindia.com/",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "open",
+    "provider_country": "IN",
+    "event_location": "KTPO Exhibition Centre, Whitefield, Bengaluru, India",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "agriculture",
+      "farm machinery",
+      "dairy",
+      "poultry"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-08-20",
+          "2027-08-22"
+        ],
+        "quote": "20-22 August 2027",
+        "source_url": "https://www.agritechindia.com/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "scope",
+        "operator": "includes",
+        "value": "agriculture, farm machinery, dairy, poultry, cold chain, processing",
+        "quote": "AGRICULTURE, FARM MACHINERY, DAIRY, POULTRY, COLD-CHAIN",
+        "source_url": "https://www.agritechindia.com/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Open status rests on the booking and registration buttons for a future event; no registration deadline is published. Terms for Malaysian visitors are not stated.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Global Food Pro 2027",
+    "provider": "Laghu Udyog Bharati and IMS Foundation",
+    "provider_domain": "indembassybern.gov.in",
+    "opportunity_type": "trade_fair",
+    "description": "Food processing, machinery and packaging exhibition with B2B meetings in Bengaluru. Approved international buyers may receive hotel, transport and visa support.",
+    "source_url": "https://www.indembassybern.gov.in/content/Global-Food-Pro-2027-n-The-Premier-International-Food-Exhibition-Conference-scheduled-from-13-15-May-2027-at-BIEC-Bengaluru-India.pdf",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "IN",
+    "event_location": "BIEC, Bengaluru, India",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "food processing",
+      "machinery",
+      "packaging",
+      "dairy"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-05-13",
+          "2027-05-15"
+        ],
+        "quote": "13 - 15 May 2027 at BIEC",
+        "source_url": "https://www.indembassybern.gov.in/content/Global-Food-Pro-2027-n-The-Premier-International-Food-Exhibition-Conference-scheduled-from-13-15-May-2027-at-BIEC-Bengaluru-India.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "buyer_support",
+        "operator": "eq",
+        "value": "selected and approved delegates",
+        "quote": "and approved international buyers and delegates",
+        "source_url": "https://www.indembassybern.gov.in/content/Global-Food-Pro-2027-n-The-Premier-International-Food-Exhibition-Conference-scheduled-from-13-15-May-2027-at-BIEC-Bengaluru-India.pdf",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Taken from an Indian government embassy notice, not the organiser's own site. No registration deadline.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Krishimela 2026 (UAS Bangalore)",
+    "provider": "University of Agricultural Sciences, Bangalore",
+    "provider_domain": "uasbangalore.edu.in",
+    "opportunity_type": "trade_fair",
+    "description": "Annual farm fair showing climate-smart farming, soilless cultivation and agri machinery. The 2026 edition has passed.",
+    "source_url": "https://www.uasbangalore.edu.in/krishimela-2026/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "closed",
+    "provider_country": "IN",
+    "event_location": "UAS Bangalore, Bengaluru, India",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "agriculture"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2026-11-16",
+          "2026-11-18"
+        ],
+        "quote": "Krishimela 2026 Date: November 16-18, 2026",
+        "source_url": "https://www.uasbangalore.edu.in/krishimela-2026/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "No 2027 edition announced.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Agricon HortiConnect 2026",
+    "provider": "Messe Muenchen India and HortiConnect Global",
+    "provider_domain": "agriconhorticonnect.com",
+    "opportunity_type": "trade_fair",
+    "description": "Horticulture and agritech trade expo with a buyer programme at BIEC. The 2026 edition has passed.",
+    "source_url": "https://agriconhorticonnect.com/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "closed",
+    "provider_country": "IN",
+    "event_location": "BIEC, Bengaluru, India",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "horticulture",
+      "agritech"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2026-10-01",
+          "2026-10-03"
+        ],
+        "quote": "Exhibition · 1–2–3 October 2026",
+        "source_url": "https://agriconhorticonnect.com/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "MATRADE Malaysia Pavilion - Gulfood 2027 (Dubai)",
+    "provider": "MATRADE",
+    "provider_domain": "matrade.gov.my",
+    "opportunity_type": "trade_fair",
+    "description": "MATRADE-coordinated booth for Malaysian food and beverage companies at Gulfood in Dubai. Payment is due before the closing date and selected companies pay their own travel, accommodation and sample costs.",
+    "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+    "application_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2026-12-25",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "Dubai World Trade Centre, Dubai, United Arab Emirates",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "food and beverage"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": "RM30,000 participation fee plus a mandatory RM5,000 exhibitor fee",
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-03-15",
+          "2027-03-19"
+        ],
+        "quote": "15 - 19 MAR 2027",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "closing_date",
+        "operator": "lte",
+        "value": "2026-12-25",
+        "quote": "Closing Date: 25-12-2026",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "payment",
+        "operator": "required",
+        "value": "before closing date",
+        "quote": "Unpaid applications will not be processed.",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "halal",
+        "operator": "required",
+        "value": "valid Halal certificate",
+        "quote": "Submit valid Halal certificate products intended to be promoted at Gulfood 2027",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "excluded_products",
+        "operator": "excludes",
+        "value": "confectionery, candy, chocolate",
+        "quote": "will not accept any confectionery, candy, or chocolate products",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Page showed 'Confirmed' and not 'Fully booked' on the check date.",
+    "fetch_ok": true
+  },
+  {
+    "title": "MATRADE Malaysia Pavilion - China Food and Drinks Fair, 116th (Chengdu 2027)",
+    "provider": "MATRADE",
+    "provider_domain": "matrade.gov.my",
+    "opportunity_type": "trade_fair",
+    "description": "MATRADE participation for Malaysian food and beverage companies at the China Food and Drinks Fair in Chengdu, coordinated with Messe Worldwide.",
+    "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+    "application_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2027-01-15",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "Chengdu, China",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "food and beverage"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-03-20",
+          "2027-03-22"
+        ],
+        "quote": "from 20 to 22 March 2027",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "closing_date",
+        "operator": "lte",
+        "value": "2027-01-15",
+        "quote": "Closing Date: 15-01-2027",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "participant",
+        "operator": "eq",
+        "value": "Malaysian companies",
+        "quote": "participation of Malaysian companies in the 116th China Foods and Drinks Fair",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "The listing header says 01-31 March 2027 but the description says 20-22 March 2027. No fee is shown.",
+    "fetch_ok": true
+  },
+  {
+    "title": "MATRADE Malaysia Pavilion - SEMICON West 2027 (Phoenix)",
+    "provider": "MATRADE",
+    "provider_domain": "matrade.gov.my",
+    "opportunity_type": "trade_fair",
+    "description": "MATRADE participation at the SEMICON West semiconductor and microelectronics show in Phoenix, Arizona. Full payment is required before the closing date.",
+    "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+    "application_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2027-01-15",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "Phoenix, Arizona, United States",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "electrical and electronics",
+      "semiconductor"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": "RM20,000 intermediate booth; RM25,000 corner booth",
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-03-30",
+          "2027-04-01"
+        ],
+        "quote": "30 MAR - 01 APR 2027",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "closing_date",
+        "operator": "lte",
+        "value": "2027-01-15",
+        "quote": "Closing Date: 15-01-2027",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "payment",
+        "operator": "required",
+        "value": "full payment before closing date",
+        "quote": "applications without payment will not be processed",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "MATRADE Astaka Malaysia - BeautyIstanbul 2027",
+    "provider": "MATRADE",
+    "provider_domain": "matrade.gov.my",
+    "opportunity_type": "trade_fair",
+    "description": "MATRADE participation at the BeautyIstanbul cosmetics, beauty, hair, packaging and ingredients trade fair in Istanbul.",
+    "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+    "application_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2027-04-16",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "TUYAP Fair Center, Istanbul, Turkiye",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "beauty",
+      "cosmetics",
+      "packaging"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": "RM26,700 participation fee",
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-06-03",
+          "2027-06-05"
+        ],
+        "quote": "June 3-5, 2027",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "closing_date",
+        "operator": "lte",
+        "value": "2027-04-16",
+        "quote": "Closing Date: 16-04-2027",
+        "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Indusfood 2027",
+    "provider": "Trade Promotion Council of India (TPCI)",
+    "provider_domain": "indusfood.co.in",
+    "opportunity_type": "trade_fair",
+    "description": "Food and beverage export trade show in Greater Noida with exhibitor stand booking and a buyer application. It is supported by India's Department of Commerce.",
+    "source_url": "https://www.indusfood.co.in/",
+    "application_url": "https://www.indusfood.co.in/",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "open",
+    "provider_country": "IN",
+    "event_location": "India Expo Center & Mart, Greater Noida, India",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "food and beverage"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-01-08",
+          "2027-01-10"
+        ],
+        "quote": "January 8-10, 2027",
+        "source_url": "https://www.indusfood.co.in/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "buyer_registration",
+        "operator": "required",
+        "value": "buyer application",
+        "quote": "Apply to participate in Indusfood 2027",
+        "source_url": "https://www.indusfood.co.in/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Starts within a month of checking. No application deadline or buyer-support terms are stated.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Malaysian International Furniture Fair (MIFF) 2027",
+    "provider": "MIFF organiser (Informa Markets)",
+    "provider_domain": "miff.com.my",
+    "opportunity_type": "trade_fair",
+    "description": "Furniture export trade fair in Kuala Lumpur with exhibitor space booking and visitor registration.",
+    "source_url": "https://miff.com.my/",
+    "application_url": "https://miff.com.my/",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "MITEC and WTCKL, Kuala Lumpur, Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "furniture",
+      "manufacturing"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-03-01",
+          "2027-03-04"
+        ],
+        "quote": "1 - 4 March 2027",
+        "source_url": "https://miff.com.my/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "booking",
+        "operator": "includes",
+        "value": "exhibitor space booking",
+        "quote": "now is the time to commit to MIFF 2027",
+        "source_url": "https://miff.com.my/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "No booking deadline stated. Organiser name is from the registration portal domain.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Metaltech Malaysia 2027",
+    "provider": "Informa Markets Malaysia",
+    "provider_domain": "metaltech.com.my",
+    "opportunity_type": "trade_fair",
+    "description": "Metalworking and manufacturing technology exhibition at MITEC. Visitor registration for 2027 had not opened on the check date.",
+    "source_url": "https://www.metaltech.com.my/",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": "MITEC, Kuala Lumpur, Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "manufacturing",
+      "machinery"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-05-05",
+          "2027-05-08"
+        ],
+        "quote": "5 - 8 MAY 2027",
+        "source_url": "https://www.metaltech.com.my/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "visitor_registration",
+        "operator": "note",
+        "value": "not yet open",
+        "quote": "be the first to get notified when visitor registration opens",
+        "source_url": "https://www.metaltech.com.my/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "Malaysian International Food & Beverage Trade Fair (MIFB) 2027",
+    "provider": "ExpoCO Sdn Bhd",
+    "provider_domain": "mifb.com.my",
+    "opportunity_type": "trade_fair",
+    "description": "Food and beverage trade fair at the Kuala Lumpur Convention Centre with exhibitor, visitor and trade buyer registration.",
+    "source_url": "https://www.mifb.com.my/",
+    "application_url": "https://www.mifb.com.my/",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "Kuala Lumpur Convention Centre, Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "food and beverage"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-07-21",
+          "2027-07-23"
+        ],
+        "quote": "21ST - 23RD JULY 2027",
+        "source_url": "https://www.mifb.com.my/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "registration",
+        "operator": "includes",
+        "value": "exhibitor registration open",
+        "quote": "Registration is now open",
+        "source_url": "https://www.mifb.com.my/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "No booking deadline stated.",
+    "fetch_ok": true
+  },
+  {
+    "title": "MIHAS 2027 - Malaysia International Halal Showcase",
+    "provider": "MATRADE",
+    "provider_domain": "mihas.com.my",
+    "opportunity_type": "trade_fair",
+    "description": "Halal trade show at MITEC. The official site shows the 2027 dates with a button to book space.",
+    "source_url": "https://www.mihas.com.my/",
+    "application_url": "https://www.mihas.com.my/",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "MITEC, Kuala Lumpur, Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "halal",
+      "food and beverage"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-08-04",
+          "2027-08-07"
+        ],
+        "quote": "4 — 7 August 2027",
+        "source_url": "https://www.mihas.com.my/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "booking",
+        "operator": "includes",
+        "value": "book space",
+        "quote": "BOOK SPACE",
+        "source_url": "https://www.mihas.com.my/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "The dates are in the banner; the rest of the page still carries 2026 content, so the 'Registration is open' text may refer to 2026.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Food & Hotel Malaysia (FHM) 2027",
+    "provider": "Informa Markets",
+    "provider_domain": "foodandhotel.com",
+    "opportunity_type": "trade_fair",
+    "description": "Food service and hospitality trade exhibition with space booking and visitor interest registration.",
+    "source_url": "https://www.foodandhotel.com/",
+    "application_url": "https://www.foodandhotel.com/",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "food and beverage",
+      "hospitality"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-09-21",
+          "2027-09-24"
+        ],
+        "quote": "Sep 21 – 24, 2027",
+        "source_url": "https://www.foodandhotel.com/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "booking",
+        "operator": "includes",
+        "value": "exhibitor space booking",
+        "quote": "Book a Space",
+        "source_url": "https://www.foodandhotel.com/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "The home page does not name the venue.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Cosmobeaute Malaysia 2027",
+    "provider": "Cosmobeaute Malaysia organiser",
+    "provider_domain": "cosmobeautemalaysia.com",
+    "opportunity_type": "trade_fair",
+    "description": "Beauty trade exhibition at the Kuala Lumpur Convention Centre, listed as endorsed by MATRADE, with space booking for 2027.",
+    "source_url": "https://www.cosmobeautemalaysia.com/",
+    "application_url": "https://www.cosmobeautemalaysia.com/",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "Kuala Lumpur Convention Centre, Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "beauty",
+      "cosmetics"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": null,
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "event_dates",
+        "operator": "between",
+        "value": [
+          "2027-10-05",
+          "2027-10-07"
+        ],
+        "quote": "5 – 7 October 2027",
+        "source_url": "https://www.cosmobeautemalaysia.com/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "booking",
+        "operator": "includes",
+        "value": "exhibitor space booking",
+        "quote": "Book a Space for 2027",
+        "source_url": "https://www.cosmobeautemalaysia.com/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "No booking terms or deadline stated.",
+    "fetch_ok": true
+  },
+  {
+    "title": "FMM ESG 101 one-day programme (Shah Alam)",
+    "provider": "Federation of Malaysian Manufacturing (FMM)",
+    "provider_domain": "fmm.org.my",
+    "opportunity_type": "seminar",
+    "description": "Paid one-day practical introduction to environmental, social and governance topics for business professionals, marked HRDC claimable.",
+    "source_url": "https://www.fmm.org.my/event/esg-101-understanding-environment-social-governance-for-business-success-e-2246",
+    "application_url": "https://www.fmm.org.my/event/esg-101-understanding-environment-social-governance-for-business-success-e-2246/registration",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": "2027-01-20",
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": "Shah Alam, Selangor, Malaysia",
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "training"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": null,
+    "currency": "MYR",
+    "repayment_required": null,
+    "financing_rate": null,
+    "fees": "RM756 FMM members; RM864 non-members",
+    "conditions": [
+      {
+        "field": "event_date",
+        "operator": "eq",
+        "value": "2027-01-27",
+        "quote": "January 27, 2027",
+        "source_url": "https://www.fmm.org.my/event/esg-101-understanding-environment-social-governance-for-business-success-e-2246",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "registration_deadline",
+        "operator": "lte",
+        "value": "2027-01-20",
+        "quote": "January 20, 2027",
+        "source_url": "https://www.fmm.org.my/event/esg-101-understanding-environment-social-governance-for-business-success-e-2246",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "levy",
+        "operator": "note",
+        "value": "HRD Corp claimable",
+        "quote": "HRDC Claimable",
+        "source_url": "https://www.fmm.org.my/event/esg-101-understanding-environment-social-governance-for-business-success-e-2246",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": null,
+    "fetch_ok": true
+  },
+  {
+    "title": "MSME Digital Grant MADANI (BSN)",
+    "provider": "Bank Simpanan Nasional (BSN)",
+    "provider_domain": "bsn.com.my",
+    "opportunity_type": "digitalisation",
+    "description": "Matching grant of up to 50% (maximum RM5,000) of an invoice for digital services from MDEC-listed providers, paid to the provider. Covers areas such as e-POS, accounting, digital marketing and e-invoicing.",
+    "source_url": "https://www.bsn.com.my/page/MSMEMadani",
+    "application_url": "https://www.bsn.com.my/page/MSMEMadani",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "digitalisation"
+    ],
+    "business_size": "micro, small and medium",
+    "amount_min": null,
+    "amount_max": 5000,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "60% Malaysian",
+        "quote": "owned by at least 60% Malaysian citizens",
+        "source_url": "https://www.bsn.com.my/page/MSMEMadani",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_months",
+        "operator": "gte",
+        "value": 6,
+        "quote": "in operation for a minimum of six (6) months",
+        "source_url": "https://www.bsn.com.my/page/MSMEMadani",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "annual_turnover",
+        "operator": "gte",
+        "value": 50000,
+        "quote": "annual average sales turnover of at least RM50,000",
+        "source_url": "https://www.bsn.com.my/page/MSMEMadani",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "amount",
+        "operator": "lte",
+        "value": "50% or RM5,000",
+        "quote": "up to 50% or a maximum of RM 5,000 from total invoice amount",
+        "source_url": "https://www.bsn.com.my/page/MSMEMadani",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "The page has an Apply Now button but no dates and refers to Budget 2025; confirm with BSN that the allocation is still available.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Malaysia Digital Scale-up Grant - Manufacturing (MDSG-MFG)",
+    "provider": "MDEC",
+    "provider_domain": "mdec.my",
+    "opportunity_type": "grant",
+    "description": "Grant of up to 70% of solution development cost (maximum RM75,000) for Malaysia Digital status companies building manufacturing solutions. The 2026 round has closed.",
+    "source_url": "https://mdec.my/mdsg",
+    "application_url": null,
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": "2026-05-08",
+    "closes_on": "2026-06-03",
+    "application_status": "closed",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "digital technology",
+      "manufacturing"
+    ],
+    "funding_purposes": [
+      "digitalisation"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": 75000,
+    "currency": "MYR",
+    "repayment_required": false,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "deadline",
+        "operator": "lte",
+        "value": "2026-06-03",
+        "quote": "8 May 2026 – 3 June 2026 (12:00 PM)",
+        "source_url": "https://mdec.my/mdsg",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "amount",
+        "operator": "lte",
+        "value": "70% or RM75,000",
+        "quote": "up to 70% of solution development cost or RM75,000 (whichever is lower)",
+        "source_url": "https://mdec.my/mdsg",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "For solution developers with Malaysia Digital or MSC status, not for manufacturers buying tools.",
+    "fetch_ok": true
+  },
+  {
+    "title": "PUNB PROSPER GROW financing",
+    "provider": "Perbadanan Usahawan Nasional Berhad (PUNB)",
+    "provider_domain": "punb.com.my",
+    "opportunity_type": "government_financing",
+    "description": "Shariah-compliant financing from RM100,000 to RM1 million for Bumiputera entrepreneurs in retail, distributive trade and manufacturing.",
+    "source_url": "https://www.punb.com.my/products-services/business-financing/",
+    "application_url": "https://entreportal.punb.com.my/login",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": [
+      "retail",
+      "distributive trade",
+      "manufacturing"
+    ],
+    "funding_purposes": [],
+    "business_size": null,
+    "amount_min": 100000,
+    "amount_max": 1000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "Bumiputera only",
+        "quote": "support the growth of competitive Bumiputera entrepreneurs",
+        "source_url": "https://www.punb.com.my/products-services/business-financing/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "sector",
+        "operator": "in",
+        "value": [
+          "retail",
+          "distributive trade",
+          "manufacturing"
+        ],
+        "quote": "in the retail, distributive trade and manufacturing sectors",
+        "source_url": "https://www.punb.com.my/products-services/business-financing/",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 1000000,
+        "quote": "RM100,000 - RM1,000,000",
+        "source_url": "https://www.punb.com.my/products-services/business-financing/",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Rate, tenure and detailed eligibility are not on this page.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Maybank HERpower (women-led business financing)",
+    "provider": "Maybank",
+    "provider_domain": "maybank2u.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Working capital and capital expenditure term financing of up to RM1 million for women-owned businesses, with no collateral and tenure of up to 10 years.",
+    "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/working_capital/business/sme-women-entrepreneur.page",
+    "application_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/working_capital/business/sme-women-entrepreneur.page",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": null,
+    "amount_min": null,
+    "amount_max": 1000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": "As low as BLR/BFR + 0.00% p.a.",
+    "fees": null,
+    "conditions": [
+      {
+        "field": "group",
+        "operator": "eq",
+        "value": "women-owned businesses only",
+        "quote": "A Malaysian women-owned registered business",
+        "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/working_capital/business/sme-women-entrepreneur.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "ownership",
+        "operator": "gte",
+        "value": "51% women (100% for sole proprietors)",
+        "quote": "At least 51% shareholding held by women",
+        "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/working_capital/business/sme-women-entrepreneur.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "operating_years",
+        "operator": "gt",
+        "value": 1,
+        "quote": "Business in operation more than 1 year",
+        "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/working_capital/business/sme-women-entrepreneur.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "funding_use",
+        "operator": "includes",
+        "value": "working capital and capital expenditure",
+        "quote": "Working Capital and/or Capital Expenditure (CAPEX)",
+        "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/working_capital/business/sme-women-entrepreneur.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Equipment is not named; approval is subject to the bank.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Maybank SME Perkasa",
+    "provider": "Maybank",
+    "provider_domain": "maybank.com",
+    "opportunity_type": "bank_financing",
+    "description": "Rapid financing of up to RM1 million with a six-month principal deferment, aimed at existing Maybank SME customers facing cost and cash flow pressure. Other sectors may apply subject to assessment.",
+    "source_url": "https://www.maybank.com/en/news/2026/05/12/maybank-rm1-billion-rapid-financing-sme-lifeline.page",
+    "application_url": null,
+    "published_on": "2026-05-12",
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "open",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [
+      "working_capital"
+    ],
+    "business_size": "SME",
+    "amount_min": null,
+    "amount_max": 1000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "group",
+        "operator": "required",
+        "value": "existing Maybank SME customers",
+        "quote": "available to existing Maybank SME customers across 10 priority sectors",
+        "source_url": "https://www.maybank.com/en/news/2026/05/12/maybank-rm1-billion-rapid-financing-sme-lifeline.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "open_statement",
+        "operator": "eq",
+        "value": "open",
+        "quote": "Applications for SME Perkasa are now open.",
+        "source_url": "https://www.maybank.com/en/news/2026/05/12/maybank-rm1-billion-rapid-financing-sme-lifeline.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "maximum_financing",
+        "operator": "lte",
+        "value": 1000000,
+        "quote": "financing of up to RM1 million",
+        "source_url": "https://www.maybank.com/en/news/2026/05/12/maybank-rm1-billion-rapid-financing-sme-lifeline.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Open status rests on the 12 May 2026 announcement, which commits approvals over 12 months; no closing date.",
+    "fetch_ok": true
+  },
+  {
+    "title": "Maybank SME Digital Financing",
+    "provider": "Maybank",
+    "provider_domain": "maybank2u.com.my",
+    "opportunity_type": "bank_financing",
+    "description": "Online application for a range of Maybank business financing facilities from RM3,000 to RM20 million, with no documents or collateral required below RM500,000 under stated conditions.",
+    "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/sme_digital_financing.page",
+    "application_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/sme_digital_financing.page",
+    "published_on": null,
+    "checked_on": "2026-12-10",
+    "opens_on": null,
+    "closes_on": null,
+    "application_status": "unknown",
+    "provider_country": "MY",
+    "event_location": null,
+    "eligible_countries": null,
+    "eligible_states": null,
+    "target_markets": null,
+    "industries": null,
+    "funding_purposes": [],
+    "business_size": "SME",
+    "amount_min": 3000,
+    "amount_max": 20000000,
+    "currency": "MYR",
+    "repayment_required": true,
+    "financing_rate": null,
+    "fees": null,
+    "conditions": [
+      {
+        "field": "amount",
+        "operator": "between",
+        "value": [
+          3000,
+          20000000
+        ],
+        "quote": "ranging from RM3,000 to RM20,000,000",
+        "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/sme_digital_financing.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      },
+      {
+        "field": "documents",
+        "operator": "note",
+        "value": "none below RM500,000",
+        "quote": "No documents or collateral required for financing amount below RM500,000",
+        "source_url": "https://www.maybank2u.com.my/maybank2u/malaysia/en/business/financing/sme_digital_financing.page",
+        "verification": "verified_on_official_page",
+        "note": null
+      }
+    ],
+    "ambiguities": "Terms differ by facility. The 10-minute approval applies to existing customers only.",
+    "fetch_ok": true
+  }
+]

@@ -138,7 +138,7 @@ test('E80 business owner: answers, explained match, save, self-reported tracking
   // An age outside the published range: shown as not met, with the quoted rule.
   await page.goto('/en/business-help/find?need=financing');
   await page.waitForLoadState('networkidle');
-  await page.locator('summary').click();
+  await page.locator('#gov-profile-h').click();
   await page.locator('#gp-age').fill('70');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
   await expect(card(page, slug)).toContainText(t('en', 'match.known_requirement_not_met'));

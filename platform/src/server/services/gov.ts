@@ -1,5 +1,6 @@
 import { failFrom, ok, type Db, type Result } from './result';
 import type { MatchRule, AssistanceProfile } from '@/lib/gov-matching';
+import type { OpportunityAttrs } from '@/lib/gov-relevance';
 
 /** Phase 7 service wrappers for the government-assistance RPCs (public reads work without a session). */
 
@@ -28,6 +29,7 @@ export interface GovProgrammeRow {
   beneficiary_type: 'entrepreneur' | 'organisation' | 'both' | null;
   sectors: string[];
   states: string[];
+  attrs: OpportunityAttrs;
 }
 
 export interface GovProgrammeDetail {
@@ -61,7 +63,7 @@ export interface GovProgrammeDetail {
     beneficiary_type?: 'entrepreneur' | 'organisation' | 'both';
     sectors?: string[];
     states?: string[];
-  };
+  } & OpportunityAttrs;
 }
 
 export interface GovSavedRow {
@@ -86,7 +88,7 @@ export interface GovSavedRow {
   verification_status: string;
 }
 
-export type GovProfile = AssistanceProfile & { org_id: string; version: number };
+export type GovProfile = AssistanceProfile & { org_id: string; version: number; sells_online?: boolean | null; online_platforms?: string | null; memberships_note?: string | null; incorporated_on?: string | null; state_of_incorporation?: string | null; country_of_incorporation?: string | null };
 
 export interface GovPrefs {
   new_match: boolean;
@@ -120,6 +122,24 @@ export const listGovProgrammes = (db: Db, p: { fundingType?: string | null; cate
 
 export const getGovProgramme = (db: Db, slug: string) => rpc<GovProgrammeDetail>(db, 'gov_get_programme', { p_slug: slug });
 export const getGovProfile = (db: Db, org: string) => rpc<GovProfile>(db, 'gov_get_profile', { p_org: org });
+/**
+ * The assistance answers, with anything the business already told INOK in its profile filled in where the answer is
+ * missing (category, state, registration), so nobody is asked the same question twice.
+ */
+export async function getMatchProfile(db: Db, org: string): Promise<Result<GovProfile>> {
+  const [res, biz] = await Promise.all([
+    getGovProfile(db, org),
+    db.from('business_profiles').select('state, registration_status, business_categories(slug)').eq('org_id', org).maybeSingle(),
+  ]);
+  if (!res.ok || !biz.data) return res;
+  const category = (biz.data.business_categories as unknown as { slug: string } | null)?.slug;
+  return ok({
+    ...res.data,
+    sector: res.data.sector ?? (category && category !== 'other' ? category : null),
+    state: res.data.state ?? biz.data.state,
+    registration: res.data.registration ?? (biz.data.registration_status === 'registered' ? 'registered' : biz.data.registration_status === 'unregistered' ? 'none' : null),
+  });
+}
 export const saveGovProfile = (db: Db, org: string, data: Record<string, unknown>, expectedVersion: number) =>
   rpc<number>(db, 'gov_save_profile', { p_org: org, p_data: data, p_expected_version: expectedVersion });
 export const saveGovProgramme = (db: Db, org: string, programme: string) => rpc<null>(db, 'gov_save_programme', { p_org: org, p_programme: programme });

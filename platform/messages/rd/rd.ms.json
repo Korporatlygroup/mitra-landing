@@ -266,7 +266,7 @@
     "chipCommunity": "Komuniti",
     "chipSaved": "Disimpan",
     "filters": "Tapis berita",
-    "matches": "Sepadan dengan perniagaan anda",
+    "matches": "Sepadan dengan perniagaan anda", "followed": "Topik yang anda ikuti",
     "read": "Baca",
     "save": "Simpan",
     "unsave": "Disimpan",
@@ -286,9 +286,9 @@
     "published": "Diterbitkan {date}",
     "langTag": "Ditulis dalam {lang}",
     "bulletin": "Buletin anda",
-    "weeklyOn": "E-mel mingguan · {n, plural, other {# topik}} dihidupkan",
+    "weeklyOn": "Ringkasan e-mel dihidupkan · {n, plural, other {# topik}}",
     "weeklyOff": "E-mel mingguan dimatikan",
-    "weeklySwitch": "Hantar e-mel mingguan kepada saya",
+    "weeklySwitch": "E-melkan ringkasan berita kepada saya",
     "topicGrants": "Geran & pembiayaan",
     "topicTraining": "Latihan & bengkel",
     "topicDeadlines": "Peringatan tarikh akhir",
@@ -339,15 +339,25 @@
       "statusDone": "Status dikemas kini.",
       "none": "Belum ada siaran",
       "noAccess": "Anda tidak mempunyai akses ke Berita & buletin.",
-      "preview": "Buka siaran awam"
+      "preview": "Buka siaran awam",
+      "fTags": "Topik tambahan"
     },
     "digest": {
-      "subject": "Buletin mingguan INOK anda",
-      "intro": "Ini yang INOK terbitkan minggu ini untuk topik yang anda pilih.",
+      "subject": "Ringkasan berita INOK anda",
+      "intro": "Berikut berita terkini INOK bagi topik pilihan anda.",
       "read": "Baca lagi",
       "unsubscribe": "Berhenti menerima e-mel ini",
-      "unsubscribeNote": "Anda boleh mematikan e-mel mingguan pada bila-bila masa dalam tetapan buletin anda:"
-    }
+      "unsubscribeNote": "Anda boleh mematikan e-mel mingguan pada bila-bila masa dalam tetapan buletin anda:",
+      "unsubscribeLink": "Berhenti melanggan:"
+    },
+    "topicEquipment": "Peralatan dan jentera",
+    "topicFinancing": "Pembiayaan",
+    "topicTradeFairs": "Pameran perdagangan",
+    "topicAi": "Penggunaan AI",
+    "topicInternational": "Peluang antarabangsa",
+    "frequency": "Kekerapan",
+    "weekly": "Setiap minggu",
+    "fortnightly": "Setiap dua minggu"
   },
   "onb2": {
     "saveExit": "Simpan dan keluar",

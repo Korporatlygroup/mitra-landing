@@ -1,10 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 import { proposeManualAction } from './actions';
 import ActionForm from '@/components/ActionForm';
+import { FUNDING_PURPOSES, MARKETS, OPPORTUNITY_TYPES, type OpportunityAttrs } from '@/lib/gov-relevance';
 
 export interface FormSource { id: string; name: string; allowed_hosts: string[] }
 export interface FormRule { field?: string; op?: string; value?: unknown; quote?: string }
-export interface FormInitial {
+export interface FormInitial extends OpportunityAttrs {
   name?: string; category?: string; beneficiary_type?: string; description?: string; funding_type?: string; amount_min?: string; amount_max?: string;
   application_channel?: string; application_url?: string; info_url?: string; application_status?: string; opens_on?: string; closes_on?: string;
   documents?: string[]; sectors?: string[]; states?: string[]; rules?: FormRule[];
@@ -15,7 +16,7 @@ const FUNDING = ['grant', 'financing', 'subsidy', 'training', 'other'] as const;
 const CHANNELS = ['unknown', 'online', 'branch', 'form', 'enquiry'] as const;
 const STATUSES = ['unknown', 'open', 'upcoming', 'closed'] as const;
 const BENEFICIARIES = ['entrepreneur', 'organisation', 'both'] as const;
-const RULE_FIELDS = ['note', 'business_size', 'sector', 'state', 'registration', 'employees_min', 'employees_max', 'years_operating_min', 'citizenship', 'community', 'age_min', 'age_max'] as const;
+const RULE_FIELDS = ['note', 'business_size', 'sector', 'state', 'registration', 'employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'annual_turnover_max', 'halal', 'citizenship', 'community', 'age_min', 'age_max'] as const;
 const RULE_OPS = ['eq', 'in', 'gte', 'lte', 'note'] as const;
 const MAX_ROWS = 40;
 
@@ -29,6 +30,27 @@ export default async function ProgrammeForm({
   locale, sources, fixedSourceId, programmeId, initial = {}, defaultSourceId,
 }: { locale: string; sources: FormSource[]; fixedSourceId?: string; programmeId?: string; initial?: FormInitial; defaultSourceId?: string }) {
   const t = await getTranslations({ locale, namespace: 'gov.admin.manual' });
+  const b = await getTranslations({ locale, namespace: 'gov.biz' });
+  const countries = new Intl.DisplayNames([locale], { type: 'region' });
+  const line = (name: 'event_location' | 'financing_rate' | 'fees') => (
+    <div className="field">
+      <label htmlFor={`mp-${name}`}>{t(name)}</label>
+      <input id={`mp-${name}`} name={name} type="text" maxLength={300} defaultValue={initial[name] ?? ''} />
+    </div>
+  );
+  const ticks = (name: 'funding_purposes' | 'target_markets', options: readonly string[], label: (o: string) => string) => (
+    <fieldset>
+      <legend>{t(name)}</legend>
+      <div className="check-grid">
+        {options.map((o) => (
+          <div key={o} className="field check">
+            <input id={`mp-${name}-${o}`} type="checkbox" name={name} value={o} defaultChecked={initial[name]?.includes(o)} />
+            <label htmlFor={`mp-${name}-${o}`}>{label(o)}</label>
+          </div>
+        ))}
+      </div>
+    </fieldset>
+  );
   const rules = initial.rules ?? [];
   const rows = Math.min(MAX_ROWS, Math.max(3, rules.length + 2));
   const chosen = fixedSourceId ?? defaultSourceId ?? sources[0]?.id;
@@ -103,6 +125,32 @@ export default async function ProgrammeForm({
           ))}
         </select>
       </div>
+
+      <div className="field">
+        <label htmlFor="mp-kind">{t('opportunity_type')}</label>
+        <select id="mp-kind" name="opportunity_type" defaultValue={initial.opportunity_type ?? ''}>
+          <option value="">{t('ft.unknown')}</option>
+          {OPPORTUNITY_TYPES.map((k) => (
+            <option key={k} value={k}>
+              {b(`kind.${k}`)}
+            </option>
+          ))}
+        </select>
+      </div>
+      <p className="hint">{t('tagsHint')}</p>
+      {ticks('funding_purposes', FUNDING_PURPOSES, (o) => b(`interest.${o}`))}
+      {ticks('target_markets', MARKETS, (o) => countries.of(o) ?? o)}
+      <div className="field">
+        <label htmlFor="mp-repay">{t('repayment_required')}</label>
+        <select id="mp-repay" name="repayment_required" defaultValue={initial.repayment_required === true ? 'yes' : initial.repayment_required === false ? 'no' : ''}>
+          <option value="">{t('ft.unknown')}</option>
+          <option value="yes">{b('repayable')}</option>
+          <option value="no">{b('notRepayable')}</option>
+        </select>
+      </div>
+      {line('financing_rate')}
+      {line('fees')}
+      {line('event_location')}
 
       <div className="field">
         <label htmlFor="mp-amin">{t('amountMin')}</label>

@@ -6,12 +6,13 @@ import { initialsOf } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
 import { matchProgramme, rankMatches, type MatchResult } from '@/lib/gov-matching';
+import { toProgramme } from '@/lib/gov-relevance';
 import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { listOrgProducts } from '@/server/services/biz-products';
 import { getOwnerListing, listSellerRequests, type SellerInboxRow } from '@/server/services/directory';
 import { sellerLeadMetrics } from '@/server/services/enquiries';
-import { getGovProfile, listGovProgrammes, type GovProgrammeRow } from '@/server/services/gov';
+import { getMatchProfile, listGovProgrammes, type GovProgrammeRow } from '@/server/services/gov';
 import { listNews } from '@/server/services/news';
 import { getBusinessPrivate, getBusinessProfile, getRepresentative, getVerificationSummary, listCategories } from '@/server/services/verification';
 
@@ -56,7 +57,7 @@ export default async function Business360Page({ params }: { params: Promise<{ lo
     listOrgProducts(db, id),
     sellerLeadMetrics(db, id),
     canRespond ? listSellerRequests(db, id, 'all') : Promise.resolve([] as SellerInboxRow[]),
-    ctx.perms.has('assist:manage') ? getGovProfile(db, id) : Promise.resolve(null),
+    ctx.perms.has('assist:manage') ? getMatchProfile(db, id) : Promise.resolve(null),
     getBusinessProfile(db, id),
     listCategories(db),
     ctx.canEdit ? getBusinessPrivate(db, id) : Promise.resolve(null),
@@ -102,7 +103,7 @@ export default async function Business360Page({ params }: { params: Promise<{ lo
   const matched = answeredHelp && govProfile?.ok
     ? rankMatches(
         programmes.map((p) => {
-          const programme = { verification_status: p.verification_status, application_status: p.application_status, is_stale: p.is_stale, funding_type: p.funding_type, closes_on: p.closes_on, data: { rules: p.rules } };
+          const programme = toProgramme(p);
           return { p, programme, match: matchProgramme(programme, govProfile.data) as MatchResult };
         }),
       ).slice(0, 5)

@@ -18,8 +18,9 @@ export async function toggleSaveNewsAction(formData: FormData): Promise<void> {
 /** One preference changed in the "Your bulletin" box: saved right away, no separate button. */
 export async function updateNewsPrefsAction(data: Partial<NewsPrefs>): Promise<{ ok: boolean }> {
   const clean: Partial<NewsPrefs> = {};
-  for (const k of ['grants', 'training', 'deadlines', 'community', 'weekly_email'] as const) if (typeof data[k] === 'boolean') clean[k] = data[k];
+  for (const k of ['grants', 'training', 'deadlines', 'community', 'equipment', 'financing', 'trade_fairs', 'ai_adoption', 'international', 'weekly_email'] as const) if (typeof data[k] === 'boolean') clean[k] = data[k];
   if (data.language === 'en' || data.language === 'ta' || data.language === 'ms') clean.language = data.language;
+  if (data.digest_frequency === 'weekly' || data.digest_frequency === 'fortnightly') clean.digest_frequency = data.digest_frequency;
   const { supabase, user } = await actionUser();
   if (!user) return { ok: false };
   const r = await setNewsPrefs(supabase, clean);

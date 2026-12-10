@@ -9,7 +9,7 @@ import { matchProgramme } from '@/lib/gov-matching';
 import { categoryOf, displayStatus } from '@/lib/gov-status';
 import { eligibleAssistOrgs, formatRm, safeHttpsUrl, textLang } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
-import { getGovProfile, getGovProgramme, listMyGovSaved } from '@/server/services/gov';
+import { getMatchProfile, getGovProgramme, listMyGovSaved } from '@/server/services/gov';
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
 import PageHeader from '@/components/shared/PageHeader';
@@ -50,7 +50,7 @@ export default async function ProgrammePage({
   const orgs = eligibleAssistOrgs(memberships);
   const wanted = typeof sp.org === 'string' && UUID.test(sp.org) ? sp.org : null;
   const org = (wanted ? orgs.find((m) => m.org.id === wanted) : null) ?? orgs[0] ?? null;
-  const profileRes = org ? await getGovProfile(supabase, org.org.id) : null;
+  const profileRes = org ? await getMatchProfile(supabase, org.org.id) : null;
   const profile = profileRes?.ok ? profileRes.data : null;
   const savedRes = user ? await listMyGovSaved(supabase) : null;
   const saved = Boolean(savedRes?.ok && savedRes.data.some((s) => s.programme_id === p.id));
@@ -157,6 +157,32 @@ export default async function ProgrammePage({
         <dl className="catalogue-facts">
           <dt>{t('detail.type')}</dt>
           <dd>{d.funding_type ? t(`type.${d.funding_type}`) : notConfirmed}</dd>
+          {d.opportunity_type ? (
+            <>
+              <dt>{t('biz.fKind')}</dt>
+              <dd>{t(`biz.kind.${d.opportunity_type}`)}</dd>
+            </>
+          ) : null}
+          {d.funding_purposes?.length ? (
+            <>
+              <dt>{t('biz.fPurpose')}</dt>
+              <dd>{d.funding_purposes.map((k) => t(`biz.interest.${k}`)).join(', ')}</dd>
+            </>
+          ) : null}
+          {d.repayment_required != null ? (
+            <>
+              <dt>{t('admin.manual.repayment_required')}</dt>
+              <dd>{t(d.repayment_required ? 'biz.repayable' : 'biz.notRepayable')}</dd>
+            </>
+          ) : null}
+          {(['financing_rate', 'fees', 'event_location'] as const).map((k) =>
+            d[k] ? (
+              <div key={k} style={{ display: 'contents' }}>
+                <dt>{t(`admin.manual.${k}`)}</dt>
+                <dd lang={textLang(d[k])}>{d[k]}</dd>
+              </div>
+            ) : null,
+          )}
           <dt>{t('card.amount')}</dt>
           <dd>{amount}</dd>
         </dl>

@@ -7,6 +7,7 @@ import { formToObject, nonSecretValues } from '@/lib/form';
 import { mapRpcError } from '@/lib/errors';
 import { failure, success, type FormState } from '@/lib/form-state';
 import { localeSchema } from '@/lib/schemas';
+import { FUNDING_PURPOSES, MARKETS, OPPORTUNITY_TYPES } from '@/lib/gov-relevance';
 import { actionUser } from '@/server/action-user';
 import { decideGovProposal, decideGovSourceChange, proposeGovSourceChange, registerGovSource, requestGovRecheck, reviewGovPageChange, setGovProgrammeState, setGovSetting } from '@/server/services/gov';
 
@@ -65,9 +66,9 @@ const adminFailure = (key: string, values?: Record<string, string>, data?: Recor
 });
 
 const CATEGORIES = ['grants_funding', 'business_financing', 'training', 'advisory', 'entrepreneurship', 'digital', 'other'] as const;
-const RULE_FIELDS = ['business_size', 'sector', 'state', 'registration', 'employees_min', 'employees_max', 'years_operating_min', 'citizenship', 'community', 'age_min', 'age_max', 'note'] as const;
+const RULE_FIELDS = ['business_size', 'sector', 'state', 'registration', 'employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'annual_turnover_max', 'halal', 'citizenship', 'community', 'age_min', 'age_max', 'note'] as const;
 const RULE_OPS = ['eq', 'in', 'gte', 'lte', 'note'] as const;
-const NUMERIC_RULE_FIELDS = new Set(['employees_min', 'employees_max', 'years_operating_min', 'age_min', 'age_max']);
+const NUMERIC_RULE_FIELDS = new Set(['employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'annual_turnover_max', 'age_min', 'age_max']);
 const MAX_RULE_ROWS = 40;
 
 const httpsUrl = z.string().trim().max(500).regex(/^https:\/\/[A-Za-z0-9.-]+(:443)?\/\S*$/);
@@ -96,6 +97,13 @@ const manualSchema = z.object({
   documents: optional(z.string().max(8000)),
   sectors: optional(z.string().max(2000)),
   states: optional(z.string().max(2000)),
+  opportunity_type: optional(z.enum(OPPORTUNITY_TYPES)),
+  funding_purposes: z.array(z.enum(FUNDING_PURPOSES)).default([]),
+  target_markets: z.array(z.enum(MARKETS)).default([]),
+  repayment_required: optional(z.enum(['yes', 'no'])),
+  financing_rate: optional(z.string().trim().max(300)),
+  fees: optional(z.string().trim().max(300)),
+  event_location: optional(z.string().trim().max(300)),
   reason,
 });
 
@@ -134,7 +142,7 @@ async function adminTranslator(formData: FormData) {
 
 const DB_FIELD_PROBLEMS = new Set([
   'name', 'info_url', 'funding_type', 'application_status', 'application_channel', 'application_url', 'currency', 'amount_min', 'amount_max',
-  'currency_missing', 'opens_on', 'closes_on', 'description', 'terms', 'category', 'beneficiary_type', 'sectors', 'states', 'documents',
+  'currency_missing', 'opportunity_type', 'funding_purposes', 'repayment_required', 'grant_repayable', 'target_markets', 'eligible_countries', 'event_location', 'financing_rate', 'fees', 'opens_on', 'closes_on', 'description', 'terms', 'category', 'beneficiary_type', 'sectors', 'states', 'documents',
 ]);
 
 type RpcError = { code?: string; message?: string };
@@ -156,7 +164,7 @@ export async function proposeManualAction(_prev: FormState, formData: FormData):
   const raw = formToObject(formData);
   const values = nonSecretValues(raw);
   const t = await adminTranslator(formData);
-  const p = manualSchema.safeParse(raw);
+  const p = manualSchema.safeParse({ ...raw, funding_purposes: formData.getAll('funding_purposes').map(String), target_markets: formData.getAll('target_markets').map(String) });
   if (!p.success) {
     const key = String(p.error.issues[0]?.path[0] ?? '');
     if (key === 'reason') return failure('reason', values);
@@ -177,7 +185,7 @@ export async function proposeManualAction(_prev: FormState, formData: FormData):
     const { data: pr } = await supabase.from('gov_programmes').select('current_version_id').eq('id', d.programmeId).maybeSingle();
     const { data: ver } = pr?.current_version_id ? await supabase.from('gov_programme_versions').select('data').eq('id', pr.current_version_id).maybeSingle() : { data: null };
     const old = (ver?.data ?? {}) as Record<string, unknown>;
-    for (const k of ['terms', 'review_notes', 'extraction_status']) if (old[k] !== undefined) carried[k] = old[k];
+    for (const k of ['terms', 'review_notes', 'extraction_status', 'provider_country', 'eligible_countries', 'published_on', 'focus', 'restricted_to', 'is_guarantee']) if (old[k] !== undefined) carried[k] = old[k];
   }
   const candidate: Record<string, unknown> = { ...carried, name: d.name, info_url: d.info_url, category: d.category, application_status: d.application_status };
   if (d.beneficiary_type) candidate.beneficiary_type = d.beneficiary_type;
@@ -198,6 +206,12 @@ export async function proposeManualAction(_prev: FormState, formData: FormData):
   const states = lines(d.states, /,|\r?\n/, 40);
   if (states.length) candidate.states = states;
   if (rules.length) candidate.rules = rules;
+  for (const k of ['opportunity_type', 'financing_rate', 'fees', 'event_location'] as const) if (d[k]) candidate[k] = d[k];
+  if (d.funding_purposes.length) candidate.funding_purposes = d.funding_purposes;
+  if (d.target_markets.length) candidate.target_markets = d.target_markets;
+  if (d.repayment_required) candidate.repayment_required = d.repayment_required === 'yes';
+  // A grant is not repayable; financing must never be recorded as a grant.
+  if (d.funding_type === 'grant' && d.repayment_required === 'yes') return adminFailure('field', values, { field: t('manual.repayment_required') });
 
   const { error } = await supabase.rpc('gov_propose_manual', { p_source: d.sourceId, p_programme: d.programmeId ?? null, p_candidate: candidate, p_reason: d.reason });
   if (error) return manualRpcFailure(error, t, values);

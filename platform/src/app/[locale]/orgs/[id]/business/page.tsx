@@ -3,13 +3,14 @@ import Icon from '@/components/ui/Icon';
 import StatusChip from '@/components/StatusChip';
 import { Link } from '@/i18n/navigation';
 import { matchProgramme } from '@/lib/gov-matching';
+import { toProgramme } from '@/lib/gov-relevance';
 import { pageTitle } from '@/lib/metadata';
 import { CLAIM_TYPES } from '@/lib/schemas';
 import { requireBusinessContext } from '@/server/business-context';
 import { activeDismissals } from '@/server/services/dashboard';
 import { getOwnerListing, listSellerRequests, type SellerInboxRow } from '@/server/services/directory';
 import { sellerLeadMetrics } from '@/server/services/enquiries';
-import { getGovProfile, listGovProgrammes } from '@/server/services/gov';
+import { getMatchProfile, listGovProgrammes } from '@/server/services/gov';
 import { listNews } from '@/server/services/news';
 import { listOrgProducts } from '@/server/services/biz-products';
 import { getWorkspace } from '@/server/workspace';
@@ -59,7 +60,7 @@ export default async function BusinessHomePage({ params }: { params: Promise<{ l
     listOrgProducts(db, id),
     sellerLeadMetrics(db, id),
     canRespond ? listSellerRequests(db, id, 'all') : Promise.resolve([] as SellerInboxRow[]),
-    ctx.perms.has('assist:manage') ? getGovProfile(db, id) : Promise.resolve(null),
+    ctx.perms.has('assist:manage') ? getMatchProfile(db, id) : Promise.resolve(null),
     getBusinessProfile(db, id),
     listCategories(db),
     activeDismissals(db, id),
@@ -99,7 +100,7 @@ export default async function BusinessHomePage({ params }: { params: Promise<{ l
     const list = await listGovProgrammes(db, { limit: 100 });
     if (list.ok) {
       govMatches = list.data.filter(
-        (p) => matchProgramme({ verification_status: p.verification_status, application_status: p.application_status, is_stale: p.is_stale, funding_type: p.funding_type, data: { rules: p.rules } }, govProfile.data).label === 'potential_match',
+        (p) => matchProgramme(toProgramme(p), govProfile.data).label === 'potential_match',
       ).length;
     }
   }

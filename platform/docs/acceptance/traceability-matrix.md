@@ -1,0 +1,26 @@
+# Requirements traceability
+
+| Requirement | Where it is built | Database / service | What the user can do | Test | Evidence | Status | Note |
+|---|---|---|---|---|---|---|---|
+| Register and list a business, products and services | existing sign-up, quick start, listing | existing | Register, list, be found | existing browser tests | full browser run | Done | Unchanged |
+| Country, state and date of incorporation; structure; registration | ProfileForm.tsx, existing verification form | 000240 | Record them in the programme profile | E107, pgTAP 36 | screens | Done | Asked in the programme profile, not at sign-up |
+| Up to three industries; size, employees, years | ProfileForm.tsx | 000240 | Choose and save | E107, pgTAP 36 | screens | Done |  |
+| Online presence, selling platforms, chamber, halal (self-declared) | ProfileForm.tsx | 000240 | Optional answers | pgTAP 36 | database tests | Done | Never shown publicly |
+| Growth interests, funding purposes and amount | ProfileForm.tsx | 000240 | Tick several, give an amount | E107, unit | screens | Done |  |
+| Target markets, separate from current markets | ProfileForm.tsx | 000240 | Choose target countries | unit | unit | Partly | Current operating markets are not asked separately |
+| One catalogue with tags, conditions, purposes, links and dates | ProgrammeForm.tsx | 000240 | Admin records them | pgTAP 36 | database tests | Done | Restriction, guarantee and focus tags come from research or import; the admin form keeps them but cannot edit them |
+| Research: agencies, banks, chambers, training, trade fairs | docs/opportunity-research | offline | Review list for editors | evaluation test | source register | Partly | 68 records. Several agencies block automated reading; state agencies and some organisers not covered |
+| Published information that users can see | catalogue | two-person approval |  |  |  | Blocked | Needs a second administrator |
+| Relevance, eligibility and availability kept separate, with reasons | gov-relevance.ts, gov-matching.ts | 000240 | See why, what is missing, whether open | unit, E107 | screens | Done | Tested on researched records, not by outside users |
+| Browse and filter all opportunities | business-help pages | gov_list_programmes | Filter by type, purpose, industry, state, status, provider | E80, E81, E107 | screens | Done |  |
+| Follow topics; preferences in settings | BulletinPrefs.tsx | 000242 | Choose topics and frequency | E108, pgTAP 37 | screens | Done |  |
+| General and personalised news views | news pages | 000242 | "For you" uses industry, state and followed topics | E108 | screens | Partly | Followed topics label and lead the page shown; they do not search older pages. Development interests from the profile are not used for news |
+| Weekly or two-weekly digest | news-digest.ts | 000242 | Receive relevant news | unit, E108 | local mailbox | Done | Switched off in release; real inbox not tested |
+| Consent, unsubscribe, bounce and complaint, no duplicates, limits, no empty email | email routes | 000242 | One-click unsubscribe | unit, E108, pgTAP 37 | local mailbox | Done | Resend webhook secret not configured |
+| Immediate alerts, deadline reminders and in-app notices for programmes | existing notification settings | gov outbox | Choose immediate, daily or weekly | pgTAP, E81 | database tests | Partly | Built, but the scheduled job that sends them is not running in production |
+| Recurring updates with admin visibility | admin overview, editorial process | monitor (off) | See failures, pending, expired, closing | browser run | document | Partly | Manual process; no owner; no automatic collection |
+| Buyer requirement matching and business/product discovery | existing requests, directory, catalogue | existing | Post a need, find sellers and products | E40, E43, E60, E90 | full browser run | Done |  |
+| Messaging and seller enquiry tracking | existing | existing | Message, track leads | E41, E98, E99 | full browser run | Done |  |
+| Quotations: send, revise, open from message, agreement | components/deals | 000241 | Quote, change, accept | E100, E104, E106, pgTAP 35 | screens | Done | Not a payment |
+| International supplier discovery and bulk sourcing | Products from India, sourcing | existing | Search, request price, send bulk requirement | E60, E80 | screens | Partly | Works with INOK-approved supplier partners (India). Not checked with real suppliers on the live site |
+| Payment protection / escrow | not built |  |  |  |  | Blocked | Partner decision |
