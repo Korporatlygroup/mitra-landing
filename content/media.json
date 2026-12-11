@@ -1347,6 +1347,36 @@
       "w": 1280,
       "h": 800,
       "bytes": 38764
+    },
+    {
+      "id": "app-business-help",
+      "section": "get-started",
+      "type": "image",
+      "capturedFrom": "https://app.inok.my/en/business-help",
+      "alt": "The INOK Programmes and Opportunities page: a maroon panel inviting you to find assistance that fits your business, with a Start matching button, above tiles for grants, financing, working capital, training and export opportunities",
+      "description": "Landscape 16:10, 1200x750 screenshot of the live public page (signed out, no personal data), captured 2026-12-11 with headless Chromium. Top: the INOK app header with a marigold and maroon awning edge. Centre column: breadcrumb, the heading 'Programmes & Opportunities', a maroon banner 'Find assistance that fits your business' with a marigold 'Start matching' button, then two rows of category tiles (Equipment and machinery, Grants, Business financing, Working capital, Business expansion, Renovation, Digitalisation, Training, Export opportunities), and the start of the search bar. Shows real reviewed content, not sample data. Crop-safe: keep the top 70%.",
+      "consent": "not-needed",
+      "notes": "Re-capture when the app page changes noticeably. No people, no private data.",
+      "file_sm": "media/app-business-help-sm.webp",
+      "file": "media/app-business-help.webp",
+      "w": 1200,
+      "h": 750,
+      "bytes": 50916
+    },
+    {
+      "id": "app-news",
+      "section": "get-started",
+      "type": "image",
+      "capturedFrom": "https://app.inok.my/en/news",
+      "alt": "The INOK Business insights page: a maroon search banner, topic filters such as government grants, financing, training and workshops and trade fairs, and the latest articles on TEKUN and MITRA financing",
+      "description": "Landscape 16:10, 1200x750 screenshot of the live public page (signed out, no personal data), captured 2026-12-11 with headless Chromium. Top: the INOK app header. A wide maroon banner 'Business insights' with the line 'Grants, training, deadlines and community news for Malaysian Indian businesses' and a search field. Below: a row of topic chips (All, Calendar, Government grants, Financing, Equipment and machinery, Training and workshops, Trade fairs, AI and digital). Bottom: 'Latest' with a large ochre feature tile on the left and three headline rows on the right (TEKUN SPUMI conditions, Budget 2027 MITRA allocation, BERKAT Deepavali financing closed). Real published articles, not sample data. Crop-safe: keep the top 70%.",
+      "consent": "not-needed",
+      "notes": "Headlines date quickly; re-capture before a major launch. No people, no private data.",
+      "file_sm": "media/app-news-sm.webp",
+      "file": "media/app-news.webp",
+      "w": 1200,
+      "h": 750,
+      "bytes": 51096
     }
   ]
 }

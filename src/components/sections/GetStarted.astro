@@ -1,28 +1,243 @@
 ---
-import { getStarted } from '../../lib/content';
+// "Get started with INOK": introduces the marketplace at app.inok.my. Six capabilities, three different
+// treatments (directory feature, sell/buy pair, live-screen previews + a sourcing strip), one primary action.
+import site from '../../../content/site.json';
+import Icon from '../Icon.astro';
+import Media from '../Media.astro';
+import { appUrl } from '../../lib/content';
+
+const gs = site.getStarted;
+const dir = gs.directory;
+const demo = dir.demo;
+const first = demo.queries[0];
+const host = site.app.origin.replace(/^https?:\/\//, '');
+const previews = [
+  { ...gs.assistance, icon: 'landmark' as const, id: 'gs-assist' },
+  { ...gs.insights, icon: 'news' as const, id: 'gs-insights' },
+];
 ---
 
 <section class="gs" id="get-started" aria-labelledby="gs-h">
   <div class="container">
-    <h2 id="gs-h" data-reveal>{getStarted.heading}</h2>
-    <p class="gs__body" data-reveal style="--d:60">{getStarted.body}</p>
-    <ul class="gs__cards">
-      {getStarted.cards.map((c, i) => (
-        <li class="gs__card" data-reveal style={`--d:${100 + i * 80}`}>
-          <h3>{c.title}</h3>
-          <p>{c.text}</p>
-          <a class={c.style === 'primary' ? 'btn btn--primary' : 'btn btn--secondary'} href={c.href} rel="noopener">{c.cta}</a>
-        </li>
+    <div class="gs__head">
+      <h2 id="gs-h" data-reveal>{gs.heading}</h2>
+      <p class="lead gs__intro" data-reveal style="--d:80">{gs.intro}</p>
+    </div>
+
+    <div class="gs__top">
+      {/* 1. Business Directory: the feature, with an illustrative search. */}
+      <article class="gs__dir" data-reveal="scale" style="--d:120" aria-labelledby="gs-dir-h">
+        <div class="gs__dir-copy">
+          <p class="gs__kicker"><Icon name="search" size={18} />{dir.kicker}</p>
+          <h3 id="gs-dir-h">{dir.title}</h3>
+          <p>{dir.text}</p>
+          <a class="btn btn--secondary gs__dir-btn" href={appUrl(dir.path)} rel="noopener">{dir.cta}<Icon name="arrow" /></a>
+        </div>
+        <figure class="demo" data-demo data-queries={JSON.stringify(demo.queries)}>
+          <div class="demo__win" role="img" aria-label={demo.label}>
+            <div class="demo__bar">
+              <span class="demo__dots"><i></i><i></i><i></i></span>
+              <span class="demo__badge">{demo.badge}</span>
+            </div>
+            <div class="demo__body">
+              <div class="demo__search">
+                <Icon name="search" size={18} />
+                <span class="demo__q" data-demo-q>{first.q}</span><span class="demo__caret"></span>
+                <span class="demo__ph">{demo.placeholder}</span>
+              </div>
+              <p class="demo__chip"><span data-demo-cat>{first.category}</span></p>
+              <ul class="demo__rows">
+                {first.states.map((s, i) => (
+                  <li class="demo__row" style={`--i:${i}`}>
+                    <span class="demo__logo"></span>
+                    <span class="demo__lines">
+                      <span class="demo__name" style={`--w:${[72, 58, 66][i % 3]}%`}></span>
+                      <span class="demo__meta"><span data-demo-rowcat>{first.category}</span><span class="demo__sep"></span><Icon name="pin" size={14} /><span data-demo-state>{s}</span></span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <figcaption aria-hidden="true">{demo.caption}</figcaption>
+        </figure>
+      </article>
+
+      <div class="gs__side">
+        {/* 2. Sell: the one primary action in this section. */}
+        <article class="gs__sell" data-reveal style="--d:220" aria-labelledby="gs-sell-h">
+          <p class="gs__kicker"><Icon name="store" size={18} />{gs.sell.kicker}</p>
+          <h3 id="gs-sell-h">{gs.sell.title}</h3>
+          <p>{gs.sell.text}</p>
+          <a class="btn btn--primary" href={appUrl(gs.sell.path)} rel="noopener">{gs.sell.cta}</a>
+        </article>
+        {/* 3. Buy. */}
+        <article class="gs__buy" data-reveal style="--d:300" aria-labelledby="gs-buy-h">
+          <p class="gs__kicker"><Icon name="bag" size={18} />{gs.buy.kicker}</p>
+          <h3 id="gs-buy-h">{gs.buy.title}</h3>
+          <p>{gs.buy.text}</p>
+          <a class="gs__link" href={appUrl(gs.buy.path)} rel="noopener">{gs.buy.cta}<Icon name="arrow" size={18} /></a>
+        </article>
+      </div>
+    </div>
+
+    {/* 4-5. Government assistance and Business insights: real screens from the live app. */}
+    <div class="gs__previews">
+      {previews.map((p, i) => (
+        <article class="gs__pv" data-reveal style={`--d:${i * 120}`} aria-labelledby={`${p.id}-h`}>
+          <div class="gs__frame">
+            <div class="gs__frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{host}{p.path}</span></div>
+            <div class="gs__shot"><Media id={p.media} sizes="(min-width: 960px) 560px, 92vw" /></div>
+          </div>
+          <div class="gs__pv-copy">
+            <p class="gs__kicker"><Icon name={p.icon} size={18} />{p.kicker}</p>
+            <h3 id={`${p.id}-h`}>{p.title}</h3>
+            <p>{p.text}</p>
+            <a class="gs__link" href={appUrl(p.path)} rel="noopener">{p.cta}<Icon name="arrow" size={18} /></a>
+          </div>
+        </article>
       ))}
-    </ul>
+    </div>
+
+    {/* 6. International sourcing: a quieter strip (the catalogue is still filling up). */}
+    <article class="gs__src" data-reveal aria-labelledby="gs-src-h">
+      <span class="gs__src-icon"><Icon name="globe" size={28} /></span>
+      <div>
+        <p class="gs__kicker">{gs.sourcing.kicker}</p>
+        <h3 id="gs-src-h">{gs.sourcing.title}</h3>
+        <p>{gs.sourcing.text}</p>
+      </div>
+      <a class="gs__link" href={appUrl(gs.sourcing.path)} rel="noopener">{gs.sourcing.cta}<Icon name="arrow" size={18} /></a>
+    </article>
+
+    <div class="gs__foot" data-reveal>
+      <p class="gs__note">{gs.previewNote}</p>
+      <p class="gs__signin">{gs.signIn.text} <a href={appUrl(gs.signIn.path)} rel="noopener"><Icon name="user" size={16} />{gs.signIn.cta}</a></p>
+    </div>
   </div>
 </section>
 
 <style>
-  .gs { padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: var(--surface, transparent); }
-  .gs__body { max-width: 46rem; margin: 0.5rem 0 1.5rem; color: var(--ink-2, inherit); }
-  .gs__cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-  .gs__card { padding: 1.25rem; border: 1px solid var(--line, rgba(0, 0, 0, 0.12)); border-radius: 14px; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
-  .gs__card h3 { margin: 0; }
-  .gs__card p { margin: 0 0 0.5rem; flex: 1; }
+  .gs { padding-block: var(--section-y); background: var(--bg); }
+  .gs__head { max-width: 50rem; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+  .gs__head h2 { margin-bottom: 0.3em; }
+  .gs__intro { margin: 0; color: var(--text-muted); }
+
+  .gs h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: 0.4em; }
+  .gs p { margin: 0 0 1rem; }
+  .gs .gs__kicker {
+    display: inline-flex; align-items: center; gap: 0.45rem; margin: 0 0 0.6rem;
+    font-size: 0.8rem; font-weight: 750; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent-text);
+  }
+  .gs__link {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin-top: auto;
+    font-weight: 700; color: var(--accent-text); text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 2px no-repeat;
+    transition: background-size 0.3s var(--ease-out);
+  }
+  .gs__link :global(.icon) { transition: transform 0.3s var(--ease-spring); }
+  .gs__link:hover { background-size: calc(100% - 26px) 2px; }
+  .gs__link:hover :global(.icon), .gs__dir-btn:hover :global(.icon) { transform: translateX(4px); }
+
+  /* ---------- Directory feature + sell/buy ---------- */
+  .gs__top { display: grid; gap: 1rem; }
+  @media (min-width: 960px) { .gs__top { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem; } }
+
+  .gs__dir {
+    display: grid; gap: clamp(1.25rem, 3vw, 2rem); padding: clamp(1.4rem, 4vw, 2.5rem);
+    border-radius: var(--radius-lg); background: var(--accent-deep); color: var(--on-accent);
+  }
+  @media (min-width: 720px) and (max-width: 959px), (min-width: 1200px) {
+    .gs__dir { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; }
+  }
+  .gs__dir .gs__kicker { color: var(--brand); }
+  .gs__dir h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.08; }
+  .gs__dir-copy p:not(.gs__kicker) { color: rgb(255 244 226 / 0.86); }
+  .gs__dir-btn { color: var(--on-accent); }
+  .gs__dir-btn:hover { background: rgb(255 244 226 / 0.1); }
+  .gs__dir-btn :global(.icon) { transition: transform 0.3s var(--ease-spring); }
+
+  .gs__side { display: grid; gap: 1rem; }
+  @media (min-width: 960px) { .gs__side { gap: 1.25rem; grid-template-rows: 1fr 1fr; } }
+  .gs__sell, .gs__buy, .gs__pv, .gs__src {
+    display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
+    transition: border-color 0.25s ease, transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+  .gs__sell { background: var(--surface-2); border-color: var(--border-strong); }
+  .gs__sell .btn { margin-top: auto; }
+  .gs__buy:hover, .gs__pv:hover, .gs__src:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+  @media (hover: hover) { .gs__buy:hover, .gs__pv:hover { transform: translateY(-3px); } }
+
+  /* ---------- Illustrative directory search ---------- */
+  .demo { margin: 0; }
+  .demo__win { border-radius: var(--radius); background: var(--surface); color: var(--text); overflow: hidden; box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.55); }
+  .demo__bar { display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .demo__dots { display: flex; gap: 5px; }
+  .demo__dots i, .gs__frame-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+  .demo__badge { font-size: 0.72rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); border: 1px solid currentColor; border-radius: 999px; padding: 0.1rem 0.55rem; }
+  .demo__body { padding: 0.9rem; }
+  .demo__search {
+    position: relative; display: flex; align-items: center; gap: 0.5rem; height: 44px; padding: 0 0.85rem;
+    border: 1.5px solid var(--accent); border-radius: 999px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden;
+  }
+  .demo__search :global(.icon) { flex: none; color: var(--text-muted); }
+  .demo__caret { flex: none; width: 2px; height: 1.15em; margin-left: -0.4rem; background: var(--accent); animation: blink 1s steps(1) infinite; }
+  .demo__ph { position: absolute; left: 2.6rem; color: var(--text-muted); font-weight: 500; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+  .demo.is-empty .demo__ph { opacity: 1; }
+  .gs .demo__chip { margin: 0.75rem 0 0.5rem; height: 1.8rem; }
+  .demo__chip span { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.8rem; font-weight: 700; transition: opacity 0.25s ease; }
+  .demo__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+  .demo__row {
+    display: flex; align-items: center; gap: 0.7rem; height: 58px; padding: 0 0.7rem;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out); transition-delay: calc(var(--i) * 90ms);
+  }
+  .demo__logo { flex: none; width: 36px; height: 36px; border-radius: 9px; background: var(--brand-soft); }
+  .demo__row:nth-child(2) .demo__logo { background: #f3d6de; }
+  .demo__row:nth-child(3) .demo__logo { background: #f6e3c4; }
+  .demo__lines { flex: 1; min-width: 0; display: grid; gap: 0.35rem; }
+  .demo__name { display: block; width: var(--w); height: 10px; border-radius: 6px; background: var(--border-strong); }
+  .demo__meta { display: flex; align-items: center; gap: 0.3rem; min-width: 0; font-size: 0.78rem; line-height: 1.2; color: var(--text-muted); white-space: nowrap; overflow: hidden; }
+  .demo__meta :global(.icon) { flex: none; }
+  .demo__sep { width: 3px; height: 3px; border-radius: 50%; background: currentColor; margin-inline: 0.15rem; flex: none; }
+  .demo figcaption { margin-top: 0.6rem; font-size: 0.82rem; color: rgb(255 244 226 / 0.8); }
+  /* While a new query is typed, the old results step back. */
+  .demo.is-searching .demo__row { opacity: 0; transform: translateY(8px); transition-delay: 0ms; }
+  .demo.is-searching .demo__chip span { opacity: 0; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- Live-screen previews ---------- */
+  .gs__previews { display: grid; gap: 1rem; margin-top: 1rem; }
+  @media (min-width: 760px) { .gs__previews { grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; } }
+  .gs__pv { padding: 0; overflow: hidden; }
+  .gs__frame { width: 100%; padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1rem, 2.5vw, 1.5rem) 0; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .gs__frame-bar { display: flex; align-items: center; gap: 5px; height: 28px; padding: 0 0.7rem; border-radius: 10px 10px 0 0; background: var(--surface); border: 1px solid var(--border); border-bottom: 0; }
+  .gs__frame-bar span { margin-left: 0.5rem; font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gs__shot { aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--border); border-top: 0; background: var(--surface); }
+  .gs__shot :global(.media) {
+    border-radius: 0; width: 100%; height: auto; transform-origin: 50% 0;
+    transition: transform 1.1s var(--ease-out), translate 0.8s var(--ease-out);
+  }
+  .gs__pv:hover .gs__shot :global(.media) { translate: 0 -5%; }
+  :global(.js) .gs__pv:global(.is-pre) .gs__shot :global(.media) { transform: scale(1.08); }
+  :global(.js) .gs__pv:global(.is-pre.is-in) .gs__shot :global(.media) { transform: none; }
+  .gs__pv-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: clamp(1.25rem, 3vw, 1.75rem); }
+
+  /* ---------- Sourcing strip ---------- */
+  .gs__src { margin-top: 1rem; display: grid; gap: 0.5rem 1.25rem; align-items: center; }
+  .gs__src h3 { margin-bottom: 0.3em; }
+  .gs__src p:not(.gs__kicker) { margin: 0; color: var(--text-muted); }
+  .gs__src-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2); color: var(--accent); transition: transform 0.6s var(--ease-out); }
+  .gs__src:hover .gs__src-icon { transform: rotate(-25deg); }
+  @media (min-width: 760px) { .gs__src { grid-template-columns: auto 1fr auto; margin-top: 1.25rem; } .gs__src .gs__link { margin-top: 0; } }
+
+  .gs__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.25rem; font-size: 0.92rem; color: var(--text-muted); }
+  .gs .gs__foot p { margin: 0; }
+  .gs__signin a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; margin-left: 0.25rem; font-weight: 700; color: var(--accent-text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo__caret { animation: none; }
+    .gs__pv:hover .gs__shot :global(.media) { translate: none; }
+  }
 </style>

@@ -20,42 +20,51 @@
   },
   "nav": [
     {
-      "label": "Programme",
-      "href": "#about"
+      "label": "About the programme",
+      "href": "#about",
+      "group": "programme"
     },
     {
       "label": "MITRA",
-      "href": "#mitra"
+      "href": "#mitra",
+      "group": "programme"
     },
     {
       "label": "Results",
-      "href": "#results"
+      "href": "#results",
+      "group": "programme"
     },
     {
       "label": "Journey",
-      "href": "#journey"
+      "href": "#journey",
+      "group": "programme"
     },
     {
       "label": "Interviews",
-      "href": "#interviews"
+      "href": "#interviews",
+      "group": "programme"
     },
     {
       "label": "Gallery",
-      "href": "#gallery"
+      "href": "#gallery",
+      "group": "programme"
     },
     {
       "label": "Partners",
       "href": "#partners"
     },
     {
-      "label": "News",
-      "href": "https://app.inok.my/en/news"
-    },
-    {
       "label": "Contact",
       "href": "#contact"
     }
   ],
+  "navGroups": {
+    "_note": "In-page section links with a 'group' are folded into one menu in the header (a native <details>, works without JS).",
+    "programme": {
+      "label": "Programme",
+      "caption": "The 2024 programme by GET Academy"
+    }
+  },
   "hero": {
     "eyebrow": "Idhu Namme Oru Kedai · This is our shop",
     "headline": "From local kedai to digital strategist",
@@ -1015,20 +1024,82 @@
     }
   },
   "getStarted": {
+    "_note": "Introduces the INOK marketplace (app.inok.my). Paths are relative to app.origin. No counts or statistics here: the directory and catalogue are still filling up. The directory demo is an illustration (no real or invented business names) and is labelled as such on the page.",
     "heading": "Get started with INOK",
-    "body": "One account lets you find businesses, ask for quotations and list your own business. Sign up with your email, confirm it from the link we send, and you land inside INOK.",
-    "cards": [
-      { "title": "List your business", "text": "Free to list. Create your account, confirm your email and tell us about your business.", "cta": "List your business", "path": "/en/list-your-business", "style": "primary" },
-      { "title": "Find a business", "text": "Browse reviewed Malaysian Indian businesses and send an enquiry.", "cta": "Explore businesses", "path": "/en/directory", "style": "secondary" },
-      { "title": "Already have an account?", "text": "Sign in to continue where you left off.", "cta": "Sign in", "path": "/en/login", "style": "secondary" }
-    ]
+    "intro": "Find Malaysian Indian businesses, showcase your products and services, connect with customers and discover relevant business opportunities.",
+    "directory": {
+      "kicker": "Business Directory",
+      "title": "Find the right Malaysian Indian business",
+      "text": "Search by name, category or state, open a listing to see what the business offers and where it works, and contact it directly. Listings are reviewed by the INOK team.",
+      "cta": "Explore Directory",
+      "path": "/en/directory",
+      "demo": {
+        "badge": "Illustration",
+        "label": "Illustration of a directory search: a query is typed and matching businesses appear with their category and state. Not real listings.",
+        "caption": "Illustration of a search. Not real listings.",
+        "placeholder": "Search by name or category",
+        "queries": [
+          { "q": "Catering", "category": "Food and beverage", "states": ["Perak", "Selangor", "Penang"] },
+          { "q": "Saree tailoring", "category": "Tailoring and apparel", "states": ["Kuala Lumpur", "Perak", "Johor"] },
+          { "q": "Bridal make-up", "category": "Beauty and wellness", "states": ["Selangor", "Negeri Sembilan", "Kedah"] }
+        ]
+      }
+    },
+    "sell": {
+      "kicker": "Sell on INOK",
+      "title": "Showcase your products and services",
+      "text": "Free to list. Create your account, confirm your email and tell us about your business. Once your listing is reviewed, customers can find you and send you enquiries.",
+      "cta": "List your business",
+      "path": "/en/list-your-business"
+    },
+    "buy": {
+      "kicker": "Buy on INOK",
+      "title": "Find suppliers and service providers",
+      "text": "Browse reviewed businesses and send an enquiry, or post one request and let matching businesses reply with quotations.",
+      "cta": "Find a business",
+      "path": "/en/directory"
+    },
+    "assistance": {
+      "kicker": "Government assistance",
+      "title": "Programmes matched to your needs",
+      "text": "Reviewed grants, financing and training programmes. Answer a few optional questions about your business and see which ones may be relevant, and why.",
+      "cta": "See business opportunities",
+      "path": "/en/business-help",
+      "media": "app-business-help"
+    },
+    "insights": {
+      "kicker": "Business insights",
+      "title": "Training, trade fairs and news",
+      "text": "Grants, training, trade fairs, deadlines and community news for Malaysian Indian businesses, in one place.",
+      "cta": "Read business insights",
+      "path": "/en/news",
+      "media": "app-news"
+    },
+    "sourcing": {
+      "kicker": "International sourcing",
+      "title": "Products from India",
+      "text": "A catalogue for sourcing products from India, with prices set by each supplier. Suppliers are still being added.",
+      "cta": "Open the catalogue",
+      "path": "/en/catalogue"
+    },
+    "previewNote": "Screens from the live INOK application, captured on 11 December 2026.",
+    "signIn": {
+      "text": "Already have an account?",
+      "cta": "Sign in",
+      "path": "/en/login"
+    }
   },
   "app": {
-    "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch.",
+    "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch. 'short' is used where the header is tight (1180-1399 px wide desktop, and the phone bar for the featured link).",
     "origin": "https://app.inok.my",
     "links": [
-      { "label": "Sign in", "path": "/en/login" },
-      { "label": "Explore Businesses", "path": "/en/directory", "cta": true }
-    ]
+      { "label": "Explore businesses", "short": "Explore", "path": "/en/directory", "featured": true },
+      { "label": "Business opportunities", "short": "Opportunities", "path": "/en/business-help" },
+      { "label": "Business insights", "short": "Insights", "path": "/en/news" }
+    ],
+    "signIn": { "label": "Sign in", "path": "/en/login" },
+    "list": { "label": "List your business", "path": "/en/list-your-business" },
+    "menuLabel": "Menu",
+    "appMenuHeading": "INOK marketplace"
   }
 }
