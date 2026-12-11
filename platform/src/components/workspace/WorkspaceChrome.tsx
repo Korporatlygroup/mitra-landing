@@ -1,76 +1,85 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { switchOrgAction } from '@/app/[locale]/orgs/actions';
 import AccountMenu from '@/components/AccountMenu';
 import LocaleSwitcher from '@/components/LocaleSwitcher';
-import Icon, { type IconName } from '@/components/ui/Icon';
+import Icon from '@/components/ui/Icon';
 import Logo from '@/components/ui/Logo';
 import { usePopover } from '@/components/ui/Overlay';
 import { Link, usePathname } from '@/i18n/navigation';
+import { currentKey, type CreateEntry, type NavGroup, type NavTab } from '@/lib/nav';
 
-export interface MenuItem {
-  key: string;
-  href: string;
-  icon: IconName;
-  label: string;
-  /** Path prefixes (locale-less) that mark this item as the current page. */
-  match: string[];
-  exact?: boolean;
-  count?: number;
-  countTone?: 'gold' | 'green';
-}
-export interface MenuGroup {
-  key: string;
-  label: string | null;
-  items: MenuItem[];
-}
-export interface CreateItem {
-  key: string;
-  href: string;
-  tag: string;
-  tone: 'green' | 'gold' | 'blue';
-  title: string;
-  sub: string;
-}
 export interface BellItem {
   id: string;
   label: string;
+  /** What to do next. */
   sub: string;
+  unread: boolean;
+  when: string;
   href: string | null;
+}
+export interface ChromeLabels {
+  create: string;
+  createTitle: string;
+  switchTitle: string;
+  switchHint: string;
+  current: string;
+  bell: string;
+  unread: string;
+  seeAll: string;
+  closeMenu: string;
+  searchPlaceholder: string;
+  addOrg: string;
+  allOrgs: string;
+  skip: string;
+  newTag: string;
 }
 export interface ChromeProps {
   locale: string;
   initials: string;
   userName: string;
+  userEmail: string;
   orgName: string | null;
   orgInitials: string;
   orgSub: string;
   orgs: { id: string; name: string; sub: string }[];
-  allWorkspacesLabel: string;
   activeOrgId: string | null;
-  groups: MenuGroup[];
-  tabs: { key: string; href: string; icon: IconName; label: string }[];
-  create: CreateItem[];
+  groups: NavGroup[];
+  tabs: NavTab[];
+  create: CreateEntry[];
   unread: number;
   bell: BellItem[];
-  searchAction: string | null;
+  labels: ChromeLabels;
   /** Collapsed state read from the cookie on the server, so the first paint already matches the person's choice (no flash, no reset on navigation). */
   initialCollapsed?: boolean;
   children: ReactNode;
 }
 
-function Popover({ label, icon, dot, children, labelledCount }: { label: string; icon: IconName; dot?: boolean; children: (close: () => void) => ReactNode; labelledCount?: number }) {
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+const PHONE = '(max-width: 899px)';
+
+/** A disclosure: a button that shows a panel below it; Esc or a click outside closes it and focus goes back to the button. */
+function Disclosure({ className, label, buttonClass, button, panelClass, children }: { className?: string; label?: string; buttonClass: string; button: ReactNode; panelClass: string; children: (close: () => void) => ReactNode }) {
   const [open, setOpen] = useState(false);
-  const ref = usePopover(open, () => setOpen(false));
+  const btn = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const close = (refocus = true) => {
+    setOpen(false);
+    if (refocus) btn.current?.focus();
+  };
+  const ref = usePopover(open, () => close(document.activeElement !== document.body && ref.current?.contains(document.activeElement) === true));
   return (
-    <div className="pop-anchor" ref={ref}>
-      <button type="button" className="ib" aria-label={label} aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((v) => !v)} data-count={labelledCount}>
-        <Icon name={icon} size={22} />
-        {dot ? <span className="bell-dot" aria-hidden="true" /> : null}
+    <div className={`pop-anchor${className ? ` ${className}` : ''}`} ref={ref}>
+      <button ref={btn} type="button" className={buttonClass} aria-label={label} aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((v) => !v)}>
+        {button}
       </button>
-      {open ? <div className="pop">{children(() => setOpen(false))}</div> : null}
+      {open ? (
+        <div id={id} className={panelClass}>
+          {children(() => close(false))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -78,14 +87,15 @@ function Popover({ label, icon, dot, children, labelledCount }: { label: string;
 export default function WorkspaceChrome(p: ChromeProps) {
   const t = useTranslations();
   const path = usePathname();
+  const L = p.labels;
   const [collapsed, setCollapsed] = useState(Boolean(p.initialCollapsed));
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [createOpen, setCreateOpen] = useState(false);
-  const [orgOpen, setOrgOpen] = useState(false);
+  const [modal, setModal] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
-  const createRef = usePopover(createOpen, () => setCreateOpen(false));
-  const orgRef = usePopover(orgOpen, () => setOrgOpen(false));
+  const sideRef = useRef<HTMLElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
 
+  // Close the phone drawer after navigating.
   const [seenPath, setSeenPath] = useState(path);
   if (seenPath !== path) {
     setSeenPath(path);
@@ -99,11 +109,57 @@ export default function WorkspaceChrome(p: ChromeProps) {
         e.preventDefault();
         searchRef.current?.focus();
       }
-      if (e.key === 'Escape') setMobileOpen(false);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
+
+  // Phone drawer: modal while open (focus moves in, Tab stays inside, Esc closes, the rest of the page is inert, focus returns to the trigger).
+  useEffect(() => {
+    if (!mobileOpen) return;
+    if (!window.matchMedia(PHONE).matches) {
+      setMobileOpen(false);
+      return;
+    }
+    setModal(true);
+    const trigger = (document.activeElement as HTMLElement | null) ?? menuBtnRef.current;
+    const node = sideRef.current;
+    node?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setMobileOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab' || !node) return;
+      const items = Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((x) => x.offsetParent !== null);
+      if (!items.length) return;
+      const a = items[0]!;
+      const z = items[items.length - 1]!;
+      if (e.shiftKey && document.activeElement === a) {
+        e.preventDefault();
+        z.focus();
+      } else if (!e.shiftKey && document.activeElement === z) {
+        e.preventDefault();
+        a.focus();
+      }
+    };
+    const mq = window.matchMedia(PHONE);
+    const onResize = () => {
+      if (!mq.matches) setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKey, true);
+    mq.addEventListener('change', onResize);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      mq.removeEventListener('change', onResize);
+      document.body.style.overflow = prev;
+      setModal(false);
+      (trigger && document.contains(trigger) ? trigger : menuBtnRef.current)?.focus?.();
+    };
+  }, [mobileOpen]);
 
   const toggle = () => {
     setCollapsed((c) => {
@@ -112,187 +168,262 @@ export default function WorkspaceChrome(p: ChromeProps) {
       return !c;
     });
   };
-  const isOn = (i: { match: string[]; exact?: boolean; href: string }) => (i.exact ? path === i.href : i.match.some((m) => path === m || path.startsWith(`${m}/`)));
+  const allItems = p.groups.flatMap((g) => g.items);
+  const onKey = currentKey(path, allItems);
+  const onTab = currentKey(path, p.tabs);
 
   // The onboarding wizard has its own focused header: no menu, no top bar.
   if (/^\/orgs\/[^/]+\/business\/onboarding(\/|$)/.test(path)) return <>{p.children}</>;
 
+  const orgSwitcher = (where: 'top' | 'drawer') =>
+    p.orgName ? (
+      <Disclosure
+        className={where === 'top' ? 'org-top' : 'org-drawer'}
+        buttonClass={where === 'top' ? 'org-btn org-btn-top' : 'org-btn-drawer'}
+        label={where === 'top' ? `${L.switchTitle}: ${p.orgName}, ${p.orgSub}` : undefined}
+        panelClass={where === 'top' ? 'org-menu org-menu-top' : 'org-menu org-menu-drawer'}
+        button={
+          <>
+            <span className="org-init" aria-hidden="true">
+              {p.orgInitials}
+            </span>
+            <span className="orgtxt">
+              <strong>{p.orgName}</strong>
+              <small>{p.orgSub}</small>
+            </span>
+            <Icon name="chevron" size={16} />
+          </>
+        }
+      >
+        {(close) => (
+          <>
+            <p className="pop-title">{L.switchTitle}</p>
+            <p className="pop-hint">{L.switchHint}</p>
+            <ul className="pop-list">
+              {p.orgs.map((o) => (
+                <li key={o.id}>
+                  <form action={switchOrgAction}>
+                    <input type="hidden" name="orgId" value={o.id} />
+                    <input type="hidden" name="locale" value={p.locale} />
+                    <input type="hidden" name="from" value={path} />
+                    <button type="submit" className="pi" aria-current={o.id === p.activeOrgId ? 'true' : undefined}>
+                      <span className="org-init" aria-hidden="true">
+                        {o.name.slice(0, 2).toUpperCase()}
+                      </span>
+                      <span className="pi-txt">
+                        <strong>{o.name}</strong>
+                        <span className="mut">{o.id === p.activeOrgId ? `${o.sub} · ${L.current}` : o.sub}</span>
+                      </span>
+                      {o.id === p.activeOrgId ? <Icon name="check" size={18} /> : null}
+                    </button>
+                  </form>
+                </li>
+              ))}
+            </ul>
+            <div className="pop-foot">
+              <Link href="/orgs/new" className="pi" onClick={close}>
+                <Icon name="plus" size={18} />
+                <span>{L.addOrg}</span>
+              </Link>
+              <Link href="/orgs" className="pi" onClick={close}>
+                <Icon name="grid" size={18} />
+                <span>{L.allOrgs}</span>
+              </Link>
+            </div>
+          </>
+        )}
+      </Disclosure>
+    ) : (
+      <Link href="/orgs/new" className={where === 'top' ? 'org-btn org-btn-top org-top' : 'org-btn-drawer org-drawer'}>
+        <span className="org-init" aria-hidden="true">
+          <Icon name="plus" size={18} />
+        </span>
+        <span className="orgtxt">
+          <strong>{t('orgs.create')}</strong>
+        </span>
+      </Link>
+    );
+
   return (
     <div className="ws-shell">
-      <header className="ws-top">
+      <a className="skip-link ws-skip" href="#ws-content">
+        {L.skip}
+      </a>
+      <header className="ws-top" inert={modal || undefined}>
         <div className="ws-top-inner">
-          <button type="button" className="ib ws-menu-btn" aria-label={t('ws.openMenu')} aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
+          <button ref={menuBtnRef} type="button" className="ib ws-menu-btn" aria-label={t('ws.openMenu')} aria-expanded={mobileOpen} aria-controls="ws-side" onClick={() => setMobileOpen(true)}>
             <Icon name="menu" size={22} />
           </button>
-          <button type="button" className="ib collapse-btn" aria-label={t('ws.collapse')} aria-pressed={collapsed} onClick={toggle}>
+          <button type="button" className="ib collapse-btn" aria-label={t('ws.collapse')} aria-pressed={collapsed} aria-controls="ws-side" onClick={toggle}>
             <Icon name="panel" size={22} />
           </button>
           <Logo locale={p.locale} small label={t('ws.homeLabel')} />
-          {p.searchAction ? (
-            <form role="search" className="ws-search" action={p.searchAction} method="get">
-              <Icon name="search" size={18} />
-              <label className="sr" htmlFor="ws-q">
-                {t('ws.search')}
-              </label>
-              <input id="ws-q" ref={searchRef} type="search" name="q" maxLength={80} placeholder={t('ws.searchPlaceholder')} />
-              <span className="kbd" aria-hidden="true">
-                /
-              </span>
-            </form>
-          ) : (
-            <span style={{ flex: 1 }} />
-          )}
-          <nav aria-label={t('ws.browse')} className="ws-links">
-            <Link className="btn btn-ghost btn-sm" href="/directory">
-              {t('ws.directory')}
-            </Link>
-            <Link className="btn btn-ghost btn-sm" href="/catalogue">
-              {t('p5common.nav.catalogue')}
-            </Link>
-          </nav>
+          <form role="search" className="ws-search" action={`/${p.locale}/search`} method="get">
+            <Icon name="search" size={18} />
+            <label className="sr" htmlFor="ws-q">
+              {t('ws.search')}
+            </label>
+            <input id="ws-q" ref={searchRef} type="search" name="q" maxLength={80} placeholder={L.searchPlaceholder} />
+            <span className="kbd" aria-hidden="true">
+              /
+            </span>
+          </form>
           <div className="ws-top-actions">
-            {p.orgName ? (
-              <div className="pop-anchor" ref={orgRef}>
-                <button type="button" className="org-btn org-btn-top" aria-expanded={orgOpen} aria-haspopup="true" onClick={() => setOrgOpen((v) => !v)}>
-                  <span className="org-init" aria-hidden="true">
-                    {p.orgInitials}
-                  </span>
-                  <span className="orgtxt" style={{ flex: 1, minWidth: 0 }}>
-                    <strong>{p.orgName}</strong>
-                    <small>{p.orgSub}</small>
-                  </span>
-                  {p.orgs.length > 1 ? <Icon name="chevron" size={16} /> : null}
-                </button>
-                {orgOpen ? (
-                  <div className="org-menu org-menu-top">
-                    {p.orgs.map((o) => (
-                      <form key={o.id} action={switchOrgAction}>
-                        <input type="hidden" name="orgId" value={o.id} />
-                        <input type="hidden" name="locale" value={p.locale} />
-                        <button type="submit" className="pi" aria-current={o.id === p.activeOrgId ? 'true' : undefined}>
-                          <span>
-                            <strong>{o.name}</strong>
-                            <span className="mut">{o.sub}</span>
-                          </span>
-                        </button>
-                      </form>
-                    ))}
-                    <Link href="/orgs/new" className="pi" onClick={() => setOrgOpen(false)} style={{ color: 'var(--brand)', fontWeight: 700 }}>
-                      <Icon name="plus" size={18} />
-                      <span>{t('orgs.create')}</span>
-                    </Link>
-                    <Link href="/orgs" className="pi" onClick={() => setOrgOpen(false)}>
-                      <Icon name="grid" size={18} />
-                      <span>{p.allWorkspacesLabel}</span>
-                    </Link>
-                  </div>
-                ) : null}
-              </div>
-            ) : (
-              <Link href="/orgs/new" className="org-btn org-btn-top">
-                <span className="org-init" aria-hidden="true">
-                  <Icon name="plus" size={18} />
-                </span>
-                <span className="orgtxt" style={{ flex: 1 }}>
-                  <strong>{t('orgs.create')}</strong>
-                </span>
-              </Link>
-            )}
+            {orgSwitcher('top')}
             {p.create.length > 0 ? (
-              <div className="pop-anchor" ref={createRef}>
-                <button type="button" className="btn btn-gold btn-sm" aria-expanded={createOpen} aria-haspopup="true" onClick={() => setCreateOpen((v) => !v)}>
-                  <Icon name="plus" size={18} stroke={2.2} />
-                  {t('ws.create')}
-                </button>
-                {createOpen ? (
-                  <div className="pop" style={{ width: 260 }}>
-                    {p.create.map((c) => (
-                      <Link key={c.key} href={c.href} className="pi" onClick={() => setCreateOpen(false)}>
-                        <span className={`tag t-${c.tone}`}>{c.tag}</span>
-                        <span>
-                          <strong>{c.title}</strong>
-                          <span className="mut">{c.sub}</span>
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
+              <Disclosure
+                buttonClass="btn btn-gold btn-sm ws-create"
+                panelClass="pop pop-create"
+                button={
+                  <>
+                    <Icon name="plus" size={18} stroke={2.2} />
+                    <span className="ws-create-lab">{L.create}</span>
+                  </>
+                }
+              >
+                {(close) => (
+                  <>
+                    <p className="pop-title">{L.createTitle}</p>
+                    <ul className="pop-list">
+                      {p.create.map((c) => (
+                        <li key={c.key}>
+                          <Link href={c.href} className="pi" onClick={close}>
+                            <span className="pi-ico" aria-hidden="true">
+                              <Icon name={c.icon} size={18} />
+                            </span>
+                            <span className="pi-txt">
+                              <strong>{c.title}</strong>
+                              <span className="mut">{c.sub}</span>
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </Disclosure>
             ) : null}
-            <Popover label={p.unread > 0 ? t('ws.notifBell', { n: p.unread }) : t('ws.notifBellNone')} icon="bell" dot={p.unread > 0}>
+            <Disclosure
+              buttonClass="ib bell-btn"
+              label={L.bell}
+              panelClass="pop pop-bell"
+              button={
+                <>
+                  <Icon name="bell" size={22} />
+                  {p.unread > 0 ? (
+                    <span className="bell-count" aria-hidden="true">
+                      {p.unread > 9 ? '9+' : p.unread}
+                    </span>
+                  ) : null}
+                </>
+              }
+            >
               {(close) => (
                 <>
                   <div className="pop-head">
                     <strong>{t('ws.notifications')}</strong>
-                    <span className="mut" style={{ fontSize: '0.8125rem' }}>
-                      {p.unread > 0 ? t('ws.notifCount', { n: p.unread }) : t('ws.notifNone')}
-                    </span>
+                    <span className="mut">{L.unread}</span>
                   </div>
-                  {p.bell.map((b) =>
-                    b.href ? (
-                      <Link key={b.id} href={b.href} className="pi" onClick={close}>
-                        <span className="av" style={{ width: 36, height: 36, background: 'var(--tag-coral-bg)', color: 'var(--tag-coral)' }}>
-                          !
-                        </span>
-                        <span>
-                          <strong>{b.label}</strong>
-                          <span className="mut">{b.sub}</span>
-                        </span>
-                      </Link>
-                    ) : (
-                      <div key={b.id} className="pi">
-                        <span>
-                          <strong>{b.label}</strong>
-                          <span className="mut">{b.sub}</span>
-                        </span>
-                      </div>
-                    ),
-                  )}
-                  <Link href="/notifications" className="pi" onClick={close} style={{ justifyContent: 'center', color: 'var(--brand)', fontWeight: 700 }}>
-                    {t('ws.seeAll')}
+                  <ul className="pop-list">
+                    {p.bell.map((b) => {
+                      const body = (
+                        <>
+                          <span className={`bell-dot-i${b.unread ? ' on' : ''}`} aria-hidden="true" />
+                          <span className="pi-txt">
+                            <strong>
+                              {b.unread ? <span className="sr">{L.newTag}: </span> : null}
+                              {b.label}
+                            </strong>
+                            <span className="mut">{b.sub}</span>
+                            <span className="pi-when">{b.when}</span>
+                          </span>
+                        </>
+                      );
+                      return (
+                        <li key={b.id}>
+                          {b.href ? (
+                            <Link href={b.href} className="pi" onClick={close}>
+                              {body}
+                            </Link>
+                          ) : (
+                            <div className="pi">{body}</div>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <Link href="/notifications" className="pi pop-all" onClick={close}>
+                    {L.seeAll}
                   </Link>
                 </>
               )}
-            </Popover>
-            <AccountMenu initials={p.initials} name={p.userName} language={<Suspense fallback={null}><LocaleSwitcher /></Suspense>} />
+            </Disclosure>
+            <AccountMenu initials={p.initials} name={p.userName} email={p.userEmail} variant="workspace" language={<Suspense fallback={null}><LocaleSwitcher /></Suspense>} />
           </div>
         </div>
       </header>
 
       <div className="ws-body">
-        {mobileOpen ? <button type="button" className="scrim" aria-label={t('ws.close')} tabIndex={-1} onClick={() => setMobileOpen(false)} /> : null}
-        <aside className={`ws-side${collapsed ? ' mini' : ''}${mobileOpen ? ' open' : ''}`} aria-label={t('ws.workspace')}>
-          <nav aria-label={t('ws.workspace')} style={{ display: 'contents' }}>
+        {mobileOpen ? <button type="button" className="scrim" aria-label={L.closeMenu} tabIndex={-1} onClick={() => setMobileOpen(false)} /> : null}
+        <aside
+          id="ws-side"
+          ref={sideRef}
+          className={`ws-side${collapsed ? ' mini' : ''}${mobileOpen ? ' open' : ''}`}
+          role={modal ? 'dialog' : undefined}
+          aria-modal={modal || undefined}
+          aria-label={modal ? t('ws.workspace') : undefined}
+        >
+          <div className="ws-drawer-head">
+            <Logo locale={p.locale} small label={t('ws.homeLabel')} />
+            <button type="button" className="ib" aria-label={L.closeMenu} data-autofocus onClick={() => setMobileOpen(false)}>
+              <Icon name="x" size={22} />
+            </button>
+          </div>
+          <div className="ws-drawer-org">{orgSwitcher('drawer')}</div>
+          <nav aria-label={t('ws.workspace')} className="ws-nav">
             {p.groups.map((g) => (
-              <div key={g.key} style={{ display: 'contents' }}>
-                {g.label ? <p className="sg">{g.label}</p> : null}
-                {g.items.map((i) => (
-                  <Link key={i.key} href={i.href} className="sl" aria-current={isOn(i) ? 'page' : undefined} title={collapsed ? i.label : undefined} aria-label={collapsed ? i.label : undefined}>
-                    <Icon name={i.icon} size={20} />
-                    <span className="lab">{i.label}</span>
-                    {i.count ? <span className={`cnt${i.countTone === 'green' ? ' cnt-green' : ''}`}>{i.count}</span> : null}
-                  </Link>
-                ))}
+              <div key={g.key} className="sgrp">
+                <p className="sg" id={`sg-${g.key}`}>
+                  {g.label}
+                </p>
+                <ul aria-labelledby={`sg-${g.key}`}>
+                  {g.items.map((i) => (
+                    <li key={i.key}>
+                      <Link
+                        href={i.href}
+                        className="sl"
+                        aria-current={onKey === i.key ? 'page' : undefined}
+                        title={collapsed ? i.label : undefined}
+                        aria-label={collapsed ? (i.count ? `${i.label} (${i.count})` : i.label) : undefined}
+                      >
+                        <Icon name={i.icon} size={20} />
+                        <span className="lab">{i.label}</span>
+                        {i.count ? <span className="cnt">{i.count > 99 ? '99+' : i.count}</span> : null}
+                        {i.count && collapsed ? <span className="cnt-dot" aria-hidden="true" /> : null}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </nav>
         </aside>
 
-        <div className="ws-main" id="ws-content">
+        <div className="ws-main" id="ws-content" tabIndex={-1} inert={modal || undefined}>
           {p.children}
         </div>
       </div>
 
-      <nav className="tabbar" aria-label={t('ws.tabs')}>
+      <nav className="tabbar" aria-label={t('ws.tabs')} inert={modal || undefined}>
         {p.tabs.map((i) => (
-          <Link key={i.key} href={i.href} aria-current={path === i.href || (i.href.length > 12 && path.startsWith(`${i.href}/`)) ? 'page' : undefined}>
+          <Link key={i.key} href={i.href} aria-current={onTab === i.key ? 'page' : undefined}>
             <Icon name={i.icon} size={20} />
-            {i.label}
+            <span>{i.label}</span>
           </Link>
         ))}
-        <button type="button" onClick={() => setMobileOpen(true)}>
+        <button type="button" aria-expanded={mobileOpen} aria-controls="ws-side" onClick={() => setMobileOpen(true)}>
           <Icon name="menu" size={20} />
-          {t('ws.tabMore')}
+          <span>{t('ws.tabMore')}</span>
         </button>
       </nav>
     </div>

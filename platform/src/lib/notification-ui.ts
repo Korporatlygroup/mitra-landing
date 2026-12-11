@@ -40,6 +40,10 @@ export const KNOWN_KINDS = new Set([
   'order_disputed',
   'news_reminder',
   'news_match',
+  'enquiry_message',
+  'referral_proposed',
+  'referral_consented',
+  'referral_accepted',
 ]);
 
 export const GOV_CATEGORIES = new Set(['new_match', 'opens', 'deadline', 'rule_change', 'unavailable', 'reminder', 'recheck']);
@@ -59,6 +63,14 @@ export function notificationTarget(n: NotificationRow): string | null {
   if (n.entity_type === 'quotation' && n.entity_id) return `/enquiries/quotation/${n.entity_id}`;
   if (n.entity_type === 'enquiry' && n.entity_id) return `/enquiries/${n.entity_id}`;
   if (n.entity_type === 'sourcing_rfq' && n.entity_id && n.org_id) return `/sourcing/${n.entity_id}?partner=${n.org_id}`;
+  if (n.entity_type === 'sourcing_request' && n.entity_id) {
+    // Product requests from the catalogue: the partner answers in its own workspace, the buyer follows up in Catalogue requests.
+    const toPartner = ['sourcing.received', 'sourcing.reply', 'sourcing.withdrawn'].includes(n.kind);
+    if (toPartner) return n.org_id ? `/orgs/${n.org_id}/partner/requests/${n.entity_id}` : null;
+    return `/catalogue/requests/${n.entity_id}`;
+  }
+  // A referral is handled inside the conversations list (there is no page per referral).
+  if (n.entity_type === 'referral') return '/enquiries';
   return null;
 }
 
@@ -68,4 +80,28 @@ export function notificationLabelKey(kind: string): string {
   const govCat = kind.startsWith('gov.') ? kind.slice(4) : null;
   if (govCat && GOV_CATEGORIES.has(govCat)) return `gov.notif.${govCat}`;
   return `notifications.kinds.${KNOWN_KINDS.has(key) ? key : 'other'}`;
+}
+
+export type NotificationTone = 'quote' | 'message' | 'request' | 'order' | 'opportunity' | 'review' | 'team' | 'sourcing' | 'other';
+
+/** Broad kind of a notification, for its icon and colour on the notifications page. */
+export function notificationTone(kind: string): NotificationTone {
+  const k = kind.replace(/\./g, '_');
+  if (k.startsWith('quote_')) return 'quote';
+  if (k.startsWith('enquiry_') || k.startsWith('referral_')) return 'message';
+  if (k.startsWith('request_')) return 'request';
+  if (k.startsWith('order_')) return 'order';
+  if (k.startsWith('gov_') || k.startsWith('news_')) return 'opportunity';
+  if (k.startsWith('verification_') || k.startsWith('listing_') || k.startsWith('duplicate_')) return 'review';
+  if (k.startsWith('join_')) return 'team';
+  if (k.startsWith('sourcing_')) return 'sourcing';
+  return 'other';
+}
+
+/** Message key for "what to do next" (uiNav.notif.do.*); every known kind has its own, anything else gets the generic one. */
+export function notificationActionKey(kind: string): string {
+  const key = kind.replace(/\./g, '_');
+  const govCat = kind.startsWith('gov.') ? kind.slice(4) : null;
+  if (govCat && GOV_CATEGORIES.has(govCat)) return `uiNav.notif.do.gov_${govCat}`;
+  return `uiNav.notif.do.${KNOWN_KINDS.has(key) ? key : 'other'}`;
 }
