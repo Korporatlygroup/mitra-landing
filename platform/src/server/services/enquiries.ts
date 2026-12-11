@@ -57,7 +57,21 @@ export async function getEnquiryWorkspace(db: Db, enquiryId: string, before?: st
   };
 }
 
-export const postMessage = (db: Db, enquiryId: string, body: string, key: string) =>
+const VERSION_COLUMNS = 'id,quotation_id,version_number,currency,scope_text,exclusions,tax_treatment,delivery_timing,terms_text,valid_until,subtotal,delivery_fee,tax_amount,total,sent_at,booking_date,completion_by,deposit_terms,cancellation_option,cancellation_text';
+
+/** One quotation with every sent version and its lines. Row-level security returns nothing to anyone outside the conversation. */
+export async function getQuotationView(db: Db, quotationId: string) {
+  const { data: q } = await db.from('quotations').select('id,enquiry_id,seller_org_id,buyer_org_id,status,current_version_id,accepted_version_id,version').eq('id', quotationId).maybeSingle();
+  if (!q) return null;
+  const { data: versions } = await db.from('quotation_versions').select(VERSION_COLUMNS).eq('quotation_id', quotationId).order('version_number', { ascending: false });
+  const ids = ((versions ?? []) as QuoteVersionRow[]).map((v) => v.id);
+  const { data: items } = ids.length
+    ? await db.from('quotation_line_items').select('id,quote_version_id,description,quantity,unit,unit_price,line_total,sort_order').in('quote_version_id', ids).order('sort_order')
+    : { data: [] };
+  return { quote: q as QuoteRow, versions: (versions ?? []) as QuoteVersionRow[], items: (items ?? []) as QuoteItemRow[] };
+}
+
+export const postMessage =(db: Db, enquiryId: string, body: string, key: string) =>
   rpc<string>(db, 'post_enquiry_message', { p_enquiry: enquiryId, p_body: body, p_key: key });
 export const saveQuoteDraft = (db: Db, enquiryId: string, draft: Record<string, unknown>, expectedVersion: number) =>
   rpc<string>(db, 'save_quote_draft', { p_enquiry: enquiryId, p_draft: draft, p_expected_version: expectedVersion });

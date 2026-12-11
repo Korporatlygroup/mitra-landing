@@ -2,10 +2,13 @@ import { randomUUID } from 'node:crypto';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
 import BookingTerms from '@/components/deals/BookingTerms';
+import QuotePreviewCard from '@/components/deals/QuotePreviewCard';
+import Icon from '@/components/ui/Icon';
 import QuoteDialog from '@/components/deals/QuoteDialog';
 import QuoteSums from '@/components/deals/QuoteSums';
 import UnsavedGuard from '@/components/deals/UnsavedGuard';
 import { Link } from '@/i18n/navigation';
+import { versionState } from '@/lib/deal-view';
 import { decodeIssueNote } from '@/lib/issue-note';
 import { formatAmount } from '@/lib/money';
 import { draftFromVersion } from '@/lib/quote-draft';
@@ -13,9 +16,9 @@ import { formatMyt } from '@/lib/time';
 import { CANCELLATION_OPTIONS, listDealEvents } from '@/server/services/deals';
 import { getEnquiryWorkspace, type QuoteVersionRow } from '@/server/services/enquiries';
 import { calculateQuote } from '@/server/services/quote-calculation';
-import { canDraftQuote, effectiveStatus, type QuoteStatus } from '@/server/services/quote-state';
+import { canDraftQuote, type QuoteStatus } from '@/server/services/quote-state';
 import type { Db } from '@/server/services/result';
-import { messageAction, saveQuoteAction, sendQuoteAction, respondQuoteAction, withdrawQuoteAction } from './actions';
+import { messageAction, saveQuoteAction, sendQuoteAction } from './actions';
 
 const field = (value: unknown) => (typeof value === 'string' ? value : '');
 
@@ -28,12 +31,13 @@ type Item =
  * The conversation: messages, quotation cards and real transaction events in time order, then the composer. Every card and event
  * comes from a stored record (messages, quotation versions, deal_events); nothing is invented for display.
  */
-export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sellerName, before }: {
-  db: Db; enquiryId: string; side: 'buyer' | 'seller'; buyerOrgId: string; sellerName: string; before?: string | null;
+export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sellerName, buyerName, before, editOpen = false }: {
+  db: Db; enquiryId: string; side: 'buyer' | 'seller'; buyerOrgId: string; sellerName: string; buyerName: string; before?: string | null; editOpen?: boolean;
 }) {
   const t = await getTranslations('p4');
   const d = await getTranslations('deals');
   const tc = await getTranslations('enq');
+  const u = await getTranslations('uiDeal');
   const locale = await getLocale();
   const fmt = await getFormatter({ locale });
   const noteText = (n: string) => { const x = decodeIssueNote(n); return x.reason ? `${d(`ir_${x.reason}`)}: ${x.details}` : n; };
@@ -68,63 +72,10 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
     }),
   ].sort((a, b) => a.at.localeCompare(b.at));
 
-  const statusOf = (v: QuoteVersionRow): { key: string; actionable: boolean } => {
-    if (v.id !== w.quote?.current_version_id) return { key: 'outdated', actionable: false };
-    const key = effectiveStatus(w.quote.status, v.valid_until, now);
-    return { key, actionable: key === 'sent' };
-  };
-
   const quoteCard = (v: QuoteVersionRow, id: string) => {
-    const st = statusOf(v);
-    const lines = w.items.filter((i) => i.quote_version_id === v.id);
-    return (
-      <article key={id} className="qcard" aria-label={`${d('quoteCard')} ${v.version_number}`} data-quote-status={st.key}>
-        <header className="qcard-head">
-          <strong>{d('quoteCard')} · {d('quoteVersion', { n: v.version_number })}</strong>
-          <span className={`chip-x ${st.key === 'accepted' ? 'green' : st.key === 'sent' ? 'gold' : ''}`}>{st.key === 'outdated' ? d('qs_withdrawn') : d(`qs_${st.key}`)}</span>
-        </header>
-        <p className="mut qcard-sub">{d('quoteBy', { name: sellerName })} · {d('validUntil', { date: fmt.dateTime(new Date(v.valid_until), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }) })}</p>
-        <p style={{ margin: '0 0 8px' }}>{v.scope_text}</p>
-        <ul className="qcard-lines">{lines.map((i) => <li key={i.id}><span>{i.description} · {i.quantity} {i.unit} × {formatAmount(i.unit_price)}</span><span>{v.currency} {formatAmount(i.line_total)}</span></li>)}</ul>
-        <QuoteSums currency={v.currency} subtotal={v.subtotal} deliveryFee={v.delivery_fee} taxAmount={v.tax_amount} taxTreatment={v.tax_treatment} />
-        <p className="qcard-total"><span>{d('quoteTotal')}</span><strong>{v.currency} {formatAmount(v.total)}</strong></p>
-        <p className="mut" style={{ margin: 0 }}>{d('quoteDelivery')}: {v.delivery_timing}</p>
-        <BookingTerms terms={v} headingLevel={4} />
-        {v.terms_text ? <p className="mut" style={{ margin: '4px 0 0' }}>{d('quoteTerms')}: {v.terms_text}</p> : null}
-        {v.exclusions ? <p className="mut" style={{ margin: '4px 0 0' }}>{d('quoteExclusions')}: {v.exclusions}</p> : null}
-        {st.key === 'outdated' ? <p className="mut" style={{ margin: '6px 0 0' }}>{d('quoteOutdated')}</p> : null}
-        {st.key === 'expired' ? <p className="mut" style={{ margin: '6px 0 0' }}>{d('quoteExpired')}</p> : null}
-        {side === 'buyer' && st.actionable && w.quote ? (
-          <div className="qcard-actions">
-            <p className="mut" style={{ margin: 0 }}>{d('acceptNote')}</p>
-            {(['accept', 'decline'] as const).map((decision) => (
-              <ActionForm key={decision} action={respondQuoteAction} submitLabel={d(decision)} variant={decision === 'decline' ? 'secondary' : 'primary'}>
-                <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="quotationId" value={w.quote!.id} />
-                <input type="hidden" name="versionId" value={v.id} /><input type="hidden" name="expectedVersion" value={w.quote!.version} />
-                <input type="hidden" name="decision" value={decision} />
-              </ActionForm>
-            ))}
-            <details>
-              <summary className="btn btn-secondary">{d('requestChanges')}</summary>
-              <ActionForm action={respondQuoteAction} submitLabel={d('requestChanges')} variant="secondary" restore>
-                <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="quotationId" value={w.quote.id} />
-                <input type="hidden" name="versionId" value={v.id} /><input type="hidden" name="expectedVersion" value={w.quote.version} />
-                <input type="hidden" name="decision" value="request_revision" />
-                <label htmlFor="revision-reason">{d('changeReason')}</label>
-                <textarea id="revision-reason" name="reason" minLength={3} maxLength={1000} required />
-              </ActionForm>
-            </details>
-          </div>
-        ) : null}
-        {side === 'seller' && st.key === 'sent' && w.quote ? (
-          <div className="qcard-actions">
-            <ActionForm action={withdrawQuoteAction} submitLabel={d('withdraw')} variant="secondary">
-              <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="quotationId" value={w.quote.id} /><input type="hidden" name="expectedVersion" value={w.quote.version} />
-            </ActionForm>
-          </div>
-        ) : null}
-      </article>
-    );
+    if (!w.quote) return null;
+    const st = versionState(w.quote, v, w.versions, now);
+    return <QuotePreviewCard key={id} quotationId={w.quote.id} version={v} state={st} sellerName={sellerName} />;
   };
 
   const canEditQuote = side === 'seller' && (!w.quote || canDraftQuote(w.quote.status as QuoteStatus, current?.valid_until ?? null, now));
@@ -206,16 +157,23 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
           if (it.kind === 'msg') {
             const mine = it.fromBuyer === (side === 'buyer');
             return <div key={it.id} className={mine ? 'bub me' : 'bub them'}>
+              <span className="bub-who">{it.fromBuyer ? buyerName : sellerName} <span className="bub-role">· {it.fromBuyer ? tc('buyer') : tc('seller')}</span></span>
               {it.body}
-              <time className="bub-meta" dateTime={it.at}>{it.fromBuyer ? tc('buyer') : tc('seller')} · {formatMyt(it.at, locale)}</time>
+              <time className="bub-meta" dateTime={it.at}>{formatMyt(it.at, locale)}</time>
             </div>;
           }
           if (it.kind === 'quote') return quoteCard(it.version, it.id);
-          return <p key={it.id} className="deal-event" data-event={it.event}>
-            <span>{d(`ev_${it.event.replace('.', '_')}`)}{it.note ? ` · ${noteText(it.note)}` : ''}</span>
-            <time dateTime={it.at}>{formatMyt(it.at, locale)}</time>
-            {it.event === 'order.created' && it.orderId ? <Link href={`/orders/${it.orderId}`} className="btn btn-secondary btn-sm">{d('viewOrder')}</Link> : null}
-          </p>;
+          const isOrder = it.event.startsWith('order.');
+          return <div key={it.id} className={`deal-event dev-card${isOrder ? ' is-order' : ''}`} data-event={it.event}>
+            <span className="dev-icon" aria-hidden="true"><Icon name={isOrder ? 'check' : 'file'} size={18} /></span>
+            <span className="dev-main">
+              <span className="dev-kind">{isOrder ? u('orderEvent') : u('quoteEvent')}</span>
+              <strong>{d(`ev_${it.event.replace('.', '_')}`)}</strong>
+              {it.note ? <span className="dev-note">{noteText(it.note)}</span> : null}
+              <time dateTime={it.at} className="mut">{formatMyt(it.at, locale)}</time>
+            </span>
+            {it.orderId && (it.event === 'order.created' || isOrder) ? <Link href={`/orders/${it.orderId}`} className="btn btn-secondary btn-sm">{d('viewOrder')}</Link> : null}
+          </div>;
         })}
       </div>
       <div className="msg-composer">
@@ -225,7 +183,7 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
         </ActionForm>
         {canEditQuote ? (
           <p style={{ margin: '8px 0 0' }}>
-            <QuoteDialog buttonLabel={initial ? d('editQuote') : d('createQuote')} title={d('quoteEditorTitle')} hint={d('quoteEditorHint')} closeLabel={d('close')}>{editor}</QuoteDialog>
+            <QuoteDialog defaultOpen={editOpen} buttonLabel={initial ? d('editQuote') : d('createQuote')} title={d('quoteEditorTitle')} hint={d('quoteEditorHint')} closeLabel={d('close')}>{editor}</QuoteDialog>
           </p>
         ) : null}
       </div>

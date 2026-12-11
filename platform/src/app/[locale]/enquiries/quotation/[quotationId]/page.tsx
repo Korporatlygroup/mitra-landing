@@ -1,13 +1,178 @@
-import { notFound, redirect } from 'next/navigation';
+import { getFormatter, getTranslations } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import ActionForm from '@/components/ActionForm';
+import BookingTerms from '@/components/deals/BookingTerms';
+import { KeyValues, LineItemsTable, MoneySummary } from '@/components/deals/DealParts';
+import { versionLabel, versionTone } from '@/components/deals/QuotePreviewCard';
+import Icon from '@/components/ui/Icon';
+import { Link } from '@/i18n/navigation';
+import { mytDay, quoteActions, quoteRef, versionState } from '@/lib/deal-view';
+import { pageTitle } from '@/lib/metadata';
 import { uuidSchema } from '@/lib/schemas';
+import { getOrderForEnquiry } from '@/server/services/deals';
+import { getEnquiryParties } from '@/server/services/directory';
+import { getQuotationView } from '@/server/services/enquiries';
+import { canDraftQuote, type QuoteStatus } from '@/server/services/quote-state';
 import { requireSession } from '@/server/session';
+import { respondQuoteAction, withdrawQuoteAction } from '../../[id]/actions';
 
-/** Quotation notifications (in the app and by e-mail) name the quotation; this opens its conversation. Row-level security hides others. */
-export default async function QuotationLinkPage({ params }: { params: Promise<{ locale: string; quotationId: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageTitle((await params).locale, 'deals.quoteCard');
+}
+
+/**
+ * The full quotation: one sent version (the current one unless `?v=` names another), every figure and condition as stored, and only the
+ * actions the database allows for this side and this version. Notifications about a quotation open this page. Row-level security hides it from others.
+ */
+export default async function QuotationPage({ params, searchParams }: { params: Promise<{ locale: string; quotationId: string }>; searchParams: Promise<{ v?: string }> }) {
   const { locale, quotationId } = await params;
+  const { v: wanted } = await searchParams;
   if (!uuidSchema.safeParse(quotationId).success) notFound();
   const session = await requireSession({ locale, requireOrg: true, path: `/enquiries/quotation/${quotationId}` });
-  const { data } = await session.supabase.from('quotations').select('enquiry_id').eq('id', quotationId).maybeSingle();
-  if (!data) notFound();
-  redirect(`/${locale}/enquiries/${data.enquiry_id}`);
+  const view = await getQuotationView(session.supabase, quotationId);
+  if (!view) notFound();
+  const { quote, versions, items } = view;
+  const [parties, order] = await Promise.all([getEnquiryParties(session.supabase, quote.enquiry_id), getOrderForEnquiry(session.supabase, quote.enquiry_id)]);
+  if (!parties.ok) notFound();
+  const d = await getTranslations({ locale, namespace: 'deals' });
+  const u = await getTranslations({ locale, namespace: 'uiDeal' });
+  const fmt = await getFormatter({ locale });
+  const side = parties.data.you_are;
+  const conv = `/enquiries/${quote.enquiry_id}`;
+  const v = versions.find((x) => x.id === wanted) ?? versions.find((x) => x.id === quote.current_version_id) ?? versions[0];
+  const ref = quoteRef(quote.id);
+
+  if (!v) {
+    // A draft that was never sent: only the seller can see the quotation row, and there is nothing to show yet.
+    return (
+      <div className="wide qview">
+        <p><Link href={conv} className="btn btn-secondary btn-sm"><Icon name="back" size={16} /> {u('backToConversation')}</Link></p>
+        <h1>{u('docTitle', { ref })}</h1>
+        <p className="mut">{u('noQuotation')}</p>
+      </div>
+    );
+  }
+
+  const now = new Date();
+  const state = versionState(quote, v, versions, now);
+  const label = await versionLabel(state);
+  const current = versions.find((x) => x.id === quote.current_version_id);
+  const canDraft = canDraftQuote(quote.status as QuoteStatus, current?.valid_until ?? null, now);
+  const actions = quoteActions(side, state, canDraft);
+  const lines = items.filter((i) => i.quote_version_id === v.id);
+  const day = (x: string) => fmt.dateTime(mytDay(x), { dateStyle: 'long', timeZone: 'Asia/Kuala_Lumpur' });
+  const when = (x: string) => `${fmt.dateTime(new Date(x), { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' })} MYT`;
+  const versionLinks = await Promise.all(versions.map(async (x) => ({ x, text: await versionLabel(versionState(quote, x, versions, now)) })));
+  const hidden = (
+    <>
+      <input type="hidden" name="enquiryId" value={quote.enquiry_id} /><input type="hidden" name="quotationId" value={quote.id} />
+      <input type="hidden" name="versionId" value={v.id} /><input type="hidden" name="expectedVersion" value={quote.version} />
+    </>
+  );
+
+  return (
+    <div className="wide qview">
+      <p className="qview-back"><Link href={conv} className="btn btn-secondary btn-sm"><Icon name="back" size={16} /> {u('backToConversation')}</Link></p>
+      <header className="dhead">
+        <span className="dhead-icon" aria-hidden="true"><Icon name="file" size={24} /></span>
+        <div className="dhead-main">
+          <h1>{u('docTitle', { ref })}</h1>
+          <p className="mut">{u('version', { n: v.version_number })} · {side === 'buyer' ? u('youBuyer') : u('youSeller')}</p>
+        </div>
+        <span className={`chip-x ${versionTone(state)}`}>{label}</span>
+      </header>
+
+      {!state.current ? (
+        <p className="banner qview-note" role="note">
+          {state.supersededBy ? u('replacedNote', { n: state.supersededBy }) : u('notCurrent')}{' '}
+          {current ? <Link href={`/enquiries/quotation/${quote.id}?v=${current.id}`}>{u('seeCurrent')}</Link> : null}
+        </p>
+      ) : null}
+      {state.accepted ? <p className="message message-ok qview-note" role="note">{u('acceptedNote')}</p> : null}
+
+      <div className="qview-grid">
+        <article className="card qdoc" data-quote-status={state.key === 'superseded' ? 'outdated' : state.key} aria-labelledby="qdoc-h">
+          <h2 id="qdoc-h" className="sr">{u('docTitle', { ref })}</h2>
+          <KeyValues rows={[
+            [u('roleSeller'), parties.data.seller_name],
+            [u('roleBuyer'), parties.data.buyer_name ?? '-'],
+            [u('reference'), `${ref} · ${u('version', { n: v.version_number })}`],
+            [u('issued'), when(v.sent_at)],
+            [u('validUntil'), fmt.dateTime(new Date(v.valid_until), { dateStyle: 'long', timeZone: 'Asia/Kuala_Lumpur' })],
+            [u('serviceDate'), v.booking_date ? day(v.booking_date) : null],
+          ]} />
+          <section className="qdoc-sec">
+            <h3>{u('description')}</h3>
+            <p className="qdoc-text">{v.scope_text}</p>
+          </section>
+          <section className="qdoc-sec">
+            <h3>{u('items')}</h3>
+            <LineItemsTable lines={lines} currency={v.currency} caption={u('items')} />
+            <MoneySummary currency={v.currency} subtotal={v.subtotal} deliveryFee={v.delivery_fee} taxAmount={v.tax_amount} taxTreatment={v.tax_treatment} total={v.total} totalLabel={u('total')} />
+          </section>
+          <section className="qdoc-sec">
+            <h3>{u('delivery')}</h3>
+            <p className="qdoc-text">{v.delivery_timing}</p>
+            <BookingTerms terms={v} headingLevel={3} title={u('conditions')} />
+            {v.terms_text ? <><h3>{u('otherTerms')}</h3><p className="qdoc-text">{v.terms_text}</p></> : null}
+            {v.exclusions ? <><h3>{u('notIncluded')}</h3><p className="qdoc-text">{v.exclusions}</p></> : null}
+          </section>
+        </article>
+
+        <aside className="qview-side">
+          <section className="card qact" aria-labelledby="qact-h">
+            <h2 id="qact-h">{side === 'buyer' ? u('yourAnswer') : u('yourActions')}</h2>
+            {side === 'buyer' ? <p className="qact-note"><Icon name="info" size={18} /> <span>{u('notPayment')}</span></p> : null}
+            {actions.length === 0 && !(state.accepted && order) ? <p className="mut">{u('noActions')}</p> : null}
+            <div className="qcard-actions">
+              {actions.includes('accept') ? (
+                <ActionForm action={respondQuoteAction} submitLabel={d('accept')}>{hidden}<input type="hidden" name="decision" value="accept" /></ActionForm>
+              ) : null}
+              {actions.includes('request_revision') ? (
+                <details>
+                  <summary className="btn btn-secondary">{d('requestChanges')}</summary>
+                  <ActionForm action={respondQuoteAction} submitLabel={d('requestChanges')} variant="secondary" restore>
+                    {hidden}<input type="hidden" name="decision" value="request_revision" />
+                    <label htmlFor="revision-reason">{d('changeReason')}</label>
+                    <textarea id="revision-reason" name="reason" minLength={3} maxLength={1000} required />
+                  </ActionForm>
+                </details>
+              ) : null}
+              {actions.includes('decline') ? (
+                <ActionForm action={respondQuoteAction} submitLabel={d('decline')} variant="secondary">{hidden}<input type="hidden" name="decision" value="decline" /></ActionForm>
+              ) : null}
+              {actions.includes('withdraw') ? (
+                <ActionForm action={withdrawQuoteAction} submitLabel={d('withdraw')} variant="secondary">
+                  <input type="hidden" name="enquiryId" value={quote.enquiry_id} /><input type="hidden" name="quotationId" value={quote.id} /><input type="hidden" name="expectedVersion" value={quote.version} />
+                </ActionForm>
+              ) : null}
+              {actions.includes('revise') ? (
+                <>
+                  <Link href={`${conv}?edit=1`} className="btn btn-primary">{u('revise')}</Link>
+                  <p className="mut">{u('reviseHint')}</p>
+                </>
+              ) : null}
+              {state.accepted && order ? <Link href={`/orders/${order.id}`} className="btn btn-primary">{u('viewAgreement')} · {order.reference}</Link> : null}
+            </div>
+          </section>
+          {versions.length > 1 ? (
+            <nav className="card qvers" aria-labelledby="qvers-h">
+              <h2 id="qvers-h">{u('versions')}</h2>
+              <ol>
+                {versionLinks.map(({ x, text }) => (
+                  <li key={x.id}>
+                    <Link href={`/enquiries/quotation/${quote.id}?v=${x.id}`} aria-current={x.id === v.id ? 'page' : undefined}>
+                      <span>{u('version', { n: x.version_number })}</span>
+                      <span className="mut">{text}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
+          <p><Link href={conv} className="btn btn-secondary">{u('openConversation')}</Link></p>
+        </aside>
+      </div>
+    </div>
+  );
 }
