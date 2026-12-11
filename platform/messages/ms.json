@@ -404,6 +404,185 @@
       "none": "Belum ada berita diterbitkan."
     }
   },
+  "uiBiz": {
+    "home": {
+      "viewPublic": "View public profile",
+      "setupIntro": "Six short steps, in this order. You can stop at any time; what you save is kept.",
+      "setupProgress": "Setup progress",
+      "setupOf": "{done} of {total} done",
+      "step": {
+        "business": {
+          "title": "Complete your business setup",
+          "text": "Name, type of business, registration and where you are based. Your address stays private.",
+          "action": "Continue setup"
+        },
+        "listing": {
+          "title": "Create your public listing",
+          "text": "A headline, a short description and how customers can reach you. INOK reviews it before it is public.",
+          "action": "Write your listing"
+        },
+        "offers": {
+          "title": "Add products or services",
+          "text": "List what you sell, with a price or \"Ask for quote\".",
+          "action": "Add a product or service"
+        },
+        "customers": {
+          "title": "Find customers",
+          "text": "See requests from buyers that match what you do and reply to the ones you can serve.",
+          "action": "See customer requests"
+        },
+        "assistance": {
+          "title": "Explore government assistance",
+          "text": "Answer a few questions to see grants, loans and training that may fit your business.",
+          "action": "Answer the questions"
+        },
+        "opportunities": {
+          "title": "Discover opportunities",
+          "text": "Browse assistance programmes with their official sources, deadlines and conditions.",
+          "action": "Browse programmes"
+        }
+      },
+      "numbersLabel": "Your numbers",
+      "statEnquiries": "Enquiries waiting for your reply",
+      "statConversations": "Active conversations",
+      "statQuotes": "Quotations waiting for the buyer",
+      "statDeals": "Active agreements",
+      "statRequests": "New customer requests",
+      "statReply": "Typical reply time (from {n} replies)",
+      "enquiriesTitle": "Enquiries and conversations",
+      "enquiriesNone": "No open conversations right now.",
+      "quotesTitle": "Pending quotations",
+      "quotesNone": "No quotations are waiting for an answer.",
+      "dealsTitle": "Your agreements",
+      "dealsNone": "No active agreements.",
+      "nextTitle": "Next actions",
+      "nextNone": "Nothing needs your attention right now.",
+      "oppTitle": "Relevant opportunities",
+      "oppNone": "No programme is a potential match for your answers right now.",
+      "oppAnswer": "Answer the assistance questions to see programmes that may fit your business.",
+      "shortcutsTitle": "Your business",
+      "shortEdit": "Edit business profile",
+      "untitled": "Conversation",
+      "untitledRequest": "Customer request",
+      "taskInfo": "INOK asked for more information about your business",
+      "taskReply": "{n, plural, one {Reply to # enquiry} other {Reply to # enquiries}}",
+      "taskRevise": "{n, plural, one {# buyer asked for a changed quotation} other {# buyers asked for changed quotations}}",
+      "taskRequests": "{n, plural, one {Look at # new customer request} other {Look at # new customer requests}}",
+      "taskFollowUps": "{n, plural, one {# follow-up is due} other {# follow-ups are due}}",
+      "taskStart": "Start work on an agreed order",
+      "taskVerify": "Send your business details for review",
+      "taskAssist": "Answer the assistance questions",
+      "enqStatus": {
+        "open": "Open",
+        "awaiting_seller": "Your reply needed",
+        "awaiting_buyer": "Waiting for buyer",
+        "closed": "Closed",
+        "blocked": "Blocked"
+      },
+      "quoteStatus": {
+        "sent": "Sent, waiting for buyer",
+        "revision_requested": "Buyer asked for changes"
+      },
+      "orderStatus": {
+        "agreed": "Agreed",
+        "in_progress": "In progress",
+        "buyer_confirmation_pending": "Waiting for buyer to confirm",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "disputed": "Disputed"
+      }
+    },
+    "link": {
+      "whatsapp": "WhatsApp",
+      "website": "Website",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube",
+      "google_maps": "Google Maps"
+    },
+    "details": {
+      "edit": "Edit business details",
+      "summary": "Summary",
+      "summaryNone": "No description yet. Write one in your business profile so customers know what you do.",
+      "listingLive": "Public profile live",
+      "listingNotLive": "Public profile not live",
+      "notAdded": "Not added",
+      "hidden": "Not shown",
+      "yes": "Yes",
+      "no": "No",
+      "notVerified": "Nothing verified yet",
+      "productsCount": "{live} live of {total}",
+      "minOrder": "Minimum order {n} {unit}",
+      "leadTime": "Ready in {n} days",
+      "sectionsLabel": "Sections of your business details",
+      "fromAssistance": "Incorporation dates and places come from your Government assistance answers, so you are not asked twice.",
+      "assistEmpty": "Some sections are empty because the Government assistance questions have not been answered yet.",
+      "noAssistAccess": "Your role cannot see the Government assistance answers, so some sections are not shown.",
+      "vis": {
+        "public": "Public",
+        "private": "Private",
+        "matching": "Private, for recommendations"
+      },
+      "legend": {
+        "public": "Shown on your public profile after INOK reviews it.",
+        "private": "Only your team and INOK reviewers can see it.",
+        "matching": "Never shown publicly; used only to recommend assistance and opportunities."
+      },
+      "editIn": {
+        "details": "Edit",
+        "profile": "Edit in business profile",
+        "products": "Manage products",
+        "assistance": "Edit assistance answers"
+      },
+      "sec": {
+        "identity": "Identity",
+        "incorporation": "Incorporation",
+        "industry": "Industry and products",
+        "contact": "Contact",
+        "locations": "Operating locations",
+        "online": "Online presence",
+        "capabilities": "Capabilities",
+        "markets": "Target markets",
+        "interests": "Interests",
+        "certifications": "Certifications and memberships"
+      },
+      "f": {
+        "name": "Business name",
+        "category": "Main category",
+        "headline": "Headline",
+        "size": "Business size",
+        "employees": "Employees",
+        "registered": "Registered with SSM",
+        "ssm": "SSM number",
+        "businessType": "Type of business",
+        "incorporatedOn": "Incorporated or established",
+        "stateInc": "State of incorporation",
+        "countryInc": "Country of incorporation",
+        "industries": "Industries",
+        "services": "Services offered",
+        "products": "Products and services",
+        "publicPhone": "Public phone",
+        "publicEmail": "Public email",
+        "rep": "Authorised person",
+        "repContact": "Authorised person's contact",
+        "based": "Based in",
+        "address": "Business address",
+        "areas": "Areas served",
+        "hours": "Opening hours",
+        "links": "Website and social links",
+        "sellsOnline": "Sells online",
+        "platforms": "Selling platforms",
+        "markets": "Countries you sell to or want to",
+        "interests": "Looking for",
+        "verified": "Verified by INOK",
+        "halal": "Halal status",
+        "chambers": "Chambers and associations",
+        "memberships": "Other memberships"
+      }
+    }
+  },
   "dupAdmin": {
     "title": "Kemungkinan perniagaan pendua",
     "intro": "Pasangan yang berkongsi nombor pendaftaran atau nama yang sangat serupa. Tiada apa-apa digabungkan atau dipadam dari sini: rekodkan sama ada ia pendua sebenar supaya pasukan boleh bertindak.",
