@@ -174,7 +174,7 @@ select is(
         'save_listing_draft(p_org uuid, p_data jsonb, p_expected_version integer)',
         'save_representative(p_org uuid, p_name text, p_role text, p_email text, p_phone text)',
         'save_request_draft(p_org uuid, p_request uuid, p_key text, p_data jsonb, p_expected_version integer)',
-        'search_listings(p_q text, p_category text, p_state text, p_limit integer, p_offset integer)',
+        'search_listings(p_q text, p_category text, p_state text, p_limit integer, p_offset integer, p_categories text[], p_country text, p_halal text)',
         'set_accepting_requests(p_org uuid, p_value boolean)', 'set_member_role(p_org uuid, p_user uuid, p_role member_role)', 'set_request_visibility(p_request uuid, p_visibility text)',
         'start_review(p_claim uuid)', 'submit_claim(p_org uuid, p_type claim_type, p_document_ids uuid[], p_note text)',
         'submit_listing(p_org uuid, p_expected_version integer)', 'submit_request(p_request uuid, p_expected_version integer)',
@@ -356,7 +356,7 @@ select throws_ok($$ select token_hash from public.invitations $$, '42501', null,
 select tt.pg();
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
-  100, 'S6.6 inventory: exactly the 100 expected public tables exist (news_distributions, news_media, news_marks, news_reports, news_programmes, content_stats, 35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
+  103, 'S6.6 inventory: exactly the 103 expected public tables exist (3 for the directory taxonomy (business_category_groups, business_profile_categories, business_listing_categories), news_distributions, news_media, news_marks, news_reports, news_programmes, content_stats, 35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
 
 select * from finish();
 rollback;
