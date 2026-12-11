@@ -180,9 +180,9 @@
   },
   "midf-hati": {
    "meera": "match",
-   "aiman": "match",
+   "aiman": "no_match",
    "chen": "match",
-   "siti": "match",
+   "siti": "no_match",
    "ravi": "match",
    "newshop": "incomplete"
   }

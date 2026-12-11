@@ -3,6 +3,7 @@
  "posts": [
   {
    "key": "tekun-niaga",
+   "publication": "publish",
    "kind": [
     "financing",
     "general business"
@@ -54,12 +55,14 @@
         "value": 300000
        },
        {
-        "field": "registration",
-        "op": "in",
-        "quote": "Mempunyai Lesen / Permit / Daftar Perniagaan (SSM)",
-        "value": [
-         "licensed_or_registered"
-        ]
+        "field": "note",
+        "op": "note",
+        "quote": "Pemohon bukan seorang muflis"
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "Satu pembiayaan bagi satu isi rumah"
        }
       ]
      }
@@ -68,6 +71,7 @@
   },
   {
    "key": "tekun-spumi",
+   "publication": "publish",
    "kind": [
     "financing"
    ],
@@ -116,6 +120,14 @@
         "op": "lte",
         "quote": "Had modal berbayar tidak melebihi RM300,000",
         "value": 300000
+       },
+       {
+        "field": "registration",
+        "op": "in",
+        "quote": "Mempunyai Lesen / Permit / Daftar Perniagaan (SSM) / Sijil Perakuan Amalan (Program Profesional Muda) yang sah dan masih belum tamat tempoh.",
+        "value": [
+         "licensed_or_registered"
+        ]
        }
       ]
      }
@@ -124,6 +136,8 @@
   },
   {
    "key": "bsn-digital-grant",
+   "publication": "hold",
+   "hold_reason": "Closed since 6 September 2025 (re-checked 10 December 2026). Do not publish.",
    "kind": [
     "grant"
    ],
@@ -162,6 +176,7 @@
   },
   {
    "key": "bnm-sme-srf",
+   "publication": "publish",
    "kind": [
     "financing",
     "general business"
@@ -169,9 +184,9 @@
    "category": "financing",
    "title": "BNM SME Stabilisation Relief Facility",
    "organiser": "Bank Negara Malaysia",
-   "summary": "Short-term working capital up to RM750,000 through participating banks for SMEs affected by trade disruption. Banks make the credit decision.",
-   "source_url": "https://www.bnm.gov.my/our-roles/financial-inclusion/sme-financing/bnms-fund-for-smes/",
-   "deadline_on": "2026-12-31",
+   "summary": "Working capital up to RM750,000 through participating financial institutions for Malaysian SMEs materially affected by trade and supply chain disruptions from the Middle East conflict. Open until 30 June 2027 or until fully used. Lenders make the credit decision.",
+   "source_url": "https://www.bnm.gov.my/en/news-publications/all-news/belanjawan-2027/",
+   "deadline_on": "2027-06-30",
    "conditions": {
     "match": "all",
     "groups": [
@@ -181,12 +196,17 @@
        {
         "field": "note",
         "op": "note",
-        "quote": "experiencing financial stress due to trade and supply chain disruptions linked to the West Asian conflict"
+        "quote": "viable but materially affected by trade and supply chain disruptions arising from the geopolitical conflict in the Middle East (beginning March 2026)"
        },
        {
         "field": "note",
         "op": "note",
-        "quote": "Have at least 51% Malaysian shareholding by Malaysians residing in Malaysia (as stated by a participating bank)"
+        "quote": "Malaysian SMEs refer to SMEs with at least 51% shareholding/ownership by Malaysians."
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "Refinancing of existing credit/financing facilities is not allowed."
        }
       ]
      }
@@ -195,12 +215,13 @@
   },
   {
    "key": "fmm-esg-101",
+   "publication": "publish",
    "kind": [
     "training"
    ],
    "category": "training",
    "title": "FMM ESG 101 one-day programme, Shah Alam",
-   "organiser": "Federation of Malaysian Manufacturers",
+   "organiser": "Federation of Malaysian Manufacturing",
    "summary": "Paid one-day introduction to environmental, social and governance topics on 27 January 2027. Fee RM756 for FMM members, RM864 for others.",
    "source_url": "https://www.fmm.org.my/event/esg-101-understanding-environment-social-governance-for-business-success-e-2246",
    "deadline_on": "2027-01-20",
@@ -210,6 +231,7 @@
   },
   {
    "key": "mihas-2027",
+   "publication": "publish",
    "kind": [
     "domestic trade fair"
    ],
@@ -226,19 +248,20 @@
   },
   {
    "key": "gulfood-2027",
+   "publication": "publish",
    "kind": [
     "international trade fair",
     "industry specific"
    ],
    "category": "trade_fairs",
-   "title": "MATRADE Malaysia Pavilion at Gulfood 2027, Dubai",
+   "title": "Gulfood 2027, Dubai: MATRADE participation for Malaysian companies",
    "organiser": "MATRADE",
-   "summary": "Booth in the Malaysia Pavilion for food and beverage companies, 15 to 19 March 2027. Participation fee RM30,000 plus RM5,000 exhibitor fee; travel is not covered.",
+   "summary": "MATRADE registration for Gulfood 2027 in Dubai, 15 to 19 March 2027, with food and beverage focus. Participation fee RM30,000 plus a mandatory RM5,000 exhibitor fee per company. Selected companies pay their own airfare, accommodation, other travel costs and sample delivery and return. Payment is due before the closing date.",
    "source_url": "https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList",
    "deadline_on": "2026-12-25",
    "event_starts_on": "2027-03-15",
    "event_ends_on": "2027-03-19",
-   "event_venue": "Dubai World Trade Centre",
+   "event_venue": "Dubai, United Arab Emirates",
    "conditions": {
     "match": "all",
     "groups": [
@@ -248,7 +271,7 @@
        {
         "field": "sector",
         "op": "in",
-        "quote": "Malaysian food and beverage companies",
+        "quote": "avenue for promotion of Malaysian food and beverages products",
         "value": [
          "food-beverage"
         ]
@@ -273,6 +296,7 @@
   },
   {
    "key": "midf-hati",
+   "publication": "publish",
    "kind": [
     "financing",
     "industry specific"
@@ -280,7 +304,7 @@
    "category": "financing",
    "title": "MIDF Halal Accreditation and Technology Improvement (HATI) financing",
    "organiser": "MIDF (MBSB group)",
-   "summary": "Shariah financing of RM100,000 to RM5,000,000 for halal SMEs: machinery, premises, working capital, IT and vehicles.",
+   "summary": "Shariah financing of RM100,000 to RM5,000,000 for halal SMEs: machinery, premises, working capital, IT and vehicles. SMEs need annual sales above RM200,000, at least 51% Malaysian equity and a local authority premises licence.",
    "source_url": "https://www.growyourbusiness.com.my/financing/halal-business-financing",
    "deadline_on": null,
    "conditions": {
@@ -301,6 +325,40 @@
         "field": "note",
         "op": "note",
         "quote": "Business must be Shariah-compliant or JAKIM Halal certified"
+       }
+      ]
+     },
+     {
+      "match": "all",
+      "rules": [
+       {
+        "field": "annual_turnover_max",
+        "op": "gte",
+        "quote": "Annual Sales or Turnover more than RM200,000",
+        "value": 200001
+       },
+       {
+        "field": "registration",
+        "op": "in",
+        "quote": "SME incorporated under the Companies Act 1965, Companies Act 2016 or Registration of Business Ordinance 1956",
+        "value": [
+         "registered"
+        ]
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "At least 51% equity held by Malaysians"
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "Possesses valid business premise license by local authority"
+       },
+       {
+        "field": "note",
+        "op": "note",
+        "quote": "SMEs with shareholding not exceeding 20% held by public-listed companies (only if applicable)"
        }
       ]
      }

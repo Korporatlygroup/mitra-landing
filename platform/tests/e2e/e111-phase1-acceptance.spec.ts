@@ -12,6 +12,8 @@ const t = (k: string) => msg('en', k);
 const CRON = process.env.E2E_CRON_SECRET ?? 'e2e-cron-secret-0123456789abcdef';
 
 type Profile = (typeof acceptance.profiles)[number];
+/** Posts the source re-check put on hold (for example a programme that has closed) are never published, not even in a test. */
+const publishable = posts.posts.filter((p) => p.publication !== 'hold');
 
 /** A synthetic business with exactly the answers in the fixture (setup only, local database). */
 async function business(p: Profile) {
@@ -74,7 +76,7 @@ test('prepared opportunities reach exactly the businesses worked out beforehand'
 
   // The rest are stored as the editor would save them.
   const slugs: Record<string, string> = { 'gulfood-2027': made!.slug };
-  for (const p of posts.posts.filter((x) => x.key !== 'gulfood-2027')) {
+  for (const p of publishable.filter((x) => x.key !== 'gulfood-2027')) {
     const event = p as { event_starts_on?: string; event_ends_on?: string; event_venue?: string };
     const [row] = await sql<{ slug: string }>(
       `insert into public.news_posts (title, summary, body, category, language, status, publish_at, deadline_on, source_url, publisher, conditions, notify_matches, event_starts_on, event_ends_on, event_venue, event_organiser)
@@ -90,7 +92,7 @@ test('prepared opportunities reach exactly the businesses worked out beforehand'
   await run();
 
   const actual: Record<string, Record<string, boolean>> = {};
-  for (const p of posts.posts) {
+  for (const p of publishable) {
     actual[p.key] = {};
     for (const b of businesses) {
       const [n] = await sql<{ n: number }>(`select count(*)::int n from public.notifications where user_id = $1 and kind = 'news_match' and entity_id = $2`, [b.user.id, slugs[p.key]]);
@@ -98,7 +100,7 @@ test('prepared opportunities reach exactly the businesses worked out beforehand'
       actual[p.key]![b.key] = n!.n === 1;
     }
   }
-  const expected = Object.fromEntries(Object.entries(acceptance.expected).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([b, o]) => [b, o === 'match']))]));
+  const expected = Object.fromEntries(Object.entries(acceptance.expected).filter(([k]) => k in slugs).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([b, o]) => [b, o === 'match']))]));
   expect(actual).toEqual(expected);
   const [queued] = await sql<{ n: number }>(`select count(*)::int n from private.notification_email_queue q join public.notifications n on n.id = q.notification_id where n.kind = 'news_match'`);
   expect(queued!.n).toBe(0);
