@@ -1030,7 +1030,7 @@
     "_note": "Introduces the INOK marketplace (app.inok.my). Paths are relative to app.origin. No counts or statistics: the directory and catalogue are still filling up. The drawings are decorative.",
     "heading": "Get started with INOK",
     "about": {
-      "lead": "INOK is an online directory and marketplace for Malaysian Indian businesses. The name is Tamil for “this is our shop”, and that is the idea: one place where our businesses can be found, contacted and bought from.",
+      "lead": "INOK is an online directory and marketplace open to every business. The name is Tamil for “this is our shop”, and that is the idea: one place where any business can be found, contacted and bought from.",
       "body": "Our aim is to help more local businesses win real customers. If you run a business, you get a free page that shows what you sell and brings enquiries to you. If you are buying, you can find a supplier, ask questions and compare quotations before you agree to anything. And because growing takes more than sales, INOK also points you to funding, training and trade fairs that suit your business."
     },
     "signIn": {
@@ -1082,7 +1082,7 @@
       ],
       "insights": {
         "title": "Keep up with grants, trade fairs and training",
-        "text": "Business insights brings the news and deadlines that matter to Malaysian Indian businesses into one place.",
+        "text": "Business insights brings useful news and deadlines for business owners into one place.",
         "cta": "Read business insights",
         "path": "/en/news"
       }
