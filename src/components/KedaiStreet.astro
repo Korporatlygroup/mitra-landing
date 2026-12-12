@@ -1,0 +1,77 @@
+---
+// A row of shophouses (kedai) with INOK's awning stripes. Decorative: one shop is the one you were looking for.
+// The lights come on once, when the parent card is revealed; without JavaScript they are simply on.
+const W = 112;
+const shops = [
+  { h: 168, gable: 'flat', lit: false },
+  { h: 196, gable: 'step', lit: false },
+  { h: 180, gable: 'curve', lit: true },
+  { h: 204, gable: 'flat', lit: false },
+  { h: 172, gable: 'step', lit: false },
+].map((s, i) => ({ ...s, i, x: i * W }));
+const H = 300;
+const scallops = [0, 1, 2, 3, 4, 5];
+const sw = W / scallops.length;
+
+const top = (s: (typeof shops)[number]) => {
+  const y = H - s.h;
+  if (s.gable === 'step') return `M${s.x} ${y}h24v-14h${W - 48}v14h24`;
+  if (s.gable === 'curve') return `M${s.x} ${y}h18q${(W - 36) / 2} -34 ${W - 36} 0h18`;
+  return `M${s.x} ${y}h${W}`;
+};
+---
+
+<svg class="street" viewBox={`0 60 ${W * shops.length} ${H - 60}`} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice">
+  {shops.map((s) => {
+    const y = H - s.h;
+    const awn = H - 78;
+    return (
+      <g class:list={['shop', s.lit && 'shop--lit']} style={`--i:${s.i}`}>
+        <path class="shop__wall" d={`${top(s)}V${H}H${s.x}Z`} />
+        <path class="shop__cornice" d={`M${s.x + 8} ${y + 14}h${W - 16}`} />
+        {[18, 64].map((dx) => (
+          <g>
+            <path class="shop__window" d={`M${s.x + dx} ${awn - 14}v-${s.h - 78 - 46}a15 15 0 0 1 30 0v${s.h - 78 - 46}Z`} />
+            <path class="shop__bars" d={`M${s.x + dx + 15} ${awn - 14}v-${s.h - 78 - 31}M${s.x + dx} ${awn - 30}h30`} />
+          </g>
+        ))}
+        <rect class="shop__front" x={s.x + 12} y={awn + 18} width={W - 24} height={60} />
+        <path class="shop__door" d={`M${s.x + 62} ${H}v-48h26v48Z`} />
+        <path class="shop__counter" d={`M${s.x + 18} ${H - 20}h34`} />
+        {scallops.map((n) => (
+          <path class={n % 2 ? 'awn awn--b' : 'awn awn--a'} d={`M${s.x + n * sw} ${awn}h${sw}v16a${sw / 2} ${sw / 2} 0 0 1 -${sw} 0Z`} />
+        ))}
+      </g>
+    );
+  })}
+</svg>
+
+<style>
+  .street { display: block; width: 100%; height: auto; }
+  /* Tall card on desktop: move closer, so the shop in the middle and its neighbours fill the width. */
+  @media (min-width: 1000px) { .street { height: 365px; } }
+  .shop__wall { fill: #74183a; stroke: var(--accent-deep); stroke-width: 2; }
+  .shop:nth-child(even) .shop__wall { fill: #7f2144; }
+  .shop__cornice, .shop__bars { fill: none; stroke: var(--accent-deep); stroke-width: 2; opacity: 0.7; }
+  .shop__window { fill: #ffd98a; }
+  .shop__front { fill: #fbc45c; }
+  .shop__door { fill: #9a5a12; }
+  .shop__counter { stroke: #9a5a12; stroke-width: 5; stroke-linecap: round; }
+  .awn--a { fill: #b5365d; }
+  .awn--b { fill: #e9cfc4; }
+  .shop--lit .shop__wall { fill: var(--brand); }
+  .shop--lit .shop__cornice, .shop--lit .shop__bars { stroke: #a8620a; }
+  .shop--lit .shop__window, .shop--lit .shop__front { fill: #fff4d6; }
+  .shop--lit .awn--a { fill: var(--accent); }
+  .shop--lit .awn--b { fill: #ffffff; }
+  .shop:not(.shop--lit) .shop__window { opacity: 0.5; }
+  .shop:not(.shop--lit) .shop__front { opacity: 0.62; }
+
+  /* Lights on, shop by shop, ending with the marigold one. */
+  .shop__window, .shop__front { transition: opacity 0.5s ease; transition-delay: calc(500ms + var(--i) * 160ms); }
+  .shop__wall { transition: fill 0.6s ease 1400ms; }
+  :global(.js .is-pre:not(.is-in)) .shop .shop__window,
+  :global(.js .is-pre:not(.is-in)) .shop .shop__front { opacity: 0.08; }
+  :global(.js .is-pre:not(.is-in)) .shop--lit .shop__wall { fill: #74183a; }
+  @media (prefers-reduced-motion: reduce) { .shop__window, .shop__front, .shop__wall { transition: none; } }
+</style>

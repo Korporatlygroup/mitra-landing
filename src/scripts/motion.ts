@@ -40,10 +40,14 @@ if (bg && !reduce && bg.dataset.src) {
 
 /* ---------- Nav: shadow once scrolled, active link follows the section in view ---------- */
 const nav = $<HTMLElement>('[data-nav]');
-const spyLinks = $$<HTMLAnchorElement>('[data-spy]');
+// Only in-page "#id" links can be spied on (an absolute URL is not a valid selector and used to throw here,
+// stopping everything below). Each id is resolved with getElementById, never as a selector.
+const spyLinks = $$<HTMLAnchorElement>('[data-spy^="#"]');
 const sections = spyLinks
-  .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!))
+  .map((a) => document.getElementById(a.getAttribute('href')!.slice(1)))
   .filter((s): s is HTMLElement => !!s);
+// A header menu (e.g. "Programme") lights up when one of its links is active.
+const spyGroups = $$<HTMLDetailsElement>('[data-navgroup]');
 // Active = the last linked section whose top has passed the middle of the screen.
 // (Unlinked sections in between, like Curriculum or Trainer, keep the previous link lit.)
 let spyCurrent = '';
@@ -52,12 +56,30 @@ function updateSpy() {
   for (const s of sections) if (s.getBoundingClientRect().top < innerHeight * 0.5) id = `#${s.id}`;
   if (id === spyCurrent) return;
   spyCurrent = id;
-  spyLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+  spyLinks.forEach((a) => {
+    const on = a.getAttribute('href') === id;
+    a.classList.toggle('is-active', on);
+    if (on) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+  spyGroups.forEach((g) => g.querySelector('summary')?.classList.toggle('is-active', !!g.querySelector('a.is-active')));
 }
 
 // Mobile menu closes after choosing a link.
 const mobileMenu = $<HTMLDetailsElement>('.nav__mobile');
 mobileMenu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (mobileMenu.open = false)));
+
+// Header menus (native <details>): close after a choice, on a click outside, and on Escape (focus back to the toggle).
+spyGroups.forEach((g) => {
+  g.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (g.open = false)));
+  g.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && g.open) { g.open = false; g.querySelector('summary')?.focus(); }
+  });
+  g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget as Node | null)) g.open = false; });
+});
+document.addEventListener('click', (e) => {
+  spyGroups.forEach((g) => { if (g.open && !g.contains(e.target as Node)) g.open = false; });
+});
 
 /* ---------- Journey: progress line, reached dots, live "you are here" panel ---------- */
 const journey = $<HTMLElement>('[data-journey]');

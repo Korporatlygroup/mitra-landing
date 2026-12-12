@@ -27,16 +27,30 @@ export const readySeries = site.interviews.series
 /** With no films and no series, the section and its nav link are hidden. */
 export const showInterviews = readyInterviews.length > 0 || readySeries.length > 0;
 
-/** Nav links, minus sections that are currently hidden. */
+/** Absolute URL into the INOK platform. */
+export const appUrl = (path: string) => `${site.app.origin}${path}`;
+
+type NavLink = { label: string; href: string; group?: string };
+
+/** In-page section links, minus sections that are currently hidden. Only "#…" links take part in the scroll spy. */
 const hidden = new Set([!showInterviews && '#interviews'].filter(Boolean));
-export const navLinks = site.nav.filter((n) => !hidden.has(n.href));
+const sectionLinks = (site.nav as NavLink[]).filter((n) => n.href.startsWith('#') && !hidden.has(n.href));
+
+/** Section links folded into a header menu (e.g. "Programme"), in site.json order. */
+export const navGroups = Object.entries(site.navGroups)
+  .filter(([key]) => !key.startsWith('_'))
+  .map(([key, g]) => ({ key, ...(g as { label: string; caption?: string }), links: sectionLinks.filter((n) => n.group === key) }))
+  .filter((g) => g.links.length > 0);
+
+/** Section links shown on their own (Partners, Contact). */
+export const navLinks = sectionLinks.filter((n) => !n.group);
 
 /** Links into the platform. Absolute URLs: they must never take part in the in-page scroll spy (no data-spy). */
-export const appLinks = site.app.links.map((l) => ({ label: l.label, href: `${site.app.origin}${l.path}`, cta: Boolean((l as { cta?: boolean }).cta) }));
-
-/** "Get started" section: cards that open the platform. */
-export const getStarted = {
-  heading: site.getStarted.heading,
-  body: site.getStarted.body,
-  cards: site.getStarted.cards.map((c) => ({ ...c, href: `${site.app.origin}${c.path}` })),
-};
+export const appLinks = site.app.links.map((l) => ({
+  label: l.label,
+  short: (l as { short?: string }).short ?? l.label,
+  href: appUrl(l.path),
+  featured: Boolean((l as { featured?: boolean }).featured),
+}));
+export const signIn = { label: site.app.signIn.label, href: appUrl(site.app.signIn.path) };
+export const listBusiness = { label: site.app.list.label, href: appUrl(site.app.list.path) };

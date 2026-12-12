@@ -1,28 +1,138 @@
 ---
-import { getStarted } from '../../lib/content';
+// "Get started with INOK": what the platform is, what you can do on it, and how a deal happens.
+import site from '../../../content/site.json';
+import FeatureArt from '../FeatureArt.astro';
+import Icon from '../Icon.astro';
+import KedaiStreet from '../KedaiStreet.astro';
+import { appUrl } from '../../lib/content';
+
+const gs = site.getStarted;
+const f = gs.features;
 ---
 
 <section class="gs" id="get-started" aria-labelledby="gs-h">
   <div class="container">
-    <h2 id="gs-h" data-reveal>{getStarted.heading}</h2>
-    <p class="gs__body" data-reveal style="--d:60">{getStarted.body}</p>
-    <ul class="gs__cards">
-      {getStarted.cards.map((c, i) => (
-        <li class="gs__card" data-reveal style={`--d:${100 + i * 80}`}>
+    <div class="gs__about" data-reveal>
+      <h2 id="gs-h">{gs.heading}</h2>
+      <div class="gs__prose">
+        <p class="gs__lead">{gs.about.lead}</p>
+        <p>{gs.about.body}</p>
+        <p class="gs__signin">{gs.signIn.text} <a href={appUrl(gs.signIn.path)} rel="noopener"><Icon name="user" size={16} />{gs.signIn.cta}</a></p>
+      </div>
+    </div>
+
+    <div class="gs__bar">
+      <h2 class="gs__h2">{f.heading}</h2>
+      <a class="btn btn--primary" href={appUrl(f.cta.path)} rel="noopener">{f.cta.label}</a>
+    </div>
+
+    <div class="gs__grid">
+      <article class="dirc" data-reveal aria-labelledby="gs-dir-h">
+        <div class="dirc__copy">
+          <h3 id="gs-dir-h">{f.directory.title}</h3>
+          <p>{f.directory.text}</p>
+          <a class="dirc__btn" href={appUrl(f.directory.path)} rel="noopener">{f.directory.cta}<Icon name="arrow" /></a>
+        </div>
+        <div class="dirc__art"><KedaiStreet /></div>
+      </article>
+
+      {f.cards.map((c) => (
+        <article class:list={['feat', `feat--${c.art}`]}>
+          <FeatureArt name={c.art} />
           <h3>{c.title}</h3>
           <p>{c.text}</p>
-          <a class={c.style === 'primary' ? 'btn btn--primary' : 'btn btn--secondary'} href={c.href} rel="noopener">{c.cta}</a>
-        </li>
+          <a class="gs__link" href={appUrl(c.path)} rel="noopener">{c.cta}<Icon name="arrow" size={18} /></a>
+        </article>
       ))}
-    </ul>
+
+      <article class="news">
+        <h3>{f.insights.title}</h3>
+        <p>{f.insights.text}</p>
+        <a class="gs__link" href={appUrl(f.insights.path)} rel="noopener">{f.insights.cta}<Icon name="arrow" size={18} /></a>
+      </article>
+    </div>
+
+    <div class="steps" aria-labelledby="gs-steps-h" role="group">
+      <h2 class="gs__h2" id="gs-steps-h">{gs.steps.heading}</h2>
+      <ol>
+        {gs.steps.items.map((s, i) => (
+          <li><span class="steps__n" aria-hidden="true">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+        ))}
+      </ol>
+      <p class="steps__note">{gs.steps.note}</p>
+    </div>
   </div>
 </section>
 
 <style>
-  .gs { padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: var(--surface, transparent); }
-  .gs__body { max-width: 46rem; margin: 0.5rem 0 1.5rem; color: var(--ink-2, inherit); }
-  .gs__cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-  .gs__card { padding: 1.25rem; border: 1px solid var(--line, rgba(0, 0, 0, 0.12)); border-radius: 14px; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
-  .gs__card h3 { margin: 0; }
-  .gs__card p { margin: 0 0 0.5rem; flex: 1; }
+  .gs { padding-block: var(--section-y); background: var(--bg); }
+  .gs p { margin: 0; }
+  .gs h3 { margin: 0; }
+
+  /* ---------- What INOK is ---------- */
+  .gs__about { display: grid; gap: 1.25rem 4rem; padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
+  .gs__about h2 { margin: 0; font-size: clamp(2.3rem, 5.2vw, 3.9rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 9ch; }
+  .gs__prose { display: grid; gap: 1.15rem; max-width: 62ch; color: var(--text-muted); font-size: 1.08rem; line-height: 1.7; }
+  .gs__lead { color: var(--text); font-size: clamp(1.25rem, 2.1vw, 1.55rem); line-height: 1.45; font-weight: 550; text-wrap: pretty; }
+  .gs__signin { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-size: 1rem; }
+  .gs__signin a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; font-weight: 700; color: var(--accent-text); }
+  @media (min-width: 900px) { .gs__about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .gs__lead { margin-top: 0.35rem; } }
+
+  /* ---------- Features ---------- */
+  .gs__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .gs__h2 { margin: 0; font-size: clamp(1.9rem, 3.9vw, 2.9rem); line-height: 1.06; letter-spacing: -0.025em; }
+  .gs__grid { display: grid; gap: 1rem; }
+
+  .dirc { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--accent-deep); color: var(--on-accent); }
+  .dirc__copy { padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1.5rem, 4vw, 2.6rem) 1.75rem; }
+  .dirc h3 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; max-width: 7ch; }
+  .dirc p { margin: 1rem 0 1.6rem; max-width: 30ch; font-size: 1.12rem; line-height: 1.5; color: rgb(255 244 226 / 0.88); }
+  .dirc__btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.5rem; border-radius: 999px; background: #fff; color: var(--accent-deep); font-weight: 750; text-decoration: none; transition: background-color 0.2s ease; }
+  .dirc__btn:hover { background: var(--brand-soft); }
+  .dirc__btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .dirc__art { margin-top: auto; }
+
+  .feat { display: flex; flex-direction: column; align-items: flex-start; padding: 1.6rem; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); transition: border-color 0.2s ease; }
+  .feat:hover { border-color: var(--border-strong); }
+  .feat h3 { margin-top: 1.4rem; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.015em; }
+  .feat p { margin: 0.5rem 0 0.9rem; color: var(--text-muted); line-height: 1.5; }
+  .feat--match { background: var(--brand-soft); border-color: transparent; --art-soft: #fff4d6; }
+  .feat--match p { color: #5a4530; }
+
+  .gs__link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin-top: auto; font-weight: 700; color: var(--accent-text); text-decoration: none; }
+  .gs__link:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+  .news { display: grid; gap: 0.5rem 2rem; align-items: center; padding: 1.5rem 1.6rem; border-radius: 18px; background: var(--surface-2); }
+  .news h3 { font-size: 1.35rem; line-height: 1.2; }
+  .news p { color: var(--text-muted); }
+  .news .gs__link { margin-top: 0; }
+
+  @media (min-width: 620px) {
+    .gs__grid { grid-template-columns: 1fr 1fr; }
+    .dirc, .news { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1000px) {
+    .gs__grid { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+    .dirc { grid-column: 1; grid-row: 1 / span 2; }
+    .news { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; padding: 1.6rem 2.6rem; }
+  }
+
+  /* ---------- How a deal happens ---------- */
+  .steps { margin-top: clamp(4rem, 8vw, 6.5rem); }
+  .steps ol { list-style: none; margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; padding: 0; display: grid; gap: 0; }
+  .steps li { position: relative; padding: 0 0 1.75rem 4rem; }
+  .steps__n { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 750 1.1rem/1 var(--font-display); }
+  .steps li:last-child .steps__n { background: var(--brand); color: var(--brand-ink); }
+  .steps li:not(:last-child)::before { content: ''; position: absolute; left: 21px; top: 52px; bottom: 8px; width: 2px; background: var(--border-strong); }
+  .steps h3 { font-size: 1.35rem; line-height: 44px; }
+  .steps li p { color: var(--text-muted); line-height: 1.55; max-width: 34ch; }
+  .steps__note { padding-top: 0.25rem; font-weight: 600; color: var(--text); }
+  @media (min-width: 900px) {
+    .steps ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+    .steps li { padding: 0 0 1.75rem; }
+    .steps__n { position: static; }
+    .steps li:not(:last-child)::before { left: 56px; right: -1.4rem; top: 21px; bottom: auto; width: auto; height: 2px; }
+    .steps h3 { margin-top: 1rem; line-height: 1.2; }
+    .steps li p { margin-top: 0.4rem; }
+  }
 </style>

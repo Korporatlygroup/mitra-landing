@@ -20,42 +20,51 @@
   },
   "nav": [
     {
-      "label": "Programme",
-      "href": "#about"
+      "label": "About the programme",
+      "href": "#about",
+      "group": "programme"
     },
     {
       "label": "MITRA",
-      "href": "#mitra"
+      "href": "#mitra",
+      "group": "programme"
     },
     {
       "label": "Results",
-      "href": "#results"
+      "href": "#results",
+      "group": "programme"
     },
     {
       "label": "Journey",
-      "href": "#journey"
+      "href": "#journey",
+      "group": "programme"
     },
     {
       "label": "Interviews",
-      "href": "#interviews"
+      "href": "#interviews",
+      "group": "programme"
     },
     {
       "label": "Gallery",
-      "href": "#gallery"
+      "href": "#gallery",
+      "group": "programme"
     },
     {
       "label": "Partners",
       "href": "#partners"
     },
     {
-      "label": "News",
-      "href": "https://app.inok.my/en/news"
-    },
-    {
       "label": "Contact",
       "href": "#contact"
     }
   ],
+  "navGroups": {
+    "_note": "In-page section links with a 'group' are folded into one menu in the header (a native <details>, works without JS).",
+    "programme": {
+      "label": "Programme",
+      "caption": "The 2024 programme by GET Academy"
+    }
+  },
   "hero": {
     "eyebrow": "Idhu Namme Oru Kedai · This is our shop",
     "headline": "From local kedai to digital strategist",
@@ -96,7 +105,10 @@
       "eyebrow": "One of our winning formulas",
       "heading": "Our strategy is different",
       "text": "We paired an educated Gen Z with an entrepreneur who wasn't yet digitally savvy. One brought the product, the customers and years of running a business; the other brought digital fluency. Working side by side, they took the business online together.",
-      "pair": ["An educated Gen Z", "An entrepreneur new to digital"],
+      "pair": [
+        "An educated Gen Z",
+        "An entrepreneur new to digital"
+      ],
       "result": "A business that sells online",
       "_note": "Wording from the boss (2026-11-13): 'Our strategy is different. We combined one educated Gen Z with a non digitally savvy entrepreneur. That was one of our winning formula.' Softened 'non digitally savvy' for the public page. Do not say 'intern'."
     }
@@ -1015,20 +1027,119 @@
     }
   },
   "getStarted": {
+    "_note": "Introduces the INOK marketplace (app.inok.my). Paths are relative to app.origin. No counts or statistics: the directory and catalogue are still filling up. The drawings are decorative.",
     "heading": "Get started with INOK",
-    "body": "One account lets you find businesses, ask for quotations and list your own business. Sign up with your email, confirm it from the link we send, and you land inside INOK.",
-    "cards": [
-      { "title": "List your business", "text": "Free to list. Create your account, confirm your email and tell us about your business.", "cta": "List your business", "path": "/en/list-your-business", "style": "primary" },
-      { "title": "Find a business", "text": "Browse reviewed Malaysian Indian businesses and send an enquiry.", "cta": "Explore businesses", "path": "/en/directory", "style": "secondary" },
-      { "title": "Already have an account?", "text": "Sign in to continue where you left off.", "cta": "Sign in", "path": "/en/login", "style": "secondary" }
-    ]
+    "about": {
+      "lead": "INOK is an online directory and marketplace for Malaysian Indian businesses. The name is Tamil for “this is our shop”, and that is the idea: one place where our businesses can be found, contacted and bought from.",
+      "body": "Our aim is to help more local businesses win real customers. If you run a business, you get a free page that shows what you sell and brings enquiries to you. If you are buying, you can find a supplier, ask questions and compare quotations before you agree to anything. And because growing takes more than sales, INOK also points you to funding, training and trade fairs that suit your business."
+    },
+    "signIn": {
+      "text": "Already have an account?",
+      "cta": "Sign in",
+      "path": "/en/login"
+    },
+    "features": {
+      "heading": "What can you do on INOK?",
+      "cta": {
+        "label": "List your business",
+        "path": "/en/list-your-business"
+      },
+      "directory": {
+        "title": "Find a business",
+        "text": "Search by name, category or state, then message the business directly.",
+        "cta": "Explore directory",
+        "path": "/en/directory"
+      },
+      "cards": [
+        {
+          "art": "shelf",
+          "title": "Show what you sell",
+          "text": "Put your products, services and photos on a page of your own. Listing is free.",
+          "cta": "Create your page",
+          "path": "/en/list-your-business"
+        },
+        {
+          "art": "quotes",
+          "title": "Compare quotations",
+          "text": "See prices, dates and terms clearly before you agree.",
+          "cta": "Request a quotation",
+          "path": "/en/requests/new"
+        },
+        {
+          "art": "route",
+          "title": "Source from India",
+          "text": "Browse wholesale products and ask for a price. Suppliers are still being added.",
+          "cta": "Browse the catalogue",
+          "path": "/en/catalogue"
+        },
+        {
+          "art": "match",
+          "title": "Find business support",
+          "text": "Answer a few questions and see funding and training that may suit your business.",
+          "cta": "Explore programmes",
+          "path": "/en/business-help"
+        }
+      ],
+      "insights": {
+        "title": "Keep up with grants, trade fairs and training",
+        "text": "Business insights brings the news and deadlines that matter to Malaysian Indian businesses into one place.",
+        "cta": "Read business insights",
+        "path": "/en/news"
+      }
+    },
+    "steps": {
+      "heading": "From first message to agreed price",
+      "items": [
+        {
+          "title": "Search",
+          "text": "Look for a business, or post what you need and let businesses come to you."
+        },
+        {
+          "title": "Ask",
+          "text": "Send your questions and keep the whole conversation in one place."
+        },
+        {
+          "title": "Compare",
+          "text": "Open each quotation and check the price, date, deposit and cancellation terms."
+        },
+        {
+          "title": "Agree",
+          "text": "Accept the quotation you want. Both sides keep a record of what was agreed."
+        }
+      ],
+      "note": "You pay the business directly. INOK records the agreement but does not hold or move money."
+    }
   },
   "app": {
-    "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch.",
+    "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch. 'short' is used where the header is tight (1180-1279 px wide desktop, and the phone bar for the featured link).",
     "origin": "https://app.inok.my",
     "links": [
-      { "label": "Sign in", "path": "/en/login" },
-      { "label": "Explore Businesses", "path": "/en/directory", "cta": true }
-    ]
+      {
+        "label": "Explore businesses",
+        "short": "Explore",
+        "path": "/en/directory",
+        "featured": true
+      },
+      {
+        "label": "Business opportunities",
+        "short": "Opportunities",
+        "path": "/en/business-help"
+      },
+      {
+        "label": "Business insights",
+        "short": "Insights",
+        "path": "/en/news"
+      }
+    ],
+    "signIn": {
+      "label": "Sign in",
+      "path": "/en/login"
+    },
+    "list": {
+      "label": "List your business",
+      "path": "/en/list-your-business"
+    },
+    "menuLabel": "Menu",
+    "appMenuHeading": "INOK marketplace"
   }
 }

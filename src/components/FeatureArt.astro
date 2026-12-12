@@ -1,0 +1,52 @@
+---
+// Small drawings for the platform feature cards, in the same flat style as KedaiStreet. Decorative only.
+interface Props { name: string }
+const { name } = Astro.props;
+const art: Record<string, string> = {
+  // A shop shelf: jar, folded cloth, parcel, with a blank price tag.
+  shelf: `
+    <path class="f-soft" d="M8 98h184v8H8z"/>
+    <rect class="f-brand" x="24" y="50" width="38" height="48" rx="7"/><rect class="f-accent" x="28" y="38" width="30" height="13" rx="3"/><rect class="f-paper" x="31" y="64" width="24" height="18" rx="2"/>
+    <rect class="f-accent" x="76" y="80" width="56" height="18" rx="5"/><rect class="f-pink" x="80" y="64" width="48" height="17" rx="5"/><rect class="f-brand" x="84" y="50" width="40" height="15" rx="5"/>
+    <rect class="f-tan" x="146" y="56" width="42" height="42" rx="3"/><path class="f-cream" d="M162 56h10v42h-10z"/>
+    <g class="swing"><path class="s-line" d="M167 56V36"/><path class="f-paper s-line" d="M151 12l16-8 16 8v24h-32z"/><circle class="f-accent" cx="167" cy="13" r="3"/><path class="s-line" d="M158 25h18"/></g>`,
+  // Two quotations; the front one is chosen.
+  quotes: `
+    <g transform="rotate(-7 60 60)"><rect class="f-paper s-soft" x="22" y="14" width="74" height="92" rx="6"/><path class="s-muted" d="M34 32h34M34 46h50M34 58h50M34 70h38"/><path class="s-muted" d="M34 90h20M70 90h14"/></g>
+    <g class="lift"><rect class="f-paper s-line" x="92" y="10" width="80" height="98" rx="6"/><rect class="f-accent" x="92" y="10" width="80" height="18" rx="6"/><path class="f-accent" d="M92 20h80v8H92z"/><path class="s-muted" d="M104 42h36M104 54h56M104 66h56"/><rect class="f-soft" x="102" y="78" width="60" height="18" rx="4"/><path class="s-accent" d="M108 87h16M142 87h14"/><circle class="f-brand" cx="172" cy="100" r="15"/><path class="s-ink" d="M165 100l5 5 9-10"/></g>`,
+  // A route from India to Malaysia.
+  route: `
+    <path class="s-dash" d="M34 84C64 14 134 10 164 62"/>
+    <circle class="f-soft" cx="34" cy="86" r="17"/><circle class="f-accent" cx="34" cy="86" r="7"/>
+    <circle class="f-soft" cx="166" cy="68" r="17"/><circle class="f-brand" cx="166" cy="68" r="7"/>
+    <g class="travel"><rect class="f-tan" x="84" y="14" width="32" height="28" rx="3"/><path class="f-cream" d="M96 14h8v28h-8z"/></g>
+    <text x="34" y="118">India</text><text x="166" y="100">Malaysia</text>`,
+  // Three facts about a business lead to one matching programme.
+  match: `
+    <path class="s-line" d="M70 26C100 26 96 58 122 58M70 58h52M70 90C100 90 96 58 122 58"/>
+    <rect class="f-accent" x="12" y="14" width="60" height="24" rx="12"/><rect class="f-paper s-line" x="12" y="46" width="60" height="24" rx="12"/><rect class="f-brand" x="12" y="78" width="60" height="24" rx="12"/>
+    <path class="s-cream" d="M26 26h32"/><path class="s-accent" d="M26 58h32"/><path class="s-ink" d="M26 90h32"/>
+    <rect class="f-paper s-line" x="122" y="20" width="62" height="78" rx="6"/><path class="s-muted" d="M134 38h28M134 50h38M134 62h38"/><circle class="f-accent" cx="180" cy="92" r="15"/><path class="s-cream" d="M173 92l5 5 9-10"/>`,
+};
+---
+
+<svg class="art" viewBox="0 0 200 122" aria-hidden="true" focusable="false" set:html={art[name] ?? ''} />
+
+<style is:global>
+  .art { display: block; width: 100%; max-width: 212px; height: auto; overflow: visible; }
+  .art .f-brand { fill: var(--brand); } .art .f-accent { fill: var(--accent); } .art .f-soft { fill: var(--art-soft, var(--brand-soft)); }
+  .art .f-paper { fill: #fff; } .art .f-pink { fill: #e7a9b9; } .art .f-tan { fill: #d9a566; } .art .f-cream { fill: #f7e3c0; }
+  .art [class*='s-'] { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .art path[class^='s-'] { fill: none; }
+  .art .s-line { stroke: var(--accent); } .art .s-soft { stroke: var(--border-strong); } .art .s-muted { stroke: var(--border-strong); }
+  .art .s-accent { stroke: var(--accent); } .art .s-ink { stroke: var(--brand-ink); } .art .s-cream { stroke: var(--on-accent); }
+  .art .s-dash { stroke: var(--accent); stroke-dasharray: 1 8; }
+  .art text { font: 700 13px var(--font-sans); fill: var(--text); text-anchor: middle; }
+  .art .swing, .art .lift, .art .travel { transform-box: fill-box; transition: transform 0.5s var(--ease-out); }
+  .art .swing { transform-origin: 50% 100%; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .feat:hover .swing { transform: rotate(9deg); }
+    .feat:hover .lift { transform: translate(4px, -6px); }
+    .feat:hover .travel { transform: translate(34px, 8px); }
+  }
+</style>
