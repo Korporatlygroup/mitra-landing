@@ -41,8 +41,8 @@ export default async function BusinessCard({ b, locale, withDesc }: { b: Listing
         <span className="dcard-go">{t('uiDir.viewBusiness')}</span>
       </Link>
       {b.accepting_requests ? (
-        <Link href={`/directory/${b.slug}?ask=1`} className="btn btn-secondary bcard-ask" aria-label={t('uiDir.askQuoteFrom', { name: b.name })}>
-          {t('uiDir.askQuote')}
+        <Link href={`/directory/${b.slug}?ask=1`} className="btn btn-secondary bcard-ask" aria-label={`${t('dir2.send')}: ${b.name}`}>
+          {t('dir2.send')}
         </Link>
       ) : (
         <span className="bcard-busy">{t('uiDir.busy')}</span>
