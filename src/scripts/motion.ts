@@ -40,7 +40,7 @@ if (bg && !reduce && bg.dataset.src) {
 
 /* ---------- Nav: shadow once scrolled, active link follows the section in view ---------- */
 const nav = $<HTMLElement>('[data-nav]');
-const spyLinks = $$<HTMLAnchorElement>('[data-spy]');
+const spyLinks = $$<HTMLAnchorElement>('[data-spy][href^="#"]');
 const sections = spyLinks
   .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!))
   .filter((s): s is HTMLElement => !!s);
