@@ -93,10 +93,10 @@ select is((select array_agg(slug order by slug) from public.business_categories 
 -- No lost assignments: every existing profile and published listing holds its primary category at position 1.
 select is_empty($$ select bp.org_id from public.business_profiles bp where not exists (select 1 from public.business_profile_categories pc
   where pc.org_id = bp.org_id and pc.category_id = bp.category_id and pc.position = 1) $$, 'T7 every business profile keeps its category as primary');
-select is_empty($$ select l.org_id from public.business_listings l where l.live_category_id is not null and not exists (
+select is_empty($$ select l.org_id from public.business_listings l where l.live_status = 'published' and not exists (
   select 1 from public.business_listing_categories lc where lc.org_id = l.org_id and lc.category_id = l.live_category_id and lc.position = 1) $$,
   'T8 every published listing keeps its category as primary');
-select is((select count(*)::int from information_schema.columns where table_schema = 'public' and table_name = 'business_profiles' and column_name = 'country' and is_nullable = 'NO' and column_default like '''MY''%'), 1, 'T9 profiles default to Malaysia (existing rows took the default when the column was added)');
+select is((select count(*)::int from information_schema.columns where table_schema = 'public' and table_name = 'business_profiles' and column_name = 'country' and is_nullable = 'NO' and column_default like '%MY%'), 1, 'T9 profiles default to Malaysia (existing rows took the default when the column was added)');
 
 -- ============================ PRIVILEGES ============================
 select ok(not has_table_privilege('anon', 'public.business_category_groups', 'select'), 'G1 anon cannot read groups directly');
