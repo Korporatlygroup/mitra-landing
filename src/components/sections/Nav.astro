@@ -159,8 +159,9 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
   .nav__q--explore:hover { background: var(--accent-deep); }
   .nav__q--signin { border: 1px solid var(--border-strong); color: var(--text); }
   .nav__q--signin:hover { border-color: var(--accent); }
+  @media (max-width: 389px) { .nav__q { padding: 0 0.5rem; } }
   /* The narrowest phones keep the icon (the link keeps its accessible name) and drop the word. */
-  @media (max-width: 374px) { .nav__q--signin { padding: 0; } .nav__q-label { display: none; } }
+  @media (max-width: 349px) { .nav__q--signin { padding: 0; } .nav__q-label { display: none; } }
 
   .nav__mobile summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; }
   .nav__mobile summary::-webkit-details-marker { display: none; }
@@ -195,6 +196,5 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
   }
   @media (min-width: 1440px) {
     .nav__desktop { gap: 0.5rem; }
-    .nav__desktop a, .nav__group summary { padding-inline: 0.65rem; }
   }
 </style>

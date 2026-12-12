@@ -147,7 +147,7 @@ const previews = [
     display: grid; gap: clamp(1.25rem, 3vw, 2rem); padding: clamp(1.4rem, 4vw, 2.5rem);
     border-radius: var(--radius-lg); background: var(--accent-deep); color: var(--on-accent);
   }
-  @media (min-width: 720px) and (max-width: 959px), (min-width: 1200px) {
+  @media (min-width: 720px) and (max-width: 959px) {
     .gs__dir { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; }
   }
   .gs__dir .gs__kicker { color: var(--brand); }
@@ -234,6 +234,7 @@ const previews = [
 
   .gs__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.25rem; font-size: 0.92rem; color: var(--text-muted); }
   .gs .gs__foot p { margin: 0; }
+  .gs .gs__signin { display: flex; align-items: center; }
   .gs__signin a { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; margin-left: 0.25rem; font-weight: 700; color: var(--accent-text); }
 
   @media (prefers-reduced-motion: reduce) {
