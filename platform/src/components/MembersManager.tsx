@@ -6,6 +6,9 @@ import {
   revokeInvitationAction,
   setRoleAction,
 } from '@/app/[locale]/orgs/[id]/members/actions';
+import ConfirmAction from '@/components/business/ConfirmAction';
+import StatusBadge from '@/components/shared/StatusBadge';
+import { invitationState } from '@/lib/business-ui';
 import { ADMIN_ROLES, ORG_ROLES, roleRank, type MemberRole } from '@/lib/permissions';
 import type { MemberRow, OrgSummary, PendingInvitation } from '@/server/services/orgs';
 import ActionForm from './ActionForm';
@@ -51,14 +54,20 @@ export default async function MembersManager({ locale, org, meId, myRole, perms,
     <>
       <div className="sechead">
         <h2>{t('members.membersTitle')}</h2>
+        {canInvite ? (
+          <a href="#invite-h" className="btn btn-primary">
+            {t('uiBiz.team.inviteCta')}
+          </a>
+        ) : null}
       </div>
       {!canInvite && !canRemove && !canSetRole ? <p className="muted">{t('members.readOnly')}</p> : null}
       <div className="table-wrap" style={{ marginBottom: 28 }}>
-        <table className="stack">
+        <table className="stack biz-table">
           <thead>
             <tr>
               <th scope="col">{t('members.name')}</th>
               <th scope="col">{t('members.role')}</th>
+              <th scope="col">{t('biz2.products.colStatus')}</th>
               <th scope="col">{t('members.since')}</th>
               <th scope="col">{t('members.actions')}</th>
             </tr>
@@ -73,8 +82,12 @@ export default async function MembersManager({ locale, org, meId, myRole, perms,
                     {m.displayName || t('members.noName')} {isMe ? <span className="muted">{t('members.you')}</span> : null}
                   </td>
                   <td data-label={t('members.role')}>{t(`roles.${m.role}`)}</td>
+                  <td data-label={t('biz2.products.colStatus')}>
+                    <StatusBadge label={t('uiBiz.team.active')} tone="green" />
+                  </td>
                   <td data-label={t('members.since')}>{fmt.dateTime(new Date(m.since), { dateStyle: 'medium', timeZone: 'UTC' })}</td>
                   <td data-label={t('members.actions')}>
+                    <div className="biz-actions">
                     {canSetRole && actable ? (
                       <ActionForm action={setRoleAction} submitLabel={t('members.changeRole')} variant="secondary" className="inline-form">
                         {hidden({ userId: m.userId })}
@@ -91,15 +104,30 @@ export default async function MembersManager({ locale, org, meId, myRole, perms,
                       </ActionForm>
                     ) : null}
                     {canRemove && actable ? (
-                      <ActionForm action={removeMemberAction} submitLabel={t('members.remove')} variant="danger" className="inline-form">
+                      <ConfirmAction
+                        action={removeMemberAction}
+                        label={t('members.remove')}
+                        title={t('uiBiz.team.removeTitle', { name: m.displayName || t('members.noName') })}
+                        text={t('uiBiz.team.removeText')}
+                        confirmLabel={t('uiBiz.team.removeYes')}
+                        cancelLabel={t('uiBiz.team.cancel')}
+                      >
                         {hidden({ userId: m.userId })}
-                      </ActionForm>
+                      </ConfirmAction>
                     ) : null}
                     {isMe ? (
-                      <ActionForm action={leaveOrgAction} submitLabel={t('members.leave')} variant="danger" className="inline-form">
+                      <ConfirmAction
+                        action={leaveOrgAction}
+                        label={t('members.leave')}
+                        title={t('uiBiz.team.leaveTitle', { name: org.name })}
+                        text={t('uiBiz.team.leaveText')}
+                        confirmLabel={t('uiBiz.team.leaveYes')}
+                        cancelLabel={t('uiBiz.team.cancel')}
+                      >
                         {hidden({})}
-                      </ActionForm>
+                      </ConfirmAction>
                     ) : null}
+                    </div>
                   </td>
                 </tr>
               );
@@ -108,10 +136,29 @@ export default async function MembersManager({ locale, org, meId, myRole, perms,
         </table>
       </div>
 
+      <p className="mut biz-note" style={{ marginBottom: 20 }}>
+        {t('uiBiz.team.emailNote')} {canSetRole ? t('uiBiz.team.changeHelp') : null}
+      </p>
+
+      {!isMitra ? (
+        <details className="acard biz-how" style={{ marginBottom: 20 }}>
+          <summary>{t('uiBiz.team.rolesTitle')}</summary>
+          <dl className="biz-dl biz-roles">
+            {(['owner', 'manager', 'staff', 'viewer'] as const).map((r) => (
+              <div key={r} className="biz-dl-row">
+                <dt>{t(`roles.${r}`)}</dt>
+                <dd>{t(`uiBiz.team.role.${r}`)}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ) : null}
+
       {canInvite ? (
         <div className="xgrid xgrid-2" style={{ alignItems: 'start' }}>
           <section className="acard" aria-labelledby="invite-h">
-          <h2 id="invite-h">{t('members.inviteTitle')}</h2>
+          <h2 id="invite-h" className="biz-section">{t('members.inviteTitle')}</h2>
+          {!isMitra ? <p className="mut biz-note">{t('uiBiz.team.inviteHelp')}</p> : null}
           <ActionForm action={inviteAction} submitLabel={t('members.inviteSubmit')}>
             {hidden({})}
             <Field id="invite-email" name="email" type="email" label={t('members.inviteEmail')} required autoComplete="off" inputMode="email" maxLength={254} />
@@ -137,7 +184,8 @@ export default async function MembersManager({ locale, org, meId, myRole, perms,
               {invitations.map((i) => (
                 <li key={i.id} className="card">
                   <p style={{ margin: 0 }}>
-                    <strong>{i.email}</strong> &middot; {t(`roles.${i.role}`)}
+                    <strong>{i.email}</strong> &middot; {t(`roles.${i.role}`)}{' '}
+                    {invitationState(i.expiresAt) === 'expired' ? <StatusBadge label={t('uiBiz.team.expired')} tone="red" /> : <StatusBadge label={t('uiBiz.team.waiting')} tone="gold" />}
                   </p>
                   <p className="muted" style={{ margin: '0 0 8px' }}>
                     {t('members.expires')}: {fmt.dateTime(new Date(i.expiresAt), { dateStyle: 'medium', timeZone: 'UTC' })}

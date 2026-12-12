@@ -49,7 +49,7 @@ export async function saveProductAction(_prev: FormState, f: FormData): Promise<
     const sent = await submitProduct(supabase, d.orgId, saved.data.id, saved.data.version);
     if (!sent.ok) return failure(sent.errorKey);
   }
-  revalidatePath(`/${d.locale}/orgs/${d.orgId}/business/products`);
+  revalidatePath(`/${d.locale}/orgs/${d.orgId}/business`, 'layout');
   return success(d.intent === 'submit' ? 'biz2.products.submitted' : 'biz2.products.saved');
 }
 
@@ -62,6 +62,21 @@ export async function archiveProductAction(_prev: FormState, f: FormData): Promi
   if (!user) return failure('unauthenticated');
   const r = await archiveProduct(supabase, orgId.data, id.data);
   if (!r.ok) return failure(r.errorKey);
-  revalidatePath(`/${locale}/orgs/${orgId.data}/business/products`);
+  revalidatePath(`/${locale}/orgs/${orgId.data}/business`, 'layout');
   return success('biz2.products.removed');
+}
+
+/** Sends a saved draft for INOK review (from Manage listings and the products table). */
+export async function submitProductAction(_prev: FormState, f: FormData): Promise<FormState> {
+  const orgId = uuidSchema.safeParse(f.get('orgId'));
+  const id = uuidSchema.safeParse(f.get('id'));
+  const version = z.coerce.number().int().min(1).safeParse(f.get('version'));
+  const locale = localeSchema.catch('en').parse(f.get('locale'));
+  if (!orgId.success || !id.success || !version.success) return failure('invalid_input');
+  const { supabase, user } = await actionUser();
+  if (!user) return failure('unauthenticated');
+  const r = await submitProduct(supabase, orgId.data, id.data, version.data);
+  if (!r.ok) return failure(r.errorKey);
+  revalidatePath(`/${locale}/orgs/${orgId.data}/business`, 'layout');
+  return success('biz2.products.submitted');
 }

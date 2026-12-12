@@ -2,21 +2,16 @@ import { getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
 import { Field, SelectField } from '@/components/Field';
 import StatusChip from '@/components/StatusChip';
+import Icon from '@/components/ui/Icon';
+import { initialsOf } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
 import { pageTitle } from '@/lib/metadata';
 import { MY_STATES } from '@/lib/schemas';
 import { requireBusinessContext } from '@/server/business-context';
-import { getOwnerListing, listListingEvents, type DraftService } from '@/server/services/directory';
+import { getOwnerListing, type DraftService } from '@/server/services/directory';
 import { getBusinessProfile, listCategories } from '@/server/services/verification';
-import {
-  acceptingAction,
-  republishListingAction,
-  saveListingAction,
-  submitListingAction,
-  unpublishListingAction,
-  withdrawListingAction,
-} from './actions';
+import { saveListingAction, submitListingAction, withdrawListingAction } from './actions';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 
@@ -35,11 +30,10 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
   const base = `/orgs/${id}/business`;
   const canPublish = ctx.perms.has('listing:publish');
 
-  const [profile, listing, categories, events] = await Promise.all([
+  const [profile, listing, categories] = await Promise.all([
     getBusinessProfile(db, id),
     getOwnerListing(db, id),
     listCategories(db),
-    listListingEvents(db, id, 5),
   ]);
 
   if (!profile) {
@@ -67,52 +61,80 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
     </>
   );
   const note = listing?.review_reason;
+  const u = (k: string) => t(`uiBiz.editor.${k}`);
+  const cat = categories.find((c) => c.id === profile.category_id);
+  const filled = {
+    about: Boolean(draft.headline && draft.description),
+    contact: Boolean((draft.show_phone && draft.public_phone) || (draft.show_email && draft.public_email)),
+    online: Object.values(draft.links ?? {}).some(Boolean),
+    offer: services.length > 0,
+    work: portfolio.length > 0,
+  };
+  const TABS = ['about', 'contact', 'online', 'offer', 'work'] as const;
+  const head = (key: (typeof TABS)[number], need: 'required' | 'optional') => (
+    <div className="biz-ed-head">
+      <h2 id={`sec-${key}-h`}>{u(`tab.${key}`)}</h2>
+      <span className="biz-vis biz-vis-public">
+        <Icon name="eye" size={13} />
+        {t('uiBiz.details.vis.public')}
+      </span>
+      <span className={`chip-x${need === 'required' ? ' brand' : ''}`}>{u(need)}</span>
+    </div>
+  );
 
   return (
-    <>
-      <p>
-        <Link href={base} locale={locale}>
-          {t('listing.back')}
-        </Link>
-      </p>
-      <PageHeader title={t('listing.title')} sub={t('listing.intro')} />
-
-      <section aria-labelledby="st-h" className="card">
-        <h2 id="st-h" style={{ marginTop: 0 }}>
-          {t('listing.statusTitle')}
-        </h2>
-        <p>
-          {t('listing.publicNow')}: <StatusChip status={live === 'published' ? 'approved' : live === 'suspended' ? 'rejected' : 'none'} label={t(`listing.live.${live}`)} />
-        </p>
-        <p>
-          {t('listing.yourEdits')}: <StatusChip status={review === 'rejected' || review === 'changes_requested' ? 'needs_info' : review === 'approved' ? 'approved' : 'none'} label={t(`listing.review.${review}`)} />
-        </p>
-        {live === 'suspended' && listing?.suspended_reason ? (
-          <p role="note" className="banner">
-            {t('listing.suspendedNote')} {listing.suspended_reason}
-          </p>
-        ) : null}
-        {note && review !== 'approved' ? (
-          <p role="note" className="banner">
-            <strong>{t('listing.reviewerNote')}: </strong>
-            {note}
-          </p>
-        ) : null}
-        {(listing?.live_version ?? 0) > 0 && review !== 'approved' ? <p className="muted">{t('listing.liveKept')}</p> : null}
-        <p className="link-row">
-          <Link href={`${base}/listing/preview`} locale={locale} className="btn btn-secondary">
-            {t('listing.preview')}
-          </Link>
-          {live === 'published' && listing?.slug ? (
-            <Link href={`/directory/${listing.slug}`} locale={locale}>
-              {t('listing.viewPublic')}
+    <div className="wide biz-editor">
+      <PageHeader
+        title={t('listing.title')}
+        sub={t('listing.intro')}
+        eyebrow={t('ws.menu.profileEdit')}
+        actions={
+          <>
+            <Link href={`${base}/listing/preview`} locale={locale} className="btn btn-secondary">
+              {t('listing.preview')}
             </Link>
-          ) : null}
-        </p>
+            {live === 'published' && listing?.slug ? (
+              <Link href={`/directory/${listing.slug}`} locale={locale} className="btn btn-secondary">
+                <Icon name="external" size={16} />
+                {t('uiBiz.home.viewPublic')}
+              </Link>
+            ) : null}
+          </>
+        }
+      />
+      <section className="acard biz-identity" aria-labelledby="id-h">
+        <span className="bizhead-mono" aria-hidden="true">
+          {initialsOf(profile.business_name)}
+        </span>
+        <div className="biz-identity-text">
+          <h2 id="id-h">{profile.business_name}</h2>
+          <p className="mut">{[cat ? catName(locale, cat) : null, [profile.district, profile.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</p>
+          <p className="mut biz-note">{u('logoNote')}</p>
+        </div>
+        {ctx.canEdit ? (
+          <Link href={`${base}/onboarding?step=1`} locale={locale} className="btn btn-secondary btn-sm">
+            {u('changeBasics')}
+          </Link>
+        ) : null}
       </section>
+      {/* DIRECTORY-AGENT SLOT: the "categories, country and halal declaration" card from uiux/directory goes here (its `cats-h` section).
+          This page does not read or change those fields. */}
+
+      <div className="biz-ed-grid">
+        <div className="biz-ed-main">
+      {!pending ? (
+        <nav aria-label={u('tabsLabel')} className="biz-tabs">
+          {TABS.map((k) => (
+            <a key={k} href={`#sec-${k}`} className="biz-tab">
+              {filled[k] ? <Icon name="check" size={14} stroke={2.6} /> : null}
+              {u(`tab.${k}`)}
+            </a>
+          ))}
+        </nav>
+      ) : null}
 
       {pending ? (
-        <section aria-labelledby="pend-h">
+        <section aria-labelledby="pend-h" className="acard">
           <h2 id="pend-h">{t('listing.pendingTitle')}</h2>
           <p>{t('listing.pendingBody')}</p>
           {canPublish ? (
@@ -122,9 +144,11 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
           ) : null}
         </section>
       ) : (
-        <ActionForm action={saveListingAction} submitLabel={t('listing.save')}>
+        <ActionForm action={saveListingAction} submitLabel={t('listing.save')} className="form biz-ed-form">
           {hidden}
           <input type="hidden" name="expectedVersion" value={version} />
+          <section id="sec-about" className="acard biz-section" aria-labelledby="sec-about-h">
+          {head('about', 'required')}
           <Field id="headline" name="headline" label={t('listing.headline')} hint={t('listing.headlineHint')} defaultValue={draft.headline ?? ''} maxLength={160} />
           <div className="field">
             <label htmlFor="description">{t('listing.description')}</label>
@@ -133,9 +157,10 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
             </p>
             <textarea id="description" name="description" rows={5} maxLength={2000} defaultValue={draft.description ?? ''} aria-describedby="description-hint" />
           </div>
+          </section>
 
-          <fieldset>
-            <legend>{t('listing.contactTitle')}</legend>
+          <section id="sec-contact" className="acard biz-section" aria-labelledby="sec-contact-h">
+            {head('contact', 'optional')}
             <p className="hint">{t('listing.contactHint')}</p>
             <div className="field check">
               <input id="show_phone" name="show_phone" type="checkbox" defaultChecked={Boolean(draft.show_phone)} />
@@ -147,10 +172,10 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
               <label htmlFor="show_email">{t('listing.showEmail')}</label>
             </div>
             <Field id="public_email" name="public_email" type="email" label={t('listing.publicEmail')} defaultValue={draft.public_email ?? ''} maxLength={254} />
-          </fieldset>
+          </section>
 
-          <fieldset>
-            <legend>{t('listing.linksTitle')}</legend>
+          <section id="sec-online" className="acard biz-section" aria-labelledby="sec-online-h">
+            {head('online', 'optional')}
             <p className="hint">{t('listing.linksHint')}</p>
             <Field id="link_whatsapp" name="link_whatsapp" label={t('listing.linkWhatsapp')} defaultValue={draft.links?.whatsapp ?? ''} maxLength={30} autoComplete="off" />
             <Field id="link_website" name="link_website" label={t('listing.linkWebsite')} defaultValue={draft.links?.website ?? ''} maxLength={300} autoComplete="url" />
@@ -161,13 +186,14 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
             <Field id="link_youtube" name="link_youtube" label={t('listing.linkYoutube')} defaultValue={draft.links?.youtube ?? ''} maxLength={300} autoComplete="off" />
             <Field id="link_google_maps" name="link_google_maps" label={t('listing.linkMaps')} defaultValue={draft.links?.google_maps ?? ''} maxLength={300} autoComplete="off" />
             <Field id="hours" name="hours" label={t('listing.hoursLabel')} hint={t('listing.hoursHint')} defaultValue={draft.hours ?? ''} maxLength={300} />
-          </fieldset>
+          </section>
 
-          <h2>{t('listing.servicesTitle')}</h2>
+          <section id="sec-offer" className="acard biz-section" aria-labelledby="sec-offer-h">
+          {head('offer', 'required')}
           <p>{t('listing.servicesHint')}</p>
           {Array.from({ length: serviceRows }, (_, i) => {
             const s = services[i];
-            return (
+            const row = (
               <fieldset key={i}>
                 <legend>{t('listing.serviceN', { n: i + 1 })}</legend>
                 <Field id={`svc_name_${i}`} name={`svc_name_${i}`} label={t('listing.svcName')} hint={t('listing.svcNameHint')} defaultValue={s?.name ?? ''} maxLength={120} />
@@ -206,9 +232,24 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
                 </details>
               </fieldset>
             );
+            // The spare row for a further service stays closed, so the page is not one long empty form.
+            return i > 0 && !s ? (
+              <details key={i} className="biz-more">
+                <summary>{u('addService')}</summary>
+                {row}
+              </details>
+            ) : (
+              row
+            );
           })}
 
-          <h2>{t('listing.portfolioTitle')}</h2>
+          <p className="mut biz-note">
+            {u('productsNote')} <Link href={`${base}/products`}>{t('ws.menu.products')}</Link>
+          </p>
+          </section>
+
+          <section id="sec-work" className="acard biz-section" aria-labelledby="sec-work-h">
+          {head('work', 'optional')}
           <p>{t('listing.portfolioHint')}</p>
           {portfolio.length === 0 ? <p className="muted">{t('listing.portfolioEmpty')}</p> : <p className="muted">{t('listing.pfRemoveHint')}</p>}
           <p className="muted">{t('listing.portfolioImagesLater')}</p>
@@ -234,11 +275,12 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
               </div>
             </fieldset>
           ))}
+          </section>
         </ActionForm>
       )}
 
       {!pending && listing && canPublish && review !== 'approved' ? (
-        <section aria-labelledby="send-h">
+        <section aria-labelledby="send-h" className="acard">
           <h2 id="send-h">{t('listing.sendTitle')}</h2>
           <p>{t('listing.sendBody')}</p>
           <ActionForm action={submitListingAction} submitLabel={t('listing.send')}>
@@ -249,40 +291,59 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
       ) : null}
       {!canPublish ? <p className="muted">{t('listing.noPublishRight')}</p> : null}
 
-      {listing ? (
-        <section aria-labelledby="vis-h">
-          <h2 id="vis-h">{t('listing.visibilityTitle')}</h2>
-          <ActionForm action={acceptingAction} submitLabel={listing.accepting_requests ? t('listing.setBusy') : t('listing.setOpen')} variant="secondary">
-            {hidden}
-            <input type="hidden" name="value" value={listing.accepting_requests ? 'false' : 'true'} />
-            <p>{listing.accepting_requests ? t('listing.acceptingNow') : t('listing.busyNow')}</p>
-          </ActionForm>
-          {canPublish && live === 'published' ? (
-            <ActionForm action={unpublishListingAction} submitLabel={t('listing.unpublish')} variant="secondary">
-              {hidden}
-            </ActionForm>
-          ) : null}
-          {canPublish && live === 'unpublished' && (listing.live_version ?? 0) > 0 ? (
-            <ActionForm action={republishListingAction} submitLabel={t('listing.republish')}>
-              {hidden}
-            </ActionForm>
-          ) : null}
-        </section>
-      ) : null}
+        </div>
 
-      {events.length > 0 ? (
-        <section aria-labelledby="hist-h">
-          <h2 id="hist-h">{t('listing.historyTitle')}</h2>
-          <ul className="timeline">
-            {events.map((e) => (
-              <li key={e.id}>
-                {t(`listing.events.${e.event}`)}
-                {e.details?.reason ? `: ${e.details.reason}` : ''}
+        <aside className="biz-ed-aside">
+          <section aria-labelledby="st-h" className="acard">
+            <h2 id="st-h" className="biz-h2">
+              {t('listing.statusTitle')}
+            </h2>
+            <p>
+              {t('listing.publicNow')}: <StatusChip status={live === 'published' ? 'approved' : live === 'suspended' ? 'rejected' : 'none'} label={t(`listing.live.${live}`)} />
+            </p>
+            <p>
+              {t('listing.yourEdits')}: <StatusChip status={review === 'rejected' || review === 'changes_requested' ? 'needs_info' : review === 'approved' ? 'approved' : 'none'} label={t(`listing.review.${review}`)} />
+            </p>
+            {live === 'suspended' && listing?.suspended_reason ? (
+              <p role="note" className="banner">
+                {t('listing.suspendedNote')} {listing.suspended_reason}
+              </p>
+            ) : null}
+            {note && review !== 'approved' ? (
+              <p role="note" className="banner">
+                <strong>{t('listing.reviewerNote')}: </strong>
+                {note}
+              </p>
+            ) : null}
+            {(listing?.live_version ?? 0) > 0 && review !== 'approved' ? <p className="muted">{t('listing.liveKept')}</p> : null}
+            <Link href={`${base}/listings`} locale={locale} className="btn btn-secondary btn-sm">
+              {t('ws.menu.listing')}
+            </Link>
+          </section>
+
+          <section aria-labelledby="priv-h" className="acard">
+            <h2 id="priv-h" className="biz-h2">
+              {u('privateTitle')}
+            </h2>
+            <p className="mut">{u('privateText')}</p>
+            <ul className="biz-shortcuts">
+              <li>
+                <Link href={`${base}/360`}>{t('deals.nav.businessDetails')}</Link>
               </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-    </>
+              {ctx.perms.has('assist:manage') ? (
+                <li>
+                  <Link href={`/business-help/find?org=${id}`}>{u('assistLink')}</Link>
+                </li>
+              ) : null}
+              {ctx.canRead ? (
+                <li>
+                  <Link href={`${base}/verification`}>{t('ws.menu.verification')}</Link>
+                </li>
+              ) : null}
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
   );
 }

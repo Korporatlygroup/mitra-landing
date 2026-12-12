@@ -17,8 +17,9 @@ export interface BizProduct {
   submitted_at: string | null;
   version: number;
   created_at: string;
+  updated_at: string;
 }
 
-export interface AdminBizProduct extends Omit<BizProduct, 'created_at'> {
+export interface AdminBizProduct extends Omit<BizProduct, 'created_at' | 'updated_at'> {
   org_name: string;
 }

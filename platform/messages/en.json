@@ -493,14 +493,7 @@
       }
     },
     "link": {
-      "whatsapp": "WhatsApp",
-      "website": "Website",
-      "facebook": "Facebook",
-      "instagram": "Instagram",
-      "tiktok": "TikTok",
-      "linkedin": "LinkedIn",
-      "youtube": "YouTube",
-      "google_maps": "Google Maps"
+      "website": "Website"
     },
     "details": {
       "edit": "Edit business details",
@@ -512,7 +505,7 @@
       "hidden": "Not shown",
       "yes": "Yes",
       "no": "No",
-      "notVerified": "Nothing verified yet",
+      "notVerified": "Nothing checked yet",
       "productsCount": "{live} live of {total}",
       "minOrder": "Minimum order {n} {unit}",
       "leadTime": "Ready in {n} days",
@@ -576,11 +569,113 @@
         "platforms": "Selling platforms",
         "markets": "Countries you sell to or want to",
         "interests": "Looking for",
-        "verified": "Verified by INOK",
+        "verified": "Checked by INOK",
         "halal": "Halal status",
         "chambers": "Chambers and associations",
         "memberships": "Other memberships"
       }
+    },
+    "editor": {
+      "tabsLabel": "Sections of your public page",
+      "tab": {
+        "about": "About",
+        "contact": "Contact",
+        "online": "Online presence",
+        "offer": "Services",
+        "work": "Past work"
+      },
+      "required": "Needed to publish",
+      "optional": "Optional",
+      "logoNote": "Logo and cover photo upload is not available yet. Customers see these initials.",
+      "changeBasics": "Change name, category or location",
+      "privateTitle": "Kept private",
+      "privateText": "These are not asked again here and are never shown on your public page: registration number, street address, and your Government assistance answers.",
+      "assistLink": "Interests, certifications and target markets",
+      "productsNote": "Items with a price or \"Ask for quote\" are kept separately in",
+      "addService": "Add another service"
+    },
+    "listings": {
+      "title": "Manage listings",
+      "sub": "Everything customers can see, and what is still waiting.",
+      "create": "Add product or service",
+      "howTitle": "How publishing works",
+      "how1": "You write or change something. It is saved as a draft that only your team can see.",
+      "how2": "You send it for review.",
+      "how3": "INOK checks it, then approves it or tells you what to change.",
+      "how4": "Once approved it is public. You can hide or remove it at any time.",
+      "noPageTitle": "Your business has no public page yet",
+      "noPageText": "Write a headline, a short description and at least one service. INOK reviews it before customers can see it.",
+      "noPageAction": "Start your public page",
+      "filterLabel": "Filter by status",
+      "filterNone": "Nothing has this status.",
+      "filter": {
+        "all": "All",
+        "published": "Public",
+        "in_review": "In review",
+        "draft": "Drafts",
+        "changes": "Needs changes",
+        "unpublished": "Not public"
+      },
+      "colListing": "Listing",
+      "colUpdated": "Last updated",
+      "colActions": "Actions",
+      "status": {
+        "draft": "Draft",
+        "in_review": "In review",
+        "changes": "Changes needed",
+        "published": "Public",
+        "unpublished": "Not public",
+        "suspended": "Hidden by INOK",
+        "rejected": "Not accepted"
+      },
+      "typePage": "Business page",
+      "liveKept": "Customers still see the last approved version.",
+      "edit": "Edit",
+      "preview": "Preview",
+      "view": "View public page",
+      "submit": "Send for review",
+      "withdraw": "Withdraw from review",
+      "withdrawText": "INOK stops reviewing this version and you can edit it again. You will need to send it again later.",
+      "withdrawYes": "Yes, withdraw",
+      "cancel": "Cancel",
+      "unpublish": "Unpublish",
+      "unpublishTitle": "Hide your public page?",
+      "unpublishText": "Customers will no longer find your business in the directory. Your text is kept and you can make the page public again.",
+      "unpublishYes": "Yes, hide it",
+      "archive": "Remove",
+      "archiveTitle": "Remove \"{name}\"?",
+      "archiveText": "It disappears from your list and from your public page. You cannot bring it back here; you would add it again.",
+      "archiveYes": "Yes, remove",
+      "requestsTitle": "New customer requests"
+    },
+    "products": {
+      "formIntro": "Save a draft to keep it private, or send it for review so it can go public.",
+      "secWhat": "What you offer",
+      "secPrice": "Price and order size",
+      "currencyNote": "Prices are in Malaysian ringgit (RM)."
+    },
+    "team": {
+      "inviteCta": "Invite member",
+      "active": "Active",
+      "waiting": "Waiting for reply",
+      "expired": "Expired",
+      "emailNote": "Members' email addresses are not shown here. An invitation shows the address it was sent to.",
+      "inviteHelp": "They get an invitation for this exact email address and join after accepting it. You can give a role up to your own level, never higher.",
+      "rolesTitle": "What each role can do",
+      "role": {
+        "owner": "Everything, including giving or removing the owner role and the activity log.",
+        "manager": "Runs the business: edits and publishes listings, sends verification, quotes, and manages staff and viewers.",
+        "staff": "Daily work: edits drafts, products and replies to customers. Cannot publish the business page or manage the team.",
+        "viewer": "Can look at the team workspace but cannot change anything."
+      },
+      "changeHelp": "You cannot change your own role.",
+      "removeTitle": "Remove {name} from the team?",
+      "removeText": "They lose access to this business straight away. You can invite them again later.",
+      "removeYes": "Yes, remove",
+      "leaveTitle": "Leave {name}?",
+      "leaveText": "You lose access to this business straight away. Someone else has to invite you back.",
+      "leaveYes": "Yes, leave",
+      "cancel": "Cancel"
     }
   },
   "dupAdmin": {

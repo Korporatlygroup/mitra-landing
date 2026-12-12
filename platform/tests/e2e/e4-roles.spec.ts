@@ -29,7 +29,8 @@ test('E4 the last owner cannot leave or be demoted: the UI shows the error and t
   const me = page.locator('tr', { hasText: new RegExp(owner.name + '(?![-w])') });
   await expect(me.locator('select[name=role]')).toHaveCount(0);
   await me.getByRole('button', { name: t('members.leave') }).click();
-  await expect(page.locator('main [role=alert]').filter({ hasText: t('errors.last_owner') })).toBeVisible();
+  await page.getByRole('dialog').getByRole('button', { name: t('uiBiz.team.leaveYes') }).click();
+  await expect(page.getByRole('dialog').getByRole('alert').filter({ hasText: t('errors.last_owner') })).toBeVisible();
   expect(await roleOf(orgId, owner.id)).toBe('owner');
 
   // Direct attempts: demoting yourself, and removing the last owner as the manager, are both rejected.

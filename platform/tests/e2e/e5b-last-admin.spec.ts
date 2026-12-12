@@ -34,7 +34,8 @@ test('E5 the last super administrator cannot leave or be demoted (last_admin)', 
     const me = page.locator('tr', { hasText: new RegExp(sole.name + '(?![-\\w])') });
     await expect(me.locator('select[name=role]')).toHaveCount(0);
     await me.getByRole('button', { name: t('members.leave') }).click();
-    await expect(page.locator('main [role=alert]').filter({ hasText: t('errors.last_admin') })).toBeVisible();
+    await page.getByRole('dialog').getByRole('button', { name: t('uiBiz.team.leaveYes') }).click();
+    await expect(page.getByRole('dialog').getByRole('alert').filter({ hasText: t('errors.last_admin') })).toBeVisible();
     expect(await roleOf(mitra, sole.id)).toBe('admin_super');
 
     // Direct attempts with the admin's own aal2 token are refused too, and nothing changes.

@@ -75,13 +75,13 @@ export type PublicationStatus = 'draft' | 'in_review' | 'changes' | 'published' 
 export const PUBLICATION_FILTERS = ['all', 'published', 'in_review', 'draft', 'changes', 'unpublished'] as const;
 export type PublicationFilter = (typeof PUBLICATION_FILTERS)[number];
 
-/** The business listing: what is public now wins; otherwise where the latest edits are. */
+/** The business listing: the newest edit's state when it waits for someone (INOK or the owner), otherwise what is public now. */
 export function listingPublication(live: string | null | undefined, review: string | null | undefined, liveVersion: number | null | undefined): PublicationStatus {
   if (live === 'suspended') return 'suspended';
-  if (live === 'published') return review === 'pending_review' ? 'in_review' : 'published';
   if (review === 'pending_review') return 'in_review';
   if (review === 'changes_requested') return 'changes';
   if (review === 'rejected') return 'rejected';
+  if (live === 'published') return 'published';
   return (liveVersion ?? 0) > 0 ? 'unpublished' : 'draft';
 }
 
@@ -120,12 +120,6 @@ export const PUBLICATION_TONE: Record<PublicationStatus, Tone> = {
   suspended: 'red',
   rejected: 'red',
 };
-
-/** Price text parts for a product: "Ask for quote" when the price is hidden or missing; otherwise amount in MYR (the only stored currency). */
-export function priceParts(p: { ask_for_quote: boolean; price_cents: number | null }): { kind: 'quote' } | { kind: 'price'; amount: string; currency: 'MYR' } {
-  if (p.ask_for_quote || p.price_cents === null) return { kind: 'quote' };
-  return { kind: 'price', amount: (p.price_cents / 100).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), currency: 'MYR' };
-}
 
 /** Invitation state from its dates (pending invitations only are listed; an expired one can be cancelled and sent again). */
 export function invitationState(expiresAt: string, now = new Date()): 'pending' | 'expired' {

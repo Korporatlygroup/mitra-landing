@@ -13,6 +13,9 @@ import { getOwnerListing } from '@/server/services/directory';
 import { getGovProfile, type GovProfile } from '@/server/services/gov';
 import { getBusinessPrivate, getBusinessProfile, getRepresentative, getVerificationSummary, listCategories } from '@/server/services/verification';
 
+/** Brand names are the same in every language. */
+const LINK_BRANDS: Record<string, string> = { whatsapp: 'WhatsApp', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', linkedin: 'LinkedIn', youtube: 'YouTube', google_maps: 'Google Maps' };
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'b360.title');
 }
@@ -93,10 +96,8 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
   const sections: { key: string; edit?: { href: string; label: string }; rows: Row[]; note?: string }[] = [
     {
       key: 'identity',
-      edit: ctx.canEdit ? { href: `${base}/onboarding?step=1`, label: u('editIn.details') } : undefined,
       rows: [
         { label: u('f.name'), value: businessName, vis: 'public' },
-        { label: u('f.category'), value: cat ? catName(locale, cat) : none, vis: 'public' },
         { label: u('f.headline'), value: draft.headline || none, vis: 'public' },
         { label: u('f.size'), value: g?.business_size ? t(`gov.f.${g.business_size}`) : none, vis: 'matching' },
         { label: u('f.employees'), value: typeof g?.employees === 'number' ? fmt.number(g.employees) : none, vis: 'matching' },
@@ -104,7 +105,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
     },
     {
       key: 'incorporation',
-      edit: ctx.canEdit ? { href: `${base}/onboarding?step=${profile?.registration_status === 'registered' ? 2 : 1}`, label: u('editIn.details') } : undefined,
+      edit: ctx.canEdit && profile?.registration_status === 'registered' ? { href: `${base}/onboarding?step=2`, label: u('editIn.details') } : undefined,
       rows: [
         { label: u('f.registered'), value: profile ? (profile.registration_status === 'registered' ? u('yes') : u('no')) : none, vis: 'private' },
         ...(profile?.registration_status === 'registered'
@@ -159,7 +160,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
             <ul className="biz-inline-list">
               {links.map(([k, v]) => (
                 <li key={k}>
-                  {t(`uiBiz.link.${k}`)}: <span className="biz-break">{v}</span>
+                  {LINK_BRANDS[k] ?? t('uiBiz.link.website')}: <span className="biz-break">{v}</span>
                 </li>
               ))}
             </ul>
@@ -197,14 +198,12 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
     },
     {
       key: 'interests',
-      edit: canAssist ? { href: govHref, label: u('editIn.assistance') } : undefined,
       rows: [
         { label: u('f.interests'), value: list((g?.interests ?? []).map((x) => t(`gov.biz.interest.${x}`))), vis: 'matching' },
       ],
     },
     {
       key: 'certifications',
-      edit: canAssist ? { href: govHref, label: u('editIn.assistance') } : undefined,
       rows: [
         {
           label: u('f.verified'),
@@ -327,7 +326,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
       </div>
       {!canAssist ? <p className="mut">{u('noAssistAccess')}</p> : !g ? (
         <p className="banner" role="note">
-          {u('assistEmpty')} <Link href={govHref}>{u('editIn.assistance')}</Link>
+          {u('assistEmpty')}
         </p>
       ) : null}
     </div>

@@ -90,7 +90,7 @@ begin
   return p_id;
 end $$;
 
-select plan(96);
+select plan(97);
 
 select tt.fresh_mitra();
 select tt.mkuser(n) from unnest(array[
@@ -176,6 +176,7 @@ select tt.act('tt_a_manager');
 select throws_ok($$ select public.set_member_role(tt.oid('A'), tt.uid('tt_outsider'), 'owner') $$, 'PT403', 'cannot_grant_above_own_role', 'S4.8 manager cannot promote staff to owner');
 select lives_ok($$ select public.set_member_role(tt.oid('A'), tt.uid('tt_outsider'), 'manager') $$, 'S4.9 manager can promote staff to manager (own rank)');
 select throws_ok($$ select public.remove_member(tt.oid('A'), tt.uid('tt_outsider')) $$, 'PT403', 'target_outranks_actor', 'S4.10 manager cannot remove an equal-rank manager');
+select throws_ok($$ select public.set_member_role(tt.oid('A'), tt.uid('tt_outsider'), 'viewer') $$, 'PT403', 'target_outranks_actor', 'S4.10b manager cannot change the role of an equal-rank manager');
 
 select tt.pg();
 select tt.addm(tt.oid('A'), 'tt_a_owner2', 'staff');
