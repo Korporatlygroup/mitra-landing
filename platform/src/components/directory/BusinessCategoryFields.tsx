@@ -72,7 +72,7 @@ export default function BusinessCategoryFields({ groups, initial, label, chooseL
         <CategoryDialog open={open} groups={groups} selected={slugs} max={MAX_BUSINESS_CATEGORIES} showMax onApply={apply} onClose={() => setOpen(false)} />
       </div>
       {food ? (
-        <fieldset data-testid="halal-fields">
+        <fieldset className="halal-fields" data-testid="halal-fields">
           <legend>{t('halalLegend')}</legend>
           <p className="hint">{t('halalHelp')}</p>
           <div className="field">

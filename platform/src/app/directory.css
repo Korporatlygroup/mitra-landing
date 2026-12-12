@@ -1,7 +1,8 @@
 /* Directory area: search panel, category tiles and dialog, country list, business cards, halal card. */
 .dirx-search { display: flex; flex-direction: column; gap: 14px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .dirx-search .field { margin: 0; gap: 4px; min-width: 0; }
-.dirx-search .field label, .field-label { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.dirx-search .field label, .field-label { margin: 0; font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.dir > .pagehead { margin-bottom: 0; }
 .dirx-search .hint { margin: 0; }
 .dirx-q { display: flex; align-items: center; gap: 10px; padding: 5px 5px 5px 16px; border: 1px solid var(--input-line); border-radius: 12px; color: var(--muted); }
 .dirx-q:focus-within { border-color: var(--brand); outline: 2px solid var(--brand); }
@@ -9,9 +10,11 @@
 .dirx-q .btn { min-height: 46px; flex: none; }
 .dirx-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 12px; align-items: end; }
 .dirx-filters select, .dirx-filters .combo input, .dirx-pick { width: 100%; min-height: 46px; box-sizing: border-box; text-overflow: ellipsis; }
-.dirx-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; border: 1px solid var(--input-line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.dirx-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; border: 1px solid var(--input-line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .dirx-pick:hover { border-color: var(--brand); }
 .dirx-switch { display: flex; align-items: center; gap: 10px; min-height: 46px; font-size: 0.9375rem; font-weight: 600; }
+
+.halal-fields .field + .field { margin-top: 14px; }
 
 .combo-box { position: relative; }
 .combo-box > svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
@@ -88,7 +91,6 @@
 .dlg .cat-opt input { width: 20px; height: 20px; min-height: 0; flex: none; margin: 0; accent-color: var(--brand); }
 .cat-opt span:first-of-type { flex: 1; min-width: 0; overflow-wrap: break-word; }
 .dlg .cat-opt:has(input:disabled) { color: var(--muted); cursor: default; }
-.cat-n { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 1199px) { .dir-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) {
@@ -96,7 +98,7 @@
   .dirx-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dirx-filters > .dirx-switch { grid-column: 1 / -1; }
   /* Two rows that scroll sideways, so the results stay within reach. */
-  .dir-tiles { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 164px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+  .dir-tiles { grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 188px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
   .dir-tiles li { scroll-snap-align: start; }
   .dlg { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; }
   .cat-dlg-items { grid-template-columns: minmax(0, 1fr); }
@@ -105,8 +107,12 @@
   .dlg-count { flex: 1 0 100%; }
 }
 @media (max-width: 479px) {
-  .dirx-filters { grid-template-columns: minmax(0, 1fr); }
-  .dirx-q .btn { padding: 0 14px; }
+  .dirx-filters > .field:has(.dirx-pick, #halal), .dirx-filters > .combo:has(+ .field .dirx-pick) { grid-column: 1 / -1; }
+  .dirx-q { flex-wrap: wrap; padding: 5px; }
+  .dirx-q > svg { margin-left: 8px; }
+  .dirx-q input[type='search'] { flex: 1 1 calc(100% - 46px); font-size: 1rem; }
+  .dirx-q .btn { flex: 1 0 100%; }
+  .bcard-ask, .bcard-busy { margin: 0 16px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dlg[open] { animation: none; }

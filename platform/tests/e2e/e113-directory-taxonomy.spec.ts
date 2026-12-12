@@ -44,6 +44,11 @@ test.beforeAll(async () => {
   await publish(id, ABROAD, { category_slugs: ['packaging-plastics'], country: 'SG', region: 'Central Region' }, 'Printed boxes');
 });
 
+// The fixtures leave the public directory again (other suites share this database).
+test.afterAll(async () => {
+  await sql(`update public.business_listings set live_status = 'unpublished' where live_name like $1`, [`Sample % ${tag}`]);
+});
+
 test('E113 search, country and state are in the address and change the results', async ({ page }) => {
   await openDirectory(page);
   await page.locator('#q').fill(tag);

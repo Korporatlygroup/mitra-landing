@@ -275,7 +275,7 @@ export default async function ListingView({
       <div className="card" style={{ padding: 22 }}>
         {cats.length > 1 ? (
           <div className="row">
-            <span className="mut">{t('uiDir.categories')}</span>
+            <span className="mut" style={{ flex: 'none' }}>{t('uiDir.categories')}</span>
             <span style={{ textAlign: 'right' }}>{cats.join(', ')}</span>
           </div>
         ) : null}

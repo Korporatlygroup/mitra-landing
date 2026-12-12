@@ -156,7 +156,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             const p = palette(i);
             return (
               <li key={c.slug}>
-                <Link href={`/directory?category=${c.slug}`} className="cat" style={{ ['--c1' as string]: p.c1, ['--tint' as string]: p.tint }}>
+                <Link href={`/directory?category=${c.slug}&country=all`} className="cat" style={{ ['--c1' as string]: p.c1, ['--tint' as string]: p.tint }}>
                   <span className="ci">
                     <Icon name={iconOf(c.icon)} size={24} stroke={1.8} />
                   </span>

@@ -83,7 +83,6 @@ function Body({ groups, selected, max, showMax, onApply, onClose }: Props) {
                   <label key={c.slug} className="cat-opt">
                     <input type="checkbox" checked={on} disabled={!on && picked.length >= max} onChange={() => toggle(c.slug)} value={c.slug} />
                     <span>{c.name}</span>
-                    {c.n ? <span className="cat-n">{c.n}</span> : null}
                   </label>
                 );
               })}

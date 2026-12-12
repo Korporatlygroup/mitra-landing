@@ -32,7 +32,6 @@ export interface CategoryOption {
   halal: boolean;
   /** Lower-case English name when the shown name is in another language, so English words also find it. */
   alt?: string;
-  n?: number;
 }
 export interface CategoryGroup {
   slug: string;
@@ -65,7 +64,6 @@ export function categoryGroups(locale: string, groups: GroupRow[], categories: C
           icon: iconOf(c.icon),
           halal: Boolean(c.halal_applicable),
           alt: locale === 'en' ? undefined : c.name_en.toLowerCase(),
-          n: c.n,
         })),
     }))
     .filter((g) => g.items.length > 0);
