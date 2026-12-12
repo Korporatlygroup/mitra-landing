@@ -257,7 +257,7 @@
   "news2": {
     "title": "Business insights",
     "subFor": "Picked for {category} in {state}",
-    "subPublic": "Grants, training, deadlines and community news for Malaysian Indian businesses.",
+    "subPublic": "Grants, training, deadlines and community news for businesses.",
     "chipFor": "For you",
     "chipAll": "All",
     "chipGrants": "Grants & financing",
@@ -606,7 +606,7 @@
   },
   "home2": {
     "badge": "Every listing reviewed by INOK",
-    "heroA": "Find trusted Indian businesses",
+    "heroA": "Find trusted businesses",
     "heroB": "near you.",
     "sub": "Uniforms, catering, printing, textiles and more. Send one request and get quotations from reviewed local businesses.",
     "whatLabel": "What do you need?",
@@ -703,7 +703,7 @@
     "myBusiness": "My business",
     "listYourBusiness": "List your business",
     "accountMenu": "Account menu",
-    "footerLine": "INOK is a directory of Malaysian Indian businesses. Listings are reviewed by the INOK team.",
+    "footerLine": "INOK is a business directory open to every business. Listings are reviewed by the INOK team.",
     "footerNav": "Footer",
     "close": "Close",
     "collapse": "Collapse menu",

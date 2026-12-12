@@ -257,7 +257,7 @@
   "news2": {
     "title": "Wawasan perniagaan",
     "subFor": "Dipilih untuk {category} di {state}",
-    "subPublic": "Geran, latihan, tarikh akhir dan berita komuniti untuk perniagaan India Malaysia.",
+    "subPublic": "Geran, latihan, tarikh akhir dan berita komuniti untuk perniagaan.",
     "chipFor": "Untuk anda",
     "chipAll": "Semua",
     "chipGrants": "Geran & pembiayaan",
@@ -606,7 +606,7 @@
   },
   "home2": {
     "badge": "Setiap senarai disemak oleh INOK",
-    "heroA": "Cari perniagaan India yang dipercayai",
+    "heroA": "Cari perniagaan yang dipercayai",
     "heroB": "berhampiran anda.",
     "sub": "Pakaian seragam, katering, percetakan, tekstil dan banyak lagi. Hantar satu permintaan dan terima sebut harga daripada perniagaan tempatan yang telah disemak.",
     "whatLabel": "Apa yang anda perlukan?",
@@ -703,7 +703,7 @@
     "myBusiness": "Perniagaan saya",
     "listYourBusiness": "Senaraikan perniagaan anda",
     "accountMenu": "Menu akaun",
-    "footerLine": "INOK ialah direktori perniagaan India Malaysia. Penyenaraian disemak oleh pasukan INOK.",
+    "footerLine": "INOK ialah direktori perniagaan yang terbuka kepada semua perniagaan. Penyenaraian disemak oleh pasukan INOK.",
     "footerNav": "Pengaki",
     "close": "Tutup",
     "collapse": "Kecilkan menu",
