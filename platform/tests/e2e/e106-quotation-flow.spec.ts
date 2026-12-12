@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { fillBookingTerms, dl, openQuoteEditor } from './support/deals-ui';
+import { acceptQuotation, backToConversation, fillBookingTerms, dl, openQuoteEditor } from './support/deals-ui';
 import { seedDemo, type DemoData } from './support/demo-seed';
 import { sql, uniq } from './support/db';
 import { msg } from './support/i18n';
@@ -76,8 +76,8 @@ test('E106 enquiry, quotation with full totals, notification link, multi-line me
   await page.goto('/en/notifications');
   await page.locator('li.nrow').filter({ hasText: msg('en', 'notifications.kinds.quote_sent') }).first()
     .getByRole('link', { name: msg('en', 'notifications.open') }).click();
-  await expect(page).toHaveURL(new RegExp(`/en/enquiries/${enquiryId}`));
-  const card = page.locator('main .qcard');
+  await expect(page).toHaveURL(/\/en\/enquiries\/quotation\//);
+  const card = page.locator('main .qdoc');
   for (const text of [dl('quoteSubtotal'), 'MYR 250.00', dl('quoteDeliveryFee'), 'MYR 20.00', dl('quoteTax'), 'MYR 16.20', 'SST added to goods', 'MYR 286.20']) {
     await expect(card).toContainText(text);
   }
@@ -85,12 +85,13 @@ test('E106 enquiry, quotation with full totals, notification link, multi-line me
   await shot(page, '02-buyer-reviews-quotation');
 
   // a message with several lines
+  await backToConversation(page);
   await page.locator('#reply-body').fill('Thank you.\nPlease deliver in the morning.');
   await page.getByRole('button', { name: dl('send') }).click();
   await expect(page.locator('main .bub').filter({ hasText: 'Please deliver in the morning.' })).toBeVisible();
 
   // accept: the agreement shows the same figures, and the conversation no longer waits for the customer
-  await card.getByRole('button', { name: dl('accept') }).click();
+  await acceptQuotation(page);
   await expect(page.locator('main')).toContainText(dl('ev_order_created'));
   const order = (await sql<{ id: string; total: string }>('select id,total::text from public.orders where enquiry_id=$1', [enquiryId]))[0]!;
   expect(order.total).toBe('286.20');

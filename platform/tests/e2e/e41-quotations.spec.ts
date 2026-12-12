@@ -3,7 +3,7 @@ import { createBusinessOwner } from './support/biz';
 import { createOrgAs, createUser, signedClient, sql } from './support/db';
 import { msg } from './support/i18n';
 import { adminLogin, freshContext, loginUi, logoutUi } from './support/ui';
-import { dl, fillBookingTerms, openPanelSection, openQuoteEditor, requestChanges } from './support/deals-ui';
+import { acceptQuotation, dl, fillBookingTerms, openPanelSection, openQuoteEditor, requestChanges } from './support/deals-ui';
 
 const t = (key: string) => msg('en', key);
 const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
@@ -67,9 +67,9 @@ test('E41 buyer and seller negotiate a quote, select the latest version and trac
   await expect.poll(async () => (await sql<{ status: string }>('select status from public.quotations where enquiry_id=$1', [enquiryId]))[0]?.status).toBe('sent');
 
   await bp.reload();
-  await expect(bp.getByText('Version 2')).toBeVisible();
+  await expect(bp.locator('.qcard[data-quote-status=sent]')).toContainText('Version 2');
   await expect(bp.getByText('MYR 1375.00').first()).toBeVisible();
-  await bp.getByRole('button', { name: dl('accept') }).click();
+  await acceptQuotation(bp);
   await expect(bp.locator('main')).toContainText(dl('ev_order_created'));
   const quote = (await sql<{ status: string; accepted_version_id: string; current_version_id: string }>(
     `select status,accepted_version_id,current_version_id from public.quotations where enquiry_id=$1`, [enquiryId],

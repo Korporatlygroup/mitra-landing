@@ -66,10 +66,10 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
   return (
     <div className="wide">
       <div className="dw has-active">
+        <Link href="/enquiries" className="btn btn-secondary btn-sm dw-back" aria-label={d('back')}><Icon name="back" size={16} /> <span>{d('back')}</span></Link>
         <div className="card dw-list">{list}</div>
         <section className="card dw-thread" aria-labelledby="dw-title">
           <header className="dw-head">
-            <Link href="/enquiries" className="btn btn-secondary btn-sm dw-back" aria-label={d('back')}><Icon name="back" size={16} /> <span>{d('back')}</span></Link>
             <span className="av" style={{ background: pal.tint, color: pal.c1 }} aria-hidden="true">{initialsOf(e.topic)}</span>
             <div className="dw-head-main">
               <h1 id="dw-title">{e.topic}</h1>
@@ -92,30 +92,30 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
           {e.opening_note ? <p className="mut dpanel-note">{e.opening_note}</p> : null}
           {e.buyer_request_id && p.you_are === 'buyer' ? <p><Link href={`/requests/${e.buyer_request_id}`} className="btn btn-secondary btn-sm">{t('biz2.messages.viewRequest')}</Link></p> : null}
 
-          <section className="kv dpanel-sec">
-            <h3 className="kv-h">{u('quotation')}</h3>
+          <section className="dkv dpanel-sec">
+            <h3 className="dkv-h">{u('quotation')}</h3>
             {qv && cur && curState ? (
               <>
-                <dl className="kv-list">
-                  <div className="kv-row"><dt>{u('reference')}</dt><dd>{quoteRef(qv.quote.id)} · {u('version', { n: cur.version_number })}</dd></div>
-                  <div className="kv-row"><dt>{t('enq.status')}</dt><dd><span className={`chip-x ${versionTone(curState)}`}>{curLabel}</span></dd></div>
-                  <div className="kv-row"><dt>{u('total')}</dt><dd className="num"><strong>{money(cur.currency, cur.total)}</strong></dd></div>
-                  {cur.booking_date ? <div className="kv-row"><dt>{u('serviceDate')}</dt><dd>{day(cur.booking_date)}</dd></div> : null}
+                <dl className="dkv-list">
+                  <div className="dkv-row"><dt>{u('reference')}</dt><dd>{quoteRef(qv.quote.id)} · {u('version', { n: cur.version_number })}</dd></div>
+                  <div className="dkv-row"><dt>{t('enq.status')}</dt><dd><span className={`chip-x ${versionTone(curState)}`}>{curLabel}</span></dd></div>
+                  <div className="dkv-row"><dt>{u('total')}</dt><dd className="num"><strong>{money(cur.currency, cur.total)}</strong></dd></div>
+                  {cur.booking_date ? <div className="dkv-row"><dt>{u('serviceDate')}</dt><dd>{day(cur.booking_date)}</dd></div> : null}
                 </dl>
                 <p><Link href={`/enquiries/quotation/${qv.quote.id}`} className="btn btn-secondary btn-sm">{u('viewQuotation')}</Link></p>
               </>
             ) : <p className="mut">{u('noQuotation')}</p>}
           </section>
 
-          <section className="kv dpanel-sec">
-            <h3 className="kv-h">{u('agreement')}</h3>
+          <section className="dkv dpanel-sec">
+            <h3 className="dkv-h">{u('agreement')}</h3>
             {order ? (
               <>
-                <dl className="kv-list">
-                  <div className="kv-row"><dt>{d('reference')}</dt><dd><Link href={`/orders/${order.id}`}>{order.reference}</Link></dd></div>
-                  <div className="kv-row"><dt>{d('orderStatus')}</dt><dd><StatusBadge label={d(`os_${order.status}`)} tone={ORDER_TONE(order.status)} /></dd></div>
-                  <div className="kv-row"><dt>{u('agreedAmount')}</dt><dd className="num"><strong>{money(order.currency, order.total)}</strong></dd></div>
-                  {order.service_date ? <div className="kv-row"><dt>{u('serviceDate')}</dt><dd>{day(order.service_date)}</dd></div> : null}
+                <dl className="dkv-list">
+                  <div className="dkv-row"><dt>{d('reference')}</dt><dd><Link href={`/orders/${order.id}`}>{order.reference}</Link></dd></div>
+                  <div className="dkv-row"><dt>{d('orderStatus')}</dt><dd><StatusBadge label={d(`os_${order.status}`)} tone={ORDER_TONE(order.status)} /></dd></div>
+                  <div className="dkv-row"><dt>{u('agreedAmount')}</dt><dd className="num"><strong>{money(order.currency, order.total)}</strong></dd></div>
+                  {order.service_date ? <div className="dkv-row"><dt>{u('serviceDate')}</dt><dd>{day(order.service_date)}</dd></div> : null}
                 </dl>
                 <p><Link href={`/orders/${order.id}`} className="btn btn-secondary btn-sm">{u('viewAgreement')}</Link></p>
               </>

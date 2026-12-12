@@ -33,9 +33,33 @@ export async function openPanelSection(page: Page, summaryText?: string, locale:
   if (summaryText) await page.locator('.deal-more > summary', { hasText: summaryText }).first().click();
 }
 
-/** The buyer's "request changes" form is inside a collapsed block on the quotation card. */
+/** From the conversation: opens the quotation that is waiting for an answer (the whole preview card is the link) on its full page. */
+export async function openQuotation(page: Page, status = 'sent'): Promise<void> {
+  await page.locator(`.msg-body .qcard[data-quote-status=${status}]`).click();
+  await expect(page.locator('.qdoc')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+}
+
+/** Back to the conversation from the full quotation. */
+export async function backToConversation(page: Page): Promise<void> {
+  await page.locator('.qview-back a').click();
+  await expect(page.getByTestId('conversation')).toBeVisible();
+}
+
+/** Accepts the waiting quotation on its full page and returns to the conversation. */
+export async function acceptQuotation(page: Page): Promise<void> {
+  await openQuotation(page);
+  await page.getByRole('button', { name: dl('accept') }).click();
+  await expect(page.locator('.qdoc[data-quote-status=accepted]')).toBeVisible();
+  await backToConversation(page);
+}
+
+/** Opens the waiting quotation, asks for changes (a collapsed form there) and returns to the conversation. */
 export async function requestChanges(page: Page, reason: string): Promise<void> {
+  await openQuotation(page);
   await page.locator('.qcard-actions summary', { hasText: dl('requestChanges') }).click();
   await page.locator('#revision-reason').fill(reason);
   await page.locator('.qcard-actions details form').getByRole('button').click();
+  await expect(page.locator('.qdoc[data-quote-status=revision_requested]')).toBeVisible();
+  await backToConversation(page);
 }

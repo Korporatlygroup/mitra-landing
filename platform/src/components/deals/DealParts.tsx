@@ -53,11 +53,11 @@ export function KeyValues({ title, rows, headingLevel = 2 }: { title?: string; r
   const H = `h${headingLevel}` as 'h2' | 'h3';
   const shown = rows.filter(([, v]) => v !== null && v !== undefined && v !== '');
   return (
-    <section className="kv">
-      {title ? <H className="kv-h">{title}</H> : null}
-      <dl className="kv-list">
+    <section className="dkv">
+      {title ? <H className="dkv-h">{title}</H> : null}
+      <dl className="dkv-list">
         {shown.map(([k, v]) => (
-          <div key={k} className="kv-row"><dt>{k}</dt><dd>{v}</dd></div>
+          <div key={k} className="dkv-row"><dt>{k}</dt><dd>{v}</dd></div>
         ))}
       </dl>
     </section>

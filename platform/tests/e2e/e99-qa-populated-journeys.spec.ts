@@ -4,7 +4,7 @@ import { tb } from './support/p5-buyer';
 import { actorGoto, call, createAdmin } from './support/p5-admin';
 import { sql } from './support/db';
 import { msg } from './support/i18n';
-import { dl, fillBookingTerms, openPanelSection, openQuoteEditor } from './support/deals-ui';
+import { acceptQuotation, dl, fillBookingTerms, openPanelSection, openQuoteEditor } from './support/deals-ui';
 import { freshContext, loginUi } from './support/ui';
 import { seedDemo, type DemoData } from './support/demo-seed';
 import { ENABLED, WIDTHS_ALL, shot } from './support/qa-evidence';
@@ -146,7 +146,7 @@ test('J4 buyer and seller conversation: enquiry, messages, quotation, acceptance
   await bp.reload();
   await expect(bp.getByText('MYR 320.00').first()).toBeVisible();
   await shot(bp, { role: 'buyer', journey: J, step: '10-buyer-opens-quotation', title: 'Buyer opens the quotation', expected: 'Quotation visible with amount and terms', observed: 'MYR 320.00 shown', widths: WIDTHS_ALL });
-  await bp.getByRole('button', { name: dl('accept') }).click();
+  await acceptQuotation(bp);
   await expect(bp.locator('main')).toContainText(dl('ev_order_created'));
   await shot(bp, { role: 'buyer', journey: J, step: '11-buyer-accepts-quotation', title: 'Buyer accepts the quotation', expected: 'Selection notice shown', observed: 'Quotation accepted' });
 

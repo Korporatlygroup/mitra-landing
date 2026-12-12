@@ -172,7 +172,7 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
               {it.note ? <span className="dev-note">{noteText(it.note)}</span> : null}
               <time dateTime={it.at} className="mut">{formatMyt(it.at, locale)}</time>
             </span>
-            {it.orderId && (it.event === 'order.created' || isOrder) ? <Link href={`/orders/${it.orderId}`} className="btn btn-secondary btn-sm">{d('viewOrder')}</Link> : null}
+            {it.orderId && it.event === 'order.created' ? <Link href={`/orders/${it.orderId}`} className="btn btn-secondary btn-sm">{d('viewOrder')}</Link> : null}
           </div>;
         })}
       </div>

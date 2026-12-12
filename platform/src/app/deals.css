@@ -23,7 +23,7 @@
 .dw-head h1 { margin: 0; font-size: 1.0625rem; line-height: 1.3; overflow-wrap: anywhere; }
 .dw-head p { margin: 2px 0 0; font-size: 0.8125rem; }
 .dw-role { font-weight: 600; color: var(--text-2); }
-.dw-back { display: none; }
+.dw > .dw-back { display: none; grid-area: back; justify-self: start; }
 
 /* Details panel inside the workspace */
 .dw .deal-panel-body { border-radius: 12px; padding: 14px 16px; }
@@ -47,10 +47,18 @@
 .bub.them .bub-who { color: var(--text-2); }
 .bub.them { border: 1px solid var(--line); }
 .dw-thread .msg-composer { position: sticky; bottom: 0; z-index: 5; background: #fff; border-radius: 0 0 12px 12px; }
-.dw-thread .msg-composer textarea { min-height: 52px; }
+.dw-thread .msg-composer textarea { min-height: 52px; max-height: 40vh; }
+/* One row: the box and Send side by side; the result message and the label take their own line. */
+.dw-thread .msg-composer form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: end; }
+.dw-thread .msg-composer form > * { grid-column: 1 / -1; }
+.dw-thread .msg-composer form > label { grid-row: 1; }
+.dw-thread .msg-composer form > textarea { grid-column: 1; grid-row: 2; }
+.dw-thread .msg-composer form > .form-message-slot { grid-row: 3; }
+.dw-thread .msg-composer form > .btn { grid-column: 2; grid-row: 2; min-height: 52px; margin: 0; width: auto; }
+.dw-thread .msg-composer label { margin: 0; }
 
 /* Commercial records in the thread: status changes as cards, not chat bubbles */
-.dev-card { display: flex; align-items: flex-start; gap: 10px; align-self: stretch; justify-content: flex-start; text-align: left; max-width: 34rem; margin: 2px 0;
+.dev-card { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 10px; align-self: stretch; justify-content: flex-start; text-align: left; max-width: 34rem; margin: 2px 0;
   background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--ink); font-size: 0.875rem; }
 .dev-card.is-order { border-left: 3px solid var(--ok); }
 .dev-icon { flex: none; width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--bg-app); color: var(--text-2); }
@@ -95,6 +103,7 @@
 .qview .card, .dorder .card { border-radius: 12px; box-shadow: none; }
 .qview .card h2, .dorder .card h2 { margin: 0 0 10px; font-size: 1.0625rem; }
 .dorder { max-width: 76rem; }
+.dorder > .banner { margin: 0 0 16px; }
 
 .qdoc-sec { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
 .qdoc-sec h3, .dorder h3 { margin: 12px 0 4px; font-size: 0.9375rem; }
@@ -102,20 +111,32 @@
 .qdoc-text { margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Key-value groups */
-.kv-h { margin: 0 0 6px; font-size: 0.9375rem; }
-.kv-list { margin: 0; display: grid; gap: 0; }
-.kv-row { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 2px 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-.kv-row:last-child { border-bottom: 0; }
-.kv-row dt { color: var(--muted); font-size: 0.875rem; }
-.kv-row dd { margin: 0; overflow-wrap: anywhere; }
-.deal-panel .kv-row, .dorder-side .kv-row { grid-template-columns: 1fr; }
-@media (max-width: 520px) { .kv-row { grid-template-columns: 1fr; } }
+.dkv { min-width: 0; }
+.dkv-h { margin: 0 0 6px; font-size: 0.9375rem; }
+.dkv-list { margin: 0; display: grid; gap: 0; }
+.dkv-row { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 2px 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.dkv-row:last-child { border-bottom: 0; }
+.dkv-row dt { color: var(--muted); font-size: 0.875rem; }
+.dkv-row dd { margin: 0; overflow-wrap: anywhere; }
+.deal-panel .dkv-row, .dorder-side .dkv-row { grid-template-columns: 1fr; }
+@media (max-width: 520px) { .dkv-row { grid-template-columns: 1fr; } }
+
+/* Booking terms use the same label/value rows as the rest of the document */
+.qview .booking-terms, .dorder .booking-terms { border-top: 0; margin-top: 8px; padding-top: 4px; }
+.qview .booking-terms .dl, .dorder .booking-terms .dl { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: 0 16px; }
+.qview .booking-terms dt, .dorder .booking-terms dt { margin: 0; padding: 6px 0; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+.qview .booking-terms dd, .dorder .booking-terms dd { margin: 0; padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .qview .booking-terms .dl, .dorder .booking-terms .dl { grid-template-columns: 1fr; }
+  .qview .booking-terms dt, .dorder .booking-terms dt { padding-bottom: 0; }
+}
 
 /* Line items: a table, stacked into labelled pairs on narrow screens */
 .litems { width: 100%; border-collapse: collapse; font-size: 0.9375rem; margin: 4px 0 8px; }
 .litems th, .litems td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .litems thead th { font-size: 0.8125rem; color: var(--muted); font-weight: 600; border-bottom-color: var(--line-strong); }
-.litems tbody th { font-weight: 500; overflow-wrap: anywhere; }
+.litems tbody th { font-weight: 500; font-size: inherit; color: var(--ink); text-transform: none; letter-spacing: normal; background: none; overflow-wrap: anywhere; }
+.litems tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
 .litems .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .litems thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -182,11 +203,15 @@
 /* ---------- Narrower screens ---------- */
 @media (max-width: 899px) {
   .dw { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'list'; }
-  .dw.has-active { grid-template-areas: 'panel' 'thread'; }
+  .dw.has-active { grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 10px; grid-template-areas: 'back panel' 'thread thread'; }
+  .dw.has-active:has(> .deal-panel.is-open) { grid-template-areas: 'back back' 'panel panel' 'thread thread'; }
+  .dw > .deal-panel:not(.is-open) { justify-self: end; }
+  .dw .deal-panel-toggle { margin: 0; min-height: 44px; }
+  .dw .deal-panel.is-open .deal-panel-toggle { margin-bottom: 8px; }
   .dw.has-active > .dw-list { display: none; }
   .dw > .dw-list { position: static; max-height: none; }
   .dw:not(.has-active) > .dw-thread { display: none; }
-  .dw-back { display: inline-flex; flex: 1 1 100%; justify-content: flex-start; }
+  .dw > .dw-back { display: inline-flex; min-height: 44px; max-width: 100%; white-space: normal; text-align: left; }
   .dw > .dw-thread { min-height: 0; }
   .dw-head { padding: 12px 14px; }
   .dw-thread .msg-body { padding: 14px 12px; }
@@ -194,7 +219,8 @@
   /* The composer stays reachable above the phone tab bar. */
   .dw-thread .msg-composer { bottom: calc(60px + env(safe-area-inset-bottom)); padding: 10px 12px; border-top: 1px solid var(--line); box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06); }
   .dw-thread .msg-composer label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .dw-thread .msg-composer textarea { min-height: 44px; }
+  .dw-thread .msg-composer textarea { min-height: 48px; }
+  .dw-thread .msg-composer form > .btn { min-height: 48px; }
   .qprev, .dev-card { max-width: none; }
   .dhead h1 { font-size: 1.25rem; }
 }
@@ -202,3 +228,8 @@
 @media (prefers-reduced-motion: reduce) {
   .qprev { transition: none; }
 }
+
+/* Narrow phones: the link of an event card goes under its text */
+@media (max-width: 420px) { .dev-card:has(> .btn) { flex-wrap: wrap; } .dev-card > .btn { margin-left: 40px; } }
+/* Tamil labels are too long for two buttons side by side here: the back button shows its arrow, its name stays in aria-label */
+@media (max-width: 420px) { .dw:lang(ta) > .dw-back span { display: none; } .dw:lang(ta) > .dw-back { min-width: 44px; justify-content: center; } }

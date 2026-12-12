@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { createBusinessOwner } from './support/biz';
-import { daysAhead, dl, fillBookingTerms, openQuoteEditor, requestChanges } from './support/deals-ui';
+import { acceptQuotation, backToConversation, daysAhead, dl, fillBookingTerms, openQuotation, openQuoteEditor, requestChanges } from './support/deals-ui';
 import { createOrgAs, createUser, signedClient, sql } from './support/db';
 import { msg } from './support/i18n';
 import { shot } from './support/qa-evidence';
@@ -86,10 +86,13 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   await expect(bp.locator('.qcard')).toHaveCount(2);
   await expect(bp.locator('.qcard[data-quote-status=outdated]')).toHaveCount(1);
   await expect(bp.locator('.qcard[data-quote-status=sent]')).toContainText('MYR 3100.00');
-  await expect(bp.getByRole('button', { name: dl('accept') })).toHaveCount(1); // only the current version can be accepted
+  // the old version can still be read, but not accepted
+  await openQuotation(bp, 'outdated');
+  await expect(bp.getByRole('button', { name: dl('accept') })).toHaveCount(0);
+  await backToConversation(bp);
 
   // buyer accepts: the agreement (order) is created from exactly that version
-  await bp.getByRole('button', { name: dl('accept') }).click();
+  await acceptQuotation(bp);
   await expect(bp.locator('main')).toContainText(dl('ev_order_created'));
   const order = (await sql<{ id: string; reference: string; total: string; status: string; quote_version_id: string; items: { description: string }[] }>(
     `select id,reference,total::text,status,quote_version_id,items from public.orders where enquiry_id=$1`, [enquiryId]))[0]!;

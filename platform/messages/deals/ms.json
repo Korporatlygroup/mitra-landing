@@ -95,7 +95,7 @@
     "act_dispute": "Laporkan isu",
     "act_cancel": "Batalkan perjanjian",
     "evidence": "Nota ringkas atau bukti penyiapan",
-    "issueNote": "Apa yang tidak kena?",
+    "issueNote": "Terangkan apa yang berlaku",
     "cancelNote": "Sebab (pilihan)",
     "saveDetails": "Simpan butiran tempahan",
     "paymentNote": "Buat masa ini pembayaran diatur terus antara pembeli dan penjual. INOK tidak menyimpan atau memindahkan wang. Pembayaran terlindung dirancang apabila rakan pembayaran diluluskan.",
@@ -208,7 +208,7 @@
     "canc_custom": "Lain-lain (tulis di bawah)",
     "termsMissing": "Tambah tarikh tempahan, jangkaan deposit dan syarat pembatalan, simpan draf, kemudian hantar.",
     "acceptedTerms": "Terma tempahan yang diterima",
-    "termsChange": "Syarat ini diterima bersama sebut harga dan tidak boleh diubah. Semasa perjanjian masih \"Dipersetujui\", mana-mana pihak boleh membatalkannya jika kedua-dua pihak bersetuju dengan syarat lain."
+    "termsChange": "Terma ini diterima bersama sebut harga dan tidak boleh disunting. Mana-mana pihak boleh membatalkan perjanjian semasa statusnya masih \"Dipersetujui\"."
   },
   "errors": {
     "order_not_open": "Perjanjian ini tidak boleh diubah lagi.",
@@ -269,11 +269,10 @@
     "serviceDate": "Tarikh perkhidmatan",
     "description": "Keterangan",
     "items": "Item",
-    "colItem": "Item",
+    "colItem": "Perkara",
     "colQty": "Kuantiti",
     "colUnitPrice": "Harga seunit",
     "colAmount": "Amaun",
-    "charges": "Penghantaran, cukai dan caj",
     "total": "Jumlah",
     "conditions": "Syarat tempahan dan pembatalan",
     "otherTerms": "Syarat lain",
@@ -291,11 +290,9 @@
     "docTitle": "Sebut harga {ref}",
     "legacyTerms": "Ditambah oleh penjual selepas penerimaan. Ini bukan sebahagian daripada sebut harga yang diterima.",
     "summary": "Ringkasan",
-    "parties": "Pihak",
     "agreedAmount": "Amaun dipersetujui",
     "acceptedQuotation": "Sebut harga diterima",
     "acceptedAt": "Diterima",
-    "amounts": "Amaun",
     "progress": "Kemajuan",
     "history": "Sejarah penuh",
     "actions": "Apa yang boleh anda lakukan sekarang",
@@ -310,10 +307,8 @@
     "ss_cancelled": "Tidak dicapai",
     "end_cancelled": "Perjanjian dibatalkan",
     "end_disputed": "Masalah dilaporkan",
-    "notGuarantee": "Perjanjian merekodkan apa yang dipersetujui oleh kedua-dua pihak. INOK tidak memegang wang dan tidak menjamin penghantaran.",
     "quoteEvent": "Kemas kini sebut harga",
     "orderEvent": "Kemas kini perjanjian",
-    "conversationStatus": "Status",
-    "lastUpdate": "Kemas kini terakhir"
+    "finishBy": "Siap sebelum"
   }
 }

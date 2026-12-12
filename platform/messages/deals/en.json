@@ -95,7 +95,7 @@
     "act_dispute": "Report an issue",
     "act_cancel": "Cancel agreement",
     "evidence": "Short note or evidence of completion",
-    "issueNote": "What went wrong?",
+    "issueNote": "Describe what happened",
     "cancelNote": "Reason (optional)",
     "saveDetails": "Save booking details",
     "paymentNote": "Payment is arranged directly between buyer and seller for now. INOK does not hold or move money. Protected payment is planned once a payment partner is approved.",
@@ -208,7 +208,7 @@
     "canc_custom": "Other (write below)",
     "termsMissing": "Add the booking date, deposit expectation and cancellation conditions, save the draft, then send.",
     "acceptedTerms": "Accepted booking terms",
-    "termsChange": "These terms were accepted with the quotation and cannot be edited. While the agreement is still \"Agreed\", either side can cancel it if both agree to different terms."
+    "termsChange": "These terms were accepted with the quotation and cannot be edited. Either side can cancel the agreement while its status is still \"Agreed\"."
   },
   "errors": {
     "order_not_open": "This agreement can no longer be changed.",
@@ -273,7 +273,6 @@
     "colQty": "Quantity",
     "colUnitPrice": "Unit price",
     "colAmount": "Amount",
-    "charges": "Delivery, taxes and charges",
     "total": "Total",
     "conditions": "Booking and cancellation conditions",
     "otherTerms": "Other terms",
@@ -291,11 +290,9 @@
     "docTitle": "Quotation {ref}",
     "legacyTerms": "Added by the seller after acceptance. This was not part of the accepted quotation.",
     "summary": "Summary",
-    "parties": "Parties",
     "agreedAmount": "Agreed amount",
     "acceptedQuotation": "Accepted quotation",
     "acceptedAt": "Accepted",
-    "amounts": "Amounts",
     "progress": "Progress",
     "history": "Full history",
     "actions": "What you can do now",
@@ -310,10 +307,8 @@
     "ss_cancelled": "Not reached",
     "end_cancelled": "Agreement cancelled",
     "end_disputed": "Issue reported",
-    "notGuarantee": "The agreement records what both sides agreed. INOK does not hold money and does not guarantee delivery.",
     "quoteEvent": "Quotation update",
     "orderEvent": "Agreement update",
-    "conversationStatus": "Status",
-    "lastUpdate": "Last update"
+    "finishBy": "Finish by"
   }
 }

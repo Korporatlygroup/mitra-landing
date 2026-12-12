@@ -61,6 +61,7 @@ export default async function CompareQuotesPage({ params }: { params: Promise<{ 
       },
     ];
   });
+  const quotationOf = new Map((quotes ?? []).map((q) => [q.enquiry_id as string, q.id as string]));
   const comparison = cards.length >= 2 ? compareQuotes(cards, new Date()) : null;
   return (
     <>
@@ -93,10 +94,10 @@ export default async function CompareQuotesPage({ params }: { params: Promise<{ 
                   {c.currency} {formatAmount(c.total)}
                 </strong>
               ),
-              valid: new Date(c.validUntil).toLocaleDateString(locale),
+              valid: new Date(c.validUntil).toLocaleDateString(locale, { timeZone: 'Asia/Kuala_Lumpur' }),
               status: <StatusBadge label={t(`quoteStatus.${c.status}`)} tone={TONE[c.status] ?? 'neutral'} />,
               action: (
-                <Link href={`/enquiries/${c.id}`} locale={locale} className="btn btn-secondary btn-sm">
+                <Link href={`/enquiries/quotation/${quotationOf.get(c.id)}`} locale={locale} className="btn btn-secondary btn-sm">
                   {t('viewOffer')}
                 </Link>
               ),
