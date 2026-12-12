@@ -105,7 +105,10 @@
       "eyebrow": "One of our winning formulas",
       "heading": "Our strategy is different",
       "text": "We paired an educated Gen Z with an entrepreneur who wasn't yet digitally savvy. One brought the product, the customers and years of running a business; the other brought digital fluency. Working side by side, they took the business online together.",
-      "pair": ["An educated Gen Z", "An entrepreneur new to digital"],
+      "pair": [
+        "An educated Gen Z",
+        "An entrepreneur new to digital"
+      ],
       "result": "A business that sells online",
       "_note": "Wording from the boss (2026-11-13): 'Our strategy is different. We combined one educated Gen Z with a non digitally savvy entrepreneur. That was one of our winning formula.' Softened 'non digitally savvy' for the public page. Do not say 'intern'."
     }
@@ -1024,81 +1027,118 @@
     }
   },
   "getStarted": {
-    "_note": "Introduces the INOK marketplace (app.inok.my). Paths are relative to app.origin. No counts or statistics here: the directory and catalogue are still filling up. The directory demo is an illustration (no real or invented business names) and is labelled as such on the page.",
+    "_note": "Introduces the INOK marketplace (app.inok.my). Paths are relative to app.origin. No counts or statistics: the directory and catalogue are still filling up. The drawings are decorative.",
     "heading": "Get started with INOK",
-    "intro": "Find Malaysian Indian businesses, showcase your products and services, connect with customers and discover relevant business opportunities.",
-    "directory": {
-      "kicker": "Business Directory",
-      "title": "Find the right Malaysian Indian business",
-      "text": "Search by name, category or state, open a listing to see what the business offers and where it works, and send an enquiry. Listings are reviewed by the INOK team.",
-      "cta": "Explore Directory",
-      "path": "/en/directory",
-      "demo": {
-        "badge": "Illustration",
-        "label": "Illustration of a directory search: a query is typed and matching businesses appear with their category and state. Not real listings.",
-        "caption": "Illustration of a search. Not real listings.",
-        "placeholder": "Search by name or category",
-        "queries": [
-          { "q": "Catering", "category": "Food and beverage", "states": ["Perak", "Selangor", "Penang"] },
-          { "q": "Saree tailoring", "category": "Tailoring and apparel", "states": ["Kuala Lumpur", "Perak", "Johor"] },
-          { "q": "Bridal make-up", "category": "Beauty and wellness", "states": ["Selangor", "Negeri Sembilan", "Kedah"] }
-        ]
-      }
+    "about": {
+      "lead": "INOK is an online directory and marketplace for Malaysian Indian businesses. The name is Tamil for “this is our shop”, and that is the idea: one place where our businesses can be found, contacted and bought from.",
+      "body": "Our aim is to help more local businesses win real customers. If you run a business, you get a free page that shows what you sell and brings enquiries to you. If you are buying, you can find a supplier, ask questions and compare quotations before you agree to anything. And because growing takes more than sales, INOK also points you to funding, training and trade fairs that suit your business."
     },
-    "sell": {
-      "kicker": "Sell on INOK",
-      "title": "Showcase your products and services",
-      "text": "Free to list. Create your account, confirm your email and tell us about your business. Once your listing is reviewed, customers can find you and send you enquiries.",
-      "cta": "List your business",
-      "path": "/en/list-your-business"
-    },
-    "buy": {
-      "kicker": "Buy on INOK",
-      "title": "Find suppliers and service providers",
-      "text": "Browse reviewed businesses and send an enquiry, or post one request and let matching businesses reply with quotations.",
-      "cta": "Find a business",
-      "path": "/en/directory"
-    },
-    "assistance": {
-      "kicker": "Government assistance",
-      "title": "Programmes matched to your needs",
-      "text": "Reviewed grants, financing and training programmes. Answer a few optional questions about your business and see which ones may be relevant, and why.",
-      "cta": "See business opportunities",
-      "path": "/en/business-help",
-      "media": "app-business-help"
-    },
-    "insights": {
-      "kicker": "Business insights",
-      "title": "Training, trade fairs and news",
-      "text": "Grants, training, trade fairs, deadlines and community news for Malaysian Indian businesses, in one place.",
-      "cta": "Read business insights",
-      "path": "/en/news",
-      "media": "app-news"
-    },
-    "sourcing": {
-      "kicker": "International sourcing",
-      "title": "Products from India",
-      "text": "A catalogue for sourcing products from India, with prices set by each supplier. Suppliers are still being added.",
-      "cta": "Open the catalogue",
-      "path": "/en/catalogue"
-    },
-    "previewNote": "Screens from the live INOK application, captured on 11 December 2026.",
     "signIn": {
       "text": "Already have an account?",
       "cta": "Sign in",
       "path": "/en/login"
+    },
+    "features": {
+      "heading": "What can you do on INOK?",
+      "cta": {
+        "label": "List your business",
+        "path": "/en/list-your-business"
+      },
+      "directory": {
+        "title": "Find a business",
+        "text": "Search by name, category or state, then message the business directly.",
+        "cta": "Explore directory",
+        "path": "/en/directory"
+      },
+      "cards": [
+        {
+          "art": "shelf",
+          "title": "Show what you sell",
+          "text": "Put your products, services and photos on a page of your own. Listing is free.",
+          "cta": "Create your page",
+          "path": "/en/list-your-business"
+        },
+        {
+          "art": "quotes",
+          "title": "Compare quotations",
+          "text": "See prices, dates and terms clearly before you agree.",
+          "cta": "Request a quotation",
+          "path": "/en/requests/new"
+        },
+        {
+          "art": "route",
+          "title": "Source from India",
+          "text": "Browse wholesale products and ask for a price. Suppliers are still being added.",
+          "cta": "Browse the catalogue",
+          "path": "/en/catalogue"
+        },
+        {
+          "art": "match",
+          "title": "Find business support",
+          "text": "Answer a few questions and see funding and training that may suit your business.",
+          "cta": "Explore programmes",
+          "path": "/en/business-help"
+        }
+      ],
+      "insights": {
+        "title": "Keep up with grants, trade fairs and training",
+        "text": "Business insights brings the news and deadlines that matter to Malaysian Indian businesses into one place.",
+        "cta": "Read business insights",
+        "path": "/en/news"
+      }
+    },
+    "steps": {
+      "heading": "From first message to agreed price",
+      "items": [
+        {
+          "title": "Search",
+          "text": "Look for a business, or post what you need and let businesses come to you."
+        },
+        {
+          "title": "Ask",
+          "text": "Send your questions and keep the whole conversation in one place."
+        },
+        {
+          "title": "Compare",
+          "text": "Open each quotation and check the price, date, deposit and cancellation terms."
+        },
+        {
+          "title": "Agree",
+          "text": "Accept the quotation you want. Both sides keep a record of what was agreed."
+        }
+      ],
+      "note": "You pay the business directly. INOK records the agreement but does not hold or move money."
     }
   },
   "app": {
     "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch. 'short' is used where the header is tight (1180-1279 px wide desktop, and the phone bar for the featured link).",
     "origin": "https://app.inok.my",
     "links": [
-      { "label": "Explore businesses", "short": "Explore", "path": "/en/directory", "featured": true },
-      { "label": "Business opportunities", "short": "Opportunities", "path": "/en/business-help" },
-      { "label": "Business insights", "short": "Insights", "path": "/en/news" }
+      {
+        "label": "Explore businesses",
+        "short": "Explore",
+        "path": "/en/directory",
+        "featured": true
+      },
+      {
+        "label": "Business opportunities",
+        "short": "Opportunities",
+        "path": "/en/business-help"
+      },
+      {
+        "label": "Business insights",
+        "short": "Insights",
+        "path": "/en/news"
+      }
     ],
-    "signIn": { "label": "Sign in", "path": "/en/login" },
-    "list": { "label": "List your business", "path": "/en/list-your-business" },
+    "signIn": {
+      "label": "Sign in",
+      "path": "/en/login"
+    },
+    "list": {
+      "label": "List your business",
+      "path": "/en/list-your-business"
+    },
     "menuLabel": "Menu",
     "appMenuHeading": "INOK marketplace"
   }

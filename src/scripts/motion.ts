@@ -81,59 +81,6 @@ document.addEventListener('click', (e) => {
   spyGroups.forEach((g) => { if (g.open && !g.contains(e.target as Node)) g.open = false; });
 });
 
-/* ---------- Get started: illustrative directory search (types a query, results step in) ----------
-   Static first query without JS or with reduced motion; only runs while on screen. */
-const demo = $<HTMLElement>('[data-demo]');
-if (demo && !reduce) {
-  type Query = { q: string; category: string; states: string[] };
-  const queries: Query[] = JSON.parse(demo.dataset.queries ?? '[]');
-  const qEl = $<HTMLElement>('[data-demo-q]', demo);
-  const catEls = $$<HTMLElement>('[data-demo-cat], [data-demo-rowcat]', demo);
-  const stateEls = $$<HTMLElement>('[data-demo-state]', demo);
-  let run = 0; // bumping this stops the current loop
-  let index = 0;
-  const wait = (ms: number, id: number) => new Promise<boolean>((r) => setTimeout(() => r(id === run), ms));
-
-  const loop = async (id: number) => {
-    if (!qEl || queries.length < 2) return;
-    while (id === run) {
-      if (!(await wait(3200, id))) return; // hold the current result
-      index = (index + 1) % queries.length;
-      const next = queries[index];
-      demo.classList.add('is-searching');
-      while (qEl.textContent) {
-        qEl.textContent = qEl.textContent.slice(0, -1);
-        if (!(await wait(28, id))) return;
-      }
-      demo.classList.add('is-empty');
-      if (!(await wait(450, id))) return;
-      demo.classList.remove('is-empty');
-      for (let k = 1; k <= next.q.length; k++) {
-        qEl.textContent = next.q.slice(0, k);
-        if (!(await wait(70 + Math.random() * 50, id))) return;
-      }
-      if (!(await wait(300, id))) return;
-      catEls.forEach((el) => (el.textContent = next.category));
-      stateEls.forEach((el, i) => (el.textContent = next.states[i] ?? ''));
-      demo.classList.remove('is-searching');
-    }
-  };
-  // On leaving the screen, finish cleanly: show a complete query and its results, then pause.
-  const settle = () => {
-    const q = queries[index];
-    if (!q || !qEl) return;
-    qEl.textContent = q.q;
-    catEls.forEach((el) => (el.textContent = q.category));
-    stateEls.forEach((el, i) => (el.textContent = q.states[i] ?? ''));
-    demo.classList.remove('is-searching', 'is-empty');
-  };
-  new IntersectionObserver(([e]) => {
-    run++;
-    if (e.isIntersecting) loop(run);
-    else settle();
-  }, { threshold: 0.35 }).observe(demo);
-}
-
 /* ---------- Journey: progress line, reached dots, live "you are here" panel ---------- */
 const journey = $<HTMLElement>('[data-journey]');
 const steps = $$<HTMLElement>('[data-step]');
