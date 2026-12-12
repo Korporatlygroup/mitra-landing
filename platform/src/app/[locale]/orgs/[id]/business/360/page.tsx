@@ -85,7 +85,7 @@ export default async function Business360Page({ params }: { params: Promise<{ lo
   const checks = [
     { key: 'profile', ok: Boolean(profile), href: `${base}/onboarding?step=1` },
     { key: 'registration', ok: Boolean(profile && (profile.registration_status === 'unregistered' || profile.ssm_number)), href: `${base}/onboarding?step=2` },
-    { key: 'location', ok: Boolean(profile?.state), href: `${base}/onboarding?step=3` },
+    { key: 'location', ok: Boolean(profile?.state || profile?.region), href: `${base}/onboarding?step=3` },
     { key: 'address', ok: Boolean(priv?.address_line && priv?.postcode), href: `${base}/onboarding?step=3` },
     { key: 'representative', ok: Boolean(rep?.full_name), href: `${base}/onboarding?step=4` },
     { key: 'description', ok: (draft?.description?.length ?? 0) >= 30 && (draft?.headline?.length ?? 0) >= 10, href: `${base}/listing` },

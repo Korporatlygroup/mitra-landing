@@ -1,11 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 import ListingView from '@/components/ListingView';
+import { halalOf } from '@/lib/halal';
 import { Link } from '@/i18n/navigation';
 import type { ListingLinks } from '@/lib/links';
 import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { getOwnerListing } from '@/server/services/directory';
-import { getBusinessProfile, getVerificationSummary, listCategories } from '@/server/services/verification';
+import { getBusinessProfile, getVerificationSummary, listCategories, listProfileCategories } from '@/server/services/verification';
 import PageHeader from '@/components/shared/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,11 +19,12 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
   const ctx = await requireBusinessContext(locale, id, '/listing/preview');
   const db = ctx.session.supabase;
   const t = await getTranslations({ locale });
-  const [profile, listing, categories, claims] = await Promise.all([
+  const [profile, listing, categories, claims, profileCats] = await Promise.all([
     getBusinessProfile(db, id),
     getOwnerListing(db, id),
     listCategories(db),
     getVerificationSummary(db, id),
+    listProfileCategories(db, id),
   ]);
   const back = `/orgs/${id}/business/listing`;
   const draft = listing?.draft;
@@ -53,6 +55,10 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
         data={{
           name: profile.business_name,
           category: cat,
+          categories: profileCats.map((s) => categories.find((c) => c.slug === s)).filter((c) => c !== undefined),
+          halal: halalOf({ status: profile.halal_status, issuer: profile.halal_issuer, cert_ref: profile.halal_cert_ref, expiry: profile.halal_expiry }),
+          country: profile.country,
+          region: profile.region,
           state: profile.state,
           district: profile.district,
           headline: draft.headline ?? null,

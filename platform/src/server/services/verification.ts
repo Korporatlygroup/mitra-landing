@@ -1,3 +1,4 @@
+import type { GroupRow } from '@/lib/category-ui';
 import type { ClaimType } from '@/lib/schemas';
 import { failFrom, ok, type Db, type Result } from './result';
 
@@ -7,7 +8,11 @@ export interface Category {
   id: string;
   slug: string;
   name_en: string;
+  name_ms: string | null;
   name_ta: string;
+  group_slug: string;
+  icon: string;
+  halal_applicable: boolean;
 }
 
 export interface BusinessProfile {
@@ -19,6 +24,14 @@ export interface BusinessProfile {
   business_type: string | null;
   state: string | null;
   district: string | null;
+  /** Operating country (ISO code); region is used outside Malaysia. */
+  country: string;
+  region: string | null;
+  incorporation_country: string | null;
+  halal_status: string;
+  halal_issuer: string | null;
+  halal_cert_ref: string | null;
+  halal_expiry: string | null;
 }
 
 export interface BusinessPrivate {
@@ -82,14 +95,25 @@ const CLAIM_COLUMNS =
 const DOC_COLUMNS = 'id, claim_id, doc_type, display_name, mime_type, size_bytes, scan_status, created_at';
 
 export async function listCategories(db: Db): Promise<Category[]> {
-  const { data } = await db.from('business_categories').select('id, slug, name_en, name_ta').order('sort');
+  const { data } = await db.from('business_categories').select('id, slug, name_en, name_ms, name_ta, group_slug, icon, halal_applicable').order('sort');
   return (data ?? []) as Category[];
+}
+
+export async function listCategoryGroups(db: Db): Promise<GroupRow[]> {
+  const { data } = await db.from('business_category_groups').select('slug, name_en, name_ms, name_ta, icon').order('sort');
+  return (data ?? []) as GroupRow[];
+}
+
+/** Slugs of the business's categories, main one first. */
+export async function listProfileCategories(db: Db, orgId: string): Promise<string[]> {
+  const { data } = await db.from('business_profile_categories').select('position, business_categories(slug)').eq('org_id', orgId).order('position');
+  return (data ?? []).map((r) => (r.business_categories as unknown as { slug: string } | null)?.slug).filter((s): s is string => Boolean(s));
 }
 
 export async function getBusinessProfile(db: Db, orgId: string): Promise<BusinessProfile | null> {
   const { data } = await db
     .from('business_profiles')
-    .select('org_id, business_name, category_id, registration_status, ssm_number, business_type, state, district')
+    .select('org_id, business_name, category_id, registration_status, ssm_number, business_type, state, district, country, region, incorporation_country, halal_status, halal_issuer, halal_cert_ref, halal_expiry')
     .eq('org_id', orgId)
     .maybeSingle();
   return (data as BusinessProfile | null) ?? null;
@@ -110,7 +134,7 @@ export async function getRepresentative(db: Db, orgId: string): Promise<Represen
   return (data as Representative | null) ?? null;
 }
 
-export async function saveBusinessProfile(db: Db, orgId: string, data: Record<string, string | undefined>): Promise<Result<null>> {
+export async function saveBusinessProfile(db: Db, orgId: string, data: Record<string, string | string[] | undefined>): Promise<Result<null>> {
   const clean = Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined));
   const { error } = await db.rpc('save_business_profile', { p_org: orgId, p_data: clean });
   return error ? failFrom(error) : ok(null);

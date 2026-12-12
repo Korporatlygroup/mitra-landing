@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import ActionForm from '@/components/ActionForm';
 import ListingView from '@/components/ListingView';
+import { halalOf } from '@/lib/halal';
 import StatusChip from '@/components/StatusChip';
 import { Link } from '@/i18n/navigation';
 import type { ListingLinks } from '@/lib/links';
@@ -66,6 +67,10 @@ export default async function AdminListingReviewPage({ params }: { params: Promi
               data={{
                 name: prof.business_name,
                 category: cat,
+                categories: (prof.category_ids ?? []).map((id) => categories.find((c) => c.id === id)).filter((c) => c !== undefined),
+                halal: halalOf(prof.halal),
+                country: prof.country,
+                region: prof.region,
                 state: prof.state,
                 district: prof.district,
                 headline: d.headline ?? null,

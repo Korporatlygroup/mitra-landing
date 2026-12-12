@@ -7,7 +7,7 @@ import Icon from '@/components/ui/Icon';
 import Tag, { initialsOf, paletteFor } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
-import { categoryIcon } from '@/lib/category-ui';
+import { COMMON_CATEGORIES, iconOf } from '@/lib/category-ui';
 import { MY_STATES } from '@/lib/schemas';
 import { searchListings } from '@/server/services/directory';
 import { getOptionalUser } from '@/server/session';
@@ -39,12 +39,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const first = supabase ? await searchListings(supabase, { limit: 8 }) : null;
   const data = first?.ok ? first.data : null;
   const categories = data?.categories ?? [];
-  // Per-category counts come from the database (one cheap call each; the directory is small).
-  const counts = supabase
-    ? await Promise.all(categories.map(async (c) => ({ slug: c.slug, n: await searchListings(supabase, { category: c.slug, limit: 1 }).then((r) => (r.ok ? r.data.total : 0)) })))
-    : [];
-  const countOf = (slug: string) => counts.find((c) => c.slug === slug)?.n ?? 0;
-  const shown = categories.filter((c) => countOf(c.slug) > 0).concat(categories.filter((c) => countOf(c.slug) === 0)).slice(0, 12);
+  // Counts arrive with the search result. Categories with businesses come first, then the common ones.
+  const countOf = (slug: string) => categories.find((c) => c.slug === slug)?.n ?? 0;
+  const common = COMMON_CATEGORIES.map((s) => categories.find((c) => c.slug === s)).filter((c) => c !== undefined);
+  const shown = [...new Set([...categories.filter((c) => countOf(c.slug) > 0).sort((a, b) => countOf(b.slug) - countOf(a.slug)), ...common])].slice(0, 12);
   const palette = (i: number) => paletteFor(String(i * 7 + 3));
   const demo = paletteFor('inok-sample');
 
@@ -160,7 +158,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <li key={c.slug}>
                 <Link href={`/directory?category=${c.slug}`} className="cat" style={{ ['--c1' as string]: p.c1, ['--tint' as string]: p.tint }}>
                   <span className="ci">
-                    <Icon name={categoryIcon(c.slug)} size={24} stroke={1.8} />
+                    <Icon name={iconOf(c.icon)} size={24} stroke={1.8} />
                   </span>
                   <strong>{catName(locale, c)}</strong>
                   <span className="mut" style={{ fontSize: '0.8125rem' }}>

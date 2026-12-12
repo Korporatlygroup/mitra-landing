@@ -1,50 +1,40 @@
 import { getTranslations } from 'next-intl/server';
-import { Suspense } from 'react';
+import DirectorySearch from '@/components/directory/DirectorySearch';
 import BusinessCard from '@/components/public/BusinessCard';
-import ReviewedSwitch from '@/components/public/ReviewedSwitch';
+import PageHeader from '@/components/shared/PageHeader';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { catName } from '@/lib/category';
+import { categoryGroups, COMMON_CATEGORIES } from '@/lib/category-ui';
+import { countryName, countryOptions } from '@/lib/countries';
+import { directoryQuery, parseDirectoryFilters, type DirectoryFilters } from '@/lib/directory-filters';
 import { pageTitle } from '@/lib/metadata';
-import { directoryFilterSchema, MY_STATES } from '@/lib/schemas';
 import { searchListings, PAGE_SIZE, type ListingCard, type SearchResult } from '@/server/services/directory';
 import { getOptionalUser } from '@/server/session';
-import PageHeader from '@/components/shared/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'dir.title');
 }
 
-function qs(f: { q?: string; category?: string; state?: string; page?: number; reviewed?: boolean }) {
-  const sp = new URLSearchParams();
-  if (f.q) sp.set('q', f.q);
-  if (f.category) sp.set('category', f.category);
-  if (f.state) sp.set('state', f.state);
-  if (f.reviewed) sp.set('reviewed', '1');
-  if (f.page && f.page > 1) sp.set('page', String(f.page));
-  const s = sp.toString();
-  return s ? `?${s}` : '';
-}
-
-type Filters = { q?: string; category?: string; state?: string; page?: number };
+type Search = Parameters<typeof searchListings>[1];
 
 /** One page of results. With "reviewed only" the pages are read up to a cap and filtered here, so counts and paging stay correct. */
-async function load(db: NonNullable<Awaited<ReturnType<typeof getOptionalUser>>['supabase']>, f: Filters, reviewedOnly: boolean): Promise<SearchResult | null> {
+async function load(db: NonNullable<Awaited<ReturnType<typeof getOptionalUser>>['supabase']>, f: Search, reviewedOnly: boolean): Promise<SearchResult | null> {
   if (!reviewedOnly) {
     const r = await searchListings(db, f);
     return r.ok ? r.data : null;
   }
   const items: ListingCard[] = [];
+  let groups: SearchResult['groups'] = [];
   let categories: SearchResult['categories'] = [];
   for (let p = 1; p <= 10; p++) {
     const r = await searchListings(db, { ...f, page: p, limit: 24 });
     if (!r.ok) return null;
-    categories = r.data.categories;
+    ({ groups, categories } = r.data);
     items.push(...r.data.items.filter((b) => b.reviewed.some((c) => c.decided_at)));
     if (p * 24 >= r.data.total) break;
   }
   const page = f.page ?? 1;
-  return { total: items.length, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), categories };
+  return { total: items.length, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), groups, categories };
 }
 
 export default async function DirectoryPage({
@@ -55,123 +45,142 @@ export default async function DirectoryPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { locale } = await params;
-  const sp = await searchParams;
   const t = await getTranslations({ locale });
-  const one = (k: string) => (typeof sp[k] === 'string' ? (sp[k] as string) : undefined);
-  const parsed = directoryFilterSchema.safeParse({ q: one('q'), category: one('category'), state: one('state'), page: one('page') });
-  const f = parsed.success ? parsed.data : { page: 1 };
-  const reviewedOnly = one('reviewed') === '1';
+  const f = parseDirectoryFilters(await searchParams);
   const { supabase } = await getOptionalUser();
+  const search: Search = { q: f.q, categories: f.categories, country: f.country === 'all' ? undefined : f.country, state: f.state, halal: f.halal, page: f.page };
+  let data = supabase ? await load(supabase, search, f.reviewed) : null;
+  // The halal filter belongs to food-related categories: a hand-made address without one drops the filter instead of applying it unseen.
+  if (supabase && data && f.halal && !data.categories.some((c) => c.halal_applicable && f.categories.includes(c.slug))) {
+    f.halal = undefined;
+    data = await load(supabase, { ...search, halal: undefined }, f.reviewed);
+  }
 
-  const data = supabase ? await load(supabase, f, reviewedOnly) : null;
-  const filtered = Boolean(f.q || f.category || f.state || reviewedOnly);
-  const page = f.page ?? 1;
+  const groups = data ? categoryGroups(locale, data.groups, data.categories) : [];
+  const all = groups.flatMap((g) => g.items);
+  const nameOf = (slug: string) => all.find((c) => c.slug === slug)?.name ?? slug;
+  const tiles = COMMON_CATEGORIES.map((s) => all.find((c) => c.slug === s)).filter((c) => c !== undefined);
   const pages = data ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : 1;
-  const activeCat = data?.categories.find((c) => c.slug === f.category);
-  const keep = { q: f.q, state: f.state, reviewed: reviewedOnly };
+  const link = (change: Partial<DirectoryFilters>) => `/directory${directoryQuery({ ...f, page: 1, ...change })}`;
+  const without = (slug: string): Partial<DirectoryFilters> => {
+    const categories = f.categories.filter((c) => c !== slug);
+    return { categories, halal: all.some((c) => c.halal && categories.includes(c.slug)) ? f.halal : undefined };
+  };
+  const active: { name: string; href: string }[] = [
+    ...(f.q ? [{ name: `“${f.q}”`, href: link({ q: undefined }) }] : []),
+    ...(f.country !== 'MY' ? [{ name: f.country === 'all' ? t('uiDir.allCountries') : countryName(locale, f.country), href: link({ country: 'MY' }) }] : []),
+    ...(f.state ? [{ name: f.state, href: link({ state: undefined }) }] : []),
+    ...f.categories.map((c) => ({ name: nameOf(c), href: link(without(c)) })),
+    ...(f.halal ? [{ name: t(f.halal === 'certified' ? 'uiDir.halalCertified' : 'uiDir.halalSuitable'), href: link({ halal: undefined }) }] : []),
+    ...(f.reviewed ? [{ name: t('dir2.reviewedOnly'), href: link({ reviewed: false }) }] : []),
+  ];
 
   return (
     <div className="wide dir">
-      <div className="dir-head">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <PageHeader title={t('dir.title')} />
-          {data ? (
-            <span className="mut" style={{ fontSize: '0.95rem' }} aria-live="polite">
-              <strong style={{ color: 'var(--ink)' }}>{t('dir2.results', { n: data.total })}</strong>
-              {activeCat ? t('dir2.inCategory', { category: catName(locale, activeCat) }) : ''}
-            </span>
+      <PageHeader title={t('dir.title')} />
+      <DirectorySearch key={directoryQuery(f)} filters={f} groups={groups} countries={countryOptions(locale)} />
+
+      {tiles.length > 0 ? (
+        <nav aria-labelledby="dir-browse">
+          <h2 id="dir-browse" className="dirx-h">
+            {t('uiDir.browse')}
+          </h2>
+          <ul className="dir-tiles">
+            {tiles.map((c) => {
+              const on = f.categories.includes(c.slug);
+              return (
+                <li key={c.slug}>
+                  <Link href={link(on ? without(c.slug) : { categories: [...f.categories, c.slug] })} aria-current={on ? 'true' : undefined} className="dir-tile" scroll={false}>
+                    <Icon name={c.icon} size={20} stroke={1.8} />
+                    <span>{c.name}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      ) : null}
+
+      <section aria-labelledby="dir-results" className="dirx-results">
+        <div className="dirx-results-head">
+          <h2 id="dir-results" className="dirx-h" aria-live="polite">
+            {data ? t('dir2.results', { n: data.total }) : t('uiDir.results')}
+          </h2>
+          {active.length > 0 ? (
+            <ul className="pill-list" aria-label={t('uiDir.activeFilters')}>
+              {active.map((a) => (
+                <li key={a.name}>
+                  <Link href={a.href} className="pill-x" aria-label={t('uiDir.remove', { name: a.name })} scroll={false}>
+                    {a.name}
+                    <Icon name="x" size={14} stroke={2.4} />
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/directory" className="pill-clear" scroll={false}>
+                  {t('uiDir.clearAll')}
+                </Link>
+              </li>
+            </ul>
           ) : null}
         </div>
-        <form method="get" className="dir-search" role="search" aria-label={t('dir.searchLabel')}>
-          <Icon name="search" size={18} />
-          <label className="sr" htmlFor="q">
-            {t('dir.q')}
-          </label>
-          <input id="q" name="q" type="search" defaultValue={f.q ?? ''} maxLength={80} placeholder={t('dir2.searchPlaceholder')} />
-          <label className="sr" htmlFor="state">
-            {t('dir.state')}
-          </label>
-          <select id="state" name="state" defaultValue={f.state ?? ''}>
-            <option value="">{t('dir.anyState')}</option>
-            {MY_STATES.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </select>
-          {f.category ? <input type="hidden" name="category" value={f.category} /> : null}
-          {reviewedOnly ? <input type="hidden" name="reviewed" value="1" /> : null}
-          <button type="submit" className="btn btn-primary btn-sm">
-            {t('dir.search')}
-          </button>
-        </form>
-      </div>
+        <p className="review-explain">{t('dir.reviewLimit')}</p>
 
-      <p className="review-explain">{t('dir.reviewLimit')}</p>
-
-      <div className="dir-filters">
-        <nav className="fchip-row" aria-label={t('dir.category')}>
-          <Link href={`/directory${qs({ ...keep })}`} className="fchip" aria-current={!f.category ? 'true' : undefined}>
-            {t('dir2.all')}
-          </Link>
-          {(data?.categories ?? []).map((c) => (
-            <Link key={c.slug} href={`/directory${qs({ ...keep, category: c.slug })}`} className="fchip" aria-current={f.category === c.slug ? 'true' : undefined}>
-              {catName(locale, c)}
-            </Link>
-          ))}
-        </nav>
-        <span className="grow" />
-        <Suspense fallback={null}>
-          <ReviewedSwitch />
-        </Suspense>
-      </div>
-
-      {!data ? (
-        <p className="message message-error" role="alert">
-          {t('dir.unavailable')}
-        </p>
-      ) : data.items.length === 0 ? (
-        <section className="empty" aria-labelledby="none-h">
-          <h2 id="none-h" style={{ margin: 0, fontSize: '1rem' }}>
-            {t('dir.noneTitle')}
-          </h2>
-          <p className="mut" style={{ margin: 0 }}>
-            {t('dir.noneBody')}
+        {!data ? (
+          <p className="message message-error" role="alert">
+            {t('dir.unavailable')}
           </p>
-          {filtered ? (
-            <Link href="/directory" className="btn btn-secondary btn-sm">
-              {t('dir.noneClear')}
-            </Link>
-          ) : null}
-        </section>
-      ) : (
-        <>
-          <ul className="biz-grid">
-            {data.items.map((b) => (
-              <li key={b.slug} style={{ display: 'flex' }}>
-                <div style={{ width: '100%', display: 'flex' }}>
+        ) : data.items.length === 0 ? (
+          <div className="empty">
+            <h3 style={{ margin: 0, fontSize: '1.125rem' }}>{t('dir.noneTitle')}</h3>
+            <p className="mut" style={{ margin: 0 }}>
+              {t('dir.noneBody')}
+            </p>
+            {active.length > 0 ? (
+              <p className="mut" style={{ margin: 0 }}>
+                {t('uiDir.emptyTips')}
+              </p>
+            ) : null}
+            <div className="dirx-empty-actions">
+              {f.country !== 'all' ? (
+                <Link href={link({ country: 'all', state: undefined })} className="btn btn-secondary">
+                  {t('uiDir.emptyAllCountries')}
+                </Link>
+              ) : null}
+              {active.length > 0 ? (
+                <Link href="/directory" className="btn btn-secondary">
+                  {t('dir.noneClear')}
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        ) : (
+          <>
+            <ul className="biz-grid">
+              {data.items.map((b) => (
+                <li key={b.slug}>
                   <BusinessCard b={b} locale={locale} withDesc />
-                </div>
-              </li>
-            ))}
-          </ul>
-          {pages > 1 ? (
-            <nav aria-label={t('dir.pages')} className="dir-pages">
-              {page > 1 ? (
-                <Link href={`/directory${qs({ ...f, reviewed: reviewedOnly, page: page - 1 })}`} className="btn btn-secondary btn-sm">
-                  {t('dir.prev')}
-                </Link>
-              ) : null}
-              <span>{t('dir.pageOf', { page, pages })}</span>
-              {page < pages ? (
-                <Link href={`/directory${qs({ ...f, reviewed: reviewedOnly, page: page + 1 })}`} className="btn btn-secondary btn-sm">
-                  {t('dir.next')}
-                </Link>
-              ) : null}
-            </nav>
-          ) : null}
-        </>
-      )}
+                </li>
+              ))}
+            </ul>
+            {pages > 1 ? (
+              <nav aria-label={t('dir.pages')} className="dir-pages">
+                {f.page > 1 ? (
+                  <Link href={link({ page: f.page - 1 })} className="btn btn-secondary">
+                    {t('dir.prev')}
+                  </Link>
+                ) : null}
+                <span>{t('dir.pageOf', { page: f.page, pages })}</span>
+                {f.page < pages ? (
+                  <Link href={link({ page: f.page + 1 })} className="btn btn-secondary">
+                    {t('dir.next')}
+                  </Link>
+                ) : null}
+              </nav>
+            ) : null}
+          </>
+        )}
+      </section>
 
       <div className="dir-banner">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 320px' }}>

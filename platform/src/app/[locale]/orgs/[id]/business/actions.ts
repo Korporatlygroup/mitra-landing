@@ -11,6 +11,7 @@ import {
   businessStep2Schema,
   businessStep3Schema,
   businessStep4Schema,
+  categoryPayload,
   removeDocumentSchema,
   submitClaimSchema,
   uploadMetaSchema,
@@ -53,7 +54,7 @@ export async function saveStep1Action(_prev: FormState, formData: FormData): Pro
   const d = p.data;
   const r = await saveBusinessProfile(supabase, d.orgId, {
     business_name: d.business_name,
-    category_slug: d.category_slug,
+    ...categoryPayload(d),
     registration_status: d.registered === 'yes' ? 'registered' : 'unregistered',
   });
   if (!r.ok) return failure(r.errorKey, nonSecretValues(p.raw));
@@ -80,6 +81,9 @@ export async function saveStep3Action(_prev: FormState, formData: FormData): Pro
   if (!user) return failure('unauthenticated');
   const d = p.data;
   const r = await saveBusinessProfile(supabase, d.orgId, {
+    country: d.country,
+    region: d.region,
+    incorporation_country: d.incorporation_country ?? '',
     state: d.state,
     district: d.district,
     address_line: d.address_line,

@@ -75,7 +75,7 @@ create function tt.found(p jsonb, p_org uuid) returns boolean language sql stabl
   select exists (select 1 from jsonb_array_elements(p -> 'items') i where i ->> 'slug' = tt.slug(p_org))
 $$;
 
-select plan(65);
+select plan(67);
 
 -- ============================ TAXONOMY ============================
 select is((select count(*)::int from public.business_category_groups), 14, 'T1 fourteen industry groups');
@@ -102,7 +102,7 @@ select is((select count(*)::int from public.business_profiles where country <> '
 select ok(not has_table_privilege('anon', 'public.business_category_groups', 'select'), 'G1 anon cannot read groups directly');
 select ok(not has_table_privilege('anon', 'public.business_profile_categories', 'select'), 'G2 anon cannot read profile categories');
 select ok(not has_table_privilege('anon', 'public.business_listing_categories', 'select'), 'G3 anon cannot read listing categories');
-select ok(not has_table_privilege('authenticated', 'public.business_listing_categories', 'select'), 'G4 the published copy is read through the RPCs only');
+select ok(not has_table_privilege('authenticated', 'public.business_listing_categories', 'insert,update,delete'), 'G4 no direct writes to the published copy');
 select ok(not has_table_privilege('authenticated', 'public.business_profile_categories', 'insert,update,delete'), 'G5 no direct writes to profile categories');
 select ok(not has_table_privilege('authenticated', 'public.business_category_groups', 'insert,update,delete'), 'G6 no direct writes to groups');
 select ok(has_function_privilege('anon', 'public.search_listings(text, text, text, integer, integer, text[], text, text)', 'execute'), 'G7 anon can search');
@@ -194,6 +194,11 @@ select tt.publish(tt.oid('R'), 'tt_r_owner', 'tt_rev', 'retail-shop');
 select tt.publish(tt.oid('S'), 'tt_s_owner', 'tt_rev', 'wholesale-trading');
 -- A business with a private assistance-profile halal answer but no public declaration.
 insert into public.gov_assistance_profiles (org_id, halal) values (tt.oid('R'), 'certified');
+
+select tt.act('tt_f_viewer');
+select is((select count(*)::int from public.business_listing_categories where org_id = tt.oid('F')), 2, 'P0a a member reads the published copy');
+select tt.act('tt_x_user');
+select is((select count(*)::int from public.business_listing_categories where org_id = tt.oid('F')), 0, 'P0b a non-member does not');
 
 select tt.anon();
 select is((public.get_listing(tt.slug(tt.oid('F'))) -> 'halal' ->> 'status'), 'certified_declared', 'P1 the declaration is public after review');

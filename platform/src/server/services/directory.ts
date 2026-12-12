@@ -1,3 +1,4 @@
+import type { CategoryRow, GroupRow } from '@/lib/category-ui';
 import { failFrom, ok, type Db, type Result } from './result';
 
 /** Services for Phase 3: directory listings, customer requests, matching, invitations, reports. Each call is one RPC. */
@@ -14,10 +15,26 @@ export interface ReviewedClaim {
   decided_at: string | null;
 }
 
+/** The business's own halal statement (never verified by INOK). Null when no food-related category applies or nothing was declared. */
+export interface HalalDeclaration {
+  status: 'certified_declared' | 'self_declared_suitable' | 'not_halal';
+  expiry: string | null;
+  expired: boolean;
+  /** Profile page only. */
+  issuer?: string | null;
+  cert_ref?: string | null;
+}
+
 export interface ListingCard {
   slug: string;
   name: string;
-  category: { slug: string; name_en: string; name_ta: string };
+  category: CategoryRow;
+  /** Up to three, main one first. */
+  categories?: CategoryRow[];
+  /** Operating country (ISO code); region is used outside Malaysia, state inside it. */
+  country?: string;
+  region?: string | null;
+  halal?: HalalDeclaration | null;
   state: string | null;
   district: string | null;
   headline: string | null;
@@ -49,7 +66,7 @@ export interface ListingDetail extends ListingCard {
   links?: Partial<Record<'whatsapp' | 'website' | 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'youtube' | 'google_maps', string>> | null;
   hours?: string | null;
   service_details: ServiceDetail[];
-  portfolio: { title: string; description: string | null; category_slug?: string | null; project_date?: string | null }[];
+  portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; project_date?: string | null }[];
 }
 
 export interface SearchResult {
@@ -57,7 +74,8 @@ export interface SearchResult {
   limit: number;
   offset: number;
   items: ListingCard[];
-  categories: { slug: string; name_en: string; name_ta: string }[];
+  groups: GroupRow[];
+  categories: CategoryRow[];
 }
 
 export const PAGE_SIZE = 12;
@@ -85,7 +103,16 @@ export interface ListingDraft {
   hours?: string | null;
   services?: DraftService[];
   portfolio?: { title: string; description: string | null; category_slug?: string | null; project_date?: string | null }[];
-  profile?: { business_name: string; category_id: string; state: string | null; district: string | null };
+  profile?: {
+    business_name: string;
+    category_id: string;
+    category_ids?: string[];
+    state: string | null;
+    district: string | null;
+    country?: string;
+    region?: string | null;
+    halal?: { status: string; issuer: string | null; cert_ref: string | null; expiry: string | null };
+  };
 }
 
 export type ListingLiveStatus = 'unpublished' | 'published' | 'suspended';
@@ -238,13 +265,15 @@ export interface ReportRow {
 
 export function searchListings(
   db: Db,
-  f: { q?: string; category?: string; state?: string; page?: number; limit?: number },
+  f: { q?: string; categories?: string[]; country?: string; state?: string; halal?: 'suitable' | 'certified'; page?: number; limit?: number },
 ): Promise<Result<SearchResult>> {
   const page = Math.max(1, Math.min(f.page ?? 1, 80));
   const limit = Math.max(1, Math.min(f.limit ?? PAGE_SIZE, 24));
   return rpc<SearchResult>(db, 'search_listings', {
     p_q: f.q || null,
-    p_category: f.category || null,
+    p_categories: f.categories?.length ? f.categories : null,
+    p_country: f.country || null,
+    p_halal: f.halal || null,
     p_state: f.state || null,
     p_limit: limit,
     p_offset: (page - 1) * limit,

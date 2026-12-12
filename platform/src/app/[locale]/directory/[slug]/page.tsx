@@ -22,8 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: r?.ok ? r.data.name : t('title') };
 }
 
-export default async function ListingPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+export default async function ListingPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ ask?: string }> }) {
   const { locale, slug } = await params;
+  const ask = (await searchParams).ask === '1';
   const t = await getTranslations({ locale });
   const { supabase, user } = await getOptionalUser();
   if (!supabase) notFound();
@@ -70,7 +71,7 @@ export default async function ListingPage({ params }: { params: Promise<{ locale
             {t('dir2.back')}
           </Link>
         }
-        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} next={next} />}
+        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} next={next} autoOpen={ask} />}
         reviews={reviewList}
       />
 

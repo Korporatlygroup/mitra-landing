@@ -278,10 +278,14 @@ create policy business_category_groups_select on public.business_category_groups
 create policy business_profile_categories_select on public.business_profile_categories for select to authenticated
   using (exists (select 1 from public.business_profiles bp where bp.org_id = business_profile_categories.org_id));
 
+-- Members see the published copy of their own business.
+create policy business_listing_categories_select on public.business_listing_categories for select to authenticated
+  using (private.is_member(org_id));
+
 revoke all on public.business_category_groups, public.business_profile_categories, public.business_listing_categories
   from public, anon, authenticated;
-grant select on public.business_category_groups, public.business_profile_categories to authenticated;
--- business_listing_categories: no direct access; public reads go through search_listings / get_listing.
+grant select on public.business_category_groups, public.business_profile_categories, public.business_listing_categories to authenticated;
+-- Everyone else reads the published categories through search_listings / get_listing.
 
 ------------------------------------------------------------------------------------------------
 -- Owner write path: save_business_profile (re-declared; new keys are optional)

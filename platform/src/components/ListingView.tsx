@@ -1,11 +1,14 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import HalalDeclarationCard from '@/components/directory/HalalDeclarationCard';
 import ProfileLayout from '@/components/public/ProfileLayout';
 import Icon from '@/components/ui/Icon';
 import Tag, { initialsOf, paletteFor } from '@/components/ui/Tag';
 import { catName } from '@/lib/category';
+import type { CategoryRow } from '@/lib/category-ui';
+import { placeText } from '@/lib/place';
 import { LINK_KINDS, safeLinkHref, whatsappHref, type ListingLinks } from '@/lib/links';
-import type { ReviewedClaim, ServiceDetail } from '@/server/services/directory';
+import type { HalalDeclaration, ReviewedClaim, ServiceDetail } from '@/server/services/directory';
 
 export interface PublicProduct {
   id: string;
@@ -20,7 +23,12 @@ export interface PublicProduct {
 export interface ListingViewData {
   slug?: string;
   name: string;
-  category: { slug?: string; name_en: string; name_ta: string } | null;
+  category: CategoryRow | null;
+  /** Up to three, main one first. */
+  categories?: CategoryRow[];
+  country?: string;
+  region?: string | null;
+  halal?: HalalDeclaration | null;
   state: string | null;
   district: string | null;
   headline: string | null;
@@ -32,7 +40,7 @@ export interface ListingViewData {
   reviewed: ReviewedClaim[];
   accepting_requests: boolean;
   service_details: ServiceDetail[];
-  portfolio: { title: string; description: string | null; category_slug?: string | null; project_date?: string | null }[];
+  portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; project_date?: string | null }[];
   serves_nationwide?: boolean;
   serves_states?: string[];
   products?: PublicProduct[];
@@ -58,13 +66,14 @@ export default async function ListingView({
 }) {
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
-  const msgCategory = (slug: string) => t(`categories.${slug}`);
+  const msgCategory = (slug: string) => (t.has(`categories.${slug}`) ? t(`categories.${slug}`) : slug);
   const H = headingLevel === 1 ? 'h1' : 'h2';
-  const place = [data.district, data.state].filter(Boolean).join(', ');
+  const place = placeText(locale, data);
   const reviewed = data.reviewed.filter((c) => c.decided_at);
   const pal = paletteFor(data.slug ?? data.name);
   const palStyle = { ['--c1' as string]: pal.c1, ['--c2' as string]: pal.c2, ['--tint' as string]: pal.tint };
   const cat = data.category ? catName(locale, data.category) : '';
+  const cats = (data.categories ?? []).map((c) => catName(locale, c));
   const money = (cents: number) => `RM ${fmt.number(cents / 100, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const serves = data.serves_nationwide ? t('dir2.allMalaysia') : (data.serves_states ?? []).join(', ');
   const minOrders = data.service_details.filter((s) => s.min_order_qty).map((s) => `${s.min_order_qty} ${s.min_order_unit ?? ''}`.trim());
@@ -123,7 +132,7 @@ export default async function ListingView({
                 {p.category_slug || p.project_date ? (
                   <p className="mut svc-meta">
                     {[
-                      p.category_slug ? msgCategory(p.category_slug) : null,
+                      p.category ? catName(locale, p.category) : p.category_slug ? msgCategory(p.category_slug) : null,
                       p.project_date ? fmt.dateTime(new Date(`${p.project_date}T00:00:00Z`), { month: 'long', year: 'numeric', timeZone: 'UTC' }) : null,
                     ]
                       .filter(Boolean)
@@ -262,7 +271,14 @@ export default async function ListingView({
           {t('dir.reviewLimit')} {t('dir2.reviewNote')}
         </span>
       </div>
+      {data.halal ? <HalalDeclarationCard halal={data.halal} locale={locale} /> : null}
       <div className="card" style={{ padding: 22 }}>
+        {cats.length > 1 ? (
+          <div className="row">
+            <span className="mut">{t('uiDir.categories')}</span>
+            <span style={{ textAlign: 'right' }}>{cats.join(', ')}</span>
+          </div>
+        ) : null}
         {serves ? (
           <div className="row">
             <span className="mut">{t('dir2.detailServes')}</span>
