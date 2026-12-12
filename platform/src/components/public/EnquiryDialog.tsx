@@ -27,6 +27,7 @@ export default function EnquiryDialog({
   signedIn,
   orgs,
   next,
+  autoOpen = false,
 }: {
   slug: string;
   name: string;
@@ -34,10 +35,12 @@ export default function EnquiryDialog({
   signedIn: boolean;
   orgs: { id: string; name: string }[];
   next: string;
+  /** Opened straight from "Ask for a quote" on a directory card. */
+  autoOpen?: boolean;
 }) {
   const t = useTranslations();
   const locale = useLocale();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(autoOpen);
   const [state, action] = useActionState(sendEnquiryAction, idle);
   const formRef = useRef<HTMLFormElement>(null);
   const sent = state.status === 'success';

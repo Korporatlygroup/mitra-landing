@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { nonSecretValues, parseForm } from '@/lib/form';
 import { failure, type FormState } from '@/lib/form-state';
-import { MY_STATES, businessStep1Schema, uuidSchema } from '@/lib/schemas';
+import { businessStep1Schema, categoryPayload, checkLocation, locationFields, uuidSchema } from '@/lib/schemas';
 import { actionUser } from '@/server/action-user';
 import { getOwnerListing, saveListingDraft, submitListing } from '@/server/services/directory';
 import { getBusinessProfile, listCategories, saveBusinessProfile } from '@/server/services/verification';
@@ -20,9 +20,9 @@ const formBase = { orgId: uuidSchema, locale: z.enum(['en', 'ms', 'ta']) };
 
 const step2Schema = z.object({
   ...formBase,
-  state: z.enum(MY_STATES, 'invalid_state'),
+  ...locationFields,
   district: z.preprocess((v) => (typeof v === 'string' && v.trim() === '' ? undefined : v), z.string().trim().max(80, 'invalid_district').optional()),
-});
+}).superRefine(checkLocation);
 const step3Schema = z.object({
   ...formBase,
   headline: z.string('invalid_headline').trim().min(10, 'invalid_headline').max(120, 'invalid_headline'),
@@ -40,7 +40,7 @@ export async function quickStep1Action(_prev: FormState, formData: FormData): Pr
   const d = p.data;
   const r = await saveBusinessProfile(supabase, d.orgId, {
     business_name: d.business_name,
-    category_slug: d.category_slug,
+    ...categoryPayload(d),
     registration_status: d.registered === 'yes' ? 'registered' : 'unregistered',
   });
   if (!r.ok) return failure(r.errorKey, nonSecretValues(p.raw));
@@ -54,7 +54,7 @@ export async function quickStep2Action(_prev: FormState, formData: FormData): Pr
   const { supabase, user } = await actionUser();
   if (!user) return failure('unauthenticated');
   const d = p.data;
-  const r = await saveBusinessProfile(supabase, d.orgId, { state: d.state, district: d.district });
+  const r = await saveBusinessProfile(supabase, d.orgId, { country: d.country, state: d.state, region: d.region, district: d.district });
   if (!r.ok) return failure(r.errorKey, nonSecretValues(p.raw));
   revalidatePath('/', 'layout');
   return redirect(`${base(d.locale, d.orgId)}?step=3`);
@@ -67,13 +67,13 @@ export async function quickStep3Action(_prev: FormState, formData: FormData): Pr
   if (!user) return failure('unauthenticated');
   const d = p.data;
   const [profile, categories, listing] = await Promise.all([getBusinessProfile(supabase, d.orgId), listCategories(supabase), getOwnerListing(supabase, d.orgId)]);
-  if (!profile || !profile.state) return failure('listing_incomplete');
+  if (!profile || !(profile.state || profile.region)) return failure('listing_incomplete');
   const existing = listing?.draft?.services ?? [];
   const slug = categories.find((c) => c.id === profile.category_id)?.slug;
   if (existing.length === 0 && (!d.service_name || !slug)) return failure('invalid_service_name', nonSecretValues(p.raw));
   const services = existing.length > 0
     ? existing
-    : [{ name: d.service_name!, description: null, category_slug: slug!, nationwide: d.coverage === 'all', areas: d.coverage === 'state' ? [profile.state] : [], min_order_qty: null, min_order_unit: null, lead_time_days: null, capacity_note: null }];
+    : [{ name: d.service_name!, description: null, category_slug: slug!, nationwide: d.coverage === 'all', areas: d.coverage === 'state' && profile.state ? [profile.state] : [], min_order_qty: null, min_order_unit: null, lead_time_days: null, capacity_note: null }];
   const draft = listing?.draft ?? {};
   const saved = await saveListingDraft(
     supabase,

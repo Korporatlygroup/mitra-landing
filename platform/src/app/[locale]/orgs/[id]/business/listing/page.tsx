@@ -1,14 +1,16 @@
 import { getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
-import { Field, SelectField } from '@/components/Field';
+import CategorySelect from '@/components/directory/CategorySelect';
+import { Field } from '@/components/Field';
 import StatusChip from '@/components/StatusChip';
 import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
+import { categoryGroups } from '@/lib/category-ui';
 import { pageTitle } from '@/lib/metadata';
 import { MY_STATES } from '@/lib/schemas';
 import { requireBusinessContext } from '@/server/business-context';
 import { getOwnerListing, listListingEvents, type DraftService } from '@/server/services/directory';
-import { getBusinessProfile, listCategories } from '@/server/services/verification';
+import { getBusinessProfile, listCategories, listCategoryGroups, listProfileCategories } from '@/server/services/verification';
 import {
   acceptingAction,
   republishListingAction,
@@ -35,11 +37,13 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
   const base = `/orgs/${id}/business`;
   const canPublish = ctx.perms.has('listing:publish');
 
-  const [profile, listing, categories, events] = await Promise.all([
+  const [profile, listing, categories, events, groups, profileCats] = await Promise.all([
     getBusinessProfile(db, id),
     getOwnerListing(db, id),
     listCategories(db),
     listListingEvents(db, id, 5),
+    listCategoryGroups(db),
+    listProfileCategories(db, id),
   ]);
 
   if (!profile) {
@@ -51,6 +55,8 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
     );
   }
 
+  const catGroups = categoryGroups(locale, groups, categories);
+  const chosen = profileCats.map((slug) => categories.find((c) => c.slug === slug)).filter((c) => c !== undefined);
   const draft = listing?.draft ?? {};
   const version = listing?.draft_version ?? 0;
   const review = listing?.review_status ?? 'editing';
@@ -108,6 +114,24 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
               {t('listing.viewPublic')}
             </Link>
           ) : null}
+        </p>
+      </section>
+
+      <section aria-labelledby="cats-h" className="card">
+        <h2 id="cats-h" style={{ marginTop: 0 }}>
+          {t('uiDir.listingCats')}
+        </h2>
+        <p>{chosen.map((c) => catName(locale, c)).join(', ')}</p>
+        {chosen.some((c) => c.halal_applicable) ? (
+          <p>
+            {t('uiDir.halalTitle')}: {t(`uiDir.halalCard.${profile.halal_status}`)}
+          </p>
+        ) : null}
+        <p className="hint">{t('uiDir.listingCatsHelp')}</p>
+        <p>
+          <Link href={`/orgs/${id}/business/onboarding?step=1`} locale={locale} className="btn btn-secondary">
+            {t('uiDir.change')}
+          </Link>
         </p>
       </section>
 
@@ -171,13 +195,10 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
               <fieldset key={i}>
                 <legend>{t('listing.serviceN', { n: i + 1 })}</legend>
                 <Field id={`svc_name_${i}`} name={`svc_name_${i}`} label={t('listing.svcName')} hint={t('listing.svcNameHint')} defaultValue={s?.name ?? ''} maxLength={120} />
-                <SelectField id={`svc_cat_${i}`} name={`svc_cat_${i}`} label={t('listing.svcCategory')} defaultValue={s?.category_slug ?? categories.find((c) => c.id === profile.category_id)?.slug ?? ''}>
-                  {categories.map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {catName(locale, c)}
-                    </option>
-                  ))}
-                </SelectField>
+                <div className="field">
+                  <label htmlFor={`svc_cat_${i}`}>{t('listing.svcCategory')}</label>
+                  <CategorySelect id={`svc_cat_${i}`} name={`svc_cat_${i}`} groups={catGroups} defaultValue={s?.category_slug ?? profileCats[0] ?? ''} />
+                </div>
                 <div className="field">
                   <label htmlFor={`svc_desc_${i}`}>{t('listing.svcDescription')}</label>
                   <textarea id={`svc_desc_${i}`} name={`svc_desc_${i}`} rows={3} maxLength={600} defaultValue={s?.description ?? ''} />
@@ -216,14 +237,10 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
             <fieldset key={i}>
               <legend>{t('listing.exampleN', { n: i + 1 })}</legend>
               <Field id={`pf_title_${i}`} name={`pf_title_${i}`} label={t('listing.pfTitle')} defaultValue={portfolio[i]?.title ?? ''} maxLength={120} />
-              <SelectField id={`pf_cat_${i}`} name={`pf_cat_${i}`} label={t('listing.pfCategory')} defaultValue={portfolio[i]?.category_slug ?? ''}>
-                <option value="">{t('listing.pfNoCategory')}</option>
-                {categories.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {catName(locale, c)}
-                  </option>
-                ))}
-              </SelectField>
+              <div className="field">
+                <label htmlFor={`pf_cat_${i}`}>{t('listing.pfCategory')}</label>
+                <CategorySelect id={`pf_cat_${i}`} name={`pf_cat_${i}`} groups={catGroups} empty={t('listing.pfNoCategory')} defaultValue={portfolio[i]?.category_slug ?? ''} />
+              </div>
               <div className="field">
                 <label htmlFor={`pf_date_${i}`}>{t('listing.pfDate')}</label>
                 <input id={`pf_date_${i}`} name={`pf_date_${i}`} type="month" max={new Date().toISOString().slice(0, 7)} defaultValue={portfolio[i]?.project_date?.slice(0, 7) ?? ''} />

@@ -2,6 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import ActionForm from '@/components/ActionForm';
 import ClaimDocuments from '@/components/ClaimDocuments';
+import BusinessCategoryFields from '@/components/directory/BusinessCategoryFields';
+import LocationFields from '@/components/directory/LocationFields';
 import { Field, SelectField } from '@/components/Field';
 import StatusBadge from '@/components/shared/StatusBadge';
 import Icon from '@/components/ui/Icon';
@@ -9,8 +11,11 @@ import Logo from '@/components/ui/Logo';
 import LivePreview from '@/components/workspace/LivePreview';
 import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
+import { categoryGroups } from '@/lib/category-ui';
+import { countryOptions } from '@/lib/countries';
+import { placeText } from '@/lib/place';
 import { pageTitle } from '@/lib/metadata';
-import { BUSINESS_TYPES, CLAIM_TYPES, MY_STATES, REP_ROLES } from '@/lib/schemas';
+import { BUSINESS_TYPES, CLAIM_TYPES, REP_ROLES } from '@/lib/schemas';
 import { requireBusinessContext } from '@/server/business-context';
 import { findPublishedDuplicates } from '@/server/services/directory';
 import { requestMembershipAction } from '../../../join-actions';
@@ -20,6 +25,8 @@ import {
   getBusinessProfile,
   getRepresentative,
   listCategories,
+  listCategoryGroups,
+  listProfileCategories,
   listClaims,
   listDocuments,
 } from '@/server/services/verification';
@@ -61,7 +68,14 @@ export default async function OnboardingPage({
     );
   }
 
-  const [profile, priv, rep, categories] = await Promise.all([getBusinessProfile(db, id), getBusinessPrivate(db, id), getRepresentative(db, id), listCategories(db)]);
+  const [profile, priv, rep, categories, groups, profileCats] = await Promise.all([
+    getBusinessProfile(db, id),
+    getBusinessPrivate(db, id),
+    getRepresentative(db, id),
+    listCategories(db),
+    listCategoryGroups(db),
+    listProfileCategories(db, id),
+  ]);
   if (!profile && step > 1) redirect(`/${locale}${base}/onboarding?step=1`);
   if (step === 2 && profile && profile.registration_status !== 'registered') redirect(`/${locale}${base}/onboarding?step=3`);
 
@@ -82,7 +96,7 @@ export default async function OnboardingPage({
     const sections: { key: string; title: string; done: boolean; skip?: boolean; lines: string[]; step: number }[] = [
       { key: 'identity', title: t('ob.s1.title'), done: Boolean(profile), step: 1, lines: [profile?.business_name ?? '', cat0 ? catName(locale, cat0) : '', profile ? (registered ? t('ob.s1.yes') : t('ob.s1.no')) : ''].filter(Boolean) },
       { key: 'registration', title: t('ob.s2.title'), done: Boolean(profile?.ssm_number), skip: Boolean(profile) && !registered, step: 2, lines: [profile?.ssm_number ?? '', profile?.business_type ? t(`businessTypes.${profile.business_type}`) : ''].filter(Boolean) },
-      { key: 'location', title: t('ob.s3.title'), done: Boolean(profile?.state), step: 3, lines: [[profile?.district, profile?.state].filter(Boolean).join(', '), priv?.address_line ? t('onb2.addressSaved') : ''].filter(Boolean) },
+      { key: 'location', title: t('ob.s3.title'), done: Boolean(profile?.state || profile?.region), step: 3, lines: [(profile ? placeText(locale, profile) : ''), priv?.address_line ? t('onb2.addressSaved') : ''].filter(Boolean) },
       { key: 'rep', title: t('ob.s4.title'), done: Boolean(rep?.full_name), step: 4, lines: [rep?.full_name ?? '', rep?.role_title ? t(`repRoles.${rep.role_title}`) : ''].filter(Boolean) },
     ];
     body = (
@@ -152,17 +166,13 @@ export default async function OnboardingPage({
         <ActionForm action={saveStep1Action} submitLabel={t('ob.next')} secondary={secondary}>
           {hidden}
           <Field id="business_name" name="business_name" label={t('ob.s1.name')} defaultValue={profile?.business_name ?? ctx.org.name} required minLength={2} maxLength={160} />
-          <div className="field">
-            <label htmlFor="category_slug">{t('ob.s1.category')}</label>
-            <select id="category_slug" name="category_slug" required defaultValue={categories.find((c) => c.id === profile?.category_id)?.slug ?? ''}>
-              <option value="">{t('ob.s1.categoryChoose')}</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.slug}>
-                  {catName(locale, c)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <BusinessCategoryFields
+            groups={categoryGroups(locale, groups, categories)}
+            initial={profileCats}
+            label={t('ob.s1.category')}
+            chooseLabel={t('ob.s1.categoryChoose')}
+            halal={{ status: profile?.halal_status ?? 'not_provided', issuer: profile?.halal_issuer ?? null, certRef: profile?.halal_cert_ref ?? null, expiry: profile?.halal_expiry ?? null }}
+          />
           <fieldset>
             <legend>{t('ob.s1.registeredLegend')}</legend>
             <div className="opt-grid">
@@ -216,19 +226,26 @@ export default async function OnboardingPage({
         </div>
         <ActionForm action={saveStep3Action} submitLabel={t('ob.next')} secondary={secondary}>
           {hidden}
-          <SelectField id="state" name="state" label={t('ob.s3.state')} defaultValue={profile?.state ?? ''}>
-            <option value="" disabled>
-              {t('ob.s3.stateChoose')}
-            </option>
-            {MY_STATES.map((s) => (
-              <option key={s} value={s}>
-                {s}
+          <LocationFields
+            countries={countryOptions(locale)}
+            country={profile?.country ?? 'MY'}
+            state={profile?.state ?? null}
+            region={profile?.region ?? null}
+            stateLabel={t('ob.s3.state')}
+            stateChoose={t('ob.s3.stateChoose')}
+            postcode={<Field id="postcode" name="postcode" label={t('ob.s3.postcode')} defaultValue={priv?.postcode ?? ''} maxLength={5} inputMode="numeric" autoComplete="postal-code" />}
+          >
+            <Field id="district" name="district" label={t('ob.s3.district')} defaultValue={profile?.district ?? ''} maxLength={80} />
+            <Field id="address_line" name="address_line" label={t('ob.s3.address')} defaultValue={priv?.address_line ?? ''} maxLength={200} autoComplete="street-address" />
+          </LocationFields>
+          <SelectField id="incorporation_country" name="incorporation_country" label={t('uiDir.incorporationCountry')} defaultValue={profile?.incorporation_country ?? ''}>
+            <option value="">{t('uiDir.notStated')}</option>
+            {countryOptions(locale).map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.name}
               </option>
             ))}
           </SelectField>
-          <Field id="district" name="district" label={t('ob.s3.district')} defaultValue={profile?.district ?? ''} maxLength={80} />
-          <Field id="address_line" name="address_line" label={t('ob.s3.address')} defaultValue={priv?.address_line ?? ''} maxLength={200} autoComplete="street-address" />
-          <Field id="postcode" name="postcode" label={t('ob.s3.postcode')} defaultValue={priv?.postcode ?? ''} maxLength={5} inputMode="numeric" autoComplete="postal-code" />
         </ActionForm>
       </>
     );
