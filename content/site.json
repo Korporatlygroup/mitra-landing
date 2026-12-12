@@ -1090,7 +1090,7 @@
     }
   },
   "app": {
-    "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch. 'short' is used where the header is tight (1180-1399 px wide desktop, and the phone bar for the featured link).",
+    "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch. 'short' is used where the header is tight (1180-1279 px wide desktop, and the phone bar for the featured link).",
     "origin": "https://app.inok.my",
     "links": [
       { "label": "Explore businesses", "short": "Explore", "path": "/en/directory", "featured": true },
