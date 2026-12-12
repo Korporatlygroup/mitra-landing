@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import ClaimDocuments from '@/components/ClaimDocuments';
 import StatusChip from '@/components/StatusChip';
+import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
 import { CLAIM_TYPES } from '@/lib/schemas';
@@ -56,6 +57,30 @@ export default async function VerificationPage({
         <EmptyState icon="shield" title={t('biz.notStarted')} text={t('ver.intro')} action={{ href: `${base}/onboarding?step=1`, label: t('biz.next.start') }} />
       ) : null}
 
+      {/* Plain wording only: three separate things people mix up. Nothing here changes what is required. */}
+      <section aria-labelledby="vx-h">
+        <h2 id="vx-h">{t('uiNav.ver.title')}</h2>
+        <div className="vx">
+          {([
+            ['signIn', 'lock', '/account?section=security'],
+            ['publication', 'eye', `${base}/listing`],
+            ['supporting', 'file', null],
+          ] as const).map(([k, icon, href]) => (
+            <div key={k}>
+              <h3>
+                <Icon name={icon} size={20} />
+                {t(`uiNav.ver.${k}`)}
+              </h3>
+              <p>{t(`uiNav.ver.${k}Text`)}</p>
+              {href ? (
+                <Link href={href} locale={locale}>
+                  {t(`uiNav.ver.${k}Link`)}
+                </Link>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      </section>
       {types.map((ct) => {
         const claim = claims.find((c) => c.claim_type === ct) ?? null;
         const history = claim ? events.filter((e) => e.claim_id === claim.id) : [];

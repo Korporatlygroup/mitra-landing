@@ -1,66 +1,80 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { signOutAction } from '@/app/[locale]/account/actions';
 import { Link } from '@/i18n/navigation';
-import Icon from './ui/Icon';
+import Icon, { type IconName } from './ui/Icon';
 import { usePopover } from './ui/Overlay';
 
-/** Avatar button that opens the account menu: account, my requests, saved products, catalogue requests, sourcing, organisations, messages, sign out. Used in the public bar and the workspace bar. */
-export default function AccountMenu({ initials, name, language }: { initials: string; name?: string; language?: ReactNode }) {
+interface Props {
+  initials: string;
+  name?: string;
+  email?: string;
+  language?: ReactNode;
+  /** 'workspace': the side menu already lists the pages, so the menu keeps to the account. 'public': no side menu there, so it also lists the pages. */
+  variant?: 'public' | 'workspace';
+}
+
+/** Avatar button that opens the account menu (arrow keys, Home and End move between entries; Esc closes and returns to the button). */
+export default function AccountMenu({ initials, name, email, language, variant = 'public' }: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
   const ref = usePopover(open, () => setOpen(false));
+  const entries = () => Array.from(menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+  useEffect(() => {
+    if (open) menu.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+  }, [open]);
+  const onKeyDown = (e: KeyboardEvent) => {
+    const all = entries();
+    const at = all.indexOf(document.activeElement as HTMLElement);
+    const to = e.key === 'ArrowDown' ? (at + 1) % all.length : e.key === 'ArrowUp' ? (at - 1 + all.length) % all.length : e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    all[to]?.focus();
+  };
+  const item = (href: string, icon: IconName, label: string) => (
+    <Link role="menuitem" className="pi" href={href} onClick={() => setOpen(false)}>
+      <Icon name={icon} size={18} />
+      <span>{label}</span>
+    </Link>
+  );
   return (
     <div className="pop-anchor" ref={ref}>
-      <button type="button" className="ib" style={{ width: 'auto', padding: '0 4px' }} aria-label={t('ws.accountMenu')} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((v) => !v)}>
-        <span className="av" style={{ width: 38, height: 38 }} data-i={initials} aria-hidden="true" />
+      <button type="button" className="ib acct-btn" aria-label={t('ws.accountMenu')} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((v) => !v)}>
+        <span className="av" data-i={initials} aria-hidden="true" />
       </button>
       {open ? (
-        <div className="pop" style={{ width: 260 }} role="menu">
+        <div className="pop pop-account">
           {name ? (
-            <div className="pop-head">
+            <div className="pop-head pop-who">
               <strong>{name}</strong>
+              {email && email !== name ? <span className="mut">{email}</span> : null}
             </div>
           ) : null}
-          {language ? <div style={{ padding: "4px 12px 8px" }}>{language}</div> : null}
-          <Link role="menuitem" className="pi" href="/account" onClick={() => setOpen(false)}>
-            <Icon name="users" size={18} />
-            <span>{t('nav.account')}</span>
-          </Link>
-          <Link role="menuitem" className="pi" href="/requests" onClick={() => setOpen(false)}>
-            <Icon name="board" size={18} />
-            <span>{t('nav.requests')}</span>
-          </Link>
-          <Link role="menuitem" className="pi" href="/catalogue/saved" onClick={() => setOpen(false)}>
-            <Icon name="box" size={18} />
-            <span>{t('p5buyer.nav.saved')}</span>
-          </Link>
-          <Link role="menuitem" className="pi" href="/catalogue/requests" onClick={() => setOpen(false)}>
-            <Icon name="list" size={18} />
-            <span>{t('p5buyer.nav.requests')}</span>
-          </Link>
-          <Link role="menuitem" className="pi" href="/sourcing" onClick={() => setOpen(false)}>
-            <Icon name="search" size={18} />
-            <span>{t('p6.nav')}</span>
-          </Link>
-          <Link role="menuitem" className="pi" href="/orgs" onClick={() => setOpen(false)}>
-            <Icon name="store" size={18} />
-            <span>{t('nav.organisations')}</span>
-          </Link>
-          <Link role="menuitem" className="pi" href="/notifications" onClick={() => setOpen(false)}>
-            <Icon name="bell" size={18} />
-            <span>{t('nav.notifications')}</span>
-          </Link>
-          <form action={signOutAction}>
-            <input type="hidden" name="locale" value={locale} />
-            <button type="submit" role="menuitem" className="pi">
-              <Icon name="logout" size={18} />
-              <span>{t('nav.signOut')}</span>
-            </button>
-          </form>
+          {language ? <div className="pop-lang">{language}</div> : null}
+          <div ref={menu} role="menu" aria-label={t('ws.accountMenu')} tabIndex={-1} onKeyDown={onKeyDown}>
+            {item('/account', 'settings', t('ws.menu.settings'))}
+            {variant === 'public' ? (
+              <>
+                {item('/requests', 'board', t('nav.requests'))}
+                {item('/catalogue/saved', 'box', t('p5buyer.nav.saved'))}
+                {item('/catalogue/requests', 'list', t('p5buyer.nav.requests'))}
+                {item('/sourcing', 'search', t('p6.nav'))}
+              </>
+            ) : null}
+            {item('/orgs', 'store', t('nav.organisations'))}
+            {variant === 'public' ? item('/notifications', 'bell', t('nav.notifications')) : item('/complaints', 'help', t('ws.menu.helpComplaints'))}
+            <form action={signOutAction}>
+              <input type="hidden" name="locale" value={locale} />
+              <button type="submit" role="menuitem" className="pi">
+                <Icon name="logout" size={18} />
+                <span>{t('nav.signOut')}</span>
+              </button>
+            </form>
+          </div>
         </div>
       ) : null}
     </div>

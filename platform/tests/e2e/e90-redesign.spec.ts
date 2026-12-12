@@ -257,19 +257,19 @@ test.describe.serial('business workspace journey', () => {
     await page.getByRole('searchbox', { name: t('ws.search') }).fill('polo');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/en\/search\?q=polo/);
-    await expect(page.getByRole('heading', { level: 2, name: t('biz2.search.products') })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: t('uiNav.search.g.own') })).toBeVisible();
     await expect(page.getByRole('link', { name: product })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: t('biz2.search.requests') })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: t('uiNav.search.g.requests') })).toBeVisible();
     await page.locator('#ws-q').fill('zzzzqq');
     await page.keyboard.press('Enter');
-    await expect(page.getByText(t('biz2.search.none', { q: 'zzzzqq' }))).toBeVisible();
+    await expect(page.getByText(t('uiNav.search.none', { q: 'zzzzqq' }))).toBeVisible();
   });
 
   test('create menu, bell, account menu and organisation switch', async ({ page }) => {
     await loginUi(page, owner);
     await page.goto(`/en/orgs/${orgId}/business`);
     await page.getByRole('button', { name: t('ws.create'), exact: true }).click();
-    await page.locator('.pop').getByRole('link', { name: new RegExp(t('ws.createProduct')) }).click();
+    await page.locator('.pop').getByRole('link', { name: new RegExp(t('uiNav.create.product')) }).click();
     await expect(page).toHaveURL(/products\?new=1/);
     await expect(page.getByRole('dialog', { name: t('biz2.products.drawerAdd') })).toBeVisible();
     await page.keyboard.press('Escape');
@@ -283,10 +283,11 @@ test.describe.serial('business workspace journey', () => {
     await page.getByRole('link', { name: msg('en', 'common.langTaFull') }).click();
     await expect(page).toHaveURL(/\/ta\/notifications/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ta');
-    // Org switch keeps working.
+    // Org switch keeps the person on the same page.
     await page.getByRole('button', { name: new RegExp(orgName) }).click();
-    await page.getByRole('button', { name: new RegExp(orgName) }).last().click();
-    await expect(page).toHaveURL(new RegExp(`/ta/orgs/${orgId}/business$`));
+    await page.locator('.org-menu').getByRole('button', { name: new RegExp(orgName) }).click();
+    await expect(page.locator('.org-menu')).toHaveCount(0);
+    await expect(page).toHaveURL(/\/ta\/notifications$/);
   });
 });
 

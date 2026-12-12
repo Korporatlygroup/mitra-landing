@@ -1944,17 +1944,9 @@
       "bellNone": "Notifications, nothing unread",
       "unread": "{n} unread",
       "nothingNew": "Nothing unread.",
-      "seeAll": "See all notifications",
-      "menu": "Menu",
       "closeMenu": "Close menu",
-      "expandMenu": "Expand menu",
-      "collapseMenu": "Collapse menu",
-      "quick": "Quick access",
-      "search": "Search INOK",
       "searchPlaceholder": "Search businesses, products, requests",
-      "settings": "Settings",
       "orgs": "Businesses and roles",
-      "help": "Help & support",
       "addOrg": "Add a business or role",
       "skip": "Skip to main content"
     },
@@ -1972,19 +1964,6 @@
       "businessSub": "Start selling on INOK"
     },
     "notif": {
-      "next": "What to do",
-      "open": "Open",
-      "tone": {
-        "quote": "Quotation",
-        "message": "Message",
-        "request": "Request",
-        "order": "Agreement",
-        "opportunity": "Opportunity",
-        "review": "Review",
-        "team": "Team",
-        "sourcing": "Sourcing",
-        "other": "Update"
-      },
       "do": {
         "verification_approved": "See which documents were reviewed and what they cover.",
         "verification_rejected": "Read the reviewer's message, then send a corrected document.",
@@ -2047,7 +2026,6 @@
       "none": "Nothing found for “{q}”. Try a shorter word or another spelling.",
       "scope": "Only published businesses, products, programmes and articles appear, plus the requests, enquiries and products of your own organisation.",
       "jump": "Result groups",
-      "count": "{n, plural, one {# result} other {# results}}",
       "g": {
         "businesses": "Businesses",
         "products": "Products from India",
@@ -2129,8 +2107,7 @@
       "publicationText": "Before your public page appears in Buy on INOK, the INOK team reviews it. You send it from Manage listings.",
       "publicationLink": "Open Manage listings",
       "supporting": "Optional supporting information",
-      "supportingText": "Separate from the publication review. INOK reviews each item you send, and your page shows customers only what INOK reviewed.",
-      "itemsTitle": "Supporting information items"
+      "supportingText": "Separate from the publication review. INOK reviews each item you send, and your page shows customers only what INOK reviewed."
     }
   }
 }

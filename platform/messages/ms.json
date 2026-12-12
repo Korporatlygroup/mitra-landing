@@ -1944,17 +1944,9 @@
       "bellNone": "Pemberitahuan, tiada yang belum dibaca",
       "unread": "{n} belum dibaca",
       "nothingNew": "Tiada yang belum dibaca.",
-      "seeAll": "Lihat semua pemberitahuan",
-      "menu": "Menu",
       "closeMenu": "Tutup menu",
-      "expandMenu": "Kembangkan menu",
-      "collapseMenu": "Kecilkan menu",
-      "quick": "Akses pantas",
-      "search": "Cari di INOK",
       "searchPlaceholder": "Cari perniagaan, produk, permintaan",
-      "settings": "Tetapan",
       "orgs": "Perniagaan dan peranan",
-      "help": "Bantuan & sokongan",
       "addOrg": "Tambah perniagaan atau peranan",
       "skip": "Langkau ke kandungan utama"
     },
@@ -1972,19 +1964,6 @@
       "businessSub": "Mula menjual di INOK"
     },
     "notif": {
-      "next": "Apa yang perlu dibuat",
-      "open": "Buka",
-      "tone": {
-        "quote": "Sebut harga",
-        "message": "Mesej",
-        "request": "Permintaan",
-        "order": "Perjanjian",
-        "opportunity": "Peluang",
-        "review": "Semakan",
-        "team": "Pasukan",
-        "sourcing": "Perolehan",
-        "other": "Kemas kini"
-      },
       "do": {
         "verification_approved": "Lihat dokumen yang telah disemak dan perkara yang diliputinya.",
         "verification_rejected": "Baca mesej penyemak, kemudian hantar dokumen yang telah dibetulkan.",
@@ -2047,7 +2026,6 @@
       "none": "Tiada hasil untuk “{q}”. Cuba perkataan yang lebih pendek atau ejaan lain.",
       "scope": "Hanya perniagaan, produk, program dan artikel yang diterbitkan dipaparkan, serta permintaan, pertanyaan dan produk organisasi anda sendiri.",
       "jump": "Kumpulan hasil",
-      "count": "{n, plural, other {# hasil}}",
       "g": {
         "businesses": "Perniagaan",
         "products": "Produk dari India",
@@ -2129,8 +2107,7 @@
       "publicationText": "Sebelum halaman awam anda muncul dalam Beli di INOK, pasukan INOK menyemaknya. Anda menghantarnya dari Urus senarai.",
       "publicationLink": "Buka Urus senarai",
       "supporting": "Maklumat sokongan pilihan",
-      "supportingText": "Berasingan daripada semakan penerbitan. INOK menyemak setiap item yang anda hantar, dan halaman anda hanya menunjukkan kepada pelanggan apa yang telah disemak oleh INOK.",
-      "itemsTitle": "Item maklumat sokongan"
+      "supportingText": "Berasingan daripada semakan penerbitan. INOK menyemak setiap item yang anda hantar, dan halaman anda hanya menunjukkan kepada pelanggan apa yang telah disemak oleh INOK."
     }
   }
 }

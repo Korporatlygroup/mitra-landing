@@ -8,7 +8,7 @@
  * - "Sell on INOK" appears only in the Work group. In a business workspace the selling task is "Find customers"
  *   (the seller's request inbox), so Sell on INOK is not listed twice. A person without a business gets Sell on INOK,
  *   which opens /list-your-business; a person with a business who is working as a buyer gets Sell on INOK pointing at
- *   that business's Find customers page (opening it switches the workspace to the business).
+ *   that business's Find customers page (the menu shows that business while its pages are open).
  * - No destination appears twice in the side menu.
  */
 
@@ -250,6 +250,7 @@ export function switchTarget(from: string | null | undefined, to: { id: string; 
   if (parts[0] === 'admin' || parts.some((p) => p === '..' || p === '.')) return home;
   if (parts[0] === 'orgs') {
     const area = parts[2];
+    if (area === 'members') return `/orgs/${to.id}/members`;
     if (!area || area !== (to.type === 'business' ? 'business' : to.type === 'partner' ? 'partner' : '')) return home;
     const section = parts[3];
     if (!section || UUID.test(section) || section === 'onboarding') return `/orgs/${to.id}/${area}`;

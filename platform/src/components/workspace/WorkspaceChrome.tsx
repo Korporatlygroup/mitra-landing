@@ -63,21 +63,17 @@ const PHONE = '(max-width: 899px)';
 /** A disclosure: a button that shows a panel below it; Esc or a click outside closes it and focus goes back to the button. */
 function Disclosure({ className, label, buttonClass, button, panelClass, children }: { className?: string; label?: string; buttonClass: string; button: ReactNode; panelClass: string; children: (close: () => void) => ReactNode }) {
   const [open, setOpen] = useState(false);
-  const btn = useRef<HTMLButtonElement>(null);
   const id = useId();
-  const close = (refocus = true) => {
-    setOpen(false);
-    if (refocus) btn.current?.focus();
-  };
-  const ref = usePopover(open, () => close(document.activeElement !== document.body && ref.current?.contains(document.activeElement) === true));
+  const close = () => setOpen(false);
+  const ref = usePopover(open, close);
   return (
     <div className={`pop-anchor${className ? ` ${className}` : ''}`} ref={ref}>
-      <button ref={btn} type="button" className={buttonClass} aria-label={label} aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((v) => !v)}>
+      <button type="button" className={buttonClass} aria-label={label} aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen((v) => !v)}>
         {button}
       </button>
       {open ? (
         <div id={id} className={panelClass}>
-          {children(() => close(false))}
+          {children(close)}
         </div>
       ) : null}
     </div>
@@ -90,7 +86,6 @@ export default function WorkspaceChrome(p: ChromeProps) {
   const L = p.labels;
   const [collapsed, setCollapsed] = useState(Boolean(p.initialCollapsed));
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [modal, setModal] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const sideRef = useRef<HTMLElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -117,12 +112,8 @@ export default function WorkspaceChrome(p: ChromeProps) {
   // Phone drawer: modal while open (focus moves in, Tab stays inside, Esc closes, the rest of the page is inert, focus returns to the trigger).
   useEffect(() => {
     if (!mobileOpen) return;
-    if (!window.matchMedia(PHONE).matches) {
-      setMobileOpen(false);
-      return;
-    }
-    setModal(true);
-    const trigger = (document.activeElement as HTMLElement | null) ?? menuBtnRef.current;
+    const trigger = document.activeElement as HTMLElement | null;
+    const menuBtn = menuBtnRef.current;
     const node = sideRef.current;
     node?.querySelector<HTMLElement>('[data-autofocus]')?.focus();
     const prev = document.body.style.overflow;
@@ -156,8 +147,7 @@ export default function WorkspaceChrome(p: ChromeProps) {
       document.removeEventListener('keydown', onKey, true);
       mq.removeEventListener('change', onResize);
       document.body.style.overflow = prev;
-      setModal(false);
-      (trigger && document.contains(trigger) ? trigger : menuBtnRef.current)?.focus?.();
+      (trigger && document.contains(trigger) ? trigger : menuBtn)?.focus();
     };
   }, [mobileOpen]);
 
@@ -249,7 +239,7 @@ export default function WorkspaceChrome(p: ChromeProps) {
       <a className="skip-link ws-skip" href="#ws-content">
         {L.skip}
       </a>
-      <header className="ws-top" inert={modal || undefined}>
+      <header className="ws-top" inert={mobileOpen || undefined}>
         <div className="ws-top-inner">
           <button ref={menuBtnRef} type="button" className="ib ws-menu-btn" aria-label={t('ws.openMenu')} aria-expanded={mobileOpen} aria-controls="ws-side" onClick={() => setMobileOpen(true)}>
             <Icon name="menu" size={22} />
@@ -369,9 +359,9 @@ export default function WorkspaceChrome(p: ChromeProps) {
           id="ws-side"
           ref={sideRef}
           className={`ws-side${collapsed ? ' mini' : ''}${mobileOpen ? ' open' : ''}`}
-          role={modal ? 'dialog' : undefined}
-          aria-modal={modal || undefined}
-          aria-label={modal ? t('ws.workspace') : undefined}
+          role={mobileOpen ? 'dialog' : undefined}
+          aria-modal={mobileOpen || undefined}
+          aria-label={mobileOpen ? t('ws.workspace') : undefined}
         >
           <div className="ws-drawer-head">
             <Logo locale={p.locale} small label={t('ws.homeLabel')} />
@@ -409,12 +399,12 @@ export default function WorkspaceChrome(p: ChromeProps) {
           </nav>
         </aside>
 
-        <div className="ws-main" id="ws-content" tabIndex={-1} inert={modal || undefined}>
+        <div className="ws-main" id="ws-content" tabIndex={-1} inert={mobileOpen || undefined}>
           {p.children}
         </div>
       </div>
 
-      <nav className="tabbar" aria-label={t('ws.tabs')} inert={modal || undefined}>
+      <nav className="tabbar" aria-label={t('ws.tabs')} inert={mobileOpen || undefined}>
         {p.tabs.map((i) => (
           <Link key={i.key} href={i.href} aria-current={onTab === i.key ? 'page' : undefined}>
             <Icon name={i.icon} size={20} />

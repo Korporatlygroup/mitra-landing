@@ -36,7 +36,7 @@ test('E101 seller: grouped menu, short Home, My deals and Find customers tabs, n
 
   if (mobile) {
     const tabs = page.getByRole('navigation', { name: msg(L, 'ws.tabs') });
-    for (const k of ['findCustomersShort', 'dealsShort', 'manage']) await expect(tabs).toContainText(dl(`nav.${k}`));
+    for (const k of ['ws.tabHome', 'uiNav.tabBuy', 'uiNav.tabSell', 'ws.tabMessages', 'ws.tabMore']) await expect(tabs).toContainText(msg(L, k));
   } else {
     const all = await links(page);
     for (const suffix of ['/deals', `/orgs/${seller.orgId}/business/requests`, `/orgs/${seller.orgId}/business/360`, `/orgs/${seller.orgId}/business`, `/orgs/${seller.orgId}/business/listing`, `/orgs/${seller.orgId}/business/products`, '/business-help', '/business-help/saved', '/news', '/account', '/complaints']) {
@@ -85,7 +85,7 @@ test('E101 buyer and partner menus, and Malay and Tamil show the new labels with
   await page.waitForLoadState('networkidle');
   if (mobile) {
     const tabs = page.getByRole('navigation', { name: msg(L, 'ws.tabs') });
-    for (const k of ['findShort', 'dealsShort', 'wholesaleShort']) await expect(tabs).toContainText(dl(`nav.${k}`));
+    for (const k of ['ws.tabHome', 'uiNav.tabBuy', 'uiNav.tabSell', 'ws.tabMessages', 'ws.tabMore']) await expect(tabs).toContainText(msg(L, k));
   } else {
     const all = await links(page);
     for (const suffix of ['/directory', '/catalogue', '/deals', '/business-help', '/news', '/account']) expect(has(all, suffix), suffix).toBe(true);
