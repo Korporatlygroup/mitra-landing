@@ -98,7 +98,7 @@
     "issueNote": "Describe what happened",
     "cancelNote": "Reason (optional)",
     "saveDetails": "Save booking details",
-    "paymentNote": "Payment is arranged directly between buyer and seller for now. INOK does not hold or move money. Protected payment is planned once a payment partner is approved.",
+    "paymentNote": "Payment is arranged directly between buyer and seller. INOK does not hold or move money.",
     "notPromise": "The agreement records what was agreed. It does not guarantee delivery or attendance.",
     "helpLinks": "Need help?",
     "reportLink": "Report a problem or complaint",
@@ -307,8 +307,6 @@
     "ss_cancelled": "Not reached",
     "end_cancelled": "Agreement cancelled",
     "end_disputed": "Issue reported",
-    "quoteEvent": "Quotation update",
-    "orderEvent": "Agreement update",
     "finishBy": "Finish by"
   }
 }

@@ -2,13 +2,14 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import ConversationList from '@/components/messages/ConversationList';
 import { KeyValues } from '@/components/deals/DealParts';
-import DetailsPanel from '@/components/deals/DetailsPanel';
+import DetailsPanel, { DealWorkspace, DetailsToggle } from '@/components/deals/DetailsPanel';
 import { versionLabel, versionTone } from '@/components/deals/QuotePreviewCard';
 import StatusBadge from '@/components/shared/StatusBadge';
 import Icon from '@/components/ui/Icon';
 import { initialsOf, paletteFor } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
-import { money, mytDay, quoteRef, versionState } from '@/lib/deal-view';
+import { mytDay, quoteRef, versionState } from '@/lib/deal-view';
+import { money } from '@/lib/money';
 import { pageTitle } from '@/lib/metadata';
 import { uuidSchema } from '@/lib/schemas';
 import { getOrderForEnquiry } from '@/server/services/deals';
@@ -65,7 +66,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
 
   return (
     <div className="wide">
-      <div className="dw has-active">
+      <DealWorkspace>
         <Link href="/enquiries" className="btn btn-secondary btn-sm dw-back" aria-label={d('back')}><Icon name="back" size={16} /> <span>{d('back')}</span></Link>
         <div className="card dw-list">{list}</div>
         <section className="card dw-thread" aria-labelledby="dw-title">
@@ -77,11 +78,11 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
             </div>
             <span className="chip-x dw-status">{t(`enq.statuses.${e.status}`)}</span>
             {order ? <Link href={`/orders/${order.id}`} className="btn btn-primary btn-sm">{d('viewOrder')}</Link> : null}
+            <DetailsToggle showLabel={d('showDetails')} hideLabel={d('hideDetails')} />
           </header>
           <P4Workspace db={db} enquiryId={id} side={p.you_are} buyerOrgId={e.buyer_org_id} sellerName={p.seller_name ?? ''} buyerName={buyerName} before={beforeIso} editOpen={edit === '1'} />
         </section>
-        <DetailsPanel showLabel={d('showDetails')} hideLabel={d('hideDetails')}>
-          <h2 className="deal-panel-h">{u('context')}</h2>
+        <DetailsPanel title={u('context')} hideLabel={d('hideDetails')}>
           <KeyValues headingLevel={3} title={u('enquiry')} rows={[
             [t('enq.buyer'), buyerName],
             [t('enq.seller'), p.seller_slug ? <Link href={`/directory/${p.seller_slug}`} locale={locale}>{p.seller_name}</Link> : p.seller_name],
@@ -127,7 +128,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
             <Link href="/complaints" locale={locale}>{d('reportLink')}</Link></p>
           <DealSidebar db={db} enquiryId={id} side={p.you_are} />
         </DetailsPanel>
-      </div>
+      </DealWorkspace>
     </div>
   );
 }

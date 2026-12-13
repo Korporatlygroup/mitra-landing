@@ -97,11 +97,5 @@ export function unreadByConversation(
 /** Quotations have no stored reference number; this short form of the record id is shown so both sides can refer to one. */
 export const quoteRef = (quotationId: string) => `Q-${quotationId.replace(/-/g, '').slice(0, 8).toUpperCase()}`;
 
-/** "MYR 1800.00" style amounts without floating point (the stored numeric arrives as text or number). */
-export function money(currency: string, value: string | number): string {
-  const [whole, fraction = ''] = String(value).split('.');
-  return `${currency} ${whole}.${fraction.padEnd(2, '0').slice(0, 2)}`;
-}
-
 /** A date-only value (YYYY-MM-DD) as a Date at midnight Malaysia time, so formatting in Asia/Kuala_Lumpur never moves it a day. */
 export const mytDay = (v: string) => new Date(`${v.slice(0, 10)}T00:00:00+08:00`);

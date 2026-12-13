@@ -38,7 +38,7 @@ test('E41 buyer and seller negotiate a quote, select the latest version and trac
   await fillBookingTerms(page);
   await page.locator('#taxTreatment').fill('Tax included as stated');
   await page.getByRole('button', { name: t('p4.saveDraft') }).click();
-  await expect(page.locator('body')).toContainText('MYR 1250.00');
+  await expect(page.locator('body')).toContainText('MYR 1,250.00');
   await page.getByRole('button', { name: t('p4.sendQuote') }).click();
   await expect(page.locator('main')).toContainText('100 custom uniforms');
 
@@ -46,7 +46,7 @@ test('E41 buyer and seller negotiate a quote, select the latest version and trac
   const bp = await buyerContext.newPage();
   await loginUi(bp, buyer, 'en');
   await bp.goto(url);
-  await expect(bp.locator('main')).toContainText('MYR 1250.00');
+  await expect(bp.locator('main')).toContainText('MYR 1,250.00');
   await requestChanges(bp, 'Please include 10 extra shirts.');
   await expect(bp.locator('main')).toContainText('Please include 10 extra shirts.');
 
@@ -63,12 +63,12 @@ test('E41 buyer and seller negotiate a quote, select the latest version and trac
   await page.locator('#taxTreatment').fill('Tax included as stated');
   await page.getByRole('button', { name: t('p4.saveDraft') }).click();
   await page.getByRole('button', { name: t('p4.sendQuote') }).click();
-  await expect(page.locator('main')).toContainText('MYR 1375.00');
+  await expect(page.locator('main')).toContainText('MYR 1,375.00');
   await expect.poll(async () => (await sql<{ status: string }>('select status from public.quotations where enquiry_id=$1', [enquiryId]))[0]?.status).toBe('sent');
 
   await bp.reload();
   await expect(bp.locator('.qcard[data-quote-status=sent]')).toContainText('Version 2');
-  await expect(bp.getByText('MYR 1375.00').first()).toBeVisible();
+  await expect(bp.getByText('MYR 1,375.00').first()).toBeVisible();
   await acceptQuotation(bp);
   await expect(bp.locator('main')).toContainText(dl('ev_order_created'));
   const quote = (await sql<{ status: string; accepted_version_id: string; current_version_id: string }>(
@@ -123,7 +123,7 @@ test('E41 buyer and seller negotiate a quote, select the latest version and trac
   await logoutUi(bp, 'en');
   await loginUi(bp, buyer, 'en');
   await bp.goto(url);
-  await expect(bp.locator('main')).toContainText('MYR 1375.00');
+  await expect(bp.locator('main')).toContainText('MYR 1,375.00');
 
   const other = await createUser('p4-other');
   const oc = await signedClient(other);

@@ -58,7 +58,7 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   await fillQuote('Wedding photography, 8 hours, 300 edited photos', '2400.00', '1');
   await shot(page, { role: S, journey: J, step: '02-quotation-editor', title: 'Seller quotation editor (dialog)', expected: 'Focused editor with items, validity, terms; save draft', observed: 'Editor open', widths: [360, 1280] });
   await page.getByRole('button', { name: t('p4.saveDraft') }).click();
-  await expect(page.locator('body')).toContainText('MYR 2400.00');
+  await expect(page.locator('body')).toContainText('MYR 2,400.00');
   await page.getByRole('button', { name: t('p4.sendQuote') }).click();
   await expect(page.locator('main .qcard')).toHaveCount(1);
   await expect(page.locator('main .qcard')).toContainText(dl('qs_sent'));
@@ -68,7 +68,7 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   const bp = await bctx.newPage();
   await loginUi(bp, buyer, 'en');
   await bp.goto(url);
-  await expect(bp.locator('.qcard')).toContainText('MYR 2400.00');
+  await expect(bp.locator('.qcard')).toContainText('MYR 2,400.00');
   await shot(bp, { role: B, journey: J, step: '03-buyer-quotation-card', title: 'Buyer sees the quotation card in the chat', expected: 'Card with total, validity, Accept, Request changes, Decline', observed: 'Card shown', widths: [360, 1280] });
   await requestChanges(bp, 'Please add a second photographer.');
   await expect(bp.locator('main')).toContainText(dl('ev_quote_revision_requested'));
@@ -79,13 +79,13 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   await openQuoteEditor(page);
   await fillQuote('Wedding photography, 8 hours, 300 edited photos, two photographers', '3100.00', '1');
   await page.getByRole('button', { name: t('p4.saveDraft') }).click();
-  await expect(page.locator('body')).toContainText('MYR 3100.00');
+  await expect(page.locator('body')).toContainText('MYR 3,100.00');
   await page.getByRole('button', { name: t('p4.sendQuote') }).click();
   await expect(page.locator('main .qcard')).toHaveCount(2);
   await bp.reload();
   await expect(bp.locator('.qcard')).toHaveCount(2);
   await expect(bp.locator('.qcard[data-quote-status=outdated]')).toHaveCount(1);
-  await expect(bp.locator('.qcard[data-quote-status=sent]')).toContainText('MYR 3100.00');
+  await expect(bp.locator('.qcard[data-quote-status=sent]')).toContainText('MYR 3,100.00');
   // the old version can still be read, but not accepted
   await openQuotation(bp, 'outdated');
   await expect(bp.getByRole('button', { name: dl('accept') })).toHaveCount(0);
@@ -115,7 +115,7 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   // both sides open the agreement; the stranger and the other seller get 404
   await bp.goto(`/en/orders/${order.id}`);
   await expect(bp.locator('main')).toContainText(order.reference);
-  await expect(bp.locator('main')).toContainText('MYR 3100.00');
+  await expect(bp.locator('main')).toContainText('MYR 3,100.00');
   await expect(bp.locator('main')).toContainText(dl('paymentNote'));
   await expect(bp.locator('main')).not.toContainText(/paid|secured|escrow held/i);
   await shot(bp, { role: B, journey: J, step: '04-order-buyer', title: 'Buyer views the agreement', expected: 'Agreed items, total, status, activity, no payment claims', observed: 'Order page', widths: [360, 1280] });
@@ -140,17 +140,18 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   const edit = await (await signedClient(seller.owner)).client.rpc('set_order_details', { p_order: order.id, p_service_date: inDays(30), p_deposit_note: 'changed' });
   expect(edit.error?.message ?? '').toContain('terms_locked');
   await page.getByRole('button', { name: dl('act_start') }).click();
-  await expect(page.locator('main')).toContainText(dl('os_in_progress'));
+  await expect(page.locator('.dhead')).toContainText(dl('os_in_progress'));
   await expect(bp.goto(`/en/orders/${order.id}`)).resolves.toBeTruthy();
   await expect(bp.getByRole('button', { name: dl('act_confirm') })).toHaveCount(0); // nothing to confirm before delivery
   await page.reload();
   await page.locator('#note-mark_delivered').fill('Photos delivered by link on 21 December.');
   await page.getByRole('button', { name: dl('act_mark_delivered') }).click();
-  await expect(page.locator('main')).toContainText(dl('os_buyer_confirmation_pending'));
+  await expect(page.locator('.dhead')).toContainText(dl('os_buyer_confirmation_pending'));
   await bp.reload();
   await bp.getByRole('button', { name: dl('act_confirm') }).click();
-  await expect(bp.locator('main')).toContainText(dl('os_completed'));
-  expect((await sql<{ status: string }>('select status from public.orders where id=$1', [order.id]))[0]!.status).toBe('completed');
+  // the status badge, not the whole page: the progress timeline always names the "Completed" step
+  await expect(bp.locator('.dhead')).toContainText(dl('os_completed'));
+  await expect.poll(async () => (await sql<{ status: string }>('select status from public.orders where id=$1', [order.id]))[0]!.status).toBe('completed');
   const sellerTry = await (await signedClient(seller.owner)).client.rpc('order_action', { p_order: order.id, p_action: 'confirm', p_note: null });
   expect(sellerTry.error).not.toBeNull(); // only the buyer confirms; and a completed order cannot change
   const direct = await (await signedClient(buyer)).client.from('orders').update({ total: 1 }).eq('id', order.id).select();
@@ -177,7 +178,7 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   if (mobile) {
     await bp.goto(url);
     expect(await bp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
-    await expect(bp.locator('.deal-back')).toBeVisible();
+    await expect(bp.locator('.dw-back')).toBeVisible();
   }
   await bctx.close();
 });

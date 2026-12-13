@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { money, mytDay, orderActions, orderTimeline, quoteActions, quoteRef, unreadByConversation, versionState, type OrderStatus } from '@/lib/deal-view';
+import { mytDay, orderActions, orderTimeline, quoteActions, quoteRef, unreadByConversation, versionState, type OrderStatus } from '@/lib/deal-view';
+import { money } from '@/lib/money';
 
 const now = new Date('2026-12-12T00:00:00Z');
 const v1 = { id: 'v1', version_number: 1, valid_until: '2026-12-20T15:59:59Z' };
@@ -66,7 +67,7 @@ describe('agreement', () => {
 
 describe('formatting', () => {
   it('prints amounts exactly, keeps days in Malaysia time and shortens the quotation id', () => {
-    expect(money('MYR', '2600')).toBe('MYR 2600.00');
+    expect(money('MYR', '2600')).toBe('MYR 2,600.00');
     expect(money('MYR', 0.5)).toBe('MYR 0.50');
     expect(mytDay('2027-01-17').toISOString()).toBe('2027-01-16T16:00:00.000Z');
     expect(quoteRef('c800aaa2-1111-4222-8333-444455556666')).toBe('Q-C800AAA2');

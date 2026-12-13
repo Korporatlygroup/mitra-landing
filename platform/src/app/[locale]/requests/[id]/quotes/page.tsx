@@ -5,7 +5,7 @@ import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import { Link } from '@/i18n/navigation';
-import { formatAmount } from '@/lib/money';
+import { money } from '@/lib/money';
 import { uuidSchema } from '@/lib/schemas';
 import { requireSession } from '@/server/session';
 import { getBuyerRequest, getEnquiryParties } from '@/server/services/directory';
@@ -91,7 +91,7 @@ export default async function CompareQuotesPage({ params }: { params: Promise<{ 
               qty: c.quantity === 'multiple' ? t('col.multiple') : `${c.quantity} ${c.unit}`,
               total: (
                 <strong>
-                  {c.currency} {formatAmount(c.total)}
+                  {money(c.currency, c.total)}
                 </strong>
               ),
               valid: new Date(c.validUntil).toLocaleDateString(locale, { timeZone: 'Asia/Kuala_Lumpur' }),

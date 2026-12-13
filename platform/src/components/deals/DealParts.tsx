@@ -1,7 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { money } from '@/lib/deal-view';
-import { formatAmount } from '@/lib/money';
+import { money } from '@/lib/money';
 
 export interface LineRow { description: string; quantity: string | number; unit: string; unit_price: string | number; line_total: string | number }
 
@@ -37,9 +36,9 @@ export async function MoneySummary({ currency, subtotal, deliveryFee, taxAmount,
     <div className="msum">
       {subtotal != null ? (
         <ul className="qcard-sums">
-          <li><span>{d('quoteSubtotal')}</span><span className="num">{currency} {formatAmount(subtotal)}</span></li>
-          {deliveryFee != null ? <li><span>{d('quoteDeliveryFee')}</span><span className="num">{currency} {formatAmount(deliveryFee)}</span></li> : null}
-          {taxAmount != null ? <li><span>{d('quoteTax')}</span><span className="num">{currency} {formatAmount(taxAmount)}</span></li> : null}
+          <li><span>{d('quoteSubtotal')}</span><span className="num">{money(currency, subtotal)}</span></li>
+          {deliveryFee != null ? <li><span>{d('quoteDeliveryFee')}</span><span className="num">{money(currency, deliveryFee)}</span></li> : null}
+          {taxAmount != null ? <li><span>{d('quoteTax')}</span><span className="num">{money(currency, taxAmount)}</span></li> : null}
         </ul>
       ) : null}
       {taxTreatment ? <p className="mut msum-note">{d('quoteTaxTreatment')}: {taxTreatment}</p> : null}

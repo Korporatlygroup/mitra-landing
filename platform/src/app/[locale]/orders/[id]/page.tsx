@@ -6,7 +6,8 @@ import { KeyValues, LineItemsTable, MoneySummary } from '@/components/deals/Deal
 import StatusBadge from '@/components/shared/StatusBadge';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { money, mytDay, orderActions, orderTimeline, quoteRef } from '@/lib/deal-view';
+import { mytDay, orderActions, orderTimeline, quoteRef } from '@/lib/deal-view';
+import { money } from '@/lib/money';
 import { decodeIssueNote, ISSUE_REASONS } from '@/lib/issue-note';
 import { pageTitle } from '@/lib/metadata';
 import { uuidSchema } from '@/lib/schemas';
@@ -132,7 +133,8 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
             <h2 id="o-actions">{u('actions')}</h2>
             {mine.length === 0 ? <p className="mut">{u('noActions')}</p> : null}
             <div className="deal-actions">
-              {mine.map((m) => (
+              {mine.map((m) => {
+                const form = (
                 <ActionForm key={m.action} action={orderActionAction} submitLabel={d(`act_${m.action}`)} variant={m.action === 'dispute' || m.action === 'cancel' ? 'secondary' : 'primary'}>
                   <input type="hidden" name="orderId" value={o.id} /><input type="hidden" name="action" value={m.action} />
                   {m.action === 'dispute' ? (
@@ -154,7 +156,10 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
                     </div>
                   ) : null}
                 </ActionForm>
-              ))}
+                );
+                // Reporting an issue is the exception, so its form opens on request and the main step stays the clear one.
+                return m.action === 'dispute' ? <details key={m.action} className="dorder-issue"><summary className="btn btn-secondary">{d('act_dispute')}</summary>{form}</details> : form;
+              })}
             </div>
             <p className="mut dorder-help"><Link href="/complaints" locale={locale}>{d('reportLink')}</Link></p>
           </section>

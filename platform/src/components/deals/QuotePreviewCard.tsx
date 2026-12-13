@@ -1,7 +1,8 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { money, mytDay, quoteRef, type VersionState } from '@/lib/deal-view';
+import { mytDay, quoteRef, type VersionState } from '@/lib/deal-view';
+import { money } from '@/lib/money';
 
 export interface PreviewVersion {
   id: string; version_number: number; currency: string; scope_text: string; total: string; valid_until: string; booking_date: string | null;

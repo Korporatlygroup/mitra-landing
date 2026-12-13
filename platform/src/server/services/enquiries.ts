@@ -1,3 +1,4 @@
+import { getEnquiryParties } from './directory';
 import { failFrom, ok, type Db, type Result } from './result';
 
 async function rpc<T>(db: Db, name: string, args: Record<string, unknown>): Promise<Result<T>> {
@@ -98,3 +99,19 @@ export interface SellerLeadMetrics {
 }
 export const sellerLeadMetrics = (db: Db, orgId: string) =>
   rpc<SellerLeadMetrics>(db, 'seller_lead_metrics', { p_seller_org: orgId });
+
+/**
+ * The other party's name for each conversation, from the same participants-only function the conversation page uses (`enquiry_parties`),
+ * so a buyer who has not shared their contact stays hidden (null). A seller's name is the same in every conversation, so it is read once
+ * per seller; a buyer's name depends on the request behind each conversation, so it is read per conversation.
+ */
+export async function listConversationNames(db: Db, rows: { id: string; buyer_org_id: string; seller_org_id: string }[], myOrgIds: string[]): Promise<Map<string, string | null>> {
+  const mineAsBuyer = (r: { buyer_org_id: string }) => myOrgIds.includes(r.buyer_org_id);
+  const keyOf = (r: { id: string; buyer_org_id: string; seller_org_id: string }) => (mineAsBuyer(r) ? `s:${r.seller_org_id}` : r.id);
+  const ask = new Map(rows.map((r) => [keyOf(r), r.id]));
+  const found = new Map(await Promise.all([...ask].map(async ([key, id]) => {
+    const p = await getEnquiryParties(db, id);
+    return [key, p.ok ? (p.data.you_are === 'buyer' ? p.data.seller_name : p.data.buyer_name) : null] as const;
+  })));
+  return new Map(rows.map((r) => [r.id, found.get(keyOf(r)) ?? null]));
+}

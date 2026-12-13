@@ -155,3 +155,58 @@ test('E120 a withdrawn quotation cannot be accepted; terms added after acceptanc
   await expect(page.locator('.dorder-legacy')).toContainText('RM 50 in advance');
   await expect(page.locator('.dorder-legacy')).toContainText(u('legacyTerms'));
 });
+
+test('E120 the thread keeps its width; details open over the page below 1440px; the list names the other party first', async ({ page }, info) => {
+  test.setTimeout(240_000);
+  const s = await setup('d120d');
+  await s.send({ date: daysAhead(30), deposit: 'No deposit', canc: 'free_7d', price: '2600.00' });
+  const sellerName = (await sql<{ name: string }>('select name from public.organisations where id=$1', [s.seller.orgId]))[0]!.name;
+  await loginUi(page, s.buyer, 'en');
+  await page.goto('/en/enquiries');
+  const row = page.locator('.chat').first();
+  await expect(row.locator('.chat-name')).toHaveText(sellerName);
+  await expect(row.locator('.chat-topic')).toHaveText('Catering for a company event');
+
+  const thread = async () => Math.round((await page.locator('.dw-thread').boundingBox())!.width);
+  const panel = page.locator('#deal-panel-body');
+  const show = page.getByRole('button', { name: dl('showDetails'), exact: true });
+  await page.goto(s.url);
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.qcard')).toContainText('MYR 2,600.00');
+  await expect(panel).toBeHidden();
+  const before = await thread();
+  if (info.project.name === 'desktop') expect(before).toBeGreaterThanOrEqual(560); // 1280px window
+  await show.click();
+  await expect(panel).toBeVisible();
+  expect(await thread()).toBe(before); // opening the details never narrows the thread
+  expect((await panel.boundingBox())!.height).toBeLessThanOrEqual(page.viewportSize()!.height); // it scrolls inside, so its last section can be reached
+  await panel.getByRole('link', { name: dl('reportLink') }).scrollIntoViewIfNeeded();
+  await expect(panel.getByRole('link', { name: dl('reportLink') })).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(show).toBeFocused();
+
+  if (info.project.name === 'desktop') {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(panel).toBeVisible();
+    expect(await thread()).toBeGreaterThanOrEqual(640);
+    await page.getByRole('button', { name: dl('hideDetails'), exact: true }).click();
+    await page.reload();
+    await expect(show).toBeVisible(); // the choice is kept in this browser
+    await expect(panel).toBeHidden();
+  }
+});
+
+test('E120 a buyer who has not shared their contact stays hidden in the seller\'s conversation list', async ({ page }) => {
+  const s = await setup('d120e');
+  const org = (await sql<{ buyer_org_id: string; name: string }>('select e.buyer_org_id, o.name from public.enquiries e join public.organisations o on o.id=e.buyer_org_id where e.id=$1', [s.enquiryId]))[0]!;
+  await loginUi(page, s.seller.owner, 'en');
+  await page.goto('/en/enquiries');
+  await expect(page.locator('.chat-name').first()).toHaveText(org.name); // a direct enquiry: the buyer wrote to this seller themselves
+  // another conversation between the same two, opened from a request whose owner did not share their contact
+  const req = (await sql<{ id: string }>('insert into public.buyer_requests(buyer_org_id,share_contact) values($1,false) returning id', [org.buyer_org_id]))[0]!.id;
+  await sql(`insert into public.enquiries(buyer_org_id,seller_org_id,origin,topic,opened_by_org_id,created_by,buyer_request_id)
+    values($1,$2,(select e::text::public.enquiry_origin from unnest(enum_range(null::public.enquiry_origin)) e where e::text <> 'listing' limit 1),'Request without shared contact',$2,$3,$4)`, [org.buyer_org_id, s.seller.orgId, s.seller.owner.id, req]);
+  await page.reload();
+  await expect(page.locator('.chat', { hasText: 'Request without shared contact' }).locator('.chat-name')).toHaveText(msg('en', 'enq.customerHidden'));
+});

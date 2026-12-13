@@ -3,6 +3,7 @@ import ConversationFilter from './ConversationFilter';
 import { initialsOf, paletteFor } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
 import { unreadByConversation } from '@/lib/deal-view';
+import { listConversationNames } from '@/server/services/enquiries';
 import type { Db } from '@/server/services/result';
 
 interface Row {
@@ -12,17 +13,18 @@ interface Row {
   created_at: string;
   opening_note: string | null;
   buyer_org_id: string;
+  seller_org_id: string;
 }
 
 /**
- * Left pane of Messages: the user's conversations, newest activity first, with the last message as a one-line preview, the person's role,
+ * Left pane of Messages: the user's conversations, newest activity first: who it is with, what it is about, the last message and its time, the person's role,
  * the conversation status and how many of their notifications about it are still unread (INOK has no per-message read receipts).
  */
 export default async function ConversationList({ db, locale, activeId, myOrgIds = [] }: { db: Db; locale: string; activeId?: string; myOrgIds?: string[] }) {
   const t = await getTranslations({ locale });
   const u = await getTranslations({ locale, namespace: 'uiDeal' });
   const fmt = await getFormatter({ locale });
-  const { data } = await db.from('enquiries').select('id, topic, status, created_at, opening_note, buyer_org_id').order('created_at', { ascending: false }).limit(50);
+  const { data } = await db.from('enquiries').select('id, topic, status, created_at, opening_note, buyer_org_id, seller_org_id').order('created_at', { ascending: false }).limit(50);
   const rows = (data ?? []) as Row[];
   const ids = rows.map((r) => r.id);
   const last = new Map<string, { body: string; at: string }>();
@@ -30,6 +32,7 @@ export default async function ConversationList({ db, locale, activeId, myOrgIds 
     const { data: msgs } = await db.from('enquiry_messages').select('enquiry_id, body, created_at').in('enquiry_id', ids).order('created_at', { ascending: false }).limit(300);
     for (const m of msgs ?? []) if (!last.has(m.enquiry_id)) last.set(m.enquiry_id, { body: m.body, at: m.created_at });
   }
+  const names = await listConversationNames(db, rows, myOrgIds);
   let unread = new Map<string, number>();
   if (ids.length) {
     const [quotes, orders, notes] = await Promise.all([
@@ -53,21 +56,21 @@ export default async function ConversationList({ db, locale, activeId, myOrgIds 
         const pal = paletteFor(r.id);
         const l = last.get(r.id);
         const n = r.id === activeId ? 0 : (unread.get(r.id) ?? 0);
+        const name = names.get(r.id) ?? t('enq.customerHidden');
         const role = myOrgIds.length ? (myOrgIds.includes(r.buyer_org_id) ? u('roleBuyer') : u('roleSeller')) : null;
         return (
-          <Link key={r.id} href={`/enquiries/${r.id}`} className={`chat${n ? ' has-new' : ''}`} data-chat={`${r.topic} ${l?.body ?? r.opening_note ?? ''}`} aria-current={r.id === activeId ? 'page' : undefined}>
+          <Link key={r.id} href={`/enquiries/${r.id}`} className={`chat${n ? ' has-new' : ''}`} data-chat={`${name} ${r.topic} ${l?.body ?? r.opening_note ?? ''}`} aria-current={r.id === activeId ? 'page' : undefined}>
             <span className="av" style={{ background: pal.tint, color: pal.c1 }} aria-hidden="true">
-              {initialsOf(r.topic)}
+              {initialsOf(name)}
             </span>
-            <span style={{ flex: 1, minWidth: 0 }}>
-              <span style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                <strong className="ellipsis">{r.topic}</strong>
-                <time className="mut" dateTime={l?.at ?? r.created_at} style={{ fontSize: '0.75rem', whiteSpace: 'nowrap' }}>
+            <span className="chat-main">
+              <strong className="chat-name">{name}</strong>
+              <span className="chat-topic">{r.topic}</span>
+              <span className="chat-last">
+                <span className="ellipsis">{l?.body ?? r.opening_note ?? t(`enq.statuses.${r.status}`)}</span>
+                <time dateTime={l?.at ?? r.created_at}>
                   {fmt.dateTime(new Date(l?.at ?? r.created_at), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kuala_Lumpur' })}
                 </time>
-              </span>
-              <span className="mut ellipsis" style={{ display: 'block', fontSize: '0.8125rem' }}>
-                {l?.body ?? r.opening_note ?? t(`enq.statuses.${r.status}`)}
               </span>
               <span className="chat-tags">
                 <span className="chip-x">{t(`enq.statuses.${r.status}`)}</span>

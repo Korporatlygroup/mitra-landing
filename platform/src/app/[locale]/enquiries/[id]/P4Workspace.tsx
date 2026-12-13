@@ -10,7 +10,7 @@ import UnsavedGuard from '@/components/deals/UnsavedGuard';
 import { Link } from '@/i18n/navigation';
 import { versionState } from '@/lib/deal-view';
 import { decodeIssueNote } from '@/lib/issue-note';
-import { formatAmount } from '@/lib/money';
+import { formatAmount, money } from '@/lib/money';
 import { draftFromVersion } from '@/lib/quote-draft';
 import { formatMyt } from '@/lib/time';
 import { CANCELLATION_OPTIONS, listDealEvents } from '@/server/services/deals';
@@ -37,7 +37,6 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
   const t = await getTranslations('p4');
   const d = await getTranslations('deals');
   const tc = await getTranslations('enq');
-  const u = await getTranslations('uiDeal');
   const locale = await getLocale();
   const fmt = await getFormatter({ locale });
   const noteText = (n: string) => { const x = decodeIssueNote(n); return x.reason ? `${d(`ir_${x.reason}`)}: ${x.details}` : n; };
@@ -124,11 +123,11 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
           <p style={{ margin: '0 0 6px' }}>{field(draft.scope)}</p>
           {preview ? (
             <>
-              <ul className="qcard-lines">{preview.lines.map((l, i) => <li key={i}><span>{l.description} · {l.quantity} {l.unit} × {formatAmount(l.unitPrice)}</span><span>MYR {l.lineTotal}</span></li>)}</ul>
+              <ul className="qcard-lines">{preview.lines.map((l, i) => <li key={i}><span>{l.description} · {l.quantity} {l.unit} × {formatAmount(l.unitPrice)}</span><span>{money('MYR', l.lineTotal)}</span></li>)}</ul>
               <QuoteSums currency="MYR" subtotal={preview.subtotal} deliveryFee={preview.deliveryFee} taxAmount={preview.taxAmount} taxTreatment={field(draft.tax_treatment)} />
             </>
           ) : null}
-          <p className="qcard-total"><span>{d('quoteTotal')}</span><strong>MYR {preview?.total ?? '—'}</strong></p>
+          <p className="qcard-total"><span>{d('quoteTotal')}</span><strong>{preview ? money('MYR', preview.total) : 'MYR —'}</strong></p>
           <p className="mut" style={{ margin: 0 }}>{d('quoteDelivery')}: {field(draft.delivery_timing)}</p>
           <p className="mut" style={{ margin: '4px 0 0' }}>{d('validUntil', { date: field(draft.valid_until) ? fmt.dateTime(new Date(field(draft.valid_until)), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }) : '—' })}</p>
           {field(draft.terms) ? <p className="mut" style={{ margin: '4px 0 0' }}>{d('quoteTerms')}: {field(draft.terms)}</p> : null}
@@ -164,16 +163,15 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
           }
           if (it.kind === 'quote') return quoteCard(it.version, it.id);
           const isOrder = it.event.startsWith('order.');
-          return <div key={it.id} className={`deal-event dev-card${isOrder ? ' is-order' : ''}`} data-event={it.event}>
-            <span className="dev-icon" aria-hidden="true"><Icon name={isOrder ? 'check' : 'file'} size={18} /></span>
-            <span className="dev-main">
-              <span className="dev-kind">{isOrder ? u('orderEvent') : u('quoteEvent')}</span>
+          return <p key={it.id} className={`deal-event dev-line${isOrder ? ' is-order' : ''}`} data-event={it.event}>
+            <Icon name={isOrder ? 'check' : 'file'} size={16} />
+            <span className="dev-text">
               <strong>{d(`ev_${it.event.replace('.', '_')}`)}</strong>
-              {it.note ? <span className="dev-note">{noteText(it.note)}</span> : null}
-              <time dateTime={it.at} className="mut">{formatMyt(it.at, locale)}</time>
+              {it.note ? <span className="dev-note"> · {noteText(it.note)}</span> : null}
+              <time dateTime={it.at}> · {formatMyt(it.at, locale)}</time>
             </span>
-            {it.orderId && it.event === 'order.created' ? <Link href={`/orders/${it.orderId}`} className="btn btn-secondary btn-sm">{d('viewOrder')}</Link> : null}
-          </div>;
+            {it.orderId && it.event === 'order.created' ? <Link href={`/orders/${it.orderId}`} className="dev-link">{d('viewOrder')}</Link> : null}
+          </p>;
         })}
       </div>
       <div className="msg-composer">
