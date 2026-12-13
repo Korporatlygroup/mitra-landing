@@ -54,10 +54,10 @@ test('E101 seller: grouped menu, short Home, My deals and Find customers tabs, n
   const deals = await links(page);
   for (const suffix of ['/enquiries', '/requests', '/sourcing', '/orders', '/catalogue/saved']) expect(has(deals, suffix), suffix).toBe(true);
   await shot(page, { role: 'seller', journey: 'wp1', step: '02-my-deals', title: 'My deals overview', expected: 'Four explained areas with counts and latest activity', observed: 'Hub renders', widths: [360, 1280] });
-  for (const [path, tab] of [['/en/enquiries', 'tabMessages'], ['/en/sourcing', 'tabWholesale'], ['/en/orders', 'tabOrders']] as const) {
+  for (const [path, tab] of [['/en/enquiries', msg(L, 'work.tabs.messages')], ['/en/sourcing', msg(L, 'work.tabs.wholesale')], ['/en/orders', dl('tabOrders')]] as const) {
     await page.goto(path);
     const current = page.locator('nav.tabs-x a[aria-current=page]').first();
-    await expect(current).toHaveText(new RegExp(dl(tab)));
+    await expect(current).toContainText(tab);
     expect(has(await links(page), '/deals')).toBe(true);
   }
 

@@ -210,19 +210,19 @@ test('each kind of article has its own layout, and programme records drive the f
 
     const funding = await article({ title: `Sample: equipment funding explained ${tag}`, category: 'grants' });
     await sql(`insert into public.news_programmes (post_id, programme_id) values ($1, $2)`, [funding.id, programme]);
+    // Programme detail is for members: a visitor gets the article without it.
     await page.goto(`/en/news/${funding.slug}`);
-    await expect(page.getByRole('heading', { name: t('news2.hub.documents') })).toBeVisible();
-    await expect(page.getByText('Sample condition for local testing.')).toBeVisible();
-    // A visitor's ticks stay in the browser.
-    await page.getByRole('checkbox', { name: 'Business registration certificate' }).check();
-    await page.reload();
-    await expect(page.getByRole('checkbox', { name: 'Business registration certificate' })).toBeChecked();
-    await capture(page, '06-funding-article', 'Funding article with programme record and checklist');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(tag);
+    await expect(page.getByRole('heading', { name: t('news2.hub.documents') })).toHaveCount(0);
+    await expect(page.getByText('Sample condition for local testing.')).toHaveCount(0);
 
-    // Signed in, ticks and "save programme" follow the account.
+    // Signed in, the programme detail appears, and ticks and "save programme" follow the account.
     const reader = await createUser('r110-fund');
     await loginUi(page, reader, 'en', `/en/news/${funding.slug}`);
     await page.goto(`/en/news/${funding.slug}`);
+    await expect(page.getByRole('heading', { name: t('news2.hub.documents') })).toBeVisible();
+    await expect(page.getByText('Sample condition for local testing.')).toBeVisible();
+    await capture(page, '06-funding-article', 'Funding article with programme record and checklist');
     await page.getByRole('checkbox', { name: 'Six months of bank statements' }).check();
     await expect.poll(async () => (await sql<{ c: number[] }>(`select checked c from public.news_marks where user_id = $1 and post_id = $2`, [reader.id, funding.id]))[0]?.c).toEqual([1]);
     await page.getByRole('button', { name: new RegExp(t('gov.card.save')) }).first().click();
