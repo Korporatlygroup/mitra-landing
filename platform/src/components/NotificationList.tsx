@@ -1,15 +1,16 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { markNotificationReadAction } from '@/app/[locale]/notifications/actions';
 import ActionForm from '@/components/ActionForm';
-import Icon from '@/components/ui/Icon';
+import Icon, { type IconName } from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { notificationLabelKey, notificationTarget } from '@/lib/notification-ui';
+import { notificationActionKey, notificationLabelKey, notificationTarget, notificationTone, type NotificationTone } from '@/lib/notification-ui';
 import type { NotificationRow } from '@/server/services/verification';
 
+const ICON: Record<NotificationTone, IconName> = { quote: 'file', message: 'message', request: 'board', order: 'check', opportunity: 'target', review: 'shield', team: 'users', sourcing: 'globe', other: 'bell' };
 const MYT = 'Asia/Kuala_Lumpur';
 const dayKey = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: MYT });
 
-/** Notification rows grouped as Today / Earlier, each with its time, a link to where it happened and a "Mark as read" action (RPC mark_notification_read). */
+/** Notification rows grouped as Today / Earlier: what happened, what to do next, when, a link to the record itself and a "Mark as read" action (RPC mark_notification_read). */
 export default async function NotificationList({ locale, items }: { locale: string; items: NotificationRow[] }) {
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
@@ -28,20 +29,23 @@ export default async function NotificationList({ locale, items }: { locale: stri
               const label = t(notificationLabelKey(n.kind));
               const target = notificationTarget(n);
               return (
-                <li key={n.id} className={`nrow${n.read_at ? '' : ' unread'}`}>
+                <li key={n.id} className={`nrow nt${n.read_at ? '' : ' unread'}`}>
                   <span className="nrow-ico" aria-hidden="true">
-                    <Icon name="bell" size={18} />
+                    <Icon name={ICON[notificationTone(n.kind)]} size={20} />
                   </span>
                   <div className="nrow-body">
                     <p className="nrow-title">
-                      {n.read_at ? null : <span className="chip-x brand">{t('notifications.new')}</span>} {label}
+                      {label}
+                      {n.read_at ? null : <span className="chip-x brand">{t('notifications.new')}</span>}
                     </p>
+                    <p className="nrow-do">{t(notificationActionKey(n.kind))}</p>
                     <p className="nrow-time">{fmt.dateTime(new Date(n.created_at), { dateStyle: 'medium', timeStyle: 'short', timeZone: MYT })}</p>
                   </div>
                   <div className="nrow-actions">
                     {target ? (
                       <Link href={target} locale={locale} className="btn btn-secondary btn-sm">
                         {t('notifications.open')}
+                        <span className="sr">: {label}</span>
                       </Link>
                     ) : null}
                     {n.read_at ? null : (

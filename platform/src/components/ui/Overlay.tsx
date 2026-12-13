@@ -92,7 +92,7 @@ export function Dialog({ open, onClose, title, closeLabel, children }: { open: b
   );
 }
 
-/** Closes a popover on Esc or a click outside it; the trigger keeps focus. */
+/** Closes a popover on Esc or a click outside it. Esc from inside the panel gives focus back to the trigger (the button with aria-expanded). */
 export function usePopover(open: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(close);
@@ -105,7 +105,9 @@ export function usePopover(open: boolean, close: () => void) {
       if (ref.current && !ref.current.contains(e.target as Node)) closeRef.current();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeRef.current();
+      if (e.key !== 'Escape') return;
+      if (ref.current?.contains(document.activeElement)) ref.current.querySelector<HTMLElement>('button[aria-expanded]')?.focus();
+      closeRef.current();
     };
     document.addEventListener('mousedown', onDown);
     document.addEventListener('keydown', onKey);

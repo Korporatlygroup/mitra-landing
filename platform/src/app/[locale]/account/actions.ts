@@ -31,7 +31,7 @@ export async function updateProfileAction(_prev: FormState, formData: FormData):
   if (!r.ok) return failure(r.errorKey, nonSecretValues(parsed.raw));
   revalidatePath('/', 'layout');
   // Switching language moves the user to the matching locale of this page.
-  redirect(`/${parsed.data.language}/account?saved=1`);
+  redirect(`/${parsed.data.language}/account?saved=1${formData.get('section') === 'language' ? '&section=language' : ''}`);
 }
 
 export async function changePasswordAction(_prev: FormState, formData: FormData): Promise<FormState> {
