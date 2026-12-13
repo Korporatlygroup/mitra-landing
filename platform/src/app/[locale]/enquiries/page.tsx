@@ -16,15 +16,15 @@ export default async function MessagesPage({ params }: { params: Promise<{ local
   const s = await requireSession({ locale, requireOrg: true, path: '/enquiries', requireMfaIfNeeded: false });
   const t = await getTranslations({ locale });
   const d = await getTranslations({ locale, namespace: 'deals' });
-  const list = await ConversationList({ db: s.supabase, locale });
+  const list = await ConversationList({ db: s.supabase, locale, myOrgIds: s.memberships.map((m) => m.org.id) });
   return (
     <div className="wide">
       <PageHeader title={d('myDeals')} sub={t('biz2.messages.sub')} />
       <DealsTabs locale={locale} active="conversations" />
       {list ? (
-        <div className="msg-wrap">
-          <div className="card msg-left">{list}</div>
-          <div className="card msg-right msg-empty">
+        <div className="dw">
+          <div className="card dw-list">{list}</div>
+          <div className="card dw-thread dw-empty">
             <span className="mut">{t('biz2.messages.pick')}</span>
           </div>
         </div>

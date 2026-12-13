@@ -22,7 +22,7 @@ describe('quotation flow rules', () => {
     expect(canDraftQuote('accepted', past, now)).toBe(false);
   });
   it('prints amounts with two decimals', () => {
-    expect([formatAmount(2400), formatAmount('3.5'), formatAmount('10.25')]).toEqual(['2400.00', '3.50', '10.25']);
+    expect([formatAmount(2400), formatAmount('3.5'), formatAmount('10.25'), formatAmount('1234567.5'), formatAmount('999')]).toEqual(['2,400.00', '3.50', '10.25', '1,234,567.50', '999.00']);
   });
   it('a quotation notification can be opened', () => {
     expect(notificationTarget({ entity_type: 'quotation', entity_id: 'q1', kind: 'quote.sent' } as NotificationRow)).toBe('/enquiries/quotation/q1');

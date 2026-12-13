@@ -43,6 +43,7 @@ test('E105 the buyer reports an issue with a reason; it is recorded, the seller 
   await loginUi(page, buyer, 'en');
   await page.goto(`/en/orders/${orderId}`);
   await page.waitForLoadState('networkidle');
+  await page.locator('.dorder-issue > summary').click(); // the form opens on request
   await expect(page.getByRole('button', { name: dl('act_dispute') })).toBeVisible();
   await expect(page.locator('main')).toContainText(dl('issueHelp'));
   await shot(page, { role: 'buyer', journey: 'wp5', step: '01-report-issue-form', title: 'Buyer reports an issue', expected: 'Reason list, description, plain wording, no payment words', observed: 'Form shown', widths: [360, 1280] });
@@ -52,7 +53,7 @@ test('E105 the buyer reports an issue with a reason; it is recorded, the seller 
   expect((await sql<{ s: string }>('select status s from public.orders where id=$1', [orderId]))[0]!.s).toBe('in_progress');
   await page.locator('#issue-reason').selectOption('not_delivered');
   await page.getByRole('button', { name: dl('act_dispute') }).click();
-  await expect(page.locator('main')).toContainText(dl('os_disputed'));
+  await expect(page.locator('.dhead')).toContainText(dl('os_disputed'));
   await expect(page.locator('.deal-timeline')).toContainText(`${dl('ir_not_delivered')}: The flyers have not arrived after two weeks.`);
   await shot(page, { role: 'buyer', journey: 'wp5', step: '02-issue-reported', title: 'Issue recorded on the agreement', expected: 'Status "Issue reported" and the reason in the activity', observed: 'Recorded', widths: [360, 1280] });
 
@@ -108,6 +109,7 @@ test('E105 Malay and Tamil show the issue form and reasons without sideways scro
   await loginUi(page, buyer, 'en');
   for (const L of ['ms', 'ta'] as const) {
     await page.goto(`/${L}/orders/${orderId}`);
+    await page.locator('.dorder-issue > summary', { hasText: dl('act_dispute', L) }).click();
     await expect(page.locator('main')).toContainText(dl('issueHelp', L));
     for (const r of ['not_delivered', 'not_as_agreed', 'no_show', 'other']) await expect(page.locator(`#issue-reason option[value=${r}]`)).toHaveText(dl(`ir_${r}`, L));
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);

@@ -4,7 +4,7 @@ import { def } from './personas';
 import { getData, persona, setData } from './store';
 import { lit, remoteRows, remoteSql } from '../hosted/support';
 import { next, t } from './ui';
-import { fillBookingTerms } from '../e2e/support/deals-ui';
+import { acceptQuotation, dl, fillBookingTerms, openQuotation, openQuoteEditor, requestChanges } from '../e2e/support/deals-ui';
 
 // The coordinated scenario: Buyer A posts a request, the seller independently receives it and answers, they negotiate a quotation
 // (draft, send, revision request, revision, accept), both verify status/messages/notifications, and Buyer B (an outsider) is refused.
@@ -99,6 +99,7 @@ test('Seller receives it independently, expresses interest and quotes; Buyer A n
     setData('enquiryUrl', url);
   });
   const fill = async (scope: string, qty: string, price: string) => {
+    if (!(await s.page.getByRole('dialog').isVisible())) await openQuoteEditor(s.page);
     await s.page.locator('#scope').fill(scope);
     await s.page.locator('#description1').fill('Polo shirts');
     await s.page.locator('#quantity1').fill(qty);
@@ -113,20 +114,20 @@ test('Seller receives it independently, expresses interest and quotes; Buyer A n
   await s.must('quotation', 'seller replies in the enquiry thread and drafts a quotation (total computed)', async () => {
     await s.goto(url);
     await s.page.locator('#reply-body').fill('Thank you. We can supply 100 polo shirts in black.');
-    await s.page.getByRole('button', { name: t('p4.sendReply') }).click();
+    await s.page.getByRole('button', { name: dl('send') }).click();
     await expect(s.page.locator('main')).toContainText('We can supply 100 polo shirts');
     await fill('100 black polo shirts', '100', '18.50');
-    await expect(s.page.locator('main')).toContainText('MYR 1850.00');
+    await expect(s.page.locator('body')).toContainText('MYR 1,850.00');
   });
   await s.check('quotation', 'invalid quotation input (negative price) is refused', async () => {
     await s.page.locator('#unitPrice1').fill('-5');
     await s.page.getByRole('button', { name: t('p4.saveDraft') }).click();
-    await expect(s.page.locator('main')).not.toContainText('MYR -500.00');
+    await expect(s.page.locator('body')).not.toContainText('MYR -500.00');
     await s.page.locator('#unitPrice1').fill('18.50');
     await s.page.getByRole('button', { name: t('p4.saveDraft') }).click();
     // Let the save finish and the page refresh before sending (clicking Send while the save is still in flight is a stale-version race, not a defect).
     await s.page.waitForLoadState('networkidle');
-    await expect(s.page.locator('main').last()).toContainText('MYR 1850.00');
+    await expect(s.page.locator('body')).toContainText('MYR 1,850.00');
   });
   await s.must('quotation', 'seller sends the quotation', async () => {
     await s.page.waitForLoadState('networkidle');
@@ -144,23 +145,22 @@ test('Seller receives it independently, expresses interest and quotes; Buyer A n
   });
   await b.must('quotation', 'Buyer A reads the quotation and asks for a change', async () => {
     await b.goto(url);
-    await expect(b.page.locator('main')).toContainText('MYR 1850.00');
-    await b.page.locator('#revision-reason').fill('Please add 10 extra shirts.');
-    await b.page.getByRole('button', { name: t('p4.requestChange') }).click();
+    await expect(b.page.locator('main')).toContainText('MYR 1,850.00');
+    await requestChanges(b.page, 'Please add 10 extra shirts.');
     await expect(b.page.locator('main')).toContainText('Please add 10 extra shirts.');
   });
   await s.must('quotation', 'seller sees the change request and sends version 2', async () => {
     await s.goto(url);
     await expect(s.page.locator('main')).toContainText('Please add 10 extra shirts.');
     await fill('110 black polo shirts', '110', '18.50');
-    await expect(s.page.locator('main')).toContainText('MYR 2035.00');
+    await expect(s.page.locator('body')).toContainText('MYR 2,035.00');
     await s.page.getByRole('button', { name: t('p4.sendQuote') }).click();
   });
   await b.must('quotation', 'Buyer A sees version 2 and accepts it', async () => {
     await b.goto(url);
-    await expect(b.page.getByText('Version 2')).toBeVisible();
-    await b.page.getByRole('button', { name: t('p4.accept') }).click();
-    await expect(b.page.getByText(t('p4.selectedNotice'))).toBeVisible();
+    await expect(b.page.locator('.qcard[data-quote-status=sent]')).toContainText('Version 2');
+    await acceptQuotation(b.page);
+    await expect(b.page.locator('main')).toContainText(dl('ev_order_created'));
   });
   await s.check('quotation', 'seller independently sees the accepted status and the lead', async () => {
     await s.goto(url);
@@ -170,8 +170,9 @@ test('Seller receives it independently, expresses interest and quotes; Buyer A n
   });
   await b.check('quotation', 'an accepted quotation cannot be accepted or changed again', async () => {
     await b.goto(url);
-    await expect(b.page.getByRole('button', { name: t('p4.accept') })).toHaveCount(0);
-    await expect(b.page.getByRole('button', { name: t('p4.requestChange') })).toHaveCount(0);
+    await openQuotation(b.page, 'accepted'); // the full quotation is the only place with actions
+    await expect(b.page.getByRole('button', { name: dl('accept') })).toHaveCount(0);
+    await expect(b.page.locator('#revision-reason')).toHaveCount(0);
   });
   await b.check('notifications', 'Buyer A notifications page lists seller activity', async () => {
     await b.goto('/en/notifications');
@@ -196,7 +197,7 @@ test('Buyer B (outsider) cannot see Buyer A\'s request, enquiry, quotation or me
   await o.must('isolation', 'Buyer B is refused the enquiry page', async () => {
     const r = await o.goto(url, false);
     const txt = await o.page.locator('main').innerText().catch(() => '');
-    expect(txt).not.toContain('MYR 2035.00');
+    expect(txt).not.toContain('MYR 2,035.00');
     expect(txt).not.toContain('We can supply 100 polo shirts');
     expect(txt).not.toContain('Please add 10 extra shirts');
     cover('isolation', 'enquiry page for Buyer B shows', 'observed', `${r!.status()} ${txt.replace(/\s+/g, ' ').slice(0, 80)}`);

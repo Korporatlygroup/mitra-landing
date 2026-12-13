@@ -13,7 +13,8 @@ import { postMessage, saveQuoteDraft, sendQuoteVersion, respondToQuote, withdraw
 const text = (f: FormData, key: string) => String(f.get(key) ?? '').replace(/\r\n?/g, '\n').trim();
 const base = z.object({ enquiryId: uuidSchema });
 const failResult = (r: { ok: false; errorKey: string } | { ok: true }) => r.ok ? success('p4.saved') : failure(r.errorKey);
-const refresh = (id: string) => revalidatePath(`/enquiries/${id}`);
+// The full quotation page acts on the same records, so it is refreshed together with the conversation.
+const refresh = (id: string) => { revalidatePath(`/enquiries/${id}`); revalidatePath('/[locale]/enquiries/quotation/[quotationId]', 'page'); };
 
 export async function messageAction(_prev: FormState, f: FormData): Promise<FormState> {
   const p = base.extend({ body: z.string().trim().min(1).max(4000), key: z.string().min(8).max(100) }).safeParse({ enquiryId: text(f, 'enquiryId'), body: text(f, 'body'), key: text(f, 'key') });

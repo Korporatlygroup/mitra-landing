@@ -2,6 +2,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import { decodeIssueNote } from '@/lib/issue-note';
+import { money } from '@/lib/money';
 import { pageTitle } from '@/lib/metadata';
 import { listOrderIssues } from '@/server/services/deals';
 import { requireSession } from '@/server/session';
@@ -28,7 +29,6 @@ export default async function AdminIssuesPage({ params }: { params: Promise<{ lo
       </>
     );
   }
-  const money = (v: string) => { const [w, f = ''] = String(v).split('.'); return `${w}.${f.padEnd(2, '0')}`; };
   return (
     <>
       <PageHeader title={d('issuesTitle')} sub={d('issuesIntro')} />
@@ -45,7 +45,7 @@ export default async function AdminIssuesPage({ params }: { params: Promise<{ lo
                   {d('reportedBy', { who: d(i.reported_by === 'buyer' ? 'buyer' : 'seller') })} · {fmt.dateTime(new Date(i.reported_at), { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' })}
                 </p>
                 {n.details ? <p>{n.details}</p> : null}
-                <p className="mut">{d('buyer')}: {i.buyer_name} · {d('seller')}: {i.seller_name} · {i.currency} {money(i.total)}</p>
+                <p className="mut">{d('buyer')}: {i.buyer_name} · {d('seller')}: {i.seller_name} · {money(i.currency, i.total)}</p>
               </li>
             );
           })}
