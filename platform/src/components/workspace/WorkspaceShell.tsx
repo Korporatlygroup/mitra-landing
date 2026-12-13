@@ -47,7 +47,7 @@ export default async function WorkspaceShell({ locale, orgId, children }: { loca
     switchTitle: u('switchTitle'),
     switchHint: u('switchHint'),
     current: u('current'),
-    bell: ws.unread > 0 ? t('uiNav.top.bell', { n: ws.unread }) : u('bellNone'),
+    bell: ws.unread > 0 ? t('uiNav.top.bell', { n: ws.unread > 9 ? '9+' : String(ws.unread) }) : u('bellNone'),
     unread: ws.unread > 0 ? t('uiNav.top.unread', { n: ws.unread }) : u('nothingNew'),
     seeAll: t('ws.seeAll'),
     closeMenu: u('closeMenu'),

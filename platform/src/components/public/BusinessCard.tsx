@@ -24,7 +24,7 @@ export default async function BusinessCard({ b, locale, withDesc }: { b: Listing
           </span>
           <span style={{ minWidth: 0 }}>
             <strong className="lcard-name">{b.name}</strong>
-            <span className="lcard-sub">{catName(locale, b.category)}</span>
+            <span className="lcard-sub">{b.category ? catName(locale, b.category) : null}</span>
             {place ? <span className="lcard-sub">{place}</span> : null}
           </span>
         </span>

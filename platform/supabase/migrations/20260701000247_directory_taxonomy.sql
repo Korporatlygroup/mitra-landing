@@ -177,8 +177,10 @@ create table public.business_profile_categories (
   org_id uuid not null references public.business_profiles (org_id) on delete cascade,
   category_id uuid not null references public.business_categories (id),
   position smallint not null check (position between 1 and 3),
-  primary key (org_id, category_id),
-  unique (org_id, position)
+  -- Keyed by position, not by (org_id, category_id): a key on both foreign keys would make the API read this table as a second
+  -- relationship between a business and a category, and "business_categories(slug)" (used by the live app) would become ambiguous.
+  primary key (org_id, position),
+  unique (org_id, category_id)
 );
 create index business_profile_categories_category on public.business_profile_categories (category_id);
 
@@ -209,8 +211,10 @@ create table public.business_listing_categories (
   org_id uuid not null references public.business_listings (org_id) on delete cascade,
   category_id uuid not null references public.business_categories (id),
   position smallint not null check (position between 1 and 3),
-  primary key (org_id, category_id),
-  unique (org_id, position)
+  -- Keyed by position, not by (org_id, category_id): a key on both foreign keys would make the API read this table as a second
+  -- relationship between a business and a category, and "business_categories(slug)" (used by the live app) would become ambiguous.
+  primary key (org_id, position),
+  unique (org_id, category_id)
 );
 create index business_listing_categories_category on public.business_listing_categories (category_id);
 
