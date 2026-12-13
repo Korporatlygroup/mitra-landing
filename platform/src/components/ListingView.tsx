@@ -281,18 +281,18 @@ export default async function ListingView({
         ) : null}
         {serves ? (
           <div className="row">
-            <span className="mut">{t('dir2.detailServes')}</span>
+            <span className="mut" style={{ flex: 'none' }}>{t('dir2.detailServes')}</span>
             <span style={{ textAlign: 'right' }}>{serves}</span>
           </div>
         ) : null}
         {minOrders.length > 0 ? (
           <div className="row">
-            <span className="mut">{t('dir2.detailSmallest')}</span>
+            <span className="mut" style={{ flex: 'none' }}>{t('dir2.detailSmallest')}</span>
             <span style={{ textAlign: 'right' }}>{minOrders[0]}</span>
           </div>
         ) : null}
         <div className="row">
-          <span className="mut">{t('dir2.detailLocation')}</span>
+          <span className="mut" style={{ flex: 'none' }}>{t('dir2.detailLocation')}</span>
           <span style={{ textAlign: 'right' }}>{t('dir2.areaOnly', { place: place || cat })}</span>
         </div>
       </div>
