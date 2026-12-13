@@ -59,6 +59,9 @@ test('product form keeps the typed values; product review keeps the note and the
   const add = page.getByRole('dialog', { name: t('biz2.products.drawerAdd') });
   await add.getByLabel(t('biz2.products.fName')).fill(product);
   await add.getByLabel(t('biz2.products.fPrice')).fill('12.00');
+  // New products need a category and subcategory.
+  await add.locator('#pf-group').selectOption({ index: 1 });
+  await add.locator('#pf-cat').selectOption({ index: 1 });
   await add.getByRole('button', { name: t('biz2.products.saveDraft') }).click();
   await expect(add).toHaveCount(0);
 
