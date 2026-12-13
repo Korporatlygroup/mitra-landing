@@ -56,10 +56,10 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
       </ul>
     </nav>
 
-    {/* Below 1180 px: Explore and Sign in stay in the bar; everything else is in the menu. */}
+    {/* Below 1180 px: Sign in (and Explore, from 768 px) stay in the bar; everything else is in the menu. */}
     <div class="nav__quick">
-      <a href={featured.href} rel="noopener" class="nav__q nav__q--explore" aria-label={featured.label}>
-        <Icon name="search" size={18} /><span>{featured.short}</span>
+      <a href={featured.href} rel="noopener" class="nav__q nav__q--explore">
+        <Icon name="search" size={18} /><span>{featured.label}</span>
       </a>
       <a href={signIn.href} rel="noopener" class="nav__q nav__q--signin" aria-label={signIn.label}>
         <Icon name="user" size={18} /><span class="nav__q-label">{signIn.label}</span>
@@ -90,6 +90,12 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
     </details>
   </div>
 </header>
+
+{/* Phones: Explore Businesses is docked to the bottom edge. Outside <header>, whose backdrop-filter would
+    otherwise become the containing block of this fixed bar. */}
+<nav class="tabbar" aria-label="Browse">
+  <a href={featured.href} rel="noopener"><Icon name="search" size={20} />{featured.label}</a>
+</nav>
 
 <style>
   .nav {
@@ -122,7 +128,8 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
   }
   .nav__desktop a:hover, .nav__group summary:hover { color: var(--text); background: var(--surface-2); }
   .nav__desktop a:global(.is-active), .nav__group summary:global(.is-active) { color: var(--accent-text); background: var(--surface-2); }
-  .nav__desktop a.nav__explore { color: var(--accent-text); font-weight: 700; }
+  .nav__desktop a.nav__explore { background: var(--accent); color: var(--on-accent); font-weight: 750; padding-inline: 1.05rem; margin-right: 0.2rem; }
+  .nav__desktop a.nav__explore:hover { background: var(--accent-deep); color: var(--on-accent); box-shadow: 0 10px 20px -12px rgb(92 15 40 / 0.9); }
   .nav__desktop a.nav__explore :global(.icon) { transition: transform 0.3s var(--ease-spring); }
   .nav__desktop a.nav__explore:hover :global(.icon) { transform: rotate(-12deg) scale(1.1); }
   .nav__short { display: none; }
@@ -157,6 +164,7 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
   }
   .nav__q--explore { background: var(--accent); color: var(--on-accent); }
   .nav__q--explore:hover { background: var(--accent-deep); }
+  @media (max-width: 767px) { .nav__q--explore { display: none; } }
   .nav__q--signin { border: 1px solid var(--border-strong); color: var(--text); }
   .nav__q--signin:hover { border-color: var(--accent); }
   @media (max-width: 389px) { .nav__q { padding: 0 0.5rem; } }
@@ -172,7 +180,7 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
   .nav__mobile[open] .burger::before { transform: translateY(7px) rotate(45deg); }
   .nav__mobile[open] .burger::after { transform: translateY(-7px) rotate(-45deg); }
   .nav__mobile nav {
-    position: absolute; inset: var(--nav-h) 0 auto; max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain;
+    position: absolute; inset: var(--nav-h) 0 auto; max-height: calc(100dvh - var(--nav-h) - var(--tabbar-space)); overflow-y: auto; overscroll-behavior: contain;
     padding: 0.25rem var(--gutter) 1.5rem;
     background: var(--bg); border-bottom: 1px solid var(--border); box-shadow: 0 20px 30px -20px rgb(0 0 0 / 0.3);
   }
@@ -184,6 +192,21 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
   .nav__m-cta .btn { width: 100%; }
   .nav__mobile[open] nav { animation: menu-in 0.35s var(--ease-out); }
   @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+
+  /* ---------- Phone bottom bar ---------- */
+  .tabbar { display: none; }
+  @media (max-width: 767px) {
+    .tabbar {
+      display: block; position: fixed; inset: auto 0 0; z-index: 25; height: var(--tabbar-space);
+      padding: 10px max(var(--gutter), env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
+      background: var(--bg); border-top: 1px solid var(--border-strong);
+    }
+    .tabbar a {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem; height: 48px; border-radius: 999px;
+      background: var(--accent); color: var(--on-accent); font-weight: 750; text-decoration: none;
+    }
+    .tabbar a:hover { background: var(--accent-deep); }
+  }
 
   @media (min-width: 1180px) {
     .nav__desktop { display: flex; }

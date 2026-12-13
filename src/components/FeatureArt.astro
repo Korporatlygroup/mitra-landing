@@ -27,6 +27,22 @@ const art: Record<string, string> = {
     <rect class="f-accent" x="12" y="14" width="60" height="24" rx="12"/><rect class="f-paper s-line" x="12" y="46" width="60" height="24" rx="12"/><rect class="f-brand" x="12" y="78" width="60" height="24" rx="12"/>
     <path class="s-cream" d="M26 26h32"/><path class="s-accent" d="M26 58h32"/><path class="s-ink" d="M26 90h32"/>
     <rect class="f-paper s-line" x="122" y="20" width="62" height="78" rx="6"/><path class="s-muted" d="M134 38h28M134 50h38M134 62h38"/><circle class="f-accent" cx="180" cy="92" r="15"/><path class="s-cream" d="M173 92l5 5 9-10"/>`,
+  // A bowl of food with the seller's own label beside it (deliberately no certification mark).
+  food: `
+    <path class="f-soft" d="M8 98h184v8H8z"/>
+    <g class="lift"><path class="s-line" d="M58 34c-8 8 8 12 0 22M80 28c-8 8 8 14 0 26M102 34c-8 8 8 12 0 22"/></g>
+    <path class="f-accent" d="M28 62h104c0 22-20 36-52 36S28 84 28 62z"/><rect class="f-brand" x="24" y="58" width="112" height="10" rx="5"/>
+    <g class="swing"><rect class="f-paper s-line" x="144" y="38" width="44" height="54" rx="6"/><path class="s-muted" d="M154 56h24M154 67h24M154 78h14"/></g>`,
+  // A shopfront receiving an enquiry.
+  opportunity: `
+    <path class="f-soft" d="M8 98h184v8H8z"/>
+    <rect class="f-paper s-line" x="22" y="48" width="88" height="50" rx="3"/><path class="f-accent" d="M16 34h100l-6 20H22z"/><rect class="f-brand" x="34" y="68" width="24" height="30" rx="2"/><rect class="f-cream" x="68" y="68" width="30" height="18" rx="2"/>
+    <g class="lift"><path class="f-paper s-line" d="M124 16h60v40h-38l-14 13 2-13h-10z"/><path class="s-muted" d="M136 30h36M136 42h24"/><circle class="f-brand" cx="184" cy="16" r="10"/></g>`,
+  // A folded newspaper and a date to remember.
+  news: `
+    <path class="f-soft" d="M8 98h184v8H8z"/>
+    <rect class="f-paper s-line" x="24" y="18" width="100" height="80" rx="5"/><rect class="f-accent" x="36" y="30" width="76" height="12" rx="2"/><rect class="f-brand" x="36" y="50" width="32" height="28" rx="2"/><path class="s-muted" d="M78 54h34M78 66h34M78 78h34M36 88h32"/>
+    <g class="swing"><rect class="f-paper s-line" x="136" y="46" width="48" height="50" rx="6"/><path class="f-accent" d="M136 52a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v10h-48z"/><circle class="f-brand" cx="160" cy="79" r="8"/></g>`,
 };
 ---
 
@@ -45,7 +61,7 @@ const art: Record<string, string> = {
   .art .swing, .art .lift, .art .travel { transform-box: fill-box; transition: transform 0.5s var(--ease-out); }
   .art .swing { transform-origin: 50% 100%; }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .feat:hover .swing { transform: rotate(9deg); }
+    .feat:hover .swing, .news:hover .swing { transform: rotate(9deg); }
     .feat:hover .lift { transform: translate(4px, -6px); }
     .feat:hover .travel { transform: translate(34px, 8px); }
   }

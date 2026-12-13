@@ -1044,44 +1044,59 @@
         "path": "/en/list-your-business"
       },
       "directory": {
-        "title": "Find a business",
+        "title": "Business directory",
         "text": "Search by name, category or state, then message the business directly.",
         "cta": "Explore directory",
         "path": "/en/directory"
       },
       "cards": [
         {
-          "art": "shelf",
-          "title": "Show what you sell",
-          "text": "Put your products, services and photos on a page of your own. Listing is free.",
-          "cta": "Create your page",
-          "path": "/en/list-your-business"
-        },
-        {
           "art": "quotes",
-          "title": "Compare quotations",
-          "text": "See prices, dates and terms clearly before you agree.",
+          "title": "Buyer and seller connections",
+          "text": "Ask questions, request quotations and compare them before you agree.",
           "cta": "Request a quotation",
           "path": "/en/requests/new"
         },
         {
+          "art": "shelf",
+          "title": "Products and services",
+          "text": "See what each business offers, from physical goods to services.",
+          "cta": "Discover businesses",
+          "path": "/en/directory"
+        },
+        {
           "art": "route",
-          "title": "Source from India",
-          "text": "Browse wholesale products and ask for a price. Suppliers are still being added.",
+          "title": "Local and international sourcing",
+          "text": "Find local suppliers or browse wholesale products from India. Suppliers are still being added.",
           "cta": "Browse the catalogue",
           "path": "/en/catalogue"
         },
         {
+          "art": "food",
+          "title": "Food and Halal discovery",
+          "text": "Find food businesses. Halal details are self-declared by sellers and are not a certification by INOK.",
+          "cta": "Find food businesses",
+          "path": "/en/directory"
+        },
+        {
           "art": "match",
-          "title": "Find business support",
+          "title": "Government assistance",
           "text": "Answer a few questions and see funding and training that may suit your business.",
           "cta": "Explore programmes",
           "path": "/en/business-help"
+        },
+        {
+          "art": "opportunity",
+          "title": "Business opportunities",
+          "text": "List your business for free so buyers can find you and send enquiries.",
+          "cta": "Create your page",
+          "path": "/en/list-your-business"
         }
       ],
       "insights": {
-        "title": "Keep up with grants, trade fairs and training",
-        "text": "Business insights brings useful news and deadlines for business owners into one place.",
+        "art": "news",
+        "title": "News and business insights",
+        "text": "Useful news and deadlines on grants, trade fairs and training, in one place.",
         "cta": "Read business insights",
         "path": "/en/news"
       }
@@ -1108,12 +1123,64 @@
       ]
     }
   },
+  "expressInterest": {
+    "_note": "Three 'Express Interest' bands (top, middle, bottom of the page), all linking to app.origin + path. Separate from Explore Businesses and from the story-sharing email on the contact card. No promises about what happens next.",
+    "cta": "Express Interest",
+    "path": "/en/express-interest",
+    "bands": {
+      "top": {
+        "heading": "Interested in INOK?",
+        "text": "INOK is in early onboarding. Tell us you are interested."
+      },
+      "middle": {
+        "heading": "Run a business of your own?",
+        "text": "Put your name forward for INOK."
+      },
+      "bottom": {
+        "heading": "Want to be part of INOK?",
+        "text": "Business owners and buyers are both welcome."
+      }
+    }
+  },
+  "directoryPromo": {
+    "_note": "Closing section before the footer. The platform is in early onboarding: no counts, no claims of active suppliers or activity.",
+    "label": "The INOK Directory",
+    "heading": "Your next business connection starts here.",
+    "text": "Discover businesses, explore products and services, connect with suppliers and find new opportunities across Malaysia and beyond.",
+    "cards": [
+      {
+        "icon": "store",
+        "title": "Businesses & Services",
+        "text": "Look up businesses by name, category or state."
+      },
+      {
+        "icon": "bag",
+        "title": "Products & Suppliers",
+        "text": "See what is offered and ask a supplier for a price."
+      },
+      {
+        "icon": "food",
+        "title": "Food & Halal Discovery",
+        "text": "Find food businesses. Halal status is self-declared by sellers, not certification."
+      },
+      {
+        "icon": "globe",
+        "title": "International Sourcing",
+        "text": "Look beyond Malaysia, starting with wholesale products from India."
+      }
+    ],
+    "note": "INOK is in early onboarding, and listings are still being added.",
+    "cta": {
+      "label": "Explore Businesses",
+      "path": "/en/directory"
+    }
+  },
   "app": {
-    "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch. 'short' is used where the header is tight (1180-1279 px wide desktop, and the phone bar for the featured link).",
+    "_note": "Links into the INOK platform (app.inok.my). English entry points; the platform offers Bahasa Melayu (/ms) and Tamil (/ta) from its own language switch. 'short' is used where the header is tight (1180-1279 px wide desktop). The featured link is also the phone bottom bar (below 768 px).",
     "origin": "https://app.inok.my",
     "links": [
       {
-        "label": "Explore businesses",
+        "label": "Explore Businesses",
         "short": "Explore",
         "path": "/en/directory",
         "featured": true
