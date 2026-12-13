@@ -3,7 +3,7 @@
  * Pure (no I/O) so the grouping and permission rules are unit tested. The database still enforces every permission;
  * these flags only decide what the menu offers.
  *
- * Decisions (documented in docs/navigation.md):
+ * Decisions (recorded here; see also the nav handback report):
  * - "Buy on INOK" is the existing Find a business page (/directory, which also covers /search). There is no separate buying page.
  * - "Sell on INOK" appears only in the Work group. In a business workspace the selling task is "Find customers"
  *   (the seller's request inbox), so Sell on INOK is not listed twice. A person without a business gets Sell on INOK,
@@ -115,8 +115,10 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
       label: t('ws.menu.sBusiness'),
       items: [
         { key: 'b360', href: `${bb}/360`, icon: 'target', label: t('deals.nav.businessDetails'), match: [`${bb}/360`] },
-        { key: 'profile', href: bb, icon: 'store', label: t('ws.menu.profileEdit'), match: [`${bb}/onboarding`, `${bb}/quickstart`], exact: true },
-        { key: 'listing', href: `${bb}/listing`, icon: 'eye', label: t('ws.menu.listing'), match: [`${bb}/listing`, `${bb}/preview`] },
+        // Business profile is the public page editor (/listing); the business home (exact) and set-up steps also mark it.
+        { key: 'profile', href: `${bb}/listing`, icon: 'store', label: t('ws.menu.profileEdit'), match: [`=${bb}`, `${bb}/listing`, `${bb}/onboarding`, `${bb}/quickstart`] },
+        // Manage listings is the listings page from uiux/business (/listings, with its preview); it exists after that branch is merged.
+        { key: 'listing', href: `${bb}/listings`, icon: 'eye', label: t('ws.menu.listing'), match: [`${bb}/listings`, `${bb}/preview`] },
         { key: 'products', href: `${bb}/products`, icon: 'box', label: t('ws.menu.products'), match: [`${bb}/products`] },
         ...(i.canReadVerification ? [{ key: 'verification', href: `${bb}/verification`, icon: 'shield' as const, label: t('ws.menu.verification'), match: [`${bb}/verification`] }] : []),
         ...(team ? [team] : []),
@@ -225,9 +227,11 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
 export function currentKey(path: string, items: { key: string; href: string; match: string[]; exact?: boolean }[]): string | null {
   let best: { key: string; len: number } | null = null;
   for (const i of items) {
-    const cands = i.exact ? [i.href, ...i.match] : i.match;
-    for (const m of cands) {
-      const hit = i.exact && m === i.href ? path === m : path === m || path.startsWith(`${m}/`);
+    const cands = i.exact ? [`=${i.href}`, ...i.match] : i.match;
+    for (const c of cands) {
+      // "=path" matches that page only; other entries match the page and everything below it.
+      const m = c.startsWith('=') ? c.slice(1) : c;
+      const hit = c.startsWith('=') ? path === m : path === m || path.startsWith(`${m}/`);
       if (hit && (!best || m.length > best.len)) best = { key: i.key, len: m.length };
     }
   }

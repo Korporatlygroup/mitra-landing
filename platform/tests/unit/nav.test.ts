@@ -64,7 +64,10 @@ describe('current page', () => {
     ['/catalogue/saved', 'deals'],
     [`/enquiries/${R}`, 'deals'],
     [`/orgs/${A}/business`, 'profile'],
-    [`/orgs/${A}/business/listing`, 'listing'],
+    [`/orgs/${A}/business/listing`, 'profile'],
+    [`/orgs/${A}/business/listings`, 'listing'],
+    [`/orgs/${A}/business/preview`, 'listing'],
+    [`/orgs/${A}/business/onboarding`, 'profile'],
     [`/orgs/${A}/business/requests/board`, 'customers'],
   ])('%s marks %s', (path, key) => expect(currentKey(path, items)).toBe(key));
   it('an unknown page marks nothing', () => expect(currentKey('/privacy', items)).toBeNull());

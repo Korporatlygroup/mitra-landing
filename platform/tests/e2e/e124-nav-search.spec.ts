@@ -79,8 +79,10 @@ test('E124 phone: the menu is a modal drawer, the tab bar covers buying, selling
   await expect(more).toBeFocused();
 
   await more.click();
-  await drawer.getByRole('link', { name: t('ws.menu.listing'), exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/orgs/${orgId}/business/listing`));
+  // Manage listings points at /listings (added by uiux/business; not on this branch yet, so only the link is checked).
+  await expect(drawer.getByRole('link', { name: t('ws.menu.listing'), exact: true })).toHaveAttribute('href', new RegExp(`/orgs/${orgId}/business/listings$`));
+  await drawer.getByRole('link', { name: t('ws.menu.profileEdit'), exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`/orgs/${orgId}/business/listing$`));
   await expect(drawer).toHaveCount(0);
   await expectNoHorizontalScroll(page);
 });
@@ -108,9 +110,10 @@ test('E124 search groups public results and never shows private records', async 
     `insert into public.buyer_requests (id, buyer_org_id, created_by, category_id, title, description, target_state, status, submitted_at, expires_at) values ($1, $2, $3, $4, $5, 'Private request text', 'Selangor', 'open', now(), now() + interval '10 days')`,
     [reqPrivate, otherBuyerOrg, otherBuyer.id, cat!.id, `${tag} private request`],
   );
-  await sql(`insert into public.enquiries (buyer_org_id, seller_org_id, origin, topic, opening_note, opened_by_org_id, opened_by, buyer_request_id) select $1, $2, 'request', $3, 'note', $1, $4, $5`, [otherBuyerOrg, other.orgId, `${tag} private enquiry`, otherBuyer.id, reqPrivate]).catch((e: Error) => {
-    throw new Error(`enquiry fixture: ${e.message}`);
-  });
+  await sql(
+    `insert into public.enquiries (buyer_org_id, seller_org_id, origin, topic, opening_note, opened_by_org_id, created_by) values ($1, $2, (enum_range(null::public.enquiry_origin))[1], $3, 'note', $1, $4)`,
+    [otherBuyerOrg, other.orgId, `${tag} private enquiry`, otherBuyer.id],
+  );
   await sql(`insert into public.news_posts (id, slug, title, summary, body, category, language, status) values ($1, $2, $3, 'A draft summary for testing', 'A draft body for testing', 'community', 'en', 'draft')`, [post, `${tag}-article`, `${tag} draft article`]);
   await sql(
     `insert into public.gov_programmes (id, source_id, agency_id, external_key, slug, name, current_version_id, publication_state)

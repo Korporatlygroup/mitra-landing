@@ -170,10 +170,10 @@ export default function WorkspaceChrome(p: ChromeProps) {
       <Disclosure
         className={where === 'top' ? 'org-top' : 'org-drawer'}
         buttonClass={where === 'top' ? 'org-btn org-btn-top' : 'org-btn-drawer'}
-        label={where === 'top' ? `${L.switchTitle}: ${p.orgName}, ${p.orgSub}` : undefined}
         panelClass={where === 'top' ? 'org-menu org-menu-top' : 'org-menu org-menu-drawer'}
         button={
           <>
+            <span className="sr">{L.switchTitle}: </span>
             <span className="org-init" aria-hidden="true">
               {p.orgInitials}
             </span>

@@ -252,6 +252,7 @@ test.describe.serial('business workspace journey', () => {
   test('top-bar search finds the product and the request; "/" focuses it', async ({ page }) => {
     await loginUi(page, owner);
     await page.goto(`/en/orgs/${orgId}/business`);
+    await page.waitForLoadState('networkidle'); // the "/" shortcut is attached when the top bar hydrates
     await page.keyboard.press('/');
     await expect(page.getByRole('searchbox', { name: t('ws.search') })).toBeFocused();
     await page.getByRole('searchbox', { name: t('ws.search') }).fill('polo');
