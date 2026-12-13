@@ -62,9 +62,9 @@
     "passwordHint": "At least 10 characters, with a capital letter, a small letter and a number.",
     "displayName": "Your name",
     "language": "Language",
-    "acceptTerms": "I accept the Terms of Use",
+    "acceptTerms": "I accept the Terms of Service",
     "acceptPrivacy": "I accept the Privacy Notice",
-    "readTerms": "Read the Terms of Use",
+    "readTerms": "Read the Terms of Service",
     "readPrivacy": "Read the Privacy Notice",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
@@ -753,7 +753,7 @@
   },
   "legal": {
     "draftBanner": "DRAFT. This text has not been reviewed by a lawyer and is not final.",
-    "termsTitle": "Terms of Use",
+    "termsTitle": "Terms of Service",
     "termsBody": "These terms are a placeholder. The final terms will explain how you may use INOK, what we expect from you and what you can expect from us.",
     "privacyTitle": "Privacy Notice",
     "privacyBody": "This notice is a placeholder. The final notice will explain what personal data we keep, why we keep it, how long, and how you can ask us to change or delete it."
@@ -822,12 +822,12 @@
     "amount_too_large": "The amount is too large for a quotation.",
     "password_weak": "Use at least 10 characters, with a capital letter, a small letter and a number.",
     "password_same": "Please choose a password you have not used just now.",
-    "terms_required": "Please accept both the Terms of Use and the Privacy Notice.",
+    "terms_required": "Please accept both the Terms of Service and the Privacy Notice.",
     "invalid_code": "That code is not right. Please try again.",
     "invalid_language": "Please choose a language.",
     "login_failed": "Email or password is incorrect. If you just created your account, confirm your email first.",
     "email_failed": "The invitation was saved but the email could not be sent. Cancel it and try again.",
-    "consent_required": "Please accept the Terms of Use and Privacy Notice first (My account).",
+    "consent_required": "Please accept the Terms of Service and Privacy Notice first (My account).",
     "invalid_consent": "Something went wrong. Please try again.",
     "invalid_preference": "Something went wrong. Please try again.",
     "invalid_throttle": "Something went wrong. Please try again.",
@@ -959,7 +959,7 @@
   },
   "consent": {
     "title": "Review and accept terms and privacy",
-    "intro": "To create an organisation or accept an invitation, please accept the current Terms of Use and Privacy Notice (version 2026-07).",
+    "intro": "To create an organisation or accept an invitation, please accept the current Terms of Service and Privacy Notice (version 2026-07).",
     "submit": "Accept and continue"
   },
   "forgot": {
@@ -2287,13 +2287,9 @@
     }
   },
   "legalUi": {
-    "draftTitle": "DRAFT for management review.",
-    "draftBody": "This text has not been approved by management or reviewed by a lawyer, is not yet in force and may change. Company details marked in [brackets] are still to be provided.",
-    "translationPending": "The Tamil translation is being prepared and must be reviewed before use. The English text is shown. If the two differ, ask us before you rely on either.",
+    "backToTop": "Back to top",
     "contents": "Contents",
     "otherPolicies": "Other policies",
-    "effective": "Effective",
-    "effectivePending": "not yet in force",
     "updated": "Last updated",
     "navPrivacy": "Privacy Notice",
     "navTerms": "Terms of Service",

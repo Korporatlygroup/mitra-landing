@@ -3,85 +3,69 @@ import type { LegalDocument } from '@/lib/legal';
 export const complaints: LegalDocument = {
   title: 'Complaints and Community Standards',
   intro:
-    'How to report a problem on INOK, what we do with reports, and what we expect of everyone who uses the platform. This is a draft for management review and is not yet in force.',
+    'These standards apply to everyone who uses INOK. This page also explains how to report a problem and what may happen next.',
   sections: [
     {
-      id: 'report',
-      title: '1. What you can report',
+      id: 'standards',
+      title: 'Community standards',
       blocks: [
-        {
-          ul: [
-            'fraud or a suspicious supplier or buyer;',
-            'a false or misleading business listing, or a product that is described misleadingly;',
-            'abusive or threatening communication;',
-            'illegal content or prohibited goods;',
-            'a privacy problem or a data request (see the Privacy Notice);',
-            'wrong or out-of-date government programme information;',
-            'a request to correct your own listing;',
-            'a dispute with a seller or buyer you met on INOK.',
-          ],
-        },
-      ],
-    },
-    {
-      id: 'how',
-      title: '2. How to report',
-      blocks: [
+        { p: 'The following are not permitted on INOK:' },
         {
           table: {
-            head: ['What', 'How'],
+            head: ['Conduct', 'Examples'],
             rows: [
-              ['A listing, product, review or buyer request', 'Use the "Report" option on that page (you need to be signed in). Choose a reason and add a short note.'],
-              ['A privacy complaint or data request', 'My account, "Your data requests", or email {privacyEmail}.'],
-              ['Anything else, including fraud and disputes', 'Email {supportEmail} with the page address, the names involved and what happened. Do not send identity-card images or bank details.'],
-              ['Wrong government programme information', 'Email {supportEmail} with the programme name and the correct official source.'],
+              ['Fraud and false identity', 'Fictitious businesses, impersonation, requests for security codes'],
+              ['Misrepresentation', 'False qualifications, certifications or endorsements'],
+              ['Misleading listings', 'Inaccurate descriptions, prices or images, fabricated reviews'],
+              ['Abusive communication', 'Threats, harassment or hate speech'],
+              ['Spam and data harvesting', 'Unsolicited bulk messages, collecting contact details without authority'],
+              ['Intellectual property violations', 'Counterfeit goods, unauthorised use of names, marks or images'],
+              ['Commercial misconduct', 'Abusing quotations or agreements, deliberately failing to honour commitments'],
+              ['Illegal or unsafe offers', 'Prohibited, stolen or unlicensed goods and services'],
             ],
           },
         },
-        { note: 'Management: confirm the complaint email address and the response time targets before publication. This draft proposes an acknowledgement within 3 working days and a reply within 14 days.' },
       ],
     },
     {
-      id: 'process',
-      title: '3. What happens next',
-      blocks: [
-        { p: 'We record your report, check it against what we can see on the platform and may ask both sides for information. Reports about listings and products are reviewed by INOK staff with the right permission. We may hide or suspend content or an account while we look into it, ask a seller to correct a listing, withdraw verification, or remove the content or the account. We tell you the outcome where we can. We cannot always share details about action against another user.' },
-      ],
-    },
-    {
-      id: 'limits',
-      title: '4. What INOK can and cannot do',
-      blocks: [
-        { p: 'INOK can moderate what appears on the platform and act on its own accounts. INOK does not receive or hold payments between buyers and sellers, so it cannot force a seller to refund, deliver or perform, and it does not guarantee any transaction. For a payment or delivery dispute, first contact the other party in writing and keep records. You may also approach the Ministry of Domestic Trade and Cost of Living (KPDN) or the Tribunal for Consumer Claims where the law gives you that right, your bank, or the police for suspected fraud.' },
-      ],
-    },
-    {
-      id: 'standards',
-      title: '5. Community standards',
+      id: 'report',
+      title: 'How to report a problem',
       blocks: [
         {
-          ul: [
-            'Be honest about who you are and what you offer.',
-            'Be respectful. Abuse, threats and hate are not allowed.',
-            'Do not post illegal, counterfeit or unsafe goods, or fake reviews.',
-            'Do not collect or misuse other people\'s contact details.',
-            'Keep dealings fair: do not pressure buyers to pay outside agreed terms or to share security codes.',
-          ],
+          table: {
+            head: ['Matter', 'How to report it'],
+            rows: [
+              ['A listing, product, review or request', 'Sign in and use the report option on that page'],
+              ['A problem with an agreement', 'Open the agreement and choose "Report an issue" while work is in progress or awaiting confirmation'],
+              ['A privacy complaint or data request', 'My account, "Your data requests", or email {contact}'],
+              ['Fraud, disputes, intellectual property or anything else', 'Email {contact} with the page address, the names involved and what happened'],
+            ],
+          },
         },
+        { p: 'Keep relevant messages and records. Do not send identity-card images or bank details.' },
       ],
     },
     {
-      id: 'suspension',
-      title: '6. Suspension and appeal',
+      id: 'review',
+      title: 'Review and moderation',
       blocks: [
-        { p: 'Where reasonable we tell you why an account or listing was suspended and how to respond. You may reply to {supportEmail} with evidence and we will review the decision again.' },
+        { p: 'We review reports against the information available on the Platform and may ask those involved for more. While we review a matter, or afterwards, we may hide or remove content, ask for a correction, withdraw verification, or restrict, suspend or close an account.' },
+        { p: 'We will tell you the outcome where appropriate. We may not be able to share details of action taken against another user.' },
       ],
     },
     {
-      id: 'authorities',
-      title: '7. Escalation to authorities',
+      id: 'appeals',
+      title: 'Appeals',
       blocks: [
-        { p: 'We may report serious matters (fraud, threats, illegal goods, security incidents) to the police or other authorities, and we may respond to lawful requests from them. A personal data breach is reported to the Personal Data Protection Commissioner as the law requires.' },
+        { p: 'If your content or account has been restricted, you may ask for the decision to be reviewed by writing to {contact} with your reasons and any supporting evidence.' },
+      ],
+    },
+    {
+      id: 'disputes',
+      title: 'Disputes and escalation',
+      blocks: [
+        { p: 'INOK does not hold payments between users, cannot order a refund or performance and does not decide commercial disputes. For a payment or delivery dispute, first write to the other party. Depending on the matter, you may also approach the Ministry of Domestic Trade and Cost of Living (KPDN), the Tribunal for Consumer Claims, your bank or the police.' },
+        { p: 'We may report suspected fraud, threats, illegal goods or security incidents to the appropriate authorities and respond to their lawful requests.' },
       ],
     },
   ],

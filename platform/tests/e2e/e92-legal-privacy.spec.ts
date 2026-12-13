@@ -8,18 +8,16 @@ import { confirmEmailUi, expectNoHorizontalScroll, loginUi, type Locale } from '
 
 const t = (l: Locale, k: string) => msg(l, k);
 
-// E92: legal pages (draft), cookies as actually set, sign-up consent (terms, privacy, optional marketing) and data requests.
+// E92: legal pages, cookies as actually set, sign-up consent (terms, privacy, optional marketing) and data requests.
 for (const locale of ['en', 'ms', 'ta'] as const) {
-  test(`E92 every legal page opens for a signed-out visitor in ${locale}, is marked draft and noindex, and is accessible`, async ({ page }) => {
+  test(`E92 every legal page opens for a signed-out visitor in ${locale}, is clean, and is accessible`, async ({ page }) => {
     for (const slug of LEGAL_DOCS) {
       const res = await page.goto(`/${locale}/${slug}`);
       expect(res?.status(), slug).toBe(200);
-      await expect(page.getByTestId('legal-draft-banner'), slug).toBeVisible();
-      await expect(page.locator('meta[name=robots]'), slug).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('main'), slug).not.toContainText(/to be provided|management review|not yet in force|\[/i);
       await expect(page.getByRole('heading', { level: 1 }), slug).toBeVisible();
-      await expect(page.locator('.legal-toc a').first(), slug).toBeVisible();
-      if (locale === 'ta') await expect(page.getByTestId('legal-translation-notice'), slug).toBeVisible();
-      else await expect(page.getByTestId('legal-translation-notice')).toHaveCount(0);
+      await expect(page.locator('.legal-toc summary:visible, .legal-toc a:visible').first(), slug).toBeVisible();
+      if (locale === 'ta') await expect(page.getByRole('heading', { level: 1 }), slug).toContainText(/[\u0B80-\u0BFF]/);
       await expectNoHorizontalScroll(page);
       const bad = (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
       expect(bad.map((v) => v.id), slug).toEqual([]);
@@ -27,10 +25,9 @@ for (const locale of ['en', 'ms', 'ta'] as const) {
   });
 }
 
-test('E92 company details are visible placeholders, never invented, and the footer links every policy', async ({ page }) => {
+test('E92 no drafting notes or placeholders, and the footer links every policy', async ({ page }) => {
   await page.goto('/en/privacy');
-  await expect(page.locator('main')).toContainText('Registered company name: to be provided by management');
-  await expect(page.locator('main')).not.toContainText(/Sdn\.? ?Bhd/);
+  await expect(page.locator('main')).not.toContainText(/draft|to be provided|\[|SSM|Sdn\.? ?Bhd/i);
   const foot = page.locator('footer');
   for (const href of ['/en/terms', '/en/privacy', '/en/marketplace-policy', '/en/cookies', '/en/government-disclaimer', '/en/complaints']) {
     await expect(foot.locator(`a[href="${href}"]`), href).toBeVisible();

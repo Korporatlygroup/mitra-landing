@@ -1,32 +1,20 @@
 /**
- * Legal policy configuration. EVERY legal page is a management-review DRAFT until `LEGAL_STATUS` is changed to 'approved' AND the
- * operator details below are filled in by management. Nothing here is invented: unknown details are visible placeholders.
- *
- * Publishing checklist (management): fill `OPERATOR`, set dates, have the text reviewed by a Malaysian lawyer, then set
- * LEGAL_STATUS to 'approved'. If the approved text changes what users agreed to, also bump CONSENT_VERSION (src/lib/consent.ts) and
- * private.current_consent_version() together in a migration so existing users are asked to accept again (the re-acceptance screen exists).
+ * Legal policy configuration. The documents hold only customer-facing text. Approval records, open decisions and drafting notes
+ * live in docs/legal/, never in the content. Nothing about the operator is invented: add verified details here when supplied.
+ * A change to what users agree to also needs CONSENT_VERSION (src/lib/consent.ts) and private.current_consent_version()
+ * to be bumped together in a migration, so existing users are asked to accept again.
  */
-export const LEGAL_STATUS: 'draft' | 'approved' = 'draft';
-
-const TBD = (what: string) => `[${what}: to be provided by management]`;
-
-export const OPERATOR = {
-  company: TBD('Registered company name'),
-  ssm: TBD('SSM registration number'),
-  address: TBD('Registered business address'),
-  privacyEmail: TBD('Privacy contact email'),
-  supportEmail: TBD('Customer support contact'),
-  dpo: TBD('Data Protection Officer contact (if appointment is required)'),
-  effective: TBD('Effective date'),
-  updated: '2026-11-16 (draft)',
-} as const;
+export const LEGAL_UPDATED = '2026-12-13';
+/** The contact address published on inok.my. */
+export const LEGAL_CONTACT = 'tech@korporatlygroup.com';
 
 export const LEGAL_DOCS = ['privacy', 'terms', 'marketplace-policy', 'cookies', 'government-disclaimer', 'complaints'] as const;
 export type LegalSlug = (typeof LEGAL_DOCS)[number];
 
-export type Block = { p: string } | { ul: string[] } | { table: { head: string[]; rows: string[][] } } | { note: string };
+export type Block = { p: string } | { ul: string[] } | { table: { head: string[]; rows: string[][] } };
 export interface LegalSection {
   id: string;
+  /** Without a number: the page numbers sections itself. */
   title: string;
   blocks: Block[];
 }
@@ -36,27 +24,12 @@ export interface LegalDocument {
   sections: LegalSection[];
 }
 
-const TOKENS: Record<string, string> = {
-  company: OPERATOR.company,
-  ssm: OPERATOR.ssm,
-  address: OPERATOR.address,
-  privacyEmail: OPERATOR.privacyEmail,
-  supportEmail: OPERATOR.supportEmail,
-  dpo: OPERATOR.dpo,
-  effective: OPERATOR.effective,
-  updated: OPERATOR.updated,
-};
-
-/** Replaces {company}, {ssm}, {address}, {privacyEmail}, {supportEmail}, {dpo}, {effective}, {updated} with the operator details or their visible placeholders. */
-export function fillTokens(text: string): string {
-  return text.replace(/\{(\w+)\}/g, (m, k: string) => TOKENS[k] ?? m);
-}
-
+/** Replaces {contact} with the published contact address. */
 export function fillDocument(doc: LegalDocument): LegalDocument {
+  const t = (s: string) => s.replaceAll('{contact}', LEGAL_CONTACT);
   const f = (b: Block): Block =>
-    'p' in b ? { p: fillTokens(b.p) }
-    : 'note' in b ? { note: fillTokens(b.note) }
-    : 'ul' in b ? { ul: b.ul.map(fillTokens) }
-    : { table: { head: b.table.head.map(fillTokens), rows: b.table.rows.map((r) => r.map(fillTokens)) } };
-  return { title: doc.title, intro: fillTokens(doc.intro), sections: doc.sections.map((s) => ({ id: s.id, title: s.title, blocks: s.blocks.map(f) })) };
+    'p' in b ? { p: t(b.p) }
+    : 'ul' in b ? { ul: b.ul.map(t) }
+    : { table: { head: b.table.head, rows: b.table.rows.map((r) => r.map(t)) } };
+  return { title: doc.title, intro: t(doc.intro), sections: doc.sections.map((s) => ({ ...s, blocks: s.blocks.map(f) })) };
 }

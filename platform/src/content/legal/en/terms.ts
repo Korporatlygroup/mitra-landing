@@ -3,260 +3,157 @@ import type { LegalDocument } from '@/lib/legal';
 export const terms: LegalDocument = {
   title: 'Terms of Service',
   intro:
-    'These terms govern your use of INOK. INOK is primarily a platform for business discovery, communication and sourcing. It is not a shop, a payment service or an escrow service. This is a draft for management and legal review and is not yet in force.',
+    'These Terms of Service govern your access to and use of INOK, a digital business platform on which businesses, buyers and suppliers discover one another, manage enquiries and record commercial agreements.',
   sections: [
     {
-      id: 'operator',
-      title: '1. The platform operator',
+      id: 'scope',
+      title: 'Introduction and scope',
       blocks: [
-        { p: 'INOK is operated by {company}, SSM registration number {ssm}, of {address} ("INOK", "we", "us"). Contact: {supportEmail}. Effective date: {effective}. Last updated: {updated}.' },
+        { p: 'In these Terms, "INOK", "we" and "us" mean the operator of the INOK website and application (the "Platform"). "You" means anyone who uses the Platform. A "Buyer" looks for goods or services. A "Seller" is a business that lists itself, its products or its services. A "Supplier" offers goods or services through the sourcing tools, including from outside Malaysia. "Content" means anything a user submits.' },
+        { p: 'The Platform provides a public business directory and product catalogue, enquiry and messaging tools, quotations and agreement records, supplier sourcing, business verification, business insights and guidance on government assistance programmes.' },
+        { p: 'INOK is not a party to contracts between users. We do not sell, deliver or inspect goods or services, and we do not supply financing.' },
       ],
     },
     {
-      id: 'definitions',
-      title: '2. Definitions',
+      id: 'acceptance',
+      title: 'Acceptance and eligibility',
+      blocks: [
+        { p: 'By using the Platform, you agree to these Terms and to the policies that apply to the services you use, including the Privacy Notice, the Buyer, Seller and Supplier Policy, the Cookie Policy, the Government Assistance Notice and the Complaints and Community Standards.' },
+        { p: 'To hold an account you must be at least 18 years old and able to enter into a binding contract. If you act for a business or other organisation, you confirm that you are authorised to bind it.' },
+      ],
+    },
+    {
+      id: 'accounts',
+      title: 'Account registration and security',
+      blocks: [
+        { p: 'You must give accurate and current information and keep it up to date. We may refuse or close an account that is inaccurate, duplicated or misused.' },
+        { p: 'Keep your password confidential and use the additional authentication step where offered. You are responsible for activity under your account unless it results from our failure to take reasonable care. Tell us promptly at {contact} if you suspect unauthorised use.' },
+      ],
+    },
+    {
+      id: 'profiles',
+      title: 'Business profiles and verification',
+      blocks: [
+        { p: 'A business listing is published after review and remains the Seller\'s responsibility. The Seller chooses whether to show a telephone number or email address publicly. We may decline, hide or remove a listing that breaks these Terms or the law.' },
+        { p: 'Verification is a review of information and documents submitted by a business. A verified label means that the evidence was found consistent on the date of review. It does not guarantee quality, solvency, licensing, products or conduct, it is not an endorsement, and it may be withdrawn.' },
+      ],
+    },
+    {
+      id: 'buyers',
+      title: 'Buyer responsibilities',
       blocks: [
         {
           ul: [
-            '"Platform" means the INOK website and application.',
-            '"User" means anyone who uses the platform.',
-            '"Buyer" means a user who looks for goods or services, sends enquiries, requests, or sourcing requests.',
-            '"Seller" or "Business" means a Malaysian business that lists itself, products or services.',
-            '"Partner" and "International Supplier" mean an organisation that offers goods or services, including from outside Malaysia, through the sourcing tools.',
-            '"Organisation" means a business, partner or buyer account that has members.',
-            '"Content" means anything a user submits: listings, descriptions, messages, quotations, files, reviews and reports.',
-            '"Marketplace Policy" means the Buyer, Seller and Supplier Policy published with these terms.',
+            'Send genuine and accurate enquiries and requests.',
+            'Read the price, scope, dates, deposit expectation and cancellation conditions before accepting a quotation.',
+            'Pay what you have agreed, by the method you have agreed with the Seller or Supplier.',
+            'Use contact details received through the Platform only for the purpose for which they were given.',
           ],
         },
       ],
     },
     {
-      id: 'services',
-      title: '3. What INOK provides',
-      blocks: [
-        { p: 'INOK provides: a public business directory and product catalogue; tools to send enquiries, requests and quotation requests; messaging between buyers and sellers; quotation and negotiation records; supplier sourcing workflows; business verification review; and a Government Assistance Navigator that explains public programmes. INOK helps parties find each other and record what they say to each other.' },
-        { p: 'INOK is not a party to any contract between users. INOK does not sell, deliver or inspect goods, does not take payment for them and does not supply government financing.' },
-      ],
-    },
-    {
-      id: 'eligibility',
-      title: '4. Who can open an account',
-      blocks: [
-        { p: 'You must be at least [minimum age: to be confirmed by management; draft proposes 18] years old and able to enter a binding contract, or act for an organisation that can. If you act for an organisation you confirm that you are authorised to do so (see section 10).' },
-      ],
-    },
-    {
-      id: 'registration',
-      title: '5. Registration and accuracy',
-      blocks: [
-        { p: 'You must give accurate, current information and keep it up to date. You may hold only accounts that you are entitled to hold. We may refuse or close a registration that is inaccurate, duplicated or abusive.' },
-      ],
-    },
-    {
-      id: 'account-security',
-      title: '6. Keeping your account secure',
-      blocks: [
-        { p: 'Keep your password confidential, use a strong password and turn on the authenticator step where offered (it is required for administrators). Tell us promptly at {supportEmail} if you think your account has been used without your permission. You are responsible for activity under your account unless it results from our failure to take reasonable care.' },
-      ],
-    },
-    {
-      id: 'buyers',
-      title: '7. Buyer responsibilities',
-      blocks: [
-        { p: 'Buyers must send genuine, accurate enquiries and requests; communicate respectfully; use quotations and sourcing tools for real purchasing intentions; and not use the platform for fraud, harassment or to harvest contact details. See the Marketplace Policy.' },
-      ],
-    },
-    {
       id: 'sellers',
-      title: '8. Seller responsibilities',
+      title: 'Seller and supplier responsibilities',
       blocks: [
-        { p: 'Sellers must keep their profile, prices and descriptions accurate; hold the licences and registrations their business needs; answer enquiries promptly and honestly; and fulfil what they commit to. Sellers who trade through the platform must also meet the disclosure duties that apply to online marketplace suppliers. See the Marketplace Policy.' },
+        {
+          ul: [
+            'Keep business details, descriptions, images and prices truthful and current.',
+            'Hold the licences, registrations and approvals that your goods or services require.',
+            'Claim no certification, standard or endorsement that you do not hold.',
+            'Show the information the law requires, in the national language where required.',
+            'Answer honestly and fulfil what you commit to.',
+          ],
+        },
+        { p: 'Suppliers must also state quotation terms and all additional charges clearly, and remain responsible for the shipping, customs, import or export documentation, product standards and payment arrangements they agree with the Buyer.' },
       ],
     },
     {
-      id: 'suppliers',
-      title: '9. International supplier responsibilities',
+      id: 'agreements',
+      title: 'Enquiries, quotations and agreements',
       blocks: [
-        { p: 'International suppliers and partners must give accurate company and product information, state their quotation terms and any extra charges clearly, and remain responsible for shipping, delivery, customs and import or export documents, product standards and payment arrangements that they agree with the buyer. See the Marketplace Policy.' },
-      ],
-    },
-    {
-      id: 'authority',
-      title: '10. Acting for a business',
-      blocks: [
-        { p: 'If you create or manage an organisation you promise that you have the authority to bind it and to give us the information you provide. We may ask for evidence of authority. A person who claims authority they do not have may be removed and reported.' },
-      ],
-    },
-    {
-      id: 'verification',
-      title: '11. Business verification and its limits',
-      blocks: [
-        { p: 'Verification is a review by INOK of the information and documents a business submits. A "verified" label means that on the date of review the evidence provided was found consistent. It is not a guarantee of the business\'s quality, solvency, licences, products or conduct, and it is not an endorsement. Verification can be withdrawn. Until the document scanner is operational, document-based verification is not available.' },
-      ],
-    },
-    {
-      id: 'listings',
-      title: '12. Business listings',
-      blocks: [
-        { p: 'A listing is published only after review and stays the seller\'s responsibility. A seller chooses whether a phone number or email is shown publicly. We do not change your listing content without telling you, but we may decline, hide or remove a listing that breaks these terms or the law.' },
-      ],
-    },
-    {
-      id: 'descriptions',
-      title: '13. Product and service descriptions',
-      blocks: [
-        { p: 'Descriptions, images and prices must be truthful and not misleading, and must not claim approvals, certifications or standards the seller does not hold. Information that is required by law for the goods or services must be shown, and in the national language where the law requires.' },
-      ],
-    },
-    {
-      id: 'enquiries',
-      title: '14. Enquiries and quotation requests',
-      blocks: [
-        { p: 'An enquiry or request invites a reply. It is not an order. The seller is not obliged to reply or to quote, and the buyer is not obliged to buy.' },
-      ],
-    },
-    {
-      id: 'quotations',
-      title: '15. Quotations, negotiation and acceptance',
-      blocks: [
-        { p: 'A quotation states what a seller offers, with its validity period. The platform records each version, change request and the buyer\'s acceptance. Accepting a quotation records the parties\' agreement on the platform; the supply of the goods or services, delivery and payment happen between the parties outside the platform. A quotation is not a purchase receipt or proof of delivery. Check the final price, taxes and delivery cost before you accept.' },
-      ],
-    },
-    {
-      id: 'sourcing',
-      title: '16. Supplier sourcing workflows',
-      blocks: [
-        { p: 'Sourcing tools let a buyer send a request to chosen partners, receive quotes and counter-offers, request samples and choose a preferred quote. A preferred selection is a record of the buyer\'s choice. It is not a contract by INOK and does not oblige INOK to anything.' },
-      ],
-    },
-    {
-      id: 'delivery',
-      title: '17. Delivery and fulfilment',
-      blocks: [
-        { p: 'Delivery, installation, returns, warranties and after-sales service are the responsibility of the seller or supplier and are governed by the agreement between buyer and seller. INOK does not ship, hold or inspect goods.' },
+        { p: 'An enquiry or request invites a reply. It is not an order, and neither side is obliged to proceed.' },
+        { p: 'A quotation states what a Seller offers and how long the offer is valid. Where work or goods are tied to a date, it also states the service or delivery date, any finish-by date, the deposit expectation and the cancellation conditions. A Buyer may request changes, and only the latest version of a quotation can be accepted. Earlier versions remain on record.' },
+        { p: 'Accepting a quotation creates an agreement record containing the accepted terms. Those booking terms cannot be edited on the Platform. A change requires a new quotation and, where appropriate, cancellation of the existing agreement.' },
+        { p: 'The Seller records when work starts and when it is delivered, and the Buyer confirms completion. Either side may cancel before work starts. A Buyer may report an issue while work is in progress or awaiting confirmation. Authorised INOK staff can see the report, but INOK does not decide the dispute between the parties.' },
+        { p: 'Supplier sourcing tools record requests, quotes, counter-offers, samples and a preferred choice. Recording a preference does not by itself oblige INOK to do anything.' },
+        { p: 'An agreement record is not a receipt, invoice, proof of payment or proof of delivery, and it is not a guarantee by INOK.' },
       ],
     },
     {
       id: 'payments',
-      title: '18. Payments',
+      title: 'Payments and escrow services',
       blocks: [
-        { p: 'INOK does not currently process payments. Any payment is arranged directly between buyer and seller outside the platform. Take care when paying, check who you are paying, and keep records.' },
+        { p: 'INOK does not currently process payments, hold customer funds or operate an escrow service. Buyers and Sellers arrange payment directly between themselves and remain responsible for their commercial commitments.' },
+        { p: 'A deposit expectation or cancellation condition in a quotation is a term agreed between the parties. INOK does not collect, hold, return or confirm any deposit or fee.' },
+        { p: 'If payment protection is offered through an independent escrow provider in future, that provider will manage escrow transactions under its own terms, fees and dispute procedures, which will be shown to you before you use the service.' },
       ],
     },
     {
-      id: 'no-escrow',
-      title: '19. No escrow and no payment guarantee',
+      id: 'delivery',
+      title: 'Delivery, fulfilment and returns',
       blocks: [
-        { p: 'INOK does not provide escrow, payment protection, a refund guarantee or insurance. INOK cannot compel a seller to refund, deliver or perform, and does not guarantee that a transaction will succeed. If INOK later offers a payment feature, separate terms will apply and this section will be updated.' },
+        { p: 'Delivery, installation, returns, refunds, warranties and after-sales service are the responsibility of the Seller or Supplier under its agreement with the Buyer and applicable law. INOK does not ship, store or inspect goods.' },
       ],
     },
     {
-      id: 'no-outcomes',
-      title: '20. No guaranteed results',
+      id: 'assistance',
+      title: 'Government assistance and business opportunities',
       blocks: [
-        { p: 'INOK does not promise leads, sales, orders, financing, grants, loans, approvals or any business result. Examples shown on the platform are illustrations, not promises.' },
+        { p: 'INOK helps you find programmes and opportunities that may be relevant to your business. It is not a government agency. Programme providers alone decide eligibility and approval. The Government Assistance Notice applies.' },
+        { p: 'We do not promise leads, sales, orders, financing, grants, approvals or any other business result.' },
       ],
     },
     {
-      id: 'prohibited',
-      title: '21. Prohibited conduct and listings',
+      id: 'acceptable-use',
+      title: 'Acceptable use and prohibited activities',
       blocks: [
+        { p: 'You must not:' },
         {
           ul: [
-            'goods or services that are illegal, counterfeit, stolen, unsafe or require a licence the seller does not hold;',
-            'misleading, deceptive or fraudulent offers, fake reviews or fake businesses;',
-            'impersonating a person or business, or claiming government endorsement that does not exist;',
-            'sending malware, scraping data, probing or bypassing security, or overloading the platform;',
-            'collecting or misusing other users\' personal data;',
-            'harassment, hate speech or abuse;',
-            'taking users off the platform to avoid its rules in order to defraud them.',
+            'offer goods or services that are illegal, counterfeit, stolen or unsafe, or that require a licence you do not hold;',
+            'publish misleading or fraudulent offers, false reviews or fictitious businesses;',
+            'impersonate any person or organisation, or claim an endorsement that does not exist;',
+            'harass, abuse or threaten others, or send unsolicited bulk messages;',
+            'collect other users\' information without authority;',
+            'introduce malicious software, scrape the Platform, or probe, bypass or overload its security.',
           ],
         },
       ],
     },
     {
       id: 'content',
-      title: '22. Content you submit',
+      title: 'Intellectual property and user content',
       blocks: [
-        { p: 'You keep ownership of your content. You give INOK a non-exclusive, royalty-free licence to host, display, copy and process it as needed to run the platform for you and for the users you choose to share it with, and (for public listings) to show it publicly while it is published. You promise that you have the right to submit it and that it does not infringe anyone\'s rights or the law. We may remove content that breaks these terms.' },
+        { p: 'You keep ownership of your Content. You grant INOK a non-exclusive, royalty-free licence to host, copy, display and process it as necessary to operate the Platform, to share it with the users you choose and to show published listings publicly. You confirm that you have the right to submit it. We may remove Content that breaks these Terms or the law.' },
+        { p: 'The Platform, its design, the INOK name and logo and our own materials belong to INOK or its licensors and may not be copied or reused without permission. Names and marks of government agencies and other organisations belong to their owners.' },
       ],
     },
     {
-      id: 'ip',
-      title: '23. Intellectual property',
+      id: 'privacy',
+      title: 'Privacy and data protection',
       blocks: [
-        { p: 'The platform, its design, the INOK name and logo and our own text belong to {company} or its licensors. You may not copy or reuse them except as these terms allow. Names and logos of government agencies belong to those agencies and are not licensed to you or to INOK by these terms.' },
-      ],
-    },
-    {
-      id: 'complaints',
-      title: '24. Complaints and reporting',
-      blocks: [
-        { p: 'You can report a listing, product, review or request from the page where you see it (when signed in), and send any complaint to {supportEmail}. Our process is in the Complaints and Community Standards page.' },
-      ],
-    },
-    {
-      id: 'suspension',
-      title: '25. Suspension and termination',
-      blocks: [
-        { p: 'We may suspend or end an account, remove content or withdraw verification if you break these terms or the law, if we must by law, or to protect users. Where reasonable we will tell you why and how to respond. You may close your account at any time from a data request or by contacting us; records we must keep stay as described in the Privacy Notice.' },
-      ],
-    },
-    {
-      id: 'data-protection',
-      title: '26. Personal data',
-      blocks: [{ p: 'Our Privacy Notice explains how we handle personal data and your rights. You must handle other people\'s personal data that you receive through the platform (for example a buyer\'s or supplier\'s contact details) lawfully and only for the purpose it was provided.' }],
-    },
-    {
-      id: 'incidents',
-      title: '27. Security incidents',
-      blocks: [{ p: 'Report suspected security problems or unauthorised access to {supportEmail}. We will investigate, take steps to contain the problem and notify authorities and affected people where the law requires.' }],
-    },
-    {
-      id: 'availability',
-      title: '28. Availability',
-      blocks: [{ p: 'We aim to keep the platform available but do not promise it will be uninterrupted or error-free. We may suspend features for maintenance, security or legal reasons. Some features (for example email notifications and document upload) may not yet be active.' }],
-    },
-    {
-      id: 'links',
-      title: '29. Third-party links',
-      blocks: [{ p: 'The platform links to government and other websites that we do not control. We are not responsible for their content or practices. Always use official channels for official applications.' }],
-    },
-    {
-      id: 'disclaimers',
-      title: '30. Disclaimers',
-      blocks: [
-        { p: 'Subject to section 31 and to rights that the law gives you and that cannot be excluded, the platform is provided "as is" and "as available". Users, not INOK, supply listings, quotations and information, and INOK does not warrant that they are accurate, lawful or suitable.' },
+        { p: 'Our Privacy Notice explains how we handle personal information. When you receive another person\'s information through the Platform, you must handle it lawfully, protect it and use it only for the purpose for which it was provided.' },
       ],
     },
     {
       id: 'liability',
-      title: '31. Liability',
+      title: 'Liability, disputes, suspension and termination',
       blocks: [
-        { p: 'Nothing in these terms excludes or limits any liability or right that cannot lawfully be excluded or limited under Malaysian law, including rights a consumer has under the Consumer Protection Act 1999. [Management and counsel to decide the extent of the limitation of INOK\'s liability for business users, which must be reasonable and lawful.]' },
+        { p: 'Listings, quotations and other Content are supplied by users. We do not warrant that they are accurate, lawful or suitable, and we do not promise that the Platform will be uninterrupted or free of errors. External websites linked from the Platform are outside our control.' },
+        { p: 'To the extent permitted by law, INOK is not liable for the acts or omissions of users, or for loss arising from a transaction between them. Nothing in these Terms excludes or limits any right or liability that cannot lawfully be excluded or limited, including rights under the Consumer Protection Act 1999.' },
+        { p: 'Disputes between users are matters for those users. If you have a dispute with INOK, please write to us first so that we can try to resolve it. This does not affect your right to approach a tribunal, court or regulator.' },
+        { p: 'We may restrict, suspend or close an account, remove Content or withdraw verification if you break these Terms or the law, if the law requires it, or to protect users. Where reasonable, we will give our reasons and an opportunity to respond. You may ask us to close your account at any time.' },
       ],
     },
     {
-      id: 'disputes',
-      title: '32. Disputes',
+      id: 'law',
+      title: 'Governing law, amendments and contact',
       blocks: [
-        { p: 'Disputes between users are matters between those users. INOK may help communicate but cannot decide them. For a dispute with INOK, first write to {supportEmail}; we will try to resolve it in good faith. [Mediation or arbitration clause: to be decided by management and counsel.] Consumers keep their right to use the Tribunal for Consumer Claims and the courts where the law gives it.' },
+        { p: 'These Terms are governed by the laws of Malaysia, and the courts of Malaysia have jurisdiction, subject to any mandatory rule of law.' },
+        { p: 'We may amend these Terms. We will publish the revised version with its revision date, notify account holders of material changes and seek renewed acceptance where required.' },
+        { p: 'Questions about these Terms may be sent to {contact}.' },
       ],
-    },
-    {
-      id: 'governing-law',
-      title: '33. Governing law and jurisdiction',
-      blocks: [{ p: 'These terms are governed by the laws of Malaysia. Subject to any mandatory rule of law, the courts of Malaysia have jurisdiction. [Confirm with counsel.]' }],
-    },
-    {
-      id: 'amendments',
-      title: '34. Changes to these terms',
-      blocks: [{ p: 'We may change these terms. We will post the new version with its date and tell signed-in users of material changes. Where the change needs it, you will be asked to accept again before continuing. If you do not accept, you may close your account.' }],
-    },
-    {
-      id: 'contact',
-      title: '35. Contact',
-      blocks: [{ p: 'Operator: {company} (SSM {ssm}), {address}. Support: {supportEmail}. Privacy: {privacyEmail}.' }],
     },
   ],
 };

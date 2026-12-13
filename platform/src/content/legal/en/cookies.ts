@@ -3,49 +3,64 @@ import type { LegalDocument } from '@/lib/legal';
 export const cookies: LegalDocument = {
   title: 'Cookie Policy',
   intro:
-    'INOK uses only the cookies and browser storage it needs to sign you in, keep you safe and remember your choices. It does not use advertising, analytics or tracking cookies. This is a draft for management review and is not yet in force.',
+    'This policy explains the cookies and browser storage used on the INOK website (inok.my) and application (app.inok.my). We use them to sign you in and remember your choices. We do not use advertising or analytics cookies.',
   sections: [
     {
-      id: 'what',
-      title: '1. What we use',
+      id: 'cookies',
+      title: 'Cookies we use',
       blocks: [
-        { p: 'This list was made by checking the application code and the responses of the live staging site. If a new technology is added, this policy will change first.' },
+        { p: 'A cookie is a small file that a website saves in your browser. The public website at inok.my does not set cookies. The application sets the following cookies.' },
         {
           table: {
-            head: ['Name', 'Purpose', 'Type', 'Duration', 'Provider'],
+            head: ['Name', 'Purpose', 'Category', 'Duration', 'Provider'],
             rows: [
-              ['sb-…-auth-token (Supabase session)', 'Keeps you signed in; HttpOnly, Secure, SameSite=Lax', 'Essential (authentication, session)', 'Up to 400 days (the authentication library default), or until you sign out. Management may choose a shorter period', 'INOK (first party), issued with the Supabase authentication service'],
-              ['inok_org', 'Remembers which of your organisations you last opened; HttpOnly, SameSite=Lax', 'Essential (function)', '90 days', 'INOK'],
-              ['NEXT_LOCALE', 'Remembers the language you chose (English, Bahasa Melayu or Tamil)', 'Functional (language preference)', 'Browser session', 'INOK'],
-              ['Browser storage: inok.ws.collapsed, inok.board.view, mitra.catalogue.compare.v1', 'Remember whether the side menu is collapsed, the leads view you chose and your product comparison list. Stored on your device only; no personal data', 'Functional', 'Until you clear it (compare list: until the tab closes)', 'INOK'],
+              ['sb-…-auth-token (may be split into numbered parts)', 'Keeps you signed in', 'Essential', 'Up to 400 days, or until you sign out', 'INOK, using Supabase authentication'],
+              ['sb-…-auth-token-code-verifier', 'Protects email confirmation and password recovery', 'Essential', 'Until the step is completed', 'INOK, using Supabase authentication'],
+              ['NEXT_LOCALE', 'Remembers your language', 'Functional', 'Until you close your browser', 'INOK'],
+              ['inok_org', 'Remembers the organisation you last opened', 'Functional', '90 days', 'INOK'],
+              ['inok_sb', 'Remembers whether the side menu is collapsed', 'Functional', 'One year', 'INOK'],
             ],
           },
         },
       ],
     },
     {
-      id: 'security',
-      title: '2. Security measures',
-      blocks: [{ p: 'Requests that change data are checked against forgery (CSRF) using request headers, not an additional cookie. We set a content security policy on every page.' }],
+      id: 'storage',
+      title: 'Browser storage',
+      blocks: [
+        { p: 'Some display choices are saved in your browser\'s storage. They stay on your device.' },
+        {
+          table: {
+            head: ['Name', 'Purpose', 'Category', 'Duration', 'Provider'],
+            rows: [
+              ['inok.board.view', 'Remembers how you view your leads', 'Functional', 'Until you clear it', 'INOK'],
+              ['inok.deals.details', 'Remembers whether the details panel is open', 'Functional', 'Until you clear it', 'INOK'],
+              ['inok-checklist-…', 'Remembers the items you ticked in an article checklist', 'Functional', 'Until you clear it', 'INOK'],
+              ['mitra.catalogue.compare.v1', 'Holds the products you are comparing', 'Functional', 'Until you close the tab', 'INOK'],
+            ],
+          },
+        },
+      ],
     },
     {
-      id: 'analytics',
-      title: '3. Analytics and third parties',
+      id: 'third-parties',
+      title: 'Third parties',
       blocks: [
-        { p: 'There are no analytics tools, advertising networks, social-media plug-ins or other third-party scripts on INOK pages. Our hosting provider, Cloudflare, delivers the pages and may process technical request data, such as the IP address, to do so. If analytics are added later we will ask for your choice before they run.' },
+        { p: 'There are no advertising networks, marketing pixels or third-party analytics scripts on INOK. Cloudflare delivers our pages and processes technical request information to do so.' },
+        { p: 'Videos in business insights are loaded from YouTube\'s privacy-enhanced service only when you choose to play them. YouTube may then store information in your browser under its own policy. Share buttons are ordinary links and send nothing until you select them.' },
       ],
     },
     {
       id: 'choices',
-      title: '4. Your choices',
+      title: 'Your choices',
       blocks: [
-        { p: 'Essential and functional items cannot be switched off inside INOK because the service would not work: without the session cookie you cannot stay signed in. You can delete or block cookies in your browser settings; INOK will then show the language of the page address and ask you to sign in again. Because we use no optional tracking cookies, we do not show a consent banner. We will add a working preference control as soon as any optional technology is introduced.' },
+        { p: 'You can delete or block cookies and storage in your browser settings. If you block essential cookies, you will not be able to stay signed in. Because we use no advertising or optional tracking technologies, we do not show a consent banner. If that changes, we will update this policy and ask for your choice where required.' },
       ],
     },
     {
       id: 'contact',
-      title: '5. Questions',
-      blocks: [{ p: 'Write to {privacyEmail}. Operator: {company}, SSM {ssm}. Last updated {updated}.' }],
+      title: 'Questions',
+      blocks: [{ p: 'Questions about this policy may be sent to {contact}.' }],
     },
   ],
 };

@@ -3,110 +3,100 @@ import type { LegalDocument } from '@/lib/legal';
 export const marketplacePolicy: LegalDocument = {
   title: 'Buyer, Seller and Supplier Policy',
   intro:
-    'This policy sets out what INOK expects of sellers, buyers and international suppliers, and what INOK does as the operator of the platform. It forms part of the Terms of Service. This is a draft for management and legal review and is not yet in force.',
+    'This policy sets out the standards INOK expects of Buyers, Sellers and Suppliers, and the role INOK performs. It forms part of the Terms of Service.',
   sections: [
     {
-      id: 'about',
-      title: '1. What this policy covers',
+      id: 'role',
+      title: 'The role of INOK',
       blocks: [
-        { p: 'INOK is primarily a business-discovery, communication and sourcing platform. Contracts for goods or services are made between the buyer and the seller or supplier. INOK does not process payments, hold funds, provide escrow or guarantee any transaction. Operated by {company}, SSM {ssm}.' },
+        { p: 'INOK is a platform for business discovery, communication, sourcing and commercial agreements. Contracts for goods and services are made directly between the Buyer and the Seller or Supplier. INOK does not currently hold customer funds, operate escrow or guarantee any transaction.' },
       ],
     },
     {
       id: 'sellers',
-      title: '2. Seller obligations',
+      title: 'Seller obligations',
       blocks: [
         {
           ul: [
-            'give accurate business information, including your registered business name and, where you are registered, your SSM number;',
-            'keep valid contact details so buyers and INOK can reach you;',
-            'offer genuine goods and services that you are entitled to sell;',
-            'state prices or quotation terms accurately and show the full price including delivery, tax and other charges when you quote;',
-            'hold and, where asked, show the licences, permits and certifications your goods or services need;',
-            'never offer prohibited goods, make misleading claims or claim endorsements you do not have;',
-            'reply to enquiries in a reasonable time;',
-            'make delivery and fulfilment commitments you can honestly keep, and tell the buyer promptly if something changes.',
+            'Give accurate business information, including your registered business name and registration details where you are registered.',
+            'Keep contact details current and reply to enquiries within a reasonable time.',
+            'Offer only genuine goods and services that you are entitled to sell, and hold the licences and certifications they require.',
+            'Show the full price, including delivery, taxes and other charges, when you quote.',
+            'State dates, deposit expectations and cancellation conditions honestly. To change accepted terms, agree a new quotation.',
+            'Tell the Buyer promptly if you cannot meet a commitment.',
           ],
         },
-        { p: 'Where the Consumer Protection (Electronic Trade Transaction) Regulations 2024 apply to your trade through the platform, you must also disclose the information the Regulations require in the national language (see section 6) and must not give information you know or have reason to believe is false or misleading.' },
       ],
     },
     {
       id: 'buyers',
-      title: '3. Buyer obligations',
+      title: 'Buyer obligations',
       blocks: [
         {
           ul: [
-            'send accurate enquiries and genuine requests;',
-            'communicate respectfully;',
-            'do not make fraudulent, abusive or time-wasting requests, and do not use platform contact details for unrelated marketing;',
-            'use quotations and sourcing tools properly: accept a quotation only when you intend to proceed, and tell the seller if your needs change;',
-            'pay what you agreed through the arrangement you agreed with the seller.',
+            'Send genuine and accurate enquiries and requests, and communicate respectfully.',
+            'Accept a quotation only when you intend to proceed, after reading its terms.',
+            'Pay as agreed with the Seller or Supplier.',
+            'Report problems honestly, with an accurate reason and description.',
+            'Do not use business contact details for unrelated marketing.',
           ],
         },
       ],
     },
     {
       id: 'suppliers',
-      title: '4. International supplier and partner obligations',
+      title: 'Supplier and partner obligations',
       blocks: [
+        { p: 'In addition to the Seller obligations, international Suppliers and partners must state clearly:' },
         {
           ul: [
-            'accurate company and product information;',
-            'clear quotation terms: price, currency, validity, minimum order quantity and lead time;',
-            'clear statement of shipping method, delivery responsibility and risk transfer;',
-            'import and export documentation where applicable, and compliance with customs and regulatory requirements of the countries involved;',
-            'compliance with product standards, labelling and safety rules that apply to the goods in the destination country;',
-            'clear payment arrangements, accepted payment methods and any bank or transfer charges;',
-            'disclosure of every relevant charge, such as freight, insurance, duties, taxes and sample costs, before the buyer commits.',
+            'price, currency, validity, minimum order quantity and lead time;',
+            'shipping method, delivery responsibility and when risk passes;',
+            'freight, insurance, duties, taxes, sample costs and bank charges;',
+            'accepted payment methods; and',
+            'the import, export, product safety and labelling requirements that apply.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'disclosure',
+      title: 'Information required for online trade',
+      blocks: [
+        { p: 'Sellers to whom the Consumer Protection (Electronic Trade Transaction) Regulations 2024 apply must disclose the required information, including in the national language. It includes:' },
+        {
+          ul: [
+            'the supplier or company name, website address, email address and telephone number;',
+            'the address where the trade or advertising is conducted;',
+            'the main features of the goods or services;',
+            'the full price, including delivery, taxes and other costs;',
+            'the payment methods, terms of sale and estimated delivery time; and',
+            'any applicable health or safety declaration.',
           ],
         },
       ],
     },
     {
       id: 'operator',
-      title: '5. What INOK does as the operator',
+      title: 'What INOK does',
       blocks: [
         {
           ul: [
-            'provides a way to report listings, products, reviews and requests, and a channel for complaints (see the Complaints and Community Standards page);',
-            'reviews business listings, products and supplier records before they are published and checks the seller information the platform collects;',
-            'moderates reports and reviews and may hide, suspend or remove content or accounts that break these rules;',
-            'keeps records of marketplace suppliers as the law requires, for three years (see section 6);',
-            'investigates reports in proportion to what it can see, and may refer matters to the police or other authorities;',
-            'does not hold buyer money, does not guarantee any transaction and cannot force a seller to refund, deliver or perform.',
+            'Reviews listings, products and supplier records before publication.',
+            'Provides ways to report content and to make complaints.',
+            'Moderates reports and reviews, and may hide or remove content or restrict accounts.',
+            'Keeps marketplace records as the law requires.',
+            'Records agreements and makes a reported issue visible to the parties and authorised staff.',
           ],
         },
-      ],
-    },
-    {
-      id: 'law',
-      title: '6. The Electronic Trade Transaction Regulations 2024',
-      blocks: [
-        { p: 'The Consumer Protection (Electronic Trade Transaction) Regulations 2024 (P.U.(A) 449, in force 25 December 2024) require an online marketplace supplier to disclose, in the national language, the following information on the marketplace:' },
-        {
-          ul: [
-            'supplier or company name;',
-            'the marketplace website address, if any;',
-            'email address and telephone number;',
-            'the address of the place where the trade or advertisement is conducted;',
-            'a description of the main features of the goods or services;',
-            'the full price including delivery, tax and any other cost;',
-            'payment methods;',
-            'terms and conditions of sale and purchase;',
-            'estimated delivery time;',
-            'a declaration that the goods or services meet any health and safety standard set by a competent authority, if there is one.',
-          ],
-        },
-        { p: 'They also require an online marketplace operator to ensure that suppliers comply with that disclosure duty before an electronic trade transaction is allowed, to provide a channel for purchasers to lodge complaints, to ensure advertisements do not breach the Regulations, and to keep supplier records (identity and contact details, business account number, trade or company registration, and transaction or advertisement records) for three years.' },
-        { note: 'Management and counsel: whether and how these Regulations apply to INOK\'s directory and sourcing tools (which are business-to-business, take no payment and do not complete orders) is a legal question. This draft treats the disclosure list as the standard sellers should meet. The audit of INOK\'s current seller fields against this list is in the compliance documents and shows gaps that are being closed.' },
+        { p: 'INOK cannot compel a Seller or Supplier to refund, deliver or perform, and does not decide disputes between users.' },
       ],
     },
     {
       id: 'enforcement',
-      title: '7. Enforcement',
+      title: 'Enforcement',
       blocks: [
-        { p: 'We may warn, ask for corrections, hide content, suspend or close accounts, withdraw verification and share information with authorities. Repeated or serious breaches (fraud, counterfeit goods, illegal goods, false identity) may lead to immediate suspension.' },
+        { p: 'A breach may lead to a warning, a request for correction, removal of content, withdrawal of verification, suspension or closure of an account, or a report to the authorities. Fraud, counterfeit or illegal goods and false identity may lead to immediate suspension. Questions may be sent to {contact}.' },
       ],
     },
   ],
