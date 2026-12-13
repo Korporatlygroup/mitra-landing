@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { OTHER_CATEGORY } from './category';
 import { CATEGORY_SLUGS, CURRENCIES, UNITS } from '@/server/import/rules';
 import { parseDecimal } from '@/server/import/decimal';
 import { isCountry } from './countries';
@@ -21,6 +22,8 @@ export const SCHEMA_ERROR_KEYS = [
   'too_many_categories',
   'invalid_country',
   'invalid_region',
+  'category_other_required',
+  'invalid_category_other',
   'invalid_halal',
   'invalid_halal_issuer',
   'invalid_halal_ref',
@@ -46,6 +49,11 @@ export const SCHEMA_ERROR_KEYS = [
   'reason_required',
   'invalid_decision',
   'invalid_doc_type',
+  'category_other_required',
+  'invalid_category_other',
+  'invalid_interest',
+  'invalid_interest_message',
+  'interest_consent_required',
   ...P5_SCHEMA_ERROR_KEYS,
 ] as const;
 
@@ -192,11 +200,12 @@ export function checkLocation(d: { country: string; state?: string; region?: str
 }
 
 /** The category and halal part of a saved step 1, as save_business_profile expects it. */
-export function categoryPayload(d: { category_slug: string; extra_categories?: string; halal_status?: string; halal_issuer?: string; halal_cert_ref?: string; halal_expiry?: string }): Record<string, string | string[] | undefined> {
+export function categoryPayload(d: { category_slug: string; category_other?: string; extra_categories?: string; halal_status?: string; halal_issuer?: string; halal_cert_ref?: string; halal_expiry?: string }): Record<string, string | string[] | undefined> {
   const cats = d.extra_categories === undefined ? undefined : [...new Set([d.category_slug, ...d.extra_categories.split(',').filter(Boolean)])];
   return {
     category_slug: d.category_slug,
     category_slugs: cats,
+    category_other: d.category_other,
     halal_status: d.halal_status,
     halal_issuer: d.halal_issuer,
     halal_cert_ref: d.halal_cert_ref,
@@ -215,6 +224,11 @@ export const businessStep1Schema = z.object({
   halal_issuer: z.string().trim().max(120, 'invalid_halal_issuer').optional(),
   halal_cert_ref: z.string().trim().max(60, 'invalid_halal_ref').optional(),
   halal_expiry: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, 'invalid_halal_expiry').optional(),
+  // "Other, please specify": sent only when one of the chosen categories is "Other". The database checks it again.
+  category_other: z.string().trim().max(80, 'invalid_category_other').optional(),
+}).superRefine((d, ctx) => {
+  const chosen = [d.category_slug, ...(d.extra_categories ?? '').split(',')];
+  if (chosen.includes(OTHER_CATEGORY) && (d.category_other ?? '').length < 2) ctx.addIssue({ code: 'custom', path: ['category_other'], message: 'category_other_required' });
 });
 export const businessStep2Schema = z.object({
   ...formBase,
@@ -311,6 +325,9 @@ export const requestStepSchema = z.object({
   expectedVersion: intField,
   title: shortText(140),
   category_slug: shortText(40),
+  category_other: shortText(80),
+  target_country: shortText(2),
+  target_region: shortText(80),
   target_state: shortText(40),
   target_district: shortText(80),
   quantity: shortText(20),
@@ -318,10 +335,14 @@ export const requestStepSchema = z.object({
   needed_by: shortText(10),
   budget_min: shortText(20),
   budget_max: shortText(20),
+  currency: shortText(3),
+  sourcing_requirements: shortText(1000),
   description: shortText(2000),
   contact_phone: shortText(20),
   contact_email: shortText(254),
   share_contact: checkboxOrEmpty,
+  /** Set when the step was opened from the review page: saving goes back there. */
+  from: shortText(10),
 });
 export const requestVersionSchema = z.object({ locale: localeSchema, requestId: uuidSchema, expectedVersion: intField });
 export const submitRequestSchema = z.object({
@@ -331,6 +352,20 @@ export const submitRequestSchema = z.object({
   visibility: z.enum(['private_invite', 'eligible_sellers'], 'invalid_input'),
 });
 export const requestIdSchema = z.object({ locale: localeSchema, requestId: uuidSchema });
+export const INTEREST_CHOICES = ['buying', 'selling', 'sourcing', 'assistance', 'partnership', 'other'] as const;
+/** "Express interest" from a signed-out visitor. The database repeats every rule. `website` is a trap field people never see. */
+export const interestSchema = z.object({
+  locale: localeSchema,
+  key: z.uuid('invalid_input'),
+  name: z.string('invalid_name').trim().min(2, 'invalid_name').max(120, 'invalid_name'),
+  email: z.string('invalid_email').trim().toLowerCase().pipe(z.email('invalid_email').max(254, 'invalid_email')),
+  phone: z.string('invalid_phone').trim().regex(/^(\+?[0-9 ()-]{7,20})?$/, 'invalid_phone'),
+  business_name: z.string('invalid_name').trim().max(160, 'invalid_name'),
+  interest: z.enum(INTEREST_CHOICES, 'invalid_interest'),
+  message: z.string('invalid_interest_message').trim().min(5, 'invalid_interest_message').max(1000, 'invalid_interest_message'),
+  consent: z.literal('on', 'interest_consent_required'),
+  website: z.string().max(200).optional(),
+});
 export const findMoreSchema = z.object({ locale: localeSchema, requestId: uuidSchema, broaden: z.enum(['true', 'false'], 'invalid_input') });
 export const inviteSellerSchema = z.object({ locale: localeSchema, requestId: uuidSchema, sellerOrgId: uuidSchema });
 export const endRequestSchema = z.object({
@@ -557,6 +592,7 @@ const productFields = {
   name: optional(z.string('invalid_name').trim().min(2, 'invalid_name').max(160, 'invalid_name')),
   description: optional(z.string('invalid_description').trim().max(2000, 'invalid_description')),
   category_slug: optional(categorySlug),
+  category_other: optional(z.string('invalid_category_other').trim().min(2, 'invalid_category_other').max(80, 'invalid_category_other')),
   unit: optional(z.string('unit_required').trim().min(1, 'unit_required').max(30, 'unit_required')),
   moq: optional(z.coerce.number('invalid_moq').int('invalid_moq').min(1, 'invalid_moq').max(1_000_000_000, 'invalid_moq')),
   currency: optional(z.enum(PRODUCT_CURRENCIES, 'invalid_currency')),

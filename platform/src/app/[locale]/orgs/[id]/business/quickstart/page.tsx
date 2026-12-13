@@ -72,6 +72,7 @@ export default async function QuickStartPage({ params, searchParams }: { params:
               initial={profileCats}
               label={t('ob.s1.category')}
               chooseLabel={t('ob.s1.categoryChoose')}
+              other={profile?.category_other}
               halal={{ status: profile?.halal_status ?? 'not_provided', issuer: profile?.halal_issuer ?? null, certRef: profile?.halal_cert_ref ?? null, expiry: profile?.halal_expiry ?? null }}
             />
             <fieldset>

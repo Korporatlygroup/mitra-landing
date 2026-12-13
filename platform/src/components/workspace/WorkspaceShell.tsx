@@ -19,7 +19,7 @@ export default async function WorkspaceShell({ locale, orgId, children }: { loca
   const fmt = await getFormatter({ locale });
   const business = ws.orgs.find((o) => o.type === 'business') ?? null;
 
-  const { groups, tabs, create } = buildNav(
+  const { groups, tabs, create, work } = buildNav(
     {
       kind: ws.kind,
       orgId: ws.org?.id ?? null,
@@ -71,6 +71,8 @@ export default async function WorkspaceShell({ locale, orgId, children }: { loca
       activeOrgId={ws.org?.id ?? null}
       groups={groups}
       tabs={tabs}
+      work={work}
+      workLabel={t('work.tabsLabel')}
       create={create}
       unread={ws.unread}
       bell={bell}

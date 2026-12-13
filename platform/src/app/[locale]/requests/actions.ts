@@ -5,18 +5,18 @@ import { redirect } from 'next/navigation';
 import { eligibleBuyerOrgs } from '@/lib/buyer-orgs';
 import { formToObject, nonSecretValues, parseForm } from '@/lib/form';
 import { failure, success, type FormState } from '@/lib/form-state';
-import { endRequestSchema, findMoreSchema, inviteSellerSchema, requestStepSchema, submitRequestSchema } from '@/lib/schemas';
+import { endRequestSchema, findMoreSchema, inviteSellerSchema, requestIdSchema, requestStepSchema, submitRequestSchema } from '@/lib/schemas';
 import { actionUser } from '@/server/action-user';
 import { getProfile } from '@/server/services/auth';
-import { endRequest, findCandidates, getBuyerRequest, inviteSeller, saveRequestDraft, setRequestVisibility, submitRequest } from '@/server/services/directory';
+import { deleteRequestDraft, endRequest, findCandidates, getBuyerRequest, inviteSeller, saveRequestDraft, setRequestVisibility, submitRequest } from '@/server/services/directory';
 import { createOrg, listMyMemberships } from '@/server/services/orgs';
 
 /** Which fields each wizard step may write (anything else in the form is ignored). */
 const STEP_FIELDS: Record<number, string[]> = {
-  1: ['title', 'category_slug'],
-  2: ['target_state', 'target_district'],
-  3: ['quantity', 'unit', 'needed_by', 'budget_min', 'budget_max'],
-  4: ['description', 'contact_phone', 'contact_email'],
+  1: ['title', 'category_slug', 'category_other'],
+  2: ['target_country', 'target_state', 'target_region', 'target_district'],
+  3: ['quantity', 'unit', 'needed_by', 'currency', 'budget_min', 'budget_max'],
+  4: ['description', 'sourcing_requirements', 'contact_phone', 'contact_email'],
 };
 
 export async function saveRequestStepAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -51,7 +51,8 @@ export async function saveRequestStepAction(_prev: FormState, formData: FormData
   if (!r.ok) return failure(r.errorKey, nonSecretValues(formToObject(formData)));
   revalidatePath('/', 'layout');
   if (formData.get('intent') === 'later') redirect(`/${d.locale}/requests`);
-  redirect(`/${d.locale}/requests/new?step=${d.step + 1}&id=${r.data.id}`);
+  // A step opened from the review page goes straight back to it.
+  redirect(`/${d.locale}/requests/new?step=${d.from === 'review' ? 5 : d.step + 1}&id=${r.data.id}`);
 }
 
 export async function submitRequestAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -99,4 +100,16 @@ export async function endRequestAction(_prev: FormState, formData: FormData): Pr
   if (!r.ok) return failure(r.errorKey);
   revalidatePath('/', 'layout');
   return success(p.data.status === 'closed' ? 'req.closed' : 'req.withdrawn');
+}
+
+/** Deletes a request that was never sent. The database checks the permission and that nothing hangs off it. */
+export async function deleteDraftAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const p = parseForm(requestIdSchema, formData);
+  if (!p.ok) return failure(p.errorKey);
+  const { supabase, user } = await actionUser();
+  if (!user) return failure('unauthenticated');
+  const r = await deleteRequestDraft(supabase, p.data.requestId);
+  if (!r.ok) return failure(r.errorKey);
+  revalidatePath('/', 'layout');
+  redirect(`/${p.data.locale}/requests?deleted=1`);
 }

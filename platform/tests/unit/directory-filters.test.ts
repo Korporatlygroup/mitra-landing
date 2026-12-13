@@ -14,13 +14,13 @@ describe('directory filters in the URL', () => {
     expect(directoryQuery(parseDirectoryFilters({}))).toBe('');
   });
   it('reads several categories, country, state, halal, reviewed and page', () => {
-    const f = parseDirectoryFilters({ q: ' roti ', category: ['bakery', 'catering', 'bakery'], state: 'Selangor', halal: 'certified', reviewed: '1', page: '3' });
-    expect(f).toEqual({ q: 'roti', categories: ['bakery', 'catering'], country: 'MY', state: 'Selangor', halal: 'certified', reviewed: true, page: 3 });
+    const f = parseDirectoryFilters({ q: ' roti ', category: ['bakery', 'catering', 'bakery'], state: 'Selangor', halal: 'halal', reviewed: '1', page: '3' });
+    expect(f).toEqual({ q: 'roti', categories: ['bakery', 'catering'], country: 'MY', state: 'Selangor', halal: 'halal', reviewed: true, page: 3 });
     expect(parseDirectoryFilters({ country: 'sg' }).country).toBe('SG');
     expect(parseDirectoryFilters({ country: 'ALL' }).country).toBe('all');
   });
   it('survives a round trip', () => {
-    const f = parseDirectoryFilters({ q: 'a&b', category: ['bakery', 'grocery'], country: 'IN', halal: 'suitable', page: '2' });
+    const f = parseDirectoryFilters({ q: 'a&b', category: ['bakery', 'grocery'], country: 'IN', halal: 'non_halal', page: '2' });
     const sp = new URLSearchParams(directoryQuery(f));
     expect(parseDirectoryFilters({ q: sp.get('q')!, category: sp.getAll('category'), country: sp.get('country')!, halal: sp.get('halal')!, page: sp.get('page')! })).toEqual(f);
   });

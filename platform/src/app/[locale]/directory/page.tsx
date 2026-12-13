@@ -71,7 +71,7 @@ export default async function DirectoryPage({
     ...(f.country !== 'MY' ? [{ name: f.country === 'all' ? t('uiDir.allCountries') : countryName(locale, f.country), href: link({ country: 'MY' }) }] : []),
     ...(f.state ? [{ name: f.state, href: link({ state: undefined }) }] : []),
     ...f.categories.map((c) => ({ name: nameOf(c), href: link(without(c)) })),
-    ...(f.halal ? [{ name: t(f.halal === 'certified' ? 'uiDir.halalCertified' : 'uiDir.halalSuitable'), href: link({ halal: undefined }) }] : []),
+    ...(f.halal ? [{ name: t(f.halal === 'non_halal' ? 'uiDir.halalNo' : 'uiDir.halalYes'), href: link({ halal: undefined }) }] : []),
     ...(f.reviewed ? [{ name: t('dir2.reviewedOnly'), href: link({ reviewed: false }) }] : []),
   ];
 

@@ -68,6 +68,7 @@ export default async function AdminListingReviewPage({ params }: { params: Promi
                 name: prof.business_name,
                 category: cat,
                 categories: (prof.category_ids ?? []).map((id) => categories.find((c) => c.id === id)).filter((c) => c !== undefined),
+                category_other: prof.category_other,
                 halal: halalOf(prof.halal),
                 country: prof.country,
                 region: prof.region,

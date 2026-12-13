@@ -4,7 +4,7 @@ import { failFrom, ok, type Db, type Result } from './result';
 /** Products and services for regular businesses. Every change goes back to draft; only MITRA-approved ("live") items reach the public profile. */
 
 import type { AdminBizProduct, BizProduct, ProductStatus } from './biz-products-types';
-export { PRODUCT_UNITS } from './biz-products-types';
+export { PRODUCT_HALAL, PRODUCT_UNITS } from './biz-products-types';
 export type { AdminBizProduct, BizProduct, ProductStatus } from './biz-products-types';
 
 async function rpc<T>(db: Db, fn: string, args: Record<string, unknown>): Promise<Result<T>> {
@@ -15,23 +15,23 @@ async function rpc<T>(db: Db, fn: string, args: Record<string, unknown>): Promis
 export async function listOrgProducts(db: Db, orgId: string): Promise<BizProduct[]> {
   const { data } = await db
     .from('biz_products')
-    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at')
+    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at, category_id, category_other, halal_status, business_categories(slug)')
     .eq('org_id', orgId)
     .neq('status', 'archived')
     .order('created_at', { ascending: false })
     .limit(200);
-  return (data ?? []) as BizProduct[];
+  return (data ?? []) as unknown as BizProduct[];
 }
 
 export async function getOrgProduct(db: Db, orgId: string, id: string): Promise<BizProduct | null> {
   const { data } = await db
     .from('biz_products')
-    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at')
+    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at, category_id, category_other, halal_status, business_categories(slug)')
     .eq('org_id', orgId)
     .eq('id', id)
     .neq('status', 'archived')
     .maybeSingle();
-  return (data as BizProduct | null) ?? null;
+  return (data as unknown as BizProduct | null) ?? null;
 }
 
 export const saveProduct = (db: Db, orgId: string, id: string | null, data: Record<string, unknown>, expectedVersion: number | null) =>

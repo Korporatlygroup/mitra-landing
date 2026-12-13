@@ -37,6 +37,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "adminVer",
     "gov",
     "news2",
+    "uiDir",
     "ws"
   ],
   "business-help": [
@@ -106,11 +107,15 @@ export const AREA_PATHS: Record<string, string[]> = {
     "dir2.dialogPrivacy",
     "dir2.dialogQty",
     "dir2.dialogTitle",
+    "dir2.messageBusiness",
+    "dir2.messageSend",
+    "dir2.messageSentTitle",
+    "dir2.messageText",
+    "dir2.messageTitle",
     "dir2.reviewedOnly",
     "dir2.send",
     "dir2.sentSub",
     "dir2.sentTitle",
-    "dir2.signInToSend",
     "orgs.create",
     "uiDir",
     "ws.close",
@@ -134,6 +139,9 @@ export const AREA_PATHS: Record<string, string[]> = {
     "ws.tabMore",
     "ws.tabs",
     "ws.workspace"
+  ],
+  "express-interest": [
+    "@actions"
   ],
   "forgot-password": [
     "@actions"
@@ -213,6 +221,7 @@ export const AREA_PATHS: Record<string, string[]> = {
   "requests": [
     "@actions",
     "orgs.create",
+    "uiDir",
     "ws.collapse",
     "ws.homeLabel",
     "ws.notifications",
@@ -277,7 +286,7 @@ export const ACTION_PATHS: string[] = [
   "biz2.products.removed",
   "biz2.products.saved",
   "biz2.products.submitted",
-  "dir.enquiryExists",
+  "dir.enquiryAdded",
   "dir.enquirySent",
   "dir2.dialogBy",
   "dir2.dialogQty",

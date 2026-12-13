@@ -65,7 +65,7 @@ export default async function AdminReportsPage({ params }: { params: Promise<{ l
               {req ? (
                 <div className="card">
                   <strong>{req.title}</strong>
-                  <p style={{ whiteSpace: 'pre-line', margin: '4px 0 0' }}>{req.description}</p>
+                  <p style={{ whiteSpace: 'pre-line', margin: '4px 0 0' }}>{[req.custom_category, req.description, req.sourcing_requirements].filter(Boolean).join('\n\n')}</p>
                 </div>
               ) : null}
               <ActionForm action={handleReportAction} submitLabel={t('adminList.reportSave')}>

@@ -9,7 +9,8 @@ import Icon from '@/components/ui/Icon';
 import Logo from '@/components/ui/Logo';
 import { usePopover } from '@/components/ui/Overlay';
 import { Link, usePathname } from '@/i18n/navigation';
-import { currentKey, type CreateEntry, type NavGroup, type NavTab } from '@/lib/nav';
+import TabsNav from '@/components/shared/TabsNav';
+import { currentKey, workTabKey, type CreateEntry, type NavGroup, type NavTab, type WorkTab } from '@/lib/nav';
 
 export interface BellItem {
   id: string;
@@ -48,6 +49,9 @@ export interface ChromeProps {
   activeOrgId: string | null;
   groups: NavGroup[];
   tabs: NavTab[];
+  /** Sections of "Work", shown as tabs above the pages that belong to it. */
+  work: WorkTab[];
+  workLabel: string;
   create: CreateEntry[];
   unread: number;
   bell: BellItem[];
@@ -161,6 +165,7 @@ export default function WorkspaceChrome(p: ChromeProps) {
   const allItems = p.groups.flatMap((g) => g.items);
   const onKey = currentKey(path, allItems);
   const onTab = currentKey(path, p.tabs);
+  const onWork = workTabKey(path, p.work);
 
   // The onboarding wizard has its own focused header: no menu, no top bar.
   if (/^\/orgs\/[^/]+\/business\/onboarding(\/|$)/.test(path)) return <>{p.children}</>;
@@ -400,6 +405,11 @@ export default function WorkspaceChrome(p: ChromeProps) {
         </aside>
 
         <div className="ws-main" id="ws-content" tabIndex={-1} inert={mobileOpen || undefined}>
+          {onWork ? (
+            <div className="work-tabs">
+              <TabsNav label={p.workLabel} items={p.work.map((w) => ({ href: w.href, label: w.label, count: w.count, active: w.key === onWork }))} />
+            </div>
+          ) : null}
           {p.children}
         </div>
       </div>

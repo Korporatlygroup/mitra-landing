@@ -6,6 +6,8 @@ import Icon from '@/components/ui/Icon';
 import { MAX_BUSINESS_CATEGORIES, type CategoryGroup } from '@/lib/category-ui';
 import CategoryDialog from './CategoryDialog';
 import CategorySelect from './CategorySelect';
+import { OtherSpecifyField } from './OtherSpecify';
+import { OTHER_CATEGORY } from '@/lib/category';
 
 const STATUSES = ['not_provided', 'certified_declared', 'self_declared_suitable', 'not_halal'] as const;
 
@@ -20,7 +22,7 @@ export interface HalalValues {
  * Categories of a business: the main one (native list, posts `category_slug`) and up to two others (posts `extra_categories`, comma separated).
  * When any of them is food-related the halal declaration appears. The database applies the same rules again.
  */
-export default function BusinessCategoryFields({ groups, initial, label, chooseLabel, halal }: { groups: CategoryGroup[]; initial: string[]; label: string; chooseLabel: string; halal: HalalValues }) {
+export default function BusinessCategoryFields({ groups, initial, label, chooseLabel, halal, other }: { groups: CategoryGroup[]; initial: string[]; label: string; chooseLabel: string; halal: HalalValues; other?: string | null }) {
   const t = useTranslations('uiDir');
   const [slugs, setSlugs] = useState(initial);
   const [open, setOpen] = useState(false);
@@ -71,6 +73,7 @@ export default function BusinessCategoryFields({ groups, initial, label, chooseL
         </button>
         <CategoryDialog open={open} groups={groups} selected={slugs} max={MAX_BUSINESS_CATEGORIES} showMax onApply={apply} onClose={() => setOpen(false)} />
       </div>
+      {slugs.includes(OTHER_CATEGORY) ? <OtherSpecifyField id="category_other" defaultValue={other} /> : null}
       {food ? (
         <fieldset className="halal-fields" data-testid="halal-fields">
           <legend>{t('halalLegend')}</legend>

@@ -10,3 +10,12 @@ export function catName(locale: string, c: { slug?: string; name_en: string; nam
   }
   return c.name_en;
 }
+
+/** The slug of the "Other" choice: whoever picks it says what they mean, and that text travels with the category as a custom tag. */
+export const OTHER_CATEGORY = 'other';
+
+/** The category name, with the owner's own words after "Other". */
+export function catLabel(locale: string, c: { slug?: string; name_en: string; name_ms?: string | null; name_ta: string }, other?: string | null): string {
+  const name = catName(locale, c);
+  return c.slug === OTHER_CATEGORY && other ? `${name}: ${other}` : name;
+}

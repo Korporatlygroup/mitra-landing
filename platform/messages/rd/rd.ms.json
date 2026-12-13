@@ -693,7 +693,12 @@
     "busyNote": "Perniagaan ini sibuk dan tidak menerima permintaan baharu buat masa ini.",
     "back": "Kembali ke keputusan",
     "allMalaysia": "Seluruh Malaysia",
-    "pagesLabel": "Halaman"
+    "pagesLabel": "Halaman",
+    "messageBusiness": "Mesej perniagaan",
+    "messageTitle": "Hantar mesej kepada {name}",
+    "messageSentTitle": "Mesej dihantar kepada {name}",
+    "messageText": "Mesej anda",
+    "messageSend": "Hantar mesej"
   },
   "news": {
     "nav": "Berita"

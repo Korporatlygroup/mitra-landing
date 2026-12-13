@@ -3,6 +3,7 @@
 import { getTranslations } from 'next-intl/server';
 import { revalidatePath } from 'next/cache';
 import { catName } from '@/lib/category';
+import { budgetText, categoryLabel, deliveryPlace } from '@/lib/request-place';
 import { failure, success, type FormState } from '@/lib/form-state';
 import type { LeadDetail } from '@/lib/leads';
 import { localeSchema, uuidSchema } from '@/lib/schemas';
@@ -23,16 +24,16 @@ export async function loadLeadDetailAction(orgId: string, requestId: string, loc
   const t = await getTranslations({ locale: lc });
   const cats = await listCategories(supabase);
   const cat = cats.find((c) => c.slug === v.category_slug);
-  const reasons = [...(v.reason_codes ?? []).map((c) => (t.has(`biz2.board.reason.${c}`) ? t(`biz2.board.reason.${c}`) : null)), cat ? catName(lc, cat) : null].filter((x): x is string => Boolean(x));
+  const reasons = [...(v.reason_codes ?? []).map((c) => (t.has(`biz2.board.reason.${c}`) ? t(`biz2.board.reason.${c}`) : null)), cat ? categoryLabel(catName(lc, cat), v.custom_category) : null].filter((x): x is string => Boolean(x));
   const dash = t('biz2.board.notGiven');
   return {
     title: v.title ?? '',
     buyer: v.buyer_name ?? null,
-    area: [v.target_district, v.target_state].filter(Boolean).join(', ') || dash,
+    area: deliveryPlace(lc, v) || dash,
     qty: v.quantity ? `${v.quantity} ${v.unit ?? ''}`.trim() : dash,
     neededBy: v.needed_by ?? dash,
-    budget: v.budget_min || v.budget_max ? `RM ${v.budget_min ?? '?'} - ${v.budget_max ?? '?'}` : dash,
-    description: v.description ?? '',
+    budget: budgetText(v.currency, v.budget_min, v.budget_max) ?? dash,
+    description: [v.description, v.sourcing_requirements].filter(Boolean).join('\n\n'),
     reasons,
     phone: v.contact_phone ?? null,
     email: v.contact_email ?? null,

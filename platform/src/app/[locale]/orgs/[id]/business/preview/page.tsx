@@ -4,7 +4,7 @@ import { placeText } from '@/lib/place';
 import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { getBusinessProfile, getVerificationSummary, listCategories } from '@/server/services/verification';
-import { catName } from '@/lib/category';
+import { catLabel } from '@/lib/category';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 
@@ -53,7 +53,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ locale
         </h2>
         <dl className="dl">
           <dt>{t('preview.category')}</dt>
-          <dd>{category ? (catName(locale, category)) : '-'}</dd>
+          <dd>{category ? catLabel(locale, category, profile.category_other) : '-'}</dd>
           <dt>{t('preview.location')}</dt>
           <dd>{place || t('preview.noLocation')}</dd>
         </dl>

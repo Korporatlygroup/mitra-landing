@@ -2,7 +2,9 @@ import { getTranslations } from 'next-intl/server';
 import StatusChip from '@/components/StatusChip';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
-import { MY_STATES } from '@/lib/schemas';
+import { countryName, countryOptions } from '@/lib/countries';
+import { MY_STATES } from '@/lib/my-states';
+import { budgetText, categoryLabel, deliveryPlace, IN_STATES, REQUEST_CURRENCIES } from '@/lib/request-place';
 import { requireBusinessContext } from '@/server/business-context';
 import { BOARD_PAGE_SIZE, listBoardRequests } from '@/server/services/directory';
 import { listCategories } from '@/server/services/verification';
@@ -42,15 +44,30 @@ export default async function RequestBoardPage({
 
   const categories = await listCategories(ctx.session.supabase);
   const category = categories.some((c) => c.slug === first(sp.category)) ? first(sp.category) : '';
-  const state = (MY_STATES as readonly string[]).includes(first(sp.state)) ? first(sp.state) : '';
+  const countries = countryOptions(locale);
+  const chosenCountry = countries.some((c) => c.code === first(sp.country)) ? first(sp.country) : '';
+  const isMy = (MY_STATES as readonly string[]).includes(first(sp.state));
+  const isIn = (IN_STATES as readonly string[]).includes(first(sp.state));
+  // A state only applies to its own country; choosing an Indian state on its own means India.
+  const state = (isMy && (!chosenCountry || chosenCountry === 'MY')) || (isIn && (!chosenCountry || chosenCountry === 'IN')) ? first(sp.state) : '';
+  const country = chosenCountry || (state && isIn ? 'IN' : '');
+  const currency = (REQUEST_CURRENCIES as readonly string[]).includes(first(sp.currency)) ? first(sp.currency) : '';
+  const amount = (v: string) => (/^\d{1,12}(\.\d{1,2})?$/.test(v) ? v : '');
+  const min = amount(first(sp.min));
+  const max = amount(first(sp.max));
   const rawPage = Number(first(sp.page) || '1');
   const page = Number.isInteger(rawPage) && rawPage >= 1 && rawPage <= 500 ? rawPage : 1;
-  const res = await listBoardRequests(ctx.session.supabase, id, { category, state, offset: (page - 1) * BOARD_PAGE_SIZE });
-  const filtered = Boolean(category || state);
+  const res = await listBoardRequests(ctx.session.supabase, id, {
+    category, state, country, currency,
+    amountMin: min ? Number(min) : undefined,
+    amountMax: max ? Number(max) : undefined,
+    offset: (page - 1) * BOARD_PAGE_SIZE,
+  });
+  const filtered = Boolean(category || state || country || currency || min || max);
   const query = (p: number) => {
     const q = new URLSearchParams();
     if (category) q.set('category', category);
-    if (state) q.set('state', state);
+    for (const [k, v] of Object.entries({ state, country, currency, min, max })) if (v) q.set(k, v);
     if (p > 1) q.set('page', String(p));
     const s = q.toString();
     return `${base}/requests/board${s ? `?${s}` : ''}`;
@@ -79,19 +96,66 @@ export default async function RequestBoardPage({
           </select>
         </div>
         <div className="field">
-          <label htmlFor="board-state">{t('board.state')}</label>
-          <select id="board-state" name="state" defaultValue={state}>
+          <label htmlFor="board-country">{t('board.country')}</label>
+          <select id="board-country" name="country" defaultValue={country}>
             <option value="">{t('board.all')}</option>
-            {MY_STATES.map((s) => (
-              <option key={s} value={s}>
-                {s}
+            {countries.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.name}
               </option>
             ))}
           </select>
         </div>
+        <div className="field">
+          <label htmlFor="board-state">{t('board.state')}</label>
+          <select id="board-state" name="state" defaultValue={state}>
+            <option value="">{t('board.all')}</option>
+            <optgroup label={countryName(locale, 'MY')}>
+              {MY_STATES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={countryName(locale, 'IN')}>
+              {IN_STATES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </optgroup>
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="board-currency">{t('board.currency')}</label>
+          <select id="board-currency" name="currency" defaultValue={currency}>
+            <option value="">{t('board.all')}</option>
+            {REQUEST_CURRENCIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="board-min">{t('board.amountMin')}</label>
+          <input id="board-min" name="min" type="text" inputMode="decimal" defaultValue={min} aria-describedby="board-amount-hint" />
+        </div>
+        <div className="field">
+          <label htmlFor="board-max">{t('board.amountMax')}</label>
+          <input id="board-max" name="max" type="text" inputMode="decimal" defaultValue={max} />
+        </div>
+        <p className="hint" id="board-amount-hint">
+          {t('board.amountHint')}
+        </p>
         <button type="submit" className="btn btn-primary">
           {t('board.apply')}
         </button>
+        {filtered ? (
+          <Link href={`${base}/requests/board`} locale={locale}>
+            {t('board.clear')}
+          </Link>
+        ) : null}
       </form>
 
       {!res.ok ? (
@@ -125,8 +189,9 @@ export default async function RequestBoardPage({
                   </h2>
                   <p className="muted" style={{ margin: '0 0 6px' }}>
                     {[
-                      cat ? (catName(locale, cat)) : null,
-                      [r.target_district, r.target_state].filter(Boolean).join(', '),
+                      cat ? categoryLabel(catName(locale, cat), r.custom_category) : null,
+                      deliveryPlace(locale, r),
+                      budgetText(r.currency, r.budget_min, r.budget_max),
                       r.quantity ? `${r.quantity} ${r.unit ?? ''}` : null,
                       r.needed_by ? t('inbox.by', { date: r.needed_by }) : null,
                     ]

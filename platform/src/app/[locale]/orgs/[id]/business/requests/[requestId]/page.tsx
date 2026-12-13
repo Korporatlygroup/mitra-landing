@@ -12,6 +12,7 @@ import { listCategories } from '@/server/services/verification';
 import { reportAction } from '@/app/[locale]/directory/actions';
 import { respondAction } from '../actions';
 import { catName } from '@/lib/category';
+import { budgetText, categoryLabel, deliveryPlace } from '@/lib/request-place';
 import PageHeader from '@/components/shared/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -61,17 +62,23 @@ export default async function SellerRequestPage({ params }: { params: Promise<{ 
       {v.title ? (
         <dl className="dl card">
           <dt>{t('req.s1.category')}</dt>
-          <dd>{cat ? (catName(locale, cat)) : '-'}</dd>
+          <dd>{cat ? categoryLabel(catName(locale, cat), v.custom_category) : '-'}</dd>
           <dt>{t('req.s2.state')}</dt>
-          <dd>{[v.target_district, v.target_state].filter(Boolean).join(', ') || '-'}</dd>
+          <dd>{deliveryPlace(locale, v) || '-'}</dd>
           <dt>{t('req.s3.quantity')}</dt>
           <dd>{v.quantity ? `${v.quantity} ${v.unit ?? ''}` : '-'}</dd>
           <dt>{t('req.s3.neededBy')}</dt>
           <dd>{v.needed_by ?? '-'}</dd>
           <dt>{t('req.s5.budget')}</dt>
-          <dd>{v.budget_min || v.budget_max ? `RM ${v.budget_min ?? '?'} - ${v.budget_max ?? '?'}` : '-'}</dd>
+          <dd>{budgetText(v.currency, v.budget_min, v.budget_max) ?? '-'}</dd>
           <dt>{t('req.s4.description')}</dt>
           <dd style={{ whiteSpace: 'pre-line' }}>{v.description}</dd>
+          {v.sourcing_requirements ? (
+            <>
+              <dt>{t('req.s4.sourcing')}</dt>
+              <dd style={{ whiteSpace: 'pre-line' }}>{v.sourcing_requirements}</dd>
+            </>
+          ) : null}
           {v.buyer_name ? (
             <>
               <dt>{t('inbox.buyer')}</dt>

@@ -63,7 +63,8 @@
         "export": "Peluang eksport"
       },
       "deadlines": "Tarikh tutup permohonan akan datang",
-      "deadlinesNone": "Tiada tarikh tutup diterbitkan buat masa ini."
+      "deadlinesNone": "Tiada tarikh tutup diterbitkan buat masa ini.",
+      "notRechecked": "{n} program belum disemak semula oleh INOK baru-baru ini, jadi kami belum dapat membandingkannya dengan jawapan anda. Semak dengan penyedia."
     },
     "dstatus": {
       "open": "Dibuka",
@@ -109,17 +110,18 @@
       "trainingEmpty": "Belum ada program latihan atau sokongan perniagaan yang disahkan."
     },
     "match": {
-      "potential_match": "Berkemungkinan memenuhi semua syarat yang disenaraikan",
-      "more_information_needed": "Tidak dapat dinilai dengan maklumat yang ada",
-      "known_requirement_not_met": "Mungkin tidak memenuhi sesetengah syarat",
-      "unconfirmed_programme": "Tidak dapat dinilai: program belum disahkan",
+      "potential_match": "Berkemungkinan layak",
+      "more_information_needed": "Maklumat tambahan diperlukan",
+      "known_requirement_not_met": "Tidak layak berdasarkan jawapan anda",
+      "unconfirmed_programme": "Tidak dapat dinilai: belum disemak semula",
       "for_organisations": "Untuk organisasi, bukan untuk pemilik kedai individu",
       "explain": {
-        "potential_match": "Jawapan anda sepadan dengan syarat yang dapat kami semak. Agensi membuat keputusan akhir.",
+        "potential_match": "Jawapan anda sepadan dengan syarat yang dapat kami semak. Ini bukan kelulusan: agensi menentukan kelayakan.",
         "more_information_needed": "Kami perlukan sedikit maklumat lagi untuk membandingkan perniagaan anda dengan program ini.",
-        "known_requirement_not_met": "Berdasarkan jawapan anda, sekurang-kurangnya satu syarat yang diterbitkan nampaknya tidak dipenuhi.",
-        "unconfirmed_programme": "Status atau syarat semasa program ini tidak dapat disahkan. Sila semak dengan agensi.",
-        "for_organisations": "Program ini ditujukan kepada persatuan, NGO atau penyedia latihan, jadi kami tidak membandingkannya dengan perniagaan individu."
+        "known_requirement_not_met": "Berdasarkan jawapan anda, sekurang-kurangnya satu syarat yang diterbitkan nampaknya tidak dipenuhi. Jika jawapan sudah lapuk, kemas kininya.",
+        "unconfirmed_programme": "INOK belum menyemak semula program ini di laman rasmi dalam tempoh yang mencukupi untuk membandingkannya. Sila semak dengan agensi.",
+        "for_organisations": "Program ini ditujukan kepada persatuan, NGO atau penyedia latihan, jadi kami tidak membandingkannya dengan perniagaan individu.",
+        "unavailable": "Penyedia menyatakan permohonan ditutup, atau tarikh tutup yang diterbitkan telah berlalu. Tanya penyedia sama ada akan ada pusingan lain."
       },
       "rule": {
         "met": "Dipenuhi",
@@ -140,7 +142,8 @@
       "source": "Sumber rasmi",
       "counts": "{met} dipenuhi, {notMet} tidak dipenuhi, {unknown} perlukan maklumat, {agency} perlu pengesahan manual.",
       "disclaimer": "Penilaian awal sahaja. Agensi rasmi menentukan kelayakan dan kelulusan.",
-      "signInButton": "Log masuk untuk menyemak"
+      "signInButton": "Log masuk untuk menyemak",
+      "unavailable": "Tidak tersedia atau ditutup"
     },
     "detail": {
       "notConfirmed": "Belum disahkan",
@@ -205,6 +208,17 @@
     },
     "card": {
       "contactProvider": "Jumlah: hubungi penyedia"
+    },
+    "gate": {
+      "intro": "Geran, pembiayaan dan latihan untuk perniagaan, disemak oleh INOK.",
+      "title": "Buat akaun percuma untuk melihat program",
+      "body": "Butiran program dan padanan adalah untuk ahli berdaftar.",
+      "articleBody": "Log masuk atau buat akaun percuma untuk melihat butiran program yang dipautkan pada artikel ini.",
+      "what1": "Program beserta sumber rasmi dan tarikh terakhir disemak oleh INOK",
+      "what2": "Soalan pilihan tentang perniagaan anda, dibandingkan dengan setiap syarat yang diterbitkan",
+      "what3": "Program disimpan dan peringatan tarikh tutup. Agensi sentiasa menentukan kelayakan.",
+      "register": "Buat akaun percuma",
+      "signIn": "Log masuk"
     }
   },
   "errors": {

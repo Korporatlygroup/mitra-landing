@@ -138,8 +138,8 @@ select is_empty(
 select is(
   (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'EXECUTE')),
-  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'gov_get_programme', 'gov_list_programmes', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
-  'S7.3 anon can execute only the three public directory reads, the four public catalogue reads the Phase 7 public programme list and the redesign public reads (news feed, live business products), nothing else in public or private');
+  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
+  'S7.3 anon can execute only the three public directory reads, the four public catalogue reads and the redesign public reads (news feed, live business products), nothing else in public or private');
 
 select is_empty(
   $$ select n.nspname || '.' || c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -161,7 +161,8 @@ select is(
         'get_document_access(p_doc uuid)', 'get_listing(p_slug text)', 'get_request_for_seller(p_request uuid, p_seller_org uuid)',
         'get_verification_summary(p_org uuid)', 'grant_consent(p_purpose text, p_version text)',
         'handle_report(p_report uuid, p_action text, p_note text)', 'invite_seller(p_request uuid, p_seller_org uuid)',
-        'list_board_requests(p_seller_org uuid, p_category text, p_state text, p_offset integer)',
+        'list_board_requests(p_seller_org uuid, p_category text, p_state text, p_offset integer, p_country text, p_currency text, p_amount_min numeric, p_amount_max numeric)',
+        'delete_request_draft(p_request uuid)',
         'list_buyer_requests(p_org uuid)', 'list_published_business_reviews(p_slug text)', 'list_request_matches(p_request uuid)',
         'list_seller_requests(p_seller_org uuid, p_filter text)', 'mark_notification_read(p_id uuid)',
         'open_listing_enquiry(p_buyer_org uuid, p_slug text, p_topic text, p_note text)',
@@ -260,9 +261,9 @@ select is(
         'admin_list_privacy_requests(p_status text)', 'admin_update_privacy_request(p_id uuid, p_status text, p_note text)',
         'list_duplicate_flags(p_status text)', 'resolve_duplicate_flag(p_flag uuid, p_decision text, p_note text)', 'find_published_duplicates(p_ssm text, p_name text)',
         'request_org_membership(p_slug text, p_message text)', 'list_join_requests(p_org uuid)', 'resolve_join_request(p_request uuid, p_decision text)', 'set_email_notifications(p_on boolean)', 'admin_mfa_required()',
-        'gov_save_programme_me(p_programme uuid)', 'gov_unsave_programme_me(p_programme uuid)', 'gov_list_saved_me()',
+        'gov_save_programme_me(p_programme uuid)', 'gov_confirm_programme(p_programme uuid, p_reason text)', 'gov_unsave_programme_me(p_programme uuid)', 'gov_list_saved_me()',
         'order_action(p_order uuid, p_action text, p_note text)', 'set_order_details(p_order uuid, p_service_date date, p_deposit_note text)', 'admin_order_issues(p_limit integer)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 215 allow-listed public RPCs (3 for opportunity conditions, 62 up to Phase 4, 55 added by Phase 5, 24 added by Phase 6, 19 added by Phase 7, 19 added by the redesign, 5 added by the privacy controls, 1 added by transactional email, 1 administrator MFA policy read, 3 account-level saved programmes, 6 added by business links, duplicate flags and join requests, 3 for agreements)');
+  'S7.6 authenticated can execute exactly the 217 allow-listed public RPCs (1 programme re-confirmation, 3 for opportunity conditions, 62 up to Phase 4, 55 added by Phase 5, 24 added by Phase 6, 19 added by Phase 7, 19 added by the redesign, 5 added by the privacy controls, 1 added by transactional email, 1 administrator MFA policy read, 3 account-level saved programmes, 6 added by business links, duplicate flags and join requests, 3 for agreements, 1 delete request draft)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)
@@ -276,8 +277,8 @@ select is(
   (select array_agg(p.proname::text order by p.proname)
    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and has_function_privilege('service_role', p.oid, 'EXECUTE')),
-  array['bootstrap_first_admin', 'claim_notification_emails', 'email_recipient', 'email_suppress', 'email_unsubscribe', 'gov_claim_jobs', 'gov_complete_job', 'gov_dispatch_outbox', 'gov_enqueue_due_jobs', 'gov_enqueue_reminders', 'gov_fail_job', 'gov_job_source', 'gov_last_validators', 'gov_mark_email', 'gov_mark_missing', 'gov_mark_unchanged', 'gov_record_page', 'gov_submit_candidate', 'mark_notification_email', 'news_digest_candidates', 'news_digest_claim', 'news_digest_items', 'news_digest_posts', 'news_digest_release', 'news_send_reminders', 'opportunity_audience', 'opportunity_pending', 'opportunity_record', 'service_auth_attempt', 'service_complete_sourcing_cleanup', 'service_list_sourcing_cleanup', 'service_list_unscanned_documents', 'service_list_unscanned_product_media', 'service_list_unscanned_supplier_documents', 'service_org_recipient_emails', 'service_queue_sourcing_cleanup', 'service_record_auth_event', 'service_record_rejected_upload', 'service_register_document', 'service_register_product_media', 'service_register_sourcing_document', 'service_register_supplier_document', 'service_send_sourcing_reminders', 'service_set_product_media_scan', 'service_set_scan_result', 'service_set_supplier_document_scan', 'stats_record'],
-  'S7.8 service_role executes exactly the 46 allow-listed service_* / bootstrap / worker functions from public (3 opportunity announcement RPCs, 8 up to Phase 4, 6 from Phase 5, 9 from Phase 6, 10 Phase 7 worker RPCs, 4 weekly digest RPCs, 2 notification email RPCs)');
+  array['bootstrap_first_admin', 'claim_notification_emails', 'email_recipient', 'email_suppress', 'email_unsubscribe', 'gov_claim_jobs', 'gov_complete_job', 'gov_dispatch_outbox', 'gov_enqueue_due_jobs', 'gov_enqueue_reminders', 'gov_fail_job', 'gov_job_source', 'gov_last_validators', 'gov_mark_email', 'gov_mark_missing', 'gov_mark_unchanged', 'gov_record_page', 'gov_submit_candidate', 'mark_notification_email', 'news_digest_candidates', 'news_digest_claim', 'news_digest_items', 'news_digest_posts', 'news_digest_release', 'news_send_reminders', 'opportunity_audience', 'opportunity_pending', 'opportunity_record', 'service_auth_attempt', 'service_complete_sourcing_cleanup', 'service_list_sourcing_cleanup', 'service_list_unscanned_documents', 'service_list_unscanned_product_media', 'service_list_unscanned_supplier_documents', 'service_org_recipient_emails', 'service_queue_sourcing_cleanup', 'service_record_auth_event', 'service_record_rejected_upload', 'service_register_document', 'service_register_product_media', 'service_register_sourcing_document', 'service_register_supplier_document', 'service_send_sourcing_reminders', 'service_set_product_media_scan', 'service_set_scan_result', 'service_set_supplier_document_scan', 'service_submit_interest', 'stats_record'],
+  'S7.8 service_role executes exactly the 47 allow-listed service_* / bootstrap / worker functions from public (3 opportunity announcement RPCs, 8 up to Phase 4, 6 from Phase 5, 9 from Phase 6, 10 Phase 7 worker RPCs, 4 weekly digest RPCs, 2 notification email RPCs, 1 express interest)');
 
 select is_empty(
   $$ select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -356,7 +357,7 @@ select throws_ok($$ select token_hash from public.invitations $$, '42501', null,
 select tt.pg();
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
-  103, 'S6.6 inventory: exactly the 103 expected public tables exist (3 for the directory taxonomy (business_category_groups, business_profile_categories, business_listing_categories), news_distributions, news_media, news_marks, news_reports, news_programmes, content_stats, 35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
+  104, 'S6.6 inventory: exactly the 104 expected public tables exist (1 expressions of interest, 3 for the directory taxonomy (business_category_groups, business_profile_categories, business_listing_categories), news_distributions, news_media, news_marks, news_reports, news_programmes, content_stats, 35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
 
 select * from finish();
 rollback;

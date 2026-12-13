@@ -29,6 +29,7 @@ function readRows(formData: FormData) {
       name: text(formData.get(`svc_name_${i}`)),
       description: text(formData.get(`svc_desc_${i}`)),
       category_slug: text(formData.get(`svc_cat_${i}`)),
+      category_other: orNull(text(formData.get(`svc_other_${i}`))),
       nationwide: formData.get(`svc_nat_${i}`) === 'on',
       areas: formData.getAll(`svc_areas_${i}`).filter((v): v is string => typeof v === 'string'),
       min_order_qty: text(formData.get(`svc_minqty_${i}`)),
@@ -55,7 +56,7 @@ function readRows(formData: FormData) {
     const category = text(formData.get(`pf_cat_${i}`));
     const date = text(formData.get(`pf_date_${i}`));
     if (!title && !description && !date) continue;
-    portfolio.push({ title, description: orNull(description), category_slug: orNull(category), project_date: orNull(date) });
+    portfolio.push({ title, description: orNull(description), category_slug: orNull(category), category_other: orNull(text(formData.get(`pf_other_${i}`))), project_date: orNull(date) });
   }
   return { services, portfolio };
 }

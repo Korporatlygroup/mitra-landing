@@ -10,7 +10,7 @@ import Icon from '@/components/ui/Icon';
 import Logo from '@/components/ui/Logo';
 import LivePreview from '@/components/workspace/LivePreview';
 import { Link } from '@/i18n/navigation';
-import { catName } from '@/lib/category';
+import { catLabel, catName } from '@/lib/category';
 import { categoryGroups } from '@/lib/category-ui';
 import { countryOptions } from '@/lib/countries';
 import { placeText } from '@/lib/place';
@@ -94,7 +94,7 @@ export default async function OnboardingPage({
     const cat0 = categories.find((c) => c.id === profile?.category_id);
     const registered = profile?.registration_status === 'registered';
     const sections: { key: string; title: string; done: boolean; skip?: boolean; lines: string[]; step: number }[] = [
-      { key: 'identity', title: t('ob.s1.title'), done: Boolean(profile), step: 1, lines: [profile?.business_name ?? '', cat0 ? catName(locale, cat0) : '', profile ? (registered ? t('ob.s1.yes') : t('ob.s1.no')) : ''].filter(Boolean) },
+      { key: 'identity', title: t('ob.s1.title'), done: Boolean(profile), step: 1, lines: [profile?.business_name ?? '', cat0 ? catLabel(locale, cat0, profile?.category_other) : '', profile ? (registered ? t('ob.s1.yes') : t('ob.s1.no')) : ''].filter(Boolean) },
       { key: 'registration', title: t('ob.s2.title'), done: Boolean(profile?.ssm_number), skip: Boolean(profile) && !registered, step: 2, lines: [profile?.ssm_number ?? '', profile?.business_type ? t(`businessTypes.${profile.business_type}`) : ''].filter(Boolean) },
       { key: 'location', title: t('ob.s3.title'), done: Boolean(profile?.state || profile?.region), step: 3, lines: [(profile ? placeText(locale, profile) : ''), priv?.address_line ? t('onb2.addressSaved') : ''].filter(Boolean) },
       { key: 'rep', title: t('ob.s4.title'), done: Boolean(rep?.full_name), step: 4, lines: [rep?.full_name ?? '', rep?.role_title ? t(`repRoles.${rep.role_title}`) : ''].filter(Boolean) },
@@ -171,6 +171,7 @@ export default async function OnboardingPage({
             initial={profileCats}
             label={t('ob.s1.category')}
             chooseLabel={t('ob.s1.categoryChoose')}
+            other={profile?.category_other}
             halal={{ status: profile?.halal_status ?? 'not_provided', issuer: profile?.halal_issuer ?? null, certRef: profile?.halal_cert_ref ?? null, expiry: profile?.halal_expiry ?? null }}
           />
           <fieldset>

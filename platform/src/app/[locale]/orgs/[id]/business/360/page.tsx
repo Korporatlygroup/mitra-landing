@@ -5,7 +5,7 @@ import Icon from '@/components/ui/Icon';
 import { initialsOf } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
 import { completeness } from '@/lib/business-ui';
-import { catName } from '@/lib/category';
+import { catLabel } from '@/lib/category';
 import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { listOrgProducts } from '@/server/services/biz-products';
@@ -124,7 +124,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
       key: 'industry',
       edit: ctx.canEdit ? { href: `${base}/products`, label: u('editIn.products') } : undefined,
       rows: [
-        { label: u('f.category'), value: cat ? catName(locale, cat) : none, vis: 'public' },
+        { label: u('f.category'), value: cat ? catLabel(locale, cat, profile?.category_other) : none, vis: 'public' },
         { label: u('f.industries'), value: list((g?.industries ?? []).map((x) => t(`gov.biz.industry.${x}`))), vis: 'matching' },
         { label: u('f.services'), value: list(services.map((s) => s.name)), vis: 'public' },
         { label: u('f.products'), value: ctx.canEdit ? u('productsCount', { live: liveProducts, total: products.length }) : none, vis: 'public' },
@@ -210,7 +210,9 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
           value: approved.length ? list(approved.map((c) => t(`claimTypes.${c.claim_type}`))) : <span className="mut">{u('notVerified')}</span>,
           vis: 'public',
         },
-        // DIRECTORY-AGENT: the public halal declaration (uiux/directory) belongs here once merged; until then the private assistance answer is shown.
+        // Two different answers, never copied into each other: the self-declared status on the public page, and the private
+        // business help answer used only for matching programmes.
+        { label: u('f.halalPublic'), value: t(`uiDir.halalCard.${profile?.halal_status ?? 'not_provided'}`), vis: 'public' },
         { label: u('f.halal'), value: g?.halal ? t(`gov.biz.halalStatus.${g.halal}`) : none, vis: 'matching' },
         { label: u('f.chambers'), value: list((g?.chambers ?? []).filter((c) => c !== 'none').map((x) => t(`gov.cond.opt.chamber.${x}`))), vis: 'matching' },
         { label: u('f.memberships'), value: g?.memberships_note || none, vis: 'matching' },
@@ -238,7 +240,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
           <h1>{t('deals.nav.businessDetails')}</h1>
           <p className="bizhead-name">{businessName}</p>
           <div className="bizhead-meta">
-            {cat ? <span>{catName(locale, cat)}</span> : null}
+            {cat ? <span>{catLabel(locale, cat, profile?.category_other)}</span> : null}
             {profile?.state || profile?.region ? <span>{[profile.district, profile.state ?? profile.region].filter(Boolean).join(', ')}</span> : null}
             <StatusBadge label={verifiedLabel} tone={verifiedTone} />
             <StatusBadge label={listingLive ? u('listingLive') : u('listingNotLive')} tone={listingLive ? 'green' : 'neutral'} />

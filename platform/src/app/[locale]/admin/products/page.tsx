@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import ProductReview from '@/components/admin/ProductReview';
+import { catLabel } from '@/lib/category';
 import { pageTitle } from '@/lib/metadata';
 import { adminListProducts } from '@/server/services/biz-products';
 import { getRolePermissions } from '@/server/services/orgs';
@@ -31,7 +32,7 @@ export default async function AdminProductsPage({ params, searchParams }: { para
   const live = sp.status === 'live';
   const res = await adminListProducts(s.supabase, live ? 'live' : 'in_review');
   const money = (c: number) => `RM ${(c / 100).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  const items = (res.ok ? res.data : []).map((p) => ({ ...p, statusLabel: p.status === 'in_review' ? t('claimStatus.in_review') : p.status === 'live' ? t('adm2.products.filterLive') : p.status, priceText: p.ask_for_quote || p.price_cents === null ? t('biz2.products.askQuote') : `${money(p.price_cents)}${p.unit ? ` / ${p.unit}` : ''}` }));
+  const items = (res.ok ? res.data : []).map((p) => ({ ...p, categoryText: [p.category ? catLabel(locale, p.category, p.category_other) : null, p.halal_status && p.halal_status !== 'not_specified' ? t(`uiDir.halalChip.${p.halal_status}`) : null].filter(Boolean).join(' · '), statusLabel: p.status === 'in_review' ? t('claimStatus.in_review') : p.status === 'live' ? t('adm2.products.filterLive') : p.status, priceText: p.ask_for_quote || p.price_cents === null ? t('biz2.products.askQuote') : `${money(p.price_cents)}${p.unit ? ` / ${p.unit}` : ''}` }));
   return (
     <>
       <div className="page-head" style={{ marginBottom: 0 }}>

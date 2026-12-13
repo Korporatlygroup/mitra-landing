@@ -3,13 +3,13 @@
  * Pure (no I/O) so the grouping and permission rules are unit tested. The database still enforces every permission;
  * these flags only decide what the menu offers.
  *
- * Decisions (recorded here; see also the nav handback report):
+ * Decisions (recorded here):
+ * - The side menu has one "Work" entry. Buying, selling, sourcing, requests, messages, quotations and orders are its sections,
+ *   shown as a second row of tabs on those pages (`work`), so each destination is listed once.
  * - "Buy on INOK" is the existing Find a business page (/directory, which also covers /search). There is no separate buying page.
- * - "Sell on INOK" appears only in the Work group. In a business workspace the selling task is "Find customers"
- *   (the seller's request inbox), so Sell on INOK is not listed twice. A person without a business gets Sell on INOK,
- *   which opens /list-your-business; a person with a business who is working as a buyer gets Sell on INOK pointing at
- *   that business's Find customers page (the menu shows that business while its pages are open).
- * - No destination appears twice in the side menu.
+ * - Selling: in a business workspace it is "Find customers" (the seller's request inbox). Otherwise it is "Sell on INOK": the person's
+ *   business if they have one, else the /list-your-business start.
+ * - Partners keep their own Work group (buyer requests); the deal pages they can open still get the shared tabs.
  */
 
 export type NavIcon =
@@ -64,7 +64,8 @@ export type Lookup = (key: string) => string;
 
 export const NAV_LABEL_KEYS = [
   'ws.menu.sMain', 'deals.nav.work', 'ws.menu.sBusiness', 'ws.menu.sSupport', 'ws.menu.sAccount', 'ws.menu.sAdmin',
-  'ws.menu.home', 'ws.menu.notifications', 'uiNav.buyOnInok', 'ws.menu.sellOnInok', 'deals.nav.findCustomers', 'deals.nav.buyWholesale', 'deals.nav.myDeals',
+  'ws.menu.home', 'ws.menu.notifications', 'uiNav.buyOnInok', 'ws.menu.sellOnInok', 'deals.nav.findCustomers',
+  'work.tabsLabel', 'deals.tabOverview', 'work.tabs.wholesale', 'work.tabs.india', 'work.tabs.post', 'work.tabs.requests', 'work.tabs.messages', 'work.tabs.quotations', 'deals.tabOrders',
   'deals.nav.businessDetails', 'ws.menu.profileEdit', 'ws.menu.listing', 'ws.menu.products', 'ws.menu.verification', 'ws.menu.team',
   'ws.menu.govHelp', 'ws.menu.savedAssistance', 'ws.menu.news', 'ws.menu.settings', 'ws.menu.helpComplaints',
   'p5partner.nav.requests', 'p5partner.nav.catalogue', 'p5partner.nav.suppliers', 'p5partner.nav.products', 'p5partner.nav.import',
@@ -74,9 +75,28 @@ export const NAV_LABEL_KEYS = [
   'uiNav.create.supplier', 'uiNav.create.supplierSub', 'uiNav.create.partnerProductSub', 'uiNav.create.business', 'uiNav.create.businessSub',
 ] as const;
 
-export const DEALS_MATCH = ['/deals', '/enquiries', '/orders', '/requests', '/sourcing', '/catalogue/saved', '/catalogue/requests'];
+/** Pages that belong to "Work" whatever the role (the seller pages are added per organisation). */
+export const WORK_MATCH = ['/deals', '/enquiries', '/orders', '/requests', '/sourcing', '/catalogue', '/directory', '/search'];
 
-export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: NavTab[]; create: CreateEntry[] } {
+export interface WorkTab {
+  key: 'overview' | 'buy' | 'customers' | 'sell' | 'wholesale' | 'india' | 'post' | 'requests' | 'messages' | 'quotations' | 'orders';
+  href: string;
+  label: string;
+  match: string[];
+  count?: number;
+}
+
+/**
+ * The tab to mark in the Work tabs, or null when the tabs do not belong on this page: pages outside Work, and single records
+ * (a conversation, a quotation, a request, a product, a business profile), which have their own way back.
+ */
+export function workTabKey(path: string, work: WorkTab[]): WorkTab['key'] | null {
+  const rest = path.replace(/^\/orgs\/[^/]+/, '');
+  if (rest.split('/').some((p) => UUID.test(p)) || /^\/directory\/./.test(path)) return null;
+  return currentKey(path, work) as WorkTab['key'] | null;
+}
+
+export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: NavTab[]; create: CreateEntry[]; work: WorkTab[] } {
   const base = i.orgId ? `/orgs/${i.orgId}` : '';
   const bb = `${base}/business`;
   const pb = `${base}/partner`;
@@ -94,22 +114,42 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
   };
 
   const buy: NavItem = { key: 'buy', href: '/directory', icon: 'search', label: t('uiNav.buyOnInok'), match: ['/directory', '/search'] };
-  const wholesale: NavItem = { key: 'wholesale', href: '/catalogue', icon: 'box', label: t('deals.nav.buyWholesale'), match: ['/catalogue'] };
-  const deals: NavItem = { key: 'deals', href: '/deals', icon: 'message', label: t('deals.nav.myDeals'), match: DEALS_MATCH };
-  const findCustomers = (orgBase: string, count?: number): NavItem => ({
-    key: 'customers', href: `${orgBase}/business/requests`, icon: 'list', label: t('deals.nav.findCustomers'), match: [`${orgBase}/business/requests`, `${orgBase}/business/leads`], count,
+  const findCustomers = (orgBase: string): NavItem => ({
+    key: 'customers', href: `${orgBase}/business/requests`, icon: 'list', label: t('deals.nav.findCustomers'), match: [`${orgBase}/business/requests`, `${orgBase}/business/leads`],
   });
   // Sell on INOK while working as a buyer: the person's business if they have one, otherwise the "list your business" start.
   const sell: NavItem = i.businessOrgId
     ? { key: 'sell', href: `/orgs/${i.businessOrgId}/business/requests`, icon: 'store', label: t('ws.menu.sellOnInok'), match: [] }
     : { key: 'sell', href: '/list-your-business', icon: 'store', label: t('ws.menu.sellOnInok'), match: ['/list-your-business', '/orgs/new'] };
 
+  // The sections of Work: the same list for the side-menu entry and the tabs above each page.
+  const tab = (key: WorkTab['key'], href: string, label: string, match: string[] = [href], count?: number): WorkTab => ({ key, href, label: t(label), match, count });
+  const selling: WorkTab = isBiz
+    ? tab('customers', `${base}/business/requests`, 'deals.nav.findCustomers', findCustomers(base).match, i.newRequests > 0 ? i.newRequests : undefined)
+    : tab('sell', sell.href, 'ws.menu.sellOnInok', sell.match);
+  const overviewTab = tab('overview', '/deals', 'deals.tabOverview');
+  const wholesaleTab = tab('wholesale', '/sourcing', 'work.tabs.wholesale');
+  const requestsTab = tab('requests', '/requests', 'work.tabs.requests');
+  const dealTabs: WorkTab[] = [
+    tab('messages', '/enquiries', 'work.tabs.messages'),
+    tab('quotations', '/enquiries/quotation', 'work.tabs.quotations'),
+    tab('orders', '/orders', 'deals.tabOrders'),
+  ];
+  const workTabs: WorkTab[] = isPartner
+    ? [overviewTab, wholesaleTab, requestsTab, ...dealTabs]
+    : [overviewTab, tab('buy', '/directory', 'uiNav.buyOnInok', buy.match), selling, wholesaleTab, tab('india', '/catalogue', 'work.tabs.india'), tab('post', '/requests/new', 'work.tabs.post'), requestsTab, ...dealTabs];
+
   const team: NavItem | null = i.orgId ? { key: 'team', href: `${base}/members`, icon: 'users', label: t('ws.menu.team'), match: [`${base}/members`] } : null;
 
-  let work: NavGroup;
+  let work: NavGroup = { key: 'work', label: t('deals.nav.work'), items: [] };
   let mine: NavGroup;
+  if (!isPartner) {
+    overview.items.splice(1, 0, {
+      key: 'work', href: '/deals', icon: 'message', label: t('deals.nav.work'),
+      match: [...WORK_MATCH, ...selling.match], count: selling.count,
+    });
+  }
   if (isBiz) {
-    work = { key: 'work', label: t('deals.nav.work'), items: [buy, findCustomers(base, i.newRequests > 0 ? i.newRequests : undefined), wholesale, deals] };
     mine = {
       key: 'business',
       label: t('ws.menu.sBusiness'),
@@ -141,7 +181,6 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
       ],
     };
   } else {
-    work = { key: 'work', label: t('deals.nav.work'), items: [buy, sell, wholesale, deals] };
     mine = { key: 'business', label: t('ws.menu.sBusiness'), items: team ? [team] : [] };
   }
 
@@ -217,7 +256,7 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
           ...(i.businessOrgId ? [] : [{ key: 'business', href: '/list-your-business', icon: 'store' as const, title: t('uiNav.create.business'), sub: t('uiNav.create.businessSub') }]),
         ];
 
-  return { groups, tabs, create };
+  return { groups, tabs, create, work: workTabs };
 }
 
 /**

@@ -3,7 +3,7 @@
  * compares what the business owner chose with tags an editor recorded from the provider's own pages; nothing is inferred
  * from words in a description, and there is no score shown to anyone.
  */
-import { rankMatches, type AssistanceProfile, type MatchProgramme, type MatchResult } from './gov-matching';
+import { isClosed, rankMatches, type AssistanceProfile, type MatchProgramme, type MatchResult } from './gov-matching';
 
 export const FUNDING_PURPOSES = ['equipment', 'machinery', 'working_capital', 'expansion', 'renovation', 'digitalisation', 'marketing', 'ai_adoption', 'training', 'export', 'import_sourcing'] as const;
 export const INTERESTS = [...FUNDING_PURPOSES, 'grants', 'financing', 'events'] as const;
@@ -61,7 +61,7 @@ const both = (a: readonly string[] | undefined, b: readonly string[] | undefined
 
 export function relevance(p: RelevanceProgramme, profile: AssistanceProfile, match: MatchResult, today = new Date()): Relevance {
   const attrs = p.attrs ?? {};
-  const closed = p.application_status === 'closed' || Boolean(p.closes_on && p.closes_on < today.toISOString().slice(0, 10));
+  const closed = isClosed(p, today);
   const none: Relevance = { group: 'none', reasons: [], weight: 0 };
   if (closed || match.label === 'known_requirement_not_met' || match.label === 'for_organisations') return none;
 

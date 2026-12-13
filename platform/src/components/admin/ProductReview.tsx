@@ -46,9 +46,10 @@ function Form({ p, onDone }: { p: AdminBizProduct; onDone: () => void }) {
 }
 
 /** Queue of business products waiting for MITRA, with a right-hand review drawer. */
-export default function ProductReview({ items }: { items: (AdminBizProduct & { priceText: string; statusLabel: string })[] }) {
+export default function ProductReview({ items }: { items: (AdminBizProduct & { priceText: string; statusLabel: string; categoryText: string })[] }) {
   const t = useTranslations('adm2.products');
   const ta = useTranslations('adm2');
+  const td = useTranslations('uiDir');
   const tw = useTranslations('ws');
   const [openId, setOpenId] = useState<string | null>(null);
   const open = items.find((i) => i.id === openId) ?? null;
@@ -73,6 +74,7 @@ export default function ProductReview({ items }: { items: (AdminBizProduct & { p
                 <td>{p.org_name}</td>
                 <td>
                   <strong>{p.name}</strong>
+                  {p.categoryText ? <div className="mut" style={{ fontSize: '0.8125rem' }}>{p.categoryText}</div> : null}
                   {p.description ? <div className="mut" style={{ fontSize: '0.8125rem' }}>{p.description}</div> : null}
                 </td>
                 <td>{p.priceText}</td>
@@ -99,6 +101,12 @@ export default function ProductReview({ items }: { items: (AdminBizProduct & { p
               <dd>{open.org_name}</dd>
               <dt>{t('colPrice')}</dt>
               <dd>{open.priceText}</dd>
+              {open.categoryText ? (
+                <>
+                  <dt>{td('productCategory')}</dt>
+                  <dd>{open.categoryText}</dd>
+                </>
+              ) : null}
               {open.description ? (
                 <>
                   <dt>{t('colItem')}</dt>

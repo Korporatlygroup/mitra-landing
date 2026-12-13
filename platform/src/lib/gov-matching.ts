@@ -2,12 +2,12 @@
  * Phase 7 eligibility matching. Pure, deterministic and explainable.
  * Every check comes from a condition the agency actually published (a quoted rule on the verified programme version).
  * Unknown information is never treated as satisfied; a published condition we cannot check is reported as "needs the
- * agency's assessment". There is no score and no probability: only four labels and the reasons for them.
+ * agency's assessment". There is no score and no probability: only a small set of labels and the reasons for them.
  * Ethnicity or nationality are never inferred and never used as a hidden ranking input: a community or citizenship
  * rule is evaluated only from what the business owner voluntarily declared, and only because the agency published it.
  */
 
-export type MatchLabel = 'potential_match' | 'more_information_needed' | 'known_requirement_not_met' | 'requirements_not_documented' | 'unconfirmed_programme' | 'for_organisations';
+export type MatchLabel = 'potential_match' | 'more_information_needed' | 'known_requirement_not_met' | 'requirements_not_documented' | 'unconfirmed_programme' | 'unavailable' | 'for_organisations';
 export type RuleStatus = 'met' | 'not_met' | 'unknown' | 'agency';
 
 export interface MatchRule {
@@ -233,9 +233,14 @@ function describe(rule: MatchRule, status: RuleStatus, p: AssistanceProfile, sou
   };
 }
 
-export function matchProgramme(programme: MatchProgramme, profile: AssistanceProfile): MatchResult {
+/** Closed by the provider's own statement, or past the published closing date. */
+export function isClosed(p: Pick<MatchProgramme, 'application_status' | 'closes_on'>, today = new Date()): boolean {
+  return p.application_status === 'closed' || Boolean(p.closes_on && p.closes_on < today.toISOString().slice(0, 10));
+}
+
+export function matchProgramme(programme: MatchProgramme, profile: AssistanceProfile, today = new Date()): MatchResult {
   const sourceUrl = programme.info_url ?? null;
-  const rules = (programme.data.rules ?? []).map((r) => describe(r, evaluateRule(r, profile), profile, sourceUrl));
+  const rules = (programme.data.rules ?? []).map((r) => describe(r, evaluateRule(r, profile, today), profile, sourceUrl));
   const pick = (s: RuleStatus) => rules.filter((r) => r.status === s);
   // Nothing checkable (no rules, or only conditions the agency alone can assess) is not a match: we have not compared anything.
   const checkable = rules.filter((r) => r.status !== 'agency').length;
@@ -244,6 +249,8 @@ export function matchProgramme(programme: MatchProgramme, profile: AssistancePro
   const unknown = pick('unknown');
   const label: MatchLabel = programme.beneficiary_type === 'organisation'
     ? 'for_organisations'
+    : isClosed(programme, today)
+    ? 'unavailable'
     : unconfirmed
     ? 'unconfirmed_programme'
     : checkable === 0
@@ -265,7 +272,7 @@ export function matchProgramme(programme: MatchProgramme, profile: AssistancePro
   };
 }
 
-const LABEL_RANK: Record<MatchLabel, number> = { potential_match: 0, more_information_needed: 1, requirements_not_documented: 2, unconfirmed_programme: 3, known_requirement_not_met: 4, for_organisations: 5 };
+const LABEL_RANK: Record<MatchLabel, number> = { potential_match: 0, more_information_needed: 1, requirements_not_documented: 2, unconfirmed_programme: 3, known_requirement_not_met: 4, unavailable: 5, for_organisations: 6 };
 
 /** Sort key: label, then relevance to the declared need, then open before others, then nearest published deadline. */
 export function rankMatches<T extends { match: MatchResult; programme: MatchProgramme }>(items: T[], today = new Date()): T[] {

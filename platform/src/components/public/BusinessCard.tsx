@@ -1,13 +1,14 @@
 import { getTranslations } from 'next-intl/server';
 import { initialsOf } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
-import { catName } from '@/lib/category';
+import { catLabel } from '@/lib/category';
+import { halalChips } from '@/lib/halal';
 import { placeText } from '@/lib/place';
 import type { ListingCard } from '@/server/services/directory';
 
 /**
  * Business listing card (directory and home): brand monogram (listings have no stored logo, and no photo is invented), name, category and
- * place, a short description, the real review state, any halal declaration and two services. The card body is one link to the profile;
+ * place, a short description, the real review state, the self-declared halal status (food) and two services. The card body is one link to the profile;
  * "Ask for a quote" opens the enquiry form there.
  */
 export default async function BusinessCard({ b, locale, withDesc }: { b: ListingCard; locale: string; withDesc?: boolean }) {
@@ -24,14 +25,18 @@ export default async function BusinessCard({ b, locale, withDesc }: { b: Listing
           </span>
           <span style={{ minWidth: 0 }}>
             <strong className="lcard-name">{b.name}</strong>
-            <span className="lcard-sub">{b.category ? catName(locale, b.category) : null}</span>
+            <span className="lcard-sub">{b.category ? catLabel(locale, b.category, b.category_other) : null}</span>
             {place ? <span className="lcard-sub">{place}</span> : null}
           </span>
         </span>
         {withDesc && desc ? <span className="lcard-desc">{desc}</span> : null}
         <span className="lcard-tags">
           <span className={`chip-x ${reviewed ? 'green' : ''}`}>{reviewed ? t('dir2.reviewedTag') : t('dir2.inReview')}</span>
-          {b.halal && !b.halal.expired ? <span className="chip-x">{t(`uiDir.halalCard.${b.halal.status}`)}</span> : null}
+          {halalChips(b).map((h) => (
+            <span key={h} className="chip-x">
+              {t(`uiDir.halalChip.${h}`)}
+            </span>
+          ))}
           {b.services.slice(0, 2).map((s) => (
             <span key={s} className="chip-x">
               {s}

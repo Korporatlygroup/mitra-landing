@@ -54,18 +54,21 @@ test('E101 seller: grouped menu, short Home, My deals and Find customers tabs, n
   const deals = await links(page);
   for (const suffix of ['/enquiries', '/requests', '/sourcing', '/orders', '/catalogue/saved']) expect(has(deals, suffix), suffix).toBe(true);
   await shot(page, { role: 'seller', journey: 'wp1', step: '02-my-deals', title: 'My deals overview', expected: 'Four explained areas with counts and latest activity', observed: 'Hub renders', widths: [360, 1280] });
-  for (const [path, tab] of [['/en/enquiries', 'tabMessages'], ['/en/requests', 'tabRequests'], ['/en/sourcing', 'tabWholesale'], ['/en/orders', 'tabOrders']] as const) {
+  for (const [path, tab] of [['/en/enquiries', msg(L, 'work.tabs.messages')], ['/en/sourcing', msg(L, 'work.tabs.wholesale')], ['/en/orders', dl('tabOrders')]] as const) {
     await page.goto(path);
     const current = page.locator('nav.tabs-x a[aria-current=page]').first();
-    await expect(current).toHaveText(new RegExp(dl(tab)));
+    await expect(current).toContainText(tab);
     expect(has(await links(page), '/deals')).toBe(true);
   }
 
-  // Find customers: three tabs over the three existing pages
+  await page.goto('/en/requests');
+  await expect(page.locator('nav.tabs-x a[aria-current=page]').first()).toHaveText(msg(L, 'work.tabs.requests'));
+
+  // Find customers: three tabs over the three existing pages, under the Work tabs
   const base = `/en/orgs/${seller.orgId}/business`;
   for (const [path, label] of [[`${base}/requests`, 'tabCustomerRequests'], [`${base}/requests/board`, 'tabBoard'], [`${base}/leads`, 'tabResults']] as const) {
     await page.goto(path);
-    await expect(page.locator('nav.tabs-x a[aria-current=page]').first()).toHaveText(new RegExp(dl(label)));
+    await expect(page.locator('nav.tabs-x a[aria-current=page]').last()).toHaveText(new RegExp(dl(label)));
   }
   await shot(page, { role: 'seller', journey: 'wp1', step: '03-find-customers', title: 'Find customers tabs', expected: 'Customer requests / Open requests / Results', observed: 'Tabs shown', widths: [360, 1280] });
 

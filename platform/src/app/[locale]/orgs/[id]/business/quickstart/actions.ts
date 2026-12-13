@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { nonSecretValues, parseForm } from '@/lib/form';
 import { failure, type FormState } from '@/lib/form-state';
+import { OTHER_CATEGORY } from '@/lib/category';
 import { businessStep1Schema, categoryPayload, checkLocation, locationFields, uuidSchema } from '@/lib/schemas';
 import { actionUser } from '@/server/action-user';
 import { getOwnerListing, saveListingDraft, submitListing } from '@/server/services/directory';
@@ -73,7 +74,7 @@ export async function quickStep3Action(_prev: FormState, formData: FormData): Pr
   if (existing.length === 0 && (!d.service_name || !slug)) return failure('invalid_service_name', nonSecretValues(p.raw));
   const services = existing.length > 0
     ? existing
-    : [{ name: d.service_name!, description: null, category_slug: slug!, nationwide: d.coverage === 'all' || !profile.state, areas: d.coverage === 'state' && profile.state ? [profile.state] : [], min_order_qty: null, min_order_unit: null, lead_time_days: null, capacity_note: null }];
+    : [{ name: d.service_name!, description: null, category_slug: slug!, category_other: slug === OTHER_CATEGORY ? profile.category_other : null, nationwide: d.coverage === 'all' || !profile.state, areas: d.coverage === 'state' && profile.state ? [profile.state] : [], min_order_qty: null, min_order_unit: null, lead_time_days: null, capacity_note: null }];
   const draft = listing?.draft ?? {};
   const saved = await saveListingDraft(
     supabase,
@@ -87,7 +88,8 @@ export async function quickStep3Action(_prev: FormState, formData: FormData): Pr
       public_email: null,
       links: { ...((draft as { links?: Record<string, string | null> }).links ?? {}), whatsapp: d.whatsapp ?? null },
       hours: (draft as { hours?: string | null }).hours ?? null,
-      services,
+      // A service filed under "Other" before the text was asked for takes the profile's own words.
+      services: services.map((s) => (s.category_slug === OTHER_CATEGORY && !s.category_other ? { ...s, category_other: profile.category_other } : s)),
       portfolio: draft.portfolio ?? [],
     },
     listing?.draft_version ?? 0,

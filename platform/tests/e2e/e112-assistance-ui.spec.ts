@@ -61,7 +61,8 @@ const shot = (page: Page, project: string, name: string) => page.screenshot({ pa
 const mine = (page: Page) => page.locator(`[data-programme*="-${tag}"]`);
 const noSideScroll = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 
-test('E112 visitor: browse, filter by need, honest statuses, programme page', async ({ page }, info) => {
+test('E112 member: browse, filter by need, honest statuses, programme page', async ({ page }, info) => {
+  await loginUi(page, await createUser('g112-member'), 'en');
   await page.goto('/en/business-help');
   await expect(card(page, 'equip')).toBeVisible();
   await shot(page, info.project.name, '01-list');

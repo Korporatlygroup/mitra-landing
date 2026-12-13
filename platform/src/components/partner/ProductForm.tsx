@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { createProductAction, updateProductAction } from '@/app/[locale]/orgs/[id]/partner/products/actions';
+import { OtherSpecifyField } from '@/components/directory/OtherSpecify';
+import { OTHER_CATEGORY } from '@/lib/category';
 import { validateTiers } from '@/lib/partner-ui';
 import { PRODUCT_AVAILABILITY, PRODUCT_CATEGORY_SLUGS, PRODUCT_CURRENCIES, PRODUCT_PRICE_MODES, PRODUCT_UNITS } from '@/lib/schemas';
 import type { ProductData } from '@/server/services/p5-types';
@@ -47,6 +49,7 @@ export default function ProductForm({ mode, locale, orgId, suppliers, supplierId
   const tc = useTranslations('p5common');
   const tt = useTranslations('p5partner.common');
 
+  const [category, setCategory] = useState<string>(draft.category_slug ?? '');
   const [priceMode, setPriceMode] = useState<string>(draft.price_mode ?? 'fixed');
   const [currency, setCurrency] = useState<string>(draft.currency ?? 'INR');
   const [moq, setMoq] = useState<string>(draft.moq != null ? String(draft.moq) : '');
@@ -137,7 +140,7 @@ export default function ProductForm({ mode, locale, orgId, suppliers, supplierId
         </div>
         <div className="field">
           <label htmlFor="category_slug">{t('category')}</label>
-          <select id="category_slug" name="category_slug" defaultValue={draft.category_slug ?? ''}>
+          <select id="category_slug" name="category_slug" value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="">{t('categoryChoose')}</option>
             {PRODUCT_CATEGORY_SLUGS.map((s) => (
               <option key={s} value={s}>
@@ -146,6 +149,7 @@ export default function ProductForm({ mode, locale, orgId, suppliers, supplierId
             ))}
           </select>
         </div>
+        {category === OTHER_CATEGORY ? <OtherSpecifyField id="category_other" defaultValue={draft.category_other} required={false} /> : null}
         <div className="field">
           <label htmlFor="description">{t('description')}</label>
           <p id="description-hint" className="hint">

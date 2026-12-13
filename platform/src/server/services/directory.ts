@@ -35,6 +35,11 @@ export interface ListingCard {
   country?: string;
   region?: string | null;
   halal?: HalalDeclaration | null;
+  /** The owner's words for an "Other" category (reviewed with the listing). */
+  category_other?: string | null;
+  /** At least one live product declares halal / non-halal. */
+  product_halal?: boolean;
+  product_non_halal?: boolean;
   state: string | null;
   district: string | null;
   headline: string | null;
@@ -51,6 +56,7 @@ export interface ServiceDetail {
   name: string;
   description: string | null;
   category_slug: string;
+  category_other?: string | null;
   nationwide: boolean;
   areas: string[];
   min_order_qty: number | null;
@@ -66,7 +72,7 @@ export interface ListingDetail extends ListingCard {
   links?: Partial<Record<'whatsapp' | 'website' | 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'youtube' | 'google_maps', string>> | null;
   hours?: string | null;
   service_details: ServiceDetail[];
-  portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; project_date?: string | null }[];
+  portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; category_other?: string | null; project_date?: string | null }[];
 }
 
 export interface SearchResult {
@@ -84,6 +90,7 @@ export interface DraftService {
   name: string;
   description: string | null;
   category_slug: string;
+  category_other?: string | null;
   nationwide: boolean;
   areas: string[];
   min_order_qty: number | null;
@@ -102,11 +109,12 @@ export interface ListingDraft {
   links?: Record<string, string | null>;
   hours?: string | null;
   services?: DraftService[];
-  portfolio?: { title: string; description: string | null; category_slug?: string | null; project_date?: string | null }[];
+  portfolio?: { title: string; description: string | null; category_slug?: string | null; category_other?: string | null; project_date?: string | null }[];
   profile?: {
     business_name: string;
     category_id: string;
     category_ids?: string[];
+    category_other?: string | null;
     state: string | null;
     district: string | null;
     country?: string;
@@ -145,6 +153,11 @@ export interface BuyerRequestRow {
   title: string | null;
   description: string | null;
   target_state: string | null;
+  target_country: string;
+  target_region: string | null;
+  currency: string;
+  sourcing_requirements: string | null;
+  custom_category: string | null;
   target_district: string | null;
   quantity: number | null;
   unit: string | null;
@@ -165,6 +178,12 @@ export interface BuyerRequestSummary {
   title: string | null;
   status: RequestStatus;
   target_state: string | null;
+  target_country: string;
+  target_region: string | null;
+  custom_category: string | null;
+  currency: string;
+  budget_min: number | null;
+  budget_max: number | null;
   category_slug: string | null;
   created_at: string;
   expires_at: string | null;
@@ -191,6 +210,9 @@ export interface SellerInboxRow {
   title: string | null;
   category_slug: string | null;
   target_state: string | null;
+  target_country?: string | null;
+  target_region?: string | null;
+  custom_category?: string | null;
   quantity: number | null;
   unit: string | null;
   needed_by: string | null;
@@ -215,7 +237,11 @@ export interface SellerRequestView {
   title?: string;
   description?: string;
   category_slug?: string;
-  target_state?: string;
+  target_state?: string | null;
+  target_country?: string;
+  target_region?: string | null;
+  sourcing_requirements?: string | null;
+  custom_category?: string | null;
   target_district?: string | null;
   quantity?: number | null;
   unit?: string | null;
@@ -265,7 +291,7 @@ export interface ReportRow {
 
 export function searchListings(
   db: Db,
-  f: { q?: string; categories?: string[]; country?: string; state?: string; halal?: 'suitable' | 'certified'; page?: number; limit?: number },
+  f: { q?: string; categories?: string[]; country?: string; state?: string; halal?: 'halal' | 'non_halal'; page?: number; limit?: number },
 ): Promise<Result<SearchResult>> {
   const page = Math.max(1, Math.min(f.page ?? 1, 80));
   const limit = Math.max(1, Math.min(f.limit ?? PAGE_SIZE, 24));
@@ -333,6 +359,7 @@ export const findCandidates = (db: Db, requestId: string, broaden: boolean) =>
   rpc<number>(db, 'find_candidates', { p_request: requestId, p_broaden: broaden });
 export const inviteSeller = (db: Db, requestId: string, sellerOrgId: string) =>
   rpc<null>(db, 'invite_seller', { p_request: requestId, p_seller_org: sellerOrgId });
+export const deleteRequestDraft = (db: Db, requestId: string) => rpc<null>(db, 'delete_request_draft', { p_request: requestId });
 export const endRequest = (db: Db, requestId: string, status: 'closed' | 'withdrawn', reason: string | null) =>
   rpc<null>(db, 'end_request', { p_request: requestId, p_status: status, p_reason: reason });
 
@@ -345,7 +372,7 @@ export async function getBuyerRequest(db: Db, id: string): Promise<BuyerRequestR
   const { data } = await db
     .from('buyer_requests')
     .select(
-      'id, buyer_org_id, category_id, title, description, target_state, target_district, quantity, unit, needed_by, budget_min, budget_max, share_contact, visibility, status, version, expires_at, closed_reason, created_at',
+      'id, buyer_org_id, category_id, title, description, target_state, target_country, target_region, currency, sourcing_requirements, custom_category, target_district, quantity, unit, needed_by, budget_min, budget_max, share_contact, visibility, status, version, expires_at, closed_reason, created_at',
     )
     .eq('id', id)
     .maybeSingle();
@@ -373,7 +400,11 @@ export interface BoardRow {
   request_id: string;
   title: string;
   category_slug: string;
-  target_state: string;
+  custom_category: string | null;
+  target_country: string;
+  target_region: string | null;
+  currency: string;
+  target_state: string | null;
   target_district: string | null;
   quantity: number | null;
   unit: string | null;
@@ -391,13 +422,17 @@ export const BOARD_PAGE_SIZE = 20;
 export async function listBoardRequests(
   db: Db,
   orgId: string,
-  filters: { category?: string | null; state?: string | null; offset?: number },
+  filters: { category?: string | null; state?: string | null; offset?: number; country?: string; currency?: string; amountMin?: number; amountMax?: number },
 ): Promise<{ ok: true; total: number; items: BoardRow[] } | { ok: false; errorKey: string }> {
   const r = await rpc<{ total: number; items: BoardRow[] }>(db, 'list_board_requests', {
     p_seller_org: orgId,
     p_category: filters.category || null,
     p_state: filters.state || null,
     p_offset: filters.offset ?? 0,
+    p_country: filters.country || null,
+    p_currency: filters.currency || null,
+    p_amount_min: filters.amountMin ?? null,
+    p_amount_max: filters.amountMax ?? null,
   });
   return r.ok ? { ok: true, total: r.data.total, items: r.data.items } : { ok: false, errorKey: r.errorKey };
 }
@@ -466,9 +501,9 @@ export async function listOpenReports(db: Db): Promise<ReportRow[]> {
   return (data ?? []) as ReportRow[];
 }
 
-export async function getRequestForModeration(db: Db, id: string): Promise<Pick<BuyerRequestRow, 'id' | 'title' | 'description' | 'target_state' | 'status'> | null> {
-  const { data } = await db.from('buyer_requests').select('id, title, description, target_state, status').eq('id', id).maybeSingle();
-  return (data as Pick<BuyerRequestRow, 'id' | 'title' | 'description' | 'target_state' | 'status'> | null) ?? null;
+export async function getRequestForModeration(db: Db, id: string): Promise<Pick<BuyerRequestRow, 'id' | 'title' | 'description' | 'target_state' | 'status' | 'custom_category' | 'sourcing_requirements'> | null> {
+  const { data } = await db.from('buyer_requests').select('id, title, description, target_state, status, custom_category, sourcing_requirements').eq('id', id).maybeSingle();
+  return (data as Pick<BuyerRequestRow, 'id' | 'title' | 'description' | 'target_state' | 'status' | 'custom_category' | 'sourcing_requirements'> | null) ?? null;
 }
 
 export interface EnquiryParties {

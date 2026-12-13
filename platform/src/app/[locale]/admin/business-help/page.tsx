@@ -1,12 +1,13 @@
 import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import { setProgrammeStateAction, setSettingAction } from './actions';
+import { confirmProgrammeAction, setProgrammeStateAction, setSettingAction } from './actions';
 import AdminHelpNav from './AdminHelpNav';
 import ActionForm from '@/components/ActionForm';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import { Link } from '@/i18n/navigation';
+import { safeHttpsUrl } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
 import { requireGovAdmin } from '@/server/gov-admin-context';
 
@@ -21,7 +22,7 @@ const olderThanHours = (iso: string | null, h: number) => !iso || Date.parse(iso
 
 interface SourceRow { id: string; name: string; health: string; enabled: boolean; last_checked_at: string | null; last_success_at: string | null; next_check_at: string | null; consecutive_failures: number; freshness_hours: number }
 interface ProposalRow { id: string; kind: string; external_key: string; flags: string[]; created_at: string; candidate: { name?: string } }
-interface ProgRow { id: string; source_id: string; name: string | null; publication_state: string; application_status: string; last_checked_at: string | null; closes_on: string | null }
+interface ProgRow { id: string; source_id: string; name: string | null; publication_state: string; application_status: string; verification_status: string; current_version_id: string | null; last_checked_at: string | null; closes_on: string | null }
 
 /** Operations overview: switches, source health, review queue, programmes. All numbers come from real rows (RLS limits them to staff). */
 export default async function GovAdminHome({ params }: { params: Promise<{ locale: string }> }) {
@@ -38,7 +39,7 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
     db.from('gov_settings').select('key, enabled').order('key'),
     db.from('gov_sources').select('id, name, health, enabled, last_checked_at, last_success_at, next_check_at, consecutive_failures, freshness_hours').order('name'),
     db.from('gov_change_proposals').select('id, kind, external_key, flags, created_at, candidate').in('status', ['pending', 'needs_info']).order('created_at').limit(50),
-    db.from('gov_programmes').select('id, source_id, name, publication_state, application_status, last_checked_at, closes_on').order('name').limit(100),
+    db.from('gov_programmes').select('id, source_id, name, publication_state, application_status, verification_status, current_version_id, last_checked_at, closes_on').order('name').limit(100),
     db.from('gov_fetch_results').select('outcome').gte('fetched_at', since).limit(1000),
     db.from('gov_fetch_jobs').select('id', { count: 'exact', head: true }).eq('status', 'dead'),
     db.from('gov_page_changes').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
@@ -49,10 +50,14 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
   const sourceRows = (sources.data ?? []) as SourceRow[];
   const progRows = (progs.data ?? []) as ProgRow[];
   const freshness = new Map(sourceRows.map((s) => [s.id, s.freshness_hours]));
-  const staleCount = progRows.filter((p) => {
-    if (p.publication_state !== 'published') return false;
-    return olderThanHours(p.last_checked_at, freshness.get(p.source_id) ?? 72);
-  }).length;
+  // Exactly the rule the public catalogue applies: not verified, or not checked within the source's window.
+  const recheck = progRows.filter(
+    (p) => p.publication_state === 'published' && (p.verification_status !== 'verified' || olderThanHours(p.last_checked_at, freshness.get(p.source_id) ?? 72)),
+  );
+  const staleCount = recheck.length;
+  const versionIds = recheck.flatMap((p) => (p.current_version_id ? [p.current_version_id] : []));
+  const versions = versionIds.length ? await db.from('gov_programme_versions').select('id, data').in('id', versionIds) : { data: [] };
+  const officialUrl = new Map(((versions.data ?? []) as { id: string; data: { info_url?: string } }[]).map((v) => [v.id, safeHttpsUrl(v.data?.info_url)]));
   const published = progRows.filter((p) => p.publication_state === 'published' && p.closes_on);
   const expiredCount = published.filter((p) => p.closes_on! < day(0)).length;
   const closingCount = published.filter((p) => p.closes_on! >= day(0) && p.closes_on! <= day(30)).length;
@@ -61,7 +66,7 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
     { key: 'closing', n: closingCount, href: '#gv-prog-h' },
     { key: 'sources', n: sourceRows.filter((s) => s.health === 'degraded' || s.health === 'failing').length, href: '/admin/business-help/sources' },
     { key: 'dead', n: dead.count ?? 0, href: '/admin/business-help/sources' },
-    { key: 'stale', n: staleCount, href: '#gv-prog-h' },
+    { key: 'stale', n: staleCount, href: '#gv-re-h' },
     { key: 'pages', n: pageChanges.count ?? 0, href: '/admin/business-help/page-changes' },
     { key: 'proposals', n: queue.length, href: '#gv-q-h' },
   ].filter((a) => a.n > 0);
@@ -98,6 +103,54 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
           </ul>
         )}
       </section>
+
+      {recheck.length > 0 ? (
+        <section aria-labelledby="gv-re-h" data-testid="gov-recheck" className="gv-sec">
+          <div className="sechead">
+            <h2 id="gv-re-h">{t('admin.recheck.title')}</h2>
+          </div>
+          <p className="muted">{t('admin.recheck.intro')}</p>
+          <ul className="stack-x" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {recheck.map((p) => {
+              const url = p.current_version_id ? officialUrl.get(p.current_version_id) : null;
+              return (
+                <li key={p.id} className="rrow" data-recheck={p.id}>
+                  <div className="rrow-top">
+                    <h3>{p.name ?? '—'}</h3>
+                    {url ? (
+                      <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                        {t('admin.recheck.open')}
+                        <span className="p5b-sr">: {p.name ?? ''}</span>
+                      </a>
+                    ) : null}
+                  </div>
+                  <div className="meta">
+                    <span>
+                      {t('admin.lastChecked')}: {when(p.last_checked_at)}
+                    </span>
+                    <span>{t('admin.recheck.window', { hours: freshness.get(p.source_id) ?? 72 })}</span>
+                  </div>
+                  {ctx.canPublish ? (
+                    <ActionForm action={confirmProgrammeAction} submitLabel={t('admin.recheck.confirm')}>
+                      <input type="hidden" name="programmeId" value={p.id} />
+                      <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+                        <input type="checkbox" name="opened" required />
+                        <span>{t('admin.recheck.opened')}</span>
+                      </label>
+                      <div className="field">
+                        <label htmlFor={`re-${p.id}`}>{t('admin.reason')}</label>
+                        <input id={`re-${p.id}`} name="reason" type="text" required minLength={5} maxLength={1000} />
+                      </div>
+                    </ActionForm>
+                  ) : (
+                    <p className="muted">{t('admin.recheck.needPublisher')}</p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
       <section aria-labelledby="gv-stats-h" className="gv-sec">
         <div className="sechead">
