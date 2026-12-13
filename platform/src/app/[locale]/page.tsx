@@ -161,9 +161,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <Icon name={iconOf(c.icon)} size={24} stroke={1.8} />
                   </span>
                   <strong>{catName(locale, c)}</strong>
-                  <span className="mut" style={{ fontSize: '0.8125rem' }}>
-                    {t('home2.count', { n: countOf(c.slug) })}
-                  </span>
+                  {countOf(c.slug) > 0 ? (
+                    <span className="mut" style={{ fontSize: '0.8125rem' }}>
+                      {t('home2.count', { n: countOf(c.slug) })}
+                    </span>
+                  ) : null}
                 </Link>
               </li>
             );
