@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { markNewsAction, toggleSaveNewsAction } from '@/app/[locale]/news/actions';
 import ProgrammeCard from '@/components/gov/ProgrammeCard';
+import SignInGate from '@/components/gov/SignInGate';
 import ArticleBody, { headings, placedImages } from '@/components/insights/ArticleBody';
 import Cover from '@/components/insights/Cover';
 import { Checklist, ReportForm, VideoEmbed } from '@/components/insights/Interactive';
@@ -54,7 +55,9 @@ export default async function ArticleView({ locale, found, preview = false }: { 
   const ahead = Boolean(dated && !closed && !over);
 
   // Programme facts are read from the catalogue every time, so a correction there shows here too.
-  const programmes = n.programmes.length ? await listGovProgrammes(supabase, { limit: 100 }) : null;
+  // Programme detail needs an account: a signed-out reader gets the article and the way to sign in.
+  const locked = !user && n.programmes.length > 0;
+  const programmes = !locked && n.programmes.length ? await listGovProgrammes(supabase, { limit: 100 }) : null;
   const linked = programmes?.ok ? programmes.data.filter((p) => n.programmes.includes(p.slug)) : [];
   const details = await Promise.all(linked.map((p) => getGovProgramme(supabase, p.slug)));
   const savedProgrammes = user && linked.length ? await listMyGovSaved(supabase) : null;
@@ -199,7 +202,9 @@ export default async function ArticleView({ locale, found, preview = false }: { 
         </div>
       ) : null}
 
-      {linked.length ? (
+      {locked ? (
+        <SignInGate locale={locale} next={`/${locale}/news/${n.slug}`} body="articleBody" />
+      ) : linked.length ? (
         <section aria-labelledby="linked-h" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <h2 id="linked-h" style={{ margin: 0, fontSize: '1.25rem' }}>
             {t('news2.hub.programmes')}

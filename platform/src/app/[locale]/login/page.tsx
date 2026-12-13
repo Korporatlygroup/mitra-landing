@@ -46,7 +46,7 @@ export default async function LoginPage({
       </p>
       <p>
         {t('noAccount')}{' '}
-        <Link href="/signup" locale={locale}>
+        <Link href={next ? `/signup?next=${encodeURIComponent(next)}` : '/signup'} locale={locale}>
           {nav('signUp')}
         </Link>
       </p>

@@ -69,7 +69,8 @@ test.afterAll(async () => {
 
 const card = (page: import('@playwright/test').Page, k: string) => page.locator(`[data-programme="${slugs[k]}"]`);
 
-test('A public discovery: search, filter, requirements, documents, dates not confirmed, official source', async ({ page }) => {
+test('A member discovery: search, filter, requirements, documents, dates not confirmed, official source', async ({ page }) => {
+  await loginUi(page, await createUser('g81-discover'), 'en');
   await page.goto(`/en/business-help/find?q=${encodeURIComponent(`Alpha Grant ${tag}`)}`);
   await expect(card(page, 'grant')).toBeVisible();
   await expect(card(page, 'nodate')).toHaveCount(0);
@@ -311,6 +312,7 @@ test('F security: no one can change programmes, read another business\'s saved i
 
 test('G multilingual: Tamil and Bahasa Melayu pages, the language switch keeps the filter', async ({ page }) => {
   test.setTimeout(240_000);
+  await loginUi(page, await createUser('g81-languages'), 'en');
   for (const L of ['ms', 'ta'] as const) {
     await page.goto(`/${L}/business-help/find?category=grants_funding`);
     await expect(card(page, 'grant')).toBeVisible();
@@ -325,6 +327,7 @@ test('G multilingual: Tamil and Bahasa Melayu pages, the language switch keeps t
   }
   // Signed in: the dashboard and the saved list in Bahasa Melayu.
   await (await signedClient(owner)).client.rpc('gov_save_programme', { p_org: orgId, p_programme: ids.grant });
+  await page.context().clearCookies();
   await loginUi(page, owner, 'ms');
   await page.goto('/ms/business-help');
   await expect(page.getByRole('link', { name: new RegExp(`^${t('ms', 'opps.tabRec')}\\s*\\d*$`) })).toBeVisible();
@@ -333,7 +336,7 @@ test('G multilingual: Tamil and Bahasa Melayu pages, the language switch keeps t
   await axeClean(page, 'ta saved');
   // Switching language keeps the page and the category filter (anonymous: the switcher is in the public bar).
   await page.context().clearCookies();
-  await page.goto('/en/business-help/find?category=grants_funding');
+  await page.goto('/en/business-help?type=grant');
   await page.getByRole('navigation', { name: msg('en', 'common.languageLabel') }).getByRole('link', { name: msg('en', 'common.langMsFull') }).click();
-  await expect(page).toHaveURL(/\/ms\/business-help\/find\?.*category=grants_funding/);
+  await expect(page).toHaveURL(/\/ms\/business-help\?.*type=grant/);
 });

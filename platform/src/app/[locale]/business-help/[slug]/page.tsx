@@ -11,7 +11,7 @@ import { eligibleAssistOrgs, formatRm, INDUSTRIES, safeHttpsUrl, textLang } from
 import { pageTitle } from '@/lib/metadata';
 import { getMatchProfile, getGovProgramme, listMyGovSaved } from '@/server/services/gov';
 import { listMyMemberships } from '@/server/services/orgs';
-import { getOptionalUser } from '@/server/session';
+import { requireSession } from '@/server/session';
 import PageHeader from '@/components/shared/PageHeader';
 
 const SLUG = /^[a-z0-9-]{3,120}$/;
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /**
- * Programme detail. INOK's own simple facts are kept apart from the agency's published words (shown in the original language,
+ * Programme detail, for signed-in people (a signed-out visitor signs in and comes back here). INOK's own simple facts are kept apart from the agency's published words (shown in the original language,
  * never retranslated, and labelled as such). Application guidance matches the programme's published channel; INOK never submits an
  * application and never asks for a government-portal password. Anything the agency has not published reads "Not confirmed".
  */
@@ -39,21 +39,21 @@ export default async function ProgrammePage({
   const t = await getTranslations({ locale, namespace: 'gov' });
   const fmt = await getFormatter({ locale });
   const date = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: 'UTC' });
-  const { supabase, user } = await getOptionalUser();
-  if (!supabase) notFound();
+  const query = typeof sp.org === 'string' && UUID.test(sp.org) ? `?org=${sp.org}` : '';
+  const { supabase, user } = await requireSession({ locale, path: `/business-help/${slug}${query}`, requireMfaIfNeeded: false });
   const res = await getGovProgramme(supabase, slug);
   if (!res.ok) notFound();
   const p = res.data;
   const d = p.data;
 
-  const memberships = user ? await listMyMemberships(supabase, user.id) : [];
+  const memberships = await listMyMemberships(supabase, user.id);
   const orgs = eligibleAssistOrgs(memberships);
   const wanted = typeof sp.org === 'string' && UUID.test(sp.org) ? sp.org : null;
   const org = (wanted ? orgs.find((m) => m.org.id === wanted) : null) ?? orgs[0] ?? null;
   const profileRes = org ? await getMatchProfile(supabase, org.org.id) : null;
   const profile = profileRes?.ok ? profileRes.data : null;
-  const savedRes = user ? await listMyGovSaved(supabase) : null;
-  const saved = Boolean(savedRes?.ok && savedRes.data.some((s) => s.programme_id === p.id));
+  const savedRes = await listMyGovSaved(supabase);
+  const saved = Boolean(savedRes.ok && savedRes.data.some((s) => s.programme_id === p.id));
   const match = org
     ? matchProgramme(
         {
@@ -84,7 +84,6 @@ export default async function ProgrammePage({
   const notConfirmed = t('detail.notConfirmed');
   const wording = textLang([d.description, ...(d.rules ?? []).map((r) => r.quote)].join(' '));
   const beneficiary = d.beneficiary_type ? t(`detail.beneficiary.${d.beneficiary_type}`) : notConfirmed;
-  const loginNext = `/login?next=${encodeURIComponent(`/${locale}/business-help/${slug}`)}`;
   const canApplyOnline = channel === 'online' && apply && shown !== 'closed';
 
   return (
@@ -108,18 +107,16 @@ export default async function ProgrammePage({
                 {t('detail.checkButton')}
               </Link>
             ) : (
-              <Link href={loginNext} locale={locale} className="btn btn-secondary">
+              <Link href="/orgs" locale={locale} className="btn btn-secondary">
                 {t('detail.checkButton')}
               </Link>
             )}
-            {user ? (
-              <QuickForm
-                action={saved ? unsaveMyProgrammeAction : saveMyProgrammeAction}
-                fields={{ programmeId: p.id }}
-                label={saved ? t('card.remove') : t('card.save')}
-                srName={p.name}
-              />
-            ) : null}
+            <QuickForm
+              action={saved ? unsaveMyProgrammeAction : saveMyProgrammeAction}
+              fields={{ programmeId: p.id }}
+              label={saved ? t('card.remove') : t('card.save')}
+              srName={p.name}
+            />
             {saved && org && shown !== 'closed' ? (
               <Link href="/business-help/saved" locale={locale} className="btn btn-secondary">
                 {t('detail.reminder')}
@@ -241,10 +238,10 @@ export default async function ProgrammePage({
       ) : (
         <section aria-labelledby="gov-check-h" className="card" id="gov-match">
           <h2 id="gov-check-h">{t('card.check')}</h2>
-          <p>{t('match.signInNote')}</p>
+          <p>{t('opps.trackNeedsBusiness')}</p>
           <p className="muted">{t('match.disclaimer')}</p>
-          <Link href={loginNext} locale={locale} className="btn btn-secondary">
-            {t('match.signInButton')}
+          <Link href="/orgs" locale={locale} className="btn btn-secondary">
+            {t('find.noOrg')}
           </Link>
         </section>
       )}

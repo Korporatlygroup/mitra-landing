@@ -168,6 +168,8 @@ export const decideGovProposal = (db: Db, proposal: string, decision: 'approve' 
   rpc<string | null>(db, 'gov_decide_proposal', { p_proposal: proposal, p_decision: decision, p_reason: reason, p_expected_status: expectedStatus });
 export const setGovProgrammeState = (db: Db, programme: string, state: 'published' | 'paused' | 'archived', reason: string) =>
   rpc<null>(db, 'gov_set_programme_state', { p_programme: programme, p_state: state, p_reason: reason });
+export const confirmGovProgramme = (db: Db, programme: string, reason: string) =>
+  rpc<null>(db, 'gov_confirm_programme', { p_programme: programme, p_reason: reason });
 export const setGovSetting = (db: Db, key: string, enabled: boolean, reason: string) => rpc<null>(db, 'gov_set_setting', { p_key: key, p_enabled: enabled, p_reason: reason });
 export const proposeGovManual = (db: Db, source: string, programme: string | null, candidate: Record<string, unknown>, reason: string) =>
   rpc<string>(db, 'gov_propose_manual', { p_source: source, p_programme: programme, p_candidate: candidate, p_reason: reason });

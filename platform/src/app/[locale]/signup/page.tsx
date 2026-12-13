@@ -4,6 +4,7 @@ import { CheckField, Field, SelectField } from '@/components/Field';
 import { Link } from '@/i18n/navigation';
 import { signUpAction } from './actions';
 import { pageTitle } from '@/lib/metadata';
+import { safeRedirectPath } from '@/lib/safe-redirect';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'signup.title');
@@ -13,6 +14,8 @@ export default async function SignUpPage({ params, searchParams }: { params: Pro
   const { locale } = await params;
   const sp = await searchParams;
   const intent = sp.intent === 'sell' ? 'sell' : '';
+  // The page the visitor was trying to open, to come back to after confirming their email.
+  const next = safeRedirectPath(typeof sp.next === 'string' ? sp.next : null, '');
   const t = await getTranslations({ locale, namespace: 'signup' });
   const req = (await getTranslations({ locale, namespace: 'common' }))('required');
 
@@ -21,6 +24,7 @@ export default async function SignUpPage({ params, searchParams }: { params: Pro
       <h1>{t('title')}</h1>
       <ActionForm action={signUpAction} submitLabel={t('submit')}>
         {intent ? <input type="hidden" name="intent" value={intent} /> : null}
+        {next ? <input type="hidden" name="next" value={next} /> : null}
         <Field id="displayName" name="displayName" label={t('displayName')} required requiredLabel={req} autoComplete="name" maxLength={120} />
         <Field id="email" name="email" type="email" label={t('email')} required requiredLabel={req} autoComplete="email" inputMode="email" maxLength={254} />
         <Field
@@ -64,7 +68,7 @@ export default async function SignUpPage({ params, searchParams }: { params: Pro
       </ActionForm>
       <p>
         {t('haveAccount')}{' '}
-        <Link href="/login" locale={locale}>
+        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : '/login'} locale={locale}>
           {(await getTranslations({ locale, namespace: 'nav' }))('signIn')}
         </Link>
       </p>

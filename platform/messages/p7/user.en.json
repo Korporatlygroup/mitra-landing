@@ -63,7 +63,8 @@
         "export": "Export opportunities"
       },
       "deadlines": "Upcoming application deadlines",
-      "deadlinesNone": "No published closing dates at the moment."
+      "deadlinesNone": "No published closing dates at the moment.",
+      "notRechecked": "Programmes not re-checked by INOK recently: {n}. We cannot compare these with your answers yet, so check with the provider."
     },
     "dstatus": {
       "open": "Open",
@@ -109,17 +110,18 @@
       "trainingEmpty": "No training or business support programme is confirmed yet."
     },
     "match": {
-      "potential_match": "Potentially meets all listed conditions",
-      "more_information_needed": "Cannot assess with available information",
-      "known_requirement_not_met": "May not meet certain conditions",
-      "unconfirmed_programme": "Cannot assess: programme not confirmed",
+      "potential_match": "Potentially eligible",
+      "more_information_needed": "Additional information required",
+      "known_requirement_not_met": "Not eligible based on your answers",
+      "unconfirmed_programme": "Cannot assess: not re-checked recently",
       "for_organisations": "For organisations, not for individual shop owners",
       "explain": {
-        "potential_match": "Your answers fit the conditions we could check. The agency makes the final decision.",
+        "potential_match": "Your answers fit the conditions we could check. This is not an approval: the agency decides eligibility.",
         "more_information_needed": "We need a little more information to compare your business with this programme.",
-        "known_requirement_not_met": "Based on your answers, at least one published condition does not seem to be met.",
-        "unconfirmed_programme": "The current status or rules of this programme could not be confirmed. Check with the agency.",
-        "for_organisations": "This programme is meant for associations, NGOs or training providers, so we do not compare it with an individual business."
+        "known_requirement_not_met": "Based on your answers, at least one published condition does not seem to be met. If an answer is out of date, update it.",
+        "unconfirmed_programme": "INOK has not re-checked this programme on the official page recently enough to compare it. Check with the agency.",
+        "for_organisations": "This programme is meant for associations, NGOs or training providers, so we do not compare it with an individual business.",
+        "unavailable": "The provider says applications are closed, or the published closing date has passed. Ask the provider whether there will be another round."
       },
       "rule": {
         "met": "Met",
@@ -140,7 +142,8 @@
       "source": "Official source",
       "counts": "{met} met, {notMet} not met, {unknown} need information, {agency} need manual verification.",
       "disclaimer": "Indicative assessment only. The official agency determines eligibility and approval.",
-      "signInButton": "Sign in to check"
+      "signInButton": "Sign in to check",
+      "unavailable": "Unavailable or closed"
     },
     "detail": {
       "notConfirmed": "Not confirmed",
@@ -205,6 +208,17 @@
     },
     "card": {
       "contactProvider": "Amount: contact the provider"
+    },
+    "gate": {
+      "intro": "Grants, financing and training for businesses, reviewed by INOK.",
+      "title": "Create a free account to see the programmes",
+      "body": "Programme details and matching are for registered members.",
+      "articleBody": "Sign in or create a free account to see the programme details linked to this article.",
+      "what1": "Programmes with the official source and the date INOK last checked it",
+      "what2": "Optional questions about your business, compared with each published condition",
+      "what3": "Saved programmes and deadline reminders. The agency always decides eligibility.",
+      "register": "Create a free account",
+      "signIn": "Sign in"
     }
   },
   "errors": {

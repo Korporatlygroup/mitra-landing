@@ -9,12 +9,13 @@ import { failure, success, type FormState } from '@/lib/form-state';
 import { localeSchema } from '@/lib/schemas';
 import { FUNDING_PURPOSES, MARKETS, OPPORTUNITY_TYPES } from '@/lib/gov-relevance';
 import { actionUser } from '@/server/action-user';
-import { decideGovProposal, decideGovSourceChange, proposeGovSourceChange, registerGovSource, requestGovRecheck, reviewGovPageChange, setGovProgrammeState, setGovSetting } from '@/server/services/gov';
+import { confirmGovProgramme, decideGovProposal, decideGovSourceChange, proposeGovSourceChange, registerGovSource, requestGovRecheck, reviewGovPageChange, setGovProgrammeState, setGovSetting } from '@/server/services/gov';
 
 const reason = z.string().trim().min(5).max(1000);
 
 const decisionSchema = z.object({ proposalId: z.uuid(), decision: z.enum(['approve', 'reject', 'needs_info']), expectedStatus: z.enum(['pending', 'needs_info']).default('pending'), reason });
 const stateSchema = z.object({ programmeId: z.uuid(), state: z.enum(['published', 'paused', 'archived']), reason });
+const confirmSchema = z.object({ programmeId: z.uuid(), opened: z.literal('on'), reason });
 const settingSchema = z.object({ key: z.enum(['monitoring_enabled', 'publishing_enabled', 'notifications_enabled']), enabled: z.enum(['true', 'false']), reason });
 
 /** Every action validates, re-reads the signed-in user from the Auth server and calls one database function. The database decides who may. */
@@ -40,6 +41,19 @@ export async function setProgrammeStateAction(_prev: FormState, formData: FormDa
   if (!r.ok) return failure(r.errorKey, nonSecretValues(raw));
   revalidatePath('/', 'layout');
   return success('gov.admin.decided');
+}
+
+/** "I opened the official page and nothing changed": refreshes the checked date. It cannot change any programme detail. */
+export async function confirmProgrammeAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const raw = formToObject(formData);
+  const p = confirmSchema.safeParse(raw);
+  if (!p.success) return failure(p.error.issues.some((i) => i.path[0] === 'reason') ? 'reason' : 'page_not_opened', nonSecretValues(raw));
+  const { supabase, user } = await actionUser();
+  if (!user) return failure('unauthenticated');
+  const r = await confirmGovProgramme(supabase, p.data.programmeId, p.data.reason);
+  if (!r.ok) return failure(r.errorKey, nonSecretValues(raw));
+  revalidatePath('/', 'layout');
+  return success('gov.admin.confirmed');
 }
 
 export async function setSettingAction(_prev: FormState, formData: FormData): Promise<FormState> {

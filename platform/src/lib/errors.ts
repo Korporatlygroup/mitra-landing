@@ -83,6 +83,8 @@ export const KNOWN_MESSAGE_KEYS = [
   'decision',
   'reason',
   'publishing_disabled',
+  'pending_change',
+  'page_not_opened',
   'already_decided',
   'url_host_not_allowed',
   'stale_proposal',

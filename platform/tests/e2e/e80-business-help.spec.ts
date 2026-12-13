@@ -63,7 +63,27 @@ test.afterAll(async () => {
 
 const card = (page: import('@playwright/test').Page, s: string) => page.locator(`[data-programme="${s}"]`);
 
-test('E80 anonymous: browse, see published facts and evidence dates, no account needed; nothing claims approval', async ({ page }) => {
+test('E80 signed out: an introduction and the way to register; programme pages ask for sign-in and return there', async ({ page }) => {
+  await page.goto('/en/business-help');
+  await expect(page.getByRole('heading', { level: 1, name: t('en', 'opps.title') })).toBeVisible();
+  await expect(page.getByTestId('gov-gate')).toContainText(t('en', 'gate.title'));
+  await expect(page.locator('[data-programme]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(`SPUMI ${tag}`);
+  await axeClean(page, 'en signed out');
+  await page.goto('/en/business-help/find?need=financing');
+  await expect(page).toHaveURL(/\/login\?next=.*business-help%2Ffind%3Fneed%3Dfinancing/);
+  await page.goto(`/en/business-help/${slug}`);
+  await expect(page).toHaveURL(new RegExp(`/login\\?next=.*${slug}`));
+  // Signing in from that page brings the person back to the programme they asked for.
+  const visitor = await createUser('g80-return');
+  await page.locator('#email').fill(visitor.email);
+  await page.locator('#password').fill(visitor.password);
+  await page.locator('main form button[type=submit]').click();
+  await expect(page).toHaveURL(new RegExp(`/en/business-help/${slug}$`));
+});
+
+test('E80 member: browse, see published facts and evidence dates; nothing claims approval', async ({ page }) => {
+  await loginUi(page, await createUser('g80-member'), 'en');
   await page.goto('/en/business-help');
   await expect(page.getByRole('heading', { level: 1, name: t('en', 'opps.title') })).toBeVisible();
   for (const k of ['tabAll', 'tabRec', 'tabSaved']) await expect(page.getByRole('link', { name: new RegExp(`^${t('en', `opps.${k}`)}\\s*\\d*$`) })).toBeVisible();
@@ -99,6 +119,7 @@ test('E80 anonymous: browse, see published facts and evidence dates, no account 
 
 for (const L of ['ta', 'ms'] as const) {
   test(`E80 ${L}: home, find and detail read in the language and pass axe`, async ({ page }) => {
+    await loginUi(page, await createUser(`g80-${L}`), 'en');
     await page.goto(`/${L}/business-help`);
     await expect(page.locator('html')).toHaveAttribute('lang', L);
     await expect(page.getByRole('heading', { level: 1, name: t(L, 'opps.title') })).toBeVisible();

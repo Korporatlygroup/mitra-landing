@@ -138,8 +138,8 @@ select is_empty(
 select is(
   (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'EXECUTE')),
-  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'gov_get_programme', 'gov_list_programmes', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
-  'S7.3 anon can execute only the three public directory reads, the four public catalogue reads the Phase 7 public programme list and the redesign public reads (news feed, live business products), nothing else in public or private');
+  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
+  'S7.3 anon can execute only the three public directory reads, the four public catalogue reads and the redesign public reads (news feed, live business products), nothing else in public or private');
 
 select is_empty(
   $$ select n.nspname || '.' || c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -260,9 +260,9 @@ select is(
         'admin_list_privacy_requests(p_status text)', 'admin_update_privacy_request(p_id uuid, p_status text, p_note text)',
         'list_duplicate_flags(p_status text)', 'resolve_duplicate_flag(p_flag uuid, p_decision text, p_note text)', 'find_published_duplicates(p_ssm text, p_name text)',
         'request_org_membership(p_slug text, p_message text)', 'list_join_requests(p_org uuid)', 'resolve_join_request(p_request uuid, p_decision text)', 'set_email_notifications(p_on boolean)', 'admin_mfa_required()',
-        'gov_save_programme_me(p_programme uuid)', 'gov_unsave_programme_me(p_programme uuid)', 'gov_list_saved_me()',
+        'gov_save_programme_me(p_programme uuid)', 'gov_confirm_programme(p_programme uuid, p_reason text)', 'gov_unsave_programme_me(p_programme uuid)', 'gov_list_saved_me()',
         'order_action(p_order uuid, p_action text, p_note text)', 'set_order_details(p_order uuid, p_service_date date, p_deposit_note text)', 'admin_order_issues(p_limit integer)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 215 allow-listed public RPCs (3 for opportunity conditions, 62 up to Phase 4, 55 added by Phase 5, 24 added by Phase 6, 19 added by Phase 7, 19 added by the redesign, 5 added by the privacy controls, 1 added by transactional email, 1 administrator MFA policy read, 3 account-level saved programmes, 6 added by business links, duplicate flags and join requests, 3 for agreements)');
+  'S7.6 authenticated can execute exactly the 216 allow-listed public RPCs (1 programme re-confirmation, 3 for opportunity conditions, 62 up to Phase 4, 55 added by Phase 5, 24 added by Phase 6, 19 added by Phase 7, 19 added by the redesign, 5 added by the privacy controls, 1 added by transactional email, 1 administrator MFA policy read, 3 account-level saved programmes, 6 added by business links, duplicate flags and join requests, 3 for agreements)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)

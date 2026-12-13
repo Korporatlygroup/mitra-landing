@@ -955,7 +955,9 @@
     "invalid_halal": "Choose one of the halal options.",
     "invalid_halal_issuer": "Enter the issuing organisation in 2 to 120 characters.",
     "invalid_halal_ref": "Enter the certificate reference in up to 60 characters.",
-    "invalid_halal_expiry": "Enter an expiry date that has not passed."
+    "invalid_halal_expiry": "Enter an expiry date that has not passed.",
+    "pending_change": "A change for this programme is waiting for review. Decide that first.",
+    "page_not_opened": "Open the official page and tick the box before confirming."
   },
   "consent": {
     "title": "Review and accept terms and privacy",

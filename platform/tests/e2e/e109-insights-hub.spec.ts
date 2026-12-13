@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { serviceClient, sql, uniq } from './support/db';
+import { createUser, serviceClient, sql, uniq } from './support/db';
 import { msg } from './support/i18n';
 import { actorGoto, call, createAdmin } from './support/p5-admin';
 import { PNG_1X1, axeClean } from './support/p5-buyer';
 import { shot } from './support/qa-evidence';
-import { expectNoHorizontalScroll } from './support/ui';
+import { expectNoHorizontalScroll, loginUi } from './support/ui';
 
 const t = (k: string) => msg('en', k);
 
@@ -105,6 +105,11 @@ test('a correction to a programme record shows on the article that links it', as
     const programme = (await sql<{ id: string }>(`select id from public.gov_programmes where source_id = $1`, [source]))[0]!.id;
     const post = (await sql<{ id: string; slug: string }>(`insert into public.news_posts (title, summary, body, category, status, publish_at) values ($1, 'Synthetic article linked to a programme.', 'Synthetic test body.', 'grants', 'published', now()) returning id, slug`, [`Linked ${tag}`]))[0]!;
     await sql(`insert into public.news_programmes (post_id, programme_id) values ($1, $2)`, [post.id, programme]);
+    // Signed out: the article, and the way in; no programme detail.
+    await page.goto(`/en/news/${post.slug}`);
+    await expect(page.getByTestId('gov-gate')).toBeVisible();
+    await expect(page.getByRole('heading', { name: `Linked Grant ${tag}` })).toHaveCount(0);
+    await loginUi(page, await createUser('g109-reader'), 'en');
     await page.goto(`/en/news/${post.slug}`);
     await expect(page.getByRole('heading', { name: `Linked Grant ${tag}` })).toBeVisible();
     await publish(`Linked Grant corrected ${tag}`);

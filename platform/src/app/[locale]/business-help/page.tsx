@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import ProgrammeCard from '@/components/gov/ProgrammeCard';
+import SignInGate from '@/components/gov/SignInGate';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import TabsNav from '@/components/shared/TabsNav';
@@ -40,7 +41,8 @@ type Need = keyof typeof NEEDS;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Programmes & Opportunities. Everything shown is a published programme. The page opens on the programmes themselves (search, type
+ * Programmes & Opportunities. A signed-out visitor gets an introduction and the way to register; no programme data is read.
+ * Signed in, everything shown is a published programme. The page opens on the programmes themselves (search, type
  * and tabs); matching is a separate, optional step, and a recommendation appears only for a business that answered the questions
  * (the matcher explains each one). Saving is a personal bookmark.
  */
@@ -69,7 +71,20 @@ export default async function BusinessHelpHome({
   const fmt = await getFormatter({ locale });
   const { supabase, user } = await getOptionalUser();
 
-  const memberships = supabase && user ? await listMyMemberships(supabase, user.id) : [];
+  if (!user) {
+    const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === 'string' ? [[k, v]] : []))).toString();
+    return (
+      <>
+        <PageHeader title={t('opps.title')} sub={t('gate.intro')} />
+        <SignInGate locale={locale} next={`/${locale}/business-help${query ? `?${query}` : ''}`} />
+        <p>
+          <Link href="/news">{t('opps.newsAll')}</Link>
+        </p>
+      </>
+    );
+  }
+
+  const memberships = supabase ? await listMyMemberships(supabase, user.id) : [];
   const orgs = eligibleAssistOrgs(memberships);
   const wanted = typeof sp.org === 'string' && UUID.test(sp.org) ? sp.org : null;
   const org = (wanted ? orgs.find((m) => m.org.id === wanted) : null) ?? orgs[0] ?? null;
@@ -77,7 +92,7 @@ export default async function BusinessHelpHome({
   const [listRes, profileRes, savedRes] = await Promise.all([
     supabase ? listGovProgrammes(supabase, { limit: 100 }) : null,
     supabase && org ? getMatchProfile(supabase, org.org.id) : null,
-    supabase && user ? listMyGovSaved(supabase) : null,
+    supabase ? listMyGovSaved(supabase) : null,
   ]);
   const all: GovProgrammeRow[] = listRes?.ok ? listRes.data : [];
   const profile = profileRes?.ok ? profileRes.data : null;
@@ -99,6 +114,8 @@ export default async function BusinessHelpHome({
     .filter(({ p }) => daysUntil(p.closes_on) !== null && ['open', 'closing_soon', 'upcoming'].includes(stateOf(p)))
     .sort((a, b) => (daysUntil(a.p.closes_on) ?? 0) - (daysUntil(b.p.closes_on) ?? 0))
     .slice(0, 5);
+  // Why the list of matches can be empty: programmes whose check has lapsed cannot be compared with anyone's answers.
+  const notRechecked = entries.filter((e) => e.match?.label === 'unconfirmed_programme').length;
   const saved = entries.filter(({ p }) => savedIds.has(p.id));
   const byTab = { all: entries, recommended, saved };
   const needle = q.toLowerCase();
@@ -146,7 +163,7 @@ export default async function BusinessHelpHome({
     return `/business-help${s ? `?${s}` : ''}`;
   };
   const filterCount = Object.values(f).filter(Boolean).length;
-  const matchHref = org ? `/business-help/find?org=${org.org.id}` : user ? '/orgs' : '/business-help/find';
+  const matchHref = org ? `/business-help/find?org=${org.org.id}` : '/orgs';
 
   return (
     <>
@@ -272,19 +289,12 @@ export default async function BusinessHelpHome({
         <div style={{ minWidth: 0 }}>
           {tab === 'recommended' && !answered ? (
             <p className="banner" role="note">
-              {user && org ? (
-                <>
-                  {t('opps.needProfile')} <Link href={`/business-help/find?org=${org.org.id}`}>{t('opps.answer')}</Link>
-                </>
-              ) : user ? (
-                <>
-                  {t('opps.trackNeedsBusiness')} <Link href="/orgs">{t('opps.answer')}</Link>
-                </>
-              ) : (
-                <>
-                  {t('opps.signInSave')} <Link href="/login?next=/business-help%3Ftab%3Drecommended">{t('opps.answer')}</Link>
-                </>
-              )}
+              {t(org ? 'opps.needProfile' : 'opps.trackNeedsBusiness')} <Link href={org ? `/business-help/find?org=${org.org.id}` : '/orgs'}>{t('opps.answer')}</Link>
+            </p>
+          ) : null}
+          {tab === 'recommended' && notRechecked > 0 ? (
+            <p className="banner" role="note" data-testid="not-rechecked">
+              {t('opps.notRechecked', { n: notRechecked })}
             </p>
           ) : null}
           {shown.length === 0 && !(tab === 'recommended' && answered) ? (
@@ -311,7 +321,7 @@ export default async function BusinessHelpHome({
                     ) : (
                       <ul className="xgrid xgrid-3" style={{ listStyle: 'none', padding: 0, margin: '0 0 24px' }}>
                         {g.items.map(({ p, match, rel }) => (
-                          <ProgrammeCard key={p.id} p={p} locale={locale} match={match} reasons={tab === 'recommended' ? rel?.reasons : undefined} orgId={org?.org.id ?? null} signedIn={Boolean(user)} saved={savedIds.has(p.id)} />
+                          <ProgrammeCard key={p.id} p={p} locale={locale} match={match} reasons={tab === 'recommended' ? rel?.reasons : undefined} orgId={org?.org.id ?? null} signedIn saved={savedIds.has(p.id)} />
                         ))}
                       </ul>
                     )}
@@ -320,7 +330,6 @@ export default async function BusinessHelpHome({
               )}
             </>
           )}
-          {!user ? <p className="muted">{t('opps.signInSave')}</p> : null}
         </div>
 
         <aside className="ga-aside" aria-label={t('opps.deadlines')}>

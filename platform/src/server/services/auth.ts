@@ -16,6 +16,8 @@ interface SignUpArgs {
   marketing?: boolean;
   /** Routing hint only ("sell" = go to business onboarding after verification). Never an authorisation. */
   intent?: 'sell';
+  /** Routing hint only: the same-origin page to open after email verification. Checked again before use. */
+  returnTo?: string;
 }
 
 /**
@@ -32,6 +34,7 @@ export async function signUp(supabase: Db, a: SignUpArgs): Promise<Result<null>>
         display_name: a.displayName,
         language: a.language,
         ...(a.intent ? { intent: a.intent } : {}),
+        ...(a.returnTo ? { return_to: a.returnTo } : {}),
         consents: { terms: a.consentVersion, privacy: a.consentVersion, ...(a.marketing ? { marketing: a.consentVersion } : {}) },
       },
     },
