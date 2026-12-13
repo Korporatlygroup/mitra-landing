@@ -958,7 +958,9 @@
     "invalid_halal_ref": "Enter the certificate reference in up to 60 characters.",
     "invalid_halal_expiry": "Enter an expiry date that has not passed.",
     "category_other_required": "You chose \"Other\". Please specify what it is (at least 2 characters).",
-    "invalid_category_other": "Describe \"Other\" in 2 to 80 characters on one line."
+    "invalid_category_other": "Describe \"Other\" in 2 to 80 characters on one line.",
+    "pending_change": "A change for this programme is waiting for review. Decide that first.",
+    "page_not_opened": "Open the official page and tick the box before confirming."
   },
   "consent": {
     "title": "Review and accept terms and privacy",

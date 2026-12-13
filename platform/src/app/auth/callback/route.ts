@@ -35,11 +35,15 @@ export async function GET(request: NextRequest) {
   // Recovery links always land on the reset page (the `next` parameter is ignored for them).
   if (parsed.data.type === 'recovery') return NextResponse.redirect(new URL('/reset-password', base));
 
+  // Someone who registered to open a particular page goes back to it. The stored value is a routing hint the user can edit,
+  // so it goes through the same same-origin check as `next`.
   // Seller intent from "List your business": after the first email confirmation, a person with no business goes straight to business
   // onboarding. The intent is a routing hint stored at sign-up; it grants nothing, and a person who already has a business is not redirected.
   if (next === '/' && (parsed.data.type === 'email' || parsed.data.type === 'signup')) {
     const { data } = await supabase.auth.getUser();
-    const meta = data.user?.user_metadata as { intent?: unknown; language?: unknown } | undefined;
+    const meta = data.user?.user_metadata as { intent?: unknown; language?: unknown; return_to?: unknown } | undefined;
+    const returnTo = safeRedirectPath(typeof meta?.return_to === 'string' ? meta.return_to : null, '');
+    if (returnTo) return NextResponse.redirect(new URL(returnTo, base));
     if (data.user && meta?.intent === 'sell') {
       const { data: orgs } = await supabase.from('memberships').select('org_id, organisations!inner(type)').eq('user_id', data.user.id).eq('status', 'active');
       const hasBusiness = (orgs ?? []).some((m) => (m as unknown as { organisations: { type: string } }).organisations?.type === 'business');

@@ -9,7 +9,7 @@ import { eligibleAssistOrgs, GOV_NEEDS, NEED_TO_FUNDING, parseNeed } from '@/lib
 import { pageTitle } from '@/lib/metadata';
 import { getMatchProfile, listGovProgrammes, listMyGovSaved } from '@/server/services/gov';
 import { listMyMemberships } from '@/server/services/orgs';
-import { getOptionalUser } from '@/server/session';
+import { requireSession } from '@/server/session';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * Guided finder. Step 1 need, step 2 a little about the business (signed-in business members only; stored privately),
- * step 3 the programmes, compared against what each agency published. Anonymous visitors can browse without answering anything.
+ * Guided finder, for signed-in people. Step 1 need, step 2 a little about the business (business members only; stored
+ * privately), step 3 the programmes, compared against what each agency published. Answering is optional.
  */
 export default async function FindPage({
   params,
@@ -37,20 +37,21 @@ export default async function FindPage({
   const category = (CATEGORIES as readonly string[]).includes(one('category') ?? '') ? (one('category') as string) : null;
   const q = (one('q') ?? '').trim().slice(0, 80);
   const t = await getTranslations({ locale, namespace: 'gov' });
-  const { supabase, user } = await getOptionalUser();
+  const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === 'string' ? [[k, v]] : []))).toString();
+  const { supabase, user } = await requireSession({ locale, path: `/business-help/find${query ? `?${query}` : ''}`, requireMfaIfNeeded: false });
 
-  const memberships = supabase && user ? await listMyMemberships(supabase, user.id) : [];
+  const memberships = await listMyMemberships(supabase, user.id);
   const orgs = eligibleAssistOrgs(memberships);
   const wanted = one('org');
   const org = (wanted && uuid.test(wanted) ? orgs.find((m) => m.org.id === wanted) : null) ?? orgs[0] ?? null;
 
-  const profileRes = supabase && org ? await getMatchProfile(supabase, org.org.id) : null;
+  const profileRes = org ? await getMatchProfile(supabase, org.org.id) : null;
   const profile = profileRes?.ok ? profileRes.data : null;
-  const savedRes = supabase && user ? await listMyGovSaved(supabase) : null;
-  const savedIds = new Set(savedRes?.ok ? savedRes.data.map((s) => s.programme_id) : []);
+  const savedRes = await listMyGovSaved(supabase);
+  const savedIds = new Set(savedRes.ok ? savedRes.data.map((s) => s.programme_id) : []);
 
-  const listRes = supabase ? await listGovProgrammes(supabase, { limit: 100, category, q }) : null;
-  const all = listRes?.ok ? listRes.data : [];
+  const listRes = await listGovProgrammes(supabase, { limit: 100, category, q });
+  const all = listRes.ok ? listRes.data : [];
   const types = need ? NEED_TO_FUNDING[need] : null;
   const rows = types ? all.filter((p) => p.funding_type && types.includes(p.funding_type)) : all;
   const prof: AssistanceProfile = profile ?? {};
@@ -99,16 +100,7 @@ export default async function FindPage({
             </nav>
           </section>
 
-          {!user ? (
-            <section className="acard">
-              <p style={{ margin: 0 }}>{t('match.signInNote')}</p>
-              <div>
-                <Link href={`/login?next=${encodeURIComponent(`/${locale}${href({})}`)}`} locale={locale} className="btn btn-primary btn-sm">
-                  {t('find.signIn')}
-                </Link>
-              </div>
-            </section>
-          ) : !org ? (
+          {!org ? (
             <section className="acard">
               <div>
                 <Link href="/orgs" locale={locale} className="btn btn-primary btn-sm">
@@ -173,7 +165,7 @@ export default async function FindPage({
           ) : (
             <ul className="xgrid xgrid-2" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {ranked.map(({ p, match }) => (
-                <ProgrammeCard key={p.id} p={p} locale={locale} match={user && org ? match : null} orgId={org?.org.id ?? null} signedIn={Boolean(user)} saved={savedIds.has(p.id)} />
+                <ProgrammeCard key={p.id} p={p} locale={locale} match={org ? match : null} orgId={org?.org.id ?? null} signedIn saved={savedIds.has(p.id)} />
               ))}
             </ul>
           )}

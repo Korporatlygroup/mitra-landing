@@ -958,7 +958,9 @@
     "invalid_halal_ref": "Masukkan rujukan sijil sehingga 60 aksara.",
     "invalid_halal_expiry": "Masukkan tarikh tamat yang belum berlalu.",
     "category_other_required": "Anda memilih \"Lain-lain\". Sila nyatakan apa ia (sekurang-kurangnya 2 aksara).",
-    "invalid_category_other": "Terangkan \"Lain-lain\" dalam 2 hingga 80 aksara pada satu baris."
+    "invalid_category_other": "Terangkan \"Lain-lain\" dalam 2 hingga 80 aksara pada satu baris.",
+    "pending_change": "Satu perubahan bagi program ini sedang menunggu semakan. Putuskan perkara itu dahulu.",
+    "page_not_opened": "Buka laman rasmi dan tandakan kotak sebelum mengesahkan."
   },
   "consent": {
     "title": "Semak dan terima terma serta privasi",

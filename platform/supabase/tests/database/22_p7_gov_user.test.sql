@@ -167,10 +167,10 @@ select throws_ok(format($$select public.gov_update_tracking(%L, %L, '{"note":"x"
 select tt.act('vwr', 'aal1');
 select is((select count(*)::int from public.gov_saved), 0, 'U25 viewer sees no saved items');
 
--- ===== Public detail hides reviewer notes =====
+-- ===== Member detail hides reviewer notes =====
 select tt.anon();
-select is((public.gov_get_programme((select slug from public.gov_list_programmes() limit 1)) -> 'data') ? 'review_notes', false, 'U26 public detail omits internal reviewer notes');
-select is((public.gov_get_programme((select slug from public.gov_list_programmes() limit 1)) ->> 'verification_status'), 'verified', 'U27 public detail states verification');
+select is((public.gov_get_programme((select slug from public.gov_list_programmes() limit 1)) -> 'data') ? 'review_notes', false, 'U26 member detail omits internal reviewer notes');
+select is((public.gov_get_programme((select slug from public.gov_list_programmes() limit 1)) ->> 'verification_status'), 'verified', 'U27 member detail states verification');
 select throws_ok($$select public.gov_get_programme('no-such-slug')$$, 'PT404', null, 'U28 unknown slug is not found');
 
 -- ===== Preferences =====
@@ -262,7 +262,8 @@ select is((select count(*)::int from public.gov_programme_events where kind = 'p
 select throws_ok($$update public.gov_programme_events set kind = 'programme_opened'$$, '42501', null, 'U62 event feed is append-only');
 select tt.anon();
 select throws_ok($$select * from public.gov_programme_events$$, '42501', null, 'U63 feed is not public');
-select is((select count(*)::int from public.gov_list_programmes()), 0, 'U64 archived programmes disappear from the public list');
+select tt.act('oth', 'aal1');
+select is((select count(*)::int from public.gov_list_programmes()), 0, 'U64 archived programmes disappear from the member list');
 
 select * from finish();
 rollback;

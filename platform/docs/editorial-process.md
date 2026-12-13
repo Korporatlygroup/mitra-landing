@@ -11,6 +11,10 @@ Every 14 days (and sooner for a known deadline), by an INOK editor, with an auth
 7. **Record** the sources, retrieval date and decision (the admin screens write the audit trail).
 8. **Archive** closed programmes and outdated news instead of deleting them.
 
+**Re-confirm unchanged programmes.** A programme entered by hand counts as checked only for the source's freshness window (72 hours by default); after that members see it as "Cannot assess". After opening the official page and finding nothing changed, a publisher confirms it in Admin, under Programmes, "Needs re-checking". A changed detail goes through a proposal as usual.
+
+Researched records waiting to be queued are in `supabase/imports/`. They are run by hand and create pending proposals and news drafts only.
+
 ## Cadence and what is automated
 
 | Task | How often | Who |

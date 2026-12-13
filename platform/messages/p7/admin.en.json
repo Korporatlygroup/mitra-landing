@@ -304,7 +304,17 @@
         "recheckQueued": "A check has been queued. The next monitoring run will fetch it.",
         "recheckNone": "No new check was queued (one was already requested in the last 10 minutes)."
       },
-      "closesOn": "Closes on"
+      "closesOn": "Closes on",
+      "confirmed": "Confirmed. The programme is shown as checked from now.",
+      "recheck": {
+        "title": "Needs re-checking",
+        "intro": "These published programmes are shown to members as \"cannot assess\" until someone opens the official page and confirms nothing changed. If anything changed, use Edit instead: a second administrator approves changes.",
+        "open": "Open official page",
+        "window": "A check lasts {hours} hours",
+        "opened": "I opened the official page now and the published details are unchanged.",
+        "confirm": "Confirm still correct",
+        "needPublisher": "Only an administrator with publishing rights can confirm."
+      }
     }
   }
 }

@@ -304,7 +304,17 @@
         "recheckQueued": "Semakan telah dimasukkan ke dalam baris gilir. Larian pemantauan seterusnya akan mengambilnya.",
         "recheckNone": "Tiada semakan baharu dimasukkan (satu telah diminta dalam 10 minit lepas)."
       },
-      "closesOn": "Ditutup pada"
+      "closesOn": "Ditutup pada",
+      "confirmed": "Disahkan. Program ini ditunjukkan sebagai telah disemak mulai sekarang.",
+      "recheck": {
+        "title": "Perlu disemak semula",
+        "intro": "Program yang diterbitkan ini ditunjukkan kepada ahli sebagai \"tidak dapat dinilai\" sehingga seseorang membuka laman rasmi dan mengesahkan tiada perubahan. Jika ada perubahan, gunakan Sunting: pentadbir kedua meluluskan perubahan.",
+        "open": "Buka laman rasmi",
+        "window": "Semakan sah selama {hours} jam",
+        "opened": "Saya sudah membuka laman rasmi sekarang dan butiran yang diterbitkan tidak berubah.",
+        "confirm": "Sahkan masih betul",
+        "needPublisher": "Hanya pentadbir dengan hak penerbitan boleh mengesahkan."
+      }
     }
   }
 }

@@ -5,6 +5,7 @@ import { CONSENT_VERSION } from '@/lib/consent';
 import { getSiteUrl } from '@/lib/env';
 import { nonSecretValues, parseForm } from '@/lib/form';
 import { failure, type FormState } from '@/lib/form-state';
+import { safeRedirectPath } from '@/lib/safe-redirect';
 import { signUpSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, emailThrottleKey } from '@/lib/throttle';
@@ -22,6 +23,8 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
   const allowed = await authAttempt(emailThrottleKey('signup', d.email), LIMITS.signup.max, LIMITS.signup.windowSeconds);
   if (!allowed) redirect(neutral);
 
+  const next = formData.get('next');
+  const returnTo = safeRedirectPath(typeof next === 'string' && next.length <= 300 ? next : null, '');
   const supabase = await createClient();
   const result = await signUp(supabase, {
     email: d.email,
@@ -32,6 +35,7 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
     consentVersion: CONSENT_VERSION,
     marketing: d.acceptMarketing,
     intent: d.intent,
+    returnTo: returnTo || undefined,
   });
   if (!result.ok) return failure(result.errorKey, nonSecretValues(parsed.raw));
   redirect(neutral);
