@@ -1,0 +1,111 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { useState, type FormEvent } from 'react';
+import { Switch } from '@/components/ui/Overlay';
+import Icon from '@/components/ui/Icon';
+import { useRouter } from '@/i18n/navigation';
+import type { CategoryGroup } from '@/lib/category-ui';
+import type { CountryOption } from '@/lib/countries';
+import { directoryQuery, MAX_FILTER_CATEGORIES, type DirectoryFilters } from '@/lib/directory-filters';
+import { MY_STATES } from '@/lib/my-states';
+import CategoryDialog from './CategoryDialog';
+import CountryPicker from './CountryPicker';
+
+/**
+ * Directory search and filters. Every choice goes into the URL (and back to page 1), so results can be shared and the Back button works.
+ * Before the page has hydrated it is a plain GET form.
+ */
+export default function DirectorySearch({ filters, groups, countries }: { filters: DirectoryFilters; groups: CategoryGroup[]; countries: CountryOption[] }) {
+  const t = useTranslations();
+  const router = useRouter();
+  const [q, setQ] = useState(filters.q ?? '');
+  const [open, setOpen] = useState(false);
+  const all = groups.flatMap((g) => g.items);
+  const isFood = (slugs: string[]) => slugs.some((s) => all.find((c) => c.slug === s)?.halal);
+  const food = isFood(filters.categories);
+  const go = (change: Partial<DirectoryFilters>) => {
+    const next = { ...filters, q: q.trim() || undefined, page: 1, ...change };
+    if (!isFood(next.categories)) next.halal = undefined;
+    router.push(`/directory${directoryQuery(next)}`);
+  };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    go({});
+  };
+  const n = filters.categories.length;
+
+  return (
+    <form method="get" className="dirx-search" role="search" aria-label={t('dir.searchLabel')} onSubmit={submit}>
+      <div className="dirx-q">
+        <Icon name="search" size={20} />
+        <label className="sr" htmlFor="q">
+          {t('dir.q')}
+        </label>
+        <input id="q" name="q" type="search" value={q} maxLength={80} placeholder={t('uiDir.searchPlaceholder')} onChange={(e) => setQ(e.target.value)} />
+        <button type="submit" className="btn btn-primary">
+          {t('dir.search')}
+        </button>
+      </div>
+      {filters.categories.map((c) => (
+        <input key={c} type="hidden" name="category" value={c} />
+      ))}
+      <div className="dirx-filters">
+        <CountryPicker id="dir-country" name="country" label={t('uiDir.country')} options={countries} value={filters.country} extra={{ code: 'all', name: t('uiDir.allCountries') }} onChange={(country) => go({ country, state: undefined })} />
+        {filters.country === 'MY' ? (
+          <div className="field">
+            <label htmlFor="state">{t('dir.state')}</label>
+            <select id="state" name="state" value={filters.state ?? ''} onChange={(e) => go({ state: e.target.value || undefined })}>
+              <option value="">{t('dir.anyState')}</option>
+              {MY_STATES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
+        <div className="field">
+          <span className="field-label" id="dir-cats-l">
+            {t('uiDir.categories')}
+          </span>
+          <button type="button" id="dir-cats" className="dirx-pick" aria-haspopup="dialog" aria-labelledby="dir-cats-l dir-cats" onClick={() => setOpen(true)}>
+            <span>{n === 0 ? t('uiDir.viewAll') : t('uiDir.selectedCount', { n })}</span>
+            <Icon name="grid" size={16} />
+          </button>
+        </div>
+        {food ? (
+          <div className="field">
+            <label htmlFor="halal">{t('uiDir.halal')}</label>
+            <select id="halal" name="halal" value={filters.halal ?? ''} aria-describedby="halal-note" onChange={(e) => go({ halal: (e.target.value || undefined) as DirectoryFilters['halal'] })}>
+              <option value="">{t('uiDir.halalAll')}</option>
+              <option value="suitable">{t('uiDir.halalSuitable')}</option>
+              <option value="certified">{t('uiDir.halalCertified')}</option>
+            </select>
+          </div>
+        ) : null}
+        <div className="dirx-switch">
+          <Switch checked={filters.reviewed} onChange={(reviewed) => go({ reviewed })} label={t('dir2.reviewedOnly')} />
+          <span aria-hidden="true">{t('dir2.reviewedOnly')}</span>
+        </div>
+        {filters.reviewed ? <input type="hidden" name="reviewed" value="1" /> : null}
+      </div>
+      {food ? (
+        <p className="hint" id="halal-note">
+          {t('uiDir.halalFilterNote')}
+        </p>
+      ) : null}
+      <CategoryDialog
+        open={open}
+        groups={groups}
+        selected={filters.categories}
+        max={MAX_FILTER_CATEGORIES}
+        onClose={() => setOpen(false)}
+        onApply={(categories) => {
+          setOpen(false);
+          go({ categories });
+        }}
+      />
+    </form>
+  );
+}

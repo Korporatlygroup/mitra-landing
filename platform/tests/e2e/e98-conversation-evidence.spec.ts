@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createBusinessOwner } from './support/biz';
 import { createOrgAs, createUser, sql } from './support/db';
 import { msg } from './support/i18n';
-import { dl, fillBookingTerms, openPanelSection, openQuoteEditor } from './support/deals-ui';
+import { acceptQuotation, dl, fillBookingTerms, openPanelSection, openQuoteEditor } from './support/deals-ui';
 import { freshContext, loginUi } from './support/ui';
 
 // Evidence for the acceptance report: a real buyer and a real seller, in two separate browser sessions, hold a conversation and a quotation
@@ -114,7 +114,7 @@ test('Buyer and seller hold a real conversation and a quotation', async ({ page,
   await bp.reload();
   await expect(bp.getByText('MYR 240.00').first()).toBeVisible();
   await shot(bp, 'buyer', '10-buyer-views-quotation');
-  await bp.getByRole('button', { name: dl('accept') }).click();
+  await acceptQuotation(bp);
   await expect(bp.locator('main')).toContainText(dl('ev_order_created'));
   await shot(bp, 'buyer', '11-buyer-accepts-quotation');
   await bp.goto('/en/enquiries');

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { createBusinessOwner } from './support/biz';
 import { createOrgAs, createUser, signedClient, sql } from './support/db';
-import { daysAhead, dl, fillBookingTerms, openQuoteEditor, requestChanges } from './support/deals-ui';
+import { acceptQuotation, backToConversation, daysAhead, dl, fillBookingTerms, openQuotation, openQuoteEditor, requestChanges } from './support/deals-ui';
 import { msg } from './support/i18n';
 import { shot } from './support/qa-evidence';
 import { freshContext, loginUi } from './support/ui';
@@ -52,18 +52,20 @@ test('E104 terms are written into the quotation, shown to the buyer before accep
     `select v.id, v.booking_date::text, v.completion_by::text, v.deposit_terms, v.cancellation_option, v.cancellation_text from public.quotation_versions v join public.quotations q on q.id=v.quotation_id where q.enquiry_id=$1`, [enquiryId]))[0]!;
   expect(v1).toMatchObject({ booking_date: daysAhead(30), completion_by: daysAhead(31), deposit_terms: '30% of the total two weeks before the date', cancellation_option: 'custom', cancellation_text: 'Free to cancel until 10 days before; after that 50% is payable.' });
 
-  // buyer sees the terms ON the card before accepting
+  // buyer sees the terms on the full quotation before accepting
   const bctx = await freshContext(browser, page);
   const bp = await bctx.newPage();
   await loginUi(bp, buyer, 'en');
   await bp.goto(url);
-  const card = bp.locator('.qcard[data-quote-status=sent]');
+  await openQuotation(bp);
+  const card = bp.locator('.qdoc[data-quote-status=sent]');
   await expect(card.getByTestId('booking-terms')).toContainText(dl('bookingDate'));
   await expect(card.getByTestId('booking-terms')).toContainText('30% of the total two weeks before the date');
   await expect(card.getByTestId('booking-terms')).toContainText('Free to cancel until 10 days before');
   await shot(bp, { role: 'buyer', journey: 'wp4', step: '03-card-terms', title: 'Buyer reads the terms on the quotation card', expected: 'Date, deposit expectation and cancellation conditions above Accept', observed: 'Terms shown on the card', widths: [360, 1280] });
 
   // the buyer asks for a change; the seller sends version 2 with a new date and the standard 7-day option
+  await backToConversation(bp);
   await requestChanges(bp, 'Can we move it one week later?');
   await expect(bp.locator('main')).toContainText(dl('ev_quote_revision_requested')); // wait until the request is recorded before the seller reloads
   await page.reload();
@@ -75,9 +77,11 @@ test('E104 terms are written into the quotation, shown to the buyer before accep
   await expect(page.locator('main .qcard')).toHaveCount(2);
   await bp.reload();
   await expect(bp.locator('.qcard[data-quote-status=outdated]')).toHaveCount(1);
-  const cur = bp.locator('.qcard[data-quote-status=sent]');
+  await openQuotation(bp);
+  const cur = bp.locator('.qdoc[data-quote-status=sent]');
   await expect(cur.getByTestId('booking-terms')).toContainText(dl('canc_free_7d'));
-  await cur.getByRole('button', { name: dl('accept') }).click();
+  await backToConversation(bp);
+  await acceptQuotation(bp);
   await expect(bp.locator('main')).toContainText(dl('ev_order_created'));
 
   // the agreement carries version 2's terms; version 1 is unchanged history
@@ -157,7 +161,7 @@ test('E104 Malay and Tamil show the terms without sideways scroll', async ({ pag
   expect((await sc.client.rpc('send_quote_version', { p_quotation: String(saved.data), p_expected_version: 0 })).error).toBeNull();
   await loginUi(page, seller.owner, 'en');
   for (const L of ['ms', 'ta'] as const) {
-    await page.goto(`/${L}/enquiries/${enquiryId}`);
+    await page.goto(`/${L}/enquiries/quotation/${String(saved.data)}`);
     const terms = page.getByTestId('booking-terms').first();
     await expect(terms).toContainText(dl('bookingDate', L));
     await expect(terms).toContainText(dl('canc_deposit_kept', L));

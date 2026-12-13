@@ -26,7 +26,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
   }
   const products = await listOrgProducts(ctx.session.supabase, id);
   return (
-    <div className="wide">
+    <div className="wide biz-products">
       <Suspense fallback={null}>
         <ProductsView orgId={id} products={products} importHref={null} canEdit={ctx.canEdit} />
       </Suspense>

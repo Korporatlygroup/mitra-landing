@@ -130,7 +130,7 @@ export const getGovProfile = (db: Db, org: string) => rpc<GovProfile>(db, 'gov_g
 export async function getMatchProfile(db: Db, org: string): Promise<Result<GovProfile>> {
   const [res, biz] = await Promise.all([
     getGovProfile(db, org),
-    db.from('business_profiles').select('state, registration_status, business_categories(slug)').eq('org_id', org).maybeSingle(),
+    db.from('business_profiles').select('state, registration_status, business_categories!business_profiles_category_id_fkey(slug)').eq('org_id', org).maybeSingle(),
   ]);
   if (!res.ok || !biz.data) return res;
   const category = (biz.data.business_categories as unknown as { slug: string } | null)?.slug;

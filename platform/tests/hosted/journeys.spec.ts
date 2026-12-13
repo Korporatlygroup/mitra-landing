@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { fillBookingTerms } from '../e2e/support/deals-ui';
+import { acceptQuotation, dl, fillBookingTerms, openQuoteEditor, requestChanges } from '../e2e/support/deals-ui';
 import { msg } from '../e2e/support/i18n';
 import { account, gotoWithMfa, guardStaging, lit, loginUi, remoteRows, remoteSql, run } from './support';
 
@@ -33,9 +33,10 @@ test('quotation: seller replies and quotes, buyer asks for a change, seller revi
   await sp.goto(url);
   await expect(sp.getByRole('heading', { level: 1 })).toHaveText(`Hosted uniforms ${run}`);
   await sp.locator('#reply-body').fill('We can make these uniforms.');
-  await sp.getByRole('button', { name: t('p4.sendReply') }).click();
+  await sp.getByRole('button', { name: dl('send') }).click();
   await expect(sp.locator('main')).toContainText('We can make these uniforms.');
   const fillQuote = async (scope: string, qty: string) => {
+    await openQuoteEditor(sp);
     await sp.locator('#scope').fill(scope);
     await sp.locator('#description1').fill('Uniforms');
     await sp.locator('#quantity1').fill(qty);
@@ -48,25 +49,24 @@ test('quotation: seller replies and quotes, buyer asks for a change, seller revi
     await sp.getByRole('button', { name: t('p4.saveDraft') }).click();
   };
   await fillQuote('100 custom uniforms', '100');
-  await expect(sp.locator('main')).toContainText('MYR 1250.00');
+  await expect(sp.locator('body')).toContainText('MYR 1,250.00');
   await sp.getByRole('button', { name: t('p4.sendQuote') }).click();
   await expect(sp.locator('main')).toContainText('100 custom uniforms');
 
   await loginUi(bp, buyer);
   await bp.goto(url);
-  await expect(bp.locator('main')).toContainText('MYR 1250.00');
-  await bp.locator('#revision-reason').fill('Please include 10 extra shirts.');
-  await bp.getByRole('button', { name: t('p4.requestChange') }).click();
+  await expect(bp.locator('main')).toContainText('MYR 1,250.00');
+  await requestChanges(bp, 'Please include 10 extra shirts.');
   await expect(bp.locator('main')).toContainText('Please include 10 extra shirts.');
 
   await sp.reload();
   await fillQuote('110 custom uniforms and shirts', '110');
   await sp.getByRole('button', { name: t('p4.sendQuote') }).click();
-  await expect(sp.locator('main')).toContainText('MYR 1375.00');
+  await expect(sp.locator('main')).toContainText('MYR 1,375.00');
   await bp.reload();
-  await expect(bp.getByText('Version 2')).toBeVisible();
-  await bp.getByRole('button', { name: t('p4.accept') }).click();
-  await expect(bp.getByText(t('p4.selectedNotice'))).toBeVisible();
+  await expect(bp.locator('.qcard[data-quote-status=sent]')).toContainText('Version 2');
+  await acceptQuotation(bp);
+  await expect(bp.locator('main')).toContainText(dl('ev_order_created'));
   const q = remoteRows<{ status: string; accepted_version_id: string; current_version_id: string }>(
     `select status,accepted_version_id,current_version_id from public.quotations where enquiry_id=${lit(enquiryId)}`,
   )[0]!;
@@ -78,7 +78,7 @@ test('quotation: seller replies and quotes, buyer asks for a change, seller revi
   const op = await octx.newPage();
   await loginUi(op, other);
   await op.goto(url);
-  await expect(op.locator('main')).not.toContainText('MYR 1375.00');
+  await expect(op.locator('main')).not.toContainText('MYR 1,375.00');
   await expect(op.locator('main')).not.toContainText('We can make these uniforms.');
   await Promise.all([sctx.close(), bctx.close(), octx.close()]);
 });

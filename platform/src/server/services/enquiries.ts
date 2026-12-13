@@ -1,3 +1,4 @@
+import { getEnquiryParties } from './directory';
 import { failFrom, ok, type Db, type Result } from './result';
 
 async function rpc<T>(db: Db, name: string, args: Record<string, unknown>): Promise<Result<T>> {
@@ -57,7 +58,21 @@ export async function getEnquiryWorkspace(db: Db, enquiryId: string, before?: st
   };
 }
 
-export const postMessage = (db: Db, enquiryId: string, body: string, key: string) =>
+const VERSION_COLUMNS = 'id,quotation_id,version_number,currency,scope_text,exclusions,tax_treatment,delivery_timing,terms_text,valid_until,subtotal,delivery_fee,tax_amount,total,sent_at,booking_date,completion_by,deposit_terms,cancellation_option,cancellation_text';
+
+/** One quotation with every sent version and its lines. Row-level security returns nothing to anyone outside the conversation. */
+export async function getQuotationView(db: Db, quotationId: string) {
+  const { data: q } = await db.from('quotations').select('id,enquiry_id,seller_org_id,buyer_org_id,status,current_version_id,accepted_version_id,version').eq('id', quotationId).maybeSingle();
+  if (!q) return null;
+  const { data: versions } = await db.from('quotation_versions').select(VERSION_COLUMNS).eq('quotation_id', quotationId).order('version_number', { ascending: false });
+  const ids = ((versions ?? []) as QuoteVersionRow[]).map((v) => v.id);
+  const { data: items } = ids.length
+    ? await db.from('quotation_line_items').select('id,quote_version_id,description,quantity,unit,unit_price,line_total,sort_order').in('quote_version_id', ids).order('sort_order')
+    : { data: [] };
+  return { quote: q as QuoteRow, versions: (versions ?? []) as QuoteVersionRow[], items: (items ?? []) as QuoteItemRow[] };
+}
+
+export const postMessage =(db: Db, enquiryId: string, body: string, key: string) =>
   rpc<string>(db, 'post_enquiry_message', { p_enquiry: enquiryId, p_body: body, p_key: key });
 export const saveQuoteDraft = (db: Db, enquiryId: string, draft: Record<string, unknown>, expectedVersion: number) =>
   rpc<string>(db, 'save_quote_draft', { p_enquiry: enquiryId, p_draft: draft, p_expected_version: expectedVersion });
@@ -84,3 +99,19 @@ export interface SellerLeadMetrics {
 }
 export const sellerLeadMetrics = (db: Db, orgId: string) =>
   rpc<SellerLeadMetrics>(db, 'seller_lead_metrics', { p_seller_org: orgId });
+
+/**
+ * The other party's name for each conversation, from the same participants-only function the conversation page uses (`enquiry_parties`),
+ * so a buyer who has not shared their contact stays hidden (null). A seller's name is the same in every conversation, so it is read once
+ * per seller; a buyer's name depends on the request behind each conversation, so it is read per conversation.
+ */
+export async function listConversationNames(db: Db, rows: { id: string; buyer_org_id: string; seller_org_id: string }[], myOrgIds: string[]): Promise<Map<string, string | null>> {
+  const mineAsBuyer = (r: { buyer_org_id: string }) => myOrgIds.includes(r.buyer_org_id);
+  const keyOf = (r: { id: string; buyer_org_id: string; seller_org_id: string }) => (mineAsBuyer(r) ? `s:${r.seller_org_id}` : r.id);
+  const ask = new Map(rows.map((r) => [keyOf(r), r.id]));
+  const found = new Map(await Promise.all([...ask].map(async ([key, id]) => {
+    const p = await getEnquiryParties(db, id);
+    return [key, p.ok ? (p.data.you_are === 'buyer' ? p.data.seller_name : p.data.buyer_name) : null] as const;
+  })));
+  return new Map(rows.map((r) => [r.id, found.get(keyOf(r)) ?? null]));
+}

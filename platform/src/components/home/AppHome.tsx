@@ -1,7 +1,6 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
-import RecentActivity from '@/components/deals/RecentActivity';
+import BusinessDashboard from './BusinessDashboard';
 import DiscoveryCard from '@/components/cards/DiscoveryCard';
-import MetricCard from '@/components/cards/MetricCard';
 import NewsCard from '@/components/cards/NewsCard';
 import OpportunityCard from '@/components/cards/OpportunityCard';
 import EmptyState from '@/components/shared/EmptyState';
@@ -11,11 +10,10 @@ import { Link } from '@/i18n/navigation';
 import { publicStatus } from '@/lib/gov-status';
 import { formatRm } from '@/lib/gov-ui';
 import { initialsOf } from '@/components/ui/Tag';
-import { getOwnerListing, listSellerRequests, searchListings } from '@/server/services/directory';
-import { sellerLeadMetrics } from '@/server/services/enquiries';
+import { searchListings } from '@/server/services/directory';
 import { listGovProgrammes } from '@/server/services/gov';
 import { listNews } from '@/server/services/news';
-import { getVerificationSummary, queueCounts } from '@/server/services/verification';
+import { queueCounts } from '@/server/services/verification';
 import { getOptionalUser } from '@/server/session';
 import { getWorkspace } from '@/server/workspace';
 
@@ -25,97 +23,42 @@ import { getWorkspace } from '@/server/workspace';
  */
 export default async function AppHome({ locale }: { locale: string }) {
   const t = await getTranslations({ locale });
-  const d = await getTranslations({ locale, namespace: 'deals' });
   const fmt = await getFormatter({ locale });
   const { supabase } = await getOptionalUser();
   const ws = await getWorkspace();
   if (!supabase || !ws) return null;
   const hasOrg = ws.orgs.length > 0;
   const biz = ws.kind === 'business' && ws.org ? ws.org : null;
+  // Business owner Home: a short setup path for a new business, the work waiting for an established one (BusinessDashboard).
+  if (biz) {
+    const q = ws.isStaff ? await queueCounts(supabase).catch(() => ({}) as Record<string, number>) : ({} as Record<string, number>);
+    return (
+      <BusinessDashboard locale={locale} db={supabase} userId={ws.user.id} userName={ws.user.name} org={{ id: biz.id, name: biz.name }} isStaff={ws.isStaff} adminWaiting={(q.submitted ?? 0) + (q.in_review ?? 0)} />
+    );
+  }
 
-  const [news, gov, dir, claims, metrics, requests, buying, queue] = await Promise.all([
+  const [news, gov, dir, queue] = await Promise.all([
     listNews(supabase, { page: 1 }),
     listGovProgrammes(supabase, { limit: 12 }),
     searchListings(supabase, { limit: 3 }),
-    biz ? getVerificationSummary(supabase, biz.id) : Promise.resolve([]),
-    biz ? sellerLeadMetrics(supabase, biz.id) : Promise.resolve(null),
-    biz ? listSellerRequests(supabase, biz.id, 'all').catch(() => []) : Promise.resolve([]),
-    ws.org ? supabase.from('buyer_requests').select('id', { count: 'exact', head: true }).eq('buyer_org_id', ws.org.id).in('status', ['open']) : Promise.resolve({ count: 0 }),
     ws.isStaff ? queueCounts(supabase).catch(() => ({}) as Record<string, number>) : Promise.resolve({} as Record<string, number>),
   ]);
   const newsItems = news.ok ? news.data.items.slice(0, 3) : [];
   const programmes = (gov.ok ? gov.data : []).slice(0, 3);
   const listings = dir.ok ? dir.data.items.slice(0, 3) : [];
-  const approved = claims.filter((c) => c.status === 'approved').length;
-  const m = metrics && 'ok' in metrics && metrics.ok ? metrics.data : null;
-  const openEnquiries = m ? Math.max(0, m.enquiries_received - m.enquiries_answered) : 0;
-  const newRequests = requests.filter((r) => r.match_status === 'invited' && r.request_status === 'open');
   const waiting = (queue.submitted ?? 0) + (queue.in_review ?? 0);
 
   type Action = { key: string; text: string; href: string };
   const actions: Action[] = [];
-  // A business that has not yet written its page starts with the 3-step quick start; verification details follow as next steps.
-  const ownListing = biz ? await getOwnerListing(supabase, biz.id) : null;
-  if (biz && !ownListing?.draft?.headline) actions.push({ key: 'quick', text: d('quick.homeAction'), href: `/orgs/${biz.id}/business/quickstart` });
   if (!hasOrg) actions.push({ key: 'org', text: t('apphome.actOrg'), href: '/orgs' });
-  if (biz && approved === 0) actions.push({ key: 'verify', text: t('apphome.actVerify'), href: `/orgs/${biz.id}/business/verification` });
-  if (biz && newRequests.length > 0) actions.push({ key: 'req', text: t('apphome.actRequests', { n: newRequests.length }), href: `/orgs/${biz.id}/business/requests` });
-  if (openEnquiries > 0) actions.push({ key: 'enq', text: t('apphome.actEnquiries', { n: openEnquiries }), href: '/enquiries' });
   if (ws.unread > 0) actions.push({ key: 'unread', text: t('apphome.actUnread', { n: ws.unread }), href: '/notifications' });
-  if (biz) actions.push({ key: '360', text: t('apphome.act360'), href: `/orgs/${biz.id}/business/360` });
-  else if (hasOrg) actions.push({ key: 'sell', text: t('apphome.actSell'), href: '/list-your-business' });
+  if (hasOrg) actions.push({ key: 'sell', text: t('apphome.actSell'), href: '/list-your-business' });
   actions.push({ key: 'assist', text: t('apphome.actAssist'), href: '/business-help' });
 
   const date = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' });
   const money = (min: string | null, max: string | null) =>
     min || max ? [min, max].filter(Boolean).map((v) => `RM ${fmt.number(Number(v))}`).join(' – ') : t('apphome.amountNone');
   const catLabel = (c: string) => t(`news2.hub.cat.${c}`);
-
-  // Seller Home (WP1): short and about the next step. Business 360 stays the detailed workspace, one tap away.
-  if (biz) {
-    const d = await getTranslations({ locale, namespace: 'deals' });
-    const first = actions[0];
-    return (
-      <div className="wide" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-        <div className="pagehead">
-          <div>
-            <h1>{t('home.titleSignedIn', { name: ws.user.name })}</h1>
-            <p>{`${biz.name} · ${t(`orgTypes.${biz.type}`)} · ${approved > 0 ? t('apphome.reviewed') : t('apphome.notReviewed')}`}</p>
-          </div>
-          {ws.isStaff ? (
-            <Link href="/admin" className="btn btn-secondary btn-sm">
-              <Icon name="shield" size={16} />
-              {waiting > 0 ? t('apphome.adminWaiting', { n: waiting }) : t('apphome.adminOpen')}
-            </Link>
-          ) : null}
-        </div>
-        {first ? (
-          <section className="acard" aria-labelledby="sh-next">
-            <h2 id="sh-next" style={{ margin: 0 }}>{d('homeNext')}</h2>
-            <p style={{ margin: 0 }}><Link href={first.href} className="btn btn-gold">{first.text}</Link></p>
-          </section>
-        ) : null}
-        <section aria-label={d('homeNumbers')} className="xgrid xgrid-4" style={{ gap: 12 }}>
-          <MetricCard value={newRequests.length} label={d('homeNewRequests')} />
-          <MetricCard value={m?.quotes_sent ?? 0} label={d('homeQuotesSent')} />
-          <MetricCard value={ws.unread} label={d('homeNotifications')} />
-        </section>
-        <section aria-label={d('homeShortcuts')} className="xgrid xgrid-3">
-          <DiscoveryCard href={`/orgs/${biz.id}/business/requests`} icon="search" title={d('nav.findCustomers')} text={d('homeFindText')} action={d('homeOpen')} />
-          <DiscoveryCard href="/deals" icon="box" title={d('nav.myDeals')} text={d('homeDealsText')} action={d('homeOpen')} />
-          <DiscoveryCard href={`/orgs/${biz.id}/business/360`} icon="store" title={d('nav.businessDetails')} text={d('homeDetailsText')} action={d('homeOpen')} />
-        </section>
-        <section aria-labelledby="sh-act" className="card">
-          <h2 id="sh-act" style={{ marginTop: 0 }}>{d('latestActivity')}</h2>
-          <RecentActivity db={supabase} locale={locale} limit={4} />
-        </section>
-        <section aria-label={t('apphome.govTitle')} className="xgrid xgrid-2">
-          <DiscoveryCard href="/business-help" icon="money" title={t('apphome.dGovT')} text={t('apphome.dGovD')} action={t('apphome.dGovA')} />
-          <DiscoveryCard href="/news" icon="news" title={t('apphome.dNewsT')} text={t('apphome.dNewsD')} action={t('apphome.dNewsA')} />
-        </section>
-      </div>
-    );
-  }
 
   return (
     <div className="wide" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
@@ -124,7 +67,6 @@ export default async function AppHome({ locale }: { locale: string }) {
           <h1>{t('home.titleSignedIn', { name: ws.user.name })}</h1>
           <p>
             {ws.org ? `${ws.org.name} · ${t(`orgTypes.${ws.org.type}`)}` : t('apphome.noWorkspace')}
-            {biz ? ` · ${approved > 0 ? t('apphome.reviewed') : t('apphome.notReviewed')}` : ''}
           </p>
         </div>
         {ws.isStaff ? (
@@ -233,13 +175,8 @@ export default async function AppHome({ locale }: { locale: string }) {
 
         <section aria-labelledby="home-actions" className="acard">
           <h2 id="home-actions" style={{ margin: 0 }}>
-            {biz ? t('apphome.workspaceTitle') : t('apphome.actionsTitle')}
+            {t('apphome.actionsTitle')}
           </h2>
-          {biz ? (
-            <p className="muted" style={{ margin: 0 }}>
-              {ws.org?.name} · {approved > 0 ? t('apphome.reviewed') : t('apphome.notReviewed')}
-            </p>
-          ) : null}
           <ul className="card-list" style={{ margin: 0 }}>
             {actions.slice(0, 5).map((a) => (
               <li key={a.key}>
@@ -249,14 +186,6 @@ export default async function AppHome({ locale }: { locale: string }) {
               </li>
             ))}
           </ul>
-          {biz && (m || ws.unread > 0 || (buying.count ?? 0) > 0) ? (
-            <div className="xgrid xgrid-4" style={{ gap: 12 }}>
-              {openEnquiries > 0 ? <MetricCard value={openEnquiries} label={t('apphome.metricEnquiries')} /> : null}
-              {m && m.quotes_sent > 0 ? <MetricCard value={m.quotes_sent} label={t('apphome.metricQuotes')} /> : null}
-              {ws.unread > 0 ? <MetricCard value={ws.unread} label={t('apphome.metricUnread')} /> : null}
-              {(buying.count ?? 0) > 0 ? <MetricCard value={buying.count ?? 0} label={t('apphome.metricRequests')} /> : null}
-            </div>
-          ) : null}
         </section>
       </div>
 
@@ -300,11 +229,6 @@ export default async function AppHome({ locale }: { locale: string }) {
             ))}
           </div>
         )}
-        {newRequests.length > 0 && biz ? (
-          <p style={{ marginBottom: 0 }}>
-            <Link href={`/orgs/${ws.org?.id}/business/requests`}>{t('apphome.buyerRequests', { n: newRequests.length })}</Link>
-          </p>
-        ) : null}
       </section>
     </div>
   );

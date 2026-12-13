@@ -23,10 +23,10 @@ test('E101 seller: grouped menu, short Home, My deals and Find customers tabs, n
   await page.goto('/en');
   await page.waitForLoadState('networkidle');
 
-  // Home: next step, three accurate numbers, shortcuts; no unread-message or waiting-reply wording
-  await expect(page.locator('main')).toContainText(dl('homeNext'));
-  await expect(page.locator('main')).toContainText(dl('homeNewRequests'));
-  await expect(page.locator('main')).toContainText(dl('homeQuotesSent'));
+  // Home of a new owner: the ordered setup path and shortcuts, no empty statistics; no unread-message or waiting-reply wording
+  await expect(page.locator('main')).toContainText(msg(L, 'uiBiz.home.step.business.title'));
+  await expect(page.locator('main .biz-steps > li')).toHaveCount(6);
+  await expect(page.getByRole('region', { name: msg(L, 'uiBiz.home.numbersLabel') })).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(/unread message|awaiting reply|waiting for your reply/i);
   const home = await links(page);
   expect(has(home, `/orgs/${seller.orgId}/business/360`)).toBe(true); // Business 360 stays one tap away
@@ -36,7 +36,7 @@ test('E101 seller: grouped menu, short Home, My deals and Find customers tabs, n
 
   if (mobile) {
     const tabs = page.getByRole('navigation', { name: msg(L, 'ws.tabs') });
-    for (const k of ['findCustomersShort', 'dealsShort', 'manage']) await expect(tabs).toContainText(dl(`nav.${k}`));
+    for (const k of ['ws.tabHome', 'uiNav.tabBuy', 'uiNav.tabSell', 'ws.tabMessages', 'ws.tabMore']) await expect(tabs).toContainText(msg(L, k));
   } else {
     const all = await links(page);
     for (const suffix of ['/deals', `/orgs/${seller.orgId}/business/requests`, `/orgs/${seller.orgId}/business/360`, `/orgs/${seller.orgId}/business`, `/orgs/${seller.orgId}/business/listing`, `/orgs/${seller.orgId}/business/products`, '/business-help', '/business-help/saved', '/news', '/account', '/complaints']) {
@@ -85,7 +85,7 @@ test('E101 buyer and partner menus, and Malay and Tamil show the new labels with
   await page.waitForLoadState('networkidle');
   if (mobile) {
     const tabs = page.getByRole('navigation', { name: msg(L, 'ws.tabs') });
-    for (const k of ['findShort', 'dealsShort', 'wholesaleShort']) await expect(tabs).toContainText(dl(`nav.${k}`));
+    for (const k of ['ws.tabHome', 'uiNav.tabBuy', 'uiNav.tabSell', 'ws.tabMessages', 'ws.tabMore']) await expect(tabs).toContainText(msg(L, k));
   } else {
     const all = await links(page);
     for (const suffix of ['/directory', '/catalogue', '/deals', '/business-help', '/news', '/account']) expect(has(all, suffix), suffix).toBe(true);

@@ -43,6 +43,32 @@ async function replayAction(req: APIRequestContext, pageUrl: string, fields: Rec
   return { status: res.status(), body: await res.text() };
 }
 
+/**
+ * Removing a member asks first, so there is no server-rendered form to copy. The owner removes a throwaway member through the
+ * confirmation dialog and the request the browser sent is captured: its action id is the same for every user.
+ */
+async function captureRemove(page: Page, url: string, org: string) {
+  const user = await createUser('e8-ctrl');
+  await addMember(org, user.id, 'viewer');
+  const name = `Ctrl ${uniq('c')}`;
+  await sql('update public.profiles set display_name = $2 where id = $1', [user.id, name]);
+  await page.goto(url);
+  await page.locator('tr', { hasText: name }).getByRole('button', { name: 'Remove', exact: true }).click();
+  const sent = page.waitForRequest((r) => r.method() === 'POST' && Boolean(r.headers()['next-action']));
+  await page.getByRole('dialog').locator('button[type="submit"]').click();
+  const req = await sent;
+  await expect.poll(() => roleOf(org, user.id), 'control: the owner removal must really remove the member').toBeNull();
+  const headers = req.headers();
+  return { action: headers['next-action']!, type: headers['content-type']!, body: req.postDataBuffer()!.toString('utf8'), org, user: user.id };
+}
+type Captured = Awaited<ReturnType<typeof captureRemove>>;
+
+async function replayRemove(api: APIRequestContext, pageUrl: string, c: Captured, orgId: string, userId: string) {
+  const data = Buffer.from(c.body.replaceAll(c.org, orgId).replaceAll(c.user, userId), 'utf8');
+  const res = await api.post(pageUrl, { data, headers: { origin: BASE_URL, accept: 'text/x-component', 'next-action': c.action, 'content-type': c.type }, maxRedirects: 0 });
+  return { status: res.status(), body: await res.text() };
+}
+
 test.describe('E8 server-side authorisation', () => {
   let owner: TestUser, victim: TestUser, spare: TestUser, viewer: TestUser, staff: TestUser, foreignOwner: TestUser;
   let orgA = '', orgB = '', inviteB = '';
@@ -143,16 +169,11 @@ test.describe('E8 server-side authorisation', () => {
       await loginUi(op, owner);
       const urlA = `/en/orgs/${orgA}/members`;
       const html = await (await ownerCtx.request.get(urlA)).text();
-      const removeF = formFields(html, 'Remove');
       const roleF = formFields(html, 'Change role');
       const inviteF = formFields(html, 'Send invitation');
 
-      // Control: the technique works for someone who is allowed (owner removes the staff member of their own org).
-      const ctrlUser = await createUser('e8-ctrl');
-      await addMember(orgA, ctrlUser.id, 'viewer');
-      const ctrl = await replayAction(ownerCtx.request, urlA, removeF, { orgId: orgA, userId: ctrlUser.id, locale: 'en' });
-      expect(ctrl.status).toBeLessThan(500);
-      await expect.poll(() => roleOf(orgA, ctrlUser.id), 'control: the owner replay must really remove the member').toBeNull();
+      // Control: the technique works for someone who is allowed, and yields the request to replay.
+      const removed = await captureRemove(op, `${BASE_URL}${urlA}`, orgA);
       await ownerCtx.close();
 
       // Attacker replays the same forms against the foreign org and their own.
@@ -160,14 +181,18 @@ test.describe('E8 server-side authorisation', () => {
       const urlB = `/en/orgs/${orgB}/members`;
       const before = { m: await countMembers(orgB), a: await countMembers(orgA), i: await countInvitations(orgB), ia: await countInvitations(orgA) };
       const targets: [string, Record<string, string>, Record<string, string>][] = [
-        ['remove foreign', removeF, { orgId: orgB, userId: spare.id, locale: 'en' }],
         ['role foreign', roleF, { orgId: orgB, userId: spare.id, role: 'viewer', locale: 'en' }],
         ['promote foreign', roleF, { orgId: orgB, userId: victim.id, role: 'owner', locale: 'en' }],
         ['invite foreign', inviteF, { orgId: orgB, email: uniqEmail('e8-act'), role: 'owner', locale: 'en' }],
-        ['remove own-org owner', removeF, { orgId: orgA, userId: owner.id, locale: 'en' }],
         ['promote self', roleF, { orgId: orgA, userId: me.id, role: 'owner', locale: 'en' }],
         ['invite own org', inviteF, { orgId: orgA, email: uniqEmail('e8-act2'), role: 'viewer', locale: 'en' }],
       ];
+      for (const [label, orgId, userId] of [['remove foreign', orgB, spare.id], ['remove own-org owner', orgA, owner.id]] as const) {
+        const r = await replayRemove(page.request, orgId === orgB ? urlB : urlA, removed, orgId, userId);
+        expect(r.status, label).toBeLessThan(500);
+        expect(r.body.includes(`"status":"success"`), `${label}: the action must not report success`).toBe(false);
+        expect(r.body.includes(`"status":"error"`), `${label}: the action must report an error`).toBe(true);
+      }
       for (const [label, fields, override] of targets) {
         const url = override.orgId === orgB ? urlB : urlA;
         const r = await replayAction(page.request, url, fields, override);
@@ -191,9 +216,10 @@ test.describe('E8 server-side authorisation', () => {
     await page.goto('/en');
     const r = await rpcFromPage(page, PUBLISHABLE_KEY, 'remove_member', { p_org: orgB, p_user: spare.id });
     expect(r.status).toBeGreaterThanOrEqual(400);
-    const html = await (await (await freshOwnerPage(page, owner, orgA)).text());
-    const removeF = formFields(html, 'Remove');
-    const res = await replayAction(request, `/en/orgs/${orgB}/members`, removeF, { orgId: orgB, userId: spare.id, locale: 'en' });
+    await loginUi(page, owner);
+    const removed = await captureRemove(page, `${BASE_URL}/en/orgs/${orgA}/members`, orgA);
+    await page.context().clearCookies();
+    const res = await replayRemove(request, `/en/orgs/${orgB}/members`, removed, orgB, spare.id);
     expect(res.status).toBeLessThan(500);
     expect(await roleOf(orgB, spare.id)).toBe('staff');
   });
@@ -204,11 +230,3 @@ const msgs = {
   roleChanged: 'Role changed.',
   invited: 'Invitation sent.',
 };
-
-async function freshOwnerPage(page: Page, owner: TestUser, orgId: string) {
-  const ctx = await freshContext(page.context().browser()!, page);
-  const p = await ctx.newPage();
-  await loginUi(p, owner);
-  const res = await ctx.request.get(`/en/orgs/${orgId}/members`);
-  return res;
-}

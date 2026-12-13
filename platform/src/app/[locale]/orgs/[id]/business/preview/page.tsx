@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { placeText } from '@/lib/place';
 import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { getBusinessProfile, getVerificationSummary, listCategories } from '@/server/services/verification';
@@ -37,7 +38,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ locale
   const category = categories.find((c) => c.id === profile.category_id);
   // Statuses come from get_verification_summary, so staff and viewers see the real state too.
   const approved = claims.filter((c) => c.status === 'approved' && c.decided_at);
-  const place = [profile.district, profile.state].filter(Boolean).join(', ');
+  const place = placeText(locale, profile);
 
   return (
     <>

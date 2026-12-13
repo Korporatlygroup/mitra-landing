@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { CATEGORY_SLUGS, CURRENCIES, UNITS } from '@/server/import/rules';
 import { parseDecimal } from '@/server/import/decimal';
+import { isCountry } from './countries';
+import { MY_STATES } from './my-states';
 import { MEMBER_ROLES } from './permissions';
 
 /**
@@ -16,6 +18,13 @@ export const P5_SCHEMA_ERROR_KEYS = [
 ] as const;
 
 export const SCHEMA_ERROR_KEYS = [
+  'too_many_categories',
+  'invalid_country',
+  'invalid_region',
+  'invalid_halal',
+  'invalid_halal_issuer',
+  'invalid_halal_ref',
+  'invalid_halal_expiry',
   'invalid_input',
   'invalid_email',
   'password_weak',
@@ -142,24 +151,7 @@ export type SignUpInput = z.infer<typeof signUpSchema>;
 export const SSM_PATTERN = /^([0-9]{12}|[0-9]{6,7}-?[A-Z])$/;
 export const PHONE_PATTERN = /^\+?[0-9 ()-]{7,20}$/;
 
-export const MY_STATES = [
-  'Johor',
-  'Kedah',
-  'Kelantan',
-  'Melaka',
-  'Negeri Sembilan',
-  'Pahang',
-  'Perak',
-  'Perlis',
-  'Pulau Pinang',
-  'Sabah',
-  'Sarawak',
-  'Selangor',
-  'Terengganu',
-  'W.P. Kuala Lumpur',
-  'W.P. Labuan',
-  'W.P. Putrajaya',
-] as const;
+export { MY_STATES };
 export const BUSINESS_TYPES = ['sole_proprietorship', 'partnership', 'sdn_bhd', 'llp', 'other'] as const;
 export const REP_ROLES = ['owner', 'director', 'partner', 'authorised_person'] as const;
 export const CLAIM_TYPES = ['business_registration', 'business_location', 'representative_authority'] as const;
@@ -187,11 +179,42 @@ export const phoneSchema = z.string('invalid_phone').trim().regex(PHONE_PATTERN,
 
 const formBase = { orgId: uuidSchema, locale: localeSchema };
 
+const countrySchema = z.string().trim().toUpperCase().refine(isCountry, 'invalid_country');
+/** Operating country (Malaysia when the form does not say), with a Malaysian state or, elsewhere, a region. */
+export const locationFields = {
+  country: countrySchema.default('MY'),
+  state: z.preprocess((v) => (v === '' ? undefined : v), z.enum(MY_STATES, 'invalid_state').optional()),
+  region: optional(z.string().trim().max(80, 'invalid_region')),
+};
+export function checkLocation(d: { country: string; state?: string; region?: string }, ctx: z.RefinementCtx) {
+  if (d.country === 'MY' && !d.state) ctx.addIssue({ code: 'custom', path: ['state'], message: 'invalid_state' });
+  if (d.country !== 'MY' && !d.region) ctx.addIssue({ code: 'custom', path: ['region'], message: 'invalid_region' });
+}
+
+/** The category and halal part of a saved step 1, as save_business_profile expects it. */
+export function categoryPayload(d: { category_slug: string; extra_categories?: string; halal_status?: string; halal_issuer?: string; halal_cert_ref?: string; halal_expiry?: string }): Record<string, string | string[] | undefined> {
+  const cats = d.extra_categories === undefined ? undefined : [...new Set([d.category_slug, ...d.extra_categories.split(',').filter(Boolean)])];
+  return {
+    category_slug: d.category_slug,
+    category_slugs: cats,
+    halal_status: d.halal_status,
+    halal_issuer: d.halal_issuer,
+    halal_cert_ref: d.halal_cert_ref,
+    halal_expiry: d.halal_expiry,
+  };
+}
+
 export const businessStep1Schema = z.object({
   ...formBase,
   business_name: orgNameSchema,
   category_slug: z.string('category_required').trim().min(1, 'category_required').regex(/^[a-z0-9-]{2,40}$/, 'invalid_category'),
   registered: z.enum(['yes', 'no'], 'invalid_input'),
+  // Other categories, comma separated; absent when the form did not offer them (the saved ones are then kept).
+  extra_categories: z.string().regex(/^([a-z0-9-]{2,40}(,[a-z0-9-]{2,40}){0,1})?$/, 'too_many_categories').optional(),
+  halal_status: z.enum(['certified_declared', 'self_declared_suitable', 'not_halal', 'not_provided'], 'invalid_halal').optional(),
+  halal_issuer: z.string().trim().max(120, 'invalid_halal_issuer').optional(),
+  halal_cert_ref: z.string().trim().max(60, 'invalid_halal_ref').optional(),
+  halal_expiry: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, 'invalid_halal_expiry').optional(),
 });
 export const businessStep2Schema = z.object({
   ...formBase,
@@ -200,11 +223,12 @@ export const businessStep2Schema = z.object({
 });
 export const businessStep3Schema = z.object({
   ...formBase,
-  state: z.enum(MY_STATES, 'invalid_state'),
+  ...locationFields,
+  incorporation_country: optional(countrySchema),
   district: optional(z.string().trim().max(80, 'invalid_district')),
   address_line: optional(z.string().trim().max(200, 'invalid_address')),
   postcode: optional(postcodeSchema),
-});
+}).superRefine(checkLocation);
 export const businessStep4Schema = z.object({
   ...formBase,
   rep_name: z.string('invalid_name').trim().min(2, 'invalid_name').max(120, 'invalid_name'),
@@ -354,13 +378,6 @@ export const handleReportSchema = z.object({
   action: z.enum(['dismiss', 'suspend', 'remove'], 'invalid_decision'),
   note: z.string('reason_required').trim().min(5, 'reason_required').max(1000, 'reason_required'),
 });
-export const directoryFilterSchema = z.object({
-  q: shortText(80),
-  category: optional(z.string().regex(/^[a-z0-9-]{2,40}$/)),
-  state: optional(z.enum(MY_STATES)),
-  page: z.coerce.number().int().min(1).max(80).catch(1),
-});
-
 // ---------------------------------------------------------------------------------------------------------------
 // Phase 5: partner suppliers, products, sourcing requests, reports. Shared by the partner, catalogue and admin UIs.
 // Field-level validation is repeated in the database (the authority); these schemas guard the shape and normalise input.

@@ -44,11 +44,11 @@ test('E44 language switcher offers EN, TA and BM, keeps the page, and the choice
   await loginUi(page, u, 'en');
   await expect(page).toHaveURL(/\/ms$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(m('home.titleSignedIn', { name: 'Aisyah' }));
-  await page.goto('/ms/account');
+  await page.goto('/ms/account?section=language');
   await expect(page.locator('#language')).toHaveValue('ms');
   await axe(page, 'account in ms');
   await page.locator('#language').selectOption('en');
-  await page.getByRole('button', { name: m('account.save'), exact: true }).click();
+  await page.getByRole('button', { name: m('uiNav.settings.saveLanguage'), exact: true }).click();
   await expect(page).toHaveURL(/\/en\/account\?saved=1/);
   const [row] = await sql<{ language: string }>(`select language from public.profiles where id = $1`, [u.id]);
   expect(row!.language).toBe('en');
@@ -59,7 +59,7 @@ test('E44b directory, request wizard, seller pages and admin queue in Bahasa Mel
   // public directory
   await page.goto('/ms/directory');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(m('dir.title'));
-  await expect(page.locator('.fchip-row')).toContainText(m('categories.food-beverage'));
+  await expect(page.locator('.dir-tiles')).toContainText(m('categories.food-beverage'));
   await axe(page, 'directory in ms');
   await page.locator('#q').fill('zzzz-no-such-business');
   await page.getByRole('button', { name: m('dir.search'), exact: true }).click();

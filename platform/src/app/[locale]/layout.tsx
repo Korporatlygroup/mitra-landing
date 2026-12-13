@@ -15,6 +15,10 @@ import '../ui.css';
 import '../shell.css';
 import '../pages.css';
 import '../kit.css';
+import '../directory.css';
+import '../business.css';
+import '../deals.css';
+import '../nav.css';
 
 // Body and controls: Geist. Headings: Plus Jakarta Sans. Tamil falls back to Noto Sans Tamil (neither Latin face covers Tamil script).
 const geist = Geist({ subsets: ['latin', 'latin-ext'], variable: '--font-geist', display: 'swap' });

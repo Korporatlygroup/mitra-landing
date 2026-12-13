@@ -120,6 +120,9 @@ test('E28 keyboard-only walk through onboarding step 1 with a visible focus indi
   await page.keyboard.type('Retail');
   await expect(page.locator('#category_slug')).toHaveValue('retail-shop');
 
+  await page.keyboard.press('Tab'); // the button that adds other categories
+  f = await check();
+  expect(f.type).toBe('button');
   await page.keyboard.press('Tab');
   f = await check();
   expect(f.type).toBe('radio');

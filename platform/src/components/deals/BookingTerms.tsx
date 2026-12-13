@@ -8,6 +8,7 @@ export interface BookingTermsValues {
 export default async function BookingTerms({ terms, headingLevel = 3, title }: { terms: BookingTermsValues; headingLevel?: 2 | 3 | 4; title?: string }) {
   if (!terms.booking_date) return null;
   const d = await getTranslations('deals');
+  const u = await getTranslations('uiDeal');
   const fmt = await getFormatter();
   const day = (v: string) => fmt.dateTime(new Date(`${v}T00:00:00+08:00`), { dateStyle: 'long', timeZone: 'Asia/Kuala_Lumpur' });
   const H = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
@@ -17,7 +18,7 @@ export default async function BookingTerms({ terms, headingLevel = 3, title }: {
       <H>{title ?? d('termsTitle')}</H>
       <dl className="dl">
         <dt>{d('bookingDate')}</dt><dd>{day(terms.booking_date)}</dd>
-        {terms.completion_by ? <><dt>{d('completionBy')}</dt><dd>{day(terms.completion_by)}</dd></> : null}
+        {terms.completion_by ? <><dt>{u('finishBy')}</dt><dd>{day(terms.completion_by)}</dd></> : null}
         {terms.deposit_terms ? <><dt>{d('depositTerms')}</dt><dd>{terms.deposit_terms}</dd></> : null}
         {cancellation ? <><dt>{d('cancellation')}</dt><dd>{cancellation}</dd></> : null}
       </dl>

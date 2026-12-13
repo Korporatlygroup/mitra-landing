@@ -15,7 +15,7 @@ async function rpc<T>(db: Db, fn: string, args: Record<string, unknown>): Promis
 export async function listOrgProducts(db: Db, orgId: string): Promise<BizProduct[]> {
   const { data } = await db
     .from('biz_products')
-    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at')
+    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at')
     .eq('org_id', orgId)
     .neq('status', 'archived')
     .order('created_at', { ascending: false })
@@ -26,7 +26,7 @@ export async function listOrgProducts(db: Db, orgId: string): Promise<BizProduct
 export async function getOrgProduct(db: Db, orgId: string, id: string): Promise<BizProduct | null> {
   const { data } = await db
     .from('biz_products')
-    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at')
+    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at')
     .eq('org_id', orgId)
     .eq('id', id)
     .neq('status', 'archived')

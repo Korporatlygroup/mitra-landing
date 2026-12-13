@@ -5,7 +5,7 @@ import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import { Link } from '@/i18n/navigation';
-import { formatAmount } from '@/lib/money';
+import { money } from '@/lib/money';
 import { uuidSchema } from '@/lib/schemas';
 import { requireSession } from '@/server/session';
 import { getBuyerRequest, getEnquiryParties } from '@/server/services/directory';
@@ -61,6 +61,7 @@ export default async function CompareQuotesPage({ params }: { params: Promise<{ 
       },
     ];
   });
+  const quotationOf = new Map((quotes ?? []).map((q) => [q.enquiry_id as string, q.id as string]));
   const comparison = cards.length >= 2 ? compareQuotes(cards, new Date()) : null;
   return (
     <>
@@ -90,13 +91,13 @@ export default async function CompareQuotesPage({ params }: { params: Promise<{ 
               qty: c.quantity === 'multiple' ? t('col.multiple') : `${c.quantity} ${c.unit}`,
               total: (
                 <strong>
-                  {c.currency} {formatAmount(c.total)}
+                  {money(c.currency, c.total)}
                 </strong>
               ),
-              valid: new Date(c.validUntil).toLocaleDateString(locale),
+              valid: new Date(c.validUntil).toLocaleDateString(locale, { timeZone: 'Asia/Kuala_Lumpur' }),
               status: <StatusBadge label={t(`quoteStatus.${c.status}`)} tone={TONE[c.status] ?? 'neutral'} />,
               action: (
-                <Link href={`/enquiries/${c.id}`} locale={locale} className="btn btn-secondary btn-sm">
+                <Link href={`/enquiries/quotation/${quotationOf.get(c.id)}`} locale={locale} className="btn btn-secondary btn-sm">
                   {t('viewOffer')}
                 </Link>
               ),
