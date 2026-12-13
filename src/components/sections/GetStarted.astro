@@ -59,7 +59,6 @@ const f = gs.features;
           <li><span class="steps__n" aria-hidden="true">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>
         ))}
       </ol>
-      <p class="steps__note">{gs.steps.note}</p>
     </div>
   </div>
 </section>
@@ -126,7 +125,6 @@ const f = gs.features;
   .steps li:not(:last-child)::before { content: ''; position: absolute; left: 21px; top: 52px; bottom: 8px; width: 2px; background: var(--border-strong); }
   .steps h3 { font-size: 1.35rem; line-height: 44px; }
   .steps li p { color: var(--text-muted); line-height: 1.55; max-width: 34ch; }
-  .steps__note { padding-top: 0.25rem; font-weight: 600; color: var(--text); }
   @media (min-width: 900px) {
     .steps ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
     .steps li { padding: 0 0 1.75rem; }

@@ -1,14 +1,13 @@
 {
   "_readme": "All copy and figures for the page. Every number must be in docs/plan.md → Verified facts. Items with \"verify\": true stay hidden until the user confirms; items with \"pending\" are rendered as placeholders. Media fields reference ids in media.json.",
   "meta": {
-    "title": "INOK · Idhu Namme Oru Kedai | Digital Marketing Strategist Programme",
-    "description": "INOK (Idhu Namme Oru Kedai, 'this is our shop'): a 26-day digital marketing certification programme delivered by GET Academy, with six days of hands-on training in Ipoh and 20 days of mentored implementation for Malaysian Indian entrepreneurs.",
+    "title": "INOK | Business directory and Digital Marketing Strategist Programme",
+    "description": "INOK is a business directory open to every business, and the home of a 26-day digital marketing certification programme delivered by GET Academy, with six days of hands-on training in Ipoh and 20 days of mentored implementation for Malaysian Indian entrepreneurs.",
     "lang": "en"
   },
   "brand": {
     "name": "INOK",
-    "expansion": "Idhu Namme Oru Kedai",
-    "meaning": "This is our shop",
+    "expansion": "Business directory",
     "language": "Tamil",
     "_note": "INOK is the page/initiative brand. GET Academy stays the named programme deliverer everywhere facts are stated. Logo is the built-in SVG wordmark (src/components/Logo.astro)."
   },
@@ -66,7 +65,7 @@
     }
   },
   "hero": {
-    "eyebrow": "Idhu Namme Oru Kedai · This is our shop",
+    "eyebrow": "INOK business directory",
     "headline": "From local kedai to digital strategist",
     "subline": "Six days of hands-on training in Ipoh, then 20 days of mentored implementation. Malaysian Indian entrepreneurs built the skills to market and sell online.",
     "image": "hero-01",
@@ -93,7 +92,7 @@
   "about": {
     "heading": "Why INOK",
     "body": [
-      "INOK stands for Idhu Namme Oru Kedai, Tamil for \"this is our shop\". Every entrepreneur came with a business of their own and was paired with a Gen Z partner, and every lesson was about growing that business.",
+      "Every entrepreneur came with a business of their own and was paired with a Gen Z partner, and every lesson was about growing that business.",
       "Small businesses in the Malaysian Indian community often have strong products but little time or support to take them online. INOK was designed to change that: practical digital-marketing skills, taught in person, then applied to a real business with a mentor alongside.",
       "Over six days in Ipoh, participants worked through strategy, content, advertising, AI tools and marketplace selling with practitioners who run these campaigns for a living. They then spent 20 days putting it to work online, with a mentor checking in along the way.",
       "The Program Pensijilan Digital Marketing Strategist was delivered by GET Academy with funding from MITRA, the Malaysian Indian Community Transformation Unit, and certified by SEGi College Subang Jaya, GET Academy's strategic educational partner within SEGi University & Colleges."
@@ -653,7 +652,7 @@
   "footer": {
     "address": "Level 33, Ilham Tower, Kuala Lumpur",
     "website": "https://geta.com.my",
-    "tagline": "INOK · Idhu Namme Oru Kedai. A programme delivered by GET Academy.",
+    "tagline": "INOK business directory. A programme delivered by GET Academy.",
     "socials": [],
     "legal": "© 2026 GET Academy (Global Experiential Training Academy).",
     "backToTop": "Back to top"
@@ -759,7 +758,7 @@
   "interviews": {
     "eyebrow": "Interviews",
     "heading": "In their own words",
-    "intro": "Sit down with the business owners of Idhu Namma Oru Kedai: what they sell, what it took to start, and what keeps them going. Two conversations run as short series, and more participants speak to camera below.",
+    "intro": "Sit down with the business owners of INOK: what they sell, what it took to start, and what keeps them going. Two conversations run as short series, and more participants speak to camera below.",
     "items": [
       {
         "media": "voice-1",
@@ -1030,7 +1029,7 @@
     "_note": "Introduces the INOK marketplace (app.inok.my). Paths are relative to app.origin. No counts or statistics: the directory and catalogue are still filling up. The drawings are decorative.",
     "heading": "Get started with INOK",
     "about": {
-      "lead": "INOK is an online directory and marketplace open to every business. The name is Tamil for “this is our shop”, and that is the idea: one place where any business can be found, contacted and bought from.",
+      "lead": "INOK is an online directory and marketplace open to every business. Browse the directory by category and location, see what each business sells, and contact the one that fits what you need.",
       "body": "Our aim is to help more local businesses win real customers. If you run a business, you get a free page that shows what you sell and brings enquiries to you. If you are buying, you can find a supplier, ask questions and compare quotations before you agree to anything. And because growing takes more than sales, INOK also points you to funding, training and trade fairs that suit your business."
     },
     "signIn": {
@@ -1106,8 +1105,7 @@
           "title": "Agree",
           "text": "Accept the quotation you want. Both sides keep a record of what was agreed."
         }
-      ],
-      "note": "You pay the business directly. INOK records the agreement but does not hold or move money."
+      ]
     }
   },
   "app": {
