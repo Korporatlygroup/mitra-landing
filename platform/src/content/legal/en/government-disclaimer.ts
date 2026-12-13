@@ -3,66 +3,43 @@ import type { LegalDocument } from '@/lib/legal';
 export const governmentDisclaimer: LegalDocument = {
   title: 'Government Assistance Notice',
   intro:
-    'The Government Assistance Navigator helps small businesses find public programmes. It is guidance, not an application, an approval or an official decision. This is a draft for management review and is not yet in force.',
+    'INOK helps businesses discover government assistance programmes and related opportunities. This notice explains what our guidance does and does not do.',
   sections: [
     {
       id: 'independent',
-      title: '1. INOK is independent',
+      title: 'INOK is independent',
       blocks: [
-        { p: 'INOK is not a government agency and is not automatically affiliated with, endorsed by or acting for any ministry, agency or programme shown on these pages. Names of agencies and programmes are used only to say what they are. Agency logos or crests are not shown unless the agency has given written permission.' },
+        { p: 'INOK is not a government agency. It is not affiliated with, endorsed by or acting for any ministry, agency or programme provider unless this is expressly stated with that organisation\'s authorisation. Agency and programme names are used only to identify them.' },
       ],
     },
     {
       id: 'sources',
-      title: '2. Where the information comes from',
+      title: 'Sources and accuracy',
       blocks: [
-        { p: 'Programme information is taken from the official sources linked on each programme page. People at INOK review each record against its official source before it is published. Records that have not been verified are not published as active.' },
+        { p: 'Programme information is drawn from official sources, which are linked from each programme page, and is reviewed before publication. Each page shows when the information was last verified.' },
+        { p: 'Eligibility rules, amounts, documents and dates can change without notice. Confirm current requirements and availability with the official source before relying on them. Where we cannot confirm that a programme is open, we do not show it as open.' },
       ],
     },
     {
-      id: 'changes',
-      title: '3. Requirements change',
+      id: 'recommendations',
+      title: 'Personalised recommendations',
       blocks: [
-        { p: 'Eligibility rules, amounts, dates and documents can change without notice. Each programme page shows the date we last verified it. Application dates and availability must be checked with the agency before you rely on them. When we cannot confirm that a programme is still open, we show its status as unknown.' },
+        { p: 'Recommendations may be personalised using your business profile and the answers you give, compared with published programme criteria. A match or ranking is preliminary guidance. It is not a decision on eligibility and does not guarantee approval or funding. The absence of a match is not a refusal.' },
       ],
     },
     {
-      id: 'matching',
-      title: '4. Matching results are preliminary guidance',
+      id: 'applications',
+      title: 'Applications and fees',
       blocks: [
-        { p: 'The finder compares what you tell it with published programme criteria. A match, or a high ranking, is not a decision on your eligibility and does not mean you will qualify, be approved or receive funding. Not matching is not a refusal either.' },
-      ],
-    },
-    {
-      id: 'apply',
-      title: '5. Apply only through the official channel',
-      blocks: [
-        { p: 'Applications are submitted to the responsible agency through its official channel, using the official link on the programme page. The agency makes the final decision. INOK does not approve grants, issue government financing, or act on your behalf with an agency.' },
-        { p: 'INOK does not charge any official government application fee on an agency\'s behalf and does not ask you to pay to be considered for a government programme, unless a specific service is described and authorised in writing. Be careful of anyone who asks you for money to "guarantee" an approval.' },
-      ],
-    },
-    {
-      id: 'each-programme',
-      title: '6. What every programme page shows',
-      blocks: [
-        {
-          ul: [
-            'the responsible agency and the programme name;',
-            'the type of assistance and the intended beneficiary;',
-            'the official source and the last verified date;',
-            'the application deadline, or that it is unknown;',
-            'the requirements, as published by the agency;',
-            'the official application link;',
-            'this notice: INOK is not affiliated with the agency and does not decide eligibility.',
-          ],
-        },
+        { p: 'Applications are subject to the provider\'s official requirements and must be made through its official channel. The programme provider makes the final decision. INOK does not approve grants or financing and does not act for you before an agency.' },
+        { p: 'INOK does not charge government application fees and will never offer to secure an approval for payment. Be cautious of anyone who does.' },
       ],
     },
     {
       id: 'corrections',
-      title: '7. Corrections and reports',
+      title: 'Corrections',
       blocks: [
-        { p: 'We correct or remove information that is out of date. If you see a mistake, please write to {supportEmail} with the programme name and the correct official source. Saved programmes, notes and tracking are private to your organisation.' },
+        { p: 'If you find information that is incorrect or out of date, send the programme name and the official source to {contact}. Your saved programmes, notes and application tracking are not public.' },
       ],
     },
   ],

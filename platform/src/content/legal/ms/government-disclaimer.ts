@@ -3,66 +3,43 @@ import type { LegalDocument } from '@/lib/legal';
 export const governmentDisclaimer: LegalDocument = {
   title: 'Notis Bantuan Kerajaan',
   intro:
-    'Pemandu Bantuan Kerajaan membantu perniagaan kecil mencari program awam. Ia ialah panduan, bukan permohonan, kelulusan atau keputusan rasmi. Ini ialah draf untuk semakan pengurusan dan belum berkuat kuasa.',
+    'INOK membantu perniagaan menemui program bantuan kerajaan dan peluang berkaitan. Notis ini menerangkan apa yang dilakukan dan tidak dilakukan oleh panduan kami.',
   sections: [
     {
       id: 'independent',
-      title: '1. INOK bersikap bebas',
+      title: 'INOK adalah bebas',
       blocks: [
-        { p: 'INOK bukan agensi kerajaan dan tidak secara automatik bergabung dengan, disokong oleh atau bertindak bagi mana-mana kementerian, agensi atau program yang ditunjukkan di halaman ini. Nama agensi dan program digunakan hanya untuk menyatakan apa ia. Logo atau jata agensi tidak ditunjukkan melainkan agensi telah memberi kebenaran bertulis.' },
+        { p: 'INOK bukan agensi kerajaan. Ia tidak bergabung dengan, tidak disokong oleh dan tidak bertindak bagi pihak mana-mana kementerian, agensi atau penyedia program melainkan dinyatakan dengan jelas dengan kebenaran organisasi itu. Nama agensi dan program digunakan hanya untuk mengenal pasti mereka.' },
       ],
     },
     {
       id: 'sources',
-      title: '2. Dari mana maklumat datang',
+      title: 'Sumber dan ketepatan',
       blocks: [
-        { p: 'Maklumat program diambil daripada sumber rasmi yang dipautkan pada setiap halaman program. Kakitangan INOK menyemak setiap rekod berbanding sumber rasminya sebelum diterbitkan. Rekod yang belum disahkan tidak diterbitkan sebagai aktif.' },
+        { p: 'Maklumat program diambil daripada sumber rasmi, yang dipautkan pada setiap halaman program, dan disemak sebelum diterbitkan. Setiap halaman menunjukkan bila maklumat itu terakhir disahkan.' },
+        { p: 'Syarat kelayakan, jumlah, dokumen dan tarikh boleh berubah tanpa notis. Sahkan syarat semasa dan ketersediaan dengan sumber rasmi sebelum bergantung padanya. Jika kami tidak dapat mengesahkan bahawa sesuatu program dibuka, kami tidak memaparkannya sebagai dibuka.' },
       ],
     },
     {
-      id: 'changes',
-      title: '3. Syarat berubah',
+      id: 'recommendations',
+      title: 'Cadangan diperibadikan',
       blocks: [
-        { p: 'Syarat kelayakan, jumlah, tarikh dan dokumen boleh berubah tanpa notis. Setiap halaman program menunjukkan tarikh kami terakhir mengesahkannya. Tarikh permohonan dan ketersediaan mesti disemak dengan agensi sebelum anda bergantung kepadanya. Apabila kami tidak dapat mengesahkan program masih dibuka, kami menunjukkan statusnya sebagai tidak diketahui.' },
+        { p: 'Cadangan mungkin diperibadikan berdasarkan profil perniagaan dan jawapan anda, dibandingkan dengan kriteria program yang diterbitkan. Padanan atau kedudukan ialah panduan awal. Ia bukan keputusan kelayakan dan tidak menjamin kelulusan atau pembiayaan. Ketiadaan padanan bukan penolakan.' },
       ],
     },
     {
-      id: 'matching',
-      title: '4. Keputusan pemadanan ialah panduan awal',
+      id: 'applications',
+      title: 'Permohonan dan fi',
       blocks: [
-        { p: 'Pencari membandingkan apa yang anda nyatakan dengan kriteria program yang diterbitkan. Padanan, atau kedudukan tinggi, bukan keputusan tentang kelayakan anda dan tidak bermakna anda akan layak, diluluskan atau menerima pembiayaan. Tidak sepadan juga bukan penolakan.' },
-      ],
-    },
-    {
-      id: 'apply',
-      title: '5. Mohon hanya melalui saluran rasmi',
-      blocks: [
-        { p: 'Permohonan dihantar kepada agensi yang bertanggungjawab melalui saluran rasminya, menggunakan pautan rasmi pada halaman program. Agensi membuat keputusan akhir. INOK tidak meluluskan geran, tidak mengeluarkan pembiayaan kerajaan, dan tidak bertindak bagi pihak anda dengan agensi.' },
-        { p: 'INOK tidak mengenakan sebarang yuran permohonan rasmi kerajaan bagi pihak agensi dan tidak meminta anda membayar untuk dipertimbangkan bagi program kerajaan, melainkan perkhidmatan khusus diterangkan dan dibenarkan secara bertulis. Berhati-hati terhadap sesiapa yang meminta wang untuk "menjamin" kelulusan.' },
-      ],
-    },
-    {
-      id: 'each-programme',
-      title: '6. Apa yang ditunjukkan setiap halaman program',
-      blocks: [
-        {
-          ul: [
-            'agensi yang bertanggungjawab dan nama program;',
-            'jenis bantuan dan penerima yang dimaksudkan;',
-            'sumber rasmi dan tarikh terakhir disahkan;',
-            'tarikh tutup permohonan, atau bahawa ia tidak diketahui;',
-            'syarat, seperti diterbitkan agensi;',
-            'pautan permohonan rasmi;',
-            'notis ini: INOK tidak bergabung dengan agensi dan tidak menentukan kelayakan.',
-          ],
-        },
+        { p: 'Permohonan tertakluk kepada syarat rasmi penyedia dan mesti dibuat melalui saluran rasminya. Penyedia program membuat keputusan muktamad. INOK tidak meluluskan geran atau pembiayaan dan tidak bertindak bagi pihak anda di hadapan agensi.' },
+        { p: 'INOK tidak mengenakan fi permohonan kerajaan dan tidak akan menawarkan untuk mendapatkan kelulusan dengan bayaran. Berhati-hati dengan sesiapa yang berbuat demikian.' },
       ],
     },
     {
       id: 'corrections',
-      title: '7. Pembetulan dan laporan',
+      title: 'Pembetulan',
       blocks: [
-        { p: 'Kami membetulkan atau membuang maklumat yang lapuk. Jika anda melihat kesilapan, sila tulis ke {supportEmail} dengan nama program dan sumber rasmi yang betul. Program tersimpan, nota dan penjejakan adalah persendirian kepada organisasi anda.' },
+        { p: 'Jika anda menemui maklumat yang salah atau lapuk, hantar nama program dan sumber rasminya kepada {contact}. Program yang anda simpan, nota dan penjejakan permohonan tidak diumumkan.' },
       ],
     },
   ],

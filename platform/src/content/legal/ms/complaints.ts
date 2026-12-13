@@ -1,87 +1,71 @@
 import type { LegalDocument } from '@/lib/legal';
 
 export const complaints: LegalDocument = {
-  title: 'Aduan dan Piawaian Komuniti',
+  title: 'Aduan dan Standard Komuniti',
   intro:
-    'Cara melaporkan masalah di INOK, apa yang kami lakukan dengan laporan, dan apa yang kami jangka daripada semua pengguna platform. Ini ialah draf untuk semakan pengurusan dan belum berkuat kuasa.',
+    'Standard ini terpakai kepada semua pengguna INOK. Halaman ini juga menerangkan cara melaporkan masalah dan apa yang mungkin berlaku selepas itu.',
   sections: [
     {
-      id: 'report',
-      title: '1. Apa yang boleh dilaporkan',
+      id: 'standards',
+      title: 'Standard komuniti',
       blocks: [
-        {
-          ul: [
-            'penipuan atau pembekal atau pembeli yang mencurigakan;',
-            'penyenaraian perniagaan yang palsu atau mengelirukan, atau produk yang diperihalkan secara mengelirukan;',
-            'komunikasi kasar atau mengancam;',
-            'kandungan haram atau barangan terlarang;',
-            'masalah privasi atau permintaan data (lihat Notis Privasi);',
-            'maklumat program kerajaan yang salah atau lapuk;',
-            'permintaan membetulkan penyenaraian anda sendiri;',
-            'pertikaian dengan penjual atau pembeli yang anda temui di INOK.',
-          ],
-        },
-      ],
-    },
-    {
-      id: 'how',
-      title: '2. Cara melapor',
-      blocks: [
+        { p: 'Perkara berikut tidak dibenarkan di INOK:' },
         {
           table: {
-            head: ['Apa', 'Bagaimana'],
+            head: ['Kelakuan', 'Contoh'],
             rows: [
-              ['Penyenaraian, produk, ulasan atau permintaan pembeli', 'Gunakan pilihan "Lapor" pada halaman itu (anda perlu log masuk). Pilih sebab dan tambah nota ringkas.'],
-              ['Aduan privasi atau permintaan data', 'Akaun saya, "Permintaan data anda", atau e-mel ke {privacyEmail}.'],
-              ['Perkara lain, termasuk penipuan dan pertikaian', 'E-mel ke {supportEmail} dengan alamat halaman, nama yang terlibat dan apa yang berlaku. Jangan hantar imej kad pengenalan atau butiran bank.'],
-              ['Maklumat program kerajaan yang salah', 'E-mel ke {supportEmail} dengan nama program dan sumber rasmi yang betul.'],
+              ['Penipuan dan identiti palsu', 'Perniagaan rekaan, penyamaran, permintaan kod keselamatan'],
+              ['Salah nyata', 'Kelayakan, pensijilan atau sokongan palsu'],
+              ['Penyenaraian mengelirukan', 'Penerangan, harga atau imej tidak tepat, ulasan rekaan'],
+              ['Komunikasi kesat', 'Ugutan, gangguan atau ucapan kebencian'],
+              ['Spam dan penuaian data', 'Mesej pukal tidak diminta, mengumpul butiran hubungan tanpa kuasa'],
+              ['Pelanggaran harta intelek', 'Barang tiruan, penggunaan nama, tanda atau imej tanpa kebenaran'],
+              ['Salah laku komersial', 'Menyalahgunakan sebut harga atau perjanjian, sengaja tidak menunaikan komitmen'],
+              ['Tawaran haram atau tidak selamat', 'Barang dan perkhidmatan terlarang, dicuri atau tidak berlesen'],
             ],
           },
         },
-        { note: 'Pengurusan: sahkan alamat e-mel aduan dan sasaran masa respons sebelum penerbitan. Draf ini mencadangkan pengakuan dalam 3 hari bekerja dan balasan dalam 14 hari.' },
       ],
     },
     {
-      id: 'process',
-      title: '3. Apa berlaku seterusnya',
-      blocks: [
-        { p: 'Kami merekod laporan anda, menyemaknya berbanding apa yang kami lihat di platform dan boleh meminta maklumat daripada kedua-dua pihak. Laporan tentang penyenaraian dan produk disemak oleh kakitangan INOK yang mempunyai kebenaran sewajarnya. Kami boleh menyembunyikan atau menggantung kandungan atau akaun semasa menyiasat, meminta penjual membetulkan penyenaraian, menarik balik pengesahan, atau membuang kandungan atau akaun. Kami memberitahu anda hasilnya jika boleh. Kami tidak sentiasa dapat berkongsi butiran tindakan terhadap pengguna lain.' },
-      ],
-    },
-    {
-      id: 'limits',
-      title: '4. Apa yang INOK boleh dan tidak boleh lakukan',
-      blocks: [
-        { p: 'INOK boleh menyederhanakan apa yang muncul di platform dan bertindak ke atas akaunnya sendiri. INOK tidak menerima atau memegang pembayaran antara pembeli dan penjual, maka ia tidak boleh memaksa penjual membayar balik, menghantar atau menunaikan, dan tidak menjamin sebarang urus niaga. Bagi pertikaian pembayaran atau penghantaran, hubungi pihak lain secara bertulis dahulu dan simpan rekod. Anda juga boleh menghubungi Kementerian Perdagangan Dalam Negeri dan Kos Sara Hidup (KPDN) atau Tribunal Tuntutan Pengguna jika undang-undang memberi hak itu, bank anda, atau polis bagi penipuan yang disyaki.' },
-      ],
-    },
-    {
-      id: 'standards',
-      title: '5. Piawaian komuniti',
+      id: 'report',
+      title: 'Cara melaporkan masalah',
       blocks: [
         {
-          ul: [
-            'Jujur tentang siapa anda dan apa yang anda tawarkan.',
-            'Berhormat. Penderaan, ancaman dan kebencian tidak dibenarkan.',
-            'Jangan menyiarkan barangan haram, palsu atau tidak selamat, atau ulasan palsu.',
-            'Jangan mengumpul atau menyalahgunakan butiran hubungan orang lain.',
-            'Berurusan dengan adil: jangan menekan pembeli membayar di luar terma dipersetujui atau berkongsi kod keselamatan.',
-          ],
+          table: {
+            head: ['Perkara', 'Cara melaporkan'],
+            rows: [
+              ['Penyenaraian, produk, ulasan atau permintaan', 'Log masuk dan gunakan pilihan lapor pada halaman itu'],
+              ['Masalah dengan perjanjian', 'Buka perjanjian dan pilih "Laporkan isu" semasa kerja sedang berjalan atau menunggu pengesahan'],
+              ['Aduan privasi atau permintaan data', 'Akaun saya, "Permintaan data anda", atau e-mel {contact}'],
+              ['Penipuan, pertikaian, harta intelek atau perkara lain', 'E-mel {contact} dengan alamat halaman, nama pihak terlibat dan apa yang berlaku'],
+            ],
+          },
         },
+        { p: 'Simpan mesej dan rekod yang berkaitan. Jangan hantar imej kad pengenalan atau butiran bank.' },
       ],
     },
     {
-      id: 'suspension',
-      title: '6. Penggantungan dan rayuan',
+      id: 'review',
+      title: 'Semakan dan penyederhanaan',
       blocks: [
-        { p: 'Jika munasabah kami memberitahu sebab akaun atau penyenaraian digantung dan cara memberi maklum balas. Anda boleh membalas ke {supportEmail} dengan bukti dan kami akan menyemak semula keputusan itu.' },
+        { p: 'Kami menyemak laporan berdasarkan maklumat yang ada di Platform dan boleh meminta maklumat lanjut daripada pihak terlibat. Semasa atau selepas semakan, kami boleh menyembunyikan atau membuang kandungan, meminta pembetulan, menarik balik pengesahan, atau mengehadkan, menggantung atau menutup akaun.' },
+        { p: 'Kami akan memaklumkan keputusan jika sesuai. Kami mungkin tidak dapat berkongsi butiran tindakan terhadap pengguna lain.' },
       ],
     },
     {
-      id: 'authorities',
-      title: '7. Eskalasi kepada pihak berkuasa',
+      id: 'appeals',
+      title: 'Rayuan',
       blocks: [
-        { p: 'Kami boleh melaporkan perkara serius (penipuan, ancaman, barangan haram, insiden keselamatan) kepada polis atau pihak berkuasa lain, dan boleh membalas permintaan sah mereka. Pelanggaran data peribadi dilaporkan kepada Pesuruhjaya Perlindungan Data Peribadi seperti dikehendaki undang-undang.' },
+        { p: 'Jika kandungan atau akaun anda disekat, anda boleh meminta keputusan itu disemak semula dengan menulis kepada {contact} berserta sebab dan bukti sokongan.' },
+      ],
+    },
+    {
+      id: 'disputes',
+      title: 'Pertikaian dan eskalasi',
+      blocks: [
+        { p: 'INOK tidak memegang bayaran antara pengguna, tidak boleh memerintahkan bayaran balik atau pelaksanaan dan tidak memutuskan pertikaian komersial. Bagi pertikaian bayaran atau penghantaran, tulis kepada pihak satu lagi terlebih dahulu. Bergantung pada perkara itu, anda juga boleh merujuk kepada Kementerian Perdagangan Dalam Negeri dan Kos Sara Hidup (KPDN), Tribunal Tuntutan Pengguna, bank anda atau polis.' },
+        { p: 'Kami boleh melaporkan penipuan, ugutan, barang haram atau insiden keselamatan yang disyaki kepada pihak berkuasa yang berkenaan dan memenuhi permintaan sah mereka.' },
       ],
     },
   ],

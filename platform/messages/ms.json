@@ -62,9 +62,9 @@
     "passwordHint": "Sekurang-kurangnya 10 aksara, dengan huruf besar, huruf kecil dan nombor.",
     "displayName": "Nama anda",
     "language": "Bahasa",
-    "acceptTerms": "Saya terima Terma Penggunaan",
+    "acceptTerms": "Saya terima Terma Perkhidmatan",
     "acceptPrivacy": "Saya terima Notis Privasi",
-    "readTerms": "Baca Terma Penggunaan",
+    "readTerms": "Baca Terma Perkhidmatan",
     "readPrivacy": "Baca Notis Privasi",
     "submit": "Buat akaun",
     "haveAccount": "Sudah ada akaun?",
@@ -753,7 +753,7 @@
   },
   "legal": {
     "draftBanner": "DRAF. Teks ini belum disemak oleh peguam dan belum muktamad.",
-    "termsTitle": "Terma Penggunaan",
+    "termsTitle": "Terma Perkhidmatan",
     "termsBody": "Terma ini hanyalah pemegang tempat. Terma muktamad akan menerangkan cara anda boleh menggunakan INOK, apa yang kami harapkan daripada anda dan apa yang anda boleh harapkan daripada kami.",
     "privacyTitle": "Notis Privasi",
     "privacyBody": "Notis ini hanyalah pemegang tempat. Notis muktamad akan menerangkan data peribadi apa yang kami simpan, sebabnya, berapa lama, dan cara anda boleh meminta kami mengubah atau memadamnya."
@@ -813,12 +813,12 @@
     "invalid_input": "Sila semak apa yang anda taip.",
     "password_weak": "Gunakan sekurang-kurangnya 10 aksara, dengan huruf besar, huruf kecil dan nombor.",
     "password_same": "Sila pilih kata laluan yang tidak anda gunakan sebentar tadi.",
-    "terms_required": "Sila terima kedua-dua Terma Penggunaan dan Notis Privasi.",
+    "terms_required": "Sila terima kedua-dua Terma Perkhidmatan dan Notis Privasi.",
     "invalid_code": "Kod itu tidak betul. Sila cuba lagi.",
     "invalid_language": "Sila pilih bahasa.",
     "login_failed": "E-mel atau kata laluan tidak betul. Jika anda baru membuat akaun, sahkan e-mel anda dahulu.",
     "email_failed": "Jemputan telah disimpan tetapi e-mel tidak dapat dihantar. Batalkan dan cuba lagi.",
-    "consent_required": "Sila terima Terma Penggunaan dan Notis Privasi dahulu (Akaun saya).",
+    "consent_required": "Sila terima Terma Perkhidmatan dan Notis Privasi dahulu (Akaun saya).",
     "invalid_consent": "Berlaku masalah. Sila cuba lagi.",
     "invalid_preference": "Berlaku masalah. Sila cuba lagi.",
     "invalid_throttle": "Berlaku masalah. Sila cuba lagi.",
@@ -959,7 +959,7 @@
   },
   "consent": {
     "title": "Semak dan terima terma serta privasi",
-    "intro": "Untuk membuat organisasi atau menerima jemputan, sila terima Terma Penggunaan dan Notis Privasi semasa (versi 2026-07).",
+    "intro": "Untuk membuat organisasi atau menerima jemputan, sila terima Terma Perkhidmatan dan Notis Privasi semasa (versi 2026-07).",
     "submit": "Terima dan teruskan"
   },
   "forgot": {
@@ -2287,13 +2287,9 @@
     }
   },
   "legalUi": {
-    "draftTitle": "DRAF untuk semakan pengurusan.",
-    "draftBody": "Teks ini belum diluluskan pengurusan atau disemak peguam, belum berkuat kuasa dan boleh berubah. Butiran syarikat dalam [kurungan] masih perlu diberikan.",
-    "translationPending": "Terjemahan Tamil sedang disediakan dan mesti disemak sebelum digunakan. Teks Inggeris dipaparkan.",
+    "backToTop": "Kembali ke atas",
     "contents": "Kandungan",
     "otherPolicies": "Dasar lain",
-    "effective": "Berkuat kuasa",
-    "effectivePending": "belum berkuat kuasa",
     "updated": "Dikemas kini",
     "navPrivacy": "Notis Privasi",
     "navTerms": "Terma Perkhidmatan",

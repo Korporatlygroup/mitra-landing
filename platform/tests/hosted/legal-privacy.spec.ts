@@ -2,19 +2,18 @@ import { expect, test } from '@playwright/test';
 import { msg } from '../e2e/support/i18n';
 import { account, anon, guardStaging, lit, loginUi, remoteRows, remoteSql, run } from './support';
 
-// Hosted staging: legal pages (drafts behind the access gate), sign-up consent controls, data requests and marketing consent.
+// Hosted staging: legal pages (behind the access gate), sign-up consent controls, data requests and marketing consent.
 test.describe.configure({ mode: 'serial' });
 test.beforeAll(guardStaging);
 
 const SLUGS = ['privacy', 'terms', 'marketplace-policy', 'cookies', 'government-disclaimer', 'complaints'];
 
 for (const locale of ['en', 'ms', 'ta']) {
-  test(`legal pages on the Worker in ${locale}: open, draft banner, noindex`, async ({ page }) => {
+  test(`legal pages on the Worker in ${locale}: open and clean`, async ({ page }) => {
     for (const slug of SLUGS) {
       const r = await page.goto(`/${locale}/${slug}`);
       expect(r?.status(), slug).toBe(200);
-      await expect(page.getByTestId('legal-draft-banner'), slug).toBeVisible();
-      await expect(page.locator('meta[name=robots]'), slug).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('main'), slug).not.toContainText(/to be provided|management review|not yet in force|\[/i);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     }
   });
