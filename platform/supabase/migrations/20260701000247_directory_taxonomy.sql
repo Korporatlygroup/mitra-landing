@@ -13,8 +13,9 @@
 --
 -- Additive: new tables, new nullable or defaulted columns, re-declared functions. No row is deleted; no state value is changed.
 -- search_listings gains optional parameters (old named-argument calls keep working).
--- Rollback: the previous application ignores the new tables and columns. To restore the previous search signature, recreate
--- search_listings(text, text, text, integer, integer) from migration 20260701000013 (body unchanged there).
+-- Rollback: the previous application ignores the new tables and columns, and its named-argument calls work with the new
+-- search_listings, so no function has to be restored (recreating the old signature beside the new one would make calls ambiguous).
+-- The previous home page asks for every active category one by one: when rolling back, also set active = false on the new categories.
 
 ------------------------------------------------------------------------------------------------
 -- 1. Groups and categories
@@ -468,6 +469,11 @@ begin
     halal_status = excluded.halal_status, halal_issuer = excluded.halal_issuer, halal_cert_ref = excluded.halal_cert_ref,
     halal_expiry = excluded.halal_expiry, updated_at = now(), updated_by = excluded.updated_by;
 
+  -- Withdrawing or weakening a declaration takes effect on the public page at once; a new or stronger claim waits for review.
+  update public.business_listings set live_halal_status = v_halal, live_halal_issuer = null, live_halal_cert_ref = null, live_halal_expiry = null
+  where org_id = p_org and live_halal_status <> 'not_provided' and live_halal_status <> v_halal
+    and (v_halal in ('not_provided', 'not_halal') or (v_halal = 'self_declared_suitable' and live_halal_status = 'certified_declared'));
+
   -- Position 1 was written by the trigger; the other categories follow in the given order.
   delete from public.business_profile_categories where org_id = p_org and position > 1;
   insert into public.business_profile_categories (org_id, category_id, position)
@@ -777,3 +783,80 @@ revoke all on function private.sync_primary_category(), private.valid_country(te
   from public, anon, authenticated, service_role;
 revoke all on function public.search_listings(text, text, text, integer, integer, text[], text, text) from public, anon, authenticated;
 grant execute on function public.search_listings(text, text, text, integer, integer, text[], text, text) to anon, authenticated;
+
+------------------------------------------------------------------------------------------------
+-- Request matching: a business outside Malaysia is matched to a Malaysian state only when it lists that state.
+-- (Both functions are otherwise unchanged; create or replace keeps their grants.)
+------------------------------------------------------------------------------------------------
+create or replace function private.compute_candidates(p_request uuid, p_broaden boolean)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  r public.buyer_requests;
+  v_n integer;
+begin
+  select * into r from public.buyer_requests where id = p_request;
+  delete from public.request_seller_matches where request_id = p_request and status = 'candidate';
+
+  with svc as (
+    select s.org_id, (s.nationwide and l.live_country = 'MY') as nationwide, (r.target_state = any (s.areas)) as in_area, s.min_order_qty, s.min_order_unit,
+           s.lead_time_days, l.published_at
+    from public.business_services s
+    join public.business_listings l on l.org_id = s.org_id and l.live_status = 'published' and l.accepting_requests
+    join public.organisations o on o.id = s.org_id and o.status = 'active' and o.type = 'business'
+    where s.category_id = r.category_id
+      and s.org_id <> r.buyer_org_id
+      and ((s.nationwide and l.live_country = 'MY') or r.target_state = any (s.areas) or (p_broaden and l.live_country = 'MY'))
+      -- a stated minimum order in the same unit that the request is below is a known mismatch: do not invite
+      and not (s.min_order_qty is not null and r.quantity is not null and r.unit is not null
+               and lower(s.min_order_unit) = lower(r.unit) and r.quantity < s.min_order_qty)
+  ), best as (
+    select distinct on (org_id) * from svc order by org_id, (nationwide or in_area) desc, published_at
+  )
+  insert into public.request_seller_matches (request_id, seller_org_id, reason_codes, caution_codes)
+  select p_request, b.org_id,
+    array_remove(array[
+      'category_match',
+      case when b.nationwide then 'serves_nationwide' when b.in_area then 'serves_state' end,
+      case when r.quantity is not null and b.min_order_qty is not null and lower(b.min_order_unit) = lower(coalesce(r.unit, '')) then 'min_order_ok' end,
+      case when r.needed_by is not null and b.lead_time_days is not null and r.needed_by >= current_date + b.lead_time_days then 'lead_time_ok' end
+    ], null),
+    array_remove(array[
+      case when not (b.nationwide or b.in_area) then 'outside_requested_area' end,
+      case when r.needed_by is not null and b.lead_time_days is not null and r.needed_by < current_date + b.lead_time_days then 'lead_time_tight' end,
+      case when r.quantity is not null and b.min_order_qty is not null and lower(b.min_order_unit) <> lower(coalesce(r.unit, '')) then 'min_order_unit_differs' end
+    ], null)
+  from best b
+  order by (b.nationwide or b.in_area) desc, b.published_at
+  limit 20
+  on conflict (request_id, seller_org_id) do nothing;
+
+  select count(*) into v_n from public.request_seller_matches where request_id = p_request and status = 'candidate';
+  return v_n;
+end;
+$$;
+
+create or replace function private.board_eligible(p_request uuid, p_seller uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.buyer_requests r
+    join public.organisations bo on bo.id = r.buyer_org_id and bo.status = 'active'
+    join public.organisations so on so.id = p_seller and so.status = 'active' and so.type = 'business'
+    join public.business_listings l on l.org_id = p_seller and l.live_status = 'published' and l.accepting_requests
+    join public.business_services s on s.org_id = p_seller and s.category_id = r.category_id
+    where r.id = p_request and r.status = 'open' and r.visibility = 'eligible_sellers' and r.expires_at > now()
+      and r.buyer_org_id <> p_seller
+      and ((s.nationwide and l.live_country = 'MY') or r.target_state = any (s.areas))
+      and not (s.min_order_qty is not null and r.quantity is not null and r.unit is not null
+               and lower(s.min_order_unit) = lower(r.unit) and r.quantity < s.min_order_qty)
+  );
+$$;

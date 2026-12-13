@@ -73,7 +73,7 @@ export async function quickStep3Action(_prev: FormState, formData: FormData): Pr
   if (existing.length === 0 && (!d.service_name || !slug)) return failure('invalid_service_name', nonSecretValues(p.raw));
   const services = existing.length > 0
     ? existing
-    : [{ name: d.service_name!, description: null, category_slug: slug!, nationwide: d.coverage === 'all', areas: d.coverage === 'state' && profile.state ? [profile.state] : [], min_order_qty: null, min_order_unit: null, lead_time_days: null, capacity_note: null }];
+    : [{ name: d.service_name!, description: null, category_slug: slug!, nationwide: d.coverage === 'all' || !profile.state, areas: d.coverage === 'state' && profile.state ? [profile.state] : [], min_order_qty: null, min_order_unit: null, lead_time_days: null, capacity_note: null }];
   const draft = listing?.draft ?? {};
   const saved = await saveListingDraft(
     supabase,

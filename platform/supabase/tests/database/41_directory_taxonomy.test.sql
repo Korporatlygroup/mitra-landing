@@ -75,7 +75,7 @@ create function tt.found(p jsonb, p_org uuid) returns boolean language sql stabl
   select exists (select 1 from jsonb_array_elements(p -> 'items') i where i ->> 'slug' = tt.slug(p_org))
 $$;
 
-select plan(67);
+select plan(71);
 
 -- ============================ TAXONOMY ============================
 select is((select count(*)::int from public.business_category_groups), 14, 'T1 fourteen industry groups');
@@ -242,6 +242,23 @@ select tt.pg();
 select is((select pg_get_constraintdef(oid) from pg_constraint where conrelid = 'public.gov_assistance_profiles'::regclass and conname ilike '%halal%'),
   'CHECK ((halal = ANY (ARRAY[''certified''::text, ''applying''::text, ''not_certified''::text, ''not_applicable''::text])))', 'X1 private halal field unchanged');
 select is((select halal from public.gov_assistance_profiles where org_id = tt.oid('R')), 'certified', 'X2 and its value is not touched');
+
+-- A weaker declaration applies to the public page at once.
+select tt.prof(tt.oid('F'), 'tt_f_owner', '{"halal_status":"self_declared_suitable"}');
+select is((select live_halal_status || '|' || coalesce(live_halal_issuer, '-') from public.business_listings where org_id = tt.oid('F')),
+  'self_declared_suitable|-', 'W1 dropping a certificate updates the public page at once');
+select tt.prof(tt.oid('F'), 'tt_f_owner', '{"halal_status":"not_provided"}');
+select is((select live_halal_status from public.business_listings where org_id = tt.oid('F')), 'not_provided', 'W2 withdrawing removes it');
+select tt.prof(tt.oid('F'), 'tt_f_owner', '{"halal_status":"self_declared_suitable"}');
+select is((select live_halal_status from public.business_listings where org_id = tt.oid('F')), 'not_provided', 'W3 a new claim waits for review');
+-- A business outside Malaysia serving "nationwide" is not matched to a Malaysian state.
+update public.business_services set nationwide = true, areas = '{}', category_id = (select id from public.business_categories where slug = 'catering') where org_id = tt.oid('S');
+insert into public.buyer_requests (id, buyer_org_id, created_by, category_id, title, description, target_state)
+values ('00000000-0000-4000-8000-000000000f41', tt.oid('R'), gen_random_uuid(), (select id from public.business_categories where slug = 'catering'),
+  'Synthetic request', 'Synthetic description', 'Johor');
+select private.compute_candidates('00000000-0000-4000-8000-000000000f41', false);
+select is((select count(*)::int from public.request_seller_matches where request_id = '00000000-0000-4000-8000-000000000f41' and seller_org_id = tt.oid('S')),
+  0, 'W4 overseas nationwide is not a match for a Malaysian state');
 
 select * from finish();
 rollback;

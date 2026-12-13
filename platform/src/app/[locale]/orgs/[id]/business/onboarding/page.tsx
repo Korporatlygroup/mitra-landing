@@ -310,7 +310,7 @@ export default async function OnboardingPage({
   const stepDefs = [
     { n: 1, key: '1', title: t('ob.s1.title'), done: Boolean(profile), skip: false, req: t('onb2.req1') },
     { n: 2, key: '2', title: t('ob.s2.title'), done: Boolean(profile?.ssm_number), skip: unregistered, req: t('onb2.req2') },
-    { n: 3, key: '3', title: t('ob.s3.title'), done: Boolean(profile?.state), skip: false, req: t('onb2.req3') },
+    { n: 3, key: '3', title: t('ob.s3.title'), done: Boolean(profile?.state || profile?.region), skip: false, req: t('onb2.req3') },
     { n: 4, key: '4', title: t('ob.s4.title'), done: Boolean(rep?.full_name), skip: false, req: t('onb2.req4') },
     { n: 5, key: '5', title: t('ob.s5.title'), done: false, skip: false, req: t('onb2.req5') },
     { n: 6, key: 'review', title: t('onb2.reviewTitle'), done: false, skip: false, req: t('onb2.req6') },

@@ -332,7 +332,7 @@ export function recommendNextStep(args: {
   const { profile, priv, rep, claims } = args;
   if (!profile) return { key: 'start', href: 'onboarding', step: 1 };
   if (profile.registration_status === 'registered' && !profile.ssm_number) return { key: 'registration', href: 'onboarding', step: 2 };
-  if (!profile.state || (priv && !priv.address_line)) return { key: 'location', href: 'onboarding', step: 3 };
+  if (!(profile.state || profile.region) || (priv && !priv.address_line)) return { key: 'location', href: 'onboarding', step: 3 };
   if (!rep) return { key: 'representative', href: 'onboarding', step: 4 };
 
   const byType = new Map(claims.map((c) => [c.claim_type, c]));

@@ -71,7 +71,7 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
   const facts = {
     hasProfile: Boolean(profile),
     registrationDone: Boolean(profile && (profile.registration_status === 'unregistered' || profile.ssm_number)),
-    hasLocation: Boolean(profile?.state),
+    hasLocation: Boolean(profile?.state || profile?.region),
     hasRepresentative: Boolean(rep?.full_name),
     listingWritten: Boolean(draft?.headline && draft?.description),
     listingPublished: listing?.live_status === 'published',
