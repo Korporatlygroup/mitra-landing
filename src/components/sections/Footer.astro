@@ -26,7 +26,7 @@ const { footer, organiser } = site;
 </footer>
 
 <style>
-  .footer { padding-block: 3.5rem 2.5rem; background: var(--footer-bg); color: var(--footer-text); font-size: 0.95rem; }
+  .footer { padding-block: 3.5rem calc(2.5rem + var(--tabbar-space)); background: var(--footer-bg); color: var(--footer-text); font-size: 0.95rem; }
   .footer__inner { display: grid; gap: 2rem; }
   .footer__inner > div { display: grid; gap: 0.45rem; align-content: start; }
   .footer :global(.logo) { color: #fff3df; margin-bottom: 0.5rem; }

@@ -36,8 +36,8 @@ const f = gs.features;
         <div class="dirc__art"><KedaiStreet /></div>
       </article>
 
-      {f.cards.map((c) => (
-        <article class:list={['feat', `feat--${c.art}`]}>
+      {f.cards.map((c, i) => (
+        <article class:list={['feat', `feat--${c.art}`]} data-reveal style={`--d:${(i % 3) * 80}`}>
           <FeatureArt name={c.art} />
           <h3>{c.title}</h3>
           <p>{c.text}</p>
@@ -45,7 +45,8 @@ const f = gs.features;
         </article>
       ))}
 
-      <article class="news">
+      <article class="news" data-reveal>
+        <FeatureArt name={f.insights.art} />
         <h3>{f.insights.title}</h3>
         <p>{f.insights.text}</p>
         <a class="gs__link" href={appUrl(f.insights.path)} rel="noopener">{f.insights.cta}<Icon name="arrow" size={18} /></a>
@@ -84,7 +85,7 @@ const f = gs.features;
 
   .dirc { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--accent-deep); color: var(--on-accent); }
   .dirc__copy { padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1.5rem, 4vw, 2.6rem) 1.75rem; }
-  .dirc h3 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; max-width: 7ch; }
+  .dirc h3 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; max-width: 9ch; }
   .dirc p { margin: 1rem 0 1.6rem; max-width: 30ch; font-size: 1.12rem; line-height: 1.5; color: rgb(255 244 226 / 0.88); }
   .dirc__btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.5rem; border-radius: 999px; background: #fff; color: var(--accent-deep); font-weight: 750; text-decoration: none; transition: background-color 0.2s ease; }
   .dirc__btn:hover { background: var(--brand-soft); }
@@ -101,7 +102,8 @@ const f = gs.features;
   .gs__link { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin-top: auto; font-weight: 700; color: var(--accent-text); text-decoration: none; }
   .gs__link:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 
-  .news { display: grid; gap: 0.5rem 2rem; align-items: center; padding: 1.5rem 1.6rem; border-radius: 18px; background: var(--surface-2); }
+  .news { display: grid; gap: 0.5rem 2rem; align-items: center; justify-items: start; padding: 1.5rem 1.6rem; border-radius: 18px; background: var(--surface-2); }
+  .news :global(.art) { max-width: 140px; }
   .news h3 { font-size: 1.35rem; line-height: 1.2; }
   .news p { color: var(--text-muted); }
   .news .gs__link { margin-top: 0; }
@@ -111,9 +113,11 @@ const f = gs.features;
     .dirc, .news { grid-column: 1 / -1; }
   }
   @media (min-width: 1000px) {
-    .gs__grid { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
-    .dirc { grid-column: 1; grid-row: 1 / span 2; }
-    .news { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; padding: 1.6rem 2.6rem; }
+    .gs__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .dirc { flex-direction: row; align-items: stretch; }
+    .dirc__copy { flex: 0 0 42%; align-self: center; }
+    .dirc__art { flex: 1; min-width: 0; align-self: flex-end; }
+    .news { grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.15fr) auto; padding: 1.6rem 2.6rem; }
   }
 
   /* ---------- How a deal happens ---------- */

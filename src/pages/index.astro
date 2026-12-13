@@ -15,6 +15,8 @@ import Trainer from '../components/sections/Trainer.astro';
 import Interviews from '../components/sections/Interviews.astro';
 import Gallery from '../components/sections/Gallery.astro';
 import Contact from '../components/sections/Contact.astro';
+import DirectoryPromo from '../components/sections/DirectoryPromo.astro';
+import InterestBand from '../components/sections/InterestBand.astro';
 import Footer from '../components/sections/Footer.astro';
 ---
 
@@ -22,19 +24,23 @@ import Footer from '../components/sections/Footer.astro';
   <Nav />
   <main id="main">
     <Hero />
+    <InterestBand place="top" />
     <GetStarted />
     <About />
     <Mitra />
     <Kpis />
     <Results />
     <Evidence />
+    <InterestBand place="middle" />
     <Impact />
     <Curriculum />
     <Journey />
     <Trainer />
     <Interviews />
     <Gallery />
+    <InterestBand place="bottom" />
     <Contact />
+    <DirectoryPromo />
   </main>
   <Footer />
 </Base>

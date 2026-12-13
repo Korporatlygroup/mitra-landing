@@ -40,7 +40,7 @@ const words = hero.headline.split(' ');
 <style>
   .hero {
     position: relative; isolation: isolate;
-    min-height: min(calc(100svh - var(--nav-h)), 860px);
+    min-height: min(calc(100svh - var(--nav-h) - var(--tabbar-space)), 860px);
     display: grid; align-items: end;
     color: #fff; overflow: hidden;
     background: #1d120c;

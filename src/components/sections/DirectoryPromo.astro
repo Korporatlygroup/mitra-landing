@@ -1,0 +1,49 @@
+---
+// Closing call into the INOK directory, just before the footer.
+import site from '../../../content/site.json';
+import Icon from '../Icon.astro';
+import { appUrl } from '../../lib/content';
+
+const promo = site.directoryPromo;
+type IconName = Parameters<typeof Icon>[0]['name'];
+---
+
+<section class="promo" id="directory" aria-labelledby="promo-h">
+  <div class="container">
+    <div class="promo__head" data-reveal>
+      <p class="promo__label">{promo.label}</p>
+      <h2 id="promo-h">{promo.heading}</h2>
+      <p class="lead">{promo.text}</p>
+    </div>
+    <ul class="promo__grid">
+      {promo.cards.map((c, i) => (
+        <li data-reveal style={`--d:${i * 80}`}>
+          <span class="promo__icon"><Icon name={c.icon as IconName} size={28} /></span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="promo__foot">
+      <a class="btn btn--dark" href={appUrl(promo.cta.path)} rel="noopener">{promo.cta.label}<Icon name="arrow" /></a>
+      <p>{promo.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .promo { padding-block: var(--section-y); background: var(--surface-2); }
+  .promo__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .promo__label { margin: 0 0 0.75rem; font-size: 0.85rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+  .promo h2 { margin-bottom: 0.35em; }
+  .promo__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .promo__grid li { padding: 1.5rem; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface); }
+  .promo__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--brand-soft); color: var(--accent); }
+  .promo h3 { margin: 1.1rem 0 0.4rem; }
+  .promo__grid p { margin: 0; color: var(--text-muted); line-height: 1.5; }
+  .promo__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+  .promo__foot p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+  @media (min-width: 620px) { .promo__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .promo__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
+  @media (max-width: 559px) { .promo__foot .btn { width: 100%; } }
+</style>

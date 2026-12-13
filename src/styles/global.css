@@ -3,7 +3,7 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); scroll-padding-bottom: var(--tabbar-space); -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -11,6 +11,8 @@ body {
   color: var(--text);
   font: 400 1.0625rem/1.65 var(--font-sans);
   overflow-x: hidden;
+  /* viewport-fit=cover: keep content clear of a side notch in landscape. */
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

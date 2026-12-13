@@ -1,0 +1,32 @@
+---
+// "Express Interest" call, used near the top, in the middle and near the bottom of the page.
+import site from '../../../content/site.json';
+import { appUrl } from '../../lib/content';
+
+interface Props { place: 'top' | 'middle' | 'bottom' }
+const { place } = Astro.props;
+const interest = site.expressInterest;
+const band = interest.bands[place];
+---
+
+<section class="interest" aria-labelledby={`interest-${place}`}>
+  <div class="container">
+    <div class="interest__card">
+      <div>
+        <h2 id={`interest-${place}`}>{band.heading}</h2>
+        <p>{band.text}</p>
+      </div>
+      <a class="btn interest__btn" href={appUrl(interest.path)} rel="noopener">{interest.cta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .interest { padding-block: clamp(1.5rem, 4vw, 2.75rem); background: var(--bg); }
+  .interest__card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: clamp(1.35rem, 3vw, 2rem) clamp(1.25rem, 3.5vw, 2.5rem); border-radius: var(--radius-lg); background: var(--brand); color: var(--brand-ink); }
+  .interest h2 { margin: 0 0 0.3rem; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.1; }
+  .interest p { margin: 0; line-height: 1.5; max-width: 52ch; }
+  .interest__btn { background: var(--brand-ink); color: var(--on-accent); min-width: 14rem; }
+  .interest__card :focus-visible { outline-color: var(--accent-deep); }
+  @media (max-width: 559px) { .interest__btn { width: 100%; } }
+</style>
