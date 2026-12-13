@@ -466,3 +466,15 @@ export async function newsRemindersRpc(): Promise<number> {
   }
   return Number(data) || 0;
 }
+
+const INTEREST_RPCS = ['service_submit_interest'] as const;
+/** "Express interest" from the public site: the visitor has no session, so the service role calls exactly this one. */
+export async function interestRpc(name: (typeof INTEREST_RPCS)[number], args: Record<string, unknown>): Promise<{ error: { code?: string; message: string } | null }> {
+  if (!INTEREST_RPCS.includes(name)) return { error: { message: 'rpc_not_allowed' } };
+  try {
+    const { error } = await serviceClient().rpc(name, args);
+    return { error: error ? { code: error.code, message: error.message } : null };
+  } catch {
+    return { error: { message: 'unavailable' } };
+  }
+}

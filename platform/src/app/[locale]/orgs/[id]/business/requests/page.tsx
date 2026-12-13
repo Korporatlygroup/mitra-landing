@@ -1,3 +1,4 @@
+import { deliveryPlace } from '@/lib/request-place';
 import { getTranslations } from 'next-intl/server';
 import LeadsBoard from '@/components/workspace/LeadsBoard';
 import { enquiryColumn, type LeadCard } from '@/lib/leads';
@@ -82,7 +83,7 @@ export default async function SellerInboxPage({ params }: { params: Promise<{ lo
       column: col,
       tag: due ? 'due' : fresh ? 'new' : replied ? 'talking' : r.match_status === 'declined' ? 'declined' : 'closed',
       title: r.title ?? t('inbox.noLongerShownShort'),
-      sub: [r.target_state, t(`inbox.status.${fresh || replied || r.match_status === 'declined' ? r.match_status : 'withdrawn'}`)].filter(Boolean).join(' · '),
+      sub: [deliveryPlace(locale, r), t(`inbox.status.${fresh || replied || r.match_status === 'declined' ? r.match_status : 'withdrawn'}`)].filter(Boolean).join(' · '),
       qty: r.quantity ? `${r.quantity} ${r.unit ?? ''}`.trim() : null,
       neededBy: r.needed_by,
       requestId: r.request_id,

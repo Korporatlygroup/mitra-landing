@@ -4,7 +4,7 @@
  * A change to what users agree to also needs CONSENT_VERSION (src/lib/consent.ts) and private.current_consent_version()
  * to be bumped together in a migration, so existing users are asked to accept again.
  */
-export const LEGAL_UPDATED = '2026-12-13';
+export const LEGAL_UPDATED = '2026-12-14';
 /** The contact address published on inok.my. */
 export const LEGAL_CONTACT = 'tech@korporatlygroup.com';
 

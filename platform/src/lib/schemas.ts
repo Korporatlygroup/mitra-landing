@@ -49,6 +49,11 @@ export const SCHEMA_ERROR_KEYS = [
   'reason_required',
   'invalid_decision',
   'invalid_doc_type',
+  'category_other_required',
+  'invalid_category_other',
+  'invalid_interest',
+  'invalid_interest_message',
+  'interest_consent_required',
   ...P5_SCHEMA_ERROR_KEYS,
 ] as const;
 
@@ -320,6 +325,9 @@ export const requestStepSchema = z.object({
   expectedVersion: intField,
   title: shortText(140),
   category_slug: shortText(40),
+  category_other: shortText(80),
+  target_country: shortText(2),
+  target_region: shortText(80),
   target_state: shortText(40),
   target_district: shortText(80),
   quantity: shortText(20),
@@ -327,10 +335,14 @@ export const requestStepSchema = z.object({
   needed_by: shortText(10),
   budget_min: shortText(20),
   budget_max: shortText(20),
+  currency: shortText(3),
+  sourcing_requirements: shortText(1000),
   description: shortText(2000),
   contact_phone: shortText(20),
   contact_email: shortText(254),
   share_contact: checkboxOrEmpty,
+  /** Set when the step was opened from the review page: saving goes back there. */
+  from: shortText(10),
 });
 export const requestVersionSchema = z.object({ locale: localeSchema, requestId: uuidSchema, expectedVersion: intField });
 export const submitRequestSchema = z.object({
@@ -340,6 +352,20 @@ export const submitRequestSchema = z.object({
   visibility: z.enum(['private_invite', 'eligible_sellers'], 'invalid_input'),
 });
 export const requestIdSchema = z.object({ locale: localeSchema, requestId: uuidSchema });
+export const INTEREST_CHOICES = ['buying', 'selling', 'sourcing', 'assistance', 'partnership', 'other'] as const;
+/** "Express interest" from a signed-out visitor. The database repeats every rule. `website` is a trap field people never see. */
+export const interestSchema = z.object({
+  locale: localeSchema,
+  key: z.uuid('invalid_input'),
+  name: z.string('invalid_name').trim().min(2, 'invalid_name').max(120, 'invalid_name'),
+  email: z.string('invalid_email').trim().toLowerCase().pipe(z.email('invalid_email').max(254, 'invalid_email')),
+  phone: z.string('invalid_phone').trim().regex(/^(\+?[0-9 ()-]{7,20})?$/, 'invalid_phone'),
+  business_name: z.string('invalid_name').trim().max(160, 'invalid_name'),
+  interest: z.enum(INTEREST_CHOICES, 'invalid_interest'),
+  message: z.string('invalid_interest_message').trim().min(5, 'invalid_interest_message').max(1000, 'invalid_interest_message'),
+  consent: z.literal('on', 'interest_consent_required'),
+  website: z.string().max(200).optional(),
+});
 export const findMoreSchema = z.object({ locale: localeSchema, requestId: uuidSchema, broaden: z.enum(['true', 'false'], 'invalid_input') });
 export const inviteSellerSchema = z.object({ locale: localeSchema, requestId: uuidSchema, sellerOrgId: uuidSchema });
 export const endRequestSchema = z.object({

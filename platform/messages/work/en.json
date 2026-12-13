@@ -1,0 +1,122 @@
+{
+  "work": {
+    "tabsLabel": "Work sections",
+    "tabs": {
+      "wholesale": "Wholesale sourcing",
+      "india": "Products from India",
+      "messages": "Messages",
+      "post": "Post a request",
+      "requests": "My requests",
+      "quotations": "Quotations"
+    },
+    "quotations": {
+      "title": "Quotations",
+      "sub": "Offers you have sent and received. Open one to see every detail.",
+      "empty": "No quotations yet",
+      "emptyBody": "A quotation appears here once one is prepared inside a conversation.",
+      "sent": "You are the seller",
+      "received": "You are the buyer",
+      "validUntil": "Valid until {date}",
+      "open": "Open quotation",
+      "continue": "Continue draft"
+    }
+  },
+  "deals": {
+    "myDeals": "Work",
+    "nav": {
+      "myDeals": "Work"
+    }
+  },
+  "req": {
+    "s1": {
+      "otherLabel": "Please specify",
+      "otherHint": "Say in a few words what kind of work it is."
+    },
+    "s2": {
+      "country": "Delivery country",
+      "region": "State or region",
+      "district": "City or delivery location (optional)",
+      "districtHint": "Example: Subang Jaya or Chennai. Never write your home address here."
+    },
+    "s3": {
+      "currency": "Currency",
+      "currencyHint": "Your budget stays in this currency. INOK does not convert amounts.",
+      "budgetMin": "Lowest budget",
+      "budgetMax": "Highest budget"
+    },
+    "s4": {
+      "sourcing": "International sourcing requirements (optional)",
+      "sourcingHint": "If goods must come from another country: documents, certification, shipping or delivery terms."
+    },
+    "backToReview": "Save and return to check",
+    "deleteDraft": "Delete draft",
+    "deleteTitle": "Delete this draft?",
+    "deleteText": "The draft and the contact details saved with it are removed for good. It was never sent, so no business has seen it.",
+    "deleteKeep": "Keep draft",
+    "deleted": "The draft was deleted."
+  },
+  "board": {
+    "country": "Delivery country",
+    "currency": "Currency",
+    "amountMin": "Budget from",
+    "amountMax": "Budget up to",
+    "amountHint": "Choose a currency to filter by amount. Amounts are not converted.",
+    "clear": "Clear filters"
+  },
+  "match": {
+    "reason": {
+      "based_in_country": "It is based in your delivery country."
+    }
+  },
+  "errors": {
+    "category_other_required": "You chose \"Other\". Please specify what it is (at least 2 characters).",
+    "invalid_category_other": "Describe \"Other\" in 2 to 80 characters on one line.",
+    "invalid_sourcing_requirements": "Please keep the sourcing requirements under 1000 characters.",
+    "request_not_draft": "Only a request that was never sent can be deleted.",
+    "request_has_activity": "This request already has replies or quotations, so it cannot be deleted.",
+    "invalid_interest": "Please choose what you are interested in.",
+    "invalid_interest_message": "Please write a short message of 5 to 1000 characters.",
+    "interest_consent_required": "Please tick the box to agree before sending.",
+    "interest_rate_limited": "We have received several messages from you. Please try again later."
+  },
+  "dir": {
+    "enquiryAdded": "You already had a conversation with this business, so your message was added to it. Open Messages to follow it."
+  },
+  "interest": {
+    "link": "Express interest",
+    "title": "Express interest",
+    "intro": "Tell us what you are interested in. You do not need an account.",
+    "name": "Your name",
+    "email": "Email",
+    "phone": "Phone number (optional)",
+    "business": "Business name (optional)",
+    "choice": "What are you interested in?",
+    "choose": "Choose one",
+    "choices": {
+      "buying": "Buying from businesses",
+      "selling": "Listing my business and selling",
+      "sourcing": "Sourcing goods, including from India",
+      "assistance": "Government assistance information",
+      "partnership": "Working with INOK as a partner",
+      "other": "Something else"
+    },
+    "message": "Short message",
+    "messageHint": "A few sentences. Do not include identity card or bank numbers.",
+    "consent": "I agree that INOK may keep these details and contact me about my interest, as described in the Privacy Notice.",
+    "privacyLink": "Read the Privacy Notice",
+    "send": "Send",
+    "doneTitle": "Thank you",
+    "doneText": "We have your details. No confirmation email is sent.",
+    "doneHome": "Go to the INOK home page"
+  },
+  "adm": {
+    "interest": "Expressions of interest"
+  },
+  "interestAdmin": {
+    "title": "Expressions of interest",
+    "intro": "Messages sent from the public Express interest form, newest first (latest 200).",
+    "none": "Nothing has been sent yet.",
+    "noAccess": "You do not have access to this page.",
+    "received": "Received"
+  }
+}

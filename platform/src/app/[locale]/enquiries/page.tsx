@@ -2,7 +2,6 @@ import { getTranslations } from 'next-intl/server';
 import ConversationList from '@/components/messages/ConversationList';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
-import DealsTabs from '@/components/deals/DealsTabs';
 import { pageTitle } from '@/lib/metadata';
 import { requireSession } from '@/server/session';
 
@@ -20,7 +19,6 @@ export default async function MessagesPage({ params }: { params: Promise<{ local
   return (
     <div className="wide">
       <PageHeader title={d('myDeals')} sub={t('biz2.messages.sub')} />
-      <DealsTabs locale={locale} active="conversations" />
       {list ? (
         <div className="dw">
           <div className="card dw-list">{list}</div>

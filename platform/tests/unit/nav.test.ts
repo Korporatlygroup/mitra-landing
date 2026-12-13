@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MESSAGES } from '@/i18n/messages';
-import { buildNav, currentKey, NAV_LABEL_KEYS, switchTarget, type NavInput } from '@/lib/nav';
+import { buildNav, currentKey, NAV_LABEL_KEYS, switchTarget, workTabKey, type NavInput } from '@/lib/nav';
 import { KNOWN_KINDS, GOV_CATEGORIES, notificationActionKey, notificationLabelKey, notificationTarget } from '@/lib/notification-ui';
 import type { NotificationRow } from '@/server/services/verification';
 
@@ -15,27 +15,53 @@ const lookup = (l: 'en' | 'ms' | 'ta', key: string) => key.split('.').reduce<unk
 describe('side menu grouping', () => {
   it('a business sees the five task groups in order', () => {
     expect(keys(biz())).toEqual({
-      overview: ['home', 'notifications'],
-      work: ['buy', 'customers', 'wholesale', 'deals'],
+      overview: ['home', 'work', 'notifications'],
       business: ['b360', 'profile', 'listing', 'products', 'verification', 'team'],
       support: ['gov', 'saved', 'news'],
       account: ['settings', 'help'],
     });
   });
+  it('Work has one side-menu entry and its sections are tabs, by role', () => {
+    const tabKeys = (n: ReturnType<typeof nav>) => n.work.map((w) => w.key);
+    const shared = ['requests', 'messages', 'quotations', 'orders'];
+    expect(tabKeys(biz())).toEqual(['overview', 'buy', 'customers', 'wholesale', 'india', 'post', ...shared]);
+    expect(tabKeys(nav({ orgId: B }))).toEqual(['overview', 'buy', 'sell', 'wholesale', 'india', 'post', ...shared]);
+    expect(tabKeys(nav({ kind: 'partner', orgId: A }))).toEqual(['overview', 'wholesale', ...shared]);
+    expect(keys(nav({ kind: 'partner', orgId: A })).work).toEqual(['prequests']);
+  });
   it('a person without any organisation gets no My business group, and Sell on INOK starts a business', () => {
     const n = nav({});
-    expect(Object.keys(keys(n))).toEqual(['overview', 'work', 'support', 'account']);
-    expect(n.groups.find((g) => g.key === 'work')!.items.find((i) => i.key === 'sell')!.href).toBe('/list-your-business');
+    expect(Object.keys(keys(n))).toEqual(['overview', 'support', 'account']);
+    expect(n.work.find((w) => w.key === 'sell')!.href).toBe('/list-your-business');
   });
   it('a buyer who also has a business sells through that business', () => {
-    const n = nav({ orgId: B, businessOrgId: A });
-    expect(n.groups.find((g) => g.key === 'work')!.items.find((i) => i.key === 'sell')!.href).toBe(`/orgs/${A}/business/requests`);
+    expect(nav({ orgId: B, businessOrgId: A }).work.find((w) => w.key === 'sell')!.href).toBe(`/orgs/${A}/business/requests`);
   });
-  it.each([['business', biz({ isStaff: true })], ['partner', nav({ kind: 'partner', orgId: A, isStaff: true })], ['buyer', nav({ orgId: B, isStaff: true })], ['new', nav({})]] as const)('%s: no destination is listed twice and Sell on INOK is only under Work', (_k, n) => {
-    const all = n.groups.flatMap((g) => g.items.map((i) => ({ g: g.key, ...i })));
-    expect(new Set(all.map((i) => i.href)).size).toBe(all.length);
-    expect(all.filter((i) => i.key === 'sell').every((i) => i.g === 'work')).toBe(true);
+  it.each([['business', biz({ isStaff: true })], ['partner', nav({ kind: 'partner', orgId: A, isStaff: true })], ['buyer', nav({ orgId: B, isStaff: true })], ['new', nav({})]] as const)('%s: no destination is listed twice in the menu or in the Work tabs', (_k, n) => {
+    const menu = n.groups.flatMap((g) => g.items.map((i) => i.href));
+    expect(new Set(menu).size).toBe(menu.length);
+    expect(new Set(n.work.map((w) => w.href)).size).toBe(n.work.length);
   });
+  it.each([
+    ['/deals', 'overview'],
+    ['/directory', 'buy'],
+    ['/search', 'buy'],
+    ['/directory/some-business', null],
+    [`/orgs/${A}/business/requests`, 'customers'],
+    [`/orgs/${A}/business/requests/board`, 'customers'],
+    [`/orgs/${A}/business/requests/${R}`, null],
+    ['/sourcing', 'wholesale'],
+    ['/catalogue', 'india'],
+    ['/catalogue/saved', 'india'],
+    ['/requests/new', 'post'],
+    ['/requests', 'requests'],
+    [`/requests/${R}`, null],
+    ['/enquiries', 'messages'],
+    ['/enquiries/quotation', 'quotations'],
+    [`/enquiries/quotation/${R}`, null],
+    ['/orders', 'orders'],
+    ['/notifications', null],
+  ])('Work tabs on %s mark %s', (path, key) => expect(workTabKey(path, biz().work)).toBe(key));
   it('Verification and Administration appear only with the permission', () => {
     expect(keys(biz({ canReadVerification: false })).business).not.toContain('verification');
     expect(keys(biz()).admin).toBeUndefined();
@@ -60,15 +86,16 @@ describe('current page', () => {
     ['/business-help/saved', 'saved'],
     ['/business-help', 'gov'],
     ['/business-help/settings', 'settings'],
-    ['/catalogue', 'wholesale'],
-    ['/catalogue/saved', 'deals'],
-    [`/enquiries/${R}`, 'deals'],
+    ['/catalogue', 'work'],
+    ['/catalogue/saved', 'work'],
+    ['/directory', 'work'],
+    [`/enquiries/${R}`, 'work'],
     [`/orgs/${A}/business`, 'profile'],
     [`/orgs/${A}/business/listing`, 'profile'],
     [`/orgs/${A}/business/listings`, 'listing'],
     [`/orgs/${A}/business/preview`, 'listing'],
     [`/orgs/${A}/business/onboarding`, 'profile'],
-    [`/orgs/${A}/business/requests/board`, 'customers'],
+    [`/orgs/${A}/business/requests/board`, 'work'],
   ])('%s marks %s', (path, key) => expect(currentKey(path, items)).toBe(key));
   it('an unknown page marks nothing', () => expect(currentKey('/privacy', items)).toBeNull());
 });

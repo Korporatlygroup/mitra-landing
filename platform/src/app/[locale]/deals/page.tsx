@@ -1,5 +1,4 @@
 import { getTranslations } from 'next-intl/server';
-import DealsTabs from '@/components/deals/DealsTabs';
 import RecentActivity from '@/components/deals/RecentActivity';
 import PageHeader from '@/components/shared/PageHeader';
 import { Link } from '@/i18n/navigation';
@@ -34,7 +33,6 @@ export default async function DealsPage({ params }: { params: Promise<{ locale: 
   return (
     <div className="wide">
       <PageHeader title={d('myDeals')} sub={d('dealsIntro')} />
-      <DealsTabs locale={locale} active="overview" />
       <div className="xgrid xgrid-4 deals-cards">
         {cards.map((c) => (
           <Link key={c.key} href={c.href} className="card deals-card">

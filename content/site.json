@@ -490,6 +490,7 @@
   "footer": {
     "address": "Level 33, Ilham Tower, Kuala Lumpur",
     "website": "https://geta.com.my",
+    "interest": { "label": "Express interest in INOK", "href": "https://app.inok.my/en/express-interest" },
     "tagline": "INOK · Idhu Namme Oru Kedai. A programme delivered by GET Academy.",
     "socials": [],
     "legal": "© 2026 GET Academy (Global Experiential Training Academy).",

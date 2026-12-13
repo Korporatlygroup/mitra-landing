@@ -62,6 +62,7 @@ describe('privileged (service-role) boundary', () => {
       'statsRpc',
       'opportunityRpc',
       'newsRemindersRpc',
+      'interestRpc',
     ]);
   });
 

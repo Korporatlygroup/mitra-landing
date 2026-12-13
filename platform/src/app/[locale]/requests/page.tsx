@@ -1,6 +1,8 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import EmptyState from '@/components/shared/EmptyState';
-import DealsTabs from '@/components/deals/DealsTabs';
+import ConfirmAction from '@/components/business/ConfirmAction';
+import { deliveryPlace } from '@/lib/request-place';
+import { deleteDraftAction } from './actions';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import TabsNav from '@/components/shared/TabsNav';
@@ -22,7 +24,7 @@ const TAB_LABEL: Record<Tab, string> = { all: 'req.tAll', open: 'req.tOpen', dra
 const tabOf = (s: BuyerRequestSummary['status']): Tab => (s === 'open' ? 'open' : s === 'draft' ? 'draft' : 'closed');
 const TONE: Record<string, BadgeTone> = { open: 'green', draft: 'gold', closed: 'neutral', expired: 'neutral', withdrawn: 'neutral', removed: 'red' };
 
-export default async function MyRequestsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string; q?: string }> }) {
+export default async function MyRequestsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string; q?: string; deleted?: string }> }) {
   const { locale } = await params;
   const sp = await searchParams;
   const session = await requireSession({ locale, requireOrg: true, path: '/requests' });
@@ -61,7 +63,12 @@ export default async function MyRequestsPage({ params, searchParams }: { params:
           </>
         }
       />
-      <DealsTabs locale={locale} active="requests" />
+
+      {sp.deleted ? (
+        <p className="message message-ok" role="status">
+          {t('req.deleted')}
+        </p>
+      ) : null}
 
       {all.length === 0 && enquiries.length === 0 ? (
         <EmptyState icon="board" title={t('req.emptyCta')} text={t('req.emptyHint')} action={{ href: '/requests/new', label: t('req.post') }} />
@@ -115,7 +122,7 @@ export default async function MyRequestsPage({ params, searchParams }: { params:
                         </div>
                         <div className="meta">
                           <span>{t('req.created', { date: fmt.dateTime(new Date(r.created_at), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' }) })}</span>
-                          {r.target_state ? <span>{r.target_state}</span> : null}
+                          {deliveryPlace(locale, r) ? <span>{deliveryPlace(locale, r)}</span> : null}
                           {orgs.length > 1 ? <span>{r.orgName}</span> : null}
                         </div>
                         {r.status === 'draft' ? (
@@ -131,6 +138,12 @@ export default async function MyRequestsPage({ params, searchParams }: { params:
                           <Link href={to} className="btn btn-secondary btn-sm">
                             {r.status === 'draft' ? t('req.continue') : t('req.open')}
                           </Link>
+                          {r.status === 'draft' ? (
+                            <ConfirmAction action={deleteDraftAction} label={t('req.deleteDraft')} title={t('req.deleteTitle')} text={t('req.deleteText')} confirmLabel={t('req.deleteDraft')} cancelLabel={t('req.deleteKeep')}>
+                              <input type="hidden" name="locale" value={locale} />
+                              <input type="hidden" name="requestId" value={r.id} />
+                            </ConfirmAction>
+                          ) : null}
                         </div>
                       </li>
                     );

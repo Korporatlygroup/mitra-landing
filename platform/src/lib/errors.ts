@@ -80,6 +80,9 @@ export const KNOWN_MESSAGE_KEYS = [
   'invalid_note',
   'invalid_details', 'invalid_request_type', 'note_required',
   'invalid_data',
+  // International requests, delete draft, express interest
+  'category_other_required', 'invalid_category_other', 'invalid_sourcing_requirements', 'request_not_draft', 'request_has_activity', 'invalid_interest',
+  'invalid_interest_message', 'interest_consent_required', 'interest_rate_limited',
   // Phase 7 (government assistance)
   'not_lease_holder',
   'decision',
