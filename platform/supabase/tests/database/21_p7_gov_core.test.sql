@@ -210,11 +210,11 @@ select lives_ok($$select public.gov_decide_proposal((select id from public.gov_c
 select tt.pg();
 select is((select verification_status || '/' || publication_state || '/' || (select count(*) from public.gov_programme_versions)::text from public.gov_programmes), 'verified/published/1', 'G43 programme verified, published, version 1');
 select throws_ok($$update public.gov_programme_versions set approval_reason = 'tamper'$$, '42501', null, 'G44 versions are immutable');
-select tt.anon();
+select tt.act('biz', 'aal1');
 select is((select application_status from public.gov_list_programmes()), 'open', 'G45 fresh evidence shows open to members');
 select tt.pg();
 update public.gov_programmes set last_checked_at = now() - interval '30 days';
-select tt.anon();
+select tt.act('biz', 'aal1');
 select is((select application_status from public.gov_list_programmes()), 'unknown', 'G46 stale evidence is never shown as open');
 
 select * from finish();
