@@ -572,7 +572,8 @@
         "verified": "Disemak oleh INOK",
         "halal": "Status halal",
         "chambers": "Dewan dan persatuan",
-        "memberships": "Keahlian lain"
+        "memberships": "Keahlian lain",
+        "halalPublic": "Status halal pada halaman awam anda (diisytiharkan sendiri)"
       }
     },
     "editor": {
@@ -955,7 +956,9 @@
     "invalid_halal": "Pilih satu daripada pilihan halal.",
     "invalid_halal_issuer": "Masukkan organisasi pengeluar dalam 2 hingga 120 aksara.",
     "invalid_halal_ref": "Masukkan rujukan sijil sehingga 60 aksara.",
-    "invalid_halal_expiry": "Masukkan tarikh tamat yang belum berlalu."
+    "invalid_halal_expiry": "Masukkan tarikh tamat yang belum berlalu.",
+    "category_other_required": "Anda memilih \"Lain-lain\". Sila nyatakan apa ia (sekurang-kurangnya 2 aksara).",
+    "invalid_category_other": "Terangkan \"Lain-lain\" dalam 2 hingga 80 aksara pada satu baris."
   },
   "consent": {
     "title": "Semak dan terima terma serta privasi",
@@ -2325,27 +2328,25 @@
     "results": "Keputusan",
     "halal": "Status halal",
     "halalAll": "Semua",
-    "halalSuitable": "Mengisytiharkan kesesuaian atau pensijilan halal",
-    "halalCertified": "Mengisytiharkan pensijilan halal",
     "halalFilterNote": "Maklumat halal diisytiharkan oleh setiap perniagaan. INOK tidak menyemaknya.",
-    "halalTitle": "Pengisytiharan halal",
+    "halalTitle": "Status halal (diisytiharkan sendiri)",
     "halalCard": {
-      "certified_declared": "Mengisytiharkan pensijilan halal",
-      "self_declared_suitable": "Mengisytiharkan sesuai halal",
-      "not_halal": "Mengisytiharkan tidak halal",
+      "certified_declared": "Halal (diisytiharkan sendiri)",
+      "self_declared_suitable": "Halal (diisytiharkan sendiri)",
+      "not_halal": "Tidak halal (diisytiharkan sendiri)",
       "not_provided": "Tidak dinyatakan"
     },
     "halalNote": "Diisytiharkan oleh perniagaan. INOK tidak menyemaknya.",
-    "halalIssuer": "Organisasi pengeluar",
-    "halalRef": "Rujukan sijil",
+    "halalIssuer": "Badan pengeluar (seperti dinyatakan oleh perniagaan)",
+    "halalRef": "Rujukan sijil (seperti dinyatakan oleh perniagaan)",
     "halalExpiry": "Tarikh tamat",
     "halalExpired": "Tarikh sijil yang diberikan oleh perniagaan telah tamat.",
     "halalLegend": "Maklumat halal (dipaparkan pada halaman awam anda)",
     "halalHelp": "Ini pengisytiharan anda sendiri. Halaman menyatakan INOK tidak mengesahkannya. Ia berasingan daripada jawapan bantuan perniagaan anda yang peribadi.",
     "halalOption": {
-      "not_provided": "Saya tidak mahu menyatakan",
-      "certified_declared": "Kami memegang sijil halal",
-      "self_declared_suitable": "Sesuai untuk halal, tanpa sijil",
+      "not_provided": "Tidak dinyatakan",
+      "certified_declared": "Halal: kami mempunyai sijil",
+      "self_declared_suitable": "Halal: tanpa sijil",
       "not_halal": "Tidak halal"
     },
     "optional": "pilihan",
@@ -2363,7 +2364,30 @@
     "emptyAllCountries": "Cari di semua negara",
     "listingCats": "Kategori dan maklumat halal",
     "listingCatsHelp": "Ini datang daripada profil perniagaan anda. Selepas mengubahnya, simpan halaman ini dan hantar untuk semakan supaya halaman awam dikemas kini.",
-    "change": "Ubah"
+    "change": "Ubah",
+    "specifyOther": "Sila nyatakan",
+    "specifyOtherHint": "Nyatakan secara ringkas maksud \"Lain-lain\". Ia dipaparkan bersama kategori anda.",
+    "otherTag": "Lain-lain: {name}",
+    "productCategory": "Kategori",
+    "productCategoryChoose": "Pilih kategori",
+    "productSubcategory": "Subkategori",
+    "productSubcategoryChoose": "Pilih subkategori",
+    "productHalalHelp": "Pengisytiharan anda sendiri, dipaparkan pada halaman awam anda. INOK tidak menyemak atau memperakuinya.",
+    "productHalal": {
+      "not_specified": "Tidak dinyatakan",
+      "halal": "Produk halal",
+      "non_halal": "Produk tidak halal"
+    },
+    "halalYes": "Halal (diisytiharkan sendiri)",
+    "halalNo": "Tidak halal (diisytiharkan sendiri)",
+    "halalNotSpecified": "Tidak dinyatakan",
+    "halalChip": {
+      "halal": "Halal (diisytiharkan sendiri)",
+      "non_halal": "Tidak halal (diisytiharkan sendiri)",
+      "some_halal": "Sesetengah item halal (diisytiharkan sendiri)",
+      "some_non_halal": "Sesetengah item tidak halal (diisytiharkan sendiri)",
+      "unspecified": "Status halal tidak dinyatakan"
+    }
   },
   "uiNav": {
     "buyOnInok": "Beli di INOK",

@@ -4,7 +4,8 @@ import HalalDeclarationCard from '@/components/directory/HalalDeclarationCard';
 import ProfileLayout from '@/components/public/ProfileLayout';
 import Icon from '@/components/ui/Icon';
 import Tag, { initialsOf, paletteFor } from '@/components/ui/Tag';
-import { catName } from '@/lib/category';
+import { catLabel } from '@/lib/category';
+import { halalChips } from '@/lib/halal';
 import type { CategoryRow } from '@/lib/category-ui';
 import { placeText } from '@/lib/place';
 import { LINK_KINDS, safeLinkHref, whatsappHref, type ListingLinks } from '@/lib/links';
@@ -18,6 +19,10 @@ export interface PublicProduct {
   price_cents: number | null;
   ask_for_quote: boolean;
   min_order: number | null;
+  category?: CategoryRow | null;
+  category_other?: string | null;
+  /** Self-declared, food products only; null when not specified. */
+  halal_status?: 'halal' | 'non_halal' | null;
 }
 
 export interface ListingViewData {
@@ -29,6 +34,9 @@ export interface ListingViewData {
   country?: string;
   region?: string | null;
   halal?: HalalDeclaration | null;
+  category_other?: string | null;
+  product_halal?: boolean;
+  product_non_halal?: boolean;
   state: string | null;
   district: string | null;
   headline: string | null;
@@ -40,7 +48,7 @@ export interface ListingViewData {
   reviewed: ReviewedClaim[];
   accepting_requests: boolean;
   service_details: ServiceDetail[];
-  portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; project_date?: string | null }[];
+  portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; category_other?: string | null; project_date?: string | null }[];
   serves_nationwide?: boolean;
   serves_states?: string[];
   products?: PublicProduct[];
@@ -72,8 +80,9 @@ export default async function ListingView({
   const reviewed = data.reviewed.filter((c) => c.decided_at);
   const pal = paletteFor(data.slug ?? data.name);
   const palStyle = { ['--c1' as string]: pal.c1, ['--c2' as string]: pal.c2, ['--tint' as string]: pal.tint };
-  const cat = data.category ? catName(locale, data.category) : '';
-  const cats = (data.categories ?? []).map((c) => catName(locale, c));
+  const cat = data.category ? catLabel(locale, data.category, data.category_other) : '';
+  const cats = (data.categories ?? []).map((c) => catLabel(locale, c, data.category_other));
+  const halalShown = halalChips(data);
   const money = (cents: number) => `RM ${fmt.number(cents / 100, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const serves = data.serves_nationwide ? t('dir2.allMalaysia') : (data.serves_states ?? []).join(', ');
   const minOrders = data.service_details.filter((s) => s.min_order_qty).map((s) => `${s.min_order_qty} ${s.min_order_unit ?? ''}`.trim());
@@ -132,7 +141,7 @@ export default async function ListingView({
                 {p.category_slug || p.project_date ? (
                   <p className="mut svc-meta">
                     {[
-                      p.category ? catName(locale, p.category) : p.category_slug ? msgCategory(p.category_slug) : null,
+                      p.category ? catLabel(locale, p.category, p.category_other) : p.category_slug ? msgCategory(p.category_slug) : null,
                       p.project_date ? fmt.dateTime(new Date(`${p.project_date}T00:00:00Z`), { month: 'long', year: 'numeric', timeZone: 'UTC' }) : null,
                     ]
                       .filter(Boolean)
@@ -198,8 +207,10 @@ export default async function ListingView({
         {products.map((p) => (
           <li key={p.id} className="ocard svc-card">
             <h3>{p.name}</h3>
+            {p.category ? <p className="mut svc-meta">{catLabel(locale, p.category, p.category_other)}</p> : null}
             {p.description ? <p className="mut svc-desc">{p.description}</p> : null}
             <div className="svc-foot">
+              {p.halal_status ? <span className="chip-x">{t(`uiDir.halalChip.${p.halal_status}`)}</span> : null}
               <span className="chip-x brand">
                 {p.ask_for_quote || p.price_cents === null ? t('biz2.products.askQuote') : `${t('biz2.products.from')} ${money(p.price_cents)}${p.unit ? ` / ${p.unit}` : ''}`}
               </span>
@@ -210,6 +221,7 @@ export default async function ListingView({
         {data.service_details.map((s, i) => (
           <li key={`${s.name}-${i}`} className="ocard svc-card">
             <h3>{s.name}</h3>
+            {s.category_other ? <p className="mut svc-meta">{t('uiDir.otherTag', { name: s.category_other })}</p> : null}
             {s.description ? <p className="mut svc-desc">{s.description}</p> : null}
             <p className="mut svc-meta">
               {[
@@ -271,12 +283,18 @@ export default async function ListingView({
           {t('dir.reviewLimit')} {t('dir2.reviewNote')}
         </span>
       </div>
-      {data.halal ? <HalalDeclarationCard halal={data.halal} locale={locale} /> : null}
+      {data.halal || data.product_halal || data.product_non_halal ? <HalalDeclarationCard halal={data.halal ?? null} items={halalShown.filter((h) => h === 'some_halal' || h === 'some_non_halal')} locale={locale} /> : null}
       <div className="card" style={{ padding: 22 }}>
         {cats.length > 1 ? (
           <div className="row">
             <span className="mut" style={{ flex: 'none' }}>{t('uiDir.categories')}</span>
             <span style={{ textAlign: 'right' }}>{cats.join(', ')}</span>
+          </div>
+        ) : null}
+        {halalShown.includes('unspecified') ? (
+          <div className="row">
+            <span className="mut" style={{ flex: 'none' }}>{t('uiDir.halal')}</span>
+            <span style={{ textAlign: 'right' }}>{t('uiDir.halalNotSpecified')}</span>
           </div>
         ) : null}
         {serves ? (

@@ -120,6 +120,7 @@ const profile = (over: Partial<BusinessProfile> = {}): BusinessProfile => ({
   country: 'MY',
   region: null,
   incorporation_country: null,
+  category_other: null,
   halal_status: 'not_provided',
   halal_issuer: null,
   halal_cert_ref: null,

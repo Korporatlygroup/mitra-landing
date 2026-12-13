@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { OTHER_CATEGORY } from './category';
 import { CATEGORY_SLUGS, CURRENCIES, UNITS } from '@/server/import/rules';
 import { parseDecimal } from '@/server/import/decimal';
 import { isCountry } from './countries';
@@ -21,6 +22,8 @@ export const SCHEMA_ERROR_KEYS = [
   'too_many_categories',
   'invalid_country',
   'invalid_region',
+  'category_other_required',
+  'invalid_category_other',
   'invalid_halal',
   'invalid_halal_issuer',
   'invalid_halal_ref',
@@ -192,11 +195,12 @@ export function checkLocation(d: { country: string; state?: string; region?: str
 }
 
 /** The category and halal part of a saved step 1, as save_business_profile expects it. */
-export function categoryPayload(d: { category_slug: string; extra_categories?: string; halal_status?: string; halal_issuer?: string; halal_cert_ref?: string; halal_expiry?: string }): Record<string, string | string[] | undefined> {
+export function categoryPayload(d: { category_slug: string; category_other?: string; extra_categories?: string; halal_status?: string; halal_issuer?: string; halal_cert_ref?: string; halal_expiry?: string }): Record<string, string | string[] | undefined> {
   const cats = d.extra_categories === undefined ? undefined : [...new Set([d.category_slug, ...d.extra_categories.split(',').filter(Boolean)])];
   return {
     category_slug: d.category_slug,
     category_slugs: cats,
+    category_other: d.category_other,
     halal_status: d.halal_status,
     halal_issuer: d.halal_issuer,
     halal_cert_ref: d.halal_cert_ref,
@@ -215,6 +219,11 @@ export const businessStep1Schema = z.object({
   halal_issuer: z.string().trim().max(120, 'invalid_halal_issuer').optional(),
   halal_cert_ref: z.string().trim().max(60, 'invalid_halal_ref').optional(),
   halal_expiry: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, 'invalid_halal_expiry').optional(),
+  // "Other, please specify": sent only when one of the chosen categories is "Other". The database checks it again.
+  category_other: z.string().trim().max(80, 'invalid_category_other').optional(),
+}).superRefine((d, ctx) => {
+  const chosen = [d.category_slug, ...(d.extra_categories ?? '').split(',')];
+  if (chosen.includes(OTHER_CATEGORY) && (d.category_other ?? '').length < 2) ctx.addIssue({ code: 'custom', path: ['category_other'], message: 'category_other_required' });
 });
 export const businessStep2Schema = z.object({
   ...formBase,
@@ -557,6 +566,7 @@ const productFields = {
   name: optional(z.string('invalid_name').trim().min(2, 'invalid_name').max(160, 'invalid_name')),
   description: optional(z.string('invalid_description').trim().max(2000, 'invalid_description')),
   category_slug: optional(categorySlug),
+  category_other: optional(z.string('invalid_category_other').trim().min(2, 'invalid_category_other').max(80, 'invalid_category_other')),
   unit: optional(z.string('unit_required').trim().min(1, 'unit_required').max(30, 'unit_required')),
   moq: optional(z.coerce.number('invalid_moq').int('invalid_moq').min(1, 'invalid_moq').max(1_000_000_000, 'invalid_moq')),
   currency: optional(z.enum(PRODUCT_CURRENCIES, 'invalid_currency')),

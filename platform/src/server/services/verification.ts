@@ -29,6 +29,7 @@ export interface BusinessProfile {
   region: string | null;
   incorporation_country: string | null;
   halal_status: string;
+  category_other: string | null;
   halal_issuer: string | null;
   halal_cert_ref: string | null;
   halal_expiry: string | null;
@@ -113,7 +114,7 @@ export async function listProfileCategories(db: Db, orgId: string): Promise<stri
 export async function getBusinessProfile(db: Db, orgId: string): Promise<BusinessProfile | null> {
   const { data } = await db
     .from('business_profiles')
-    .select('org_id, business_name, category_id, registration_status, ssm_number, business_type, state, district, country, region, incorporation_country, halal_status, halal_issuer, halal_cert_ref, halal_expiry')
+    .select('org_id, business_name, category_id, registration_status, ssm_number, business_type, state, district, country, region, incorporation_country, halal_status, halal_issuer, halal_cert_ref, halal_expiry, category_other')
     .eq('org_id', orgId)
     .maybeSingle();
   return (data as BusinessProfile | null) ?? null;

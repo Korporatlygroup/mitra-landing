@@ -402,7 +402,7 @@ select is((select ssm_number from public.business_profiles where org_id = tt.oid
 select tt.act('tt_c_owner');
 select throws_ok($$ select public.save_representative(tt.oid('C'), 'Rep Person', 'owner', null, null) $$, 'PT409', 'profile_required', 'P2-VAL.21 representative requires a profile first (own org without profile)');
 select throws_ok($$ select public.save_business_profile(tt.oid('C'), '{"business_name":"No Category Co"}'::jsonb) $$, 'PT422', 'category_required', 'P2-VAL.23 first save without a category is rejected');
-select lives_ok($$ select public.save_business_profile(tt.oid('C'), '{"business_name":"  Spaced Co  ","category_slug":"other","registration_status":"registered","ssm_number":" 1234567-k ","state":"Johor"}'::jsonb) $$, 'P2-VAL.24 partial first save is allowed (save and finish later)');
+select lives_ok($$ select public.save_business_profile(tt.oid('C'), '{"business_name":"  Spaced Co  ","category_slug":"other","category_other":"Synthetic trade","registration_status":"registered","ssm_number":" 1234567-k ","state":"Johor"}'::jsonb) $$, 'P2-VAL.24 partial first save is allowed (save and finish later)');
 select tt.pg();
 select is((select ssm_number from public.business_profiles where org_id = tt.oid('C')), '1234567-K', 'P2-VAL.25 SSM number is normalised (whitespace removed, upper-cased)');
 select is((select business_name from public.business_profiles where org_id = tt.oid('C')), 'Spaced Co', 'P2-VAL.26 name is trimmed');

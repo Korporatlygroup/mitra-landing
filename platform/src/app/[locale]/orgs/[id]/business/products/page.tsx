@@ -1,9 +1,11 @@
 import { Suspense } from 'react';
 import { getTranslations } from 'next-intl/server';
 import ProductsView from '@/components/workspace/ProductsView';
+import { categoryGroups } from '@/lib/category-ui';
 import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { listOrgProducts } from '@/server/services/biz-products';
+import { listCategories, listCategoryGroups } from '@/server/services/verification';
 import PageHeader from '@/components/shared/PageHeader';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -24,11 +26,12 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
       </>
     );
   }
-  const products = await listOrgProducts(ctx.session.supabase, id);
+  const db = ctx.session.supabase;
+  const [products, categories, groups] = await Promise.all([listOrgProducts(db, id), listCategories(db), listCategoryGroups(db)]);
   return (
     <div className="wide biz-products">
       <Suspense fallback={null}>
-        <ProductsView orgId={id} products={products} importHref={null} canEdit={ctx.canEdit} />
+        <ProductsView orgId={id} groups={categoryGroups(locale, groups, categories)} products={products} importHref={null} canEdit={ctx.canEdit} />
       </Suspense>
     </div>
   );

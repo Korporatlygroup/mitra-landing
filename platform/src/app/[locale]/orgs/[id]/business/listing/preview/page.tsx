@@ -56,6 +56,7 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
           name: profile.business_name,
           category: cat,
           categories: profileCats.map((s) => categories.find((c) => c.slug === s)).filter((c) => c !== undefined),
+          category_other: profile.category_other,
           halal: halalOf({ status: profile.halal_status, issuer: profile.halal_issuer, cert_ref: profile.halal_cert_ref, expiry: profile.halal_expiry }),
           country: profile.country,
           region: profile.region,

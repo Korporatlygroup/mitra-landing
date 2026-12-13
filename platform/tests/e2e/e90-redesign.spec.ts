@@ -126,6 +126,8 @@ test.describe.serial('business workspace journey', () => {
     await drawer.getByRole('button', { name: t('biz2.products.saveDraft') }).click();
     await expect(drawer).toBeVisible();
     await drawer.getByLabel(t('biz2.products.fName')).fill(product);
+    await drawer.locator('#pf-group').selectOption('food-drink');
+    await drawer.locator('#pf-cat').selectOption('bakery');
     await drawer.getByLabel(t('biz2.products.fPrice')).fill('25.50');
     await drawer.getByLabel(t('biz2.products.fPer')).selectOption('piece');
     await drawer.getByLabel(t('biz2.products.fMin')).fill('20');

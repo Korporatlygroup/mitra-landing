@@ -693,7 +693,12 @@
     "busyNote": "This business is busy and is not taking new requests right now.",
     "back": "Back to results",
     "allMalaysia": "All of Malaysia",
-    "pagesLabel": "Pages"
+    "pagesLabel": "Pages",
+    "messageBusiness": "Message business",
+    "messageTitle": "Message {name}",
+    "messageSentTitle": "Message sent to {name}",
+    "messageText": "Your message",
+    "messageSend": "Send message"
   },
   "news": {
     "nav": "News"

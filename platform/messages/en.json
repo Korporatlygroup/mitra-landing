@@ -572,7 +572,8 @@
         "verified": "Checked by INOK",
         "halal": "Halal status",
         "chambers": "Chambers and associations",
-        "memberships": "Other memberships"
+        "memberships": "Other memberships",
+        "halalPublic": "Halal status on your public page (self-declared)"
       }
     },
     "editor": {
@@ -955,7 +956,9 @@
     "invalid_halal": "Choose one of the halal options.",
     "invalid_halal_issuer": "Enter the issuing organisation in 2 to 120 characters.",
     "invalid_halal_ref": "Enter the certificate reference in up to 60 characters.",
-    "invalid_halal_expiry": "Enter an expiry date that has not passed."
+    "invalid_halal_expiry": "Enter an expiry date that has not passed.",
+    "category_other_required": "You chose \"Other\". Please specify what it is (at least 2 characters).",
+    "invalid_category_other": "Describe \"Other\" in 2 to 80 characters on one line."
   },
   "consent": {
     "title": "Review and accept terms and privacy",
@@ -2323,30 +2326,28 @@
     "remove": "Remove filter: {name}",
     "clearAll": "Clear all",
     "results": "Results",
-    "halal": "Halal",
+    "halal": "Halal status",
     "halalAll": "All",
-    "halalSuitable": "Declares halal suitability or certification",
-    "halalCertified": "Declares halal certification",
     "halalFilterNote": "Halal information is declared by each business. INOK does not check it.",
-    "halalTitle": "Halal declaration",
+    "halalTitle": "Halal status (self-declared)",
     "halalCard": {
-      "certified_declared": "Declares halal certification",
-      "self_declared_suitable": "Declares halal-suitable",
-      "not_halal": "Declares not halal",
-      "not_provided": "Not provided"
+      "certified_declared": "Halal (self-declared)",
+      "self_declared_suitable": "Halal (self-declared)",
+      "not_halal": "Non-halal (self-declared)",
+      "not_provided": "Not specified"
     },
     "halalNote": "Declared by the business. INOK has not checked it.",
-    "halalIssuer": "Issuing organisation",
-    "halalRef": "Certificate reference",
+    "halalIssuer": "Issuing organisation (as given by the business)",
+    "halalRef": "Certificate reference (as given by the business)",
     "halalExpiry": "Expiry date",
     "halalExpired": "The certificate date given by the business has passed.",
     "halalLegend": "Halal information (shown on your public page)",
     "halalHelp": "This is your own declaration. The public page says that INOK has not checked it. It is separate from your private business help answers.",
     "halalOption": {
-      "not_provided": "I do not want to say",
-      "certified_declared": "We hold a halal certificate",
-      "self_declared_suitable": "Suitable for halal, without a certificate",
-      "not_halal": "Not halal"
+      "not_provided": "Not specified",
+      "certified_declared": "Halal: we hold a certificate",
+      "self_declared_suitable": "Halal: without a certificate",
+      "not_halal": "Non-halal"
     },
     "optional": "optional",
     "moreCategories": "Other categories (up to {n} more)",
@@ -2363,7 +2364,30 @@
     "emptyAllCountries": "Search in all countries",
     "listingCats": "Categories and halal information",
     "listingCatsHelp": "These come from your business profile. After changing them, save this page and send it for review so the public page is updated.",
-    "change": "Change"
+    "change": "Change",
+    "specifyOther": "Please specify",
+    "specifyOtherHint": "Say in a few words what \"Other\" means. It is shown with your category.",
+    "otherTag": "Other: {name}",
+    "productCategory": "Category",
+    "productCategoryChoose": "Choose a category",
+    "productSubcategory": "Subcategory",
+    "productSubcategoryChoose": "Choose a subcategory",
+    "productHalalHelp": "Your own declaration, shown on your public page. INOK does not check or certify it.",
+    "productHalal": {
+      "not_specified": "Not specified",
+      "halal": "Halal",
+      "non_halal": "Non-halal"
+    },
+    "halalYes": "Halal (self-declared)",
+    "halalNo": "Non-halal (self-declared)",
+    "halalNotSpecified": "Not specified",
+    "halalChip": {
+      "halal": "Halal (self-declared)",
+      "non_halal": "Non-halal (self-declared)",
+      "some_halal": "Some items halal (self-declared)",
+      "some_non_halal": "Some items non-halal (self-declared)",
+      "unspecified": "Halal status not specified"
+    }
   },
   "uiNav": {
     "buyOnInok": "Buy on INOK",

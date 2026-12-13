@@ -1,12 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
-import CategorySelect from '@/components/directory/CategorySelect';
+import CategorySelectWithOther from '@/components/directory/OtherSpecify';
 import { Field } from '@/components/Field';
 import StatusChip from '@/components/StatusChip';
 import Icon from '@/components/ui/Icon';
 import { initialsOf } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
-import { catName } from '@/lib/category';
+import { catLabel, OTHER_CATEGORY } from '@/lib/category';
 import { categoryGroups } from '@/lib/category-ui';
 import { pageTitle } from '@/lib/metadata';
 import { MY_STATES } from '@/lib/schemas';
@@ -114,7 +114,7 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
         </span>
         <div className="biz-identity-text">
           <h2 id="id-h">{profile.business_name}</h2>
-          <p className="mut">{[cat ? catName(locale, cat) : null, [profile.district, profile.state ?? profile.region].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</p>
+          <p className="mut">{[cat ? catLabel(locale, cat, profile.category_other) : null, [profile.district, profile.state ?? profile.region].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</p>
           <p className="mut biz-note">{u('logoNote')}</p>
         </div>
         {ctx.canEdit ? (
@@ -127,7 +127,7 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
         <h2 id="cats-h" style={{ marginTop: 0 }}>
           {t('uiDir.listingCats')}
         </h2>
-        <p>{chosen.map((c) => catName(locale, c)).join(', ')}</p>
+        <p>{chosen.map((c) => catLabel(locale, c, profile.category_other)).join(', ')}</p>
         {chosen.some((c) => c.halal_applicable) ? (
           <p>
             {t('uiDir.halalTitle')}: {t(`uiDir.halalCard.${profile.halal_status}`)}
@@ -220,7 +220,16 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
                 <Field id={`svc_name_${i}`} name={`svc_name_${i}`} label={t('listing.svcName')} hint={t('listing.svcNameHint')} defaultValue={s?.name ?? ''} maxLength={120} />
                 <div className="field">
                   <label htmlFor={`svc_cat_${i}`}>{t('listing.svcCategory')}</label>
-                  <CategorySelect id={`svc_cat_${i}`} name={`svc_cat_${i}`} groups={catGroups} defaultValue={s?.category_slug ?? profileCats[0] ?? ''} />
+                  <CategorySelectWithOther
+                    id={`svc_cat_${i}`}
+                    name={`svc_cat_${i}`}
+                    otherName={`svc_other_${i}`}
+                    groups={catGroups}
+                    defaultValue={s?.category_slug ?? profileCats[0] ?? ''}
+                    defaultOther={s?.category_other ?? (profileCats[0] === OTHER_CATEGORY ? profile.category_other : null)}
+                    // A closed spare row must not block the whole form: the server still asks for the text when the row is used.
+                    otherRequired={Boolean(s) || i === 0}
+                  />
                 </div>
                 <div className="field">
                   <label htmlFor={`svc_desc_${i}`}>{t('listing.svcDescription')}</label>
@@ -277,7 +286,7 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
               <Field id={`pf_title_${i}`} name={`pf_title_${i}`} label={t('listing.pfTitle')} defaultValue={portfolio[i]?.title ?? ''} maxLength={120} />
               <div className="field">
                 <label htmlFor={`pf_cat_${i}`}>{t('listing.pfCategory')}</label>
-                <CategorySelect id={`pf_cat_${i}`} name={`pf_cat_${i}`} groups={catGroups} empty={t('listing.pfNoCategory')} defaultValue={portfolio[i]?.category_slug ?? ''} />
+                <CategorySelectWithOther id={`pf_cat_${i}`} name={`pf_cat_${i}`} otherName={`pf_other_${i}`} groups={catGroups} empty={t('listing.pfNoCategory')} defaultValue={portfolio[i]?.category_slug ?? ''} defaultOther={portfolio[i]?.category_other} />
               </div>
               <div className="field">
                 <label htmlFor={`pf_date_${i}`}>{t('listing.pfDate')}</label>

@@ -54,6 +54,8 @@ export const KNOWN_MESSAGE_KEYS = [
   'too_many_categories',
   'invalid_country',
   'invalid_region',
+  'category_other_required',
+  'invalid_category_other',
   'invalid_halal',
   'invalid_halal_issuer',
   'invalid_halal_ref',

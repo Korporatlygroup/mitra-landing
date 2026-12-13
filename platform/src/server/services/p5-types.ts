@@ -189,6 +189,8 @@ export interface ProductData {
   name?: string;
   description?: string;
   category_slug?: string;
+  /** What "other" means, in the partner's words. */
+  category_other?: string;
   unit?: string;
   moq?: number | string;
   currency?: Currency;

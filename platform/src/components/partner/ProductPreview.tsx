@@ -38,7 +38,7 @@ export default async function ProductPreview({
       <p className="banner">{t('banner')}</p>
       <h2 style={{ marginTop: '1rem' }}>{draft.name ?? t('noName')}</h2>
       <p className="muted">
-        {tc('labels.sku')}: {draft.sku ?? '-'} {draft.category_slug ? `· ${tc(`categories.${draft.category_slug}`)}` : ''}
+        {tc('labels.sku')}: {draft.sku ?? '-'} {draft.category_slug ? `· ${tc(`categories.${draft.category_slug}`)}${draft.category_slug === 'other' && draft.category_other ? `: ${draft.category_other}` : ''}` : ''}
       </p>
       {images.length > 0 ? (
         <ul className="p5-grid">

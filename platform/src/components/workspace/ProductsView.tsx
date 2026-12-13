@@ -6,12 +6,15 @@ import { useActionState, useEffect, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { archiveProductAction, saveProductAction, submitProductAction } from '@/app/[locale]/orgs/[id]/business/products/actions';
 import ActionForm, { FormMessage, useRestoringAction } from '@/components/ActionForm';
+import { OtherSpecifyField } from '@/components/directory/OtherSpecify';
 import Icon from '@/components/ui/Icon';
 import { Dialog, Drawer, Switch } from '@/components/ui/Overlay';
 import { Link } from '@/i18n/navigation';
+import { OTHER_CATEGORY } from '@/lib/category';
+import type { CategoryGroup } from '@/lib/category-ui';
 import { matchesFilter, productPublication, PUBLICATION_FILTERS, type PublicationFilter } from '@/lib/business-ui';
 import { idle, type FormState } from '@/lib/form-state';
-import { PRODUCT_UNITS, type BizProduct, type ProductStatus } from '@/server/services/biz-products-types';
+import { PRODUCT_HALAL, PRODUCT_UNITS, type BizProduct, type ProductStatus } from '@/server/services/biz-products-types';
 
 const STATUS_TONE: Record<ProductStatus, string> = { draft: 'gray', in_review: 'gold', live: 'green', changes_requested: 'coral', rejected: 'coral', archived: 'gray' };
 const STATUS_KEY: Record<ProductStatus, string> = { draft: 'statusDraft', in_review: 'statusReview', live: 'statusLive', changes_requested: 'statusChanges', rejected: 'statusRejected', archived: 'statusDraft' };
@@ -25,7 +28,65 @@ function Submit({ intent, children, kind }: { intent: 'draft' | 'submit'; childr
   );
 }
 
-function ProductForm({ orgId, product, kind, onDone }: { orgId: string; product: BizProduct | null; kind: 'product' | 'service'; onDone: () => void }) {
+/** Category (the group) then subcategory, "please specify" for Other, and a self-declared halal status for food. */
+function CategoryFields({ groups, product }: { groups: CategoryGroup[]; product: BizProduct | null }) {
+  const t = useTranslations('uiDir');
+  const all = groups.flatMap((g) => g.items);
+  const saved = all.find((c) => c.slug === product?.business_categories?.slug);
+  const [group, setGroup] = useState(saved?.group ?? '');
+  const [slug, setSlug] = useState(saved?.slug ?? '');
+  const items = groups.find((g) => g.slug === group)?.items ?? [];
+  const food = Boolean(all.find((c) => c.slug === slug)?.halal);
+  const chooseGroup = (g: string) => {
+    setGroup(g);
+    const next = groups.find((x) => x.slug === g)?.items ?? [];
+    setSlug(next.length === 1 ? next[0]!.slug : '');
+  };
+  return (
+    <>
+      <div className="field">
+        <label htmlFor="pf-group">{t('productCategory')}</label>
+        <select id="pf-group" name="categoryGroup" required={!product} value={group} onChange={(e) => chooseGroup(e.target.value)}>
+          <option value="">{t('productCategoryChoose')}</option>
+          {groups.map((g) => (
+            <option key={g.slug} value={g.slug}>
+              {g.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="field">
+        <label htmlFor="pf-cat">{t('productSubcategory')}</label>
+        <select id="pf-cat" name="categorySlug" required={Boolean(group)} value={slug} onChange={(e) => setSlug(e.target.value)}>
+          <option value="">{t('productSubcategoryChoose')}</option>
+          {items.map((c) => (
+            <option key={c.slug} value={c.slug}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      {slug === OTHER_CATEGORY ? <OtherSpecifyField id="pf-other" name="categoryOther" defaultValue={product?.category_other} /> : null}
+      {food ? (
+        <div className="field">
+          <label htmlFor="pf-halal">{t('halal')}</label>
+          <p className="hint" id="pf-halal-hint">
+            {t('productHalalHelp')}
+          </p>
+          <select id="pf-halal" name="halalStatus" defaultValue={product?.halal_status ?? 'not_specified'} aria-describedby="pf-halal-hint">
+            {PRODUCT_HALAL.map((h) => (
+              <option key={h} value={h}>
+                {t(`productHalal.${h}`)}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+function ProductForm({ orgId, product, kind, groups, onDone }: { orgId: string; product: BizProduct | null; kind: 'product' | 'service'; groups: CategoryGroup[]; onDone: () => void }) {
   const t = useTranslations('biz2.products');
   const tu = useTranslations('uiBiz.products');
   const locale = useLocale();
@@ -65,6 +126,7 @@ function ProductForm({ orgId, product, kind, onDone }: { orgId: string; product:
         <label htmlFor="pf-desc">{t('fDesc')}</label>
         <textarea id="pf-desc" name="description" rows={3} maxLength={1000} defaultValue={product?.description ?? ''} />
       </div>
+      <CategoryFields groups={groups} product={product} />
       <h3 className="biz-form-h">{tu('secPrice')}</h3>
       <p className="mut biz-note">{tu('currencyNote')}</p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -143,12 +205,13 @@ function Remove({ orgId, product, onDone }: { orgId: string; product: BizProduct
   );
 }
 
-export default function ProductsView({ orgId, products, importHref, canEdit }: { orgId: string; products: BizProduct[]; importHref: string | null; canEdit: boolean }) {
+export default function ProductsView({ orgId, products, groups, importHref, canEdit }: { orgId: string; products: BizProduct[]; groups: CategoryGroup[]; importHref: string | null; canEdit: boolean }) {
   const t = useTranslations('biz2.products');
   const tw = useTranslations('ws');
   const tl = useTranslations('uiBiz.listings');
   const fmt = useFormatter();
   const locale = useLocale();
+  const tu = useTranslations('uiDir');
   const sp = useSearchParams();
   // ?edit=<id> (from Manage listings) opens that item, on the right tab.
   const linked = canEdit ? (products.find((p) => p.id === sp.get('edit')) ?? null) : null;
@@ -186,6 +249,13 @@ export default function ProductsView({ orgId, products, importHref, canEdit }: {
   const counts = { product: products.filter((p) => p.kind === 'product').length, service: products.filter((p) => p.kind === 'service').length };
   const money = (c: number) => `RM ${(c / 100).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const priceText = (p: BizProduct) => (p.ask_for_quote || p.price_cents === null ? t('askQuote') : `${money(p.price_cents)}${p.unit ? ` / ${t(`u${p.unit[0]!.toUpperCase()}${p.unit.slice(1)}`)}` : ''}`);
+  const categoryText = (p: BizProduct) => {
+    const c = groups.flatMap((g) => g.items).find((x) => x.slug === p.business_categories?.slug);
+    if (!c) return null;
+    return c.slug === OTHER_CATEGORY && p.category_other ? `${c.name}: ${p.category_other}` : c.name;
+  };
+  // Only a chosen answer is worth a label here; "not specified" is the default for everything.
+  const halalText = (p: BizProduct) => (p.halal_status === 'not_specified' ? null : tu(`halalChip.${p.halal_status}`));
   const close = () => {
     setEditing(null);
     setFormKey((k) => k + 1);
@@ -261,6 +331,9 @@ export default function ProductsView({ orgId, products, importHref, canEdit }: {
                 <span style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 4, textAlign: 'left' }}>
                   <strong style={{ fontSize: '0.95rem' }}>{p.name}</strong>
                   {p.description ? <span className="mut" style={{ fontSize: '0.8125rem', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.description}</span> : null}
+                  {categoryText(p) || halalText(p) ? (
+                    <span className="mut" style={{ fontSize: '0.8125rem' }}>{[categoryText(p), halalText(p)].filter(Boolean).join(' · ')}</span>
+                  ) : null}
                   <span className="num" style={{ fontWeight: 800 }}>{priceText(p)}</span>
                   <span className="mut" style={{ fontSize: '0.8125rem' }}>{[p.kind === 'service' ? t('kService') : t('kProduct'), p.min_order ? t('minOrder', { n: p.min_order }) : null].filter(Boolean).join(' · ')}</span>
                   <span className="biz-prod-edit">
@@ -292,6 +365,7 @@ export default function ProductsView({ orgId, products, importHref, canEdit }: {
                       {p.name}
                     </button>
                     {p.description ? <div className="mut" style={{ fontSize: '0.8125rem' }}>{p.description}</div> : null}
+                    {categoryText(p) || halalText(p) ? <div className="mut" style={{ fontSize: '0.8125rem' }}>{[categoryText(p), halalText(p)].filter(Boolean).join(' · ')}</div> : null}
                   </td>
                   <td data-label={t('colPrice')} className="num">{priceText(p)}</td>
                   <td data-label={t('colMin')}>{p.min_order ?? '–'}</td>
@@ -321,7 +395,7 @@ export default function ProductsView({ orgId, products, importHref, canEdit }: {
       <Drawer open={editing !== null} onClose={close} title={editing === 'new' ? t('drawerAdd') : t('drawerEdit')} closeLabel={tw('close')}>
         {editing !== null ? (
           <>
-            <ProductForm key={`${formKey}-${editing === 'new' ? 'new' : editing.id}-${editing === 'new' ? 0 : editing.version}`} orgId={orgId} product={editing === 'new' ? null : editing} kind={tab} onDone={close} />
+            <ProductForm key={`${formKey}-${editing === 'new' ? 'new' : editing.id}-${editing === 'new' ? 0 : editing.version}`} orgId={orgId} product={editing === 'new' ? null : editing} kind={tab} groups={groups} onDone={close} />
             {editing !== 'new' ? <Remove orgId={orgId} product={editing} onDone={close} /> : null}
           </>
         ) : null}

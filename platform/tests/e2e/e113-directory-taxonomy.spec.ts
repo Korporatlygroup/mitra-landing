@@ -141,20 +141,22 @@ test('E113 the categories dialog searches, selects several, clears, applies and 
 test('E113 the halal filter appears for food only, leaves out businesses that said nothing, and the profile says who declared it', async ({ page }) => {
   await openDirectory(page, `?q=${tag}`);
   await expect(page.locator('#halal')).toHaveCount(0);
-  await openDirectory(page, `?country=SG&category=packaging-plastics&halal=certified`);
+  await openDirectory(page, `?country=SG&category=packaging-plastics&halal=non_halal`);
   await expect(page.locator('#halal')).toHaveCount(0); // not a food category: the filter is dropped, not applied unseen
   await expect(card(page, ABROAD)).toBeVisible();
 
   await openDirectory(page, `?q=${tag}&category=catering`);
-  await page.locator('#halal').selectOption('suitable');
-  await expect(page).toHaveURL(/halal=suitable/);
+  await page.locator('#halal').selectOption('halal');
+  await expect(page).toHaveURL(/halal=halal/);
   await expect(card(page, CERT)).toBeVisible();
   await expect(card(page, SELF)).toBeVisible();
   await expect(card(page, QUIET)).toHaveCount(0);
-  await page.locator('#halal').selectOption('certified');
-  await expect(page).toHaveURL(/halal=certified/);
-  await expect(card(page, SELF)).toHaveCount(0);
-  await expect(card(page, CERT)).toBeVisible();
+  await expect(card(page, CERT)).toContainText(t('uiDir.halalChip.halal'));
+  await page.locator('#halal').selectOption('non_halal');
+  await expect(page).toHaveURL(/halal=non_halal/);
+  for (const name of [CERT, SELF, QUIET]) await expect(card(page, name)).toHaveCount(0); // saying nothing is not "non-halal"
+  await page.locator('#halal').selectOption('');
+  await expect(card(page, QUIET)).toContainText(t('uiDir.halalChip.unspecified'));
   await expectNoHorizontalScroll(page);
   await axeClean(page);
 

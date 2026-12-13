@@ -3,9 +3,9 @@ import { MY_STATES } from './my-states';
 
 /**
  * Directory filters live in the URL: ?q= &category= (repeatable) &country= (default MY, "all" for every country) &state= (Malaysia only)
- * &halal=suitable|certified (food-related categories only) &reviewed=1 &page=. Anything malformed is dropped, never an error page.
+ * &halal=halal|non_halal (food-related categories only) &reviewed=1 &page=. Anything malformed is dropped, never an error page.
  */
-export type HalalFilter = 'suitable' | 'certified';
+export type HalalFilter = 'halal' | 'non_halal';
 export interface DirectoryFilters {
   q?: string;
   categories: string[];
@@ -34,7 +34,8 @@ export function parseDirectoryFilters(sp: Record<string, string | string[] | und
     categories: [...new Set(list('category').filter((c) => SLUG.test(c)))].slice(0, MAX_FILTER_CATEGORIES),
     country,
     state: country === 'MY' && (MY_STATES as readonly string[]).includes(state) ? state : undefined,
-    halal: halal === 'suitable' || halal === 'certified' ? halal : undefined,
+    // Addresses shared before the filter had two sides said 'suitable' or 'certified'.
+    halal: halal === 'non_halal' ? 'non_halal' : halal === 'halal' || halal === 'suitable' || halal === 'certified' ? 'halal' : undefined,
     reviewed: one('reviewed') === '1',
     page: Number.isInteger(page) && page >= 1 && page <= 80 ? page : 1,
   };

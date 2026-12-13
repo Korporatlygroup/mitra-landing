@@ -35,6 +35,11 @@ export interface ListingCard {
   country?: string;
   region?: string | null;
   halal?: HalalDeclaration | null;
+  /** The owner's words for an "Other" category (reviewed with the listing). */
+  category_other?: string | null;
+  /** At least one live product declares halal / non-halal. */
+  product_halal?: boolean;
+  product_non_halal?: boolean;
   state: string | null;
   district: string | null;
   headline: string | null;
@@ -51,6 +56,7 @@ export interface ServiceDetail {
   name: string;
   description: string | null;
   category_slug: string;
+  category_other?: string | null;
   nationwide: boolean;
   areas: string[];
   min_order_qty: number | null;
@@ -66,7 +72,7 @@ export interface ListingDetail extends ListingCard {
   links?: Partial<Record<'whatsapp' | 'website' | 'facebook' | 'instagram' | 'tiktok' | 'linkedin' | 'youtube' | 'google_maps', string>> | null;
   hours?: string | null;
   service_details: ServiceDetail[];
-  portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; project_date?: string | null }[];
+  portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; category_other?: string | null; project_date?: string | null }[];
 }
 
 export interface SearchResult {
@@ -84,6 +90,7 @@ export interface DraftService {
   name: string;
   description: string | null;
   category_slug: string;
+  category_other?: string | null;
   nationwide: boolean;
   areas: string[];
   min_order_qty: number | null;
@@ -102,11 +109,12 @@ export interface ListingDraft {
   links?: Record<string, string | null>;
   hours?: string | null;
   services?: DraftService[];
-  portfolio?: { title: string; description: string | null; category_slug?: string | null; project_date?: string | null }[];
+  portfolio?: { title: string; description: string | null; category_slug?: string | null; category_other?: string | null; project_date?: string | null }[];
   profile?: {
     business_name: string;
     category_id: string;
     category_ids?: string[];
+    category_other?: string | null;
     state: string | null;
     district: string | null;
     country?: string;
@@ -265,7 +273,7 @@ export interface ReportRow {
 
 export function searchListings(
   db: Db,
-  f: { q?: string; categories?: string[]; country?: string; state?: string; halal?: 'suitable' | 'certified'; page?: number; limit?: number },
+  f: { q?: string; categories?: string[]; country?: string; state?: string; halal?: 'halal' | 'non_halal'; page?: number; limit?: number },
 ): Promise<Result<SearchResult>> {
   const page = Math.max(1, Math.min(f.page ?? 1, 80));
   const limit = Math.max(1, Math.min(f.limit ?? PAGE_SIZE, 24));

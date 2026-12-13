@@ -79,8 +79,8 @@ export default function DirectorySearch({ filters, groups, countries }: { filter
             <label htmlFor="halal">{t('uiDir.halal')}</label>
             <select id="halal" name="halal" value={filters.halal ?? ''} aria-describedby="halal-note" onChange={(e) => go({ halal: (e.target.value || undefined) as DirectoryFilters['halal'] })}>
               <option value="">{t('uiDir.halalAll')}</option>
-              <option value="suitable">{t('uiDir.halalSuitable')}</option>
-              <option value="certified">{t('uiDir.halalCertified')}</option>
+              <option value="halal">{t('uiDir.halalYes')}</option>
+              <option value="non_halal">{t('uiDir.halalNo')}</option>
             </select>
           </div>
         ) : null}
