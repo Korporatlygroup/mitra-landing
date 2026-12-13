@@ -292,6 +292,8 @@ export const AREA_PATHS: Record<string, string[]> = {
     "p5partner.docs",
     "p5partner.media",
     "p5partner.productForm",
+    "uiBiz.listings",
+    "uiBiz.products",
     "uiDir",
     "ws"
   ],

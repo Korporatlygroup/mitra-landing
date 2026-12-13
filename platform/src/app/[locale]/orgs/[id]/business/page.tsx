@@ -4,6 +4,7 @@ import StatusChip from '@/components/StatusChip';
 import { Link } from '@/i18n/navigation';
 import { matchProgramme } from '@/lib/gov-matching';
 import { toProgramme } from '@/lib/gov-relevance';
+import { showMedianReply } from '@/lib/business-ui';
 import { pageTitle } from '@/lib/metadata';
 import { CLAIM_TYPES } from '@/lib/schemas';
 import { requireBusinessContext } from '@/server/business-context';
@@ -155,7 +156,7 @@ export default async function BusinessHomePage({ params }: { params: Promise<{ l
 
       <div className="metric-row" role="group" aria-label={t('biz2.home.keyNumbers')}>
         <Metric href={`${base}/requests`} label={t('biz2.home.mNew')} value={String(newOnes.length)} tag={dueToday.length ? t('biz2.home.mDue', { n: dueToday.length }) : undefined} tagTone="coral" bars={spark} />
-        <Metric href="/enquiries" label={t('biz2.home.mReply')} value={m && m.median_response_minutes !== null ? dur(m.median_response_minutes) : '–'} tag={m && m.median_response_minutes === null ? t('biz2.home.mReplyNone') : undefined} />
+        {m && showMedianReply(m) && m.median_response_minutes !== null ? <Metric href="/enquiries" label={t('biz2.home.mReply')} value={dur(m.median_response_minutes)} /> : null}
         <Metric
           href={`${base}/requests`}
           label={t('biz2.home.mWins')}

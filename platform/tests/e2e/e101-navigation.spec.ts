@@ -23,10 +23,10 @@ test('E101 seller: grouped menu, short Home, My deals and Find customers tabs, n
   await page.goto('/en');
   await page.waitForLoadState('networkidle');
 
-  // Home: next step, three accurate numbers, shortcuts; no unread-message or waiting-reply wording
-  await expect(page.locator('main')).toContainText(dl('homeNext'));
-  await expect(page.locator('main')).toContainText(dl('homeNewRequests'));
-  await expect(page.locator('main')).toContainText(dl('homeQuotesSent'));
+  // Home of a new owner: the ordered setup path and shortcuts, no empty statistics; no unread-message or waiting-reply wording
+  await expect(page.locator('main')).toContainText(msg(L, 'uiBiz.home.step.business.title'));
+  await expect(page.locator('main .biz-steps > li')).toHaveCount(6);
+  await expect(page.getByRole('region', { name: msg(L, 'uiBiz.home.numbersLabel') })).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(/unread message|awaiting reply|waiting for your reply/i);
   const home = await links(page);
   expect(has(home, `/orgs/${seller.orgId}/business/360`)).toBe(true); // Business 360 stays one tap away

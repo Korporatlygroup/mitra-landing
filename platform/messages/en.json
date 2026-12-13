@@ -404,6 +404,280 @@
       "none": "No published news yet."
     }
   },
+  "uiBiz": {
+    "home": {
+      "viewPublic": "View public profile",
+      "setupIntro": "Six short steps, in this order. You can stop at any time; what you save is kept.",
+      "setupProgress": "Setup progress",
+      "setupOf": "{done} of {total} done",
+      "step": {
+        "business": {
+          "title": "Complete your business setup",
+          "text": "Name, type of business, registration and where you are based. Your address stays private.",
+          "action": "Continue setup"
+        },
+        "listing": {
+          "title": "Create your public listing",
+          "text": "A headline, a short description and how customers can reach you. INOK reviews it before it is public.",
+          "action": "Write your listing"
+        },
+        "offers": {
+          "title": "Add products or services",
+          "text": "List what you sell, with a price or \"Ask for quote\".",
+          "action": "Add a product or service"
+        },
+        "customers": {
+          "title": "Find customers",
+          "text": "See requests from buyers that match what you do and reply to the ones you can serve.",
+          "action": "See customer requests"
+        },
+        "assistance": {
+          "title": "Explore government assistance",
+          "text": "Answer a few questions to see grants, loans and training that may fit your business.",
+          "action": "Answer the questions"
+        },
+        "opportunities": {
+          "title": "Discover opportunities",
+          "text": "Browse assistance programmes with their official sources, deadlines and conditions.",
+          "action": "Browse programmes"
+        }
+      },
+      "numbersLabel": "Your numbers",
+      "statEnquiries": "Enquiries waiting for your reply",
+      "statConversations": "Active conversations",
+      "statQuotes": "Quotations waiting for the buyer",
+      "statDeals": "Active agreements",
+      "statRequests": "New customer requests",
+      "statReply": "Typical reply time (from {n} replies)",
+      "enquiriesTitle": "Enquiries and conversations",
+      "enquiriesNone": "No open conversations right now.",
+      "quotesTitle": "Pending quotations",
+      "quotesNone": "No quotations are waiting for an answer.",
+      "dealsTitle": "Your agreements",
+      "dealsNone": "No active agreements.",
+      "nextTitle": "Next actions",
+      "nextNone": "Nothing needs your attention right now.",
+      "oppTitle": "Relevant opportunities",
+      "oppNone": "No programme is a potential match for your answers right now.",
+      "oppAnswer": "Answer the assistance questions to see programmes that may fit your business.",
+      "shortcutsTitle": "Your business",
+      "shortEdit": "Edit business profile",
+      "untitled": "Conversation",
+      "untitledRequest": "Customer request",
+      "taskInfo": "INOK asked for more information about your business",
+      "taskReply": "{n, plural, one {Reply to # enquiry} other {Reply to # enquiries}}",
+      "taskRevise": "{n, plural, one {# buyer asked for a changed quotation} other {# buyers asked for changed quotations}}",
+      "taskRequests": "{n, plural, one {Look at # new customer request} other {Look at # new customer requests}}",
+      "taskFollowUps": "{n, plural, one {# follow-up is due} other {# follow-ups are due}}",
+      "taskStart": "Start work on an agreed order",
+      "taskVerify": "Send your business details for review",
+      "taskAssist": "Answer the assistance questions",
+      "enqStatus": {
+        "open": "Open",
+        "awaiting_seller": "Your reply needed",
+        "awaiting_buyer": "Waiting for buyer",
+        "closed": "Closed",
+        "blocked": "Blocked"
+      },
+      "quoteStatus": {
+        "sent": "Sent, waiting for buyer",
+        "revision_requested": "Buyer asked for changes"
+      },
+      "orderStatus": {
+        "agreed": "Agreed",
+        "in_progress": "In progress",
+        "buyer_confirmation_pending": "Waiting for buyer to confirm",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "disputed": "Disputed"
+      }
+    },
+    "link": {
+      "website": "Website"
+    },
+    "details": {
+      "edit": "Edit business details",
+      "summary": "Summary",
+      "summaryNone": "No description yet. Write one in your business profile so customers know what you do.",
+      "listingLive": "Public profile live",
+      "listingNotLive": "Public profile not live",
+      "notAdded": "Not added",
+      "hidden": "Not shown",
+      "yes": "Yes",
+      "no": "No",
+      "notVerified": "Nothing checked yet",
+      "productsCount": "{live} live of {total}",
+      "minOrder": "Minimum order {n} {unit}",
+      "leadTime": "Ready in {n} days",
+      "sectionsLabel": "Sections of your business details",
+      "fromAssistance": "Incorporation dates and places come from your Government assistance answers, so you are not asked twice.",
+      "assistEmpty": "Some sections are empty because the Government assistance questions have not been answered yet.",
+      "noAssistAccess": "Your role cannot see the Government assistance answers, so some sections are not shown.",
+      "vis": {
+        "public": "Public",
+        "private": "Private",
+        "matching": "Private, for recommendations"
+      },
+      "legend": {
+        "public": "Shown on your public profile after INOK reviews it.",
+        "private": "Only your team and INOK reviewers can see it.",
+        "matching": "Never shown publicly; used only to recommend assistance and opportunities."
+      },
+      "editIn": {
+        "details": "Edit",
+        "profile": "Edit in business profile",
+        "products": "Manage products",
+        "assistance": "Edit assistance answers"
+      },
+      "sec": {
+        "identity": "Identity",
+        "incorporation": "Incorporation",
+        "industry": "Industry and products",
+        "contact": "Contact",
+        "locations": "Operating locations",
+        "online": "Online presence",
+        "capabilities": "Capabilities",
+        "markets": "Target markets",
+        "interests": "Interests",
+        "certifications": "Certifications and memberships"
+      },
+      "f": {
+        "name": "Business name",
+        "category": "Main category",
+        "headline": "Headline",
+        "size": "Business size",
+        "employees": "Employees",
+        "registered": "Registered with SSM",
+        "ssm": "SSM number",
+        "businessType": "Type of business",
+        "incorporatedOn": "Incorporated or established",
+        "stateInc": "State of incorporation",
+        "countryInc": "Country of incorporation",
+        "industries": "Industries",
+        "services": "Services offered",
+        "products": "Products and services",
+        "publicPhone": "Public phone",
+        "publicEmail": "Public email",
+        "rep": "Authorised person",
+        "repContact": "Authorised person's contact",
+        "based": "Based in",
+        "address": "Business address",
+        "areas": "Areas served",
+        "hours": "Opening hours",
+        "links": "Website and social links",
+        "sellsOnline": "Sells online",
+        "platforms": "Selling platforms",
+        "markets": "Countries you sell to or want to",
+        "interests": "Looking for",
+        "verified": "Checked by INOK",
+        "halal": "Halal status",
+        "chambers": "Chambers and associations",
+        "memberships": "Other memberships"
+      }
+    },
+    "editor": {
+      "tabsLabel": "Sections of your public page",
+      "tab": {
+        "about": "About",
+        "contact": "Contact",
+        "online": "Online presence",
+        "offer": "Services",
+        "work": "Past work"
+      },
+      "required": "Needed to publish",
+      "optional": "Optional",
+      "logoNote": "Logo and cover photo upload is not available yet. Customers see these initials.",
+      "changeBasics": "Change name, category or location",
+      "privateTitle": "Kept private",
+      "privateText": "These are not asked again here and are never shown on your public page: registration number, street address, and your Government assistance answers.",
+      "assistLink": "Interests, certifications and target markets",
+      "productsNote": "Items with a price or \"Ask for quote\" are kept separately in",
+      "addService": "Add another service"
+    },
+    "listings": {
+      "title": "Manage listings",
+      "sub": "Everything customers can see, and what is still waiting.",
+      "create": "Add product or service",
+      "howTitle": "How publishing works",
+      "how1": "You write or change something. It is saved as a draft that only your team can see.",
+      "how2": "You send it for review.",
+      "how3": "INOK checks it, then approves it or tells you what to change.",
+      "how4": "Once approved it is public. You can hide or remove it at any time.",
+      "noPageTitle": "Your business has no public page yet",
+      "noPageText": "Write a headline, a short description and at least one service. INOK reviews it before customers can see it.",
+      "noPageAction": "Start your public page",
+      "filterLabel": "Filter by status",
+      "filterNone": "Nothing has this status.",
+      "filter": {
+        "all": "All",
+        "published": "Public",
+        "in_review": "In review",
+        "draft": "Drafts",
+        "changes": "Needs changes",
+        "unpublished": "Not public"
+      },
+      "colListing": "Listing",
+      "colUpdated": "Last updated",
+      "colActions": "Actions",
+      "status": {
+        "draft": "Draft",
+        "in_review": "In review",
+        "changes": "Changes needed",
+        "published": "Public",
+        "unpublished": "Not public",
+        "suspended": "Hidden by INOK",
+        "rejected": "Not accepted"
+      },
+      "typePage": "Business page",
+      "liveKept": "Customers still see the last approved version.",
+      "edit": "Edit",
+      "preview": "Preview",
+      "view": "View public page",
+      "submit": "Send for review",
+      "withdraw": "Withdraw from review",
+      "withdrawText": "INOK stops reviewing this version and you can edit it again. You will need to send it again later.",
+      "withdrawYes": "Yes, withdraw",
+      "cancel": "Cancel",
+      "unpublish": "Unpublish",
+      "unpublishTitle": "Hide your public page?",
+      "unpublishText": "Customers will no longer find your business in the directory. Your text is kept and you can make the page public again.",
+      "unpublishYes": "Yes, hide it",
+      "archive": "Remove",
+      "archiveTitle": "Remove \"{name}\"?",
+      "archiveText": "It disappears from your list and from your public page. You cannot bring it back here; you would add it again.",
+      "archiveYes": "Yes, remove",
+      "requestsTitle": "New customer requests"
+    },
+    "products": {
+      "formIntro": "Save a draft to keep it private, or send it for review so it can go public.",
+      "secWhat": "What you offer",
+      "secPrice": "Price and order size",
+      "currencyNote": "Prices are in Malaysian ringgit (RM)."
+    },
+    "team": {
+      "inviteCta": "Invite member",
+      "active": "Active",
+      "waiting": "Waiting for reply",
+      "expired": "Expired",
+      "emailNote": "Members' email addresses are not shown here. An invitation shows the address it was sent to.",
+      "inviteHelp": "They get an invitation for this exact email address and join after accepting it. You can give a role up to your own level, never higher.",
+      "rolesTitle": "What each role can do",
+      "role": {
+        "owner": "Everything, including giving or removing the owner role and the activity log.",
+        "manager": "Runs the business: edits and publishes listings, sends verification, quotes, and manages staff and viewers.",
+        "staff": "Daily work: edits drafts, products and replies to customers. Cannot publish the business page or manage the team.",
+        "viewer": "Can look at the team workspace but cannot change anything."
+      },
+      "changeHelp": "You cannot change your own role.",
+      "removeTitle": "Remove {name} from the team?",
+      "removeText": "They lose access to this business straight away. You can invite them again later.",
+      "removeYes": "Yes, remove",
+      "leaveTitle": "Leave {name}?",
+      "leaveText": "You lose access to this business straight away. Someone else has to invite you back.",
+      "leaveYes": "Yes, leave",
+      "cancel": "Cancel"
+    }
+  },
   "dupAdmin": {
     "title": "Possible duplicate businesses",
     "intro": "Pairs that share a registration number or a very similar name. Nothing is merged or deleted from here: record whether it is a real duplicate so the team can act.",

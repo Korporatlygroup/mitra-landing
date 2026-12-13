@@ -404,6 +404,280 @@
       "none": "Belum ada berita diterbitkan."
     }
   },
+  "uiBiz": {
+    "home": {
+      "viewPublic": "Lihat profil awam",
+      "setupIntro": "Enam langkah pendek, mengikut turutan ini. Anda boleh berhenti bila-bila masa; apa yang disimpan akan kekal.",
+      "setupProgress": "Kemajuan persediaan",
+      "setupOf": "{done} daripada {total} selesai",
+      "step": {
+        "business": {
+          "title": "Lengkapkan persediaan perniagaan",
+          "text": "Nama, jenis perniagaan, pendaftaran dan lokasi anda. Alamat anda kekal sulit.",
+          "action": "Sambung persediaan"
+        },
+        "listing": {
+          "title": "Buat senarai awam anda",
+          "text": "Tajuk ringkas, penerangan pendek dan cara pelanggan boleh menghubungi anda. INOK menyemaknya sebelum dipaparkan kepada umum.",
+          "action": "Tulis senarai anda"
+        },
+        "offers": {
+          "title": "Tambah produk atau perkhidmatan",
+          "text": "Senaraikan apa yang anda jual, dengan harga atau \"Minta sebut harga\".",
+          "action": "Tambah produk atau perkhidmatan"
+        },
+        "customers": {
+          "title": "Cari pelanggan",
+          "text": "Lihat permintaan pembeli yang sepadan dengan kerja anda dan balas yang anda mampu penuhi.",
+          "action": "Lihat permintaan pelanggan"
+        },
+        "assistance": {
+          "title": "Terokai bantuan kerajaan",
+          "text": "Jawab beberapa soalan untuk melihat geran, pinjaman dan latihan yang mungkin sesuai dengan perniagaan anda.",
+          "action": "Jawab soalan"
+        },
+        "opportunities": {
+          "title": "Temui peluang",
+          "text": "Semak program bantuan dengan sumber rasmi, tarikh tutup dan syaratnya.",
+          "action": "Semak program"
+        }
+      },
+      "numbersLabel": "Angka anda",
+      "statEnquiries": "Pertanyaan menunggu balasan anda",
+      "statConversations": "Perbualan aktif",
+      "statQuotes": "Sebut harga menunggu pembeli",
+      "statDeals": "Perjanjian aktif",
+      "statRequests": "Permintaan pelanggan baharu",
+      "statReply": "Masa balasan biasa (daripada {n} balasan)",
+      "enquiriesTitle": "Pertanyaan dan perbualan",
+      "enquiriesNone": "Tiada perbualan terbuka buat masa ini.",
+      "quotesTitle": "Sebut harga belum dijawab",
+      "quotesNone": "Tiada sebut harga yang menunggu jawapan.",
+      "dealsTitle": "Perjanjian anda",
+      "dealsNone": "Tiada perjanjian aktif.",
+      "nextTitle": "Tindakan seterusnya",
+      "nextNone": "Tiada apa-apa yang perlu diuruskan sekarang.",
+      "oppTitle": "Peluang berkaitan",
+      "oppNone": "Tiada program yang berpotensi sepadan dengan jawapan anda buat masa ini.",
+      "oppAnswer": "Jawab soalan bantuan untuk melihat program yang mungkin sesuai dengan perniagaan anda.",
+      "shortcutsTitle": "Perniagaan anda",
+      "shortEdit": "Sunting profil perniagaan",
+      "untitled": "Perbualan",
+      "untitledRequest": "Permintaan pelanggan",
+      "taskInfo": "INOK meminta maklumat lanjut tentang perniagaan anda",
+      "taskReply": "{n, plural, other {Balas # pertanyaan}}",
+      "taskRevise": "{n, plural, other {# pembeli meminta sebut harga diubah}}",
+      "taskRequests": "{n, plural, other {Lihat # permintaan pelanggan baharu}}",
+      "taskFollowUps": "{n, plural, other {# susulan perlu dibuat}}",
+      "taskStart": "Mulakan kerja untuk pesanan yang dipersetujui",
+      "taskVerify": "Hantar butiran perniagaan anda untuk semakan",
+      "taskAssist": "Jawab soalan bantuan",
+      "enqStatus": {
+        "open": "Terbuka",
+        "awaiting_seller": "Perlu balasan anda",
+        "awaiting_buyer": "Menunggu pembeli",
+        "closed": "Ditutup",
+        "blocked": "Disekat"
+      },
+      "quoteStatus": {
+        "sent": "Dihantar, menunggu pembeli",
+        "revision_requested": "Pembeli meminta perubahan"
+      },
+      "orderStatus": {
+        "agreed": "Dipersetujui",
+        "in_progress": "Sedang berjalan",
+        "buyer_confirmation_pending": "Menunggu pengesahan pembeli",
+        "completed": "Selesai",
+        "cancelled": "Dibatalkan",
+        "disputed": "Dipertikaikan"
+      }
+    },
+    "link": {
+      "website": "Laman web"
+    },
+    "details": {
+      "edit": "Sunting butiran perniagaan",
+      "summary": "Ringkasan",
+      "summaryNone": "Belum ada penerangan. Tulis dalam profil perniagaan anda supaya pelanggan tahu kerja anda.",
+      "listingLive": "Profil awam disiarkan",
+      "listingNotLive": "Profil awam belum disiarkan",
+      "notAdded": "Belum diisi",
+      "hidden": "Tidak dipaparkan",
+      "yes": "Ya",
+      "no": "Tidak",
+      "notVerified": "Belum ada yang disemak",
+      "productsCount": "{live} disiarkan daripada {total}",
+      "minOrder": "Pesanan minimum {n} {unit}",
+      "leadTime": "Siap dalam {n} hari",
+      "sectionsLabel": "Bahagian butiran perniagaan anda",
+      "fromAssistance": "Tarikh dan tempat penubuhan diambil daripada jawapan Bantuan kerajaan anda, jadi anda tidak ditanya dua kali.",
+      "assistEmpty": "Sesetengah bahagian kosong kerana soalan Bantuan kerajaan belum dijawab.",
+      "noAssistAccess": "Peranan anda tidak boleh melihat jawapan Bantuan kerajaan, jadi sesetengah bahagian tidak dipaparkan.",
+      "vis": {
+        "public": "Awam",
+        "private": "Sulit",
+        "matching": "Sulit, untuk cadangan"
+      },
+      "legend": {
+        "public": "Dipaparkan pada profil awam anda selepas INOK menyemaknya.",
+        "private": "Hanya pasukan anda dan penyemak INOK boleh melihatnya.",
+        "matching": "Tidak sekali-kali dipaparkan kepada umum; digunakan hanya untuk mencadangkan bantuan dan peluang."
+      },
+      "editIn": {
+        "details": "Sunting",
+        "profile": "Sunting dalam profil perniagaan",
+        "products": "Urus produk",
+        "assistance": "Sunting jawapan bantuan"
+      },
+      "sec": {
+        "identity": "Identiti",
+        "incorporation": "Penubuhan",
+        "industry": "Industri dan produk",
+        "contact": "Hubungan",
+        "locations": "Lokasi operasi",
+        "online": "Kehadiran dalam talian",
+        "capabilities": "Keupayaan",
+        "markets": "Pasaran sasaran",
+        "interests": "Minat",
+        "certifications": "Pensijilan dan keahlian"
+      },
+      "f": {
+        "name": "Nama perniagaan",
+        "category": "Kategori utama",
+        "headline": "Tajuk ringkas",
+        "size": "Saiz perniagaan",
+        "employees": "Pekerja",
+        "registered": "Berdaftar dengan SSM",
+        "ssm": "Nombor SSM",
+        "businessType": "Jenis perniagaan",
+        "incorporatedOn": "Ditubuhkan pada",
+        "stateInc": "Negeri penubuhan",
+        "countryInc": "Negara penubuhan",
+        "industries": "Industri",
+        "services": "Perkhidmatan ditawarkan",
+        "products": "Produk dan perkhidmatan",
+        "publicPhone": "Telefon awam",
+        "publicEmail": "E-mel awam",
+        "rep": "Wakil yang diberi kuasa",
+        "repContact": "Hubungan wakil",
+        "based": "Bertempat di",
+        "address": "Alamat perniagaan",
+        "areas": "Kawasan perkhidmatan",
+        "hours": "Waktu operasi",
+        "links": "Laman web dan pautan sosial",
+        "sellsOnline": "Menjual dalam talian",
+        "platforms": "Platform jualan",
+        "markets": "Negara yang anda jual atau ingin jual",
+        "interests": "Mencari",
+        "verified": "Disemak oleh INOK",
+        "halal": "Status halal",
+        "chambers": "Dewan dan persatuan",
+        "memberships": "Keahlian lain"
+      }
+    },
+    "editor": {
+      "tabsLabel": "Bahagian halaman awam anda",
+      "tab": {
+        "about": "Perihal",
+        "contact": "Hubungan",
+        "online": "Kehadiran dalam talian",
+        "offer": "Perkhidmatan",
+        "work": "Kerja terdahulu"
+      },
+      "required": "Perlu untuk disiarkan",
+      "optional": "Pilihan",
+      "logoNote": "Muat naik logo dan foto muka depan belum tersedia. Pelanggan melihat huruf awal ini.",
+      "changeBasics": "Tukar nama, kategori atau lokasi",
+      "privateTitle": "Disimpan sulit",
+      "privateText": "Perkara ini tidak ditanya lagi di sini dan tidak sekali-kali dipaparkan pada halaman awam anda: nombor pendaftaran, alamat jalan dan jawapan Bantuan kerajaan anda.",
+      "assistLink": "Minat, pensijilan dan pasaran sasaran",
+      "productsNote": "Item dengan harga atau \"Minta sebut harga\" disimpan berasingan dalam",
+      "addService": "Tambah perkhidmatan lain"
+    },
+    "listings": {
+      "title": "Urus senarai",
+      "sub": "Semua yang boleh dilihat pelanggan, dan apa yang masih menunggu.",
+      "create": "Tambah produk atau perkhidmatan",
+      "howTitle": "Cara penyiaran berfungsi",
+      "how1": "Anda menulis atau mengubah sesuatu. Ia disimpan sebagai draf yang hanya boleh dilihat oleh pasukan anda.",
+      "how2": "Anda menghantarnya untuk semakan.",
+      "how3": "INOK menyemaknya, kemudian meluluskannya atau memberitahu apa yang perlu diubah.",
+      "how4": "Setelah diluluskan, ia dipaparkan kepada umum. Anda boleh menyembunyikan atau membuangnya bila-bila masa.",
+      "noPageTitle": "Perniagaan anda belum mempunyai halaman awam",
+      "noPageText": "Tulis tajuk ringkas, penerangan pendek dan sekurang-kurangnya satu perkhidmatan. INOK menyemaknya sebelum pelanggan boleh melihatnya.",
+      "noPageAction": "Mulakan halaman awam anda",
+      "filterLabel": "Tapis mengikut status",
+      "filterNone": "Tiada yang berstatus ini.",
+      "filter": {
+        "all": "Semua",
+        "published": "Awam",
+        "in_review": "Dalam semakan",
+        "draft": "Draf",
+        "changes": "Perlu diubah",
+        "unpublished": "Tidak awam"
+      },
+      "colListing": "Senarai",
+      "colUpdated": "Kemas kini terakhir",
+      "colActions": "Tindakan",
+      "status": {
+        "draft": "Draf",
+        "in_review": "Dalam semakan",
+        "changes": "Perlu diubah",
+        "published": "Awam",
+        "unpublished": "Tidak awam",
+        "suspended": "Disembunyikan oleh INOK",
+        "rejected": "Tidak diterima"
+      },
+      "typePage": "Halaman perniagaan",
+      "liveKept": "Pelanggan masih melihat versi terakhir yang diluluskan.",
+      "edit": "Sunting",
+      "preview": "Pratonton",
+      "view": "Lihat halaman awam",
+      "submit": "Hantar untuk semakan",
+      "withdraw": "Tarik balik daripada semakan",
+      "withdrawText": "INOK berhenti menyemak versi ini dan anda boleh menyuntingnya semula. Anda perlu menghantarnya semula kemudian.",
+      "withdrawYes": "Ya, tarik balik",
+      "cancel": "Batal",
+      "unpublish": "Nyahsiar",
+      "unpublishTitle": "Sembunyikan halaman awam anda?",
+      "unpublishText": "Pelanggan tidak lagi akan menemui perniagaan anda dalam direktori. Teks anda disimpan dan anda boleh menyiarkan halaman itu semula.",
+      "unpublishYes": "Ya, sembunyikan",
+      "archive": "Buang",
+      "archiveTitle": "Buang \"{name}\"?",
+      "archiveText": "Ia hilang daripada senarai dan halaman awam anda. Ia tidak boleh dikembalikan di sini; anda perlu menambahnya semula.",
+      "archiveYes": "Ya, buang",
+      "requestsTitle": "Permintaan pelanggan baharu"
+    },
+    "products": {
+      "formIntro": "Simpan draf untuk mengekalkannya sulit, atau hantar untuk semakan supaya ia boleh disiarkan.",
+      "secWhat": "Apa yang anda tawarkan",
+      "secPrice": "Harga dan saiz pesanan",
+      "currencyNote": "Harga dalam ringgit Malaysia (RM)."
+    },
+    "team": {
+      "inviteCta": "Jemput ahli",
+      "active": "Aktif",
+      "waiting": "Menunggu jawapan",
+      "expired": "Tamat tempoh",
+      "emailNote": "Alamat e-mel ahli tidak dipaparkan di sini. Jemputan menunjukkan alamat yang dihantar.",
+      "inviteHelp": "Mereka menerima jemputan untuk alamat e-mel yang tepat ini dan menyertai selepas menerimanya. Anda boleh memberi peranan setakat tahap anda sendiri, tidak lebih tinggi.",
+      "rolesTitle": "Apa yang boleh dilakukan setiap peranan",
+      "role": {
+        "owner": "Semuanya, termasuk memberi atau membuang peranan pemilik dan melihat log aktiviti.",
+        "manager": "Mengurus perniagaan: menyunting dan menyiarkan senarai, menghantar pengesahan, sebut harga, serta mengurus staf dan pemerhati.",
+        "staff": "Kerja harian: menyunting draf dan produk serta membalas pelanggan. Tidak boleh menyiarkan halaman perniagaan atau mengurus pasukan.",
+        "viewer": "Boleh melihat ruang kerja pasukan tetapi tidak boleh mengubah apa-apa."
+      },
+      "changeHelp": "Anda tidak boleh menukar peranan anda sendiri.",
+      "removeTitle": "Buang {name} daripada pasukan?",
+      "removeText": "Mereka hilang akses kepada perniagaan ini serta-merta. Anda boleh menjemput mereka semula kemudian.",
+      "removeYes": "Ya, buang",
+      "leaveTitle": "Tinggalkan {name}?",
+      "leaveText": "Anda hilang akses kepada perniagaan ini serta-merta. Orang lain perlu menjemput anda semula.",
+      "leaveYes": "Ya, tinggalkan",
+      "cancel": "Batal"
+    }
+  },
   "dupAdmin": {
     "title": "Kemungkinan perniagaan pendua",
     "intro": "Pasangan yang berkongsi nombor pendaftaran atau nama yang sangat serupa. Tiada apa-apa digabungkan atau dipadam dari sini: rekodkan sama ada ia pendua sebenar supaya pasukan boleh bertindak.",

@@ -36,6 +36,7 @@ export default async function MembersPage({ params }: { params: Promise<{ locale
 
   return (
     <>
+      {s.memberships.length > 1 ? (
       <nav aria-label={t('orgs.switcherLabel')} className="org-switch">
         <ul>
           {s.memberships.map((m) => (
@@ -47,6 +48,7 @@ export default async function MembersPage({ params }: { params: Promise<{ locale
           ))}
         </ul>
       </nav>
+      ) : null}
       <PageHeader
         title={org.name}
         sub={`${t(`orgTypes.${org.type}`)} · ${t('orgs.role')}: ${t(`roles.${mine.role}`)}`}
