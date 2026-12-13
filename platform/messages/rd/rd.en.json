@@ -605,7 +605,7 @@
     "req6": "Final check"
   },
   "home2": {
-    "badge": "Every listing reviewed by INOK",
+    "badge": "Every listing is checked before it is published",
     "heroA": "Find trusted businesses",
     "heroB": "near you.",
     "sub": "Uniforms, catering, printing, textiles and more. Send one request and get quotations from reviewed local businesses.",
@@ -630,7 +630,7 @@
     "browse": "Browse by category",
     "allBusinesses": "All businesses",
     "count": "{n, plural, one {# business} other {# businesses}}",
-    "recent": "Recently reviewed",
+    "recent": "Recently added",
     "seeMore": "See more",
     "noneYet": "No businesses are listed yet.",
     "ownerTag": "For business owners",

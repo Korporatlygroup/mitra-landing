@@ -146,7 +146,8 @@
 .litems tbody th { font-weight: 500; font-size: inherit; color: var(--ink); text-transform: none; letter-spacing: normal; background: none; overflow-wrap: anywhere; }
 .litems tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
 .litems .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-@media (max-width: 640px) {
+.litems-wrap { container-type: inline-size; }
+@container (max-width: 520px) {
   .litems thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .litems, .litems tbody, .litems tr, .litems th, .litems td { display: block; width: 100%; }
   .litems tr { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
@@ -239,3 +240,6 @@
 @media (prefers-reduced-motion: reduce) {
   .qprev { transition: none; }
 }
+
+/* An amount never breaks between the currency and the figure. */
+.msum li span:last-child, .msum-total strong, .dorder-amount strong, .qcard-sums li span:last-child { white-space: nowrap; }

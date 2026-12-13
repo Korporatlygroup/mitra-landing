@@ -8,6 +8,7 @@ export interface LineRow { description: string; quantity: string | number; unit:
 export async function LineItemsTable({ lines, currency, caption }: { lines: LineRow[]; currency: string; caption: string }) {
   const u = await getTranslations('uiDeal');
   return (
+    <div className="litems-wrap">
     <table className="litems">
       <caption className="sr">{caption}</caption>
       <thead>
@@ -24,6 +25,7 @@ export async function LineItemsTable({ lines, currency, caption }: { lines: Line
         ))}
       </tbody>
     </table>
+    </div>
   );
 }
 

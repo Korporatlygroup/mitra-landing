@@ -151,3 +151,15 @@ button.biz-tab { cursor: pointer; font-family: inherit; }
   .biz-table td { overflow-wrap: anywhere; }
   .biz-table td:not(:first-child) { overflow-wrap: break-word; }
 }
+
+/* Listings, products and team: when the space is too narrow for columns (small laptops, long Tamil or Malay labels), each row is a card. */
+.table-wrap:has(> .biz-table) { container-type: inline-size; }
+@container (max-width: 760px) {
+  table.stack.biz-table, table.stack.biz-table tbody, table.stack.biz-table tr, table.stack.biz-table td { display: block; width: 100%; box-sizing: border-box; }
+  table.stack.biz-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.stack.biz-table tr { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  table.stack.biz-table td { border: 0; padding: 4px 0; overflow-wrap: break-word; }
+  table.stack.biz-table td[data-label]::before { content: attr(data-label) ': '; font-weight: 700; }
+  table.stack.biz-table td:first-child::before { content: none; }
+  table.stack.biz-table .biz-actions { align-items: center; }
+}

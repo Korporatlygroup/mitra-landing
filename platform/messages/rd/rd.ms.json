@@ -605,7 +605,7 @@
     "req6": "Semakan akhir"
   },
   "home2": {
-    "badge": "Setiap senarai disemak oleh INOK",
+    "badge": "Setiap senarai diperiksa sebelum diterbitkan",
     "heroA": "Cari perniagaan yang dipercayai",
     "heroB": "berhampiran anda.",
     "sub": "Pakaian seragam, katering, percetakan, tekstil dan banyak lagi. Hantar satu permintaan dan terima sebut harga daripada perniagaan tempatan yang telah disemak.",
@@ -630,7 +630,7 @@
     "browse": "Layari mengikut kategori",
     "allBusinesses": "Semua perniagaan",
     "count": "{n, plural, other {# perniagaan}}",
-    "recent": "Baru disemak",
+    "recent": "Baru ditambah",
     "seeMore": "Lihat lagi",
     "noneYet": "Belum ada perniagaan disenaraikan.",
     "ownerTag": "Untuk pemilik perniagaan",
