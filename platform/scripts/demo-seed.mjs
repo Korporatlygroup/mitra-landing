@@ -22,7 +22,7 @@ import { join } from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
 import { DEMO_DOMAIN, DEMO_NOTE, DEMO_SUFFIX, anonClient, assertLocal, must, root, serviceClient, sql } from './demo-lib.mjs';
 
-assertLocal();
+await assertLocal();
 const OUT = process.env.DEMO_OUT_DIR || join(root, '.demo-local');
 mkdirSync(OUT, { recursive: true });
 const CRED_FILE = join(OUT, 'credentials.local.txt');
@@ -193,9 +193,11 @@ function productPng(seed) {
 
 // ------------------------------------------------------------------------------------------------ data
 // Fictional names, checked with a web search on 2026-12-11 for obvious matches with real companies (none found).
-// halal/markets go to the private assistance profile (the directory has no such fields yet, see TODO below).
+// cat = industry on the private assistance profile; cats = up to three directory categories, primary first; declared = the public
+// halal declaration (food categories only; absent = not provided); inc = private country of registration; halal/markets = private
+// assistance-profile answers, which the app keeps separate from the public declaration.
 const BUSINESSES = [
-  { key: 'steel', name: 'Bayuran Steel Supplies', cat: 'manufacturing', state: 'Selangor', district: 'Klang', size: 'small', employees: 18, year: 2011, markets: ['MY', 'SG'], halal: 'not_applicable', community: 'indian',
+  { key: 'steel', name: 'Bayuran Steel Supplies', cat: 'manufacturing', cats: ['hardware-building-supplies', 'metal-fabrication'], state: 'Selangor', district: 'Klang', size: 'small', employees: 18, year: 2011, markets: ['MY', 'SG'], halal: 'not_applicable', community: 'indian',
     headline: 'Mild steel sections, pipes and plates cut to size',
     desc: 'Stockist of mild steel flat bars, angles, hollow sections and galvanised pipes for workshops and contractors. We cut to length and deliver across the Klang Valley.',
     service: { name: 'Steel cutting and delivery', min: '500', unit: 'kg', lead: 3, capacity: 'Up to 20 tonnes a week' },
@@ -204,7 +206,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'Galvanised pipe, 2 inch, 6 m', price: 18500, unit: 'piece', min: 10, desc: 'Medium-grade galvanised pipe for fencing and frames.' },
       { kind: 'service', name: 'Cut-to-length service', unit: 'job', ask: true, desc: 'Saw cutting to your list. Ask for a quote with sizes and quantities.' },
     ] },
-  { key: 'machinery', name: 'Larkspur Industrial Machinery', cat: 'manufacturing', state: 'Pulau Pinang', district: 'Seberang Perai Tengah', size: 'small', employees: 12, year: 2015, markets: ['MY', 'TH'], halal: 'not_applicable', community: 'other',
+  { key: 'machinery', name: 'Larkspur Industrial Machinery', cat: 'manufacturing', cats: ['machinery-equipment', 'manufacturing'], state: 'Pulau Pinang', district: 'Seberang Perai Tengah', size: 'small', employees: 12, year: 2015, markets: ['MY', 'TH'], halal: 'not_applicable', community: 'other',
     headline: 'Refurbished workshop machinery with servicing',
     desc: 'We refurbish and service lathes, milling machines and compressors for small factories, with on-site installation and preventive maintenance visits.',
     service: { name: 'Machine servicing visit', min: '1', unit: 'visit', lead: 5, capacity: 'Two service teams' },
@@ -212,7 +214,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'Refurbished centre lathe, 1.5 m bed', unit: 'piece', min: 1, ask: true, desc: 'Inspected and re-aligned, with a 3-month workshop warranty.' },
       { kind: 'service', name: 'Preventive maintenance visit', price: 65000, unit: 'day', min: 1, desc: 'One technician for one day, including a written machine check-list.' },
     ] },
-  { key: 'packaging', name: 'Kotakraf Packaging Works', cat: 'manufacturing', state: 'Johor', district: 'Johor Bahru', size: 'small', employees: 25, year: 2013, markets: ['MY', 'SG'], halal: 'not_applicable', community: 'other',
+  { key: 'packaging', name: 'Kotakraf Packaging Works', cat: 'manufacturing', cats: ['packaging-plastics', 'printing-signage', 'manufacturing'], state: 'Johor', district: 'Johor Bahru', size: 'small', employees: 25, year: 2013, markets: ['MY', 'SG'], halal: 'not_applicable', community: 'other',
     headline: 'Corrugated boxes and printed mailer boxes',
     desc: 'Corrugated shipping cartons, die-cut mailer boxes and printed food boxes for small brands and online sellers, with low minimum orders.',
     service: { name: 'Custom printed boxes', min: '200', unit: 'pieces', lead: 10, capacity: '50,000 boxes a month' },
@@ -221,15 +223,15 @@ const BUSINESSES = [
       { kind: 'product', name: 'Shipping carton, 5-ply, large', price: 420, unit: 'piece', min: 100, desc: 'Double-wall carton for heavy goods.' },
       { kind: 'service', name: 'One-colour logo printing', unit: 'job', ask: true, desc: 'Flexo printing on cartons. Send your artwork for a quote.' },
     ] },
-  { key: 'catering', name: 'Rempah Teratai Catering', cat: 'food-beverage', state: 'Perak', district: 'Ipoh', size: 'micro', employees: 9, year: 2018, markets: ['MY'], halal: 'certified', community: 'indian',
+  { key: 'catering', name: 'Rempah Teratai Catering', cat: 'food-beverage', cats: ['catering', 'events-hospitality', 'wedding-services'], declared: { halal_status: 'certified_declared', halal_issuer: 'Demo Certification Body (fictional)', halal_cert_ref: 'DEMO-CERT-0001', halal_expiry: day(365) }, state: 'Perak', district: 'Ipoh', size: 'micro', employees: 9, year: 2018, markets: ['MY'], halal: 'certified', community: 'indian',
     headline: 'Halal catering for offices, weddings and community events',
-    desc: 'Buffet and packed-meal catering for 30 to 800 guests, including South Indian and Malay menus. Halal certificate details are recorded in the business profile.',
+    desc: 'Buffet and packed-meal catering for 30 to 800 guests, including South Indian and Malay menus.',
     service: { name: 'Event buffet catering', min: '30', unit: 'guests', lead: 7, capacity: 'Up to 800 guests a day' },
     products: [
       { kind: 'service', name: 'Office lunch buffet', price: 1800, unit: 'piece', min: 30, desc: 'Price per guest: rice, two mains, vegetables, dessert and a drink.' },
       { kind: 'service', name: 'Wedding banquet package', unit: 'job', ask: true, desc: 'Menu tasting, set-up and service staff. Ask for a quote.' },
     ] },
-  { key: 'agro', name: 'Padisari Agro Supplies', cat: 'agriculture', state: 'Kedah', district: 'Kota Setar', size: 'micro', employees: 6, year: 2009, markets: ['MY'], halal: 'not_applicable', community: 'other',
+  { key: 'agro', name: 'Padisari Agro Supplies', cat: 'agriculture', cats: ['farm-supplies', 'agriculture'], state: 'Kedah', district: 'Kota Setar', size: 'micro', employees: 6, year: 2009, markets: ['MY'], halal: 'not_applicable', community: 'other',
     headline: 'Seeds, fertiliser and farm tools for smallholders',
     desc: 'Paddy and vegetable seeds, organic and compound fertiliser, sprayers and hand tools for smallholders and estates in the northern states.',
     service: { name: 'Farm input supply', min: '10', unit: 'bags', lead: 2, capacity: 'Delivery within Kedah and Perlis' },
@@ -237,7 +239,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'Compound fertiliser 15-15-15, 50 kg bag', price: 13500, unit: 'piece', min: 10, desc: 'Granular NPK fertiliser for vegetables and fruit trees.' },
       { kind: 'product', name: 'Knapsack sprayer, 16 litre', price: 9800, unit: 'piece', min: 2, desc: 'Manual pressure sprayer with brass lance.' },
     ] },
-  { key: 'electrical', name: 'Voltara Electrical Trading', cat: 'home-services', state: 'Selangor', district: 'Petaling', size: 'small', employees: 14, year: 2016, markets: ['MY'], halal: 'not_applicable', community: 'indian',
+  { key: 'electrical', name: 'Voltara Electrical Trading', cat: 'home-services', cats: ['electrical-services', 'hardware-building-supplies'], state: 'Selangor', district: 'Petaling', size: 'small', employees: 14, year: 2016, markets: ['MY'], halal: 'not_applicable', community: 'indian',
     headline: 'Electrical supplies and wiring for shops and small factories',
     desc: 'Cables, switchgear, LED lighting and distribution boards, with wiring and repair by registered wiremen for shop lots and small factories.',
     service: { name: 'Shop lot rewiring', min: '1', unit: 'premises', lead: 7, capacity: 'Three wiring teams' },
@@ -245,7 +247,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'LED panel light, 600 x 600 mm, 40 W', price: 6500, unit: 'piece', min: 10, desc: 'Ceiling panel for offices and shops.' },
       { kind: 'service', name: 'Distribution board inspection', price: 35000, unit: 'job', min: 1, desc: 'Inspection with a written report and recommendations.' },
     ] },
-  { key: 'printing', name: 'Tintaku Print House', cat: 'professional-services', state: 'W.P. Kuala Lumpur', district: 'Kepong', size: 'micro', employees: 7, year: 2019, markets: ['MY'], halal: 'not_applicable', community: 'other',
+  { key: 'printing', name: 'Tintaku Print House', cat: 'professional-services', cats: ['printing-signage', 'graphic-design'], state: 'W.P. Kuala Lumpur', district: 'Kepong', size: 'micro', employees: 7, year: 2019, markets: ['MY'], halal: 'not_applicable', community: 'other',
     headline: 'Business printing: flyers, banners, stickers and labels',
     desc: 'Digital and offset printing for small businesses: flyers, menus, banners, product labels and name cards, with same-week turnaround.',
     service: { name: 'Offset and digital printing', min: '100', unit: 'pieces', lead: 4, capacity: 'Same-week jobs up to 20,000 flyers' },
@@ -253,7 +255,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'A5 flyer, 128 gsm, full colour', price: 22, unit: 'piece', min: 1000, desc: 'Double-sided, price per piece at 1,000 pieces.' },
       { kind: 'product', name: 'Product label roll, 50 mm round', unit: 'set', min: 1, ask: true, desc: 'Gloss or matte labels on rolls. Ask for a quote.' },
     ] },
-  { key: 'textiles', name: 'Selendang Loom Textiles', cat: 'tailoring-apparel', state: 'Kelantan', district: 'Kota Bharu', size: 'micro', employees: 11, year: 2007, markets: ['MY', 'BN', 'SG'], halal: 'not_applicable', community: 'other',
+  { key: 'textiles', name: 'Selendang Loom Textiles', cat: 'tailoring-apparel', cats: ['textiles-fabrics', 'traditional-wear', 'handicrafts'], state: 'Kelantan', district: 'Kota Bharu', size: 'micro', employees: 11, year: 2007, markets: ['MY', 'BN', 'SG'], halal: 'not_applicable', community: 'other',
     headline: 'Hand-woven songket, batik cloth and uniform fabric',
     desc: 'Hand-woven songket, block-printed batik and uniform fabric for boutiques, schools and corporate gifts. Small runs and custom colours.',
     service: { name: 'Custom batik runs', min: '50', unit: 'metres', lead: 21, capacity: 'About 600 metres a month' },
@@ -261,7 +263,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'Block-printed batik cloth, 2 m', price: 9500, unit: 'piece', min: 10, desc: 'Cotton batik, assorted motifs.' },
       { kind: 'product', name: 'Hand-woven songket sampin', unit: 'piece', min: 1, ask: true, desc: 'Made to order. Ask for colours and lead time.' },
     ] },
-  { key: 'logistics', name: 'Jalur Lintas Logistics', cat: 'transport-logistics', state: 'Selangor', district: 'Petaling', size: 'small', employees: 30, year: 2014, markets: ['MY', 'SG'], halal: 'not_applicable', community: 'indian',
+  { key: 'logistics', name: 'Jalur Lintas Logistics', cat: 'transport-logistics', cats: ['transport-logistics', 'lorry-haulage'], state: 'Selangor', district: 'Petaling', size: 'small', employees: 30, year: 2014, markets: ['MY', 'SG'], halal: 'not_applicable', community: 'indian',
     headline: 'Lorry hire, palletised delivery and small warehouse space',
     desc: '1-tonne to 10-tonne lorries with drivers, palletised deliveries between the Klang Valley, Johor and Penang, and short-term warehouse space in Shah Alam.',
     service: { name: 'Lorry hire with driver', min: '1', unit: 'trip', lead: 1, capacity: '22 lorries' },
@@ -269,7 +271,7 @@ const BUSINESSES = [
       { kind: 'service', name: '3-tonne lorry, Klang Valley, per day', price: 75000, unit: 'day', min: 1, desc: 'Driver and fuel included within the Klang Valley.' },
       { kind: 'service', name: 'Pallet storage, per month', price: 4500, unit: 'piece', min: 5, desc: 'Racked pallet position in Shah Alam.' },
     ] },
-  { key: 'digital', name: 'Pixelmangga Digital Services', cat: 'tech-digital', state: 'W.P. Kuala Lumpur', district: 'Bangsar', size: 'micro', employees: 5, year: 2021, markets: ['MY', 'SG', 'IN'], halal: 'not_applicable', community: 'indian',
+  { key: 'digital', name: 'Pixelmangga Digital Services', cat: 'tech-digital', cats: ['tech-digital', 'website-design', 'digital-marketing'], state: 'W.P. Kuala Lumpur', district: 'Bangsar', size: 'micro', employees: 5, year: 2021, markets: ['MY', 'SG', 'IN'], halal: 'not_applicable', community: 'indian',
     headline: 'Websites, online shops and social media set-up',
     desc: 'Simple websites, online shop set-up and social media management for small businesses, in English, Bahasa Melayu and Tamil.',
     service: { name: 'Online shop set-up', min: '1', unit: 'project', lead: 14, capacity: 'Four projects a month' },
@@ -277,7 +279,7 @@ const BUSINESSES = [
       { kind: 'service', name: 'Five-page business website', price: 280000, unit: 'job', min: 1, desc: 'Design, build and one month of changes.' },
       { kind: 'service', name: 'Social media management, monthly', price: 120000, unit: 'job', min: 1, desc: 'Twelve posts a month with simple reporting.' },
     ] },
-  { key: 'furniture', name: 'Rotan Rimba Furniture', cat: 'manufacturing', state: 'Melaka', district: 'Alor Gajah', size: 'micro', employees: 10, year: 2006, markets: ['MY', 'AU'], halal: 'not_applicable', community: 'other',
+  { key: 'furniture', name: 'Rotan Rimba Furniture', cat: 'manufacturing', cats: ['woodwork-furniture-making', 'furniture-furnishing'], state: 'Melaka', district: 'Alor Gajah', size: 'micro', employees: 10, year: 2006, markets: ['MY', 'AU'], halal: 'not_applicable', community: 'other',
     headline: 'Rattan and timber furniture for homes, cafes and resorts',
     desc: 'Rattan chairs, timber tables and outdoor sets made in our Melaka workshop for homes, cafes and resorts. Custom sizes on request.',
     service: { name: 'Custom furniture orders', min: '4', unit: 'pieces', lead: 30, capacity: 'About 120 pieces a month' },
@@ -285,7 +287,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'Rattan cafe chair', price: 32000, unit: 'piece', min: 4, desc: 'Natural rattan on a steel frame.' },
       { kind: 'product', name: 'Solid timber dining table, 6-seater', unit: 'piece', min: 1, ask: true, desc: 'Made to size. Ask for a quote.' },
     ] },
-  { key: 'construction', name: 'Kukuhbina Construction Materials', cat: 'other', state: 'Negeri Sembilan', district: 'Seremban', size: 'small', employees: 16, year: 2010, markets: ['MY'], halal: 'not_applicable', community: 'other',
+  { key: 'construction', name: 'Kukuhbina Construction Materials', cat: 'other', cats: ['hardware-building-supplies'], state: 'Negeri Sembilan', district: 'Seremban', size: 'small', employees: 16, year: 2010, markets: ['MY'], halal: 'not_applicable', community: 'other',
     headline: 'Cement, sand, bricks and tiles delivered to site',
     desc: 'Building materials for renovation contractors and homeowners: cement, river sand, clay bricks, tiles and roofing, with lorry delivery to site.',
     service: { name: 'Site delivery of building materials', min: '1', unit: 'lorry load', lead: 2, capacity: 'Eight lorries' },
@@ -293,7 +295,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'Portland cement, 50 kg bag', price: 2350, unit: 'piece', min: 20, desc: 'General-purpose cement.' },
       { kind: 'product', name: 'Clay brick, standard', price: 45, unit: 'piece', min: 1000, desc: 'Price per brick for 1,000 or more.' },
     ] },
-  { key: 'grocery', name: 'Lumbung Harian Grocery Wholesale', cat: 'food-beverage', state: 'Pahang', district: 'Kuantan', size: 'small', employees: 20, year: 2012, markets: ['MY'], halal: 'certified', community: 'other',
+  { key: 'grocery', name: 'Lumbung Harian Grocery Wholesale', cat: 'food-beverage', cats: ['food-distribution', 'grocery'], declared: { halal_status: 'self_declared_suitable' }, state: 'Pahang', district: 'Kuantan', size: 'small', employees: 20, year: 2012, markets: ['MY'], halal: 'certified', community: 'other',
     headline: 'Wholesale rice, oil, flour and dry goods for shops and caterers',
     desc: 'Wholesale dry groceries for sundry shops, restaurants and caterers on the east coast: rice, cooking oil, flour, sugar and spices.',
     service: { name: 'Wholesale grocery delivery', min: '20', unit: 'cartons', lead: 2, capacity: 'Daily routes around Kuantan' },
@@ -301,7 +303,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'Local white rice, 10 kg', price: 3800, unit: 'piece', min: 20, desc: 'Packed rice for shops and caterers.' },
       { kind: 'product', name: 'Cooking oil, 5 kg bottle', price: 2950, unit: 'piece', min: 12, desc: 'Palm olein, carton of four bottles.' },
     ] },
-  { key: 'beauty', name: 'Kemboja Glow Beauty Supplies', cat: 'beauty-wellness', state: 'Sarawak', district: 'Kuching', size: 'micro', employees: 4, year: 2020, markets: ['MY', 'BN'], halal: 'applying', community: 'other',
+  { key: 'beauty', name: 'Kemboja Glow Beauty Supplies', cat: 'beauty-wellness', cats: ['cosmetics-skincare', 'wholesale-trading'], state: 'Sarawak', district: 'Kuching', size: 'micro', employees: 4, year: 2020, markets: ['MY', 'BN'], halal: 'applying', community: 'other',
     headline: 'Salon and spa supplies for beauty businesses',
     desc: 'Hair care, skin care and salon consumables for salons and spas in Sarawak, with training on product use.',
     service: { name: 'Salon supply orders', min: '1', unit: 'order', lead: 5, capacity: 'Courier across Sarawak' },
@@ -309,7 +311,7 @@ const BUSINESSES = [
       { kind: 'product', name: 'Salon towel set, 12 pieces', price: 8900, unit: 'set', min: 2, desc: 'Cotton towels in burgundy or white.' },
       { kind: 'service', name: 'Product training session', price: 25000, unit: 'hour', min: 2, desc: 'On-site training for salon staff.' },
     ] },
-  { key: 'engineering', name: 'Gearloom Precision Components', cat: 'manufacturing', state: 'Johor', district: 'Pasir Gudang', size: 'medium', employees: 60, year: 2005, markets: ['MY', 'SG', 'IN', 'TH'], halal: 'not_applicable', community: 'indian',
+  { key: 'engineering', name: 'Gearloom Precision Components', cat: 'manufacturing', cats: ['manufacturing', 'metal-fabrication', 'machinery-equipment'], inc: 'SG', state: 'Johor', district: 'Pasir Gudang', size: 'medium', employees: 60, year: 2005, markets: ['MY', 'SG', 'IN', 'TH'], halal: 'not_applicable', community: 'indian',
     headline: 'CNC-machined parts, gears and shafts to drawing',
     desc: 'CNC turning and milling of gears, shafts, bushes and brackets to customer drawings in steel, stainless steel and aluminium, with inspection reports.',
     service: { name: 'CNC machining to drawing', min: '10', unit: 'pieces', lead: 21, capacity: '12 CNC machines' },
@@ -317,12 +319,31 @@ const BUSINESSES = [
       { kind: 'product', name: 'Spur gear, module 2, to drawing', unit: 'piece', min: 10, ask: true, desc: 'Send drawings and quantities for a quote.' },
       { kind: 'service', name: 'CNC prototype part', unit: 'job', min: 1, ask: true, desc: 'One-off machined part with an inspection report.' },
     ] },
+  // Outside Malaysia: operating country and free-text region; the country of registration is private and may differ.
+  { key: 'millet', name: 'Marudhanila Millet Foods', cat: 'food-beverage', cats: ['food-manufacturing', 'spices-condiments', 'import-export'], country: 'IN', region: 'Tamil Nadu', district: 'Madurai', inc: 'IN', size: 'small', employees: 22, year: 2016, markets: ['IN', 'MY', 'SG'], halal: 'not_certified', community: 'other',
+    // No "declared" answer on purpose: the food business whose halal declaration is "not provided".
+    headline: 'Millet flour, snacks and spice mixes for importers',
+    desc: 'Stone-ground millet flour, ready-to-cook mixes and spice blends packed for shops and importers, with export cartons and mixed pallets.',
+    service: { name: 'Export packing for importers', min: '50', unit: 'cartons', lead: 25, capacity: 'Mixed pallets to Port Klang and Singapore' },
+    products: [
+      { kind: 'product', name: 'Finger millet flour, 1 kg', price: 520, unit: 'piece', min: 200, desc: 'Stone-ground flour in sealed pouches.' },
+      { kind: 'product', name: 'Mixed millet snack pack', unit: 'piece', min: 500, ask: true, desc: 'Assorted savoury snacks. Ask for a quote with your packing.' },
+    ] },
+  { key: 'castings', name: 'Vaigaimuthu Castings', cat: 'manufacturing', cats: ['metal-fabrication', 'machinery-equipment'], country: 'IN', region: 'Tamil Nadu', district: 'Coimbatore', inc: 'IN', size: 'medium', employees: 75, year: 2008, markets: ['IN', 'MY', 'AE'], halal: 'not_applicable', community: 'other',
+    headline: 'Cast iron and steel parts for pumps and machinery',
+    desc: 'Grey iron and steel castings for pump bodies, pulleys and machine bases, made to drawing and machined before shipping.',
+    service: { name: 'Castings to drawing', min: '100', unit: 'pieces', lead: 45, capacity: 'About 60 tonnes a month' },
+    products: [{ kind: 'product', name: 'Pump body casting, to drawing', unit: 'piece', min: 100, ask: true, desc: 'Send drawings, material grade and yearly quantity.' }] },
+  { key: 'grill', name: 'Quayleaf Grill Kitchen', cat: 'food-beverage', cats: ['restaurants', 'catering'], country: 'SG', region: 'Central Region', district: 'Queenstown', inc: 'IN', size: 'micro', employees: 8, year: 2022, markets: ['SG'], halal: 'not_certified', community: 'other',
+    declared: { halal_status: 'not_halal' },
+    headline: 'Grill restaurant with private event catering',
+    desc: 'Charcoal-grilled meats and sides for small private events. The menu includes pork and alcohol and is not halal.',
+    service: { name: 'Private grill catering', min: '20', unit: 'guests', lead: 10, capacity: 'Up to 120 guests' },
+    products: [{ kind: 'service', name: 'Private grill evening, per guest', unit: 'job', min: 1, ask: true, desc: 'Set menu for private groups. Ask for a quote.' }] },
 ];
 
-// International scenario: the directory only accepts Malaysian states, so India and Singapore appear as catalogue SUPPLIERS of a
-// demo partner organisation (the catalogue supports a supplier country). TODO(uiux/directory): when the directory branch adds a
-// country field (and logo, halal and target-market fields) to business profiles, add Indian and Singapore businesses here and
-// store the generated monograms as logos.
+// International catalogue scenario: India and Singapore also appear as SUPPLIERS of a
+// demo partner organisation. The app has no business logo field, so the generated monograms are only written to the output folder.
 const SUPPLIERS = [
   { name: 'Thiruvanam Handloom Exports', country: 'India', city: 'Erode, Tamil Nadu', cat: 'textiles-apparel', currency: 'INR',
     products: [
@@ -370,6 +391,7 @@ async function ensureAdmins() {
 
 async function ensureBusiness(b, i, owner, reviewer) {
   const name = b.name + DEMO_SUFFIX;
+  const country = b.country ?? 'MY';
   const orgId = await ensureOrg(owner, 'business', name);
   const s = await session(owner);
   const desc = `${b.desc} ${DEMO_NOTE}`;
@@ -378,10 +400,11 @@ async function ensureBusiness(b, i, owner, reviewer) {
     must(await s.rpc('save_business_profile', {
       p_org: orgId,
       p_data: {
-        business_name: name, category_slug: b.cat, registration_status: 'registered',
-        ssm_number: String(i + 1).padStart(12, '0'), // placeholder that cannot be a real SSM number (real ones start with a year)
-        business_type: b.size === 'micro' ? 'sole_proprietorship' : 'sdn_bhd', state: b.state, district: b.district,
-        address_line: `${10 + i} Jalan Contoh Demo`, postcode: '50000', contact_phone: `+60 3 0000 ${String(1000 + i)}`,
+        business_name: name, category_slugs: b.cats, registration_status: 'registered',
+        country, region: b.region ?? '', incorporation_country: b.inc ?? 'MY', ...(b.declared ?? {}),
+        ssm_number: country === 'MY' ? String(i + 1).padStart(12, '0') : '', // placeholder that cannot be a real SSM number (real ones start with a year)
+        business_type: country !== 'MY' ? 'other' : b.size === 'micro' ? 'sole_proprietorship' : 'sdn_bhd', state: b.state ?? '', district: b.district,
+        address_line: `${10 + i} Jalan Contoh Demo`, postcode: country === 'MY' ? '50000' : '', contact_phone: `${{ MY: '+60', IN: '+91', SG: '+65' }[country]} 0000 ${String(1000 + i)}`,
         contact_email: `contact-${b.key}@${DEMO_DOMAIN}`, description: desc.slice(0, 1000),
       },
     }), `save_business_profile ${name}`);
@@ -390,9 +413,9 @@ async function ensureBusiness(b, i, owner, reviewer) {
   if (!l || (l.live_status !== 'published' && l.review_status !== 'pending_review')) {
     const draft = {
       headline: b.headline, description: desc, show_phone: false, show_email: true, public_email: `sales-${b.key}@${DEMO_DOMAIN}`,
-      services: [{ name: b.service.name, description: b.headline, category_slug: b.cat, nationwide: i % 3 === 0, areas: [b.state],
+      services: [{ name: b.service.name, description: b.headline, category_slug: b.cats[0], nationwide: country !== 'MY' || i % 3 === 0, areas: country === 'MY' ? [b.state] : [],
         min_order_qty: b.service.min, min_order_unit: b.service.unit, lead_time_days: String(b.service.lead), capacity_note: b.service.capacity }],
-      portfolio: [{ title: `Recent work: ${b.service.name.toLowerCase()} (demo example)`, category_slug: b.cat, project_date: '2026-09' }],
+      portfolio: [{ title: `Recent work: ${b.service.name.toLowerCase()} (demo example)`, category_slug: b.cats[0], project_date: '2026-09' }],
     };
     must(await s.rpc('save_listing_draft', { p_org: orgId, p_data: draft, p_expected_version: l?.draft_version ?? 0 }), `save_listing_draft ${name}`);
     l = (await sql('select slug, live_status, review_status, draft_version from public.business_listings where org_id = $1', [orgId]))[0];
@@ -424,8 +447,8 @@ async function ensureBusiness(b, i, owner, reviewer) {
       p_org: orgId, p_expected_version: 0,
       p_data: {
         needs: i % 2 ? ['financing', 'training'] : ['grant', 'growth'], business_size: b.size, employees: String(b.employees), registration: 'registered',
-        sector: b.cat === 'other' ? '' : b.cat, state: b.state, community: b.community, citizenship: 'malaysian', owner_age: String(32 + i * 2),
-        year_established: b.year, incorporated_on: `${b.year}-03-01`, country_of_incorporation: 'MY', halal: b.halal, target_markets: b.markets,
+        sector: b.cat === 'other' ? '' : b.cat, state: b.state ?? '', community: b.community, citizenship: country === 'MY' ? 'malaysian' : 'other', owner_age: String(32 + i * 2),
+        year_established: b.year, incorporated_on: `${b.year}-03-01`, country_of_incorporation: b.inc ?? 'MY', halal: b.halal, target_markets: b.markets,
         interests: i % 2 ? ['working_capital', 'export', 'events'] : ['machinery', 'digitalisation', 'grants'],
         annual_turnover: 150000 + i * 90000, paid_up_capital: 50000 + i * 25000,
         online_presence: ['website', 'social_media'], selling_platforms: i % 3 ? ['whatsapp', 'facebook'] : ['own_website', 'shopee'],

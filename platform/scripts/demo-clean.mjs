@@ -6,21 +6,28 @@
 // What counts as demo data (both markers must hold for organisations):
 // - accounts whose email ends with @inok-demo.example.test;
 // - organisations whose name ends with " (Demo)" AND that were created by one of those accounts;
+// - rate-limit counters of exactly those email addresses;
 // - news drafts written by those accounts; catalogue images stored under those organisations.
 // Agreements (orders) and their deal events have no cascading foreign key, so they are deleted first, only for demo
 // organisations. Everything else that belongs to a demo organisation or account goes through the schema's own ON DELETE rules.
 // The credentials file is left in place; delete it yourself if you no longer need it.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import pg from 'pg';
-import { DB_URL, DEMO_DOMAIN, DEMO_SUFFIX, assertLocal, die, serviceClient, sql } from './demo-lib.mjs';
+import { DB_URL, DEMO_DOMAIN, DEMO_SUFFIX, assertLocal, die, root, serviceClient, sql } from './demo-lib.mjs';
 
-assertLocal();
+await assertLocal();
 const confirm = process.argv.includes('--confirm');
 const svc = serviceClient();
 
 const users = await sql(`select id, email from auth.users where email like $1 order by email`, [`%@${DEMO_DOMAIN}`]);
 const userIds = users.map((u) => u.id);
-const orgs = userIds.length
-  ? await sql(`select id, name, type from public.organisations where name like $1 and created_by = any($2::uuid[]) order by name`, [`%${DEMO_SUFFIX}`, userIds])
+// An earlier run that stopped between deleting accounts and organisations leaves its list here, so a re-run can finish the job.
+const PENDING = join(process.env.DEMO_OUT_DIR || join(root, '.demo-local'), 'cleanup-pending.json');
+const pending = existsSync(PENDING) ? JSON.parse(readFileSync(PENDING, 'utf8')) : [];
+const orgs = userIds.length || pending.length
+  ? await sql(`select id, name, type from public.organisations where name like $1 and (created_by = any($2::uuid[]) or (created_by is null and id = any($3::uuid[]))) order by name`, [`%${DEMO_SUFFIX}`, userIds, pending])
   : [];
 const orgIds = orgs.map((o) => o.id);
 const news = userIds.length ? await sql(`select id, title from public.news_posts where author_id = any($1::uuid[])`, [userIds]) : [];
@@ -55,6 +62,8 @@ async function inTransaction(fn) {
   }
 }
 if (orgIds.length) {
+  mkdirSync(dirname(PENDING), { recursive: true });
+  writeFileSync(PENDING, JSON.stringify(orgIds));
   await inTransaction(async (c) => {
     await c.query(
       `delete from public.deal_events where order_id in (select id from public.orders where buyer_org_id = any($1::uuid[]) or seller_org_id = any($1::uuid[]))
@@ -69,4 +78,9 @@ for (const u of users) {
   if (r.error) die(`deleteUser ${u.email} failed: ${r.error.message}`);
 }
 if (orgIds.length) await inTransaction((c) => c.query(`delete from public.organisations where id = any($1::uuid[])`, [orgIds]));
+// The invitation counters of the demo addresses (key = hash of the address) are rows the seed created; erasure cannot find them by text.
+if (users.length) {
+  await inTransaction((c) => c.query('delete from public.rate_limit_events where key = any($1::text[])', [users.map((u) => `invite_to:${createHash('sha256').update(u.email).digest('hex')}`)]));
+}
+rmSync(PENDING, { force: true });
 console.log('[demo-clean] done');
