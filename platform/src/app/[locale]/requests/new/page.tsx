@@ -4,9 +4,13 @@ import { notFound, redirect } from 'next/navigation';
 import ActionForm from '@/components/ActionForm';
 import { Field, SelectField } from '@/components/Field';
 import { Link } from '@/i18n/navigation';
+import CategoryWithOther from '@/components/requests/CategoryWithOther';
+import DeliveryFields from '@/components/requests/DeliveryFields';
+import { countryName, countryOptions } from '@/lib/countries';
+import { budgetText, categoryLabel, deliveryPlace, REQUEST_CURRENCIES } from '@/lib/request-place';
 import { eligibleBuyerOrgs } from '@/lib/buyer-orgs';
 import { pageTitle } from '@/lib/metadata';
-import { MY_STATES, uuidSchema } from '@/lib/schemas';
+import { uuidSchema } from '@/lib/schemas';
 import { getBuyerRequest, getRequestContact } from '@/server/services/directory';
 import { requireSession } from '@/server/session';
 import { listCategories } from '@/server/services/verification';
@@ -43,6 +47,8 @@ export default async function NewRequestPage({
   if (!request && step > 1) redirect(`/${locale}/requests/new?step=1`);
 
   const base = `/requests/new?id=${id ?? ''}`;
+  const fromReview = sp.from === 'review' && step < TOTAL && Boolean(request);
+  const next = fromReview ? t('req.backToReview') : t('ob.next');
   const hidden = (
     <>
       <input type="hidden" name="locale" value={locale} />
@@ -50,6 +56,7 @@ export default async function NewRequestPage({
       <input type="hidden" name="key" value={randomUUID()} />
       {request ? <input type="hidden" name="requestId" value={request.id} /> : null}
       <input type="hidden" name="expectedVersion" value={request?.version ?? 0} />
+      {fromReview ? <input type="hidden" name="from" value="review" /> : null}
     </>
   );
   const later = { label: t('req.later'), value: 'later' };
@@ -70,7 +77,7 @@ export default async function NewRequestPage({
     body = (
       <>
         <h1>{t('req.s1.title')}</h1>
-        <ActionForm action={saveRequestStepAction} submitLabel={t('ob.next')} secondary={later}>
+        <ActionForm action={saveRequestStepAction} submitLabel={next} secondary={later}>
           {hidden}
           {!request && orgs.length > 1 ? (
             <SelectField id="orgId" name="orgId" label={t('req.s1.org')} defaultValue={orgs[0].org.id}>
@@ -82,17 +89,15 @@ export default async function NewRequestPage({
             </SelectField>
           ) : null}
           <Field id="title" name="title" label={t('req.s1.what')} hint={t('req.s1.whatHint')} defaultValue={request?.title ?? ''} required minLength={5} maxLength={140} />
-          <div className="field">
-            <label htmlFor="category_slug">{t('req.s1.category')}</label>
-            <select id="category_slug" name="category_slug" required defaultValue={categories.find((c) => c.id === request?.category_id)?.slug ?? ''}>
-              <option value="">{t('ob.s1.categoryChoose')}</option>
-              {categories.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {catName(locale, c)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <CategoryWithOther
+            label={t('req.s1.category')}
+            choose={t('ob.s1.categoryChoose')}
+            options={categories.map((c) => ({ slug: c.slug, name: catName(locale, c) }))}
+            value={categories.find((c) => c.id === request?.category_id)?.slug ?? ''}
+            custom={request?.custom_category ?? ''}
+            otherLabel={t('req.s1.otherLabel')}
+            otherHint={t('req.s1.otherHint')}
+          />
         </ActionForm>
       </>
     );
@@ -100,18 +105,15 @@ export default async function NewRequestPage({
     body = (
       <>
         <h1>{t('req.s2.title')}</h1>
-        <ActionForm action={saveRequestStepAction} submitLabel={t('ob.next')} secondary={later}>
+        <ActionForm action={saveRequestStepAction} submitLabel={next} secondary={later}>
           {hidden}
-          <SelectField id="target_state" name="target_state" label={t('req.s2.state')} defaultValue={request?.target_state ?? ''}>
-            <option value="" disabled>
-              {t('ob.s3.stateChoose')}
-            </option>
-            {MY_STATES.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </SelectField>
+          <DeliveryFields
+            countries={countryOptions(locale)}
+            country={request?.target_country ?? 'MY'}
+            state={request?.target_state ?? null}
+            region={request?.target_region ?? null}
+            labels={{ country: t('req.s2.country'), state: t('req.s2.state'), region: t('req.s2.region'), choose: t('ob.s3.stateChoose') }}
+          />
           <Field id="target_district" name="target_district" label={t('req.s2.district')} hint={t('req.s2.districtHint')} defaultValue={request?.target_district ?? ''} maxLength={80} />
         </ActionForm>
       </>
@@ -121,7 +123,7 @@ export default async function NewRequestPage({
       <>
         <h1>{t('req.s3.title')}</h1>
         <p>{t('req.s3.optional')}</p>
-        <ActionForm action={saveRequestStepAction} submitLabel={t('ob.next')} secondary={later}>
+        <ActionForm action={saveRequestStepAction} submitLabel={next} secondary={later}>
           {hidden}
           <Field id="quantity" name="quantity" label={t('req.s3.quantity')} hint={t('req.s3.quantityHint')} defaultValue={request?.quantity?.toString() ?? ''} inputMode="numeric" maxLength={14} />
           <Field id="unit" name="unit" label={t('req.s3.unit')} hint={t('req.s3.unitHint')} defaultValue={request?.unit ?? ''} maxLength={30} />
@@ -132,6 +134,20 @@ export default async function NewRequestPage({
             </p>
             <input id="needed_by" name="needed_by" type="date" defaultValue={request?.needed_by ?? ''} aria-describedby="needed_by-hint" />
           </div>
+          <SelectField
+            id="currency"
+            name="currency"
+            label={t('req.s3.currency')}
+            // Delivery to India starts in rupees until a budget has been saved; the buyer can always choose another.
+            defaultValue={request?.budget_min == null && request?.budget_max == null && request?.target_country === 'IN' ? 'INR' : (request?.currency ?? 'MYR')}
+          >
+            {REQUEST_CURRENCIES.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </SelectField>
+          <p className="hint">{t('req.s3.currencyHint')}</p>
           <Field id="budget_min" name="budget_min" label={t('req.s3.budgetMin')} defaultValue={request?.budget_min?.toString() ?? ''} inputMode="numeric" maxLength={15} />
           <Field id="budget_max" name="budget_max" label={t('req.s3.budgetMax')} defaultValue={request?.budget_max?.toString() ?? ''} inputMode="numeric" maxLength={15} />
         </ActionForm>
@@ -142,7 +158,7 @@ export default async function NewRequestPage({
     body = (
       <>
         <h1>{t('req.s4.title')}</h1>
-        <ActionForm action={saveRequestStepAction} submitLabel={t('ob.next')} secondary={later}>
+        <ActionForm action={saveRequestStepAction} submitLabel={next} secondary={later}>
           {hidden}
           <div className="field">
             <label htmlFor="description">{t('req.s4.description')}</label>
@@ -150,6 +166,13 @@ export default async function NewRequestPage({
               {t('req.s4.descriptionHint')} {t('req.s4.publicHint')}
             </p>
             <textarea id="description" name="description" rows={6} required minLength={20} maxLength={2000} defaultValue={request?.description ?? ''} aria-describedby="description-hint" />
+          </div>
+          <div className="field">
+            <label htmlFor="sourcing_requirements">{t('req.s4.sourcing')}</label>
+            <p className="hint" id="sourcing-hint">
+              {t('req.s4.sourcingHint')}
+            </p>
+            <textarea id="sourcing_requirements" name="sourcing_requirements" rows={3} maxLength={1000} defaultValue={request?.sourcing_requirements ?? ''} aria-describedby="sourcing-hint" />
           </div>
           <fieldset>
             <legend>{t('req.s4.contactTitle')}</legend>
@@ -170,7 +193,7 @@ export default async function NewRequestPage({
     const categories = await listCategories(db);
     const cat = categories.find((c) => c.id === request?.category_id);
     const edit = (n: number) => (
-      <Link href={`${base}&step=${n}`} locale={locale}>
+      <Link href={`${base}&step=${n}&from=review`} locale={locale}>
         {t('req.change')}
       </Link>
     );
@@ -185,11 +208,13 @@ export default async function NewRequestPage({
               {request.title} {edit(1)}
             </dd>
             <dt>{t('req.s1.category')}</dt>
-            <dd>{cat ? (catName(locale, cat)) : '-'}</dd>
-            <dt>{t('req.s2.state')}</dt>
+            <dd>{cat ? categoryLabel(catName(locale, cat), request.custom_category) : '-'}</dd>
+            <dt>{t('req.s2.country')}</dt>
             <dd>
-              {[request.target_district, request.target_state].filter(Boolean).join(', ') || '-'} {edit(2)}
+              {countryName(locale, request.target_country)} {edit(2)}
             </dd>
+            <dt>{t('req.s2.title')}</dt>
+            <dd>{deliveryPlace(locale, request) || '-'}</dd>
             <dt>{t('req.s3.quantity')}</dt>
             <dd>
               {request.quantity ? `${request.quantity} ${request.unit ?? ''}` : '-'} {edit(3)}
@@ -197,11 +222,19 @@ export default async function NewRequestPage({
             <dt>{t('req.s3.neededBy')}</dt>
             <dd>{request.needed_by ?? '-'}</dd>
             <dt>{t('req.s5.budget')}</dt>
-            <dd>{request.budget_min || request.budget_max ? `RM ${request.budget_min ?? '?'} - ${request.budget_max ?? '?'}` : '-'}</dd>
+            <dd>
+              {budgetText(request.currency, request.budget_min, request.budget_max) ?? '-'} {edit(3)}
+            </dd>
             <dt>{t('req.s4.description')}</dt>
             <dd style={{ whiteSpace: 'pre-line' }}>
               {request.description ?? '-'} {edit(4)}
             </dd>
+            {request.sourcing_requirements ? (
+              <>
+                <dt>{t('req.s4.sourcing')}</dt>
+                <dd style={{ whiteSpace: 'pre-line' }}>{request.sourcing_requirements}</dd>
+              </>
+            ) : null}
             <dt>{t('req.s4.contactTitle')}</dt>
             <dd>{[contact?.contact_phone, contact?.contact_email].filter(Boolean).join(' / ') || '-'}</dd>
             <dt>{t('req.s5.sharing')}</dt>

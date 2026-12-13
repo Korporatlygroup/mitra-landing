@@ -1,3 +1,4 @@
+import { deliveryPlace } from '@/lib/request-place';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import RecentActivity from '@/components/deals/RecentActivity';
 import StatusBadge from '@/components/shared/StatusBadge';
@@ -104,7 +105,7 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
     }
   }
   if (established && opportunities.length === 0) {
-    opportunities = newRequests.slice(0, 3).map((r) => ({ key: r.request_id, title: r.title ?? u('untitledRequest'), meta: [r.target_state].filter(Boolean).join(' · '), href: `${base}/requests/${r.request_id}` }));
+    opportunities = newRequests.slice(0, 3).map((r) => ({ key: r.request_id, title: r.title ?? u('untitledRequest'), meta: deliveryPlace(locale, r), href: `${base}/requests/${r.request_id}` }));
   }
 
   type Task = { key: string; text: string; href: string };

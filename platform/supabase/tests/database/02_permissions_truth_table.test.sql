@@ -126,7 +126,8 @@ insert into tt.spec values
   ('admin_content','gov:publish'),('admin_content','gov:view'),
   ('admin_editor','content:edit'),('admin_content','content:edit'),('admin_super','content:edit'),
   ('owner','assist:manage'),('manager','assist:manage'),('staff','assist:manage'),
-  ('admin_super','privacy:handle');
+  ('admin_super','privacy:handle'),
+  ('admin_super','interest:manage'),('admin_support','interest:manage');
 grant select on tt.spec to public;
 
 select tt.fresh_mitra();

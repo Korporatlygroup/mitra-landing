@@ -1,0 +1,81 @@
+import { getFormatter, getTranslations } from 'next-intl/server';
+import EmptyState from '@/components/shared/EmptyState';
+import PageHeader from '@/components/shared/PageHeader';
+import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
+import { Link } from '@/i18n/navigation';
+import { money } from '@/lib/money';
+import { pageTitle } from '@/lib/metadata';
+import { listConversationNames } from '@/server/services/enquiries';
+import { effectiveStatus, type QuoteStatus } from '@/server/services/quote-state';
+import { requireSession } from '@/server/session';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageTitle((await params).locale, 'work.quotations.title');
+}
+
+const TONE: Record<string, BadgeTone> = { draft: 'gold', sent: 'brand', revision_requested: 'gold', accepted: 'green', declined: 'neutral', withdrawn: 'neutral', expired: 'gold' };
+
+/**
+ * Every quotation the signed-in person may see, newest change first. Row-level security limits the rows to their own
+ * conversations. Each row opens the existing quotation page, or the conversation for the seller's unsent draft.
+ */
+export default async function QuotationsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const s = await requireSession({ locale, requireOrg: true, path: '/enquiries/quotation', requireMfaIfNeeded: false });
+  const t = await getTranslations({ locale });
+  const fmt = await getFormatter({ locale });
+  const db = s.supabase;
+  const myOrgIds = s.memberships.map((m) => m.org.id);
+
+  const { data: quotes } = await db.from('quotations').select('id, enquiry_id, seller_org_id, status, current_version_id, updated_at').order('updated_at', { ascending: false }).limit(100);
+  // A quotation that was never sent exists for its seller only; the buyer has nothing to see yet.
+  const rows = (quotes ?? []).filter((q) => q.current_version_id || myOrgIds.includes(q.seller_org_id as string));
+  const versionIds = rows.flatMap((q) => (q.current_version_id ? [q.current_version_id as string] : []));
+  const [versions, enquiries] = await Promise.all([
+    versionIds.length ? db.from('quotation_versions').select('id, currency, total, valid_until').in('id', versionIds) : Promise.resolve({ data: [] }),
+    rows.length ? db.from('enquiries').select('id, topic, buyer_org_id, seller_org_id').in('id', rows.map((q) => q.enquiry_id as string)) : Promise.resolve({ data: [] }),
+  ]);
+  const conversations = enquiries.data ?? [];
+  const names = await listConversationNames(db, conversations, myOrgIds);
+  const now = new Date();
+
+  return (
+    <div className="wide">
+      <PageHeader title={t('work.quotations.title')} sub={t('work.quotations.sub')} />
+      {rows.length === 0 ? (
+        <EmptyState icon="file" title={t('work.quotations.empty')} text={t('work.quotations.emptyBody')} action={{ href: '/enquiries', label: t('work.tabs.messages') }} />
+      ) : (
+        <ul className="stack-x" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          {rows.map((q) => {
+            const v = (versions.data ?? []).find((x) => x.id === q.current_version_id);
+            const e = conversations.find((x) => x.id === q.enquiry_id);
+            const status = v ? effectiveStatus(q.status as QuoteStatus, v.valid_until, now) : (q.status as QuoteStatus);
+            // A quotation never sent has nothing to show yet: the seller continues it inside the conversation.
+            const href = v ? `/enquiries/quotation/${q.id}` : `/enquiries/${q.enquiry_id}?edit=1`;
+            return (
+              <li key={q.id} className="rrow">
+                <div className="rrow-top">
+                  <h2 style={{ fontSize: '1.0625rem' }}>
+                    <Link href={href}>{e?.topic ?? t('work.quotations.title')}</Link>
+                  </h2>
+                  <StatusBadge label={t(`deals.qs_${status}`)} tone={TONE[status] ?? 'neutral'} />
+                </div>
+                <div className="meta">
+                  <span>{names.get(q.enquiry_id as string) ?? t('enq.customerHidden')}</span>
+                  <span>{myOrgIds.includes(q.seller_org_id as string) ? t('work.quotations.sent') : t('work.quotations.received')}</span>
+                  {v ? <span>{money(v.currency, v.total)}</span> : null}
+                  {v ? <span>{t('work.quotations.validUntil', { date: fmt.dateTime(new Date(v.valid_until), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }) })}</span> : null}
+                </div>
+                <div className="rrow-foot">
+                  <Link href={href} className="btn btn-secondary btn-sm">
+                    {v ? t('work.quotations.open') : t('work.quotations.continue')}
+                  </Link>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}

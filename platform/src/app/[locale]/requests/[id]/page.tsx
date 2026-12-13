@@ -13,6 +13,7 @@ import { requireSession } from '@/server/session';
 import { listCategories } from '@/server/services/verification';
 import { endRequestAction, findMoreAction, inviteSellerAction } from '../actions';
 import { catName } from '@/lib/category';
+import { budgetText, categoryLabel, deliveryPlace } from '@/lib/request-place';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'req.detailTitle');
@@ -204,11 +205,11 @@ export default async function RequestDetailPage({
             <dl className="pcard-facts" style={{ gridTemplateColumns: '1fr 1fr' }}>
               <div>
                 <dt>{t('req.s1.category')}</dt>
-                <dd>{cat ? catName(locale, cat) : '-'}</dd>
+                <dd>{cat ? categoryLabel(catName(locale, cat), r.custom_category) : '-'}</dd>
               </div>
               <div>
                 <dt>{t('req.s2.state')}</dt>
-                <dd>{[r.target_district, r.target_state].filter(Boolean).join(', ') || '-'}</dd>
+                <dd>{deliveryPlace(locale, r) || '-'}</dd>
               </div>
               <div>
                 <dt>{t('req.s3.quantity')}</dt>
@@ -219,10 +220,20 @@ export default async function RequestDetailPage({
                 <dd>{r.needed_by ?? '-'}</dd>
               </div>
               <div>
+                <dt>{t('req.s5.budget')}</dt>
+                <dd>{budgetText(r.currency, r.budget_min, r.budget_max) ?? '-'}</dd>
+              </div>
+              <div>
                 <dt>{t('req.expires')}</dt>
                 <dd>{date(r.expires_at)}</dd>
               </div>
             </dl>
+            {r.sourcing_requirements ? (
+              <p style={{ margin: 0, whiteSpace: 'pre-line' }}>
+                <strong>{t('req.s4.sourcing')}: </strong>
+                {r.sourcing_requirements}
+              </p>
+            ) : null}
           </section>
 
           {open ? (

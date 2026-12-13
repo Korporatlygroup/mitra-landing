@@ -1,0 +1,122 @@
+{
+  "work": {
+    "tabsLabel": "Bahagian kerja",
+    "tabs": {
+      "wholesale": "Perolehan borong",
+      "india": "Produk dari India",
+      "messages": "Mesej",
+      "post": "Hantar permintaan",
+      "requests": "Permintaan saya",
+      "quotations": "Sebut harga"
+    },
+    "quotations": {
+      "title": "Sebut harga",
+      "sub": "Tawaran yang anda hantar dan terima. Buka satu untuk melihat semua butiran.",
+      "empty": "Belum ada sebut harga",
+      "emptyBody": "Sebut harga akan muncul di sini selepas disediakan dalam perbualan.",
+      "sent": "Anda penjual",
+      "received": "Anda pembeli",
+      "validUntil": "Sah sehingga {date}",
+      "open": "Buka sebut harga",
+      "continue": "Sambung draf"
+    }
+  },
+  "deals": {
+    "myDeals": "Kerja",
+    "nav": {
+      "myDeals": "Kerja"
+    }
+  },
+  "req": {
+    "s1": {
+      "otherLabel": "Sila nyatakan",
+      "otherHint": "Nyatakan secara ringkas jenis kerja tersebut."
+    },
+    "s2": {
+      "country": "Negara penghantaran",
+      "region": "Negeri atau wilayah",
+      "district": "Bandar atau lokasi penghantaran (pilihan)",
+      "districtHint": "Contoh: Subang Jaya atau Chennai. Jangan tulis alamat rumah anda di sini."
+    },
+    "s3": {
+      "currency": "Mata wang",
+      "currencyHint": "Bajet anda kekal dalam mata wang ini. INOK tidak menukar amaun.",
+      "budgetMin": "Bajet terendah",
+      "budgetMax": "Bajet tertinggi"
+    },
+    "s4": {
+      "sourcing": "Keperluan perolehan antarabangsa (pilihan)",
+      "sourcingHint": "Jika barang perlu datang dari negara lain: dokumen, pensijilan, syarat penghantaran."
+    },
+    "backToReview": "Simpan dan kembali ke semakan",
+    "deleteDraft": "Padam draf",
+    "deleteTitle": "Padam draf ini?",
+    "deleteText": "Draf dan butiran hubungan yang disimpan bersamanya akan dipadam kekal. Ia tidak pernah dihantar, jadi tiada perniagaan pernah melihatnya.",
+    "deleteKeep": "Simpan draf",
+    "deleted": "Draf telah dipadam."
+  },
+  "board": {
+    "country": "Negara penghantaran",
+    "currency": "Mata wang",
+    "amountMin": "Bajet dari",
+    "amountMax": "Bajet hingga",
+    "amountHint": "Pilih mata wang untuk menapis mengikut amaun. Amaun tidak ditukar.",
+    "clear": "Kosongkan penapis"
+  },
+  "match": {
+    "reason": {
+      "based_in_country": "Ia berpangkalan di negara penghantaran anda."
+    }
+  },
+  "errors": {
+    "category_other_required": "Anda memilih \"Lain-lain\". Sila nyatakan apa ia (sekurang-kurangnya 2 aksara).",
+    "invalid_category_other": "Terangkan \"Lain-lain\" dalam 2 hingga 80 aksara pada satu baris.",
+    "invalid_sourcing_requirements": "Hadkan keperluan perolehan kepada 1000 aksara.",
+    "request_not_draft": "Hanya permintaan yang belum pernah dihantar boleh dipadam.",
+    "request_has_activity": "Permintaan ini sudah ada balasan atau sebut harga, jadi tidak boleh dipadam.",
+    "invalid_interest": "Sila pilih perkara yang anda minati.",
+    "invalid_interest_message": "Sila tulis mesej ringkas antara 5 hingga 1000 aksara.",
+    "interest_consent_required": "Sila tandakan kotak persetujuan sebelum menghantar.",
+    "interest_rate_limited": "Kami telah menerima beberapa mesej daripada anda. Sila cuba lagi kemudian."
+  },
+  "dir": {
+    "enquiryAdded": "Anda sudah mempunyai perbualan dengan perniagaan ini, jadi mesej anda ditambah ke dalamnya. Buka Mesej untuk mengikutinya."
+  },
+  "interest": {
+    "link": "Nyatakan minat",
+    "title": "Nyatakan minat",
+    "intro": "Beritahu kami apa yang anda minati. Anda tidak perlu akaun.",
+    "name": "Nama anda",
+    "email": "E-mel",
+    "phone": "Nombor telefon (pilihan)",
+    "business": "Nama perniagaan (pilihan)",
+    "choice": "Apa yang anda minati?",
+    "choose": "Pilih satu",
+    "choices": {
+      "buying": "Membeli daripada perniagaan",
+      "selling": "Menyenaraikan perniagaan saya dan menjual",
+      "sourcing": "Mendapatkan barang, termasuk dari India",
+      "assistance": "Maklumat bantuan kerajaan",
+      "partnership": "Bekerjasama dengan INOK sebagai rakan",
+      "other": "Perkara lain"
+    },
+    "message": "Mesej ringkas",
+    "messageHint": "Beberapa ayat. Jangan masukkan nombor kad pengenalan atau akaun bank.",
+    "consent": "Saya bersetuju INOK menyimpan butiran ini dan menghubungi saya tentang minat saya, seperti yang diterangkan dalam Notis Privasi.",
+    "privacyLink": "Baca Notis Privasi",
+    "send": "Hantar",
+    "doneTitle": "Terima kasih",
+    "doneText": "Kami telah menerima butiran anda. Tiada e-mel pengesahan dihantar.",
+    "doneHome": "Ke laman utama INOK"
+  },
+  "adm": {
+    "interest": "Pernyataan minat"
+  },
+  "interestAdmin": {
+    "title": "Pernyataan minat",
+    "intro": "Mesej daripada borang awam Nyatakan minat, terbaharu dahulu (200 terkini).",
+    "none": "Belum ada apa-apa dihantar.",
+    "noAccess": "Anda tidak mempunyai akses ke halaman ini.",
+    "received": "Diterima"
+  }
+}

@@ -4,6 +4,9 @@
 body:has(.ws-shell) > .skip-link { display: none; }
 .ws-skip { position: fixed; }
 .ws-main:focus { outline: none; }
+/* Sections of Work, above the page: full width, sitting close to the page below. */
+.ws-main > .work-tabs { max-width: none; min-width: 0; margin-bottom: -8px; }
+.work-tabs > .tabs-x { margin: 0; }
 
 /* ---------- top bar ---------- */
 .ws-top-inner { flex-wrap: nowrap; gap: 8px 12px; padding: 8px 20px; }

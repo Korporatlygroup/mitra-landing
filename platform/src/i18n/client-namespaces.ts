@@ -135,6 +135,9 @@ export const AREA_PATHS: Record<string, string[]> = {
     "ws.tabs",
     "ws.workspace"
   ],
+  "express-interest": [
+    "@actions"
+  ],
   "forgot-password": [
     "@actions"
   ],
@@ -213,6 +216,7 @@ export const AREA_PATHS: Record<string, string[]> = {
   "requests": [
     "@actions",
     "orgs.create",
+    "uiDir",
     "ws.collapse",
     "ws.homeLabel",
     "ws.notifications",
@@ -277,7 +281,7 @@ export const ACTION_PATHS: string[] = [
   "biz2.products.removed",
   "biz2.products.saved",
   "biz2.products.submitted",
-  "dir.enquiryExists",
+  "dir.enquiryAdded",
   "dir.enquirySent",
   "dir2.dialogBy",
   "dir2.dialogQty",

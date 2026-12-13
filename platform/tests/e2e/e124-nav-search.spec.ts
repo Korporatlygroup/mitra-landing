@@ -22,9 +22,9 @@ test('E124 desktop: grouped side menu, one current entry, skip link, switching b
   await page.waitForLoadState('networkidle');
 
   const nav = page.getByRole('navigation', { name: t('ws.workspace') });
-  for (const g of ['ws.menu.sMain', 'deals.nav.work', 'ws.menu.sBusiness', 'ws.menu.sSupport', 'ws.menu.sAccount']) await expect(nav.getByRole('list', { name: t(g) })).toBeVisible();
-  const work = nav.getByRole('list', { name: t('deals.nav.work') });
-  await expect(work.getByRole('link')).toHaveText([t('uiNav.buyOnInok'), t('deals.nav.findCustomers'), t('deals.nav.buyWholesale'), t('deals.nav.myDeals')]);
+  for (const g of ['ws.menu.sMain', 'ws.menu.sBusiness', 'ws.menu.sSupport', 'ws.menu.sAccount']) await expect(nav.getByRole('list', { name: t(g) })).toBeVisible();
+  // Buying, selling, sourcing, requests and messages are one side-menu entry; its sections are tabs on those pages.
+  await expect(nav.getByRole('link', { name: t('deals.nav.work'), exact: true })).toHaveAttribute('href', '/en/deals');
   const hrefs = await nav.getByRole('link').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
   expect(new Set(hrefs).size).toBe(hrefs.length);
   await expect(nav.locator('[aria-current=page]')).toHaveText(t('ws.menu.products'));

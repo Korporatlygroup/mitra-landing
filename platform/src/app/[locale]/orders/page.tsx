@@ -2,7 +2,6 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge from '@/components/shared/StatusBadge';
-import DealsTabs from '@/components/deals/DealsTabs';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
 import { money } from '@/lib/money';
@@ -23,7 +22,6 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
   return (
     <div className="wide">
       <PageHeader title={d('myDeals')} sub={d('ordersIntro')} />
-      <DealsTabs locale={locale} active="orders" />
       {orders.length === 0 ? (
         <EmptyState icon="board" title={d('ordersTitle')} text={d('ordersEmpty')} action={{ href: '/enquiries', label: d('tabMessages') }} />
       ) : (
