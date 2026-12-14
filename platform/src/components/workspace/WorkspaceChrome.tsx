@@ -404,6 +404,13 @@ export default function WorkspaceChrome(p: ChromeProps) {
                 </ul>
               </div>
             ))}
+            {/* The way out to the website, named so it cannot be taken for the dashboard's "Home". */}
+            <div className="sgrp">
+              <a href={p.mainSiteUrl} className="sl" title={collapsed ? t('common.mainSite') : undefined} aria-label={collapsed ? t('common.mainSite') : undefined}>
+                <Icon name="globe" size={20} />
+                <span className="lab">{t('common.mainSite')}</span>
+              </a>
+            </div>
           </nav>
         </aside>
 

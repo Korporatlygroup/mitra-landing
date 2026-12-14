@@ -48,7 +48,7 @@ test('E140 visitor: in every language the public pages and sign-in pages link th
   }
 });
 
-test('E140 member: the logo stays in the app and the account menu offers the website', async ({ page }) => {
+test('E140 member: the logo stays in the app, and the side menu and account menu offer the website', async ({ page }, info) => {
   await stubMainSite(page);
   const { owner, orgId } = await createBusinessOwner('e140');
   await loginUi(page, owner);
@@ -59,6 +59,14 @@ test('E140 member: the logo stays in the app and the account menu offers the web
   await expect(logo(page)).toHaveAttribute('href', '/en');
   await logo(page).click();
   await expect(page).toHaveURL(`${BASE_URL}/en`);
+
+  // UAT-05: the side menu (a drawer on the phone) names the website itself, apart from the dashboard "Home".
+  await page.waitForLoadState('networkidle');
+  if (info.project.name === 'mobile') await page.getByRole('button', { name: msg('en', 'ws.openMenu'), exact: true }).first().click();
+  const side = page.locator('aside.ws-side');
+  await expect(side.getByRole('link', { name: msg('en', 'ws.menu.home'), exact: true })).toHaveAttribute('href', '/en');
+  await expect(side.getByRole('link', { name: msg('en', 'common.mainSite'), exact: true })).toHaveAttribute('href', MAIN);
+  if (info.project.name === 'mobile') await page.keyboard.press('Escape');
   await openAccountMenu(page);
   await expect(mainSiteItem(page)).toHaveAttribute('href', MAIN);
   await mainSiteItem(page).click();

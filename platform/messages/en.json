@@ -78,6 +78,7 @@
   },
   "login": {
     "whyContact": "Sign in or create a free account to contact this business. You do not need a business of your own.",
+    "whyRequest": "Sign in or create a free account to post a request. You do not need a business of your own.",
     "title": "Sign in",
     "email": "Email address",
     "password": "Password",
@@ -205,7 +206,7 @@
     "dupSend": "Send request",
     "dupSent": "Request sent. The owners have been notified.",
     "dupContinue": "This is a different business: continue",
-    "requiredNote": "To do this you first need to tell us about yourself or your business. It takes a few minutes and you can finish it later.",
+    "requiredNote": "Businesses need to know who is asking, so first tell us your name or your business name. You do not need a business of your own: choose \"I am an individual buyer\". We then take you back to what you were doing.",
     "purposeNote": "A business organisation can both buy and sell. You can also add an individual buyer or another business later."
   },
   "orgTypes": {

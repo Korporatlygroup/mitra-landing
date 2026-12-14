@@ -78,6 +78,7 @@
   },
   "login": {
     "whyContact": "Log masuk atau buka akaun percuma untuk menghubungi perniagaan ini. Anda tidak perlu mempunyai perniagaan sendiri.",
+    "whyRequest": "Log masuk atau buka akaun percuma untuk menghantar permintaan. Anda tidak perlu mempunyai perniagaan sendiri.",
     "title": "Log masuk",
     "email": "Alamat e-mel",
     "password": "Kata laluan",
@@ -205,7 +206,7 @@
     "dupSend": "Hantar permohonan",
     "dupSent": "Permohonan dihantar. Pemilik telah dimaklumkan.",
     "dupContinue": "Ini perniagaan yang berbeza: teruskan",
-    "requiredNote": "Untuk berbuat demikian, anda perlu memberitahu kami tentang diri atau perniagaan anda dahulu. Ia mengambil masa beberapa minit dan anda boleh menyudahkannya kemudian.",
+    "requiredNote": "Perniagaan perlu tahu siapa yang bertanya, jadi beritahu kami nama anda atau nama perniagaan anda dahulu. Anda tidak perlu mempunyai perniagaan sendiri: pilih \"Saya pembeli individu\". Selepas itu kami bawa anda kembali ke apa yang anda lakukan.",
     "purposeNote": "Organisasi perniagaan boleh membeli dan menjual. Anda juga boleh menambah pembeli individu atau perniagaan lain kemudian."
   },
   "orgTypes": {
