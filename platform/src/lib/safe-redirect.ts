@@ -11,6 +11,8 @@ export function safeRedirectPath(candidate: string | null | undefined, fallback 
     const c = candidate.charCodeAt(i);
     if (c < 0x20 || c === 0x7f || candidate[i] === '\\') return fallback;
   }
+  // "/.//host" is one path here but becomes the protocol-relative "//host" once dot segments are resolved.
+  if (new URL(candidate, 'http://local').pathname.startsWith('//')) return fallback;
   return candidate;
 }
 
