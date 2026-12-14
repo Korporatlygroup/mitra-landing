@@ -93,6 +93,14 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   await expect(bp.getByRole('button', { name: dl('accept') })).toHaveCount(0);
   await backToConversation(bp);
 
+  // FUN-003: the first click only asks; going back leaves no agreement
+  await openQuotation(bp);
+  await bp.getByRole('button', { name: dl('accept') }).click();
+  await bp.getByRole('dialog').getByText(dl('goBack'), { exact: true }).click();
+  await expect(bp.getByRole('dialog')).toHaveCount(0);
+  expect(Number((await sql<{ n: string }>('select count(*) n from public.orders where enquiry_id=$1', [enquiryId]))[0]!.n)).toBe(0);
+  await backToConversation(bp);
+
   // buyer accepts: the agreement (order) is created from exactly that version
   await acceptQuotation(bp);
   await expect(bp.locator('main')).toContainText(dl('ev_order_created'));

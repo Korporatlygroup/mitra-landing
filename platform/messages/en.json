@@ -916,6 +916,8 @@
     "invalid_quantity": "Quantity must be a number above zero.",
     "invalid_unit": "Please add a unit, for example pcs or kg.",
     "invalid_date": "Please choose a date that has not passed.",
+    "partner_required": "Please choose at least one partner to send this to.",
+    "state_required": "Please choose the state or region for delivery.",
     "invalid_budget": "Please check the budget. The highest amount cannot be below the lowest.",
     "request_incomplete": "Please fill in what you need, the category, the state and a description of at least 20 characters.",
     "request_not_open": "This request is no longer open.",
@@ -1889,7 +1891,8 @@
     "community-nonprofit": "Community and non-profit organisations"
   },
   "p4": {
-    "saved": "Saved. Refresh this page to see the latest details.",
+    "saved": "Saved.",
+    "messageSent": "Message sent.",
     "conversation": "Conversation",
     "noMessages": "No replies yet.",
     "reply": "Reply",

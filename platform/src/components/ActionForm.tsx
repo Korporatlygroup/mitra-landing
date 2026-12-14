@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useActionState, useEffect, useRef, type ReactNode } from 'react';
+import { startTransition, useActionState, useEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
 import { idle, type FormState } from '@/lib/form-state';
 
@@ -83,10 +83,12 @@ interface Props {
   secondary?: { label: string; value: string };
   /** Put back everything typed (not secrets or files) after a failed submit, without the action returning it. */
   restore?: boolean;
+  /** Submit without React's automatic reset, for forms whose fields come and go or are partly controlled. */
+  keepFields?: boolean;
 }
 
 /** Generic form wrapper: pending state, announced result, and restoring non-secret values React resets after an action. */
-export default function ActionForm({ action, submitLabel, children, variant = 'primary', className, secondary, restore = false }: Props) {
+export default function ActionForm({ action, submitLabel, children, variant = 'primary', className, secondary, restore = false, keepFields = false }: Props) {
   const [state, formAction, ref] = useRestoringAction(action, restore);
 
   useEffect(() => {
@@ -109,8 +111,15 @@ export default function ActionForm({ action, submitLabel, children, variant = 'p
     }
   }, [state, ref]);
 
+  // Calling the action ourselves keeps every field as typed; `useFormStatus` still reports the pending state.
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget, (e.nativeEvent as SubmitEvent).submitter);
+    startTransition(() => formAction(data));
+  };
+
   return (
-    <form ref={ref} action={formAction} className={className ?? 'form'}>
+    <form ref={ref} action={formAction} onSubmit={keepFields ? submit : undefined} className={className ?? 'form'}>
       {children}
       <FormMessage state={state} />
       <SubmitButton variant={variant} name={secondary ? 'intent' : undefined} value={secondary ? 'next' : undefined}>

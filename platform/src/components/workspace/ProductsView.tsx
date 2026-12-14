@@ -86,14 +86,14 @@ function CategoryFields({ groups, product }: { groups: CategoryGroup[]; product:
   );
 }
 
-function ProductForm({ orgId, product, kind, groups, onDone }: { orgId: string; product: BizProduct | null; kind: 'product' | 'service'; groups: CategoryGroup[]; onDone: () => void }) {
+function ProductForm({ orgId, product, kind, groups, onDone }: { orgId: string; product: BizProduct | null; kind: 'product' | 'service'; groups: CategoryGroup[]; onDone: (result: FormState) => void }) {
   const t = useTranslations('biz2.products');
   const tu = useTranslations('uiBiz.products');
   const locale = useLocale();
   const [state, action, formRef] = useRestoringAction(saveProductAction);
   const [ask, setAsk] = useState(product?.ask_for_quote ?? false);
   useEffect(() => {
-    if (state.status === 'success') onDone();
+    if (state.status === 'success') onDone(state);
   }, [state, onDone]);
   const price = product && product.price_cents !== null ? (product.price_cents / 100).toFixed(2) : '';
   return (
@@ -222,6 +222,8 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
   const wantsNew = sp.get('new') === '1' && canEdit;
   const [editing, setEditing] = useState<BizProduct | 'new' | null>(wantsNew ? 'new' : linked);
   const [formKey, setFormKey] = useState(0);
+  // The result of the last save, shown on the page because the drawer (and its form) is gone by then.
+  const [notice, setNotice] = useState<FormState>(idle);
   // A link to ?new=1 while this page is already open must open the form too (adjusted during render, not in an effect).
   const [sawNew, setSawNew] = useState(wantsNew);
   if (wantsNew !== sawNew) {
@@ -275,13 +277,15 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
                 {t('import')}
               </Link>
             ) : null}
-            <button type="button" className="btn btn-primary" onClick={() => setEditing('new')}>
+            <button type="button" className="btn btn-primary" onClick={() => { setNotice(idle); setEditing('new'); }}>
               <Icon name="plus" size={18} stroke={2.2} />
               {tab === 'service' ? t('addService') : t('add')}
             </button>
           </div>
         ) : null}
       </div>
+
+      <FormMessage state={notice} />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12 }}>
         <div className="seg" role="group" aria-label={t('tabsLabel')}>
@@ -395,7 +399,7 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
       <Drawer open={editing !== null} onClose={close} title={editing === 'new' ? t('drawerAdd') : t('drawerEdit')} closeLabel={tw('close')}>
         {editing !== null ? (
           <>
-            <ProductForm key={`${formKey}-${editing === 'new' ? 'new' : editing.id}-${editing === 'new' ? 0 : editing.version}`} orgId={orgId} product={editing === 'new' ? null : editing} kind={tab} groups={groups} onDone={close} />
+            <ProductForm key={`${formKey}-${editing === 'new' ? 'new' : editing.id}-${editing === 'new' ? 0 : editing.version}`} orgId={orgId} product={editing === 'new' ? null : editing} kind={tab} groups={groups} onDone={(result) => { setNotice(result); close(); }} />
             {editing !== 'new' ? <Remove orgId={orgId} product={editing} onDone={close} /> : null}
           </>
         ) : null}

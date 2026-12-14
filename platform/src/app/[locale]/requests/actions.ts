@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { eligibleBuyerOrgs } from '@/lib/buyer-orgs';
+import { isPastDate } from '@/lib/dates';
 import { formToObject, nonSecretValues, parseForm } from '@/lib/form';
 import { failure, success, type FormState } from '@/lib/form-state';
 import { endRequestSchema, findMoreSchema, inviteSellerSchema, requestIdSchema, requestStepSchema, submitRequestSchema } from '@/lib/schemas';
@@ -41,6 +42,13 @@ export async function saveRequestStepAction(_prev: FormState, formData: FormData
   } else {
     orgId = (await getBuyerRequest(supabase, d.requestId))?.buyer_org_id;
     if (!orgId) return failure('not_found');
+  }
+
+  // What "Send my request" requires is asked for on its own step; a draft put aside for later may still be incomplete.
+  if (formData.get('intent') !== 'later') {
+    const keep = () => nonSecretValues(formToObject(formData));
+    if (d.step === 2 && !(d.target_country === 'MY' ? d.target_state : d.target_region)) return failure('state_required', keep());
+    if (d.step === 3 && isPastDate(d.needed_by ?? '')) return failure('invalid_date', keep());
   }
 
   const data: Record<string, unknown> = {};

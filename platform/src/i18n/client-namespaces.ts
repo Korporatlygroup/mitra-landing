@@ -306,6 +306,7 @@ export const ACTION_PATHS: string[] = [
   "news2.hubAdmin.added",
   "orgs.dupSent",
   "p4.handoffOpened",
+  "p4.messageSent",
   "p4.reviewModerated",
   "p4.saved",
   "p5admin.messages.partnerProvisioned",

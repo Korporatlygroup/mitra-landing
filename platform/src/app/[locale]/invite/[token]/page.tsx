@@ -54,7 +54,7 @@ export default async function InvitePage({ params }: { params: Promise<{ locale:
         {t(`errors.${errorKey}`)}
       </p>
       <p>{t('invite.failedHint')}</p>
-      <p className="link-row">
+      <div className="link-row">
         {user ? (
           <>
             <Link href="/orgs" locale={locale} className="btn btn-primary">
@@ -72,7 +72,7 @@ export default async function InvitePage({ params }: { params: Promise<{ locale:
             {t('invite.signIn')}
           </Link>
         )}
-      </p>
+      </div>
     </>
   );
 }

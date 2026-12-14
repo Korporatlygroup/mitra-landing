@@ -50,6 +50,7 @@ export async function backToConversation(page: Page): Promise<void> {
 export async function acceptQuotation(page: Page): Promise<void> {
   await openQuotation(page);
   await page.getByRole('button', { name: dl('accept') }).click();
+  await page.getByRole('dialog').getByRole('button', { name: dl('acceptYes') }).click();
   await expect(page.locator('.qdoc[data-quote-status=accepted]')).toBeVisible();
   await backToConversation(page);
 }
