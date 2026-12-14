@@ -15,7 +15,7 @@ const kb = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${
  * Evidence upload and list for one supplier. Uploading a document does not mean MITRA has checked it: the scan status only says whether the
  * file passed the safety check. Documents already sent for review are locked and cannot be removed.
  */
-export default function SupplierDocuments({ orgId, supplierId, docs, canEdit, locale }: { orgId: string; supplierId: string; docs: SupplierDocument[]; canEdit: boolean; locale: string }) {
+export default function SupplierDocuments({ orgId, supplierId, docs, canEdit, locale, uploadsOn }: { uploadsOn: boolean; orgId: string; supplierId: string; docs: SupplierDocument[]; canEdit: boolean; locale: string }) {
   const t = useTranslations('p5partner.docs');
   const tc = useTranslations('p5common');
   return (
@@ -52,7 +52,12 @@ export default function SupplierDocuments({ orgId, supplierId, docs, canEdit, lo
           ))}
         </ul>
       ) : null}
-      {canEdit ? (
+      {canEdit && !uploadsOn ? (
+        <p className="message" role="note">
+          {tc('uploadsOff')}
+        </p>
+      ) : null}
+      {canEdit && uploadsOn ? (
         <FileUploader
           endpoint={`/api/v1/suppliers/${supplierId}/documents`}
           accept="application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg"

@@ -5,6 +5,7 @@ import {
   uploadDocumentAction,
   withdrawClaimAction,
 } from '@/app/[locale]/orgs/[id]/business/actions';
+import { scannerConfigured } from '@/server/scanner';
 import { CLAIM_DOC_TYPES, type ClaimType } from '@/lib/schemas';
 import {
   EDITABLE_STATUSES,
@@ -82,7 +83,12 @@ export default async function ClaimDocuments({
         </ul>
       )}
 
-      {canSubmit && editable ? (
+      {canSubmit && editable && !scannerConfigured() ? (
+        <p className="message" role="note">
+          {t('documents.unavailable')}
+        </p>
+      ) : null}
+      {canSubmit && editable && scannerConfigured() ? (
         <>
           <ActionForm action={uploadDocumentAction} submitLabel={t('ob.s5.upload')} variant="secondary">
             {hidden}

@@ -1,3 +1,4 @@
+import { scannerConfigured } from '@/server/scanner';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import MediaManager from '@/components/partner/MediaManager';
@@ -70,7 +71,7 @@ export default async function EditProductPage({
         </p>
       )}
       <h2>{t('mediaTitle')}</h2>
-      <MediaManager orgId={id} productId={pid} media={p.media ?? []} canEdit={editable} />
+      <MediaManager uploadsOn={scannerConfigured()} orgId={id} productId={pid} media={p.media ?? []} canEdit={editable} />
     </>
   );
 }

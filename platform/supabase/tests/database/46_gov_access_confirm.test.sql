@@ -56,7 +56,7 @@ values ('00000000-0000-4000-8000-000000042501', 'Synthetic 42', 'Synthetic summa
 insert into public.news_programmes (post_id, programme_id) values ('00000000-0000-4000-8000-000000042501', '00000000-0000-4000-8000-000000042301');
 update public.gov_settings set enabled = false where key = 'publishing_enabled';
 
-select plan(17);
+select plan(18);
 
 -- ===== Signed-out callers =====
 select tt.anon();
@@ -92,6 +92,8 @@ insert into public.gov_change_proposals (source_id, programme_id, external_key, 
 values ('00000000-0000-4000-8000-000000042201', '00000000-0000-4000-8000-000000042301', 'k42', 'change', '{"name":"Synthetic 42"}', repeat('b', 64));
 select tt.act('pub', 'aal2');
 select throws_ok($$select public.gov_confirm_programme('00000000-0000-4000-8000-000000042301', 'checked the page')$$, 'PT409', 'pending_change', 'C12 a waiting change must be decided first');
+
+select is((select column_default from information_schema.columns where table_schema = 'public' and table_name = 'gov_sources' and column_name = 'freshness_hours'), '336', 'a new source keeps a check for 14 days');
 
 select * from finish();
 rollback;

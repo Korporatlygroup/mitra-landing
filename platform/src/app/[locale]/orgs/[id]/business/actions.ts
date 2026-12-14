@@ -19,7 +19,7 @@ import {
 } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import * as priv from '@/server/privileged';
-import { scanBytes } from '@/server/scanner';
+import { scanBytes, scannerConfigured } from '@/server/scanner';
 import { ingestDepsFrom, ingestDocument } from '@/server/services/documents';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import {
@@ -113,6 +113,7 @@ export async function saveStep4Action(_prev: FormState, formData: FormData): Pro
 export async function uploadDocumentAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const p = parseForm(uploadMetaSchema, formData);
   if (!p.ok) return failure(p.errorKey);
+  if (!scannerConfigured()) return failure('scanner_unavailable');
   const { supabase, user } = await currentUser();
   if (!user) return failure('unauthenticated');
   const { orgId, claimType, docType } = p.data;

@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import { MAX_UPLOAD_BYTES } from '@/lib/upload';
 import * as priv from '@/server/privileged';
-import { scanBytes } from '@/server/scanner';
+import { scanBytes, scannerConfigured } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import { ingestSupplierDocument } from '@/server/services/p5-files';
@@ -26,6 +26,7 @@ export const maxDuration = 60;
 export async function POST(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
     if (!isSameOriginRequest(request.headers, request.url)) return jsonFail('forbidden');
+    if (!scannerConfigured()) return jsonFail('scanner_unavailable', 503);
     const { id: supplierId } = await context.params;
     if (!uuidSchema.safeParse(supplierId).success) return jsonFail('not_found');
 
