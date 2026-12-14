@@ -2,6 +2,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
 import { initialsOf } from '@/components/ui/Tag';
+import { getMainSiteUrl } from '@/lib/env';
 import { buildNav } from '@/lib/nav';
 import { notificationActionKey, notificationLabelKey, notificationTarget } from '@/lib/notification-ui';
 import { getWorkspace } from '@/server/workspace';
@@ -61,6 +62,8 @@ export default async function WorkspaceShell({ locale, orgId, children }: { loca
   return (
     <WorkspaceChrome
       locale={locale}
+      homeHref={ws.isStaff ? '/admin' : '/'}
+      mainSiteUrl={getMainSiteUrl()}
       initials={initialsOf(ws.user.name)}
       userName={ws.user.name}
       userEmail={ws.user.email}

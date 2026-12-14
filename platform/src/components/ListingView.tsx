@@ -110,7 +110,7 @@ export default async function ListingView({
         <div className="profile-id">
           <span style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
             <H id="listing-name">{data.name}</H>
-            {reviewed.length > 0 ? <Tag tone="green">{t('dir2.reviewedTag')}</Tag> : <Tag tone="gray">{t('dir2.inReview')}</Tag>}
+            {reviewed.length > 0 ? <Tag tone="green">{t('dir2.reviewedTag')}</Tag> : <Tag tone="gray">{t('dir2.notReviewed')}</Tag>}
           </span>
           <span className="mut" style={{ fontSize: '0.95rem' }}>
             {[cat, place].filter(Boolean).join(' · ')}

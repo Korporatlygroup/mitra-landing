@@ -4,6 +4,7 @@ import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge from '@/components/shared/StatusBadge';
 import { getRolePermissions } from '@/server/services/orgs';
+import { must } from '@/server/services/result';
 import { requireSession } from '@/server/session';
 import { moderateResponseAction, moderateReviewAction } from './actions';
 
@@ -14,13 +15,20 @@ export default async function AdminReviewsPage({ params }: { params: Promise<{ l
   const staff = session.memberships.find((m) => m.org.type === 'mitra');
   const perms = staff ? await getRolePermissions(session.supabase, staff.role) : new Set<string>();
   const t = await getTranslations({ locale, namespace: 'p4' });
-  if (!perms.has('review:moderate')) return <p role="alert">{t('noAccess')}</p>;
+  if (!perms.has('review:moderate')) {
+    return (
+      <>
+        <PageHeader title={t('moderateReviews')} />
+        <p role="alert">{t('noAccess')}</p>
+      </>
+    );
+  }
   const [reviewResult, responseResult] = await Promise.all([
     session.supabase.from('business_reviews').select('id,rating,review_text,status,created_at').in('status', ['pending', 'flagged']).order('created_at').limit(50),
     session.supabase.from('business_reviews').select('id,rating,review_text,seller_response').eq('status', 'published').eq('seller_response_status', 'pending').order('updated_at').limit(50),
   ]);
-  const reviews = reviewResult.data ?? [];
-  const responses = responseResult.data ?? [];
+  const reviews = must(reviewResult) ?? [];
+  const responses = must(responseResult) ?? [];
   return (
     <>
       <PageHeader title={t('moderateReviews')} />

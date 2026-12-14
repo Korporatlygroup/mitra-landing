@@ -13,3 +13,9 @@ export const failFrom = (error: RpcErrorLike | null | undefined): { ok: false; e
   const detail = rpcErrorDetail(error);
   return detail ? { ok: false, errorKey: mapRpcError(error), detail } : fail(mapRpcError(error));
 };
+
+/** For list and queue reads: a failed query throws (the page shows its error state), so it never reads as "nothing waiting". */
+export function must<T>(res: { data: T; error: { message: string; code?: string } | null }): T {
+  if (res.error) throw new Error(`database read failed: ${res.error.code ?? res.error.message}`);
+  return res.data;
+}

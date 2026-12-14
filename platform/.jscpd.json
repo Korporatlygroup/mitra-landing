@@ -1,0 +1,9 @@
+{
+  "minTokens": 50,
+  "minLines": 5,
+  "mode": "mild",
+  "gitignore": false,
+  "ignore": ["**/node_modules/**", "**/tests/audit/out/**"],
+  "format": ["typescript", "tsx", "javascript", "jsx", "css"],
+  "reporters": ["json"]
+}

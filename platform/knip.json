@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "open-next.config.ts",
+    "playwright.*.config.ts",
+    "scripts/**/*.{mjs,cjs,js}",
+    "deploy/**/*.{mjs,ts}",
+    "tests/agents/report.mjs"
+  ],
+  "project": ["src/**/*.{ts,tsx}", "tests/**/*.{ts,mjs}", "scripts/**/*.{mjs,cjs,mts}", "deploy/**/*.{mjs,ts}", "*.{ts,mjs}"],
+  "ignoreExportsUsedInFile": true
+}

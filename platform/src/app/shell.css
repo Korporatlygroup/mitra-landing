@@ -828,6 +828,7 @@ body:has(.focus-shell) > .pub-chrome {
   background: #3a1523;
   color: #fff;
 }
+.ad-cnt { flex: none; white-space: nowrap; }
 .al[aria-current='page'] .ad-cnt {
   background: var(--on-gold);
   color: var(--gold);
@@ -979,7 +980,9 @@ body:has(.focus-shell) > .pub-chrome {
 .ad-toggle { display: none; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #4a1a2c; background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .ad-collapsible { display: flex; flex-direction: column; gap: 2px; }
 @media (max-width: 899px) {
-  .ad-toggle { display: inline-flex; align-items: center; }
+  .ad-toggle { display: inline-flex; align-items: center; margin-left: auto; }
+  /* A long console name (Tamil) takes its own row instead of being squeezed beside the Menu button. */
+  .ad-headrow { flex-wrap: wrap; }
   .ad-side[data-open='false'] .ad-collapsible { display: none; }
   .ad-side { flex-basis: 100%; padding-bottom: 12px; }
   .ad-brand { padding-bottom: 4px; }

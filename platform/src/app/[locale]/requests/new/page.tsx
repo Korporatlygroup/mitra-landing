@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import CategoryWithOther from '@/components/requests/CategoryWithOther';
 import DeliveryFields from '@/components/requests/DeliveryFields';
 import { countryName, countryOptions } from '@/lib/countries';
+import { todayMy } from '@/lib/dates';
 import { budgetText, categoryLabel, deliveryPlace, REQUEST_CURRENCIES } from '@/lib/request-place';
 import { eligibleBuyerOrgs } from '@/lib/buyer-orgs';
 import { pageTitle } from '@/lib/metadata';
@@ -132,7 +133,7 @@ export default async function NewRequestPage({
             <p className="hint" id="needed_by-hint">
               {t('req.s3.neededByHint')}
             </p>
-            <input id="needed_by" name="needed_by" type="date" defaultValue={request?.needed_by ?? ''} aria-describedby="needed_by-hint" />
+            <input id="needed_by" name="needed_by" type="date" min={todayMy()} defaultValue={request?.needed_by ?? ''} aria-describedby="needed_by-hint" />
           </div>
           <SelectField
             id="currency"

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { getTranslations } from 'next-intl/server';
 import { revalidatePath } from 'next/cache';
 import { eligibleBuyerOrgs } from '@/lib/buyer-orgs';
+import { isPastDate } from '@/lib/dates';
 import { formToObject, nonSecretValues, parseForm } from '@/lib/form';
 import { failure, success, type FormState } from '@/lib/form-state';
 import { reportSchema, sendEnquirySchema } from '@/lib/schemas';
@@ -21,6 +22,8 @@ export async function sendEnquiryAction(_prev: FormState, formData: FormData): P
     const lines: string[] = [];
     const qty = String(formData.get('quantity') ?? '').trim();
     const by = String(formData.get('neededBy') ?? '').trim();
+    // The date goes into the message as text, so this is its only check.
+    if (isPastDate(by)) return failure('invalid_date', nonSecretValues(formToObject(formData)));
     if (qty) lines.push(`${t('dir2.dialogQty')}: ${qty}`);
     if (by) lines.push(`${t('dir2.dialogBy')}: ${by}`);
     lines.push(String(formData.get('details') ?? '').trim());

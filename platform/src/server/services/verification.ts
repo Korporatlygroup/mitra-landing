@@ -1,6 +1,6 @@
 import type { GroupRow } from '@/lib/category-ui';
 import type { ClaimType } from '@/lib/schemas';
-import { failFrom, ok, type Db, type Result } from './result';
+import { failFrom, must, ok, type Db, type Result } from './result';
 
 export type ClaimStatus = 'draft' | 'submitted' | 'in_review' | 'needs_info' | 'approved' | 'rejected' | 'stale' | 'withdrawn';
 
@@ -271,7 +271,7 @@ export interface QueueItem extends Claim {
 }
 
 export async function queueCounts(db: Db): Promise<Record<string, number>> {
-  const { data } = await db.from('verification_claims').select('status').limit(5000);
+  const data = must(await db.from('verification_claims').select('status').limit(5000));
   const counts: Record<string, number> = {};
   for (const r of (data ?? []) as { status: string }[]) counts[r.status] = (counts[r.status] ?? 0) + 1;
   return counts;
@@ -281,12 +281,11 @@ export async function listQueue(db: Db, filter: string, now = Date.now()): Promi
   let q = db.from('verification_claims').select(CLAIM_COLUMNS).not('submitted_at', 'is', null).order('submitted_at', { ascending: true }).limit(200);
   if (filter === 'open') q = q.in('status', ['submitted', 'in_review']);
   else if (filter !== 'all') q = q.eq('status', filter);
-  const { data } = await q;
-  const claims = (data ?? []) as Claim[];
+  const claims = (must(await q) ?? []) as Claim[];
   const orgIds = [...new Set(claims.map((c) => c.org_id))];
   const names = new Map<string, string>();
   if (orgIds.length) {
-    const { data: orgs } = await db.from('organisations').select('id, name').in('id', orgIds);
+    const orgs = must(await db.from('organisations').select('id, name').in('id', orgIds));
     for (const o of (orgs ?? []) as { id: string; name: string }[]) names.set(o.id, o.name);
   }
   return claims.map((c) => ({

@@ -49,11 +49,11 @@ export default async function AdminProductsPage({
         <ul className="card-list" data-testid="product-queue">
           {page.items.map((p) => (
             <li key={p.id} className="card" data-testid="product-card" data-product={p.id}>
-              <h3>
+              <h2>
                 <Link href={`/admin/catalogue/products/${p.id}`} locale={locale}>
                   {p.name ?? p.sku}
                 </Link>
-              </h3>
+              </h2>
               <p style={{ margin: '0 0 6px' }}>
                 <StatusChip status={p.status === 'submitted' ? 'pending' : p.status} label={all(`p5common.status.product.${p.status}`)} />{' '}
                 <span className="chip">{p.live_revision_id ? t('products.isChange') : t('products.isNew')}</span>

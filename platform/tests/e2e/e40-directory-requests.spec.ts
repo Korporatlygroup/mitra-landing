@@ -93,7 +93,9 @@ test('E40 seller publishes, buyer posts a request and invites, seller replies, e
   await ap.getByRole('button', { name: t('dir.search'), exact: true }).click();
   const card = ap.locator('a.lcard-link').filter({ hasText: bizName });
   await expect(card).toBeVisible();
-  await expect(card).toContainText(t('dir2.inReview'));
+  // UI-001: nothing was sent for review, so no review is claimed to be under way.
+  await expect(card).toContainText(t('dir2.notReviewed'));
+  await expect(card).not.toContainText(/Review in progress/i);
   await expectNoHorizontalScroll(ap);
   await card.click();
   await expect(ap.getByRole('heading', { level: 1 })).toHaveText(bizName);

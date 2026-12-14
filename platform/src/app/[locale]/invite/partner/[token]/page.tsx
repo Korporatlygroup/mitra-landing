@@ -32,7 +32,7 @@ export default async function PartnerInvitePage({ params }: { params: Promise<{ 
           <Link href={`/login?next=${next}`} locale={locale} className="btn btn-primary">
             {t('invite.signIn')}
           </Link>
-          <Link href="/signup" locale={locale} className="btn btn-secondary">
+          <Link href={`/signup?next=${next}`} locale={locale} className="btn btn-secondary">
             {t('invite.signUp')}
           </Link>
         </p>
@@ -57,7 +57,7 @@ export default async function PartnerInvitePage({ params }: { params: Promise<{ 
         {t(`errors.${errorKey}`)}
       </p>
       <p>{t('invite.failedHint')}</p>
-      <p className="link-row">
+      <div className="link-row">
         {user ? (
           <>
             <Link href="/orgs" locale={locale} className="btn btn-primary">
@@ -75,7 +75,7 @@ export default async function PartnerInvitePage({ params }: { params: Promise<{ 
             {t('invite.signIn')}
           </Link>
         )}
-      </p>
+      </div>
     </>
   );
 }

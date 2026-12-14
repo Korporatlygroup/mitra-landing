@@ -3,7 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
 import { Field, SelectField, TextArea } from '@/components/Field';
 import { Link } from '@/i18n/navigation';
+import { getMainSiteUrl } from '@/lib/env';
 import { pageTitle } from '@/lib/metadata';
+import { getOptionalUser } from '@/server/session';
 import { INTEREST_CHOICES } from '@/lib/schemas';
 import { expressInterestAction } from './actions';
 
@@ -17,14 +19,20 @@ export default async function ExpressInterestPage({ params, searchParams }: { pa
   const t = await getTranslations({ locale });
 
   if (sp.sent === '1') {
+    // Visitors came from the public website, so that is their "home page"; a member goes back to their app home.
+    const { user } = await getOptionalUser();
     return (
       <div data-testid="interest-done">
         <h1>{t('interest.doneTitle')}</h1>
         <p role="status">{t('interest.doneText')}</p>
         <p>
-          <Link href="/" locale={locale}>
-            {t('interest.doneHome')}
-          </Link>
+          {user ? (
+            <Link href="/" locale={locale}>
+              {t('interest.doneHome')}
+            </Link>
+          ) : (
+            <a href={getMainSiteUrl()}>{t('interest.doneHome')}</a>
+          )}
         </p>
       </div>
     );

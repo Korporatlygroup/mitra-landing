@@ -8,7 +8,7 @@ import type { ListingCard } from '@/server/services/directory';
 
 /**
  * Business listing card (directory and home): brand monogram (listings have no stored logo, and no photo is invented), name, category and
- * place, a short description, the real review state, the self-declared halal status (food) and two services. The card body is one link to the profile;
+ * place, a short description, the review state (the public data holds approved claims only, so nothing is said about a pending review), the self-declared halal status (food) and two services. The card body is one link to the profile;
  * "Ask for a quote" opens the enquiry form there.
  */
 export default async function BusinessCard({ b, locale, withDesc }: { b: ListingCard; locale: string; withDesc?: boolean }) {
@@ -31,7 +31,7 @@ export default async function BusinessCard({ b, locale, withDesc }: { b: Listing
         </span>
         {withDesc && desc ? <span className="lcard-desc">{desc}</span> : null}
         <span className="lcard-tags">
-          <span className={`chip-x ${reviewed ? 'green' : ''}`}>{reviewed ? t('dir2.reviewedTag') : t('dir2.inReview')}</span>
+          <span className={`chip-x ${reviewed ? 'green' : ''}`}>{reviewed ? t('dir2.reviewedTag') : t('dir2.notReviewed')}</span>
           {halalChips(b).map((h) => (
             <span key={h} className="chip-x">
               {t(`uiDir.halalChip.${h}`)}

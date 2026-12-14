@@ -9,6 +9,7 @@ import Icon from '@/components/ui/Icon';
 import { Dialog } from '@/components/ui/Overlay';
 import { Link } from '@/i18n/navigation';
 import { idle } from '@/lib/form-state';
+import { todayMy } from '@/lib/dates';
 
 function Send({ label }: { label: string }) {
   const { pending } = useFormStatus();
@@ -134,7 +135,7 @@ export default function EnquiryDialog({
                 </div>
                 <div className="field" style={{ flex: '1 1 140px' }}>
                   <label htmlFor="enq-by">{t('dir2.dialogBy')}</label>
-                  <input id="enq-by" name="neededBy" type="date" />
+                  <input id="enq-by" name="neededBy" type="date" min={todayMy()} />
                 </div>
               </div>
             )}

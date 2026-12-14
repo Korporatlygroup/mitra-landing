@@ -71,7 +71,7 @@ export default async function AdminReportsPage({
         <ul className="card-list" data-testid="report-queue">
           {page.items.map((r) => (
             <li key={r.id} className="card" data-testid="report-card" data-report={r.id}>
-              <h3>
+              <h2>
                 {ctx.canReviewProducts ? (
                   <Link href={`/admin/catalogue/products/${r.product_id}`} locale={locale}>
                     {r.product_name ?? t('reports.unnamed')}
@@ -79,7 +79,7 @@ export default async function AdminReportsPage({
                 ) : (
                   (r.product_name ?? t('reports.unnamed'))
                 )}
-              </h3>
+              </h2>
               <p style={{ margin: '0 0 6px' }}>
                 <StatusChip status={r.status === 'actioned' ? 'approved' : 'pending'} label={t(`reports.status.${r.status}`)} />{' '}
                 <span className="chip">{all(`p5common.reportReasons.${r.reason}`)}</span>

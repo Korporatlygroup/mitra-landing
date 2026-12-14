@@ -17,7 +17,7 @@ export default async function AdminPrivacyRequestsPage({ params }: { params: Pro
   const a = await getTranslations({ locale, namespace: 'admin' });
   const list = await adminListPrivacyRequests(s.supabase, 'open');
   const inProgress = await adminListPrivacyRequests(s.supabase, 'in_progress');
-  if (!list.ok) {
+  if (!list.ok || !inProgress.ok) {
     return (
       <>
         <PageHeader title={t('requestsAdminTitle')} />
@@ -27,7 +27,7 @@ export default async function AdminPrivacyRequestsPage({ params }: { params: Pro
       </>
     );
   }
-  const rows = [...list.data, ...(inProgress.ok ? inProgress.data : [])];
+  const rows = [...list.data, ...inProgress.data];
   return (
     <>
       <PageHeader title={t('requestsAdminTitle')} sub={t('requestsAdminIntro')} />

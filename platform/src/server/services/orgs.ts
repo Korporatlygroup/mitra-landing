@@ -1,5 +1,5 @@
 import { isMemberRole, type MemberRole, type OrgType } from '@/lib/permissions';
-import { failFrom, ok, type Db, type Result } from './result';
+import { failFrom, must, ok, type Db, type Result } from './result';
 
 export interface OrgSummary {
   id: string;
@@ -56,11 +56,10 @@ export async function listMembers(supabase: Db, orgId: string): Promise<MemberRo
     .order('created_at', { ascending: true });
   const rows = (data ?? []) as { user_id: string; role: string; created_at: string }[];
   if (rows.length === 0) return [];
-  const { data: profiles } = await supabase
-    .from('profiles')
-    .select('id, display_name')
-    .in('id', rows.map((r) => r.user_id));
-  const names = new Map(((profiles ?? []) as { id: string; display_name: string }[]).map((p) => [p.id, p.display_name]));
+  // In batches: every id goes into the request address, which the gateway refuses above roughly 200 to 300 of them.
+  const batches = Array.from({ length: Math.ceil(rows.length / 100) }, (_, i) => rows.slice(i * 100, (i + 1) * 100).map((r) => r.user_id));
+  const profiles = (await Promise.all(batches.map(async (ids) => must(await supabase.from('profiles').select('id, display_name').in('id', ids)) ?? []))).flat();
+  const names = new Map((profiles as { id: string; display_name: string }[]).map((p) => [p.id, p.display_name]));
   return rows
     .filter((r) => isMemberRole(r.role))
     .map((r) => ({

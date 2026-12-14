@@ -1,6 +1,7 @@
 {
   "_meta": "Bahasa Melayu (ms) ialah draf mesin dan perlu disemak oleh penutur fasih sebelum dilancarkan kepada orang ramai.",
   "common": {
+    "mainSite": "Laman web utama (inok.my)",
     "appName": "INOK",
     "skipToContent": "Langkau ke kandungan utama",
     "errorTitle": "Halaman ini tidak dapat dipaparkan",
@@ -906,6 +907,8 @@
     "invalid_quantity": "Kuantiti mestilah nombor melebihi sifar.",
     "invalid_unit": "Sila tambah unit, contohnya pcs atau kg.",
     "invalid_date": "Sila pilih tarikh yang belum berlalu.",
+    "partner_required": "Sila pilih sekurang-kurangnya seorang rakan kongsi.",
+    "state_required": "Sila pilih negeri atau wilayah penghantaran.",
     "invalid_budget": "Sila semak bajet. Jumlah tertinggi tidak boleh kurang daripada jumlah terendah.",
     "request_incomplete": "Sila isi apa yang anda perlukan, kategori, negeri dan penerangan sekurang-kurangnya 20 aksara.",
     "request_not_open": "Permintaan ini tidak lagi dibuka.",
@@ -1297,6 +1300,8 @@
     "search": "Cari",
     "unavailable": "Direktori tidak tersedia sekarang. Sila cuba lagi kemudian.",
     "count": "Perniagaan dijumpai: {n}",
+    "noneYetTitle": "Belum ada perniagaan disenaraikan",
+    "noneYetBody": "Perniagaan yang diterbitkan akan muncul di sini.",
     "noneTitle": "Tiada perniagaan yang sepadan",
     "noneBody": "Kami belum menjumpai perniagaan untuk carian ini.",
     "noneTipWords": "Cuba kata kunci yang lebih sedikit atau berbeza, atau jenis perniagaan lain.",
@@ -1887,7 +1892,8 @@
     "community-nonprofit": "Pertubuhan komuniti dan bukan untung"
   },
   "p4": {
-    "saved": "Disimpan. Muat semula halaman ini untuk melihat butiran terkini.",
+    "saved": "Disimpan.",
+    "messageSent": "Mesej dihantar.",
     "conversation": "Perbualan",
     "noMessages": "Belum ada balasan.",
     "reply": "Balas",

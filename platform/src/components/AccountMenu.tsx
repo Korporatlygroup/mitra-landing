@@ -14,10 +14,12 @@ interface Props {
   language?: ReactNode;
   /** 'workspace': the side menu already lists the pages, so the menu keeps to the account. 'public': no side menu there, so it also lists the pages. */
   variant?: 'public' | 'workspace';
+  /** The public website, offered as a clear way out of the app. */
+  mainSiteUrl: string;
 }
 
 /** Avatar button that opens the account menu (arrow keys, Home and End move between entries; Esc closes and returns to the button). */
-export default function AccountMenu({ initials, name, email, language, variant = 'public' }: Props) {
+export default function AccountMenu({ initials, name, email, language, variant = 'public', mainSiteUrl }: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const [open, setOpen] = useState(false);
@@ -67,6 +69,10 @@ export default function AccountMenu({ initials, name, email, language, variant =
             ) : null}
             {item('/orgs', 'store', t('nav.organisations'))}
             {variant === 'public' ? item('/notifications', 'bell', t('nav.notifications')) : item('/complaints', 'help', t('ws.menu.helpComplaints'))}
+            <a role="menuitem" className="pi" href={mainSiteUrl}>
+              <Icon name="globe" size={18} />
+              <span>{t('common.mainSite')}</span>
+            </a>
             <form action={signOutAction}>
               <input type="hidden" name="locale" value={locale} />
               <button type="submit" role="menuitem" className="pi">

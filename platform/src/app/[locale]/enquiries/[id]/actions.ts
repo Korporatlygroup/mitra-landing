@@ -12,7 +12,7 @@ import { postMessage, saveQuoteDraft, sendQuoteVersion, respondToQuote, withdraw
 // Browsers submit textarea line breaks as CR LF; store and count them as one character, as the field limits do.
 const text = (f: FormData, key: string) => String(f.get(key) ?? '').replace(/\r\n?/g, '\n').trim();
 const base = z.object({ enquiryId: uuidSchema });
-const failResult = (r: { ok: false; errorKey: string } | { ok: true }) => r.ok ? success('p4.saved') : failure(r.errorKey);
+const failResult = (r: { ok: false; errorKey: string } | { ok: true }, done = 'p4.saved') => r.ok ? success(done) : failure(r.errorKey);
 // The full quotation page acts on the same records, so it is refreshed together with the conversation.
 const refresh = (id: string) => { revalidatePath(`/enquiries/${id}`); revalidatePath('/[locale]/enquiries/quotation/[quotationId]', 'page'); };
 
@@ -22,7 +22,7 @@ export async function messageAction(_prev: FormState, f: FormData): Promise<Form
   const { supabase, user } = await actionUser(); if (!user) return failure('unauthenticated');
   const r = await postMessage(supabase, p.data.enquiryId, p.data.body, p.data.key);
   if (r.ok) refresh(p.data.enquiryId);
-  return failResult(r);
+  return failResult(r, 'p4.messageSent');
 }
 
 export async function saveQuoteAction(_prev: FormState, f: FormData): Promise<FormState> {

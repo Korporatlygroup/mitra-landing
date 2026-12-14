@@ -1,10 +1,14 @@
 'use client';
 
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import Icon from './Icon';
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+const noSubscription = () => () => {};
+/** False on the server and during hydration, so a dialog that starts open (?ask=1, ?new=1) appears after it, without a mismatch. */
+const useMounted = () => useSyncExternalStore(noSubscription, () => true, () => false);
 
 /** Shared behaviour of drawers and dialogs: move focus in, trap Tab, close on Esc, give focus back to the trigger. */
 function useOverlay(open: boolean, onClose: () => void) {
@@ -51,9 +55,10 @@ function useOverlay(open: boolean, onClose: () => void) {
 }
 
 export function Drawer({ open, onClose, title, closeLabel, children, wide }: { open: boolean; onClose: () => void; title: string; closeLabel: string; children: ReactNode; wide?: boolean }) {
-  const ref = useOverlay(open, onClose);
+  const mounted = useMounted();
+  const ref = useOverlay(open && mounted, onClose);
   const id = useId();
-  if (!open || typeof document === 'undefined') return null;
+  if (!open || !mounted) return null;
   return createPortal(
     <>
       <button type="button" className="scrim" aria-label={closeLabel} tabIndex={-1} onClick={onClose} />
@@ -72,9 +77,10 @@ export function Drawer({ open, onClose, title, closeLabel, children, wide }: { o
 }
 
 export function Dialog({ open, onClose, title, closeLabel, children }: { open: boolean; onClose: () => void; title: string; closeLabel: string; children: ReactNode }) {
-  const ref = useOverlay(open, onClose);
+  const mounted = useMounted();
+  const ref = useOverlay(open && mounted, onClose);
   const id = useId();
-  if (!open || typeof document === 'undefined') return null;
+  if (!open || !mounted) return null;
   return createPortal(
     <div className="modal">
       <button type="button" className="modal-scrim" aria-label={closeLabel} tabIndex={-1} onClick={onClose} />

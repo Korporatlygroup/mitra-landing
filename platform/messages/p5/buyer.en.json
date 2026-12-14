@@ -174,7 +174,7 @@
       "intro": "Price requests you sent for products from India. They stay here every time you sign in.",
       "error": "We could not load your requests. Please try again.",
       "emptyTitle": "You have not sent any product requests",
-      "emptyBody": "Find a product and choose Request Price. Your requests will appear here.",
+      "emptyBody": "Find a product and choose Ask for a quote. Your requests will appear here.",
       "andMore": "and {n} more",
       "sentOn": "Sent {date}",
       "page": "Page {page}",

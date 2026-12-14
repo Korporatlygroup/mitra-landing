@@ -87,7 +87,7 @@ export default async function AdminPartnersPage({
         <ul className="card-list" data-testid="partner-list">
           {page.items.map((p) => (
             <li key={p.org_id} className="card" data-testid="partner-card" data-org={p.org_id}>
-              <h3>{p.display_name ?? p.name}</h3>
+              <h2>{p.display_name ?? p.name}</h2>
               <p style={{ margin: '0 0 6px' }}>
                 <StatusChip status={p.status} label={all(`p5common.status.partner.${p.status}`)} />
               </p>

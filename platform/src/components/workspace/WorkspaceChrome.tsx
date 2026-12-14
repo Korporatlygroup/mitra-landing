@@ -39,6 +39,9 @@ export interface ChromeLabels {
 }
 export interface ChromeProps {
   locale: string;
+  /** Where the logo goes: the person's app home, or the console for staff. */
+  homeHref: string;
+  mainSiteUrl: string;
   initials: string;
   userName: string;
   userEmail: string;
@@ -252,7 +255,7 @@ export default function WorkspaceChrome(p: ChromeProps) {
           <button type="button" className="ib collapse-btn" aria-label={t('ws.collapse')} aria-pressed={collapsed} aria-controls="ws-side" onClick={toggle}>
             <Icon name="panel" size={22} />
           </button>
-          <Logo locale={p.locale} small label={t('ws.homeLabel')} />
+          <Logo locale={p.locale} small href={p.homeHref} />
           <form role="search" className="ws-search" action={`/${p.locale}/search`} method="get">
             <Icon name="search" size={18} />
             <label className="sr" htmlFor="ws-q">
@@ -353,7 +356,7 @@ export default function WorkspaceChrome(p: ChromeProps) {
                 </>
               )}
             </Disclosure>
-            <AccountMenu initials={p.initials} name={p.userName} email={p.userEmail} variant="workspace" language={<Suspense fallback={null}><LocaleSwitcher /></Suspense>} />
+            <AccountMenu initials={p.initials} name={p.userName} email={p.userEmail} variant="workspace" mainSiteUrl={p.mainSiteUrl} language={<Suspense fallback={null}><LocaleSwitcher /></Suspense>} />
           </div>
         </div>
       </header>
@@ -369,7 +372,7 @@ export default function WorkspaceChrome(p: ChromeProps) {
           aria-label={mobileOpen ? t('ws.workspace') : undefined}
         >
           <div className="ws-drawer-head">
-            <Logo locale={p.locale} small label={t('ws.homeLabel')} />
+            <Logo locale={p.locale} small href={p.homeHref} />
             <button type="button" className="ib" aria-label={L.closeMenu} data-autofocus onClick={() => setMobileOpen(false)}>
               <Icon name="x" size={22} />
             </button>

@@ -9,6 +9,8 @@ import { freshContext, loginUi } from './support/ui';
 // E100 Deals: conversation workspace, quotation cards inside the chat, order (agreement) created from the accepted version,
 // order actions, notifications, privacy, long histories, Malay and Tamil. No payment exists: nothing is ever marked paid or secured.
 const t = (key: string) => msg('en', key);
+// UI-002: a long item name must wrap on the quotation and the agreement, not widen the page.
+const ITEM = 'Full-day wedding photography, two photographers, 30 x 20 cm album, one-colour logo box';
 const inDays = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 
 test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and confirmation; others see nothing', async ({ page, browser }, info) => {
@@ -44,7 +46,7 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
 
   const fillQuote = async (scope: string, price: string, qty: string) => {
     await page.locator('#scope').fill(scope);
-    await page.locator('#description1').fill('Full-day wedding photography');
+    await page.locator('#description1').fill(ITEM);
     await page.locator('#quantity1').fill(qty);
     await page.locator('#unit1').fill('day');
     await page.locator('#unitPrice1').fill(price);
@@ -91,6 +93,14 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   await expect(bp.getByRole('button', { name: dl('accept') })).toHaveCount(0);
   await backToConversation(bp);
 
+  // FUN-003: the first click only asks; going back leaves no agreement
+  await openQuotation(bp);
+  await bp.getByRole('button', { name: dl('accept') }).click();
+  await bp.getByRole('dialog').getByText(dl('goBack'), { exact: true }).click();
+  await expect(bp.getByRole('dialog')).toHaveCount(0);
+  expect(Number((await sql<{ n: string }>('select count(*) n from public.orders where enquiry_id=$1', [enquiryId]))[0]!.n)).toBe(0);
+  await backToConversation(bp);
+
   // buyer accepts: the agreement (order) is created from exactly that version
   await acceptQuotation(bp);
   await expect(bp.locator('main')).toContainText(dl('ev_order_created'));
@@ -99,7 +109,7 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   expect(order.total).toBe('3100.00');
   expect(order.status).toBe('agreed');
   expect(order.reference).toMatch(/^INOK-\d{4}-[A-F0-9]{6}$/);
-  expect(order.items[0]!.description).toBe('Full-day wedding photography');
+  expect(order.items[0]!.description).toBe(ITEM);
   const accepted = (await sql<{ accepted_version_id: string }>('select accepted_version_id from public.quotations where enquiry_id=$1', [enquiryId]))[0]!;
   expect(order.quote_version_id).toBe(accepted.accepted_version_id);
   expect(Number((await sql<{ n: string }>(`select count(*) n from public.orders`))[0]!.n)).toBeGreaterThanOrEqual(1);
@@ -167,6 +177,8 @@ test('E100 enquiry to quotation, revision, acceptance, agreement, delivery and c
   await expect(bp.locator('main')).toContainText(dl('tabOrders'));
 
   // Malay and Tamil: translated labels, no sideways scroll
+  await bp.goto(`/en/orders/${order.id}`);
+  expect(await bp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   for (const L of ['ms', 'ta'] as const) {
     for (const path of [`/${L}/enquiries/${enquiryId}`, `/${L}/orders/${order.id}`]) {
       await bp.goto(path);

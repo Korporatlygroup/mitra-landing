@@ -21,7 +21,7 @@ export default function NewRequestForm({
   const update = (index: number, field: keyof Line, value: string) => setLines((prev) =>
     prev.map((line, n) => n === index ? { ...line, [field]: value } : line));
   return (
-    <ActionForm action={createSourcingAction} submitLabel={t('send')}>
+    <ActionForm action={createSourcingAction} submitLabel={t('send')} keepFields>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="key" value={key} />
       <input type="hidden" name="items" value={JSON.stringify(lines.map((line) => ({

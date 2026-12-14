@@ -133,3 +133,13 @@ export async function freshContext(browser: Browser, like: Page): Promise<Browse
   const mobile = (like.viewportSize()?.width ?? 1280) < 500;
   return browser.newContext({ baseURL: BASE_URL, viewport: like.viewportSize() ?? undefined, isMobile: mobile, hasTouch: mobile });
 }
+
+/** Opens /en/admin as a signed-in staff account, enrolling its authenticator on the first visit. */
+export async function openAdminWithMfa(page: Page): Promise<void> {
+  await page.goto('/en/admin');
+  if (/\/mfa\/enrol/.test(page.url())) {
+    const secret = await startEnrolAndReadSecret(page);
+    await submitCode(page, freshCode(secret));
+    await expect(page).toHaveURL(`${BASE_URL}/en/admin`);
+  }
+}

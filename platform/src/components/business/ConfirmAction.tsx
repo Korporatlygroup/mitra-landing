@@ -15,12 +15,14 @@ interface Props {
   confirmLabel: string;
   cancelLabel: string;
   danger?: boolean;
+  /** Classes of the opening button, when the default small button is too quiet. */
+  buttonClass?: string;
   /** Hidden fields for the server action. */
   children: ReactNode;
 }
 
 /** A button that asks before it acts. The server action and the database still check every permission. */
-export default function ConfirmAction({ action, label, title, text, confirmLabel, cancelLabel, danger = true, children }: Props) {
+export default function ConfirmAction({ action, label, title, text, confirmLabel, cancelLabel, danger = true, buttonClass, children }: Props) {
   const [open, setOpen] = useState(false);
   const [state, formAction, pending] = useActionState(async (prev: FormState, fd: FormData) => {
     const result = await action(prev, fd);
@@ -29,7 +31,7 @@ export default function ConfirmAction({ action, label, title, text, confirmLabel
   }, idle);
   return (
     <>
-      <button type="button" className={`btn btn-sm ${danger ? 'btn-danger' : 'btn-secondary'}`} onClick={() => setOpen(true)}>
+      <button type="button" className={buttonClass ?? `btn btn-sm ${danger ? 'btn-danger' : 'btn-secondary'}`} onClick={() => setOpen(true)}>
         {label}
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title={title} closeLabel={cancelLabel}>

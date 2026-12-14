@@ -37,6 +37,7 @@ export async function createSourcingAction(_prev: FormState, form: FormData): Pr
   try { items = JSON.parse(parsed.data.items); } catch { return error('invalid_input'); }
   const checked = z.array(item).min(1).max(20).safeParse(items);
   const partners = z.array(id).min(1).max(5).safeParse(form.getAll('partner').map(String));
+  if (!form.has('partner')) return error('partner_required');
   if (!checked.success || !partners.success || new Set(partners.data).size !== partners.data.length) return error('invalid_input');
   const client = await db();
   if (!client) return error('unauthenticated');

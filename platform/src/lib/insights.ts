@@ -1,3 +1,4 @@
+import { todayMy } from './dates';
 import type { NewsCategory, NewsItem, NewsTag } from '@/server/services/news';
 import { assess, type ConditionSet } from './conditions';
 import type { AssistanceProfile } from './gov-matching';
@@ -189,7 +190,7 @@ export function isGeneral(a: Pick<NewsItem, 'sectors' | 'states'> & { markets?: 
 }
 
 /** Today in Malaysia, as YYYY-MM-DD. */
-export const todayMy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }).format(new Date());
+export { todayMy };
 
 /** The reader's own "useful / not relevant" answers. They only order or hide what that reader sees. */
 export interface Feedback {

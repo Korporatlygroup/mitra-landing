@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import ActionForm from '@/components/ActionForm';
+import ConfirmAction from '@/components/business/ConfirmAction';
 import BookingTerms from '@/components/deals/BookingTerms';
 import { KeyValues, LineItemsTable, MoneySummary } from '@/components/deals/DealParts';
 import { versionLabel, versionTone } from '@/components/deals/QuotePreviewCard';
@@ -126,7 +127,7 @@ export default async function QuotationPage({ params, searchParams }: { params: 
             {actions.length === 0 && !(state.accepted && order) ? <p className="mut">{u('noActions')}</p> : null}
             <div className="qcard-actions">
               {actions.includes('accept') ? (
-                <ActionForm action={respondQuoteAction} submitLabel={d('accept')}>{hidden}<input type="hidden" name="decision" value="accept" /></ActionForm>
+                <ConfirmAction action={respondQuoteAction} label={d('accept')} title={d('acceptTitle')} text={d('acceptText')} confirmLabel={d('acceptYes')} cancelLabel={d('goBack')} danger={false} buttonClass="btn btn-primary">{hidden}<input type="hidden" name="decision" value="accept" /></ConfirmAction>
               ) : null}
               {actions.includes('request_revision') ? (
                 <details>
@@ -139,7 +140,7 @@ export default async function QuotationPage({ params, searchParams }: { params: 
                 </details>
               ) : null}
               {actions.includes('decline') ? (
-                <ActionForm action={respondQuoteAction} submitLabel={d('decline')} variant="secondary">{hidden}<input type="hidden" name="decision" value="decline" /></ActionForm>
+                <ConfirmAction action={respondQuoteAction} label={d('decline')} title={d('declineTitle')} text={d('declineText')} confirmLabel={d('declineYes')} cancelLabel={d('goBack')} buttonClass="btn btn-secondary">{hidden}<input type="hidden" name="decision" value="decline" /></ConfirmAction>
               ) : null}
               {actions.includes('withdraw') ? (
                 <ActionForm action={withdrawQuoteAction} submitLabel={d('withdraw')} variant="secondary">

@@ -1,5 +1,5 @@
 import type { CategoryRow, GroupRow } from '@/lib/category-ui';
-import { failFrom, ok, type Db, type Result } from './result';
+import { failFrom, must, ok, type Db, type Result } from './result';
 
 /** Services for Phase 3: directory listings, customer requests, matching, invitations, reports. Each call is one RPC. */
 
@@ -487,22 +487,21 @@ export async function listListingQueue(db: Db, filter: 'pending' | 'live' | 'sus
     );
   if (filter === 'pending') q = q.eq('review_status', 'pending_review').order('submitted_at', { ascending: true });
   else q = q.eq('live_status', filter === 'live' ? 'published' : 'suspended').order('updated_at', { ascending: false });
-  const { data } = await q.limit(100);
-  return (data ?? []) as OwnerListing[];
+  return (must(await q.limit(100)) ?? []) as OwnerListing[];
 }
 
 export async function listOpenReports(db: Db): Promise<ReportRow[]> {
-  const { data } = await db
+  const res = await db
     .from('content_reports')
     .select('id, target_type, listing_org_id, request_id, reason, note, status, created_at')
     .eq('status', 'open')
     .order('created_at', { ascending: true })
     .limit(100);
-  return (data ?? []) as ReportRow[];
+  return (must(res) ?? []) as ReportRow[];
 }
 
 export async function getRequestForModeration(db: Db, id: string): Promise<Pick<BuyerRequestRow, 'id' | 'title' | 'description' | 'target_state' | 'status' | 'custom_category' | 'sourcing_requirements'> | null> {
-  const { data } = await db.from('buyer_requests').select('id, title, description, target_state, status, custom_category, sourcing_requirements').eq('id', id).maybeSingle();
+  const data = must(await db.from('buyer_requests').select('id, title, description, target_state, status, custom_category, sourcing_requirements').eq('id', id).maybeSingle());
   return (data as Pick<BuyerRequestRow, 'id' | 'title' | 'description' | 'target_state' | 'status' | 'custom_category' | 'sourcing_requirements'> | null) ?? null;
 }
 

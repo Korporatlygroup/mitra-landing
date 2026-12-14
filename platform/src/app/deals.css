@@ -143,7 +143,7 @@
 .litems { width: 100%; border-collapse: collapse; font-size: 0.9375rem; margin: 4px 0 8px; }
 .litems th, .litems td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .litems thead th { font-size: 0.8125rem; color: var(--muted); font-weight: 600; border-bottom-color: var(--line-strong); }
-.litems tbody th { font-weight: 500; font-size: inherit; color: var(--ink); text-transform: none; letter-spacing: normal; background: none; overflow-wrap: anywhere; }
+.litems tbody th { font-weight: 500; font-size: inherit; color: var(--ink); text-transform: none; letter-spacing: normal; background: none; white-space: normal; overflow-wrap: anywhere; }
 .litems tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
 .litems .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .litems-wrap { container-type: inline-size; }

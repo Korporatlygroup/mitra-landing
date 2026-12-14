@@ -8,7 +8,7 @@ export default function EmptyState({ icon, title, text, action }: { icon: IconNa
       <span className="empty-x-ico" aria-hidden="true">
         <Icon name={icon} size={22} />
       </span>
-      <h3>{title}</h3>
+      <h2>{title}</h2>
       <p>{text}</p>
       {action ? (
         <Link href={action.href} className="btn btn-secondary btn-sm">

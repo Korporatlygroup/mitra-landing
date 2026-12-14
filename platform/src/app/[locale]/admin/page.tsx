@@ -4,6 +4,7 @@ import { pageTitle } from '@/lib/metadata';
 import { adminListProducts } from '@/server/services/biz-products';
 import { listListingQueue } from '@/server/services/directory';
 import { adminListNews } from '@/server/services/news';
+import { must, type Result } from '@/server/services/result';
 import { queueCounts } from '@/server/services/verification';
 import { requireSession } from '@/server/session';
 import { notFound } from 'next/navigation';
@@ -19,20 +20,28 @@ export default async function AdminHomePage({ params }: { params: Promise<{ loca
   if (!s.memberships.some((m) => m.org.type === 'mitra')) notFound();
   const t = await getTranslations({ locale });
   const [verif, listings, products, news, proposals, switches] = await Promise.all([
-    queueCounts(s.supabase).catch(() => ({}) as Record<string, number>),
-    listListingQueue(s.supabase, 'pending').catch(() => []),
+    queueCounts(s.supabase),
+    listListingQueue(s.supabase, 'pending'),
     adminListProducts(s.supabase, 'in_review'),
     adminListNews(s.supabase),
     s.supabase.from('gov_change_proposals').select('id', { count: 'exact', head: true }).in('status', ['pending', 'needs_info']),
     s.supabase.from('gov_settings').select('key, enabled'),
   ]);
-  const sw = new Map((switches.data ?? []).map((r: { key: string; enabled: boolean }) => [r.key, r.enabled]));
+  // A failed read is an error, never "0 waiting". A role without the permission sees a dash for that queue.
+  const count = <T,>(r: Result<T[]>, n: (rows: T[]) => number) => {
+    if (r.ok) return n(r.data);
+    // These RPCs answer "not_found" to a role without the permission.
+    if (r.errorKey === 'not_found' || r.errorKey === 'forbidden') return '—';
+    throw new Error(`admin queue read failed: ${r.errorKey}`);
+  };
+  must(proposals);
+  const sw = new Map((must(switches) ?? []).map((r: { key: string; enabled: boolean }) => [r.key, r.enabled]));
   const tiles = [
     { href: '/admin/verification', label: t('adm2.tileVerification'), n: (verif.submitted ?? 0) + (verif.in_review ?? 0) },
     { href: '/admin/listings', label: t('adm2.tileListings'), n: listings.length },
-    { href: '/admin/products', label: t('adm2.tileProducts'), n: products.ok ? products.data.length : 0 },
+    { href: '/admin/products', label: t('adm2.tileProducts'), n: count(products, (rows) => rows.length) },
     { href: '/admin/business-help', label: t('adm2.tileProposals'), n: proposals.count ?? 0 },
-    { href: '/admin/news', label: t('adm2.tileNews'), n: news.ok ? news.data.filter((p) => p.status === 'draft').length : 0 },
+    { href: '/admin/news', label: t('adm2.tileNews'), n: count(news, (rows) => rows.filter((p) => p.status === 'draft').length) },
   ];
   return (
     <>
