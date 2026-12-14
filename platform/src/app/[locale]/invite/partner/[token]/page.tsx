@@ -32,7 +32,7 @@ export default async function PartnerInvitePage({ params }: { params: Promise<{ 
           <Link href={`/login?next=${next}`} locale={locale} className="btn btn-primary">
             {t('invite.signIn')}
           </Link>
-          <Link href="/signup" locale={locale} className="btn btn-secondary">
+          <Link href={`/signup?next=${next}`} locale={locale} className="btn btn-secondary">
             {t('invite.signUp')}
           </Link>
         </p>

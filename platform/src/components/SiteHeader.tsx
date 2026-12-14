@@ -1,19 +1,24 @@
 import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { Link } from '@/i18n/navigation';
+import { getMainSiteUrl } from '@/lib/env';
 import AccountMenu from './AccountMenu';
 import LocaleSwitcher from './LocaleSwitcher';
 import PublicNav from './PublicNav';
 import Logo from './ui/Logo';
 import { initialsOf } from './ui/Tag';
 
-/** Public top bar: logo, four nav pills, language switch, then Sign in / List your business, or My business and the account menu. */
+/**
+ * Public top bar: logo, four nav pills, language switch, then Sign in / List your business, or My business and the account menu.
+ * The logo takes a visitor to the public website (inok.my, English only); a member to their app home; staff to the console.
+ */
 export default async function SiteHeader({ locale, user }: { locale: string; user: { name: string; home: string } | null }) {
   const t = await getTranslations({ locale });
+  const mainSite = getMainSiteUrl();
   return (
     <header className="pub-top">
       <div className="pub-wrap">
-        <Logo locale={locale} label={t('ws.homeLabel')} />
+        <Logo locale={locale} href={user ? (user.home === '/admin' ? '/admin' : '/') : mainSite} label={`INOK: ${t('common.mainSite')}`} />
         <PublicNav />
         <div className="pub-actions">
           <Suspense fallback={null}>
@@ -24,7 +29,7 @@ export default async function SiteHeader({ locale, user }: { locale: string; use
               <Link href={user.home} className="btn btn-dark btn-sm">
                 {t('ws.myBusiness')}
               </Link>
-              <AccountMenu initials={initialsOf(user.name)} name={user.name} />
+              <AccountMenu initials={initialsOf(user.name)} name={user.name} mainSiteUrl={mainSite} />
             </>
           ) : (
             <>

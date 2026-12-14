@@ -1,6 +1,7 @@
 {
   "_meta": "Bahasa Melayu (ms) ialah draf mesin dan perlu disemak oleh penutur fasih sebelum dilancarkan kepada orang ramai.",
   "common": {
+    "mainSite": "Laman web utama (inok.my)",
     "appName": "INOK",
     "skipToContent": "Langkau ke kandungan utama",
     "errorTitle": "Halaman ini tidak dapat dipaparkan",

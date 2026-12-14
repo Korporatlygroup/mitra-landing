@@ -11,6 +11,8 @@ export interface AdminItem {
   match: string[];
   exact?: boolean;
   count?: number;
+  /** A full URL outside the app (the public website). */
+  external?: boolean;
 }
 export interface AdminGroup {
   key: string;
@@ -27,13 +29,20 @@ export default function AdminNav({ groups, label }: { groups: AdminGroup[]; labe
       {groups.map((g) => (
         <div key={g.key} style={{ display: 'contents' }}>
           {g.label ? <p className="ag">{g.label}</p> : null}
-          {g.items.map((i) => (
-            <Link key={i.key} href={i.href} className="al" aria-current={on(i) ? 'page' : undefined}>
-              <Icon name={i.icon} size={20} />
-              <span>{i.label}</span>
-              {i.count ? <span className="ad-cnt">{i.count}</span> : null}
-            </Link>
-          ))}
+          {g.items.map((i) =>
+            i.external ? (
+              <a key={i.key} href={i.href} className="al">
+                <Icon name={i.icon} size={20} />
+                <span>{i.label}</span>
+              </a>
+            ) : (
+              <Link key={i.key} href={i.href} className="al" aria-current={on(i) ? 'page' : undefined}>
+                <Icon name={i.icon} size={20} />
+                <span>{i.label}</span>
+                {i.count ? <span className="ad-cnt">{i.count}</span> : null}
+              </Link>
+            ),
+          )}
         </div>
       ))}
     </nav>
