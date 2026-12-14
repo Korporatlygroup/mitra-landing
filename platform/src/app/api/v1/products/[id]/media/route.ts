@@ -6,7 +6,7 @@ import { uuidSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import * as priv from '@/server/privileged';
-import { scanBytes } from '@/server/scanner';
+import { scanBytes, scannerConfigured } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import { ingestProductImage } from '@/server/services/p5-files';
@@ -25,6 +25,7 @@ export const maxDuration = 60;
 export async function POST(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
     if (!isSameOriginRequest(request.headers, request.url)) return jsonFail('forbidden');
+    if (!scannerConfigured()) return jsonFail('scanner_unavailable', 503);
     const { id: productId } = await context.params;
     if (!uuidSchema.safeParse(productId).success) return jsonFail('not_found');
 

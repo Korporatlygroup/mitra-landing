@@ -107,6 +107,9 @@ export function createLimiter(max: number) {
 export const MAX_CONCURRENT_SCANS = 4;
 const limit = createLimiter(MAX_CONCURRENT_SCANS);
 
+/** Without a scanner host every upload would stay quarantined for ever, so uploads are switched off until one is configured. */
+export const scannerConfigured = () => Boolean(process.env.CLAMD_HOST);
+
 /** Scanner configured from CLAMD_HOST / CLAMD_PORT. CLAMD_HOST unset means `unavailable` (fail closed to quarantine). */
 export const scanBytes: Scanner = (bytes) =>
   limit(() =>
