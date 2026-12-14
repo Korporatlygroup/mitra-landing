@@ -90,7 +90,7 @@ test.describe('One shell, a real Home, and the details gate', () => {
     await confirmEmailUi(page, u.email);
     for (const path of ['/en/requests/new', '/en/enquiries', '/en/sourcing/new', '/en/requests']) {
       await page.goto(path);
-      await expect(page, path).toHaveURL(/\/en\/orgs\?required=1$/);
+      await expect(page, path).toHaveURL(/\/en\/orgs\?required=1&next=/);
       await expect(page.getByText(t('orgs.requiredNote'))).toBeVisible();
     }
     for (const path of ['/en/directory', '/en/news', '/en/business-help']) {

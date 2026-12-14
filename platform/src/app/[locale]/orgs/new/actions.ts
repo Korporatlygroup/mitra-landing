@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { failure, type FormState } from '@/lib/form-state';
 import { nonSecretValues, parseForm } from '@/lib/form';
 import { createOrgSchema, localeSchema } from '@/lib/schemas';
+import { safeRedirectPath } from '@/lib/safe-redirect';
 import { createClient } from '@/lib/supabase/server';
 import { createOrg } from '@/server/services/orgs';
 
@@ -13,6 +14,8 @@ const schema = createOrgSchema.extend({ locale: localeSchema });
 export async function createOrgAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const parsed = parseForm(schema, formData);
   if (!parsed.ok) return failure(parsed.errorKey, parsed.values);
+  // Where the person was going when they were asked for details (same-origin paths only).
+  const next = safeRedirectPath(String(formData.get('next') ?? ''), '');
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return failure('unauthenticated');
@@ -22,10 +25,10 @@ export async function createOrgAction(_prev: FormState, formData: FormData): Pro
     // Missing consent: send the user to accept it, then bring them back here.
     if (r.errorKey === 'consent_required') {
       const l = parsed.data.locale;
-      redirect(`/${l}/account?next=${encodeURIComponent(`/${l}/orgs/new`)}`);
+      redirect(`/${l}/account?next=${encodeURIComponent(`/${l}/orgs/new${next ? `?next=${encodeURIComponent(next)}` : ''}`)}`);
     }
     return failure(r.errorKey, nonSecretValues(parsed.raw));
   }
   if (!z.uuid().safeParse(r.data).success) return failure('internal');
-  redirect(`/${parsed.data.locale}/orgs/${r.data}/members`);
+  redirect(next || `/${parsed.data.locale}/orgs/${r.data}/members`);
 }

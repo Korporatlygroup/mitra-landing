@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { initialsOf, paletteFor } from '@/components/ui/Tag';
 import WorkspaceShell from '@/components/workspace/WorkspaceShell';
 import { Link } from '@/i18n/navigation';
+import { safeRedirectPath } from '@/lib/safe-redirect';
 import { requireSession } from '@/server/session';
 import { pageTitle } from '@/lib/metadata';
 import PageHeader from '@/components/shared/PageHeader';
@@ -12,7 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function OrgsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale } = await params;
-  const required = (await searchParams).required === '1';
+  const sp = await searchParams;
+  const required = sp.required === '1';
+  // The page that asked for details: kept on the way to the form, which returns there.
+  const next = safeRedirectPath(typeof sp.next === 'string' ? sp.next : null, '');
+  const keep = next ? `next=${encodeURIComponent(next)}` : '';
   const s = await requireSession({ locale, path: '/orgs', requireMfaIfNeeded: false });
   const t = await getTranslations({ locale });
 
@@ -20,7 +25,7 @@ export default async function OrgsPage({ params, searchParams }: { params: Promi
     <WorkspaceShell locale={locale}>
       <div className="page-head">
         <PageHeader title={t('orgs.title')} />
-        <Link href="/orgs/new" className="btn btn-primary">
+        <Link href={keep ? `/orgs/new?${keep}` : '/orgs/new'} className="btn btn-primary">
           {t('orgs.create')}
         </Link>
       </div>
@@ -38,7 +43,7 @@ export default async function OrgsPage({ params, searchParams }: { params: Promi
             {(['buy', 'sell', 'both'] as const).map((p) => (
               <li key={p} className="card">
                 <h3 style={{ marginTop: 0 }}>
-                  <Link href={`/orgs/new?purpose=${p}`} locale={locale}>
+                  <Link href={`/orgs/new?purpose=${p}${keep ? `&${keep}` : ''}`} locale={locale}>
                     {t(`orgs.purpose${p === 'buy' ? 'Buy' : p === 'sell' ? 'Sell' : 'Both'}`)}
                   </Link>
                 </h3>

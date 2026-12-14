@@ -40,6 +40,7 @@ export const localePath = (locale: string, path: string) => `/${locale}${path ==
 /**
  * The one gate every protected page uses.
  *  - not signed in            -> /login?next=<this page>
+ *  - no organisation yet      -> /orgs?required=1&next=<this page>   (only with requireOrg)
  *  - MFA required, no factor  -> /mfa/enrol?next=<this page>
  *  - MFA required, aal1       -> /mfa/verify?next=<this page>
  * `path` is the locale-less path of the calling page (used for the `next` parameter).
@@ -49,7 +50,7 @@ export async function requireSession(opts: {
   locale: Locale | string;
   path: string;
   requireMfaIfNeeded?: boolean;
-  /** Action pages (requests, enquiries, sourcing...): a person with no organisation yet is sent to fill in their details first. */
+  /** Action pages (requests, enquiries, sourcing...): a person with no organisation yet is sent to fill in their details first, then back here. */
   requireOrg?: boolean;
 }): Promise<AppSession> {
   const { locale, path, requireMfaIfNeeded = true, requireOrg = false } = opts;
@@ -58,7 +59,7 @@ export async function requireSession(opts: {
   if (error || !user) redirect(`${localePath(locale, '/login')}?next=${next}`);
 
   const [profile, memberships, adminMfa] = await Promise.all([profileOnce(supabase, user.id), membershipsOnce(supabase, user.id), adminMfaRequired(supabase)]);
-  if (requireOrg && memberships.length === 0) redirect(`${localePath(locale, '/orgs')}?required=1`);
+  if (requireOrg && memberships.length === 0) redirect(`${localePath(locale, '/orgs')}?required=1&next=${next}`);
   const needsMfa = memberships.some((m) => requiresMfa(m.role, m.org.type, adminMfa));
 
   const mfa = await getMfaStatus(supabase);

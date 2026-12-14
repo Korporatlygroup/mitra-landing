@@ -25,6 +25,7 @@ export default async function SignUpPage({ params, searchParams }: { params: Pro
     <>
       <h1>{t('title')}</h1>
       {/^\/(en|ms|ta)\/(directory|catalogue)\//.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyContact')}</p> : null}
+      {/^\/(en|ms|ta)\/requests\/new(\?|$)/.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyRequest')}</p> : null}
       <ActionForm action={signUpAction} submitLabel={t('submit')}>
         {intent ? <input type="hidden" name="intent" value={intent} /> : null}
         {next ? <input type="hidden" name="next" value={next} /> : null}

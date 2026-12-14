@@ -83,16 +83,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 {t('home2.search')}
               </button>
             </form>
-            <div className="fchip-row">
-              <span className="mut" style={{ fontSize: '0.875rem', fontWeight: 600, marginRight: 4 }}>
-                {t('home2.tryLabel')}
-              </span>
-              {(['try1', 'try2', 'try3'] as const).map((k) => (
-                <Link key={k} className="fchip" href={`/directory?q=${encodeURIComponent(t(`home2.${k}`))}`}>
-                  {t(`home2.${k}`)}
-                </Link>
-              ))}
-            </div>
           </div>
 
           <div className="hero-art" aria-hidden="true">

@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
 import { Field } from '@/components/Field';
 import WorkspaceShell from '@/components/workspace/WorkspaceShell';
+import { safeRedirectPath } from '@/lib/safe-redirect';
 import { requireSession } from '@/server/session';
 import { createOrgAction } from './actions';
 import { pageTitle } from '@/lib/metadata';
@@ -15,16 +16,20 @@ export default async function NewOrgPage({ params, searchParams }: { params: Pro
   const sp = await searchParams;
   // The purpose only preselects an option. buy -> individual buyer; sell and both -> a business (which can both buy and sell).
   const purpose = sp.purpose === 'buy' || sp.purpose === 'sell' || sp.purpose === 'both' ? sp.purpose : null;
-  const defaultType = purpose === 'buy' ? 'buyer' : 'business';
+  const next = safeRedirectPath(typeof sp.next === 'string' ? sp.next : null, '');
+  // Someone sent here to finish another task does not need a business of their own.
+  const defaultType = purpose === 'buy' || (!purpose && next) ? 'buyer' : 'business';
   await requireSession({ locale, path: '/orgs/new', requireMfaIfNeeded: false });
   const t = await getTranslations({ locale, namespace: 'orgs' });
 
   return (
     <WorkspaceShell locale={locale}>
       <h1>{t('newTitle')}</h1>
+      {next ? <p className="banner">{t('requiredNote')}</p> : null}
       {purpose === 'both' ? <p className="hint">{t('purposeNote')}</p> : null}
       <ActionForm action={createOrgAction} submitLabel={t('submit')}>
         <input type="hidden" name="locale" value={locale} />
+        {next ? <input type="hidden" name="next" value={next} /> : null}
         <fieldset>
           <legend>{t('typeLabel')}</legend>
           <div className="radio">
