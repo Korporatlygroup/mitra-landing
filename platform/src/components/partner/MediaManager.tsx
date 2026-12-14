@@ -13,7 +13,7 @@ const MAX_BYTES = 5 * 1024 * 1024;
  * Product pictures: upload with a preview of what is stored, a short description (alt text) for each, remove. A picture is only shown to
  * buyers after it passed the file check AND the product was approved with it; until then the partner sees it here and nowhere else.
  */
-export default function MediaManager({ orgId, productId, media, canEdit }: { orgId: string; productId: string; media: MyProductMedia[]; canEdit: boolean }) {
+export default function MediaManager({ orgId, productId, media, canEdit, uploadsOn }: { uploadsOn: boolean; orgId: string; productId: string; media: MyProductMedia[]; canEdit: boolean }) {
   const t = useTranslations('p5partner.media');
   const tc = useTranslations('p5common');
   const locale = useLocale();
@@ -65,7 +65,12 @@ export default function MediaManager({ orgId, productId, media, canEdit }: { org
           </li>
         ))}
       </ul>
-      {canEdit ? (
+      {canEdit && !uploadsOn ? (
+        <p className="message" role="note">
+          {tc('uploadsOff')}
+        </p>
+      ) : null}
+      {canEdit && uploadsOn ? (
         <FileUploader
           endpoint={`/api/v1/products/${productId}/media`}
           accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"

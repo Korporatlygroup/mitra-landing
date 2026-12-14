@@ -1115,6 +1115,7 @@
     "other": "Other document"
   },
   "documents": {
+    "unavailable": "Document and photo uploads are not available yet. INOK is setting up the virus check that every file must pass. You do not need to upload anything to have your business listed.",
     "received": "Document received and scanned.",
     "pendingScan": "Received, waiting for security scan.",
     "scanClean": "Scanned, safe to use",

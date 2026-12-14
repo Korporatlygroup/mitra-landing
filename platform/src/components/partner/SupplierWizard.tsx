@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { scannerConfigured } from '@/server/scanner';
 import {
   saveSupplierStep1Action,
   saveSupplierStep2Action,
@@ -105,7 +106,7 @@ export default async function SupplierWizard({ locale, orgId, detail, step }: { 
         </PartnerForm>
         <h3 id="evidence">{t('s3.docsTitle')}</h3>
         <p>{t('s3.docsIntro')}</p>
-        {sid && detail ? <SupplierDocuments orgId={orgId} supplierId={sid} docs={detail.documents} canEdit={!underReview || approved} locale={locale} /> : null}
+        {sid && detail ? <SupplierDocuments uploadsOn={scannerConfigured()} orgId={orgId} supplierId={sid} docs={detail.documents} canEdit={!underReview || approved} locale={locale} /> : null}
       </>
     );
   } else {
