@@ -1,6 +1,7 @@
 {
   "_meta": "Tamil (ta) and Bahasa Melayu (ms) text are first drafts and need native-speaker review before public launch.",
   "common": {
+    "mainSite": "Main website (inok.my)",
     "appName": "INOK",
     "skipToContent": "Skip to main content",
     "errorTitle": "This page could not be shown",

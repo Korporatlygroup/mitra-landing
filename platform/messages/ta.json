@@ -1,6 +1,7 @@
 {
   "_meta": "Tamil (ta) and Bahasa Melayu (ms) text are first drafts and need native-speaker review before public launch.",
   "common": {
+    "mainSite": "முதன்மை இணையதளம் (inok.my)",
     "appName": "INOK",
     "skipToContent": "முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்",
     "errorTitle": "இந்தப் பக்கத்தைக் காட்ட முடியவில்லை",

@@ -32,8 +32,14 @@ export async function GET(request: NextRequest) {
   const { error } = await supabase.auth.verifyOtp({ type: parsed.data.type, token_hash: parsed.data.token_hash });
   if (error) return failed();
 
-  // Recovery links always land on the reset page (the `next` parameter is ignored for them).
-  if (parsed.data.type === 'recovery') return NextResponse.redirect(new URL('/reset-password', base));
+  // Recovery links always land on the reset page (the `next` parameter is ignored for them), in the account's language: the link is
+  // often opened from a mail app with no language cookie.
+  if (parsed.data.type === 'recovery') {
+    const { data } = await supabase.auth.getUser();
+    const { data: profile } = data.user ? await supabase.from('profiles').select('language').eq('id', data.user.id).maybeSingle() : { data: null };
+    const lang = profile?.language === 'ms' || profile?.language === 'ta' || profile?.language === 'en' ? `/${profile.language}` : '';
+    return NextResponse.redirect(new URL(`${lang}/reset-password`, base));
+  }
 
   // Someone who registered to open a particular page goes back to it. The stored value is a routing hint the user can edit,
   // so it goes through the same same-origin check as `next`.
@@ -44,12 +50,13 @@ export async function GET(request: NextRequest) {
     const meta = data.user?.user_metadata as { intent?: unknown; language?: unknown; return_to?: unknown } | undefined;
     const returnTo = safeRedirectPath(typeof meta?.return_to === 'string' ? meta.return_to : null, '');
     if (returnTo) return NextResponse.redirect(new URL(returnTo, base));
+    const lang = meta?.language === 'ms' || meta?.language === 'ta' ? meta.language : 'en';
     if (data.user && meta?.intent === 'sell') {
       const { data: orgs } = await supabase.from('memberships').select('org_id, organisations!inner(type)').eq('user_id', data.user.id).eq('status', 'active');
       const hasBusiness = (orgs ?? []).some((m) => (m as unknown as { organisations: { type: string } }).organisations?.type === 'business');
-      const lang = meta.language === 'ms' || meta.language === 'ta' ? meta.language : 'en';
       if (!hasBusiness) return NextResponse.redirect(new URL(`/${lang}/orgs/new?purpose=sell`, base));
     }
+    if (data.user) return NextResponse.redirect(new URL(`/${lang}`, base));
   }
   return NextResponse.redirect(new URL(next, base));
 }

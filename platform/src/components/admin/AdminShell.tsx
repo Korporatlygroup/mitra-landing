@@ -4,6 +4,7 @@ import { signOutAction } from '@/app/[locale]/account/actions';
 import Icon from '@/components/ui/Icon';
 import Logo from '@/components/ui/Logo';
 import { Link } from '@/i18n/navigation';
+import { getMainSiteUrl } from '@/lib/env';
 import { listListingQueue } from '@/server/services/directory';
 import { adminListProducts } from '@/server/services/biz-products';
 import { listMyMemberships } from '@/server/services/orgs';
@@ -69,7 +70,8 @@ export default async function AdminShell({ locale, children }: { locale: string;
         { key: 'audit', href: '/admin/audit', label: a('audit'), icon: 'list', match: ['/admin/audit'] },
         { key: 'privacy', href: '/admin/privacy-requests', label: a('privacyRequests'), icon: 'shield', match: ['/admin/privacy-requests'] },
         { key: 'interest', href: '/admin/interest', label: a('interest'), icon: 'message', match: ['/admin/interest'] },
-        { key: 'public', href: '/', label: a('publicSite'), icon: 'globe', match: [], exact: true },
+        // "/" is the signed-in dashboard for staff, so the public site is the website itself.
+        { key: 'public', href: getMainSiteUrl(), label: a('publicSite'), icon: 'globe', match: [], external: true },
       ],
     },
   ];

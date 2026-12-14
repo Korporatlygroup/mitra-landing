@@ -16,6 +16,8 @@ export default async function SignUpPage({ params, searchParams }: { params: Pro
   const intent = sp.intent === 'sell' ? 'sell' : '';
   // The page the visitor was trying to open, to come back to after confirming their email.
   const next = safeRedirectPath(typeof sp.next === 'string' ? sp.next : null, '');
+  // Someone who already has an account and signs in instead keeps what they came to do.
+  const back = next || (intent ? `/${locale}/list-your-business` : '');
   const t = await getTranslations({ locale, namespace: 'signup' });
   const req = (await getTranslations({ locale, namespace: 'common' }))('required');
 
@@ -68,7 +70,7 @@ export default async function SignUpPage({ params, searchParams }: { params: Pro
       </ActionForm>
       <p>
         {t('haveAccount')}{' '}
-        <Link href={next ? `/login?next=${encodeURIComponent(next)}` : '/login'} locale={locale}>
+        <Link href={back ? `/login?next=${encodeURIComponent(back)}` : '/login'} locale={locale}>
           {(await getTranslations({ locale, namespace: 'nav' }))('signIn')}
         </Link>
       </p>
