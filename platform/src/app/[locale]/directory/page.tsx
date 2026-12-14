@@ -132,9 +132,9 @@ export default async function DirectoryPage({
           </p>
         ) : data.items.length === 0 ? (
           <div className="empty">
-            <h3 style={{ margin: 0, fontSize: '1.125rem' }}>{t('dir.noneTitle')}</h3>
+            <h3 style={{ margin: 0, fontSize: '1.125rem' }}>{t(active.length > 0 ? 'dir.noneTitle' : 'dir.noneYetTitle')}</h3>
             <p className="mut" style={{ margin: 0 }}>
-              {t('dir.noneBody')}
+              {t(active.length > 0 ? 'dir.noneBody' : 'dir.noneYetBody')}
             </p>
             {active.length > 0 ? (
               <p className="mut" style={{ margin: 0 }}>

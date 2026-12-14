@@ -1297,6 +1297,8 @@
     "search": "Cari",
     "unavailable": "Direktori tidak tersedia sekarang. Sila cuba lagi kemudian.",
     "count": "Perniagaan dijumpai: {n}",
+    "noneYetTitle": "Belum ada perniagaan disenaraikan",
+    "noneYetBody": "Perniagaan yang diterbitkan akan muncul di sini.",
     "noneTitle": "Tiada perniagaan yang sepadan",
     "noneBody": "Kami belum menjumpai perniagaan untuk carian ini.",
     "noneTipWords": "Cuba kata kunci yang lebih sedikit atau berbeza, atau jenis perniagaan lain.",

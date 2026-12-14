@@ -2,6 +2,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import PageHeader from '@/components/shared/PageHeader';
 import { pageTitle } from '@/lib/metadata';
 import { getRolePermissions } from '@/server/services/orgs';
+import { must } from '@/server/services/result';
 import { requireSession } from '@/server/session';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -28,12 +29,12 @@ export default async function AdminInterestPage({ params }: { params: Promise<{ 
       </>
     );
   }
-  const { data } = await s.supabase
+  const res = await s.supabase
     .from('interest_registrations')
     .select('id, name, email, phone, business_name, interest, message, locale, created_at')
     .order('created_at', { ascending: false })
     .limit(200);
-  const rows = data ?? [];
+  const rows = must(res) ?? [];
   return (
     <>
       <PageHeader title={t('interestAdmin.title')} sub={t('interestAdmin.intro')} />

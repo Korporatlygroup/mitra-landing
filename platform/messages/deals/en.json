@@ -257,7 +257,6 @@
     "viewAgreement": "View agreement",
     "version": "Version {n}",
     "reference": "Reference",
-    "cardLabel": "Quotation {ref}, version {n}, {status}. Open the full quotation.",
     "replacedBy": "Replaced by version {n}",
     "replaced": "Replaced",
     "replacedNote": "Version {n} replaced this quotation. It can no longer be accepted.",

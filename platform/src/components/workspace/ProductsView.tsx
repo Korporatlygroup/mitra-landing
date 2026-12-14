@@ -321,7 +321,7 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
         <ul className="prod-grid" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {items.map((p) => (
             <li key={p.id}>
-              <button type="button" className="prod" onClick={() => canEdit && setEditing(p)} aria-label={`${t('drawerEdit')}: ${p.name}`}>
+              <button type="button" className="prod" onClick={() => canEdit && setEditing(p)}>
                 <span className="pimg">
                   <Icon name={p.kind === 'service' ? 'settings' : 'box'} size={34} />
                   <span className={`tag t-${STATUS_TONE[p.status]}`} style={{ position: 'absolute', left: 10, top: 10 }}>

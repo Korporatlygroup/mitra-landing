@@ -35,7 +35,6 @@ export default async function QuotePreviewCard({ quotationId, version, state, se
       href={`/enquiries/quotation/${quotationId}?v=${version.id}`}
       className={`qcard qprev${state.current ? '' : ' is-old'}`}
       data-quote-status={state.key === 'superseded' ? 'outdated' : state.key}
-      aria-label={u('cardLabel', { ref, n: version.version_number, status: label })}
     >
       <span className="qprev-icon" aria-hidden="true"><Icon name="file" size={22} /></span>
       <span className="qprev-main">

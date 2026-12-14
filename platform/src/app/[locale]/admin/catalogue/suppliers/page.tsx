@@ -63,11 +63,11 @@ export default async function AdminSuppliersPage({
         <ul className="card-list" data-testid="supplier-queue">
           {page.items.map((s) => (
             <li key={s.id} className="card" data-testid="supplier-card" data-supplier={s.id}>
-              <h3>
+              <h2>
                 <Link href={`/admin/catalogue/suppliers/${s.id}`} locale={locale}>
                   {s.name ?? s.code}
                 </Link>
-              </h3>
+              </h2>
               <p style={{ margin: '0 0 6px' }}>
                 <StatusChip status={s.status} label={all(`p5common.status.supplier.${s.status}`)} />
                 {s.draft_submitted_version !== null ? <span className="chip adm-count"> {t('suppliers.awaitingDecision')}</span> : null}

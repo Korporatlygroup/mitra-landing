@@ -40,7 +40,7 @@ function typescript() {
 }
 
 function knip() {
-  // --no-gitignore: platform/.gitignore has `reports/`, which would otherwise hide two tracked admin pages from the analysis.
+  // --no-gitignore: the analysis must not depend on ignore rules (an unanchored `reports/` once hid two tracked admin pages).
   const r = npx([KNIP, '--no-progress', '--no-gitignore', '--reporter', 'json']);
   const { issues } = JSON.parse(r.stdout);
   const out = [];

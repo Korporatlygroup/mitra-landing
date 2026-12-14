@@ -1,11 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createBusinessOwner } from './support/biz';
-import { addMitraMember, loginUi, startEnrolAndReadSecret, submitCode, submitSignUp } from './support/ui';
+import { addMitraMember, loginUi, openAdminWithMfa, submitSignUp } from './support/ui';
 import { createUser, strongPassword, uniqEmail } from './support/db';
 import { BASE_URL } from './support/env';
 import { msg } from './support/i18n';
 import { confirmLink, waitForMail } from './support/mail';
-import { freshCode } from './support/totp';
 
 // E140 (NAV-001 onwards): moving between the public website (inok.my) and the app, and the redirects around signing in.
 // The website is never really visited: every request to it is answered by a stub, so the test runs offline and writes nothing there.
@@ -75,12 +74,7 @@ test('E140 staff: the logo goes to the console and "View public site" goes to th
   const staff = await createUser('e140-staff');
   await addMitraMember(staff.id, 'admin_support');
   await loginUi(page, staff);
-  await page.goto('/en/admin');
-  if (/\/mfa\/enrol/.test(page.url())) {
-    const secret = await startEnrolAndReadSecret(page);
-    await submitCode(page, freshCode(secret));
-    await expect(page).toHaveURL(`${BASE_URL}/en/admin`);
-  }
+  await openAdminWithMfa(page);
   await page.waitForLoadState('networkidle');
   if (info.project.name === 'mobile') await page.getByRole('button', { name: msg('en', 'ws.openMenu'), exact: true }).first().click();
   await expect(logo(page)).toHaveAttribute('href', '/en/admin');

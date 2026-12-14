@@ -57,7 +57,7 @@
 /* empty state */
 .empty-x { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 28px 20px; background: #fff; border: 1px dashed var(--line-strong); border-radius: 12px; }
 .empty-x-ico { width: 44px; height: 44px; border-radius: 12px; background: var(--tag-gray-bg); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
-.empty-x h3 { margin: 4px 0 0; font-size: 1rem; }
+.empty-x h2 { margin: 4px 0 0; font-size: 1rem; }
 .empty-x p { margin: 0; color: var(--muted); font-size: 0.875rem; max-width: 32rem; }
 .empty-x .btn { margin-top: 8px; }
 
@@ -128,9 +128,9 @@
 @media (min-width: 1100px) { .split-x { grid-template-columns: minmax(0, 1fr) 22rem; } }
 .rrow { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .rrow-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.rrow h3 { margin: 0; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
-.rrow h3 a { color: var(--ink); text-decoration: none; }
-.rrow h3 a:hover { color: var(--brand); }
+.rrow :is(h2, h3) { margin: 0; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.rrow :is(h2, h3) a { color: var(--ink); text-decoration: none; }
+.rrow :is(h2, h3) a:hover { color: var(--brand); }
 .rrow .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 0.8125rem; }
 .rrow-foot { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .stack-x { display: flex; flex-direction: column; gap: 12px; }
@@ -213,7 +213,7 @@ a.chip-x:hover { background: var(--brand-tint); color: var(--brand); }
 .snav-out { display: flex; align-items: center; padding: 0; gap: 0; }
 
 /* Responsive data table: a table on wide screens, stacked labelled cards on phones */
-.dtable-wrap { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.dtable-wrap { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
 .dtable { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .dtable th { text-align: left; font-size: 0.8125rem; font-weight: 600; color: #475569; background: var(--bg-app); padding: 10px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .dtable td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: anywhere; }
@@ -319,6 +319,8 @@ a.chip-x:hover { background: var(--brand-tint); color: var(--brand); }
 
 /* Tamil: long words must not be cut mid-word, and buttons wrap instead of clipping; short labels (dt) never break inside a word */
 dt { overflow-wrap: normal; word-break: normal; }
+/* Long Tamil headings must wrap, or the action column is pushed out of a tablet-width table. */
+:lang(ta) .dtable th, :lang(ta) .dtable .chip-x { white-space: normal; }
 :lang(ta) h1, :lang(ta) h2, :lang(ta) .dtable td, :lang(ta) .chip-x, :lang(ta) .pcard-facts dd, :lang(ta) .nrow-title { overflow-wrap: break-word; word-break: keep-all; hyphens: manual; }
 :lang(ta) .btn { word-break: keep-all; overflow-wrap: normal; white-space: normal; text-align: center; line-height: 1.35; height: auto; min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
 @media (max-width: 480px) { :lang(ta) h1 { font-size: 1.375rem; line-height: 1.35; } }
@@ -442,7 +444,7 @@ input[type='file']::file-selector-button:hover { border-color: var(--brand); col
 .quick-bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .quick-bar span { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
 
-.signup-more > summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.signup-more > summary { cursor: pointer; font-weight: 600; min-height: 36px; line-height: 36px; }
 .signup-consents { border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px 12px; }
 .signup-consents legend { font-size: 0.8125rem; color: var(--muted); padding: 0 6px; }
 

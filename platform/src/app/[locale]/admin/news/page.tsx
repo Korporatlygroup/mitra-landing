@@ -39,7 +39,8 @@ export default async function AdminNewsPage({ params, searchParams }: { params: 
     );
   }
   const res = await adminListNews(s.supabase);
-  const rows = res.ok ? res.data : [];
+  if (!res.ok) throw new Error(`admin news read failed: ${res.errorKey}`);
+  const rows = res.data;
   const kindOf = (r: (typeof rows)[number]): Kind => (r.status === 'published' ? (r.live ? 'published' : 'scheduled') : r.status === 'archived' ? 'archived' : r.status === 'in_review' ? 'review' : 'draft');
   const counts: Record<Kind, number> = { draft: 0, review: 0, scheduled: 0, published: 0, archived: 0 };
   for (const r of rows) counts[kindOf(r)] += 1;

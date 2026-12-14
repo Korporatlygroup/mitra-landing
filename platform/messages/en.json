@@ -1297,6 +1297,8 @@
     "search": "Search",
     "unavailable": "The directory is not available right now. Please try again later.",
     "count": "Businesses found: {n}",
+    "noneYetTitle": "No businesses listed yet",
+    "noneYetBody": "Published businesses will appear here.",
     "noneTitle": "No businesses matched",
     "noneBody": "We did not find a business for this search yet.",
     "noneTipWords": "Try fewer or different words, or another type of business.",

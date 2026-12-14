@@ -46,7 +46,7 @@ export default async function AdminDuplicatesPage({ params }: { params: Promise<
           {r.data.map((f) => (
             <li key={f.id} className="rrow">
               <div className="rrow-top">
-                <h3>
+                <h2>
                   <Link href={`/admin/listings/${f.org_id}`} locale={locale}>
                     {f.org_name}
                   </Link>{' '}
@@ -54,7 +54,7 @@ export default async function AdminDuplicatesPage({ params }: { params: Promise<
                   <Link href={`/admin/listings/${f.other_org_id}`} locale={locale}>
                     {f.other_org_name}
                   </Link>
-                </h3>
+                </h2>
                 <StatusBadge label={t(f.reason === 'ssm' ? 'dupAdmin.reasonSsm' : 'dupAdmin.reasonName')} tone="gold" />
               </div>
               <div className="meta">

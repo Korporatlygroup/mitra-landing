@@ -324,8 +324,13 @@ export default async function NewsPage({
               ) : null}
               {data.items.length === 0 && !lead ? (
                 <div className="empty">
-                  <strong>{t('news2.empty')}</strong>
-                  <span className="mut">{topic === 'saved' ? t('news2.emptySaved') : t('news2.emptyBody')}</span>
+                  <strong>{t(q ? 'news2.noMatch' : 'news2.empty')}</strong>
+                  <span className="mut">{q ? t('news2.noMatchBody') : topic === 'saved' ? t('news2.emptySaved') : t('news2.emptyBody')}</span>
+                  {q ? (
+                    <Link href="/news" className="btn btn-secondary btn-sm">
+                      {t('news2.noMatchClear')}
+                    </Link>
+                  ) : null}
                 </div>
               ) : (
                 <div className="ih-grid">{(lead ? rest : data.items).map(card)}</div>

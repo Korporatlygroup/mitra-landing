@@ -257,7 +257,6 @@
     "viewAgreement": "Lihat perjanjian",
     "version": "Versi {n}",
     "reference": "Rujukan",
-    "cardLabel": "Sebut harga {ref}, versi {n}, {status}. Buka sebut harga penuh.",
     "replacedBy": "Diganti oleh versi {n}",
     "replaced": "Diganti",
     "replacedNote": "Versi {n} menggantikan sebut harga ini. Ia tidak boleh diterima lagi.",
