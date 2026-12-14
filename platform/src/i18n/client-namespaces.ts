@@ -4,6 +4,7 @@ export const BASE_PATHS: string[] = [
   "common",
   "gov.nav.help",
   "nav.find",
+  "nav.home",
   "nav.notifications",
   "nav.organisations",
   "nav.requests",

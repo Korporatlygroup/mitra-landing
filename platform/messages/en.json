@@ -77,6 +77,7 @@
     "readCookies": "Read the Cookie Policy"
   },
   "login": {
+    "whyContact": "Sign in or create a free account to contact this business. You do not need a business of your own.",
     "title": "Sign in",
     "email": "Email address",
     "password": "Password",

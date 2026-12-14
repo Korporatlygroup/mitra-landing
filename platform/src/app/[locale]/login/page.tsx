@@ -27,6 +27,7 @@ export default async function LoginPage({
   return (
     <>
       <h1>{t('title')}</h1>
+      {/^\/(en|ms|ta)\/(directory|catalogue)\//.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyContact')}</p> : null}
       {linkError ? (
         <p role="alert" className="message message-error">
           <strong>{(await getTranslations({ locale, namespace: 'common' }))('error')}: </strong>

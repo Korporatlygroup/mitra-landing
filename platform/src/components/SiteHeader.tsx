@@ -19,7 +19,7 @@ export default async function SiteHeader({ locale, user }: { locale: string; use
     <header className="pub-top">
       <div className="pub-wrap">
         <Logo locale={locale} href={user ? (user.home === '/admin' ? '/admin' : '/') : mainSite} label={`INOK: ${t('common.mainSite')}`} />
-        <PublicNav />
+        <PublicNav mainSiteUrl={mainSite} />
         <div className="pub-actions">
           <Suspense fallback={null}>
             <LocaleSwitcher />
