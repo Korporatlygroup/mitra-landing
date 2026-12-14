@@ -40,7 +40,7 @@ test('E140 visitor: in every language the public pages and sign-in pages link th
     for (const p of ['', '/directory', '/business-help', '/news', '/login', '/signup', '/terms', '/no-such-page']) {
       await page.goto(`/${l}${p}`);
       await expect(logo(page), `${l}${p}`).toHaveAttribute('href', MAIN);
-      await expect(page.locator('.pub-foot').getByRole('link', { name: msg(l, 'common.mainSite') }), `${l}${p}`).toHaveAttribute('href', MAIN);
+      await expect(page.locator('.pub-foot').getByRole('link', { name: msg(l, 'nav.home'), exact: true }), `${l}${p}`).toHaveAttribute('href', MAIN);
     }
     // The application home is still there for visitors.
     expect((await page.goto(`/${l}`))?.status()).toBe(200);
@@ -164,4 +164,15 @@ test('E140 sign-in keeps the query of the requested page (chosen product, partne
     expect(login.pathname).toBe(`/${wanted.split('/')[1]}/login`);
     expect(login.searchParams.get('next')).toBe(wanted);
   }
+});
+
+test('a visitor has a Home link in the menu, and contacting a business explains why to sign in', async ({ page }) => {
+  await page.goto('/en/directory');
+  await expect(page.locator('.pub-nav').getByRole('link', { name: msg('en', 'nav.home'), exact: true })).toHaveAttribute('href', MAIN);
+  for (const path of ['login', 'signup']) {
+    await page.goto(`/en/${path}?next=%2Fen%2Fdirectory%2Fsome-business`);
+    await expect(page.getByText(msg('en', 'login.whyContact'))).toBeVisible();
+  }
+  await page.goto('/en/login');
+  await expect(page.getByText(msg('en', 'login.whyContact'))).toHaveCount(0);
 });

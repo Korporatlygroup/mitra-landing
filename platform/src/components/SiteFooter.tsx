@@ -11,7 +11,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
           {t('ws.footerLine')}
         </span>
         <nav className="pub-foot-links" aria-label={t('ws.footerNav')}>
-          <a href={getMainSiteUrl()}>{t('common.mainSite')}</a>
+          <a href={getMainSiteUrl()}>{t('nav.home')}</a>
           <Link href="/news">{t('news.nav')}</Link>
           <Link href="/express-interest">{t('interest.link')}</Link>
           <Link href="/terms">{t('nav.terms')}</Link>
