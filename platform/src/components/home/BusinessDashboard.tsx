@@ -4,6 +4,7 @@ import RecentActivity from '@/components/deals/RecentActivity';
 import StatusBadge from '@/components/shared/StatusBadge';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
+import TourButton from '@/components/guide/TourButton';
 import ChecklistPanel from '@/components/guide/Checklist';
 import { isEstablished, showMedianReply } from '@/lib/business-ui';
 import { loadChecklist } from '@/server/services/checklist';
@@ -135,6 +136,7 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
         </p>
       </div>
       <div className="pagehead-actions">
+        {!isStaff ? <TourButton label={t('guide.btn.restart')} /> : null}
         {isStaff ? (
           <Link href="/admin" className="btn btn-secondary btn-sm">
             <Icon name="shield" size={16} />

@@ -2693,5 +2693,79 @@
         "action": "Jemput"
       }
     }
+  },
+  "guide": {
+    "welcome": {
+      "title": "Selamat datang ke INOK",
+      "body": "Mari kita sediakan akaun anda dan tunjukkan cara menggunakan INOK sepenuhnya.",
+      "start": "Mulakan",
+      "explore": "Saya teroka sendiri"
+    },
+    "btn": {
+      "next": "Seterusnya",
+      "prev": "Kembali",
+      "done": "Selesai",
+      "close": "Tutup",
+      "progress": "Langkah {current} daripada {total}",
+      "restart": "Ambil lawatan"
+    },
+    "step": {
+      "checklist": {
+        "title": "Senarai Mula Di Sini",
+        "body": "Ini langkah anda. Langkah wajib membawa perniagaan anda kepada pembeli; langkah pilihan boleh menunggu."
+      },
+      "quick": {
+        "title": "Mula pantas",
+        "body": "Tiga langkah ringkas: perniagaan anda, lokasi, dan apa yang anda tawarkan. Anda boleh berhenti bila-bila masa."
+      },
+      "details": {
+        "title": "Butiran perniagaan",
+        "body": "Semua yang INOK ada tentang perniagaan anda dan apa yang belum ada. Semak di sini."
+      },
+      "listing": {
+        "title": "Halaman awam anda",
+        "body": "Tulis apa yang pembeli akan lihat, kemudian hantar untuk semakan. INOK memberitahu keputusan di sini."
+      },
+      "products": {
+        "title": "Produk dan perkhidmatan",
+        "body": "Tambah apa yang anda jual, dengan harga atau \"Minta sebut harga\"."
+      },
+      "customers": {
+        "title": "Permintaan pelanggan",
+        "body": "Permintaan pembeli yang sepadan dengan perniagaan anda muncul di sini selepas halaman anda disiarkan."
+      },
+      "home": {
+        "title": "Laman Utama anda",
+        "body": "Kerja anda untuk organisasi ini bermula di sini."
+      },
+      "members": {
+        "title": "Pasukan",
+        "body": "Lihat siapa dalam organisasi ini dan apa yang boleh dilakukan setiap peranan."
+      },
+      "search": {
+        "title": "Cari perniagaan",
+        "body": "Cari perniagaan dan produk dalam direktori."
+      },
+      "directory": {
+        "title": "Direktori",
+        "body": "Tapis mengikut tempat, kategori atau status halal, kemudian buka perniagaan untuk menghubungi atau minta sebut harga."
+      },
+      "requests": {
+        "title": "Permintaan",
+        "body": "Hantar apa yang anda perlukan dan bandingkan sebut harga yang diterima."
+      },
+      "enquiries": {
+        "title": "Mesej",
+        "body": "Perbualan dan sebut harga anda disimpan di sini."
+      },
+      "partner": {
+        "title": "Laman rakan kongsi",
+        "body": "Sediakan profil rakan kongsi. INOK meluluskannya sebelum anda boleh menambah pembekal dan produk."
+      },
+      "finish": {
+        "title": "Anda sudah bersedia",
+        "body": "Anda boleh mengambil lawatan ini lagi bila-bila masa dari Laman Utama dengan \"Ambil lawatan\"."
+      }
+    }
   }
 }

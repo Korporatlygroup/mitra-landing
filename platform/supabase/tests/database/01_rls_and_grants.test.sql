@@ -256,7 +256,7 @@ select is(
         'news_conditions(p_ids uuid[])', 'admin_news_set_conditions(p_id uuid, p_conditions jsonb, p_notify boolean)', 'admin_news_conditions(p_id uuid)', 'admin_insight_save(p_id uuid, p_data jsonb)', 'admin_insight_detail(p_id uuid)', 'insight_get(p_key text)', 'admin_insight_extra_save(p_id uuid, p_data jsonb)', 'admin_news_media_add(p_post uuid, p_data jsonb)', 'admin_news_media_remove(p_post uuid, p_media uuid)', 'admin_news_feedback(p_post uuid)', 'admin_news_report_resolve(p_report uuid)', 'insight_extra(p_id uuid)', 'insights_card_meta(p_ids uuid[])', 'insights_upcoming(p_language text, p_limit integer)', 'insights_trending(p_language text, p_limit integer)', 'news_mark(p_post uuid, p_data jsonb)', 'news_my_marks()', 'news_report(p_post uuid, p_reason text, p_detail text)', 'insights_search(p_query text, p_language text, p_limit integer)',
         'admin_news_set_tags(p_id uuid, p_tags text[])', 'admin_news_tags(p_id uuid)',
         'admin_news_save(p_id uuid, p_data jsonb, p_expected_version integer)', 'admin_news_set_status(p_id uuid, p_status text, p_publish_at timestamp with time zone, p_expected_version integer)',
-        'dash_dismiss(p_org uuid, p_key text)', 'dash_active_dismissals(p_org uuid)',
+        'dash_dismiss(p_org uuid, p_key text)', 'dash_active_dismissals(p_org uuid)', 'set_guide_progress(p_guide text, p_org uuid, p_version integer, p_status text, p_step integer)',
         'set_marketing_consent(p_on boolean)', 'submit_privacy_request(p_type text, p_details text)', 'list_my_privacy_requests()',
         'admin_list_privacy_requests(p_status text)', 'admin_update_privacy_request(p_id uuid, p_status text, p_note text)',
         'list_duplicate_flags(p_status text)', 'resolve_duplicate_flag(p_flag uuid, p_decision text, p_note text)', 'find_published_duplicates(p_ssm text, p_name text)',
@@ -357,7 +357,7 @@ select throws_ok($$ select token_hash from public.invitations $$, '42501', null,
 select tt.pg();
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
-  104, 'S6.6 inventory: exactly the 104 expected public tables exist (1 expressions of interest, 3 for the directory taxonomy (business_category_groups, business_profile_categories, business_listing_categories), news_distributions, news_media, news_marks, news_reports, news_programmes, content_stats, 35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
+  105, 'S6.6 inventory: exactly the 105 expected public tables exist (1 guide_progress, 1 expressions of interest, 3 for the directory taxonomy (business_category_groups, business_profile_categories, business_listing_categories), news_distributions, news_media, news_marks, news_reports, news_programmes, content_stats, 35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
 
 select * from finish();
 rollback;
