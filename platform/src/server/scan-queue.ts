@@ -3,7 +3,7 @@ import { RESCAN_BATCH, rescanPending, type RescanDeps, type RescanSummary, type 
 
 /**
  * The durable scan queue (migration 274): claim one due item, scan its stored bytes, record the result, repeat.
- * Used by the sweep (`/api/v1/jobs/rescan`, every two minutes), right after an upload and by the reviewer's "scan now".
+ * Used by the sweep (`/api/v1/jobs/rescan`, every two minutes), and, with a local clamd, by the reviewer's "scan now".
  * Leases make overlapping runs safe and bring back items whose run died. Like `services/documents`, it gets the privileged
  * module as `port` from a route or action.
  */
@@ -24,12 +24,13 @@ const bucketOf = (kind: ScanKind) => (kind === 'product' ? 'catalogue-media' : '
 
 export type QueueSummary = Record<ScanKind, Omit<RescanSummary, 'remaining'>>;
 
-export async function runScanQueue(port: ScanQueuePort, scan: Scanner, { maxItems = RESCAN_BATCH, budgetMs = 60_000 } = {}): Promise<QueueSummary> {
+export async function runScanQueue(port: ScanQueuePort, scan: Scanner, { maxItems = RESCAN_BATCH, budgetMs = 60_000, enabled = true } = {}): Promise<QueueSummary> {
   const zero = () => ({ checked: 0, clean: 0, infected: 0, waiting: 0 });
   const summary: QueueSummary = { verification: zero(), supplier: zero(), product: zero() };
   const deadline = Date.now() + budgetMs;
 
-  for (let n = 0; n < maxItems && Date.now() < deadline; n++) {
+  // Without a scanner nothing is claimed: a claim counts an attempt, and six attempts give up and notify.
+  for (let n = 0; enabled && n < maxItems && Date.now() < deadline; n++) {
     // One at a time, so a slow start never leaves claimed items waiting behind it.
     const [job] = await port.claimScans(1);
     if (!job) break;

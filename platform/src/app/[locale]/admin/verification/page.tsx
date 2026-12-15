@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import ActionForm from '@/components/ActionForm';
 import ClaimReview from '@/components/admin/ClaimReview';
 import RouteDrawer from '@/components/admin/RouteDrawer';
 import DataTable from '@/components/shared/DataTable';
@@ -8,8 +9,10 @@ import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import TabsNav from '@/components/shared/TabsNav';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
+import { retryStuckScansAction } from './actions';
 import { claimStatusFilterSchema, uuidSchema } from '@/lib/schemas';
 import { requireReviewer } from '@/server/reviewer';
+import { scannerConfigured } from '@/server/scanner';
 import { listQueue, queueCounts } from '@/server/services/verification';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -53,6 +56,8 @@ export default async function AdminVerificationPage({
   return (
     <>
       <PageHeader title={t('adminVer.title')} sub={t('adm2.queueSub')} />
+
+      {scannerConfigured() ? <ActionForm action={retryStuckScansAction} submitLabel={t('adminVer.retryStuck')} variant="secondary" className="inline-form" /> : null}
 
       <TabsNav
         label={t('adminVer.filterLabel')}

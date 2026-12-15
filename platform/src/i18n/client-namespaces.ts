@@ -267,7 +267,7 @@ export const ACTION_PATHS: string[] = [
   "adminVer.decided",
   "adminVer.reviewStarted",
   "adminVer.scanDone",
-  "adminVer.scanStarted",
+  "adminVer.scanQueued",
   "biz2.board.done",
   "biz2.board.notGiven",
   "biz2.board.reason",

@@ -89,7 +89,11 @@ interface ScannerBinding {
   getByName(name: string): { scan(bytes: Uint8Array): Promise<ScanOutcome> };
 }
 
+/** Off switch that needs no code change: the Worker variable or secret MALWARE_SCANNING=off. Files stay quarantined. */
+const switchedOff = () => process.env.MALWARE_SCANNING === 'off';
+
 function containerBinding(): ScannerBinding | null {
+  if (switchedOff()) return null;
   try {
     return (getCloudflareContext().env as { CLAMAV?: ScannerBinding }).CLAMAV ?? null;
   } catch {
@@ -98,11 +102,12 @@ function containerBinding(): ScannerBinding | null {
 }
 
 /** Without a scanner every upload would stay quarantined for ever, so uploads are switched off until one is configured. */
-export const scannerConfigured = () => Boolean(process.env.CLAMD_HOST) || containerBinding() !== null;
+export const scannerConfigured = () => !switchedOff() && (Boolean(process.env.CLAMD_HOST) || containerBinding() !== null);
 
 /** Scans now. With the container this can take a cold start (about a minute), so use it only where the caller can wait. */
 export const scanBytes: Scanner = (bytes) =>
   limit(async () => {
+    if (switchedOff()) return unavailable('not_configured');
     if (process.env.CLAMD_HOST) {
       return scanWithClamd(bytes, {
         host: process.env.CLAMD_HOST,
@@ -121,10 +126,13 @@ export const scanBytes: Scanner = (bytes) =>
 
 /**
  * Scan used while an upload request is waiting. A local clamd answers at once; the container may be asleep, so the file is stored as
- * `pending` and scanned right after the response (see `server/scan-queue.ts`).
+ * `pending` and scanned by the next sweep (see `server/scan-queue.ts`).
  */
 export const scanForUpload: Scanner = (bytes) =>
   process.env.CLAMD_HOST ? scanBytes(bytes) : Promise.resolve(unavailable('deferred'));
 
-/** True when uploads are not scanned inline, so a scan has to be started once the response has gone. */
-export const scansAfterResponse = () => !process.env.CLAMD_HOST && containerBinding() !== null;
+/**
+ * True when stored files are scanned only by the scheduled sweep. Work started after a response is cut off after 30 seconds on
+ * Workers, less than a cold start of the container, so it is not attempted.
+ */
+export const scansInSweep = () => !process.env.CLAMD_HOST && containerBinding() !== null;

@@ -1304,7 +1304,8 @@
     "evidenceWarning": "Warning: at least one attached document is not clean or has not been scanned yet. You cannot approve until every document is scanned and safe.",
     "noScanner": "No virus scanner is set up yet. These files stay pending and nobody can open them.",
     "approveBlocked": "Approval is not available: every document must pass the security scan first. You can still ask for more information or reject.",
-    "scanStarted": "Scan started. Reload this page in a few minutes."
+    "scanQueued": "Scan queued. It runs within a few minutes; reload this page later.",
+    "retryStuck": "Retry stopped file scans"
   },
   "dir": {
     "title": "Find a business",

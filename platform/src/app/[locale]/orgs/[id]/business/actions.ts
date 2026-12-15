@@ -1,6 +1,5 @@
 'use server';
 
-import { after } from 'next/server';
 import { needsReplacement } from '@/lib/scan-status';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -21,8 +20,7 @@ import {
 } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import * as priv from '@/server/privileged';
-import { runScanQueue } from '@/server/scan-queue';
-import { scanBytes, scanForUpload, scansAfterResponse } from '@/server/scanner';
+import { scanForUpload } from '@/server/scanner';
 import { ingestDepsFrom, ingestDocument } from '@/server/services/documents';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import {
@@ -149,7 +147,6 @@ export async function uploadDocumentAction(_prev: FormState, formData: FormData)
   });
   if (!result.ok) return failure(result.errorKey);
   revalidatePath('/', 'layout');
-  if (result.scanStatus === 'pending' && scansAfterResponse()) after(() => runScanQueue(priv, scanBytes));
   return success(result.scanStatus === 'clean' ? 'documents.received' : 'documents.pendingScan');
 }
 

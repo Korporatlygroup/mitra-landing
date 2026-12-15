@@ -12,7 +12,7 @@ import type { MailerLike } from './gov/notify';
  */
 
 type Locale = 'en' | 'ms' | 'ta';
-type Group = 'enquiry' | 'quote' | 'request' | 'sourcing' | 'listing' | 'verification' | 'partner' | 'referral' | 'file' | 'other';
+type Group = 'enquiry' | 'quote' | 'request' | 'sourcing' | 'listing' | 'verification' | 'partner' | 'referral' | 'other';
 
 const BRAND = '#8c1d40';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -29,7 +29,6 @@ const COPY: Record<Locale, { subject: Record<Group, string>; line: Record<Group,
       verification: 'INOK: a decision on your verification',
       partner: 'INOK: an update on your supplier or partner profile',
       referral: 'INOK: an update on a referral',
-      file: 'INOK: an uploaded file needs your attention',
       other: 'INOK: you have a new notification',
     },
     line: {
@@ -41,7 +40,6 @@ const COPY: Record<Locale, { subject: Record<Group, string>; line: Record<Group,
       verification: 'A decision was recorded on your business verification.',
       partner: 'There is an update on your supplier, product or partner profile.',
       referral: 'There is an update on a referral.',
-      file: 'The security check of an uploaded file needs your attention.',
       other: 'You have a new notification.',
     },
     open: 'Open INOK',
@@ -59,7 +57,6 @@ const COPY: Record<Locale, { subject: Record<Group, string>; line: Record<Group,
       verification: 'INOK: keputusan pada pengesahan anda',
       partner: 'INOK: kemas kini pada profil pembekal atau rakan anda',
       referral: 'INOK: kemas kini pada rujukan',
-      file: 'INOK: fail yang dimuat naik memerlukan perhatian anda',
       other: 'INOK: anda ada pemberitahuan baharu',
     },
     line: {
@@ -71,7 +68,6 @@ const COPY: Record<Locale, { subject: Record<Group, string>; line: Record<Group,
       verification: 'Satu keputusan telah direkodkan pada pengesahan perniagaan anda.',
       partner: 'Ada kemas kini pada profil pembekal, produk atau rakan anda.',
       referral: 'Ada kemas kini pada satu rujukan.',
-      file: 'Semakan keselamatan bagi fail yang dimuat naik memerlukan perhatian anda.',
       other: 'Anda ada pemberitahuan baharu.',
     },
     open: 'Buka INOK',
@@ -89,7 +85,6 @@ const COPY: Record<Locale, { subject: Record<Group, string>; line: Record<Group,
       verification: 'INOK: உங்கள் சரிபார்ப்பில் முடிவு',
       partner: 'INOK: உங்கள் விநியோகஸ்தர் அல்லது கூட்டாளர் சுயவிவரத்தில் புதுப்பிப்பு',
       referral: 'INOK: ஒரு பரிந்துரையில் புதுப்பிப்பு',
-      file: 'INOK: பதிவேற்றிய கோப்பில் உங்கள் கவனம் தேவை',
       other: 'INOK: உங்களுக்கு புதிய அறிவிப்பு உள்ளது',
     },
     line: {
@@ -101,7 +96,6 @@ const COPY: Record<Locale, { subject: Record<Group, string>; line: Record<Group,
       verification: 'உங்கள் வணிக சரிபார்ப்பில் ஒரு முடிவு பதிவு செய்யப்பட்டது.',
       partner: 'உங்கள் விநியோகஸ்தர், பொருள் அல்லது கூட்டாளர் சுயவிவரத்தில் புதுப்பிப்பு உள்ளது.',
       referral: 'ஒரு பரிந்துரையில் புதுப்பிப்பு உள்ளது.',
-      file: 'பதிவேற்றிய கோப்பின் பாதுகாப்புச் சோதனைக்கு உங்கள் கவனம் தேவை.',
       other: 'உங்களுக்கு புதிய அறிவிப்பு உள்ளது.',
     },
     open: 'INOK ஐத் திறக்கவும்',
@@ -123,8 +117,6 @@ export interface ClaimedEmail {
 }
 
 export function groupOf(kind: string): Group {
-  // Results of the security scan of an uploaded file.
-  if (/[._](file_(rejected|replace)|scan_(delayed|stuck))$/.test(kind)) return 'file';
   const head = kind.split(/[._]/)[0] ?? '';
   switch (head) {
     case 'enquiry': return 'enquiry';

@@ -1304,7 +1304,8 @@
     "evidenceWarning": "Amaran: sekurang-kurangnya satu dokumen yang dilampirkan tidak bersih atau belum diimbas. Anda tidak boleh meluluskan sehingga setiap dokumen diimbas dan selamat.",
     "noScanner": "Pengimbas virus belum disediakan. Fail ini kekal menunggu dan tiada sesiapa boleh membukanya.",
     "approveBlocked": "Kelulusan tidak tersedia: setiap dokumen mesti lulus imbasan keselamatan dahulu. Anda masih boleh meminta maklumat tambahan atau menolak.",
-    "scanStarted": "Imbasan dimulakan. Muat semula halaman ini dalam beberapa minit."
+    "scanQueued": "Imbasan dimasukkan ke dalam giliran. Ia dijalankan dalam beberapa minit; muat semula halaman ini kemudian.",
+    "retryStuck": "Cuba semula imbasan fail yang terhenti"
   },
   "dir": {
     "title": "Cari perniagaan",

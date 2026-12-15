@@ -1,4 +1,4 @@
-import { after, type NextRequest } from 'next/server';
+import type { NextRequest } from 'next/server';
 import { MAX_IMAGE_BYTES } from '@/lib/image-upload';
 import { contentLengthVerdict, isSameOriginRequest } from '@/lib/http-safety';
 import { requiresMfa } from '@/lib/permissions';
@@ -6,8 +6,7 @@ import { uuidSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import * as priv from '@/server/privileged';
-import { runScanQueue } from '@/server/scan-queue';
-import { scanBytes, scanForUpload, scannerConfigured, scansAfterResponse } from '@/server/scanner';
+import { scanForUpload, scannerConfigured } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import { ingestProductImage } from '@/server/services/p5-files';
@@ -87,7 +86,6 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
       { orgId, productId, fileName: file.name, declaredMime: file.type, bytes },
     );
     if (!result.ok) return jsonFail(result.errorKey);
-    if (result.scanStatus === 'pending' && scansAfterResponse()) after(() => runScanQueue(priv, scanBytes));
     return jsonOk({ id: result.id, scanStatus: result.scanStatus }, 201);
   } catch {
     return jsonFail('internal');
