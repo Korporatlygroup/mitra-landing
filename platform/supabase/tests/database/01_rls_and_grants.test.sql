@@ -265,8 +265,11 @@ select is(
         'order_action(p_order uuid, p_action text, p_note text)', 'set_order_details(p_order uuid, p_service_date date, p_deposit_note text)', 'admin_order_issues(p_limit integer)',
         'list_reviewed_opportunities(p_kind text, p_query text, p_within_days integer)', 'list_reviewed_opportunity_actions()',
         'review_opportunity_record(p_release text, p_kind text, p_id text, p_disposition text, p_reason text, p_review_until timestamp with time zone)',
-        'review_opportunity_action(p_release text, p_action text, p_reason text, p_review_until timestamp with time zone)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 221 allow-listed public RPCs (217 previously approved plus four opportunity research RPCs)');
+        'review_opportunity_action(p_release text, p_action text, p_reason text, p_review_until timestamp with time zone)',
+        'review_opportunity_rule(p_release text, p_rule_id text, p_rule jsonb, p_reason text)',
+        'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
+        'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)']) AS x ORDER BY x),
+  'S7.6 authenticated can execute exactly the 224 allow-listed public RPCs (217 previously approved plus seven opportunity research RPCs)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)

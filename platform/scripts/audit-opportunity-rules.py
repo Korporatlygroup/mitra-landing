@@ -20,6 +20,7 @@ def main(path):
     fields = {'citizenship', 'age_min', 'age_max', 'paid_up_capital_min', 'sector', 'business_size'}
     operators = {'eq', 'in', 'gte', 'lte', 'note'}
     mapped = 0
+    unmatched = []
     for rule in rules:
         key = rule.get('rule_id')
         if not key or key in seen:
@@ -40,12 +41,29 @@ def main(path):
                 problems.append(f'{key}: unsupported matcher operator')
             else:
                 mapped += 1
+        else:
+            unmatched.append(rule)
+    # These are overlapping review dimensions, not a false claim that every rule
+    # fits one exclusive technical bucket. Human assessment and missing inputs
+    # can both apply to the same agency condition.
+    document_words = ('document', 'evidence', 'certificate', 'licence', 'license', 'permit', 'invoice', 'statement')
+    dimensions = {
+        'missing_business_profile_field_or_adapter': sum(r.get('handling') == 'New input or adapter' for r in unmatched),
+        'unsupported_operator': sum(r.get('operator') not in operators for r in unmatched),
+        'conditional_eligibility': sum(r.get('rule_type') == 'conditional' for r in unmatched),
+        'documentary_requirement': sum(any(w in r.get('profile_field', '').lower() for w in document_words) for r in unmatched),
+        'discretionary_assessment': sum(r.get('rule_type') == 'discretion' for r in unmatched),
+        'non_machine_evaluable_or_preference': sum(r.get('handling') in ('Reviewer assessment', 'Preference only') for r in unmatched),
+        'insufficient_official_evidence': sum(r.get('verification_status') == 'Unresolved' for r in unmatched),
+    }
     print(json.dumps({
         'programmes': len(programmes), 'rules': len(rules),
         'source_status': dict(collections.Counter(r.get('verification_status') for r in rules)),
         'handling': dict(collections.Counter(r.get('handling') for r in rules)),
         'type': dict(collections.Counter(r.get('rule_type') for r in rules)),
         'candidate_field_and_operator_compatible': mapped,
+        'not_directly_mappable': len(unmatched),
+        'unmatched_review_dimensions_overlap': dimensions,
         'approved_for_live_matching': 0,
         'structural_problems': problems,
     }, indent=2))

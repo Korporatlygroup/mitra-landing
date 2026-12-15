@@ -49,6 +49,39 @@ The 211 main records are the first four rows. Every private research row carries
 - Administrative source records are visible in the review queue for events, tenders and resources. Assistance evidence lives in the source register and programme payload; a richer review UI for the 750 rules remains outstanding.
 - Confirm migration number 290 with Claude and rebase on the current integration branch before a PR. Do not apply this migration to hosted staging or publish records until the above checks and approval are complete.
 
+## Continued implementation — 15 December 2026
+
+The private ZIP was imported into a new isolated Supabase stack on ports 65420–65429: all 249 research records, 750 rules, 99 actions and 1,195 source rows were inserted. A private management queue was produced at `C:\Users\User\.codex\worktrees\government-opportunities\approval-package-private.json`. It retains every record ID, official URL, exception and action reference outside the public repository. The queue is **not** an administrative decision or an assertion that every source claim has been independently confirmed.
+
+| Category | Supplied | Candidate for authorised evidence review | Held/unavailable | Source exception | Published |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Assistance programmes | 136 | 20 | 106 | 10 | 0 |
+| Trade events | 57 | 51 | 6 | 0 | 0 |
+| Tenders | 3 | 2 | 1 | 0 | 0 |
+| Business resources | 15 | 14 | 0 | 1 | 0 |
+| Announcements | 18 | 18 | 0 | 0 | 0 |
+| Internal watchlist | 20 | 0 | 20 | 0 | 0 |
+
+The 20 assistance candidates are among 30 research records marked active and needing matcher review. Seventeen official URLs passed an identity screen; three training programme identities and core terms were checked through indexed official SME Corp and HRD Corp content when direct automated fetches failed. Ten active records still need source resolution. Across all 136 programme URLs, the initial automated screen returned 82 name matches and 54 unresolved; the three specific official-content checks supplement that screen. These are candidates for authorised review, not publication approvals. Of 99 action URLs, 92 responded but still need contextual route checks, 4 were blocked or missing, and 3 showed placeholder content. Do not approve links from HTTP success alone.
+
+The existing Navigator now has a batch proposal path for verified programme records. It reconciles existing and pending names, requires a manually registered official agency/source mapping, carries researched descriptions, amounts, dates and clearly labelled official-source research summaries, then calls the existing `gov_propose_manual` workflow. No programme is published by that action. The rule audit classifies all 695 unmapped rules with overlapping dimensions: 400 need profile input or an adapter, 280 use an unsupported operator, 89 are conditional, 38 document based, 25 discretionary, 295 require human judgement or are preferences, and 8 lack adequate evidence. Of 55 field/operator compatible rules, only mandatory rules with official-source citations may be proposed for machine matching under migration 291. A second publisher must approve the exact quoted rule, and its value must equal the research value. Zero rules are approved so far.
+
+Administrators can select reviewed groups for batch verification and publication; each record still receives an individual audited RPC decision and publication requires a different reviewer. Verified announcements can be prepared in a batch as source-linked English drafts in the existing News editor; an editor and publisher must complete the normal content workflow. The opportunities listing now links to dedicated detail views and can rank reviewed cards by a business's stated industry, markets and event interest. Government assistance, training, international trade and News are linked as separate sections. The ranking is explicitly discovery relevance, never formal eligibility. The same EN/MS/TA copy and responsive layouts are used.
+
+The private import and 750-rule structural audit passed. Final migration 291 and application checks are recorded in the release snapshot below.
+
+The independent reviewer identified and we corrected two high-risk paths: automatic source registration from research text, and one-person approval of arbitrary matching values. The reviewer found no remaining confirmed critical or high authorization issue in the corrected design. A publisher must still inspect each quoted rule against the official document. Migration 290 and new migration 291 have no number collision in fetched `origin/release/inok-final` (latest migration 273); direct coordination with Claude remains outstanding.
+
 ## Rollback
+
+## Release verification snapshot (15 December 2026)
+
+The private ZIP was imported completely into the isolated local database: 136 programmes, 57 events, 3 tenders, 15 resources, 18 announcements, 20 internal watchlist items, 750 rules and 99 action links. All 229 non-watchlist records remain in the guarded research queue. The completed source checks produced a **candidate evidence-review queue** of 20 programmes, 51 events, 2 tenders, 14 resources and 18 announcements. Candidate means an authorized reviewer can inspect the supporting source and make a decision; it is not publication approval. The other 124 non-watchlist records require further verification or are held as unavailable. The 20 watchlist items remain internal. No imported research record has been approved for publication, so the package contributes **0 live Navigator programmes, 0 publicly visible opportunities, 0 functional new eligibility rules and 0 publication-ready records** in this test environment. Fifty-five rules have compatible field/operator mappings; all require first-person source review and independent second-person approval before matching.
+
+Migration 291 adds a guarded rule review, publication checks for passed event and tender dates, and atomic announcement-to-News draft staging. The reviewer queue can batch-stage verified programme proposals through the existing Navigator version workflow and verified announcements through the existing News editor. These operations do not publish. A named reviewer and a different publisher remain required. No public raw research or private source details are exposed.
+
+Fresh isolated database migration tests: 50 files and 2,860 assertions passed. Unit tests: 69 files and 1,258 tests passed. Typecheck, production build and lint passed; lint reports 22 pre-existing warnings and no errors. Focused browser tests passed on mobile and desktop for reviewed opportunity search/detail/action in English, Malay and Tamil, verified programme proposal staging, and concurrent News draft staging (6 of 6 after correcting the test's filter selection). A full browser run previously hit a Next web-server failure during desktop execution: 333 passed, 46 skipped, 5 did not run and about 229 failed or cascaded from the lost server. The original first failing desktop case passed when rerun alone. Treat the complete browser suite as unresolved until a segmented rerun completes. No hosted database or production content was changed.
+
+The private consolidated approval package is generated by `scripts/prepare-opportunity-approval.py` from the private ZIP and source-check evidence. Keep its JSON output outside the public Git repository. Management can authorize reviewers to decide supported records without waiting for all exceptions, while publication remains subject to the existing controls.
 
 The migration only creates new tables and RPCs and adds links to existing pages. Before any hosted application, remove the new page links and routes in a revert. For a local isolated stack, stop the temporary project. Do not delete records from a deployed database as a routine rollback: retain audit decisions and use a reviewed forward migration if schema removal is required.
