@@ -1,18 +1,17 @@
 import net from 'node:net';
 
-/**
- * ClamAV `clamd` INSTREAM client over TCP, no dependencies.
- * Protocol: send "zINSTREAM\0", then chunks of [4-byte big-endian length][data], then a zero-length chunk;
- * clamd answers "stream: OK", "stream: <signature> FOUND" or "... ERROR" (NUL-terminated).
- *
- * Fail-closed contract: anything other than a definite OK / FOUND answer is `unavailable`, and the pipeline then
- * quarantines the file (stored privately, status "pending", never served).
- */
+import { getCloudflareContext } from '@opennextjs/cloudflare';
+import { instreamFrames, parseClamdReply, unavailable, type ScanOutcome } from './clamd-protocol';
 
-export type ScanOutcome =
-  | { status: 'clean'; engine: string }
-  | { status: 'infected'; engine: string; signature: string }
-  | { status: 'unavailable'; engine: string; reason: string };
+export { parseClamdReply, type ScanOutcome };
+
+/**
+ * Where files are scanned:
+ * - `CLAMD_HOST` set (local development, tests, a self-run clamd): ClamAV INSTREAM over TCP from this process;
+ * - otherwise the `CLAMAV` binding (Cloudflare): the ClamAV container behind `cloudflare/scanner-container.ts`;
+ * - neither: uploads that need a scan are refused or stay quarantined.
+ * Anything but a definite answer is `unavailable` and the file is never served.
+ */
 
 export interface ClamdOptions {
   host?: string;
@@ -23,20 +22,6 @@ export interface ClamdOptions {
 
 export type Scanner = (bytes: Uint8Array) => Promise<ScanOutcome>;
 
-const ENGINE = 'clamd';
-const unavailable = (reason: string): ScanOutcome => ({ status: 'unavailable', engine: ENGINE, reason });
-
-/** Parses a clamd reply line. Exported for tests. */
-export function parseClamdReply(reply: string): ScanOutcome {
-  const text = reply.replace(/\0/g, '').trim();
-  if (/ERROR$/.test(text)) return unavailable('clamd_error');
-  if (/FOUND$/.test(text)) {
-    const m = text.match(/^stream:\s*(.*?)\s+FOUND$/);
-    return { status: 'infected', engine: ENGINE, signature: (m?.[1] ?? 'unknown').slice(0, 120) };
-  }
-  if (/^stream:\s*OK$/.test(text)) return { status: 'clean', engine: ENGINE };
-  return unavailable('unexpected_reply');
-}
 
 export function scanWithClamd(bytes: Uint8Array, opts: ClamdOptions = {}): Promise<ScanOutcome> {
   const { host, port = 3310, timeoutMs = 15_000, chunkSize = 64 * 1024 } = opts;
@@ -71,15 +56,7 @@ export function scanWithClamd(bytes: Uint8Array, opts: ClamdOptions = {}): Promi
 
     socket.on('connect', () => {
       try {
-        socket.write('zINSTREAM\0');
-        for (let off = 0; off < bytes.length; off += chunkSize) {
-          const part = Buffer.from(bytes.subarray(off, Math.min(off + chunkSize, bytes.length)));
-          const len = Buffer.alloc(4);
-          len.writeUInt32BE(part.length, 0);
-          socket.write(len);
-          socket.write(part);
-        }
-        socket.write(Buffer.alloc(4)); // zero-length chunk: end of stream
+        for (const frame of instreamFrames(bytes, chunkSize)) socket.write(frame);
       } catch {
         finish(unavailable('write_error'));
       }
@@ -107,14 +84,55 @@ export function createLimiter(max: number) {
 export const MAX_CONCURRENT_SCANS = 4;
 const limit = createLimiter(MAX_CONCURRENT_SCANS);
 
-/** Without a scanner host every upload would stay quarantined for ever, so uploads are switched off until one is configured. */
-export const scannerConfigured = () => Boolean(process.env.CLAMD_HOST);
+/** The RPC surface of the container Durable Object. */
+interface ScannerBinding {
+  getByName(name: string): { scan(bytes: Uint8Array): Promise<ScanOutcome> };
+}
 
-/** Scanner configured from CLAMD_HOST / CLAMD_PORT. CLAMD_HOST unset means `unavailable` (fail closed to quarantine). */
+/** Off switch that needs no code change: the Worker variable or secret MALWARE_SCANNING=off. Files stay quarantined. */
+const switchedOff = () => process.env.MALWARE_SCANNING === 'off';
+
+function containerBinding(): ScannerBinding | null {
+  if (switchedOff()) return null;
+  try {
+    return (getCloudflareContext().env as { CLAMAV?: ScannerBinding }).CLAMAV ?? null;
+  } catch {
+    return null; // not running on Workers
+  }
+}
+
+/** Without a scanner every upload would stay quarantined for ever, so uploads are switched off until one is configured. */
+export const scannerConfigured = () => !switchedOff() && (Boolean(process.env.CLAMD_HOST) || containerBinding() !== null);
+
+/** Scans now. With the container this can take a cold start (about a minute), so use it only where the caller can wait. */
 export const scanBytes: Scanner = (bytes) =>
-  limit(() =>
-    scanWithClamd(bytes, {
-      host: process.env.CLAMD_HOST || undefined,
-      port: process.env.CLAMD_PORT ? Number(process.env.CLAMD_PORT) : 3310,
-    }),
-  );
+  limit(async () => {
+    if (switchedOff()) return unavailable('not_configured');
+    if (process.env.CLAMD_HOST) {
+      return scanWithClamd(bytes, {
+        host: process.env.CLAMD_HOST,
+        port: process.env.CLAMD_PORT ? Number(process.env.CLAMD_PORT) : 3310,
+        timeoutMs: process.env.CLAMD_TIMEOUT_MS ? Number(process.env.CLAMD_TIMEOUT_MS) : undefined,
+      });
+    }
+    const binding = containerBinding();
+    if (!binding) return unavailable('not_configured');
+    try {
+      return await binding.getByName('scanner').scan(bytes);
+    } catch {
+      return unavailable('container_error');
+    }
+  });
+
+/**
+ * Scan used while an upload request is waiting. A local clamd answers at once; the container may be asleep, so the file is stored as
+ * `pending` and scanned by the next sweep (see `server/scan-queue.ts`).
+ */
+export const scanForUpload: Scanner = (bytes) =>
+  process.env.CLAMD_HOST ? scanBytes(bytes) : Promise.resolve(unavailable('deferred'));
+
+/**
+ * True when stored files are scanned only by the scheduled sweep. Work started after a response is cut off after 30 seconds on
+ * Workers, less than a cold start of the container, so it is not attempted.
+ */
+export const scansInSweep = () => !process.env.CLAMD_HOST && containerBinding() !== null;

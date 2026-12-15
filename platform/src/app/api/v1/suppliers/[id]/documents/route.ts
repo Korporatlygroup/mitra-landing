@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import { MAX_UPLOAD_BYTES } from '@/lib/upload';
 import * as priv from '@/server/privileged';
-import { scanBytes, scannerConfigured } from '@/server/scanner';
+import { scanForUpload, scannerConfigured } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import { ingestSupplierDocument } from '@/server/services/p5-files';
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
 
     const result = await ingestSupplierDocument(
       {
-        scan: scanBytes,
+        scan: scanForUpload,
         upload: async (path, b, mime) => (await priv.uploadToBucket(priv.DOCS_BUCKET, path, b, mime)).ok,
         remove: (path) => priv.deleteFromBucket(priv.DOCS_BUCKET, path),
         register: (i) =>

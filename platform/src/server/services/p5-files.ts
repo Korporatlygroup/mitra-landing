@@ -40,6 +40,7 @@ async function storeAndRegister(
   const hash = sha256Hex(stored);
   const scan: ScanOutcome = await deps.scan(stored);
   if (scan.status === 'infected') return { ok: false, errorKey: 'file_infected' };
+  if (scan.status === 'unscannable') return { ok: false, errorKey: 'file_unsafe_content' };
   const scanStatus: 'clean' | 'pending' = scan.status === 'clean' ? 'clean' : 'pending';
 
   const path = pathFor(deps.newId(), storageExt);

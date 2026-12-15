@@ -12,6 +12,11 @@
   "observability": { "enabled": true },
   // Reachable at https://inok-app-staging.<account-subdomain>.workers.dev. Put Cloudflare Access in front before sharing the address.
   "vars": { "SITE_URL": "https://inok-app-staging.long-wind-0982.workers.dev", "ACCESS_GATE": "required" },
+  // Malware scanner: ClamAV in a container, reachable only through this binding (deploy/clamav, cloudflare/scanner-container.ts).
+  // standard-1 is 4 GiB (clamd needs 3 GiB minimum); one instance, asleep five minutes after the last scan. Needs Docker to deploy.
+  "containers": [{ "class_name": "ClamAvScanner", "image": "./deploy/clamav/Dockerfile", "instance_type": "standard-1", "max_instances": 1, "constraints": { "regions": ["APAC"] } }],
+  "durable_objects": { "bindings": [{ "name": "CLAMAV", "class_name": "ClamAvScanner" }] },
+  "migrations": [{ "tag": "clamav-v1", "new_sqlite_classes": ["ClamAvScanner"] }],
   "workers_dev": true,
   "preview_urls": false
 }
