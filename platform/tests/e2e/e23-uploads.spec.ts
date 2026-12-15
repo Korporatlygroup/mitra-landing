@@ -137,7 +137,7 @@ test('E23 a file of 10 MiB + 1 byte says "larger than 10 MB" and leaves an audit
   expect((await docsOf(orgId, CT)).filter((r) => !r.removed_at)).toHaveLength(0);
 });
 
-test('E23 scanner down: upload is quarantined, not downloadable, not sendable; rescan makes it clean', async ({ page, request }) => {
+test('E23 scanner down: upload is quarantined and not downloadable; rescan makes it clean, then it can be sent', async ({ page, request }) => {
   test.setTimeout(180_000);
   const { owner, orgId } = await ready();
   await loginUi(page, owner);
@@ -157,11 +157,6 @@ test('E23 scanner down: upload is quarantined, not downloadable, not sendable; r
     expect(rows[0]!.scan_status).toBe('pending');
     const id = rows[0]!.id;
     expect((await page.request.get(`/api/v1/documents/${id}`)).status()).toBe(404);
-
-    // Send for review refuses documents that are not scanned yet.
-    await clickSend(page, 'en', CT);
-    await expect(page.locator('main [role=alert]').filter({ hasText: t('errors.documents_not_ready') })).toBeVisible();
-    expect((await sql(`select status from public.verification_claims where org_id = $1 and claim_type = $2`, [orgId, CT]))[0]!.status).toBe('draft');
 
     // Rescan endpoint: needs the cron secret.
     const none = await request.post('/api/v1/jobs/rescan');
@@ -184,8 +179,6 @@ test('E23 scanner down: upload is quarantined, not downloadable, not sendable; r
     await gotoStep(page, 'en', orgId, 5);
     await expect(claimSection(page, CT)).toContainText(t('documents.scanFailed'));
     await expect(claimSection(page, CT).getByRole('link', { name: t('documents.download') })).toHaveCount(0);
-    await clickSend(page, 'en', CT);
-    await expect(page.locator('main [role=alert]').filter({ hasText: t('errors.documents_not_ready') })).toBeVisible();
 
     await scanner.up();
     const ok = await request.post('/api/v1/jobs/rescan', { headers: { authorization: `Bearer ${CRON_SECRET}` } });

@@ -14,7 +14,8 @@ import {
   type DocumentRow,
 } from '@/server/services/verification';
 import ActionForm from './ActionForm';
-import { FileField, SelectField, TextArea } from './Field';
+import ClaimFileField from './ClaimFileField';
+import { SelectField, TextArea } from './Field';
 import StatusChip from './StatusChip';
 
 const SCAN_KEY: Record<DocumentRow['scan_status'], string> = {
@@ -43,8 +44,8 @@ export default async function ClaimDocuments({
   const t = await getTranslations({ locale });
   const status = claim?.status ?? 'none';
   const editable = EDITABLE_STATUSES.includes(status);
-  const uploadsOn = scannerConfigured();
-  const readyToSend = docs.length > 0 && docs.every((d) => d.scan_status === 'clean');
+  const unscanned = docs.some((d) => d.scan_status === 'pending' || d.scan_status === 'failed');
+  const sent = status === 'submitted' || status === 'in_review';
   const withdrawable = claim ? WITHDRAWABLE_STATUSES.includes(claim.status) : false;
   const hidden = (
     <>
@@ -85,12 +86,17 @@ export default async function ClaimDocuments({
         </ul>
       )}
 
-      {canSubmit && editable && !uploadsOn ? (
+      {sent && unscanned ? (
         <p className="message" role="note">
-          {t('documents.unavailable')}
+          <strong>{t('ver.sentPending')}</strong>
         </p>
       ) : null}
-      {canSubmit && editable && uploadsOn ? (
+      {!scannerConfigured() && (unscanned || (canSubmit && editable)) ? (
+        <p className="hint" role="note">
+          {t('documents.noScanner')}
+        </p>
+      ) : null}
+      {canSubmit && editable ? (
         <ActionForm action={uploadDocumentAction} submitLabel={t('ob.s5.upload')} variant="secondary">
           {hidden}
           <SelectField id={`dt-${claimType}`} name="docType" label={t('ob.s5.docType')}>
@@ -100,17 +106,10 @@ export default async function ClaimDocuments({
               </option>
             ))}
           </SelectField>
-          <FileField
-            id={`file-${claimType}`}
-            name="file"
-            label={t('ob.s5.file')}
-            hint={t('ob.s5.fileHint')}
-            accept="application/pdf,image/png,image/jpeg"
-          />
+          <ClaimFileField id={`file-${claimType}`} label={t('ob.s5.file')} hint={t('ob.s5.fileHint')} />
         </ActionForm>
       ) : null}
-      {/* Files already scanned can still be sent while uploads are off. */}
-      {canSubmit && editable && (uploadsOn || readyToSend) ? (
+      {canSubmit && editable ? (
         <ActionForm action={submitClaimAction} submitLabel={claim && claim.version > 0 ? t('ver.resubmit') : t('ob.s5.submit')}>
           {hidden}
           <TextArea id={`note-${claimType}`} name="note" label={t('ob.s5.noteLabel')} hint={t('ob.s5.noteHint')} maxLength={1000} />

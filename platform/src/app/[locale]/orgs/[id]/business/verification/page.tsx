@@ -50,7 +50,11 @@ export default async function VerificationPage({
       {sp.sent === '1' ? (
         <p role="status" className="message message-ok">
           <strong>{t('common.done')}: </strong>
-          {t('ver.sent')}
+          {t(
+            docs.some((d) => (d.scan_status === 'pending' || d.scan_status === 'failed') && claims.some((c) => c.id === d.claim_id && ['submitted', 'in_review'].includes(c.status)))
+              ? 'ver.sentPending'
+              : 'ver.sent',
+          )}
         </p>
       ) : null}
       {!profile ? (

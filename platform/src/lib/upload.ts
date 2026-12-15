@@ -73,6 +73,20 @@ export function validateUpload(input: { fileName: string; declaredMime: string; 
   return { ok: true, kind, mime: spec.mime, storageExt: spec.storageExt };
 }
 
+/**
+ * Check for verification evidence, run in the browser before upload and again on the server: validateUpload plus
+ * "the whole file arrived" (a PDF ends with %%EOF; a PNG or JPEG has an intact structure).
+ */
+export function validateClaimUpload(input: { fileName: string; declaredMime: string; bytes: Uint8Array }): ValidationResult {
+  const v = validateUpload(input);
+  if (!v.ok) return v;
+  const complete =
+    v.kind === 'pdf'
+      ? new TextDecoder('latin1').decode(input.bytes.subarray(-1024)).includes('%%EOF')
+      : stripImageMetadata(input.bytes, v.mime).ok;
+  return complete ? v : reject('unsafe_content');
+}
+
 const MAX_NAME = 120;
 
 /**

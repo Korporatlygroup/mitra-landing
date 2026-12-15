@@ -853,7 +853,7 @@
     "org_not_business": "This page is only for business organisations.",
     "profile_required": "Please fill in the business details first.",
     "details_incomplete": "Some details are missing. Please finish the earlier steps.",
-    "documents_not_ready": "Some documents are not ready. They must be scanned and safe.",
+    "documents_not_ready": "Some documents cannot be sent. Remove any rejected file, add another and try again.",
     "document_count": "Please send between 1 and 5 documents.",
     "claim_not_resubmittable": "This item cannot be sent right now.",
     "claim_not_withdrawable": "This item cannot be withdrawn now.",
@@ -1120,7 +1120,6 @@
     "other": "Other document"
   },
   "documents": {
-    "unavailable": "Document and photo uploads are not available yet. INOK is setting up the virus check that every file must pass. You do not need to upload anything to have your business listed.",
     "received": "Document received and scanned.",
     "pendingScan": "Received, waiting for security scan.",
     "scanClean": "Scanned, safe to use",
@@ -1129,7 +1128,8 @@
     "scanFailed": "Scan did not finish, waiting",
     "download": "Download",
     "removed": "Document removed.",
-    "none": "No documents yet."
+    "none": "No documents yet.",
+    "noScanner": "Virus checking is not set up yet. Your files are stored privately and nobody can open them, so this item cannot be approved until they are checked."
   },
   "ver": {
     "title": "Verification",
@@ -1144,7 +1144,8 @@
     "withdraw": "Withdraw",
     "withdrawnDone": "Claim withdrawn.",
     "sent": "Sent for review. We will tell you when there is an update.",
-    "startItem": "Start this item"
+    "startItem": "Start this item",
+    "sentPending": "Submitted, documents pending review."
   },
   "events": {
     "claim_created": "Started",
@@ -1287,7 +1288,9 @@
       "full_name": "Full name",
       "role_title": "Role"
     },
-    "evidenceWarning": "Warning: at least one attached document is not clean or has not been scanned yet. You cannot approve until every document is scanned and safe."
+    "evidenceWarning": "Warning: at least one attached document is not clean or has not been scanned yet. You cannot approve until every document is scanned and safe.",
+    "noScanner": "No virus scanner is set up yet. These files stay pending and nobody can open them.",
+    "approveBlocked": "Approval is not available: every document must pass the security scan first. You can still ask for more information or reject."
   },
   "dir": {
     "title": "Find a business",
