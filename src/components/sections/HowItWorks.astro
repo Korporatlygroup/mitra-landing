@@ -1,0 +1,47 @@
+---
+// "How INOK Works": five numbered steps. All copy comes from site.json.
+import site from '../../../content/site.json';
+import Icon from '../Icon.astro';
+import { appUrl } from '../../lib/content';
+
+const h = site.howItWorks;
+type IconName = Parameters<typeof Icon>[0]['name'];
+---
+
+<section class="how" id="how-it-works" aria-labelledby="how-h">
+  <div class="container">
+    <div class="how__head" data-reveal>
+      <p class="how__label">{h.label}</p>
+      <h2 id="how-h">{h.heading}</h2>
+      <p class="lead">{h.text}</p>
+    </div>
+    <ol class="how__list">
+      {h.steps.map((s, i) => (
+        <li data-reveal style={`--d:${i * 60}`}>
+          <span class="how__icon"><Icon name={s.icon as IconName} size={26} /></span>
+          <h3><span class="how__num">{i + 1}.</span> {s.title}</h3>
+          <p>{s.text}</p>
+          <a class="how__link" href={appUrl(s.cta.path)} rel="noopener">{s.cta.label}<Icon name="arrow" size={16} /></a>
+        </li>
+      ))}
+    </ol>
+    <p class="how__note">{h.note}</p>
+  </div>
+</section>
+
+<style>
+  .how { padding-block: var(--section-y); }
+  .how__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .how__label { margin: 0 0 0.75rem; font-size: 0.85rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+  .how h2 { margin-bottom: 0.35em; }
+  .how__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .how__list li { display: flex; flex-direction: column; padding: 1.5rem; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface); min-width: 0; }
+  .how__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--brand-soft); color: var(--accent); }
+  .how h3 { margin: 1rem 0 0.4rem; }
+  .how__num { color: var(--accent-text); }
+  .how__list p { margin: 0 0 1rem; color: var(--text-muted); line-height: 1.5; }
+  .how__link { margin-top: auto; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 700; color: var(--accent-text); }
+  .how__note { margin: 1.5rem 0 0; color: var(--text-muted); font-size: 0.95rem; }
+  @media (min-width: 620px) { .how__list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .how__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
