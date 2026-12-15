@@ -26,7 +26,6 @@
     "cf:build:production": "node scripts/cf-build.mjs production"
   },
   "dependencies": {
-    "@cloudflare/containers": "0.3.7",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.0",
     "fflate": "0.8.3",
