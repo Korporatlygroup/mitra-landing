@@ -167,3 +167,13 @@ button.biz-tab { cursor: pointer; font-family: inherit; }
 .biz-setup summary::-webkit-details-marker { display: none; }
 .biz-setup .biz-h2 { margin: 18px 0 4px; font-size: 1rem; }
 .biz-steps li .chip-x { flex: none; }
+/* Product tours (Driver.js) */
+.driver-popover.inok-tour { max-width: min(360px, calc(100vw - 24px)); border-radius: 12px; font-family: inherit; }
+.driver-popover.inok-tour .driver-popover-title { font-size: 1.0625rem; }
+.driver-popover.inok-tour .driver-popover-description { font-size: 0.9375rem; line-height: 1.5; }
+.driver-popover.inok-tour .inok-tour-progress { margin: 10px 0 0; font-size: 0.8125rem; color: var(--muted); }
+.driver-popover.inok-tour button { min-height: 40px; }
+@media (max-width: 899px) {
+  .driver-popover.inok-tour { position: fixed !important; inset: auto 8px 72px 8px !important; max-width: none; width: auto !important; min-width: 0 !important; box-sizing: border-box; max-height: 45vh; overflow-y: auto; transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .driver-popover.inok-tour, .driver-overlay { transition: none !important; } }

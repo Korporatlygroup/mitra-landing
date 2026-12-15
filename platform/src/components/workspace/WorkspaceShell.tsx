@@ -6,6 +6,7 @@ import { getMainSiteUrl } from '@/lib/env';
 import { buildNav } from '@/lib/nav';
 import { notificationActionKey, notificationLabelKey, notificationTarget } from '@/lib/notification-ui';
 import { getWorkspace } from '@/server/workspace';
+import GuideHost from '@/components/guide/GuideHost';
 import WorkspaceChrome, { type BellItem, type ChromeLabels } from './WorkspaceChrome';
 
 /**
@@ -83,6 +84,7 @@ export default async function WorkspaceShell({ locale, orgId, children }: { loca
       initialCollapsed={initialCollapsed}
     >
       {children}
+      <GuideHost locale={locale} orgId={orgId} />
     </WorkspaceChrome>
   );
 }

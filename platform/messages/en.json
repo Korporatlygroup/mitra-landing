@@ -2693,5 +2693,79 @@
         "action": "Invite"
       }
     }
+  },
+  "guide": {
+    "welcome": {
+      "title": "Welcome to INOK",
+      "body": "Let's get your account set up and show you how to make the most of INOK.",
+      "start": "Get started",
+      "explore": "Explore on my own"
+    },
+    "btn": {
+      "next": "Next",
+      "prev": "Back",
+      "done": "Finish",
+      "close": "Close",
+      "progress": "Step {current} of {total}",
+      "restart": "Take a tour"
+    },
+    "step": {
+      "checklist": {
+        "title": "Your Getting Started list",
+        "body": "These are your steps. The required ones put your business in front of buyers; the optional ones can wait."
+      },
+      "quick": {
+        "title": "Quick start",
+        "body": "Three short steps: your business, where you are, what you offer. You can stop at any time."
+      },
+      "details": {
+        "title": "Business details",
+        "body": "Everything INOK holds about your business, and what is missing. Review it here."
+      },
+      "listing": {
+        "title": "Your public page",
+        "body": "Write what buyers will see, then send it for review. INOK tells you the result here."
+      },
+      "products": {
+        "title": "Products and services",
+        "body": "Add what you sell, with a price or \"Ask for quote\"."
+      },
+      "customers": {
+        "title": "Customer requests",
+        "body": "Requests from buyers that match what you do appear here once your page is published."
+      },
+      "home": {
+        "title": "Your Home",
+        "body": "Your work for this organisation starts here."
+      },
+      "members": {
+        "title": "Team",
+        "body": "See who is in this organisation and what each role can do."
+      },
+      "search": {
+        "title": "Find businesses",
+        "body": "Search the directory for businesses and products."
+      },
+      "directory": {
+        "title": "Directory",
+        "body": "Filter by place, category or halal status, then open a business to message it or ask for a quote."
+      },
+      "requests": {
+        "title": "Requests",
+        "body": "Post what you need and compare the quotations that come back."
+      },
+      "enquiries": {
+        "title": "Messages",
+        "body": "Your conversations and quotations are kept here."
+      },
+      "partner": {
+        "title": "Partner home",
+        "body": "Set up your partner profile. INOK approves it before you can add suppliers and products."
+      },
+      "finish": {
+        "title": "You are ready",
+        "body": "You can take this tour again any time from Home with \"Take a tour\"."
+      }
+    }
   }
 }

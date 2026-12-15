@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import BusinessDashboard from './BusinessDashboard';
+import TourButton from '@/components/guide/TourButton';
 import PurposeCards from './PurposeCards';
 import DiscoveryCard from '@/components/cards/DiscoveryCard';
 import NewsCard from '@/components/cards/NewsCard';
@@ -70,6 +71,7 @@ export default async function AppHome({ locale }: { locale: string }) {
             {ws.org ? `${ws.org.name} · ${t(`orgTypes.${ws.org.type}`)}` : t('apphome.noWorkspace')}
           </p>
         </div>
+        {!ws.isStaff ? <TourButton label={t('guide.btn.restart')} /> : null}
         {ws.isStaff ? (
           <Link href="/admin" className="btn btn-secondary btn-sm">
             <Icon name="shield" size={16} />
@@ -80,7 +82,7 @@ export default async function AppHome({ locale }: { locale: string }) {
 
       {!hasOrg ? <PurposeCards locale={locale} sell={user?.user_metadata?.intent === 'sell'} /> : null}
 
-      <form role="search" action={`/${locale}/directory`} method="get" className="home-search">
+      <form role="search" action={`/${locale}/directory`} method="get" className="home-search" data-tour="home-search">
         <label htmlFor="home-q" className="sr">
           {t('apphome.searchLabel')}
         </label>
