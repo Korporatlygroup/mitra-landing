@@ -40,8 +40,9 @@ test('E24 approve is refused when an attached document was flagged infected afte
   await expect(page.getByRole('link', { name: t('adminVer.download') })).toHaveCount(0);
   expect((await page.request.get(`/api/v1/documents/${doc.id}`)).status()).toBe(404);
 
-  await save(page, 'approve', 'Looks fine to me');
-  await expect(alertWith(page, t('errors.evidence_not_clean'))).toBeVisible();
+  // Approval is switched off with the reason beside it; the database refusal is covered by the RPC test below.
+  await expect(page.locator(radio.approve)).toBeDisabled();
+  await expect(page.locator('main')).toContainText(t('adminVer.approveBlocked'));
   expect(await claimOf(sub.orgId, sub.ct)).toMatchObject({ status: 'in_review' });
 
   // Rejecting is still possible, with a reason.

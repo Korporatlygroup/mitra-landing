@@ -20,7 +20,7 @@ function Save({ disabled, label }: { disabled: boolean; label: string }) {
 }
 
 /** Decision area of a claim review: checklist, Approve / Ask for more info / Don't accept, a required reason, Save (off until a decision is chosen). */
-export default function DecisionForm({ claimId, version }: { claimId: string; version: number }) {
+export default function DecisionForm({ claimId, version, approveBlocked }: { claimId: string; version: number; approveBlocked: boolean }) {
   const t = useTranslations('adminVer');
   const a = useTranslations('adm2');
   const locale = useLocale();
@@ -75,11 +75,26 @@ export default function DecisionForm({ claimId, version }: { claimId: string; ve
         <div className="decisions">
           {options.map(([value, label]) => (
             <label key={value} className={`dec${decision === value ? ' on' : ''}`}>
-              <input type="radio" id={`d-${value === 'request_info' ? 'info' : value}`} name="decision" value={value} checked={decision === value} onChange={() => setDecision(value)} required />
+              <input
+                type="radio"
+                id={`d-${value === 'request_info' ? 'info' : value}`}
+                name="decision"
+                value={value}
+                checked={decision === value}
+                onChange={() => setDecision(value)}
+                required
+                disabled={value === 'approve' && approveBlocked}
+                aria-describedby={value === 'approve' && approveBlocked ? 'approve-blocked' : undefined}
+              />
               {label}
             </label>
           ))}
         </div>
+        {approveBlocked ? (
+          <p id="approve-blocked" className="hint">
+            {t('approveBlocked')}
+          </p>
+        ) : null}
       </fieldset>
       <div className="field">
         <label htmlFor="reason">{t('reason')}</label>

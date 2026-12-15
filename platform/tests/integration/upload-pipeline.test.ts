@@ -167,7 +167,8 @@ describe('upload pipeline: accepted files', () => {
 
   it('a file of exactly 10 MiB is accepted', async () => {
     const head = Buffer.from('%PDF-1.4\n');
-    const bytes = Buffer.concat([head, Buffer.alloc(10 * 1024 * 1024 - head.length, 0x20)]);
+    const tail = Buffer.from('%%EOF');
+    const bytes = Buffer.concat([head, Buffer.alloc(10 * 1024 * 1024 - head.length - tail.length, 0x20), tail]);
     expect(bytes.length).toBe(10 * 1024 * 1024);
     const r = await ingestDocument(deps(stub.port), input(bytes, 'big.pdf', 'application/pdf'));
     expect(r).toMatchObject({ ok: true, scanStatus: 'clean' });
@@ -308,11 +309,6 @@ describe('upload pipeline: scanner outage quarantines instead of trusting', () =
     const denied = await owner.client.rpc('get_document_access', { p_doc: id });
     expect(denied.status).toBe(403);
     expect(denied.error?.message).toBe('document_not_available');
-    // cannot be attached to a submission
-    const submit = await owner.client.rpc('submit_claim', { p_org: orgId, p_type: 'business_registration', p_document_ids: [id], p_note: null });
-    expect(submit.status).toBe(409);
-    expect(submit.error?.message).toBe('documents_not_ready');
-
     // scanner still down during the first rescan: the document is stamped 'failed' (rotated back in the queue), still unusable
     const waiting = await rescanPending(rescanDeps(deadPort, orgId));
     expect(waiting.clean).toBe(0);
@@ -323,8 +319,6 @@ describe('upload pipeline: scanner outage quarantines instead of trusting', () =
     const stillDenied = await owner.client.rpc('get_document_access', { p_doc: id });
     expect(stillDenied.status).toBe(403);
     expect(stillDenied.error?.message).toBe('document_not_available');
-    const stillNotAttachable = await owner.client.rpc('submit_claim', { p_org: orgId, p_type: 'business_registration', p_document_ids: [id], p_note: null });
-    expect(stillNotAttachable.error?.message).toBe('documents_not_ready');
 
     // scanner back: the failed document is retried, becomes clean and is then served
     const summary = await rescanPending(rescanDeps(stub.port, orgId));
@@ -440,15 +434,13 @@ describe('upload pipeline: scanner outage quarantines instead of trusting', () =
     expect(r).toMatchObject({ ok: true, scanStatus: 'pending' });
     const id = (r as { documentId: string }).documentId;
 
-    // cannot be attached while quarantined
-    const early = await ownerS.client.rpc('submit_claim', { p_org: org, p_type: 'business_registration', p_document_ids: [id], p_note: null });
-    expect(early.error?.message).toBe('documents_not_ready');
-
-    // scanner comes back: the rescan cleans it, the owner submits
-    const summary = await rescanPending(rescanDeps(stub.port, org));
-    expect(summary.clean).toBe(1);
+    // may be sent while quarantined (approval still needs it clean)
     const sub = await ownerS.client.rpc('submit_claim', { p_org: org, p_type: 'business_registration', p_document_ids: [id], p_note: null });
     expect(sub.error).toBeNull();
+
+    // scanner comes back: the rescan cleans the submitted document
+    const summary = await rescanPending(rescanDeps(stub.port, org));
+    expect(summary.clean).toBe(1);
 
     // later the scanner learns a new signature: the (future) re-scan flags the already-submitted document
     const path = (await sql<{ storage_path: string }>('select storage_path from public.verification_documents where id = $1', [id]))[0]!.storage_path;

@@ -19,7 +19,7 @@ import {
 } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import * as priv from '@/server/privileged';
-import { scanBytes, scannerConfigured } from '@/server/scanner';
+import { scanBytes } from '@/server/scanner';
 import { ingestDepsFrom, ingestDocument } from '@/server/services/documents';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import {
@@ -113,7 +113,6 @@ export async function saveStep4Action(_prev: FormState, formData: FormData): Pro
 export async function uploadDocumentAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const p = parseForm(uploadMetaSchema, formData);
   if (!p.ok) return failure(p.errorKey);
-  if (!scannerConfigured()) return failure('scanner_unavailable');
   const { supabase, user } = await currentUser();
   if (!user) return failure('unauthenticated');
   const { orgId, claimType, docType } = p.data;
@@ -171,8 +170,9 @@ export async function submitClaimAction(_prev: FormState, formData: FormData): P
 
   const claim = (await listClaims(supabase, orgId)).find((c) => c.claim_type === claimType);
   const all = claim ? await listDocuments(supabase, { claimIds: [claim.id] }) : [];
-  const docs = all.filter((d) => d.scan_status === 'clean');
-  // Files exist but none has passed the security scan yet (quarantine): say so instead of "send 1 to 5 documents".
+  // Files still waiting for the security scan may be sent (approval needs them clean); rejected ones never are.
+  const docs = all.filter((d) => d.scan_status !== 'infected');
+  // Only rejected files exist: say so instead of "send 1 to 5 documents".
   if (all.length > 0 && docs.length === 0) return failure('documents_not_ready', nonSecretValues(p.raw));
   const r = await submitClaim(supabase, orgId, claimType, docs.map((d) => d.id), note);
   if (!r.ok) return failure(r.errorKey, nonSecretValues(p.raw));
