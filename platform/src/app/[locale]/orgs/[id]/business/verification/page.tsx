@@ -46,7 +46,7 @@ export default async function VerificationPage({
 
   return (
     <>
-      <PageHeader title={t('ver.title')} sub={t('ver.intro')} />
+      <PageHeader title={t('ver.title')} sub={t('ver.intro')} help="verification" locale={locale} />
       {sp.sent === '1' ? (
         <p role="status" className="message message-ok">
           <strong>{t('common.done')}: </strong>

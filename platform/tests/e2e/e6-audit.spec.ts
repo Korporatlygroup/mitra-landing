@@ -15,6 +15,7 @@ test('E6 audit page lists login, org, membership, invitation, mfa and bootstrap 
   const p = await ctx.newPage();
   await loginUi(p, actor);
   const orgId = await createOrgUi(p, 'business', `Audit ${uniq('a')}`);
+  await p.goto(`/en/orgs/${orgId}/members`);
   await p.locator('#invite-email').fill(uniqEmail('e6-invitee'));
   await p.locator('#invite-role').selectOption('staff');
   await p.getByRole('button', { name: t('members.inviteSubmit'), exact: true }).click();

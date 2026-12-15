@@ -53,7 +53,8 @@ test('E3 owner invites a new person: bilingual email, sign-up, accept, then the 
   await signUpUi(p2, { locale: 'en', name: 'Invitee', email: inviteeEmail, password });
   await confirmEmailUi(p2, inviteeEmail);
   await p2.goto(link);
-  await expect(p2).toHaveURL(/\/en\/orgs$/);
+  await expect(p2).toHaveURL(new RegExp(`/en/orgs/${orgId}/business$`)); // the joined business, not the list
+  await p2.goto('/en/orgs');
   await expect(p2.locator('li.card', { hasText: orgName })).toContainText(msg('en', 'roles.staff'));
   expect(await roleOf(orgId, (await sql<{ id: string }>(`select id from auth.users where email = $1`, [inviteeEmail]))[0]!.id)).toBe('staff');
 
@@ -102,7 +103,7 @@ test('E3 a wrong-email account gets the generic invalid-invitation message and t
   const p2 = await ctx2.newPage();
   await loginUi(p2, invitee);
   await p2.goto(link);
-  await expect(p2).toHaveURL(/\/en\/orgs$/);
+  await expect(p2).toHaveURL(new RegExp(`/en/orgs/${orgId}/business$`));
   expect(await roleOf(orgId, invitee.id)).toBe('viewer');
   await ctx2.close();
 });

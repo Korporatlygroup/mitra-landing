@@ -18,7 +18,7 @@ describe('side menu grouping', () => {
       overview: ['home', 'work', 'notifications'],
       business: ['b360', 'profile', 'listing', 'products', 'verification', 'team'],
       support: ['gov', 'saved', 'news'],
-      account: ['settings', 'help'],
+      account: ['settings', 'help', 'guides'],
     });
   });
   it('Work has one side-menu entry and its sections are tabs, by role', () => {

@@ -8,7 +8,9 @@ import { localeSchema, loginSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, emailThrottleKey } from '@/lib/throttle';
 import { authAttempt } from '@/server/privileged';
+import { afterSignInPath } from '@/lib/guides/next-step';
 import { getProfile, signIn } from '@/server/services/auth';
+import { listMyMemberships } from '@/server/services/orgs';
 
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const parsed = parseForm(loginSchema, formData);
@@ -33,5 +35,8 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
   const locale = formLocale.success ? formLocale.data : profile.language;
   const nextRaw = formData.get('next');
   const next = safeRedirectPath(typeof nextRaw === 'string' ? nextRaw : null, '');
-  redirect(next ? retargetLocale(next, locale) : `/${profile.language}`);
+  if (next) redirect(retargetLocale(next, locale));
+  // No return page: someone who signed up to list a business and has no details yet goes to that form (a routing hint only).
+  const memberships = data.user.user_metadata?.intent === 'sell' ? await listMyMemberships(supabase, data.user.id) : [];
+  redirect(afterSignInPath(data.user.user_metadata?.intent, memberships.length, profile.language));
 }

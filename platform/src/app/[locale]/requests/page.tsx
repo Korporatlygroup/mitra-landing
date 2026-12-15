@@ -51,6 +51,8 @@ export default async function MyRequestsPage({ params, searchParams }: { params:
       <PageHeader
         title={t('req.title')}
         sub={t('req.sub')}
+        help="buying-selling"
+        locale={locale}
         actions={
           <>
             <Link href="/directory" className="btn btn-secondary">

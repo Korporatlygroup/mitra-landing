@@ -1,5 +1,7 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import BusinessDashboard from './BusinessDashboard';
+import TourButton from '@/components/guide/TourButton';
+import PurposeCards from './PurposeCards';
 import DiscoveryCard from '@/components/cards/DiscoveryCard';
 import NewsCard from '@/components/cards/NewsCard';
 import OpportunityCard from '@/components/cards/OpportunityCard';
@@ -24,7 +26,7 @@ import { getWorkspace } from '@/server/workspace';
 export default async function AppHome({ locale }: { locale: string }) {
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
-  const { supabase } = await getOptionalUser();
+  const { supabase, user } = await getOptionalUser();
   const ws = await getWorkspace();
   if (!supabase || !ws) return null;
   const hasOrg = ws.orgs.length > 0;
@@ -69,6 +71,7 @@ export default async function AppHome({ locale }: { locale: string }) {
             {ws.org ? `${ws.org.name} · ${t(`orgTypes.${ws.org.type}`)}` : t('apphome.noWorkspace')}
           </p>
         </div>
+        {!ws.isStaff ? <TourButton label={t('guide.btn.restart')} /> : null}
         {ws.isStaff ? (
           <Link href="/admin" className="btn btn-secondary btn-sm">
             <Icon name="shield" size={16} />
@@ -77,7 +80,9 @@ export default async function AppHome({ locale }: { locale: string }) {
         ) : null}
       </div>
 
-      <form role="search" action={`/${locale}/directory`} method="get" className="home-search">
+      {!hasOrg ? <PurposeCards locale={locale} sell={user?.user_metadata?.intent === 'sell'} /> : null}
+
+      <form role="search" action={`/${locale}/directory`} method="get" className="home-search" data-tour="home-search">
         <label htmlFor="home-q" className="sr">
           {t('apphome.searchLabel')}
         </label>
@@ -126,25 +131,6 @@ export default async function AppHome({ locale }: { locale: string }) {
         )}
       </section>
 
-      {!hasOrg ? (
-        <section className="acard" aria-labelledby="home-start">
-          <h2 id="home-start" style={{ margin: 0 }}>
-            {t('apphome.startTitle')}
-          </h2>
-          <p style={{ margin: 0 }}>{t('apphome.startBody')}</p>
-          <p className="link-row" style={{ margin: 0 }}>
-            <Link href="/orgs" className="btn btn-gold">
-              {t('apphome.startCta')}
-            </Link>
-            <Link href="/directory" className="btn btn-secondary">
-              {t('apphome.startSkip')}
-            </Link>
-          </p>
-          <p className="muted" style={{ margin: 0, fontSize: '0.875rem' }}>
-            {t('apphome.startNote')}
-          </p>
-        </section>
-      ) : null}
 
       <div className="xgrid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 26rem), 1fr))', alignItems: 'start' }}>
         <section aria-labelledby="home-opps">
