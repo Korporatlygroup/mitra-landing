@@ -262,8 +262,14 @@ select is(
         'list_duplicate_flags(p_status text)', 'resolve_duplicate_flag(p_flag uuid, p_decision text, p_note text)', 'find_published_duplicates(p_ssm text, p_name text)',
         'request_org_membership(p_slug text, p_message text)', 'list_join_requests(p_org uuid)', 'resolve_join_request(p_request uuid, p_decision text)', 'set_email_notifications(p_on boolean)', 'admin_mfa_required()',
         'gov_save_programme_me(p_programme uuid)', 'gov_confirm_programme(p_programme uuid, p_reason text)', 'gov_unsave_programme_me(p_programme uuid)', 'gov_list_saved_me()',
-        'order_action(p_order uuid, p_action text, p_note text)', 'set_order_details(p_order uuid, p_service_date date, p_deposit_note text)', 'admin_order_issues(p_limit integer)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 217 allow-listed public RPCs (1 programme re-confirmation, 3 for opportunity conditions, 62 up to Phase 4, 55 added by Phase 5, 24 added by Phase 6, 19 added by Phase 7, 19 added by the redesign, 5 added by the privacy controls, 1 added by transactional email, 1 administrator MFA policy read, 3 account-level saved programmes, 6 added by business links, duplicate flags and join requests, 3 for agreements, 1 delete request draft)');
+        'order_action(p_order uuid, p_action text, p_note text)', 'set_order_details(p_order uuid, p_service_date date, p_deposit_note text)', 'admin_order_issues(p_limit integer)',
+        'list_reviewed_opportunities(p_kind text, p_query text, p_within_days integer)', 'list_reviewed_opportunity_actions()', 'get_reviewed_opportunity_detail(p_kind text, p_id text)',
+        'review_opportunity_record(p_release text, p_kind text, p_id text, p_disposition text, p_reason text, p_review_until timestamp with time zone)',
+        'review_opportunity_action(p_release text, p_action text, p_reason text, p_review_until timestamp with time zone)',
+        'review_opportunity_rule(p_release text, p_rule_id text, p_rule jsonb, p_reason text)',
+        'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
+        'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)']) AS x ORDER BY x),
+  'S7.6 authenticated can execute exactly the 225 allow-listed public RPCs (217 previously approved plus eight opportunity RPCs)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)
@@ -357,7 +363,7 @@ select throws_ok($$ select token_hash from public.invitations $$, '42501', null,
 select tt.pg();
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
-  105, 'S6.6 inventory: exactly the 105 expected public tables exist (1 guide_progress, 1 expressions of interest, 3 for the directory taxonomy (business_category_groups, business_profile_categories, business_listing_categories), news_distributions, news_media, news_marks, news_reports, news_programmes, content_stats, 35 up to Phase 4, 19 from Phase 5, 11 from Phase 6, 16 from Phase 7, 6 from the redesign, 1 privacy_requests, email_preferences, org_join_requests, gov_saved_user, 2 for agreements (orders, deal_events); new tables must come with RLS tests)');
+  111, 'S6.6 inventory: exactly 111 expected public tables exist (105 on release branch plus six opportunity research tables; new tables must come with RLS tests)');
 
 select * from finish();
 rollback;
