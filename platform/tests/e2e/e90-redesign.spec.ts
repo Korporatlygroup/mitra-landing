@@ -92,8 +92,8 @@ test.describe.serial('business workspace journey', () => {
     await page.goto(`/en/orgs/${orgId}/business`);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/Good (morning|afternoon|evening)/);
     await expect(page.getByRole('group', { name: t('biz2.home.keyNumbers') })).toBeVisible();
-    await expect(page.getByRole('heading', { name: t('biz2.home.setupTitle') })).toBeVisible();
-    await expect(page.getByRole('link', { name: t('biz2.home.sProductsA') })).toBeVisible();
+    await expect(page.getByRole('heading', { name: t('checklist.title') })).toBeVisible();
+    await expect(page.locator('[data-checklist] a', { hasText: t('checklist.item.product.action') })).toBeAttached(); // required steps are done, so the list is collapsed
     await expect(page.getByRole('progressbar').first()).toBeVisible();
     // The side menu marks the current page and lists the groups.
     await expect(page.getByRole('link', { name: t('ws.menu.profileEdit'), exact: true })).toHaveAttribute('aria-current', 'page');

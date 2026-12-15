@@ -37,7 +37,7 @@ test('E11 a user without consent is sent to /account to accept, then lands back 
   await page.locator('#type-business').check();
   await page.locator('#name').fill(name);
   await page.locator('main form button[type=submit]').click();
-  await expect(page).toHaveURL(/\/en\/orgs\/[0-9a-f-]{36}\/members$/);
+  await expect(page).toHaveURL(/\/en\/orgs\/[0-9a-f-]{36}\/business\/quickstart/);
   expect(await sql(`select 1 from public.organisations where created_by = $1 and name = $2`, [u.id, name])).toHaveLength(1);
 
   // The account page no longer shows the consent prompt.
@@ -75,7 +75,7 @@ test('E11 accepting an invitation without consent goes through /account and then
   await page.getByRole('button', { name: t('consent.submit'), exact: true }).click();
 
   // Back on the same invitation link, which is now accepted (the refused attempt did not burn the token).
-  await expect(page).toHaveURL(/\/en\/orgs$/);
+  await expect(page).toHaveURL(new RegExp(`/en/orgs/${orgId}/business$`));
   expect(await roleOf(orgId, invitee.id)).toBe('staff');
 
   // And it is spent now.

@@ -2,9 +2,11 @@ import { deliveryPlace } from '@/lib/request-place';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import RecentActivity from '@/components/deals/RecentActivity';
 import StatusBadge from '@/components/shared/StatusBadge';
-import Icon, { type IconName } from '@/components/ui/Icon';
+import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { isEstablished, nextStepIndex, setupPath, showMedianReply, type SetupKey } from '@/lib/business-ui';
+import ChecklistPanel from '@/components/guide/Checklist';
+import { isEstablished, showMedianReply } from '@/lib/business-ui';
+import { loadChecklist } from '@/server/services/checklist';
 import { matchProgramme, rankMatches, type MatchResult } from '@/lib/gov-matching';
 import { toProgramme } from '@/lib/gov-relevance';
 import { listOrgProducts } from '@/server/services/biz-products';
@@ -15,8 +17,6 @@ import type { MemberRole } from '@/lib/permissions';
 import { getRolePermissions } from '@/server/services/orgs';
 import type { Db } from '@/server/services/result';
 import { getBusinessProfile, getRepresentative, getVerificationSummary } from '@/server/services/verification';
-
-const STEP_ICON: Record<SetupKey, IconName> = { business: 'store', listing: 'eye', offers: 'box', customers: 'search', assistance: 'money', opportunities: 'target' };
 
 interface Props {
   locale: string;
@@ -64,21 +64,12 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
   const waitingOnUs = enq.filter((e) => e.status === 'awaiting_seller' || e.status === 'open');
   const newRequests = requests.filter((r) => r.match_status === 'invited' && r.request_status === 'open');
   const revision = quo.filter((q) => q.status === 'revision_requested');
-  const draft = listing?.draft;
   const approved = claims.filter((c) => c.status === 'approved').length;
   const needsInfo = claims.some((c) => c.status === 'needs_info');
   const answeredHelp = govProfile?.ok ? govProfile.data.version >= 1 : false;
 
   const facts = {
-    hasProfile: Boolean(profile),
-    registrationDone: Boolean(profile && (profile.registration_status === 'unregistered' || profile.ssm_number)),
-    hasLocation: Boolean(profile?.state || profile?.region),
-    hasRepresentative: Boolean(rep?.full_name),
-    listingWritten: Boolean(draft?.headline && draft?.description),
     listingPublished: listing?.live_status === 'published',
-    offers: products.length + (draft?.services?.length ?? 0),
-    assistanceAnswered: answeredHelp,
-    requestsSeen: requests.length,
     enquiriesReceived: m?.enquiries_received ?? enq.length,
     quotesSent: m?.quotes_sent ?? 0,
     orders: ord.length,
@@ -119,9 +110,10 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
   if (approved === 0 && perms.has('verification:submit')) tasks.push({ key: 'verify', text: u('taskVerify'), href: `${base}/verification` });
   if (!answeredHelp && perms.has('assist:manage')) tasks.push({ key: 'assist', text: u('taskAssist'), href: '/business-help/find' });
 
-  const steps = setupPath(facts, base);
-  const nextIdx = nextStepIndex(steps);
-  const doneCount = steps.filter((s) => s.done).length;
+  const checklist = await loadChecklist(db, org.id, perms, base, {
+    profile, listing, products, rep, claims, govProfile, customerContacts: requests.length + (m?.enquiries_received ?? enq.length),
+  });
+  const panel = checklist ? <ChecklistPanel locale={locale} list={checklist} quickLabelWhenNew /> : null;
   const date = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' });
   const money = (v: string | number, c: string) => `${c} ${fmt.number(Number(v), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const dur = (mins: number) => (mins < 60 ? t('biz2.home.minutes', { n: Math.round(mins) }) : mins < 2880 ? t('biz2.home.hours', { n: Math.round(mins / 6) / 10 }) : t('biz2.home.days', { n: Math.round(mins / 144) / 10 }));
@@ -163,43 +155,7 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
     return (
       <div className="wide biz-dash">
         {header}
-        <section className="acard biz-setup" aria-labelledby="setup-h">
-          <div className="biz-setup-head">
-            <div>
-              <h2 id="setup-h">{t('deals.homeNext')}</h2>
-              <p className="mut">{u('setupIntro')}</p>
-            </div>
-            <div className="biz-setup-progress">
-              <div className="acard-bar" role="progressbar" aria-label={u('setupProgress')} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={doneCount}>
-                <i style={{ width: `${(doneCount / steps.length) * 100}%` }} />
-              </div>
-              <span>{u('setupOf', { done: doneCount, total: steps.length })}</span>
-            </div>
-          </div>
-          <ol className="biz-steps">
-            {steps.map((s, i) => (
-              <li key={s.key} className={s.done ? 'is-done' : i === nextIdx ? 'is-next' : undefined}>
-                <span className="biz-step-n" aria-hidden="true">
-                  {s.done ? <Icon name="check" size={16} stroke={3} /> : i + 1}
-                </span>
-                <span className="biz-step-text">
-                  <strong>
-                    <Icon name={STEP_ICON[s.key]} size={16} /> {u(`step.${s.key}.title`)}
-                  </strong>
-                  <span className="mut">{u(`step.${s.key}.text`)}</span>
-                </span>
-                {s.done ? (
-                  <span className="biz-step-done">{t('common.done')}</span>
-                ) : (
-                  <Link href={s.href} className={`btn btn-sm ${i === nextIdx ? 'btn-primary' : 'btn-secondary'}`}>
-                    {s.key === 'business' && !facts.hasProfile ? t('deals.quick.homeAction') : u(`step.${s.key}.action`)}
-                    <span className="sr">: {u(`step.${s.key}.title`)}</span>
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
+        {panel}
         {tasks.some((x) => x.key === 'info') ? (
           <p className="banner" role="note">
             <Link href={`${base}/verification`}>{u('taskInfo')}</Link>
@@ -222,6 +178,7 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
   return (
     <div className="wide biz-dash">
       {header}
+      {checklist && !checklist.complete ? panel : null}
       {tiles.length > 0 || showMedianReply(m) ? (
         <section aria-label={u('numbersLabel')} className="biz-tiles">
           {tiles.map((x) => (
@@ -346,7 +303,7 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
                 <p className="mut" style={{ margin: 0 }}>{answeredHelp ? u('oppNone') : u('oppAnswer')}</p>
                 {!answeredHelp && perms.has('assist:manage') ? (
                   <Link href="/business-help/find" className="btn btn-secondary btn-sm" style={{ alignSelf: 'flex-start' }}>
-                    {u('step.assistance.action')}
+                    {t('checklist.item.assistance.action')}
                   </Link>
                 ) : null}
               </>
@@ -374,6 +331,7 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
           </section>
         </aside>
       </div>
+      {checklist?.complete ? panel : null}
     </div>
   );
 }

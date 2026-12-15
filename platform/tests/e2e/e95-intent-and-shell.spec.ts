@@ -72,7 +72,7 @@ test.describe('One shell, a real Home, and the details gate', () => {
     for (const k of ['actionsTitle', 'newsTitle', 'govTitle', 'marketTitle']) {
       await expect(page.getByRole('heading', { level: 2, name: t(`apphome.${k}`) })).toBeVisible();
     }
-    await expect(page.getByRole('heading', { name: t('apphome.startTitle') })).toBeVisible(); // no organisation yet: the invitation to fill in details
+    await expect(page.getByRole('heading', { name: t('apphome.registerTitle') })).toBeVisible(); // sell intent, no details yet: one clear action
 
     for (const path of ['/en/news', '/en/directory', '/en/business-help', '/en/catalogue', '/en/sourcing' ]) {
       await page.goto(path);

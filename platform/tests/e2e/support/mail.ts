@@ -1,4 +1,4 @@
-import { MAILPIT_URL } from './env';
+import { BASE_URL, MAILPIT_URL } from './env';
 
 export interface Mail {
   id: string;
@@ -35,7 +35,8 @@ export async function clearMailbox(): Promise<void> {
   await fetch(`${MAILPIT_URL}/api/v1/messages`, { method: 'DELETE' }).catch(() => undefined);
 }
 
-const decode = (s: string) => s.replace(/&amp;/g, '&');
+// Mail links carry the stack's configured site URL (port 3000); an overridden E2E_BASE_URL (another port) must be honoured.
+const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/^https?:\/\/(127\.0\.0\.1|localhost):3000/, BASE_URL);
 export const CONFIRM_RE = /\/auth\/callback\?/;
 export const INVITE_RE = /\/(?:en|ta)\/invite\/[0-9a-f]{64}/;
 
@@ -49,6 +50,6 @@ export function confirmLink(mail: Mail): string {
 export function inviteLink(mail: Mail): string {
   const m = `${mail.text}\n${mail.html}`.match(/https?:\/\/[^\s"'<>)]*\/(?:en|ta)\/invite\/[0-9a-f]{64}/);
   if (!m) throw new Error('No invitation link in email');
-  return m[0];
+  return decode(m[0]);
 }
 export const tokenOf = (link: string) => link.slice(-64);

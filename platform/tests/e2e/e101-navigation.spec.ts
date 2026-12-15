@@ -24,8 +24,8 @@ test('E101 seller: grouped menu, short Home, My deals and Find customers tabs, n
   await page.waitForLoadState('networkidle');
 
   // Home of a new owner: the ordered setup path and shortcuts, no empty statistics; no unread-message or waiting-reply wording
-  await expect(page.locator('main')).toContainText(msg(L, 'uiBiz.home.step.business.title'));
-  await expect(page.locator('main .biz-steps > li')).toHaveCount(6);
+  await expect(page.locator('main')).toContainText(msg(L, 'checklist.item.basics.title'));
+  await expect(page.locator('main .biz-steps > li').first()).toBeVisible();
   await expect(page.getByRole('region', { name: msg(L, 'uiBiz.home.numbersLabel') })).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(/unread message|awaiting reply|waiting for your reply/i);
   const home = await links(page);

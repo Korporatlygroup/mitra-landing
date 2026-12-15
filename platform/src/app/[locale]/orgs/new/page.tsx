@@ -15,10 +15,10 @@ export default async function NewOrgPage({ params, searchParams }: { params: Pro
   const { locale } = await params;
   const sp = await searchParams;
   // The purpose only preselects an option. buy -> individual buyer; sell and both -> a business (which can both buy and sell).
-  const purpose = sp.purpose === 'buy' || sp.purpose === 'sell' || sp.purpose === 'both' ? sp.purpose : null;
+  const purpose = sp.purpose === 'buy' || sp.purpose === 'sell' || sp.purpose === 'both' || sp.purpose === 'partner' ? sp.purpose : null;
   const next = safeRedirectPath(typeof sp.next === 'string' ? sp.next : null, '');
   // Someone sent here to finish another task does not need a business of their own.
-  const defaultType = purpose === 'buy' || (!purpose && next) ? 'buyer' : 'business';
+  const defaultType = purpose === 'partner' ? 'partner' : purpose === 'buy' || (!purpose && next) ? 'buyer' : 'business';
   await requireSession({ locale, path: '/orgs/new', requireMfaIfNeeded: false });
   const t = await getTranslations({ locale, namespace: 'orgs' });
 
@@ -41,7 +41,7 @@ export default async function NewOrgPage({ params, searchParams }: { params: Pro
             <label htmlFor="type-buyer">{t('typeBuyer')}</label>
           </div>
           <div className="radio">
-            <input id="type-partner" type="radio" name="type" value="partner" aria-describedby="type-partner-hint" />
+            <input id="type-partner" type="radio" name="type" value="partner" defaultChecked={defaultType === 'partner'} aria-describedby="type-partner-hint" />
             <label htmlFor="type-partner">{t('typePartner')}</label>
           </div>
           <p id="type-partner-hint" className="hint">

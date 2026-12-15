@@ -163,3 +163,7 @@ button.biz-tab { cursor: pointer; font-family: inherit; }
   table.stack.biz-table td:first-child::before { content: none; }
   table.stack.biz-table .biz-actions { align-items: center; }
 }
+.biz-setup summary { cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: flex-end; list-style: none; }
+.biz-setup summary::-webkit-details-marker { display: none; }
+.biz-setup .biz-h2 { margin: 18px 0 4px; font-size: 1rem; }
+.biz-steps li .chip-x { flex: none; }
