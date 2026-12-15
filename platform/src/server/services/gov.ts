@@ -121,6 +121,18 @@ export const listGovProgrammes = (db: Db, p: { fundingType?: string | null; cate
     p_category: p.category || null,
   });
 
+/** Read all catalogue pages for views that filter and rank programmes in memory. */
+export async function listAllGovProgrammes(db: Db, p: { category?: string | null; q?: string } = {}): Promise<Result<GovProgrammeRow[]>> {
+  const programmes: GovProgrammeRow[] = [];
+  for (let offset = 0; offset < 1000; offset += 100) {
+    const page = await listGovProgrammes(db, { ...p, limit: 100, offset });
+    if (!page.ok) return page;
+    programmes.push(...page.data);
+    if (page.data.length < 100) break;
+  }
+  return ok(programmes);
+}
+
 export const getGovProgramme = (db: Db, slug: string) => rpc<GovProgrammeDetail>(db, 'gov_get_programme', { p_slug: slug });
 export const getGovProfile = (db: Db, org: string) => rpc<GovProfile>(db, 'gov_get_profile', { p_org: org });
 /**

@@ -11,7 +11,7 @@ import { FUNDING_PURPOSES, OPPORTUNITY_TYPES, rankRelevant, relevance, toProgram
 import { daysUntil, PUBLIC_STATUSES, publicStatus } from '@/lib/gov-status';
 import { eligibleAssistOrgs, INDUSTRIES } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
-import { getMatchProfile, listGovProgrammes, listMyGovSaved, type GovProgrammeRow } from '@/server/services/gov';
+import { getMatchProfile, listAllGovProgrammes, listMyGovSaved, type GovProgrammeRow } from '@/server/services/gov';
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
 
@@ -90,7 +90,7 @@ export default async function BusinessHelpHome({
   const org = (wanted ? orgs.find((m) => m.org.id === wanted) : null) ?? orgs[0] ?? null;
 
   const [listRes, profileRes, savedRes] = await Promise.all([
-    supabase ? listGovProgrammes(supabase, { limit: 100 }) : null,
+    supabase ? listAllGovProgrammes(supabase) : null,
     supabase && org ? getMatchProfile(supabase, org.org.id) : null,
     supabase ? listMyGovSaved(supabase) : null,
   ]);
