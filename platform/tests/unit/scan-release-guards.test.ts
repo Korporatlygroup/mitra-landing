@@ -16,10 +16,11 @@ vi.mock('@/server/privileged', () => {
 beforeEach(() => void (calls.length = 0));
 afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers(); });
 
-async function sweep() {
+async function sweep(query = '') {
   const { POST } = await import('@/app/api/v1/jobs/rescan/route');
   vi.stubEnv('CRON_SECRET', 's');
-  return POST(new Request('http://x/api/v1/jobs/rescan', { method: 'POST', headers: { authorization: 'Bearer s' } }) as never);
+  const url = new URL(`http://x/api/v1/jobs/rescan${query}`);
+  return POST(Object.assign(new Request(url, { method: 'POST', headers: { authorization: 'Bearer s' } }), { nextUrl: url }) as never);
 }
 
 describe('the new cron starts the scan sweep and nothing else', () => {
@@ -29,6 +30,11 @@ describe('the new cron starts the scan sweep and nothing else', () => {
     expect(calls).toContain('claimScans');
     expect(calls).not.toContain('sendSourcingReminders');
     expect(calls).not.toContain('cleanupSourcingDocuments');
+  });
+  it('runs the sourcing tasks only when a caller asks', async () => {
+    vi.stubEnv('CLAMD_HOST', '127.0.0.1');
+    await sweep('?sourcing=1');
+    expect(calls).toContain('sendSourcingReminders');
   });
   it('adds only the rescan job to the schedule', () => {
     expect(read('cf-entry.mjs')).toContain("[['notify', env.CRON_SECRET], ['rescan', env.CRON_SECRET]]");
