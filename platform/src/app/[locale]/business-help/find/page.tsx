@@ -7,7 +7,7 @@ import { toProgramme } from '@/lib/gov-relevance';
 import { CATEGORIES } from '@/lib/gov-status';
 import { eligibleAssistOrgs, GOV_NEEDS, NEED_TO_FUNDING, parseNeed } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
-import { getMatchProfile, listGovProgrammes, listMyGovSaved } from '@/server/services/gov';
+import { getMatchProfile, listAllGovProgrammes, listMyGovSaved } from '@/server/services/gov';
 import { listMyMemberships } from '@/server/services/orgs';
 import { requireSession } from '@/server/session';
 import EmptyState from '@/components/shared/EmptyState';
@@ -50,7 +50,7 @@ export default async function FindPage({
   const savedRes = await listMyGovSaved(supabase);
   const savedIds = new Set(savedRes.ok ? savedRes.data.map((s) => s.programme_id) : []);
 
-  const listRes = await listGovProgrammes(supabase, { limit: 100, category, q });
+  const listRes = await listAllGovProgrammes(supabase, { category, q });
   const all = listRes.ok ? listRes.data : [];
   const types = need ? NEED_TO_FUNDING[need] : null;
   const rows = types ? all.filter((p) => p.funding_type && types.includes(p.funding_type)) : all;
