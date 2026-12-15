@@ -34,18 +34,27 @@ export class ClamAvScanner extends Container {
 
   /** Starts the container if it is asleep and waits until clamd answers VERSION with a loaded database. */
   private async ready() {
-    const deadline = Date.now() + READY_TIMEOUT_MS;
+    const began = Date.now();
+    console.log('scanner: starting', { running: this.ctx.container!.running });
     await this.start();
-    while (Date.now() < deadline) {
+    console.log('scanner: container started', { ms: Date.now() - began });
+    let last = 'no reply';
+    while (Date.now() - began < READY_TIMEOUT_MS) {
       try {
-        const version = parseVersion(await this.exchange([new TextEncoder().encode('zVERSION\0')], 5_000));
-        if (version) return version;
-      } catch {
-        // not listening yet
+        const reply = await this.exchange([new TextEncoder().encode('zVERSION\0')], 5_000);
+        const version = parseVersion(reply);
+        if (version) {
+          console.log('scanner: ready', { ms: Date.now() - began, engine: version.engine });
+          return version;
+        }
+        last = `reply: ${reply.slice(0, 80)}`;
+      } catch (error) {
+        last = error instanceof Error ? error.message : String(error); // not listening yet
       }
       this.renewActivityTimeout();
       await new Promise((resolve) => setTimeout(resolve, 1_000));
     }
+    console.error('scanner: not ready', { ms: Date.now() - began, running: this.ctx.container!.running, last });
     return null;
   }
 
