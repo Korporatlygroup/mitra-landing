@@ -21,6 +21,11 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
   if (kind) query = query.eq('kind', kind);
   const { data, error } = await query;
   const rows = (data ?? []) as RecordRow[];
+  const programmeIds = rows.filter(r => r.kind === 'programme').map(r => r.external_id);
+  const ruleResult = programmeIds.length ? await ctx.session.supabase.from('opportunity_rules')
+    .select('release_id,programme_id,rule_id,payload,approved,review_reason')
+    .in('release_id', [...new Set(rows.map(r => r.release_id))]).in('programme_id', programmeIds) : null;
+  const rules = (ruleResult?.data ?? []) as { release_id: string; programme_id: string; rule_id: string; payload: Record<string, unknown>; approved: boolean; review_reason: string | null }[];
   const sourceIds = [...new Set(rows.flatMap(r => Array.isArray(r.payload.source_ids) ? r.payload.source_ids.filter((id): id is string => typeof id === 'string') : []))];
   const sourceResult = sourceIds.length ? await ctx.session.supabase.from('opportunity_sources').select('release_id,source_id,payload').in('release_id', [...new Set(rows.map(r => r.release_id))]).in('source_id', sourceIds) : null;
   const sources = new Map(((sourceResult?.data ?? []) as SourceRow[]).map(s => [`${s.release_id}:${s.source_id}`, s.payload]));
@@ -48,6 +53,15 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
         return <li key={id}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{source?.title ?? id} · {new URL(href).hostname}</a> : id} {source?.checked_on && `· checked ${source.checked_on}`} {source?.access && `· ${source.access}`}</li>;
       })}</ul>}
       {r.reason && <p>Decision: {r.reason}</p>}
+      {r.kind === 'programme' && <details><summary>Eligibility evidence ({rules.filter(x => x.release_id === r.release_id && x.programme_id === r.external_id).length} rules)</summary>
+        <p>Research rules are not used for matching until source quotes, input mapping and approval are checked individually.</p>
+        <ul>{rules.filter(x => x.release_id === r.release_id && x.programme_id === r.external_id).map(x => <li key={x.rule_id}>
+          <strong>{x.rule_id}</strong> · {String(x.payload.profile_field ?? '')} {String(x.payload.operator ?? '')} {String(x.payload.value ?? '')}
+          {' · '}{x.approved ? 'approved' : 'not approved'}{x.review_reason && ` · ${x.review_reason}`}
+          {typeof x.payload.evidence_url === 'string' && safeHttpsUrl(x.payload.evidence_url) && <> · <a href={safeHttpsUrl(x.payload.evidence_url)!} target="_blank" rel="noopener noreferrer">Evidence</a></>}
+        </li>)}</ul>
+      </details>}
+      {r.kind === 'programme' && r.disposition === 'verified' && ctx.canReview && <p><a href={`/${locale}/admin/business-help/programmes/new?researchRelease=${encodeURIComponent(r.release_id)}&researchId=${encodeURIComponent(r.external_id)}`}>Prepare Navigator proposal</a></p>}
       {(ctx.canReview || ctx.canPublish && r.disposition === 'verified') && <form action={reviewResearch} style={{ display: 'grid', gap: 10, maxWidth: 600 }}>
         <input type="hidden" name="locale" value={locale}/><input type="hidden" name="release" value={r.release_id}/>
         <input type="hidden" name="kind" value={r.kind}/><input type="hidden" name="id" value={r.external_id}/>

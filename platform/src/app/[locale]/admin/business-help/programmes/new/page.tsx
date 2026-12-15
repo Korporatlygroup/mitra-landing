@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Adds a programme by hand from an official page. It is only proposed here: a different administrator approves it. */
-export default async function NewProgrammePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ source?: string; info?: string }> }) {
+export default async function NewProgrammePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ source?: string; info?: string; researchRelease?: string; researchId?: string }> }) {
   const { locale } = await params;
   const sp = await searchParams;
   const ctx = await requireGovAdmin(locale, '/admin/business-help/programmes/new');
@@ -25,6 +25,17 @@ export default async function NewProgrammePage({ params, searchParams }: { param
   const defaultSourceId = sp.source && UUID.test(sp.source) ? sp.source : undefined;
   // A link from the page-changes queue pre-fills the official page; the form and the database check it again.
   const info = sp.info && /^https:\/\/\S{1,480}$/.test(sp.info) ? sp.info : undefined;
+  // Research may prefill a proposal, but never creates a published programme or imports unapproved matching rules.
+  const research = sp.researchRelease && sp.researchId && sp.researchRelease.length < 120 && sp.researchId.length < 160
+    ? await ctx.session.supabase.from('opportunity_research').select('payload,disposition')
+      .eq('release_id', sp.researchRelease).eq('kind', 'programme').eq('external_id', sp.researchId).maybeSingle()
+    : null;
+  const payload = research?.data?.disposition === 'verified' ? research.data.payload as Record<string, unknown> : null;
+  const officialUrl = payload?.official_programme_url;
+  const initial = payload && typeof officialUrl === 'string' && /^https:\/\/\S{1,480}$/.test(officialUrl)
+    ? { name: String(payload.official_name ?? '').slice(0, 200), description: String(payload.description ?? '').slice(0, 4000),
+        info_url: officialUrl, application_status: 'unknown' }
+    : info ? { info_url: info } : {};
 
   return (
     <>
@@ -34,6 +45,7 @@ export default async function NewProgrammePage({ params, searchParams }: { param
       <p role="note" className="card">
         {t('manual.notice')}
       </p>
+      {payload && <p role="note" className="card">Research details are prefilled for review. Confirm the official source, programme cycle, application status and any duplicate before proposing. Eligibility rules are excluded until individually validated.</p>}
       {sources.length === 0 ? (
         <p role="status">
           {t('manual.noSource')}{' '}
@@ -44,7 +56,7 @@ export default async function NewProgrammePage({ params, searchParams }: { param
           ) : null}
         </p>
       ) : (
-        <ProgrammeForm locale={locale} sources={sources} defaultSourceId={defaultSourceId} initial={info ? { info_url: info } : {}} />
+        <ProgrammeForm locale={locale} sources={sources} defaultSourceId={defaultSourceId} initial={initial} />
       )}
     </>
   );
