@@ -6,7 +6,8 @@ import { requireSession } from './session';
  * The flags are UI hints so a person only sees what they may use: the database enforces every permission again.
  */
 export async function requireGovAdmin(locale: string, path: string) {
-  const session = await requireSession({ locale, path, requireMfaIfNeeded: false });
+  const researchPublication = path.startsWith('/admin/business-help/research');
+  const session = await requireSession({ locale, path, requireMfaIfNeeded: !researchPublication });
   const mine = session.memberships.find((m) => m.org.type === 'mitra');
   const perms = mine ? await getRolePermissions(session.supabase, mine.role) : new Set<string>();
   return {
