@@ -87,7 +87,7 @@ describe('rescan batching', () => {
   });
   it('the route uses the batch constant and keeps strict auth', () => {
     const route = read('src/app/api/v1/jobs/rescan/route.ts');
-    expect(route).toContain('RESCAN_BATCH');
+    expect(route).toContain('runScanQueue(');
     expect(route).toContain('status: 401');
     expect(route).toContain('status: 404');
   });

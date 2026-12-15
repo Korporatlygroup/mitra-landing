@@ -138,7 +138,7 @@ for (const locale of ['en', 'ta', 'ms'] as const) {
     expect((await sql<{ n: number }>(
       'select count(*)::int as n from private.sourcing_storage_cleanup where storage_path=$1', [path]))[0]!.n).toBe(1);
     await sql("update private.sourcing_storage_cleanup set queued_at=now()-interval '11 minutes' where storage_path=$1", [path]);
-    const cleaned = await page.request.post('/api/v1/jobs/rescan', {
+    const cleaned = await page.request.post('/api/v1/jobs/rescan?sourcing=1', {
       headers: { authorization: `Bearer ${CRON_SECRET}` },
     });
     expect(cleaned.status()).toBe(200);

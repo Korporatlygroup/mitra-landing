@@ -178,6 +178,52 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # Malware scanner against REAL ClamAV. Deliberately not part of the required "Platform" check: it pulls the official image from
+  # Docker Hub, and a pull limit or outage there must not block unrelated changes.
+  scanner:
+    name: Malware scanner (real ClamAV and container class)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: platform
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: platform/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Reserve the local stack ports
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329,54420-54429
+
+      - name: Start local Supabase
+        run: npx supabase start
+
+      - name: Write local env file (local demo keys only)
+        run: node scripts/write-local-env.mjs
+
+      - name: Build and start ClamAV
+        run: |
+          docker build -t inok-clamav deploy/clamav
+          docker run -d --name inok-clamav --cpus 0.5 --memory 4g -p 127.0.0.1:53310:3310 inok-clamav
+          timeout 600 bash -c 'until (exec 3<>/dev/tcp/127.0.0.1/53310 && printf "zPING\\0" >&3 && timeout 2 head -c 4 <&3 | grep -q PONG) 2>/dev/null; do sleep 2; done'
+
+      - name: Upload, scan and approval against real ClamAV
+        run: CLAMAV_TEST_PORT=53310 npx vitest run --project integration tests/integration/clamav-real.test.ts
+
+      - name: Container class in workerd (wrangler dev)
+        run: |
+          docker rm -f inok-clamav
+          npx wrangler dev -c tests/scanner/wrangler.jsonc --ip 127.0.0.1 --port 8799 > scanner-dev.log 2>&1 &
+          timeout 600 bash -c 'until grep -q "Ready on" scanner-dev.log; do sleep 2; done' || { cat scanner-dev.log; exit 1; }
+          node tests/scanner/run.mjs || { cat scanner-dev.log; exit 1; }
+
   platform:
     name: Platform (lint, types, unit, database, integration, build, E2E)
     runs-on: ubuntu-latest

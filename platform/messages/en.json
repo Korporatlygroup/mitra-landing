@@ -1129,7 +1129,10 @@
     "download": "Download",
     "removed": "Document removed.",
     "none": "No documents yet.",
-    "noScanner": "Virus checking is not set up yet. Your files are stored privately and nobody can open them, so this item cannot be approved until they are checked."
+    "noScanner": "Virus checking is not set up yet. Your files are stored privately and nobody can open them, so this item cannot be approved until they are checked.",
+    "scanEncrypted": "Password protected: it cannot be checked. Send an unlocked copy.",
+    "scanReplace": "This file cannot be checked. Send a new copy.",
+    "scanRunning": "Security scan in progress"
   },
   "ver": {
     "title": "Verification",
@@ -1139,6 +1142,7 @@
     "yourNote": "Your note",
     "docsTitle": "Documents",
     "addDocs": "Add documents",
+    "resubmitHint": "Up to 5 files go with each submission: the new files first, then the most recent earlier ones. Files already sent stay in the review history.",
     "resubmit": "Send again",
     "send": "Send for review",
     "withdraw": "Withdraw",
@@ -1225,7 +1229,17 @@
       "enquiry_message": "You have a new message in a conversation",
       "referral_proposed": "Another business was suggested for your enquiry",
       "referral_consented": "The customer agreed to the suggested business",
-      "referral_accepted": "The suggested business accepted your enquiry"
+      "referral_accepted": "The suggested business accepted your enquiry",
+      "verification_file_rejected": "An uploaded file was rejected by the security scan",
+      "verification_file_replace": "An uploaded file needs to be sent again",
+      "verification_scan_delayed": "The security scan of an uploaded file could not be completed",
+      "verification_scan_stuck": "A file scan has stopped and needs a reviewer",
+      "supplier_file_rejected": "An uploaded file was rejected by the security scan",
+      "supplier_file_replace": "An uploaded file needs to be sent again",
+      "supplier_scan_delayed": "The security scan of an uploaded file could not be completed",
+      "product_file_rejected": "An uploaded file was rejected by the security scan",
+      "product_file_replace": "An uploaded file needs to be sent again",
+      "product_scan_delayed": "The security scan of an uploaded file could not be completed"
     },
     "sub": "What happened in your workspace, newest first.",
     "tAll": "All",
@@ -1290,7 +1304,9 @@
     },
     "evidenceWarning": "Warning: at least one attached document is not clean or has not been scanned yet. You cannot approve until every document is scanned and safe.",
     "noScanner": "No virus scanner is set up yet. These files stay pending and nobody can open them.",
-    "approveBlocked": "Approval is not available: every document must pass the security scan first. You can still ask for more information or reject."
+    "approveBlocked": "Approval is not available: every document must pass the security scan first. You can still ask for more information or reject.",
+    "scanQueued": "Scan queued. It runs within a few minutes; reload this page later.",
+    "retryStuck": "Retry stopped file scans"
   },
   "dir": {
     "title": "Find a business",
@@ -2488,7 +2504,17 @@
         "gov_unavailable": "Nothing to do. You can remove it from your saved list.",
         "gov_reminder": "Open your saved programmes to see what is due.",
         "gov_recheck": "Check the programme page again before you apply.",
-        "other": "Open it to see the details."
+        "other": "Open it to see the details.",
+        "verification_file_rejected": "Upload a clean copy",
+        "verification_file_replace": "Upload a new, unlocked copy",
+        "verification_scan_delayed": "No action yet: the team will run the scan again",
+        "verification_scan_stuck": "Open the review and run the scan again",
+        "supplier_file_rejected": "Upload a clean copy",
+        "supplier_file_replace": "Upload a new, unlocked copy",
+        "supplier_scan_delayed": "No action yet: the team will run the scan again",
+        "product_file_rejected": "Upload a clean copy",
+        "product_file_replace": "Upload a new, unlocked copy",
+        "product_scan_delayed": "No action yet: the team will run the scan again"
       }
     },
     "search": {

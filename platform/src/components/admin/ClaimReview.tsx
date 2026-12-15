@@ -4,6 +4,7 @@ import StatusChip from '@/components/StatusChip';
 import { scanNowAction, startReviewAction } from '@/app/[locale]/admin/verification/actions';
 import type { Db } from '@/server/services/result';
 import { scannerConfigured } from '@/server/scanner';
+import { scanLabelKey } from '@/lib/scan-status';
 import { getClaim, getOrgName, listAttachedDocuments, listEvents } from '@/server/services/verification';
 import DecisionForm from './DecisionForm';
 
@@ -72,7 +73,7 @@ export default async function ClaimReview({ claimId, locale, db, canDecide, head
               <li key={d.id} className="card" style={{ boxShadow: 'none' }}>
                 <strong>{d.display_name}</strong> &middot; {t(`docTypes.${d.doc_type}`)}
                 <br />
-                {t('adminVer.scan')}: {t(`documents.${{ clean: 'scanClean', pending: 'scanPending', infected: 'scanInfected', failed: 'scanFailed' }[d.scan_status]}`)}
+                {t('adminVer.scan')}: {t(`documents.${scanLabelKey(d)}`)}
                 <br />
                 {d.scan_status === 'clean' ? <a href={`/api/v1/documents/${d.id}`}>{t('adminVer.download')}</a> : null}
               </li>
@@ -86,7 +87,7 @@ export default async function ClaimReview({ claimId, locale, db, canDecide, head
           </p>
         ) : null}
         {unscanned && !scannerConfigured() ? <p role="note">{t('adminVer.noScanner')}</p> : null}
-        {unscanned && scannerConfigured() ? <ActionForm action={scanNowAction} submitLabel={t('adminVer.scanNow')} variant="secondary" className="inline-form" /> : null}
+        {unscanned && scannerConfigured() ? <ActionForm action={scanNowAction} submitLabel={t('adminVer.scanNow')} variant="secondary" className="inline-form">{hiddenIds}</ActionForm> : null}
       </section>
 
       {claim.status === 'submitted' ? (

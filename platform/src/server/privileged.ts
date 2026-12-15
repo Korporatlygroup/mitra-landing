@@ -1,5 +1,6 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
+import type { ScanJob, ScanKind } from './scan-queue';
 
 /**
  * The ONLY module allowed to read the service key or create a service-role client (enforced by a unit test).
@@ -374,6 +375,39 @@ export async function listUnscannedProductMedia(limit: number): Promise<{ id: st
   } catch {
     return [];
   }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Malware scan queue (migration 274): see server/scan-queue.ts.
+// ---------------------------------------------------------------------------------------------------------------
+
+export async function claimScans(limit: number): Promise<ScanJob[]> {
+  const { data, error } = await serviceClient().rpc('service_claim_scans', { p_limit: limit });
+  if (error) console.error('scan claim failed', { code: error.code });
+  return (data ?? []) as ScanJob[];
+}
+
+export async function finishScan(job: ScanJob, result: string, engine: string, sha256: string | null): Promise<boolean> {
+  const { data, error } = await serviceClient().rpc('service_finish_scan', {
+    p_kind: job.kind, p_id: job.id, p_lease: job.lease, p_result: result, p_engine: engine, p_sha256: sha256,
+  });
+  if (error) console.error('scan result not recorded', { code: error.code });
+  return !error && data !== 'stale';
+}
+
+export async function listScanPurges(limit: number): Promise<{ kind: ScanKind; id: string; storage_path: string }[]> {
+  const { data, error } = await serviceClient().rpc('service_list_scan_purges', { p_limit: limit });
+  return error ? [] : ((data ?? []) as { kind: ScanKind; id: string; storage_path: string }[]);
+}
+
+export async function completeScanPurge(kind: ScanKind, id: string): Promise<void> {
+  const { error } = await serviceClient().rpc('service_complete_scan_purge', { p_kind: kind, p_id: id });
+  if (error) console.error('scan purge not recorded', { code: error.code });
+}
+
+export async function requeueScans(claimId: string | null): Promise<void> {
+  const { error } = await serviceClient().rpc('service_requeue_scans', { p_claim: claimId });
+  if (error) console.error('scan requeue failed', { code: error.code });
 }
 
 // ---------------------------------------------------------------------------------------------------------------

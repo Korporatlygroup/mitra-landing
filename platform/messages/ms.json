@@ -1129,7 +1129,10 @@
     "download": "Muat turun",
     "removed": "Dokumen dibuang.",
     "none": "Belum ada dokumen.",
-    "noScanner": "Semakan virus belum disediakan. Fail anda disimpan secara peribadi dan tiada sesiapa boleh membukanya, jadi item ini tidak boleh diluluskan sehingga fail diperiksa."
+    "noScanner": "Semakan virus belum disediakan. Fail anda disimpan secara peribadi dan tiada sesiapa boleh membukanya, jadi item ini tidak boleh diluluskan sehingga fail diperiksa.",
+    "scanEncrypted": "Dilindungi kata laluan: tidak dapat disemak. Hantar salinan yang tidak berkunci.",
+    "scanReplace": "Fail ini tidak dapat disemak. Hantar salinan baharu.",
+    "scanRunning": "Imbasan keselamatan sedang berjalan"
   },
   "ver": {
     "title": "Semakan",
@@ -1139,6 +1142,7 @@
     "yourNote": "Nota anda",
     "docsTitle": "Dokumen",
     "addDocs": "Tambah dokumen",
+    "resubmitHint": "Sehingga 5 fail dihantar bagi setiap penghantaran: fail baharu dahulu, kemudian fail terdahulu yang terkini. Fail yang telah dihantar kekal dalam sejarah semakan.",
     "resubmit": "Hantar semula",
     "send": "Hantar untuk semakan",
     "withdraw": "Tarik balik",
@@ -1225,7 +1229,17 @@
       "enquiry_message": "Anda menerima mesej baharu dalam perbualan",
       "referral_proposed": "Perniagaan lain dicadangkan untuk pertanyaan anda",
       "referral_consented": "Pelanggan bersetuju dengan perniagaan yang dicadangkan",
-      "referral_accepted": "Perniagaan yang dicadangkan menerima pertanyaan anda"
+      "referral_accepted": "Perniagaan yang dicadangkan menerima pertanyaan anda",
+      "verification_file_rejected": "Fail yang dimuat naik ditolak oleh imbasan keselamatan",
+      "verification_file_replace": "Fail yang dimuat naik perlu dihantar semula",
+      "verification_scan_delayed": "Imbasan keselamatan fail tidak dapat diselesaikan",
+      "verification_scan_stuck": "Imbasan fail terhenti dan memerlukan penyemak",
+      "supplier_file_rejected": "Fail yang dimuat naik ditolak oleh imbasan keselamatan",
+      "supplier_file_replace": "Fail yang dimuat naik perlu dihantar semula",
+      "supplier_scan_delayed": "Imbasan keselamatan fail tidak dapat diselesaikan",
+      "product_file_rejected": "Fail yang dimuat naik ditolak oleh imbasan keselamatan",
+      "product_file_replace": "Fail yang dimuat naik perlu dihantar semula",
+      "product_scan_delayed": "Imbasan keselamatan fail tidak dapat diselesaikan"
     },
     "sub": "Apa yang berlaku dalam ruang kerja anda, terbaharu dahulu.",
     "tAll": "Semua",
@@ -1290,7 +1304,9 @@
     },
     "evidenceWarning": "Amaran: sekurang-kurangnya satu dokumen yang dilampirkan tidak bersih atau belum diimbas. Anda tidak boleh meluluskan sehingga setiap dokumen diimbas dan selamat.",
     "noScanner": "Pengimbas virus belum disediakan. Fail ini kekal menunggu dan tiada sesiapa boleh membukanya.",
-    "approveBlocked": "Kelulusan tidak tersedia: setiap dokumen mesti lulus imbasan keselamatan dahulu. Anda masih boleh meminta maklumat tambahan atau menolak."
+    "approveBlocked": "Kelulusan tidak tersedia: setiap dokumen mesti lulus imbasan keselamatan dahulu. Anda masih boleh meminta maklumat tambahan atau menolak.",
+    "scanQueued": "Imbasan dimasukkan ke dalam giliran. Ia dijalankan dalam beberapa minit; muat semula halaman ini kemudian.",
+    "retryStuck": "Cuba semula imbasan fail yang terhenti"
   },
   "dir": {
     "title": "Cari perniagaan",
@@ -2488,7 +2504,17 @@
         "gov_unavailable": "Tiada tindakan diperlukan. Anda boleh membuangnya daripada senarai simpanan.",
         "gov_reminder": "Buka program yang disimpan untuk melihat apa yang perlu dibuat.",
         "gov_recheck": "Semak halaman program sekali lagi sebelum anda memohon.",
-        "other": "Bukanya untuk melihat butiran."
+        "other": "Bukanya untuk melihat butiran.",
+        "verification_file_rejected": "Muat naik salinan yang bersih",
+        "verification_file_replace": "Muat naik salinan baharu yang tidak berkunci",
+        "verification_scan_delayed": "Tiada tindakan buat masa ini: pasukan akan mengimbas semula",
+        "verification_scan_stuck": "Buka semakan dan jalankan imbasan semula",
+        "supplier_file_rejected": "Muat naik salinan yang bersih",
+        "supplier_file_replace": "Muat naik salinan baharu yang tidak berkunci",
+        "supplier_scan_delayed": "Tiada tindakan buat masa ini: pasukan akan mengimbas semula",
+        "product_file_rejected": "Muat naik salinan yang bersih",
+        "product_file_replace": "Muat naik salinan baharu yang tidak berkunci",
+        "product_scan_delayed": "Tiada tindakan buat masa ini: pasukan akan mengimbas semula"
       }
     },
     "search": {

@@ -1,0 +1,9 @@
+// Local harness only (`wrangler dev`); it has no route and is never deployed.
+{
+  "name": "inok-scanner-local-test",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  "containers": [{ "class_name": "ClamAvScanner", "image": "../../deploy/clamav/Dockerfile", "instance_type": "standard-1", "max_instances": 1 }],
+  "durable_objects": { "bindings": [{ "name": "CLAMAV", "class_name": "ClamAvScanner" }] },
+  "migrations": [{ "tag": "clamav-v1", "new_sqlite_classes": ["ClamAvScanner"] }],
+}

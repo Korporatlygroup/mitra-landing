@@ -75,6 +75,11 @@ export async function ingestDocument(deps: IngestDeps, input: IngestInput): Prom
     await deps.recordRejected(orgId, userId, claimType, 'infected', hash);
     return { ok: false, errorKey: 'file_infected' };
   }
+  // Password protected or too complex to look inside: never accepted as clean.
+  if (scan.status === 'unscannable') {
+    await deps.recordRejected(orgId, userId, claimType, 'unsafe_content', hash);
+    return { ok: false, errorKey: 'file_unsafe_content' };
+  }
   // Clean => usable now. Unavailable / error => quarantine: stored privately, "pending", never served until a scan succeeds.
   const scanStatus: 'clean' | 'pending' = scan.status === 'clean' ? 'clean' : 'pending';
 
@@ -105,11 +110,14 @@ export async function ingestDocument(deps: IngestDeps, input: IngestInput): Prom
 
 // ---------------------------------------------------------------------------------------------------------------
 
+/** Why an item is not clean although the scanner did not call it infected. Only 'unavailable' is tried again. */
+export type ScanDetail = { reason?: 'encrypted' | 'limits' | 'integrity' | 'unavailable'; sha256?: string };
+
 export interface RescanDeps {
-  list(limit: number): Promise<{ id: string; storage_path: string; mime_type: string }[]>;
+  list(limit: number): Promise<{ id: string; storage_path: string; mime_type: string; sha256?: string }[]>;
   download(path: string): Promise<Uint8Array | null>;
   scan(bytes: Uint8Array): Promise<ScanOutcome>;
-  setResult(docId: string, status: 'clean' | 'infected' | 'failed', engine: string): Promise<boolean>;
+  setResult(docId: string, status: 'clean' | 'infected' | 'failed', engine: string, detail?: ScanDetail): Promise<boolean>;
   remove(path: string): Promise<boolean>;
 }
 
@@ -132,8 +140,15 @@ export async function rescanPending(deps: RescanDeps, limit = RESCAN_BATCH): Pro
     summary.checked++;
     const bytes = await deps.download(doc.storage_path);
     if (!bytes) {
-      // Missing object: stamp it 'failed' so it rotates to the back of the queue instead of starving newer documents.
-      await deps.setResult(doc.id, 'failed', 'storage');
+      // Missing object or storage error: stamp it 'failed' so it rotates to the back of the queue instead of starving newer documents.
+      await deps.setResult(doc.id, 'failed', 'storage', { reason: 'unavailable' });
+      summary.waiting++;
+      continue;
+    }
+    // The result must belong to exactly the bytes that were registered.
+    const sha256 = sha256Hex(bytes);
+    if (doc.sha256 && doc.sha256 !== sha256) {
+      await deps.setResult(doc.id, 'failed', 'integrity', { reason: 'integrity' });
       summary.waiting++;
       continue;
     }
@@ -145,12 +160,17 @@ export async function rescanPending(deps: RescanDeps, limit = RESCAN_BATCH): Pro
         break;
       }
       // Scanner down or erroring: rotate the document to the back of the queue (it stays listed and is retried).
-      await deps.setResult(doc.id, 'failed', outcome.engine);
+      await deps.setResult(doc.id, 'failed', outcome.engine, { reason: 'unavailable' });
+      summary.waiting++;
+      continue;
+    }
+    if (outcome.status === 'unscannable') {
+      await deps.setResult(doc.id, 'failed', outcome.engine, { reason: outcome.reason });
       summary.waiting++;
       continue;
     }
     if (outcome.status === 'clean') {
-      if (await deps.setResult(doc.id, 'clean', outcome.engine)) summary.clean++;
+      if (await deps.setResult(doc.id, 'clean', outcome.engine, { sha256 })) summary.clean++;
       else summary.waiting++;
       continue;
     }

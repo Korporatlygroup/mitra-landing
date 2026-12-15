@@ -57,6 +57,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ rf
     }
     const scan = await scanBytes(stored);
     if (scan.status === 'infected') return jsonFail('file_infected');
+    if (scan.status === 'unscannable') return jsonFail('file_unsafe_content');
     if (scan.status !== 'clean') return jsonFail('upload_failed');
     const path = `sourcing/${randomUUID()}.${valid.storageExt}`;
     if (!(await priv.queueSourcingCleanup(path))) return jsonFail('upload_failed');
