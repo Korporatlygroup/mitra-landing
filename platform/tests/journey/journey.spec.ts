@@ -96,9 +96,9 @@ test('whole platform journey at laptop size', async ({ browser }) => {
   await sp.locator('#name').fill(bizName);
   await shot(sp, 'org-new', 'Create an organisation', 'Business, buyer or partner.');
   await sp.locator('main form button[type=submit]').click();
-  await expect(sp).toHaveURL(/\/orgs\/[0-9a-f-]{36}\/members$/);
-  const orgId = sp.url().match(/orgs\/([0-9a-f-]{36})\/members/)![1]!;
-  await shot(sp, 'members', 'Members page of the new organisation', 'The creator is the owner. Invitations are sent from here.');
+  await expect(sp).toHaveURL(/\/orgs\/[0-9a-f-]{36}\/business\/quickstart/);
+  const orgId = sp.url().match(/orgs\/([0-9a-f-]{36})\//)![1]!;
+  await shot(sp, 'quickstart', 'Quick start of the new business', 'The next step after creating a business.');
   await sp.goto(orgPath('en', orgId));
   await shot(sp, 'business-overview', 'Business overview before anything is done', 'Shows the unverified state and what to do next.');
 

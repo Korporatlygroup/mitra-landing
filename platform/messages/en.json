@@ -298,7 +298,11 @@
     "openRequests": "{n} open buying request(s)",
     "openEnquiries": "{n} enquiry(ies) to answer",
     "quotesSent": "{n} quotation(s) sent",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "registerTitle": "Register your business",
+    "registerBody": "Tell us your business name and we will take you through three short steps. You can stop at any time.",
+    "registerCta": "Register my business",
+    "partnerLink": "I am a partner organisation"
   },
   "b360": {
     "title": "My Business 360°",
@@ -993,7 +997,7 @@
     "notStarted": "Not started",
     "unverified": "Unverified profile",
     "statusTitle": "Verification status",
-    "nextHeading": "What to do next",
+    "nextHeading": "Optional: business verification",
     "next": {
       "start": "Start here: tell us about your business",
       "registration": "Add your registration details",
@@ -2607,6 +2611,87 @@
       "publicationLink": "Open Manage listings",
       "supporting": "Optional supporting information",
       "supportingText": "Separate from the publication review. INOK reviews each item you send, and your page shows customers only what INOK reviewed."
+    }
+  },
+  "checklist": {
+    "title": "Getting Started",
+    "intro": "Finish the required steps to put your business page in front of buyers. The optional steps can wait.",
+    "allDone": "All required steps are done. Optional steps are still open below.",
+    "progress": "{done} of {total} required steps done",
+    "required": "Required",
+    "optional": "Optional",
+    "view": "View",
+    "fix": "See what to change",
+    "status": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "completed": "Done",
+      "pending_review": "Waiting for INOK review",
+      "changes_required": "Changes needed",
+      "locked": "Not yet"
+    },
+    "note": {
+      "askOwner": "Ask an owner or manager to send the page for review.",
+      "updateWaiting": "Your page is live. A newer change is waiting for INOK review.",
+      "liveStays": "Your live page stays as it is until the change is sorted out.",
+      "afterPublish": "Customer requests appear here once your page is published."
+    },
+    "item": {
+      "name": {
+        "title": "Name your business",
+        "text": "Your business is set up on INOK.",
+        "action": "Open"
+      },
+      "basics": {
+        "title": "Business basics and location",
+        "text": "Name, type of business and where you are based. Your street address stays private.",
+        "action": "Continue"
+      },
+      "page": {
+        "title": "Write your public page",
+        "text": "A headline, a short description and at least one service you offer.",
+        "action": "Write your page"
+      },
+      "publish": {
+        "title": "Publish your page",
+        "text": "INOK checks your page before it appears in the directory. You can keep working while you wait.",
+        "action": "Send for review"
+      },
+      "product": {
+        "title": "Add a product or service",
+        "text": "Show what you sell, with a price or \"Ask for quote\". INOK reviews each one.",
+        "action": "Add a product"
+      },
+      "registration": {
+        "title": "Add your registration number",
+        "text": "Optional. Shown as registration details once INOK has checked them.",
+        "action": "Add number"
+      },
+      "representative": {
+        "title": "Add the authorised person",
+        "text": "Optional. The person who can act for the business.",
+        "action": "Add person"
+      },
+      "verification": {
+        "title": "Upload verification documents",
+        "text": "Optional, and not needed to publish your page. Uploads are scanned automatically and you can send them for review while the scan runs; approval needs a clean scan.",
+        "action": "Open verification"
+      },
+      "assistance": {
+        "title": "Answer the government assistance questions",
+        "text": "Optional. A few questions show which programmes may suit you.",
+        "action": "Answer"
+      },
+      "opportunities": {
+        "title": "Look at customer requests",
+        "text": "Optional. Buyers' requests that match what you do.",
+        "action": "See requests"
+      },
+      "team": {
+        "title": "Invite your team",
+        "text": "Optional. Add colleagues with the access they need.",
+        "action": "Invite"
+      }
     }
   }
 }

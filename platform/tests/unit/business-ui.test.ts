@@ -5,51 +5,21 @@ import {
   isEstablished,
   listingPublication,
   matchesFilter,
-  nextStepIndex,
   parseFilter,
   productPublication,
-  setupPath,
   showMedianReply,
   type OwnerFacts,
 } from '@/lib/business-ui';
 
-const fresh: OwnerFacts = {
-  hasProfile: false,
-  registrationDone: false,
-  hasLocation: false,
-  hasRepresentative: false,
-  listingWritten: false,
-  listingPublished: false,
-  offers: 0,
-  assistanceAnswered: false,
-  requestsSeen: 0,
-  enquiriesReceived: 0,
-  quotesSent: 0,
-  orders: 0,
-};
-const base = '/orgs/o/business';
+const fresh: OwnerFacts = { listingPublished: false, enquiriesReceived: 0, quotesSent: 0, orders: 0 };
 
-describe('owner home: setup path or dashboard', () => {
+describe('owner home: checklist or dashboard', () => {
   it('a business with nothing public and no customer is new; any real activity makes it established', () => {
     expect(isEstablished(fresh)).toBe(false);
     expect(isEstablished({ ...fresh, listingPublished: true })).toBe(true);
     expect(isEstablished({ ...fresh, enquiriesReceived: 1 })).toBe(true);
     expect(isEstablished({ ...fresh, quotesSent: 1 })).toBe(true);
     expect(isEstablished({ ...fresh, orders: 1 })).toBe(true);
-  });
-
-  it('keeps the agreed order and starts with the quick start', () => {
-    const steps = setupPath(fresh, base);
-    expect(steps.map((s) => s.key)).toEqual(['business', 'listing', 'offers', 'customers', 'assistance', 'opportunities']);
-    expect(steps[0]!.href).toBe(`${base}/quickstart`);
-    expect(nextStepIndex(steps)).toBe(0);
-  });
-
-  it('sends a half-finished business to the first missing part, then moves on', () => {
-    const half = { ...fresh, hasProfile: true, registrationDone: true };
-    expect(setupPath(half, base)[0]).toMatchObject({ done: false, href: `${base}/onboarding?step=3` });
-    const full = { ...half, hasLocation: true, hasRepresentative: true };
-    expect(nextStepIndex(setupPath(full, base))).toBe(1);
   });
 
   it('hides the median reply time until enough enquiries were answered', () => {

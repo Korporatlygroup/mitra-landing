@@ -7,6 +7,7 @@ import { nonSecretValues, parseForm } from '@/lib/form';
 import { createOrgSchema, localeSchema } from '@/lib/schemas';
 import { safeRedirectPath } from '@/lib/safe-redirect';
 import { createClient } from '@/lib/supabase/server';
+import { afterCreatePath } from '@/lib/guides/next-step';
 import { createOrg } from '@/server/services/orgs';
 
 const schema = createOrgSchema.extend({ locale: localeSchema });
@@ -30,5 +31,5 @@ export async function createOrgAction(_prev: FormState, formData: FormData): Pro
     return failure(r.errorKey, nonSecretValues(parsed.raw));
   }
   if (!z.uuid().safeParse(r.data).success) return failure('internal');
-  redirect(next || `/${parsed.data.locale}/orgs/${r.data}/members`);
+  redirect(next || afterCreatePath(parsed.data.type, parsed.data.locale, r.data));
 }

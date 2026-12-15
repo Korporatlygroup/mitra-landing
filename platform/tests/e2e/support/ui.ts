@@ -67,8 +67,11 @@ export async function createOrgUi(page: Page, type: 'business' | 'buyer' | 'part
   await page.locator(`#type-${type}`).check();
   await page.locator('#name').fill(name);
   await page.locator('main form button[type=submit]').click();
-  await expect(page).toHaveURL(/\/orgs\/[0-9a-f-]{36}\/members$/);
-  return page.url().match(/orgs\/([0-9a-f-]{36})\/members/)![1]!;
+  // Each type lands on its own next step: a business on the quick start, a partner on its home, a buyer on Home.
+  const dest = type === 'business' ? /\/orgs\/[0-9a-f-]{36}\/business\/quickstart/ : type === 'partner' ? /\/orgs\/[0-9a-f-]{36}\/partner/ : new RegExp(`/${locale}$`);
+  await expect(page).toHaveURL(dest);
+  const row = await sql<{ id: string }>(`select id from public.organisations where name = $1 order by created_at desc limit 1`, [name]);
+  return row[0]!.id;
 }
 
 export const errorText = (locale: Locale, key: string) => msg(locale, `errors.${key}`);

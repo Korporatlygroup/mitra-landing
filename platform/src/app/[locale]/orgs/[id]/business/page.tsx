@@ -16,6 +16,8 @@ import { listNews } from '@/server/services/news';
 import { listOrgProducts } from '@/server/services/biz-products';
 import { getWorkspace } from '@/server/workspace';
 import { applicableClaims, getBusinessPrivate, getBusinessProfile, getRepresentative, getVerificationSummary, listCategories, recommendNextStep } from '@/server/services/verification';
+import ChecklistPanel from '@/components/guide/Checklist';
+import { loadChecklist } from '@/server/services/checklist';
 import { dismissCardAction } from './home-actions';
 import PageHeader from '@/components/shared/PageHeader';
 
@@ -93,7 +95,6 @@ export default async function BusinessHomePage({ params }: { params: Promise<{ l
   const needsInfo = claims.find((c) => c.status === 'needs_info');
   const listingLive = listing?.live_status === 'published';
   const answeredHelp = govProfile?.ok ? govProfile.data.version >= 1 : false;
-  const hasProducts = products.length > 0;
 
   // Government help: how many published programmes are a potential match for the answers given.
   let govMatches = 0;
@@ -108,13 +109,10 @@ export default async function BusinessHomePage({ params }: { params: Promise<{ l
   const newsRes = await listNews(db, { sector: catSlug, state: profile?.state ?? null, page: 1 });
   const newsPick = newsRes.ok ? newsRes.data.items.find((n) => n.sectors.includes(catSlug ?? '\u0000') || (profile?.state && n.states.includes(profile.state))) : undefined;
 
-  const steps = [
-    ...(!anyApproved ? [{ key: 'verify', done: false, t: t('biz2.home.sVerifyT'), d: t('biz2.home.sVerifyD'), a: t('biz2.home.sVerifyA'), href: `${base}/verification` }] : []),
-    { key: 'listing', done: listingLive, t: t('biz2.home.sListingT'), d: t('biz2.home.sListingD'), a: t('biz2.home.sListingA'), href: `${base}/listing` },
-    { key: 'products', done: hasProducts, t: t('biz2.home.sProductsT'), d: t('biz2.home.sProductsD'), a: t('biz2.home.sProductsA'), href: `${base}/products?new=1` },
-    { key: 'help', done: answeredHelp, t: t('biz2.home.sHelpT'), d: t('biz2.home.sHelpD'), a: t('biz2.home.sHelpA'), href: '/business-help/find' },
-  ];
-  const doneCount = steps.filter((s) => s.done).length;
+  const checklist = await loadChecklist(db, id, ctx.perms, base, {
+    profile, listing, products, rep, claims, govProfile, customerContacts: requests.length + (m?.enquiries_received ?? 0),
+  });
+  const panel = checklist ? <ChecklistPanel locale={locale} list={checklist} quickLabelWhenNew /> : null;
 
   type Card = { key: string; kind: 'action' | 'grow' | 'gov'; title: string; desc: string; cta: string; href: string };
   const cards: Card[] = [];
@@ -190,7 +188,7 @@ export default async function BusinessHomePage({ params }: { params: Promise<{ l
           <p>{t('biz.notStarted')}</p>
         )}
         {ctx.canEdit && !ctx.canSubmit ? <p className="muted">{t('biz.readOnly')}</p> : null}
-        {ctx.canEdit ? (
+        {ctx.canEdit && ['documents', 'fix', 'wait'].includes(next.key) ? (
           <div className="next-step" style={{ marginTop: 14 }}>
             <h3 id="next-h" style={{ margin: '0 0 8px', fontSize: '1rem' }}>
               {t('biz.nextHeading')}
@@ -213,46 +211,7 @@ export default async function BusinessHomePage({ params }: { params: Promise<{ l
       </nav>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
-        <section className="card" aria-labelledby="setup-h" style={{ flex: '999 1 460px', minWidth: 0, padding: '22px 24px 8px' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-            <div>
-              <h2 id="setup-h" style={{ margin: 0, fontSize: '1.125rem' }}>
-                {t('biz2.home.setupTitle')}
-              </h2>
-              <span className="mut" style={{ fontSize: '0.875rem' }}>
-                {t('biz2.home.setupSub')}
-              </span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 180 }}>
-              <div className="bar" style={{ flex: 1 }} role="progressbar" aria-label={t('biz2.home.setupTitle')} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={doneCount}>
-                <div style={{ width: `${(doneCount / steps.length) * 100}%` }} />
-              </div>
-              <strong style={{ fontSize: '0.875rem', whiteSpace: 'nowrap' }}>{t('biz2.home.setupOf', { done: doneCount, total: steps.length })}</strong>
-            </div>
-          </div>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {steps.map((s) => (
-              <li key={s.key} className="step-row">
-                <span className={`chk${s.done ? ' done' : ''}`} aria-hidden="true">
-                  {s.done ? <Icon name="check" size={16} stroke={3} /> : null}
-                </span>
-                <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <strong className={s.done ? 'strike' : undefined} style={{ fontSize: '0.95rem' }}>
-                    {s.t}
-                  </strong>
-                  <span className="mut" style={{ fontSize: '0.875rem', lineHeight: 1.45 }}>
-                    {s.d}
-                  </span>
-                </span>
-                {s.done ? <span className="sr">{t('common.done')}</span> : (
-                  <Link className="btn btn-secondary btn-sm" href={s.href}>
-                    {s.a}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {checklist && !checklist.complete ? <div style={{ flex: '999 1 460px', minWidth: 0 }}>{panel}</div> : null}
 
         <section aria-labelledby="advice-h" style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -288,6 +247,7 @@ export default async function BusinessHomePage({ params }: { params: Promise<{ l
           {visible.length === 0 ? <div className="advice" style={{ alignItems: 'center', textAlign: 'center', color: 'var(--muted)' }}>{t('biz2.home.caughtUp')}</div> : null}
         </section>
       </div>
+      {checklist?.complete ? panel : null}
     </div>
   );
 }

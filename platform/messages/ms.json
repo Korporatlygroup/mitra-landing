@@ -298,7 +298,11 @@
     "openRequests": "{n} permintaan pembelian terbuka",
     "openEnquiries": "{n} pertanyaan untuk dijawab",
     "quotesSent": "{n} sebut harga dihantar",
-    "seeAll": "Lihat semua"
+    "seeAll": "Lihat semua",
+    "registerTitle": "Daftarkan perniagaan anda",
+    "registerBody": "Beritahu kami nama perniagaan anda dan kami akan membimbing anda melalui tiga langkah ringkas. Anda boleh berhenti bila-bila masa.",
+    "registerCta": "Daftarkan perniagaan saya",
+    "partnerLink": "Saya organisasi rakan kongsi"
   },
   "b360": {
     "title": "Perniagaan Saya 360°",
@@ -993,7 +997,7 @@
     "notStarted": "Belum bermula",
     "unverified": "Profil belum disemak",
     "statusTitle": "Status semakan",
-    "nextHeading": "Apa yang perlu dibuat seterusnya",
+    "nextHeading": "Pilihan: pengesahan perniagaan",
     "next": {
       "start": "Mula di sini: ceritakan tentang perniagaan anda",
       "registration": "Tambah butiran pendaftaran anda",
@@ -2607,6 +2611,87 @@
       "publicationLink": "Buka Urus senarai",
       "supporting": "Maklumat sokongan pilihan",
       "supportingText": "Berasingan daripada semakan penerbitan. INOK menyemak setiap item yang anda hantar, dan halaman anda hanya menunjukkan kepada pelanggan apa yang telah disemak oleh INOK."
+    }
+  },
+  "checklist": {
+    "title": "Mula di sini",
+    "intro": "Siapkan langkah wajib supaya halaman perniagaan anda sampai kepada pembeli. Langkah pilihan boleh menunggu.",
+    "allDone": "Semua langkah wajib selesai. Langkah pilihan masih terbuka di bawah.",
+    "progress": "{done} daripada {total} langkah wajib selesai",
+    "required": "Wajib",
+    "optional": "Pilihan",
+    "view": "Lihat",
+    "fix": "Lihat apa yang perlu diubah",
+    "status": {
+      "not_started": "Belum bermula",
+      "in_progress": "Sedang dibuat",
+      "completed": "Selesai",
+      "pending_review": "Menunggu semakan INOK",
+      "changes_required": "Perlu pindaan",
+      "locked": "Belum lagi"
+    },
+    "note": {
+      "askOwner": "Minta pemilik atau pengurus menghantar halaman untuk disemak.",
+      "updateWaiting": "Halaman anda sudah disiarkan. Perubahan baharu menunggu semakan INOK.",
+      "liveStays": "Halaman yang disiarkan kekal seperti sedia ada sehingga perubahan diselesaikan.",
+      "afterPublish": "Permintaan pelanggan muncul di sini selepas halaman anda disiarkan."
+    },
+    "item": {
+      "name": {
+        "title": "Namakan perniagaan anda",
+        "text": "Perniagaan anda telah didaftarkan di INOK.",
+        "action": "Buka"
+      },
+      "basics": {
+        "title": "Asas perniagaan dan lokasi",
+        "text": "Nama, jenis perniagaan dan lokasi anda. Alamat jalan anda kekal peribadi.",
+        "action": "Teruskan"
+      },
+      "page": {
+        "title": "Tulis halaman awam anda",
+        "text": "Tajuk, penerangan ringkas dan sekurang-kurangnya satu perkhidmatan.",
+        "action": "Tulis halaman"
+      },
+      "publish": {
+        "title": "Siarkan halaman anda",
+        "text": "INOK menyemak halaman anda sebelum ia muncul dalam direktori. Anda boleh terus bekerja sementara menunggu.",
+        "action": "Hantar untuk semakan"
+      },
+      "product": {
+        "title": "Tambah produk atau perkhidmatan",
+        "text": "Tunjukkan apa yang anda jual, dengan harga atau \"Minta sebut harga\". INOK menyemak setiap satu.",
+        "action": "Tambah produk"
+      },
+      "registration": {
+        "title": "Tambah nombor pendaftaran",
+        "text": "Pilihan. Dipaparkan sebagai butiran pendaftaran selepas INOK menyemaknya.",
+        "action": "Tambah nombor"
+      },
+      "representative": {
+        "title": "Tambah orang yang diberi kuasa",
+        "text": "Pilihan. Orang yang boleh bertindak bagi pihak perniagaan.",
+        "action": "Tambah orang"
+      },
+      "verification": {
+        "title": "Muat naik dokumen pengesahan",
+        "text": "Pilihan dan tidak diperlukan untuk menyiarkan halaman anda. Muat naik diimbas secara automatik dan boleh dihantar untuk semakan semasa imbasan berjalan; kelulusan memerlukan imbasan yang bersih.",
+        "action": "Buka pengesahan"
+      },
+      "assistance": {
+        "title": "Jawab soalan bantuan kerajaan",
+        "text": "Pilihan. Beberapa soalan menunjukkan program yang mungkin sesuai.",
+        "action": "Jawab"
+      },
+      "opportunities": {
+        "title": "Lihat permintaan pelanggan",
+        "text": "Pilihan. Permintaan pembeli yang sepadan dengan perniagaan anda.",
+        "action": "Lihat permintaan"
+      },
+      "team": {
+        "title": "Jemput pasukan anda",
+        "text": "Pilihan. Tambah rakan sekerja dengan akses yang mereka perlukan.",
+        "action": "Jemput"
+      }
     }
   }
 }

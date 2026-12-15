@@ -4,7 +4,8 @@ import { signOutAction } from '@/app/[locale]/account/actions';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
 import { invitationTokenSchema } from '@/lib/schemas';
-import { acceptInvitation } from '@/server/services/orgs';
+import { homeFor } from '@/server/workspace';
+import { acceptInvitation, getOrg } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -38,7 +39,11 @@ export default async function InvitePage({ params }: { params: Promise<{ locale:
   let errorKey = 'invalid_invitation';
   if (user && supabase && validToken) {
     const r = await acceptInvitation(supabase, token);
-    if (r.ok) redirect(`/${locale}/orgs`);
+    if (r.ok) {
+      // Open the organisation they just joined, not the list of organisations.
+      const org = await getOrg(supabase, r.data.orgId);
+      redirect(`/${locale}${org && org.type !== 'mitra' ? homeFor(org) : '/orgs'}`); // staff organisations keep the list
+    }
     // Missing consent: accept it on the account page, which returns here (same invitation link).
     if (r.errorKey === 'consent_required') {
       redirect(`/${locale}/account?next=${encodeURIComponent(`/${locale}/invite/${token}`)}`);

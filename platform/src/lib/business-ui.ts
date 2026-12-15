@@ -5,20 +5,7 @@
 
 /** Facts a page already read for one business organisation. Counts are of rows the signed-in member may see. */
 export interface OwnerFacts {
-  hasProfile: boolean;
-  /** Registration (SSM) answered: unregistered, or registered with a number. */
-  registrationDone: boolean;
-  hasLocation: boolean;
-  hasRepresentative: boolean;
-  /** The listing draft has a headline and a description (it can be sent for review). */
-  listingWritten: boolean;
   listingPublished: boolean;
-  /** Products or services saved (any status except archived), or services written on the listing. */
-  offers: number;
-  /** The Government assistance questions were answered at least once. */
-  assistanceAnswered: boolean;
-  /** Buyer requests the business was invited to (any time) or replied to. */
-  requestsSeen: number;
   enquiriesReceived: number;
   quotesSent: number;
   orders: number;
@@ -31,31 +18,6 @@ export interface OwnerFacts {
 export function isEstablished(f: Pick<OwnerFacts, 'listingPublished' | 'enquiriesReceived' | 'quotesSent' | 'orders'>): boolean {
   return f.listingPublished || f.enquiriesReceived > 0 || f.quotesSent > 0 || f.orders > 0;
 }
-
-export type SetupKey = 'business' | 'listing' | 'offers' | 'customers' | 'assistance' | 'opportunities';
-export interface SetupStep {
-  key: SetupKey;
-  done: boolean;
-  href: string;
-}
-
-/** The new owner's ordered setup path. `base` is /orgs/<id>/business. The first step not done is the one to do next. */
-export function setupPath(f: OwnerFacts, base: string): SetupStep[] {
-  const businessDone = f.hasProfile && f.registrationDone && f.hasLocation && f.hasRepresentative;
-  const firstMissing = !f.hasProfile ? 1 : !f.registrationDone ? 2 : !f.hasLocation ? 3 : 4;
-  return [
-    // Nothing saved yet: the three-step quick start (name, place, what you offer) is the fastest way in; afterwards the full details.
-    { key: 'business', done: businessDone, href: f.hasProfile ? `${base}/onboarding?step=${firstMissing}` : `${base}/quickstart` },
-    { key: 'listing', done: f.listingWritten || f.listingPublished, href: `${base}/listing` },
-    { key: 'offers', done: f.offers > 0, href: `${base}/products?new=1` },
-    { key: 'customers', done: f.requestsSeen > 0 || f.enquiriesReceived > 0, href: `${base}/requests` },
-    { key: 'assistance', done: f.assistanceAnswered, href: '/business-help/find' },
-    { key: 'opportunities', done: false, href: '/business-help' },
-  ];
-}
-
-/** The index of the step to do next (first not done), or -1 when everything is done. */
-export const nextStepIndex = (steps: SetupStep[]): number => steps.findIndex((s) => !s.done);
 
 /** A median reply time from one or two replies says nothing useful; it is shown only after this many answered enquiries. */
 export const MIN_REPLIES_FOR_MEDIAN = 5;

@@ -30,8 +30,8 @@ test('E113 owner: new Home, profile editor save, details, manage listings, then 
 
   // New owner: six ordered steps, the first one is next, and no statistics
   await page.goto('/en');
-  await expect(page.locator('.biz-steps > li')).toHaveCount(6);
-  await expect(page.locator('.biz-steps > li').first()).toHaveClass(/is-next/);
+  await expect(page.locator('[data-checklist=open]')).toHaveCount(1);
+  await expect(page.locator('.biz-steps > li').first()).toBeVisible();
   await expect(numbers).toHaveCount(0);
   await expectNoHorizontalScroll(page);
 
@@ -81,7 +81,7 @@ test('E113 owner: new Home, profile editor save, details, manage listings, then 
   // Established owner (publication set directly: the review itself is covered by E40): no setup path, and still no invented numbers
   await sql(`update public.business_listings set live_status = 'published', live_version = 1, slug = $2, live_name = $3, live_headline = draft ->> 'headline', published_at = now() where org_id = $1`, [orgId, `kedai-${tag}`, `Kedai ${tag}`]);
   await page.goto('/en');
-  await expect(page.locator('.biz-steps')).toHaveCount(0);
+  await expect(page.locator('[data-checklist=open]')).toHaveCount(0); // established: no open setup list on top
   await expect(main).toContainText(t('uiBiz.home.enquiriesNone'));
   await expect(numbers).toHaveCount(0);
   await expectNoHorizontalScroll(page);
