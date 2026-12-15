@@ -22,7 +22,7 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
   const state = ['awaiting_verification','verified','published','duplicate','rejected','expired'].includes(sp.state ?? '') ? sp.state! : 'awaiting_verification';
   const page = Math.min(100, Math.max(0, Number.parseInt(sp.page ?? '0', 10) || 0));
   const actionPage = Math.min(100, Math.max(0, Number.parseInt(sp.actionPage ?? '0', 10) || 0));
-  let query = ctx.session.supabase.from('opportunity_research').select('release_id,kind,external_id,disposition,reason,payload,reviewed_at').eq('disposition', state).order('kind').order('external_id').range(page * 50, page * 50 + 49);
+  let query = ctx.session.supabase.from('opportunity_research').select('release_id,kind,external_id,disposition,reason,payload,reviewed_at').eq('disposition', state).order('kind').order('external_id').range(page * 200, page * 200 + 199);
   if (kind) query = query.eq('kind', kind);
   const { data, error } = await query;
   const rows = (data ?? []) as RecordRow[];
@@ -35,11 +35,11 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
   const sourceResult = sourceIds.length ? await ctx.session.supabase.from('opportunity_sources').select('release_id,source_id,payload').in('release_id', [...new Set(rows.map(r => r.release_id))]).in('source_id', sourceIds) : null;
   const sources = new Map(((sourceResult?.data ?? []) as SourceRow[]).map(s => [`${s.release_id}:${s.source_id}`, s.payload]));
   const actionQuery = ctx.canPublish && state === 'published'
-    ? await ctx.session.supabase.from('opportunity_actions').select('release_id,action_id,record_id,approved,payload').eq('approved', false).order('action_id').range(actionPage * 50, actionPage * 50 + 49)
+    ? await ctx.session.supabase.from('opportunity_actions').select('release_id,action_id,record_id,approved,payload').eq('approved', false).order('action_id').range(actionPage * 200, actionPage * 200 + 199)
     : null;
   const actionRows = (actionQuery?.data ?? []) as ActionRow[];
   const proposalQuery = ctx.canPublish ? await ctx.session.supabase.from('gov_change_proposals')
-    .select('id,candidate').eq('status', 'pending').like('external_key', 'research-%').order('created_at').limit(50) : null;
+    .select('id,candidate').eq('status', 'pending').like('external_key', 'research-%').order('created_at').limit(200) : null;
   const proposalRows = ((proposalQuery?.data ?? []) as { id: string; candidate: { name?: string } }[])
     .map(p => ({ id: p.id, name: p.candidate.name ?? p.id }));
   return <>
@@ -51,7 +51,7 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
       <button type="submit" className="btn btn-secondary">Filter</button>
     </form>
     {error && <p role="alert">Unable to load review queue: {error.message}</p>}
-    <p>Showing records {page * 50 + 1}–{page * 50 + rows.length}. Review the official source and current dates before publication.</p>
+    <p>Showing records {page * 200 + 1}–{page * 200 + rows.length}. Review the official source and current dates before publication.</p>
     {[...new Set(rows.map(r => `${r.release_id}\u0000${r.kind}`))].map(key => {
       const [release = '', rowKind = ''] = key.split('\u0000');
       return <BatchDecisionForm key={key} locale={locale} release={release} kind={rowKind} state={state}
@@ -115,7 +115,7 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
     </li>)}</ul>
     <nav aria-label="Review pages" style={{ display: 'flex', gap: 16 }}>
       {page > 0 && <a href={`?state=${state}&kind=${kind ?? ''}&page=${page - 1}`}>Previous records</a>}
-      {rows.length === 50 && <a href={`?state=${state}&kind=${kind ?? ''}&page=${page + 1}`}>Next records</a>}
+      {rows.length === 200 && <a href={`?state=${state}&kind=${kind ?? ''}&page=${page + 1}`}>Next records</a>}
     </nav>
     {actionRows.length > 0 && <section><BatchActionForm locale={locale} actions={actionRows.map(a => ({ release: a.release_id, id: a.action_id, label: a.payload.label ?? a.action_id, url: safeHttpsUrl(a.payload.url) ?? '' }))}/><h2>External action review</h2><p>Open the official destination independently; check year, role, deadline and redirects before approving a link.</p>
       <ul style={{ listStyle: 'none', padding: 0 }}>{actionRows.map(a => <li key={a.action_id} className="acard" style={{ marginBlock: 12 }}>
@@ -127,6 +127,6 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
           <button className="btn btn-primary" type="submit">Approve action link</button>
         </form>
       </li>)}</ul></section>}
-    {actionRows.length === 50 && <a href={`?state=published&actionPage=${actionPage + 1}`}>Next action links</a>}
+    {actionRows.length === 200 && <a href={`?state=published&actionPage=${actionPage + 1}`}>Next action links</a>}
   </>;
 }

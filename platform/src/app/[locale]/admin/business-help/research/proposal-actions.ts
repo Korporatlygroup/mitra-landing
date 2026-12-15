@@ -13,8 +13,8 @@ export async function decideProgrammeProposals(_previous: ProposalBatchResult, f
   if (!ctx.canPublish) throw new Error('Not permitted');
   let ids: unknown;
   try { ids = JSON.parse(String(form.get('ids') ?? '')); } catch { throw new Error('Invalid selection'); }
-  if (!Array.isArray(ids) || !ids.length || ids.length > 50 || ids.some(x => typeof x !== 'string' || !/^[a-f0-9-]{36}$/.test(x)) || new Set(ids).size !== ids.length)
-    throw new Error('Select up to 50 proposals');
+  if (!Array.isArray(ids) || !ids.length || ids.length > 200 || ids.some(x => typeof x !== 'string' || !/^[a-f0-9-]{36}$/.test(x)) || new Set(ids).size !== ids.length)
+    throw new Error('Select up to 200 proposals');
   const reason = String(form.get('reason') ?? '').trim();
   if (reason.length < 8 || reason.length > 1000) throw new Error('A documented publication reason is required');
   const { data, error } = await ctx.session.supabase.from('gov_change_proposals')

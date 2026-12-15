@@ -18,7 +18,7 @@ export async function stageAnnouncementBatch(_previous: NewsBatchResult, form: F
   if (!release || release.length > 120) throw new Error('Invalid release');
   let ids: unknown;
   try { ids = JSON.parse(String(form.get('ids') ?? '')); } catch { throw new Error('Invalid selection'); }
-  if (!Array.isArray(ids) || ids.length === 0 || ids.length > 50 || ids.some(x => typeof x !== 'string' || !x || x.length > 160) || new Set(ids).size !== ids.length)
+  if (!Array.isArray(ids) || ids.length === 0 || ids.length > 200 || ids.some(x => typeof x !== 'string' || !x || x.length > 160) || new Set(ids).size !== ids.length)
     throw new Error('Invalid selection');
   const db = ctx.session.supabase;
   const [research, existing] = await Promise.all([

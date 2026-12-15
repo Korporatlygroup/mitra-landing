@@ -13,8 +13,8 @@ export async function approveActionBatch(_previous: ActionBatchResult, form: For
   if (!ctx.canPublish) throw new Error('Not permitted');
   let items: unknown;
   try { items = JSON.parse(String(form.get('items') ?? '')); } catch { throw new Error('Invalid selection'); }
-  if (!Array.isArray(items) || !items.length || items.length > 50 || items.some(x => !x || typeof x.release !== 'string' || typeof x.id !== 'string' || x.release.length > 120 || x.id.length > 160)
-      || new Set(items.map(x => `${x.release}:${x.id}`)).size !== items.length) throw new Error('Select up to 50 action links');
+  if (!Array.isArray(items) || !items.length || items.length > 200 || items.some(x => !x || typeof x.release !== 'string' || typeof x.id !== 'string' || x.release.length > 120 || x.id.length > 160)
+      || new Set(items.map(x => `${x.release}:${x.id}`)).size !== items.length) throw new Error('Select up to 200 action links');
   const reason = String(form.get('reason') ?? '').trim();
   const until = String(form.get('reviewUntil') ?? '');
   if (reason.length < 8 || reason.length > 1000 || !/^\d{4}-\d{2}-\d{2}$/.test(until)) throw new Error('Fresh evidence and review date required');

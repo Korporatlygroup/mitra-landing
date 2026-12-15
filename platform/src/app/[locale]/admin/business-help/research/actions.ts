@@ -53,7 +53,7 @@ export async function reviewResearchBatch(_previous: BatchDecisionResult, form: 
     || decision === 'published' && ['programme','watchlist'].includes(kind)) throw new Error('Invalid batch');
   let ids: unknown;
   try { ids = JSON.parse(String(form.get('ids') ?? '')); } catch { throw new Error('Invalid selection'); }
-  if (!Array.isArray(ids) || ids.length === 0 || ids.length > 50 || ids.some(x => typeof x !== 'string' || !x || x.length > 160) || new Set(ids).size !== ids.length)
+  if (!Array.isArray(ids) || ids.length === 0 || ids.length > 200 || ids.some(x => typeof x !== 'string' || !x || x.length > 160) || new Set(ids).size !== ids.length)
     throw new Error('Invalid selection');
   const reason = String(form.get('reason') ?? '').trim();
   if (reason.length < 8 || reason.length > 1000) throw new Error('Specific evidence and reason required');
