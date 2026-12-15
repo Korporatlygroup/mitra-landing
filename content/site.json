@@ -1142,6 +1142,20 @@
       }
     }
   },
+  "howItWorks": {
+    "_note": "Five-step overview of using INOK. Open to any business. No counts or statistics. Links go to app.inok.my (paths relative to app.origin). Icons are decorative.",
+    "label": "How INOK Works",
+    "heading": "Five simple steps to get started",
+    "text": "INOK is open to any business. Create an account, add your business, and start looking for the right partners.",
+    "steps": [
+      { "icon": "user", "title": "Create an account", "text": "Sign up with your email address. It is free to join.", "cta": { "label": "Create an account", "path": "/en/signup" } },
+      { "icon": "store", "title": "Set up a business profile", "text": "Tell people what your business does, what you offer and how to reach you.", "cta": { "label": "Set up your profile", "path": "/en/signup" } },
+      { "icon": "check", "title": "Submit for review", "text": "Send your profile to the INOK team to be checked before it appears in the directory.", "cta": { "label": "Get started", "path": "/en/signup" } },
+      { "icon": "search", "title": "Discover business opportunities", "text": "Browse the directory by name, category or state to find businesses, products and services.", "cta": { "label": "Explore Businesses", "path": "/en/directory" } },
+      { "icon": "globe", "title": "Connect with buyers and suppliers", "text": "Contact the businesses you find and start a conversation about working together.", "cta": { "label": "Explore Businesses", "path": "/en/directory" } }
+    ],
+    "note": "INOK is in early onboarding, and listings are still being added."
+  },
   "directoryPromo": {
     "_note": "Closing section before the footer. The platform is in early onboarding: no counts, no claims of active suppliers or activity.",
     "label": "The INOK Directory",
