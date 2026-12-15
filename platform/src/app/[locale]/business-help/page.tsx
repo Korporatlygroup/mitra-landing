@@ -179,6 +179,10 @@ export default async function BusinessHelpHome({
         sub={t('opps.sub')}
       />
 
+      <p><Link href="/business-help/opportunities" locale={locale} className="btn btn-secondary">
+        {locale === 'ms' ? 'Perdagangan, tender & sumber' : locale === 'ta' ? 'வர்த்தகம், ஒப்பந்தங்கள் & வளங்கள்' : 'Trade, tenders & resources'}
+      </Link></p>
+
       <section className="ga-hero" aria-labelledby="opps-match">
         <div>
           <h2 id="opps-match">{t(answered ? 'opps.heroReadyTitle' : 'opps.heroTitle')}</h2>

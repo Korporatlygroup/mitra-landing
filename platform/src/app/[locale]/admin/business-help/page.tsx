@@ -78,6 +78,7 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
     <>
       <PageHeader title={t('admin.title')} />
       <AdminHelpNav locale={locale} current="home" canReview={ctx.canReview} />
+      <p><Link href="/admin/business-help/research" locale={locale} className="btn btn-secondary">Research review queue</Link></p>
 
       <section aria-labelledby="gv-att-h" data-testid="gov-attention" className="gv-sec">
         <div className="sechead">
