@@ -51,3 +51,23 @@ describe('help content', () => {
     expect(resolveHelpRoute('/orgs/{org}/business/360', {})).toBe('/orgs');
   });
 });
+
+describe('help screenshots', () => {
+  it('every referenced image exists in both sizes, has alt text and a caption', () => {
+    const dir = path.join(__dirname, '../../public/help');
+    const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')) as Record<string, unknown>;
+    let n = 0;
+    for (const g of GUIDES) for (const s of g.shots ?? []) {
+      n++;
+      for (const w of [1280, 360]) {
+        const f = path.join(dir, `${s.id}-${w}.webp`);
+        expect(fs.existsSync(f), f).toBe(true);
+        expect(fs.statSync(f).size, f).toBeLessThan(150 * 1024);
+      }
+      expect(s.alt.length).toBeGreaterThan(10);
+      expect(s.caption.length).toBeGreaterThan(5);
+      expect(manifest[s.id], s.id).toBeTruthy();
+    }
+    expect(n).toBeGreaterThanOrEqual(9);
+  });
+});

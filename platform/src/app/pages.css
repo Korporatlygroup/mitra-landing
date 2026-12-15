@@ -928,3 +928,10 @@ tr.sel td {
 .home-search { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px 6px 14px; max-width: 46rem; }
 .home-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint); }
 .home-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; min-height: 40px; }
+
+/* Help centre: numbered callouts sit over the screenshot for the matching width (set by the viewport, not baked in). */
+.help-badge-narrow { display: none !important; }
+@media (max-width: 700px) {
+  .help-badge-wide { display: none !important; }
+  .help-badge-narrow { display: grid !important; }
+}

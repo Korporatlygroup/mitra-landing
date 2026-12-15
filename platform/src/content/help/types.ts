@@ -16,9 +16,11 @@ export interface GuideText {
 }
 
 export interface GuideShot {
-  /** File under public/help (written by tests/e2e/help-screenshots.spec.ts). */
-  file: string;
-  alt: L10n<string>;
+  /** Id of an image pair public/help/<id>-1280.webp and <id>-360.webp (written by tests/e2e/help-screenshots.spec.ts). */
+  id: string;
+  /** English alt text and one-line caption (the screens are English with sample data). Numbered badges come from manifest.json. */
+  alt: string;
+  caption: string;
 }
 
 /**
@@ -33,7 +35,7 @@ export interface Guide {
   tour: boolean;
   goTo: string;
   related: string[];
-  shot?: GuideShot;
+  shots?: GuideShot[];
   /** Malay and Tamil are machine drafts until a native speaker has reviewed them. */
   text: L10n<GuideText>;
 }
