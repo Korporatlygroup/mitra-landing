@@ -23,7 +23,7 @@ export default async function SellerInboxPage({ params }: { params: Promise<{ lo
   if (!ctx.perms.has('request:respond')) {
     return (
       <>
-        <PageHeader title={t('biz2.board.title')} />
+        <PageHeader title={t('biz2.board.title')} help="buying-selling" locale={locale} />
         <p className="message message-error" role="alert">
           {t('errors.forbidden')}
         </p>

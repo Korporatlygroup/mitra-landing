@@ -1,0 +1,31 @@
+import type { Guide } from '../types';
+
+// Malay and Tamil reuse the English text until the machine drafts are written and reviewed.
+const en: Guide['text']['en'] = {
+  "title": "Document upload and business verification",
+  "summary": "Optional checks that add a reviewed badge to your page. They never block publishing.",
+  "steps": [
+    "Open Verification in the side menu (members with permission only).",
+    "Choose the item to check and the type of document. Accepted files: PDF, JPG or PNG, up to 10 MB each.",
+    "Select Upload. Each file gets an automatic security scan.",
+    "If a PDF is restricted or password-protected it is refused: open it, choose Print, then Save as PDF, and upload that copy.",
+    "You can send the item for review while a scan is still pending. Staff cannot approve it until every document has a clean scan.",
+    "Watch the status on the Verification page. If INOK asks for more information, add it and send again."
+  ],
+  "outcome": "Documents show \"Scanned, safe to use\" and the item moves to under review, then approved or needs more information.",
+  "faq": [
+    {
+      "q": "Upload is not offered on my account.",
+      "a": "Virus checking may not be switched on yet. Your page can still be published without it."
+    },
+    {
+      "q": "Is this required to appear in the directory?",
+      "a": "No. Only your public page review is required."
+    }
+  ]
+};
+
+export const guide: Guide = {
+  slug: "verification", category: "business", order: 2, tour: false, goTo: "/orgs/{org}/business/verification", related: ["approval","troubleshooting"],
+  text: { en, ms: en, ta: en },
+};

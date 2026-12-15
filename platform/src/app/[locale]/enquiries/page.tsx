@@ -18,7 +18,7 @@ export default async function MessagesPage({ params }: { params: Promise<{ local
   const list = await ConversationList({ db: s.supabase, locale, myOrgIds: s.memberships.map((m) => m.org.id) });
   return (
     <div className="wide">
-      <PageHeader title={d('myDeals')} sub={t('biz2.messages.sub')} />
+      <PageHeader title={d('myDeals')} sub={t('biz2.messages.sub')} help="messages-quotations" locale={locale} />
       {list ? (
         <div className="dw">
           <div className="card dw-list">{list}</div>
