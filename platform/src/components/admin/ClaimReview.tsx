@@ -3,6 +3,7 @@ import ActionForm from '@/components/ActionForm';
 import StatusChip from '@/components/StatusChip';
 import { scanNowAction, startReviewAction } from '@/app/[locale]/admin/verification/actions';
 import type { Db } from '@/server/services/result';
+import { scannerConfigured } from '@/server/scanner';
 import { getClaim, getOrgName, listAttachedDocuments, listEvents } from '@/server/services/verification';
 import DecisionForm from './DecisionForm';
 
@@ -14,6 +15,9 @@ export default async function ClaimReview({ claimId, locale, db, canDecide, head
   if (!claim) return <p className="message message-error">{t('adm2.noClaim')}</p>;
   const [orgName, docs, events] = await Promise.all([getOrgName(db, claim.org_id), listAttachedDocuments(db, claim.id, claim.version), listEvents(db, [claim.id])]);
   const open = claim.status === 'submitted' || claim.status === 'in_review';
+  // Mirrors decide_claim: approval needs at least one document and every one of them clean.
+  const approveBlocked = docs.length === 0 || docs.some((d) => d.scan_status !== 'clean');
+  const unscanned = docs.some((d) => d.scan_status === 'pending' || d.scan_status === 'failed');
   const H = headingLevel === 1 ? 'h1' : 'h2';
   // Sections sit one level below the title: h2 on the full page, h3 inside the queue drawer.
   const S = headingLevel === 1 ? 'h2' : 'h3';
@@ -81,7 +85,8 @@ export default async function ClaimReview({ claimId, locale, db, canDecide, head
             {t('adminVer.evidenceWarning')}
           </p>
         ) : null}
-        {docs.some((d) => d.scan_status === 'pending' || d.scan_status === 'failed') ? <ActionForm action={scanNowAction} submitLabel={t('adminVer.scanNow')} variant="secondary" className="inline-form" /> : null}
+        {unscanned && !scannerConfigured() ? <p role="note">{t('adminVer.noScanner')}</p> : null}
+        {unscanned && scannerConfigured() ? <ActionForm action={scanNowAction} submitLabel={t('adminVer.scanNow')} variant="secondary" className="inline-form" /> : null}
       </section>
 
       {claim.status === 'submitted' ? (
@@ -93,7 +98,7 @@ export default async function ClaimReview({ claimId, locale, db, canDecide, head
       {open && canDecide ? (
         <section>
           <h3 style={{ margin: '0 0 8px' }}>{t('adminVer.decisionTitle')}</h3>
-          <DecisionForm claimId={claim.id} version={claim.version} />
+          <DecisionForm claimId={claim.id} version={claim.version} approveBlocked={approveBlocked} />
         </section>
       ) : open ? (
         <p className="muted">{t('adminVer.readOnly')}</p>

@@ -844,7 +844,7 @@
     "org_not_business": "Halaman ini hanya untuk organisasi perniagaan.",
     "profile_required": "Sila isi butiran perniagaan dahulu.",
     "details_incomplete": "Sebahagian butiran tiada. Sila lengkapkan langkah sebelumnya.",
-    "documents_not_ready": "Sebahagian dokumen belum sedia. Ia mesti diimbas dan selamat.",
+    "documents_not_ready": "Sebahagian dokumen tidak boleh dihantar. Buang fail yang ditolak, tambah fail lain dan cuba lagi.",
     "document_count": "Sila hantar antara 1 hingga 5 dokumen.",
     "claim_not_resubmittable": "Item ini tidak boleh dihantar sekarang.",
     "claim_not_withdrawable": "Item ini tidak boleh ditarik balik sekarang.",
@@ -1120,7 +1120,6 @@
     "other": "Dokumen lain"
   },
   "documents": {
-    "unavailable": "Muat naik dokumen dan foto belum tersedia. INOK sedang menyediakan semakan virus yang wajib dilalui setiap fail. Anda tidak perlu memuat naik apa-apa untuk menyenaraikan perniagaan anda.",
     "received": "Dokumen diterima dan diimbas.",
     "pendingScan": "Diterima, menunggu imbasan keselamatan.",
     "scanClean": "Diimbas, selamat digunakan",
@@ -1129,7 +1128,8 @@
     "scanFailed": "Imbasan tidak selesai, menunggu",
     "download": "Muat turun",
     "removed": "Dokumen dibuang.",
-    "none": "Belum ada dokumen."
+    "none": "Belum ada dokumen.",
+    "noScanner": "Semakan virus belum disediakan. Fail anda disimpan secara peribadi dan tiada sesiapa boleh membukanya, jadi item ini tidak boleh diluluskan sehingga fail diperiksa."
   },
   "ver": {
     "title": "Semakan",
@@ -1144,7 +1144,8 @@
     "withdraw": "Tarik balik",
     "withdrawnDone": "Tuntutan ditarik balik.",
     "sent": "Dihantar untuk semakan. Kami akan memberitahu anda apabila ada kemas kini.",
-    "startItem": "Mulakan item ini"
+    "startItem": "Mulakan item ini",
+    "sentPending": "Dihantar, dokumen menunggu semakan."
   },
   "events": {
     "claim_created": "Dimulakan",
@@ -1287,7 +1288,9 @@
       "full_name": "Nama penuh",
       "role_title": "Peranan"
     },
-    "evidenceWarning": "Amaran: sekurang-kurangnya satu dokumen yang dilampirkan tidak bersih atau belum diimbas. Anda tidak boleh meluluskan sehingga setiap dokumen diimbas dan selamat."
+    "evidenceWarning": "Amaran: sekurang-kurangnya satu dokumen yang dilampirkan tidak bersih atau belum diimbas. Anda tidak boleh meluluskan sehingga setiap dokumen diimbas dan selamat.",
+    "noScanner": "Pengimbas virus belum disediakan. Fail ini kekal menunggu dan tiada sesiapa boleh membukanya.",
+    "approveBlocked": "Kelulusan tidak tersedia: setiap dokumen mesti lulus imbasan keselamatan dahulu. Anda masih boleh meminta maklumat tambahan atau menolak."
   },
   "dir": {
     "title": "Cari perniagaan",

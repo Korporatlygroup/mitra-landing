@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mapRpcError } from '@/lib/errors';
-import { MAX_UPLOAD_BYTES, sanitizeFileName, storagePathFor, stripImageMetadata, validateUpload, type RejectReason } from '@/lib/upload';
+import { MAX_UPLOAD_BYTES, sanitizeFileName, storagePathFor, stripImageMetadata, validateClaimUpload, type RejectReason } from '@/lib/upload';
 import type { ScanOutcome, Scanner } from '../scanner';
 
 /**
@@ -49,8 +49,8 @@ const sha256Hex = (b: Uint8Array) => createHash('sha256').update(b).digest('hex'
 export async function ingestDocument(deps: IngestDeps, input: IngestInput): Promise<IngestResult> {
   const { orgId, userId, claimType, bytes } = input;
 
-  // 1) size, type, magic bytes, risky content
-  const v = validateUpload({ fileName: input.fileName, declaredMime: input.declaredMime, bytes });
+  // 1) size, type, magic bytes, risky content, completeness
+  const v = validateClaimUpload({ fileName: input.fileName, declaredMime: input.declaredMime, bytes });
   if (!v.ok) {
     await deps.recordRejected(orgId, userId, claimType, v.reason, bytes.length > 0 && bytes.length <= MAX_UPLOAD_BYTES ? sha256Hex(bytes) : null);
     return { ok: false, errorKey: v.errorKey };

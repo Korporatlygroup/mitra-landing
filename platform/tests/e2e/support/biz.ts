@@ -130,6 +130,8 @@ export async function uploadDoc(page: Page, locale: Locale, ct: ClaimType, file:
     if (n === 1) break;
     await page.waitForTimeout(200);
   }
+  // The browser blocks files the server would refuse (see E23b); switch that off so this helper always reaches the server.
+  await form.evaluate((f: HTMLFormElement) => (f.noValidate = true));
   const resp = page.waitForResponse((r) => r.request().method() === 'POST');
   const submit = form.getByRole('button', { name: T(locale, 'ob.s5.upload'), exact: true });
   await submit.click();
