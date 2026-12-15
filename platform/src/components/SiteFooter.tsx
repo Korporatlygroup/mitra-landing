@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getMainSiteUrl } from '@/lib/env';
+import { helpUi } from '@/content/help/ui';
 
 export default async function SiteFooter({ locale }: { locale: string }) {
   const t = await getTranslations({ locale });
@@ -12,6 +13,7 @@ export default async function SiteFooter({ locale }: { locale: string }) {
         </span>
         <nav className="pub-foot-links" aria-label={t('ws.footerNav')}>
           <a href={getMainSiteUrl()}>{t('nav.home')}</a>
+          <Link href="/help">{helpUi(locale).centre}</Link>
           <Link href="/news">{t('news.nav')}</Link>
           <Link href="/express-interest">{t('interest.link')}</Link>
           <Link href="/terms">{t('nav.terms')}</Link>

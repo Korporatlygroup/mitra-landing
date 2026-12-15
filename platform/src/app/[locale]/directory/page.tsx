@@ -77,7 +77,7 @@ export default async function DirectoryPage({
 
   return (
     <div className="wide dir">
-      <PageHeader title={t('dir.title')} />
+      <PageHeader title={t('dir.title')} help="country-halal-filters" locale={locale} />
       <DirectorySearch key={directoryQuery(f)} filters={f} groups={groups} countries={countryOptions(locale)} />
 
       {tiles.length > 0 ? (

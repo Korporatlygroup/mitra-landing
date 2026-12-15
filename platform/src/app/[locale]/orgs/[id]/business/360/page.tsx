@@ -10,6 +10,7 @@ import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { listOrgProducts } from '@/server/services/biz-products';
 import { getOwnerListing } from '@/server/services/directory';
+import { helpUi } from '@/content/help/ui';
 import { getGovProfile, type GovProfile } from '@/server/services/gov';
 import { getBusinessPrivate, getBusinessProfile, getRepresentative, getVerificationSummary, listCategories } from '@/server/services/verification';
 
@@ -239,6 +240,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
         <div className="bizhead-text">
           <h1>{t('deals.nav.businessDetails')}</h1>
           <p className="bizhead-name">{businessName}</p>
+          <p><Link className="help-link" href="/help/business/business-details">{helpUi(locale).howTo}</Link></p>
           <div className="bizhead-meta">
             {cat ? <span>{catLabel(locale, cat, profile?.category_other)}</span> : null}
             {profile?.state || profile?.region ? <span>{[profile.district, profile.state ?? profile.region].filter(Boolean).join(', ')}</span> : null}

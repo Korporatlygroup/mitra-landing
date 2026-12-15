@@ -140,6 +140,16 @@ export const AREA_PATHS: Record<string, string[]> = {
   "forgot-password": [
     "@actions"
   ],
+  "help": [
+    "orgs.create",
+    "ws.collapse",
+    "ws.notifications",
+    "ws.openMenu",
+    "ws.search",
+    "ws.tabMore",
+    "ws.tabs",
+    "ws.workspace"
+  ],
   "login": [
     "@actions"
   ],
