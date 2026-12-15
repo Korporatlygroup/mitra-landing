@@ -1130,7 +1130,7 @@
     "removed": "Document removed.",
     "none": "No documents yet.",
     "noScanner": "Virus checking is not set up yet. Your files are stored privately and nobody can open them, so this item cannot be approved until they are checked.",
-    "scanEncrypted": "Password protected: it cannot be checked. Send an unlocked copy.",
+    "scanEncrypted": "Locked or restricted PDF: it cannot be checked. Open it, choose Print, then Save as PDF, and send that copy.",
     "scanReplace": "This file cannot be checked. Send a new copy.",
     "scanRunning": "Security scan in progress"
   },

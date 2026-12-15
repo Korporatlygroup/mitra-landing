@@ -64,6 +64,42 @@ describe('validateUpload', () => {
     expect(pdfHasRiskyTokens(pdf('<</Open#41ction 5 0 R>>'.replace('Open#41ction', '/Open#41ction')))).toBe(true);
   });
 
+  describe('/OpenAction', () => {
+    it.each([
+      '/OpenAction [5 0 R /FitH null]',
+      '/OpenAction [5 0 R /XYZ 0 792 null]',
+      '/OpenAction[ 3 0 R /Fit ]',
+      '/Open#41ction [5 0 R /FitH 0]',
+    ])('accepts a plain page destination: %s', (v) => {
+      expect(pdfHasRiskyTokens(pdf(`1 0 obj <</Type /Catalog ${v}>> endobj`))).toBe(false);
+    });
+    it('accepts a reference to a destination object', () => {
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</Type /Catalog /OpenAction 7 0 R>> endobj\n7 0 obj [5 0 R /Fit] endobj'))).toBe(false);
+    });
+    it.each([
+      '/OpenAction <</S /JavaScript /JS (app.alert(1))>>',
+      '/OpenAction <</S /Launch /F (cmd.exe)>>',
+      '/OpenAction <</S /URI /URI (http://example.test)>>',
+      '/OpenAction <</S /GoToR /F (other.pdf) /D [0 /Fit]>>',
+      '/OpenAction <</S /SubmitForm /F (http://example.test)>>',
+      '/OpenAction 7 0 R',
+      '/OpenAction (app.alert(1))',
+      '/OpenAction [5 0 R /JavaScript]',
+      '/OpenAction [ (x) ]',
+    ])('rejects an action: %s', (v) => {
+      expect(pdfHasRiskyTokens(pdf(`1 0 obj <</Type /Catalog ${v}>> endobj`))).toBe(true);
+    });
+    it('rejects a reference to an action object, also with escaped names, and unresolved or doubly defined ones', () => {
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 0 R>> endobj\n7 0 obj <</S /J#61vaScript /JS (x)>> endobj'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 0 R>> endobj\n7 0 obj <</S /Launch>> endobj'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</Op#65nAction 7 0 R>> endobj\n7 0 obj <</S /URI /URI (a)>> endobj'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 0 R>> endobj\n7 0 obj [5 0 R /Fit] endobj\n7 0 obj <</S /Launch>> endobj'))).toBe(true);
+    });
+    it('still rejects other markers next to a destination', () => {
+      expect(pdfHasRiskyTokens(pdf('<</OpenAction [5 0 R /Fit] /AA <<>> >>'))).toBe(true);
+    });
+  });
+
   it('does not flag harmless names or token-like bytes inside stream bodies', () => {
     expect(pdfHasRiskyTokens(pdf('<</Type /JSONish /Subtype /Form>>'))).toBe(false);
     expect(pdfHasRiskyTokens(pdf('<</Length 20>>\nstream\nxx /JS yy /Launch zz\nendstream\nendobj'))).toBe(false);

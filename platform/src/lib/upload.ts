@@ -36,10 +36,10 @@ export function detectKind(bytes: Uint8Array): FileKind | null {
   return null;
 }
 
-const RISKY = /\/(JavaScript|JS|Launch|EmbeddedFile|RichMedia|OpenAction|AA|GoToR|GoToE|SubmitForm|ImportData|XFA)(?![A-Za-z0-9])/;
+const RISKY = /\/(JavaScript|JS|Launch|EmbeddedFile|RichMedia|AA|GoToR|GoToE|SubmitForm|ImportData|XFA)(?![A-Za-z0-9])/;
 
 /**
- * True when a PDF carries active-content markers. Name obfuscation (/J#61vaScript) is decoded first.
+ * True when a PDF carries active-content markers (an /OpenAction counts only when it is not a plain page destination). Name obfuscation (/J#61vaScript) is decoded first.
  * Stream bodies are skipped: binary data inside compressed streams would otherwise match by chance.
  * ADVISORY ONLY: this is a cheap heuristic, not a PDF sanitiser. Markers hidden inside compressed object streams
  * are not visible here. The antivirus scan (clamd) is the actual control; without it files stay quarantined.
@@ -48,7 +48,34 @@ export function pdfHasRiskyTokens(bytes: Uint8Array): boolean {
   const text = Buffer.from(bytes).toString('latin1');
   const outsideStreams = text.replace(/stream\r?\n[\s\S]*?endstream/g, ' ');
   const decoded = outsideStreams.replace(/#([0-9a-fA-F]{2})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)));
-  return RISKY.test(decoded);
+  return RISKY.test(decoded) || openActionIsRisky(decoded);
+}
+
+/** A destination is an array of a page reference, a view name (/Fit, /FitH, /XYZ, ...), numbers and null: it only scrolls to a place. */
+const DESTINATION = /^\[\s*(?:(?:\d+\s+\d+\s+R|\d+)\s*)(?:\/(?:Fit|FitH|FitV|FitB|FitBH|FitBV|FitR|XYZ)(?![A-Za-z0-9])\s*)?(?:(?:-?\d*\.?\d+|null)\s*)*\]/;
+
+/**
+ * /OpenAction runs on opening. A destination array is harmless (the usual export setting); an action dictionary (/S /JavaScript, /Launch, /URI ...),
+ * a string or anything not understood is risky. A reference is followed to its object: only an object that is itself a destination is accepted.
+ */
+function openActionIsRisky(decoded: string): boolean {
+  const re = /\/OpenAction(?![A-Za-z0-9])\s*/g;
+  for (let m = re.exec(decoded); m; m = re.exec(decoded)) {
+    const rest = decoded.slice(m.index + m[0].length, m.index + m[0].length + 400);
+    if (DESTINATION.test(rest)) continue;
+    const ref = /^(\d+)\s+(\d+)\s+R(?![A-Za-z0-9])/.exec(rest);
+    if (ref) {
+      const obj = new RegExp(`(?:^|[^0-9])${ref[1]}\\s+${ref[2]}\\s+obj\\s*`, 'g');
+      const found = obj.exec(decoded);
+      if (found && DESTINATION.test(decoded.slice(found.index + found[0].length, found.index + found[0].length + 400))) {
+        // the same number defined twice (an incremental update) must agree
+        const again = obj.exec(decoded);
+        if (!again || DESTINATION.test(decoded.slice(again.index + again[0].length, again.index + again[0].length + 400))) continue;
+      }
+    }
+    return true;
+  }
+  return false;
 }
 
 export type ValidationResult =

@@ -1130,7 +1130,7 @@
     "removed": "Dokumen dibuang.",
     "none": "Belum ada dokumen.",
     "noScanner": "Semakan virus belum disediakan. Fail anda disimpan secara peribadi dan tiada sesiapa boleh membukanya, jadi item ini tidak boleh diluluskan sehingga fail diperiksa.",
-    "scanEncrypted": "Dilindungi kata laluan: tidak dapat disemak. Hantar salinan yang tidak berkunci.",
+    "scanEncrypted": "PDF berkunci atau terhad: ia tidak boleh disemak. Buka PDF itu, pilih Cetak, kemudian Simpan sebagai PDF, dan hantar salinan itu.",
     "scanReplace": "Fail ini tidak dapat disemak. Hantar salinan baharu.",
     "scanRunning": "Imbasan keselamatan sedang berjalan"
   },
