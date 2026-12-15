@@ -2,6 +2,9 @@ import type { Guide } from '../types';
 
 export const guide: Guide = {
   slug: 'troubleshooting', category: 'start', order: 3, tour: false, goTo: '/complaints', related: ['getting-started', 'verification', 'approval'],
+  shots: [
+    { id: 'help-search', alt: 'The Help & Guides page with a search for the word upload.', caption: '1. Type a word to find the guide that mentions it.' },
+  ],
   text: {
     en: {
       title: 'Troubleshooting and common questions', summary: 'Quick answers when something does not work as you expect.',
@@ -9,8 +12,8 @@ export const guide: Guide = {
         'No confirmation e-mail: check the spam folder, wait a few minutes, then ask for a new link from the sign-in page.',
         'Link no longer valid: links expire. Sign in, or ask for a new link or password reset.',
         'Too many attempts: wait a few minutes before trying again. This protects your account.',
-        '"Page not complete" when sending for review: open your public page and fill in the items it lists (state or region, headline, description and at least one service).',
-        'Your business is not in the directory: only pages that INOK staff have approved and that are published appear. Check the status under Listing.',
+        'You cannot send your page for review: add a headline (at least 10 characters), a description (at least 30 characters), your state or region and at least one service, then try again.',
+        'Your business is not in the directory: only pages that INOK staff have approved and that are published appear. Check the status under Manage listings.',
         'A menu item is missing: menus depend on your role. A viewer or staff member sees fewer items than an owner or manager.',
         'A document says it is waiting for a scan: see the guide on documents and verification. You can send for review while it waits.',
         'For anything else, use Help & support (complaints) to contact INOK.',

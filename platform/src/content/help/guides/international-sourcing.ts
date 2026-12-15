@@ -5,12 +5,12 @@ const en: Guide['text']['en'] = {
   "title": "International sourcing",
   "summary": "Find products from India through INOK partners.",
   "steps": [
-    "Open Sourcing in the menu.",
+    "Open Work, then Wholesale sourcing or Products from India.",
     "Browse the catalogue, or start a wholesale request.",
     "Request a price for a product you like, and save or compare products.",
     "Partners: set up your partner profile (an authenticator app is required), wait for approval, then add suppliers and products."
   ],
-  "outcome": "Your request shows under Sourcing requests.",
+  "outcome": "Your request appears in the list.",
   "faq": [
     {
       "q": "Who can be a partner?",

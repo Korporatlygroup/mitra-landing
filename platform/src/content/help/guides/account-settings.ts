@@ -2,6 +2,9 @@ import type { Guide } from '../types';
 
 export const guide: Guide = {
   slug: 'account-settings', category: 'start', order: 2, tour: false, goTo: '/account', related: ['getting-started', 'troubleshooting'],
+  shots: [
+    { id: 'account', alt: 'The My account page.', caption: '1. Your details, password and second step.' },
+  ],
   text: {
     en: {
       title: 'Account and settings', summary: 'Change your name, language and password, switch on the second step, and choose which e-mails you get.',

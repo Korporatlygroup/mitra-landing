@@ -22,5 +22,8 @@ const en: Guide['text']['en'] = {
 
 export const guide: Guide = {
   slug: "country-halal-filters", category: "trade", order: 2, tour: false, goTo: "/directory", related: ["business-directory"],
+  shots: [
+    { id: 'directory', alt: 'The directory page with its filters.', caption: '1. Search box. 2. Filters for place and halal status.' },
+  ],
   text: { en, ms: en, ta: en },
 };

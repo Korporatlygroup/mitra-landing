@@ -15,8 +15,8 @@ const en: Guide['text']['en'] = {
   "outcome": "Documents show \"Scanned, safe to use\" and the item moves to under review, then approved or needs more information.",
   "faq": [
     {
-      "q": "Upload is not offered on my account.",
-      "a": "Virus checking may not be switched on yet. Your page can still be published without it."
+      "q": "I get a message that virus checking is not set up.",
+      "a": "Files cannot be uploaded and checked until virus checking is switched on, and an item cannot be approved until its documents are checked. Your public page can still be published without verification."
     },
     {
       "q": "Is this required to appear in the directory?",
@@ -27,5 +27,8 @@ const en: Guide['text']['en'] = {
 
 export const guide: Guide = {
   slug: "verification", category: "business", order: 2, tour: false, goTo: "/orgs/{org}/business/verification", related: ["approval","troubleshooting"],
+  shots: [
+    { id: 'verification', alt: 'The Verification page with the document upload field.', caption: '1. The page title. 2. Choose a PDF, JPG or PNG file up to 10 MB to upload.' },
+  ],
   text: { en, ms: en, ta: en },
 };

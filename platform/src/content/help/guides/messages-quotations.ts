@@ -8,7 +8,7 @@ const en: Guide['text']['en'] = {
     "Open Messages and choose a conversation.",
     "To ask a price, use Ask for a quote on the business page.",
     "Sellers prepare and send a quotation from the request.",
-    "Buyers read the quotation and can accept, decline or ask for changes.",
+    "Buyers read the quotation and can use Accept quotation, Decline or Request changes.",
     "Quotations are listed under Quotations."
   ],
   "outcome": "The quotation shows its status in the list.",
@@ -22,5 +22,8 @@ const en: Guide['text']['en'] = {
 
 export const guide: Guide = {
   slug: "messages-quotations", category: "trade", order: 4, tour: false, goTo: "/enquiries", related: ["buying-selling"],
+  shots: [
+    { id: 'messages', alt: 'The Messages page with the conversation list.', caption: '1. Your conversations are listed here.' },
+  ],
   text: { en, ms: en, ta: en },
 };

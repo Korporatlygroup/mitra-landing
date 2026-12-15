@@ -5,7 +5,7 @@ const en: Guide['text']['en'] = {
   "title": "Government assistance",
   "summary": "Find programmes that may fit your business.",
   "steps": [
-    "Open Government help in the menu.",
+    "Open Government assistance in the menu (Business support).",
     "Answer the matching questions about your business.",
     "Read each match. A match is a suggestion, not an approval or an eligibility decision.",
     "Save programmes you want to follow and read their official pages."

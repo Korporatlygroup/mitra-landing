@@ -2,6 +2,9 @@ import type { Guide } from '../types';
 
 export const guide: Guide = {
   slug: 'getting-started', category: 'start', order: 1, tour: true, goTo: '/', related: ['business-profile', 'account-settings', 'troubleshooting'],
+  shots: [
+    { id: 'home-checklist', alt: 'The Home page with the Getting started checklist for a new business.', caption: '1. Your checklist shows what to do next.' },
+  ],
   text: {
     en: {
       title: 'Getting started', summary: 'Create your account, say whether you sell, buy or both, and learn where things are.',

@@ -21,5 +21,8 @@ const en: Guide['text']['en'] = {
 
 export const guide: Guide = {
   slug: "business-details", category: "business", order: 5, tour: false, goTo: "/orgs/{org}/business/360", related: ["business-profile","government-assistance"],
+  shots: [
+    { id: 'business-details', alt: 'The Business details page with the completion score.', caption: '1. The Business details page lists what is missing.' },
+  ],
   text: { en, ms: en, ta: en },
 };
