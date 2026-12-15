@@ -64,14 +64,11 @@ function openActionIsRisky(decoded: string): boolean {
     const rest = decoded.slice(m.index + m[0].length, m.index + m[0].length + 400);
     if (DESTINATION.test(rest)) continue;
     const ref = /^(\d+)\s+(\d+)\s+R(?![A-Za-z0-9])/.exec(rest);
-    if (ref) {
-      const obj = new RegExp(`(?:^|[^0-9])${ref[1]}\\s+${ref[2]}\\s+obj\\s*`, 'g');
-      const found = obj.exec(decoded);
-      if (found && DESTINATION.test(decoded.slice(found.index + found[0].length, found.index + found[0].length + 400))) {
-        // the same number defined twice (an incremental update) must agree
-        const again = obj.exec(decoded);
-        if (!again || DESTINATION.test(decoded.slice(again.index + again[0].length, again.index + again[0].length + 400))) continue;
-      }
+    // A reference is accepted only when every definition of that object is a destination and the file has no object streams
+    // (a definition inside one cannot be seen here and could replace the visible one).
+    if (ref && !/\/ObjStm(?![A-Za-z0-9])/.test(decoded)) {
+      const defs = [...decoded.matchAll(new RegExp(`(?:^|[^0-9])${ref[1]}\\s+${ref[2]}\\s+obj\\s*`, 'g'))];
+      if (defs.length > 0 && defs.every((d) => DESTINATION.test(decoded.slice(d.index + d[0].length, d.index + d[0].length + 400)))) continue;
     }
     return true;
   }

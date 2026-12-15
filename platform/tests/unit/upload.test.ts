@@ -95,6 +95,29 @@ describe('validateUpload', () => {
       expect(pdfHasRiskyTokens(pdf('1 0 obj <</Op#65nAction 7 0 R>> endobj\n7 0 obj <</S /URI /URI (a)>> endobj'))).toBe(true);
       expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 0 R>> endobj\n7 0 obj [5 0 R /Fit] endobj\n7 0 obj <</S /Launch>> endobj'))).toBe(true);
     });
+    it('compares every definition of the referenced object, not only the first two', () => {
+      const ref = '1 0 obj <</OpenAction 7 0 R>> endobj\n';
+      const fit = '7 0 obj [5 0 R /Fit] endobj\n';
+      expect(pdfHasRiskyTokens(pdf(ref + fit + fit + fit))).toBe(false);
+      expect(pdfHasRiskyTokens(pdf(ref + fit + fit + '7 0 obj <</S /Launch>> endobj\n'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf(ref + '7 0 obj <</S /Launch>> endobj\n' + fit + fit))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf(ref + fit + fit + fit + fit + '7 0 obj (x) endobj\n'))).toBe(true);
+    });
+    it('rejects a reference when the file has object streams', () => {
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 0 R>> endobj\n7 0 obj [5 0 R /Fit] endobj\n2 0 obj <</Type /ObjStm /N 1 /First 4 /Length 9>> endobj'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</Type /Catalog /OpenAction 7 0 R>> endobj\n2 0 obj <</Type /ObjStm /N 1>>\nstream\n7 0 [5 0 R /Fit]\nendstream'))).toBe(true);
+    });
+    it('is not fooled by decoys', () => {
+      // a destination-looking definition in a string does not hide the real action; a different object number does not count
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 0 R /X (7 0 obj [5 0 R /Fit] endobj)>> endobj\n7 0 obj <</S /JavaScript /JS (x)>> endobj'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 0 R>> endobj\n17 0 obj [5 0 R /Fit] endobj'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 1 R>> endobj\n7 0 obj [5 0 R /Fit] endobj'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction [5 0 R /Fit] /OpenAction 7 0 R>> endobj'))).toBe(true);
+    });
+    it('a separate /JS elsewhere is still caught next to a destination', () => {
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction [5 0 R /Fit]>> endobj\n9 0 obj <</S /Named /JS (x)>> endobj'))).toBe(true);
+      expect(pdfHasRiskyTokens(pdf('1 0 obj <</OpenAction 7 0 R>> endobj\n7 0 obj [5 0 R /Fit] endobj\n9 0 obj <</JS 3 0 R>> endobj'))).toBe(true);
+    });
     it('still rejects other markers next to a destination', () => {
       expect(pdfHasRiskyTokens(pdf('<</OpenAction [5 0 R /Fit] /AA <<>> >>'))).toBe(true);
     });
