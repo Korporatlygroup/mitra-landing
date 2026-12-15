@@ -4,6 +4,16 @@ export const KNOWN_KINDS = new Set([
   'verification_approved',
   'verification_rejected',
   'verification_info_requested',
+  'verification_file_rejected',
+  'verification_file_replace',
+  'verification_scan_delayed',
+  'verification_scan_stuck',
+  'supplier_file_rejected',
+  'supplier_file_replace',
+  'supplier_scan_delayed',
+  'product_file_rejected',
+  'product_file_replace',
+  'product_scan_delayed',
   'listing_approved',
   'listing_rejected',
   'listing_changes_requested',
@@ -53,6 +63,9 @@ export function notificationTarget(n: NotificationRow): string | null {
   if (n.entity_type === 'gov_programme') return '/business-help/saved';
   if (n.entity_type === 'news_post' && n.entity_id) return `/news/${n.entity_id}`;
   if (n.entity_type === 'verification_claim' && n.org_id) return `/orgs/${n.org_id}/business/verification`;
+  if (n.entity_type === 'supplier_document' && n.org_id) return `/orgs/${n.org_id}/partner`;
+  if (n.entity_type === 'product_media' && n.org_id) return `/orgs/${n.org_id}/partner/products`;
+  if (n.entity_type === 'organisation' && n.kind === 'verification.scan_stuck') return '/admin/verification';
   if (n.entity_type === 'listing' && n.org_id) return `/orgs/${n.org_id}/business/listing`;
   if (n.entity_type === 'org_join_request' && n.org_id) return `/orgs/${n.org_id}/members`;
   if (n.entity_type === 'organisation' && n.kind === 'duplicate.flagged') return '/admin/duplicates';
@@ -92,7 +105,7 @@ export function notificationTone(kind: string): NotificationTone {
   if (k.startsWith('request_')) return 'request';
   if (k.startsWith('order_')) return 'order';
   if (k.startsWith('gov_') || k.startsWith('news_')) return 'opportunity';
-  if (k.startsWith('verification_') || k.startsWith('listing_') || k.startsWith('duplicate_')) return 'review';
+  if (k.startsWith('verification_') || k.startsWith('listing_') || k.startsWith('duplicate_') || k.startsWith('supplier_') || k.startsWith('product_')) return 'review';
   if (k.startsWith('join_')) return 'team';
   if (k.startsWith('sourcing_')) return 'sourcing';
   return 'other';

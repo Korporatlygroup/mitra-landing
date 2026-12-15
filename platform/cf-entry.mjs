@@ -7,6 +7,7 @@ import app from './.open-next/worker.js';
 import { servePublicPage } from './public-page-cache.mjs';
 
 export * from './.open-next/worker.js';
+export { ClamAvScanner } from './cloudflare/scanner-container';
 
 const OPEN_PATHS = new Set(['/api/v1/health', '/api/v1/jobs/gov', '/api/v1/jobs/rescan', '/api/v1/email/unsubscribe', '/api/v1/webhooks/resend']);
 
@@ -42,7 +43,8 @@ export default {
   // starts only when a person switches it on. The request goes straight to the application handler and carries the job secret.
   async scheduled(_event, env, ctx) {
     if (!env.SITE_URL) return;
-    const jobs = [['notify', env.CRON_SECRET]];
+    // 'rescan' is the scan sweep: it claims only documents that are due, so an empty queue never wakes the scanner container.
+    const jobs = [['notify', env.CRON_SECRET], ['rescan', env.CRON_SECRET]];
     // The programme job is heavier: once every ten minutes is enough.
     if (env.SCHEDULE_GOV_JOBS === 'on' && new Date(_event.scheduledTime).getUTCMinutes() % 10 === 0) jobs.push(['gov', env.GOV_WORKER_SECRET]);
     for (const [name, secret] of jobs) {

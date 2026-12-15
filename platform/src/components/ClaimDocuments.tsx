@@ -6,6 +6,7 @@ import {
   withdrawClaimAction,
 } from '@/app/[locale]/orgs/[id]/business/actions';
 import { scannerConfigured } from '@/server/scanner';
+import { needsReplacement, scanLabelKey } from '@/lib/scan-status';
 import { CLAIM_DOC_TYPES, type ClaimType } from '@/lib/schemas';
 import {
   EDITABLE_STATUSES,
@@ -17,13 +18,6 @@ import ActionForm from './ActionForm';
 import ClaimFileField from './ClaimFileField';
 import { SelectField, TextArea } from './Field';
 import StatusChip from './StatusChip';
-
-const SCAN_KEY: Record<DocumentRow['scan_status'], string> = {
-  clean: 'scanClean',
-  pending: 'scanPending',
-  infected: 'scanInfected',
-  failed: 'scanFailed',
-};
 
 /** Documents, upload, send-for-review and withdraw controls for one claim type (owner / manager view). */
 export default async function ClaimDocuments({
@@ -44,7 +38,7 @@ export default async function ClaimDocuments({
   const t = await getTranslations({ locale });
   const status = claim?.status ?? 'none';
   const editable = EDITABLE_STATUSES.includes(status);
-  const unscanned = docs.some((d) => d.scan_status === 'pending' || d.scan_status === 'failed');
+  const unscanned = docs.some((d) => !needsReplacement(d) && (d.scan_status === 'pending' || d.scan_status === 'failed'));
   const sent = status === 'submitted' || status === 'in_review';
   const withdrawable = claim ? WITHDRAWABLE_STATUSES.includes(claim.status) : false;
   const hidden = (
@@ -70,7 +64,7 @@ export default async function ClaimDocuments({
               <p style={{ margin: 0 }}>
                 <strong>{d.display_name}</strong> &middot; {t(`docTypes.${d.doc_type}`)}
               </p>
-              <p style={{ margin: '4px 0' }}>{t(`documents.${SCAN_KEY[d.scan_status]}`)}</p>
+              <p style={{ margin: '4px 0' }}>{t(`documents.${scanLabelKey(d)}`)}</p>
               <p className="link-row">
                 {d.scan_status === 'clean' ? <a href={`/api/v1/documents/${d.id}`}>{t('documents.download')}</a> : null}
               </p>

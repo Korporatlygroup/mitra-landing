@@ -181,6 +181,8 @@ test('E23 scanner down: upload is quarantined and not downloadable; rescan makes
     await expect(claimSection(page, CT).getByRole('link', { name: t('documents.download') })).toHaveCount(0);
 
     await scanner.up();
+    // The failed attempt is scheduled for a later retry; make it due now instead of waiting.
+    await sql('update public.verification_documents set scan_next_at = now() where org_id = $1', [orgId]);
     const ok = await request.post('/api/v1/jobs/rescan', { headers: { authorization: `Bearer ${CRON_SECRET}` } });
     expect(ok.status()).toBe(200);
     const summary = (await ok.json()) as { ok: boolean; clean: number; remaining: number };

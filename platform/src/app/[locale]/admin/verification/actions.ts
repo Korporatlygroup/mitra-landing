@@ -2,15 +2,16 @@
 
 import { getTranslations } from 'next-intl/server';
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
 import { getSiteUrl } from '@/lib/env';
 import { parseForm } from '@/lib/form';
 import { failure, success, type FormState } from '@/lib/form-state';
-import { decisionSchema, startReviewSchema } from '@/lib/schemas';
+import { decisionSchema, startReviewSchema, uuidSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { getMailer } from '@/server/mailer';
 import * as priv from '@/server/privileged';
-import { scanBytes } from '@/server/scanner';
-import { rescanDepsFrom, rescanPending } from '@/server/services/documents';
+import { runScanQueue } from '@/server/scan-queue';
+import { scanBytes, scansAfterResponse } from '@/server/scanner';
 import { requiresMfa } from '@/lib/permissions';
 import { adminMfaRequired, getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
@@ -83,8 +84,8 @@ export async function decideAction(_prev: FormState, formData: FormData): Promis
   return success('adminVer.decided');
 }
 
-/** Rescans pending documents now. Requires a reviewer role at aal2 in the MITRA organisation. */
-export async function scanNowAction(): Promise<FormState> {
+/** Scans the claim's unfinished documents now. Requires a reviewer role at aal2 in the MITRA organisation. */
+export async function scanNowAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const { supabase, user } = await currentUser();
   if (!user) return failure('unauthenticated');
   const mine = (await listMyMemberships(supabase, user.id)).find((m) => m.org.type === 'mitra');
@@ -92,7 +93,15 @@ export async function scanNowAction(): Promise<FormState> {
   const mfaOk = mine && !requiresMfa(mine.role, mine.org.type, await adminMfaRequired(supabase)) ? true : (await getMfaStatus(supabase)).currentLevel === 'aal2';
   if (!allowed || !mfaOk) return failure('forbidden');
 
-  const summary = await rescanPending(rescanDepsFrom(priv, scanBytes));
+  const claimId = uuidSchema.safeParse(formData.get('claimId'));
+  if (!claimId.success) return failure('forbidden');
+  await priv.requeueScans(claimId.data);
+  // A sleeping scanner needs about a minute: do not keep the reviewer waiting for it.
+  if (scansAfterResponse()) {
+    after(() => runScanQueue(priv, scanBytes));
+    return success('adminVer.scanStarted');
+  }
+  const summary = (await runScanQueue(priv, scanBytes)).verification;
   revalidatePath('/', 'layout');
   return success('adminVer.scanDone', {
     clean: String(summary.clean),

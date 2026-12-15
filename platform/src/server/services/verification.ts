@@ -70,6 +70,8 @@ export interface DocumentRow {
   mime_type: string;
   size_bytes: number;
   scan_status: 'pending' | 'clean' | 'infected' | 'failed';
+  scan_reason?: 'encrypted' | 'limits' | 'integrity' | 'unavailable' | null;
+  scan_lease_until?: string | null;
   created_at: string;
 }
 
@@ -93,7 +95,7 @@ export interface NotificationRow {
 
 const CLAIM_COLUMNS =
   'id, org_id, claim_type, status, version, snapshot, owner_note, submitted_at, reviewer_id, decided_at, decision_reason, updated_at';
-const DOC_COLUMNS = 'id, claim_id, doc_type, display_name, mime_type, size_bytes, scan_status, created_at';
+const DOC_COLUMNS = 'id, claim_id, doc_type, display_name, mime_type, size_bytes, scan_status, scan_reason, scan_lease_until, created_at';
 
 export async function listCategories(db: Db): Promise<Category[]> {
   const { data } = await db.from('business_categories').select('id, slug, name_en, name_ms, name_ta, group_slug, icon, halal_applicable').order('sort');

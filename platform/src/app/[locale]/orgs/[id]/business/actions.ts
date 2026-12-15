@@ -1,5 +1,7 @@
 'use server';
 
+import { after } from 'next/server';
+import { needsReplacement } from '@/lib/scan-status';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { nonSecretValues, parseForm } from '@/lib/form';
@@ -19,7 +21,8 @@ import {
 } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import * as priv from '@/server/privileged';
-import { scanBytes } from '@/server/scanner';
+import { runScanQueue } from '@/server/scan-queue';
+import { scanBytes, scanForUpload, scansAfterResponse } from '@/server/scanner';
 import { ingestDepsFrom, ingestDocument } from '@/server/services/documents';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import {
@@ -135,7 +138,7 @@ export async function uploadDocumentAction(_prev: FormState, formData: FormData)
   }
   const bytes = new Uint8Array(await file.arrayBuffer());
 
-  const result = await ingestDocument(ingestDepsFrom(priv, scanBytes), {
+  const result = await ingestDocument(ingestDepsFrom(priv, scanForUpload), {
     orgId,
     userId: user.id,
     claimType,
@@ -146,6 +149,7 @@ export async function uploadDocumentAction(_prev: FormState, formData: FormData)
   });
   if (!result.ok) return failure(result.errorKey);
   revalidatePath('/', 'layout');
+  if (result.scanStatus === 'pending' && scansAfterResponse()) after(() => runScanQueue(priv, scanBytes));
   return success(result.scanStatus === 'clean' ? 'documents.received' : 'documents.pendingScan');
 }
 
@@ -171,7 +175,7 @@ export async function submitClaimAction(_prev: FormState, formData: FormData): P
   const claim = (await listClaims(supabase, orgId)).find((c) => c.claim_type === claimType);
   const all = claim ? await listDocuments(supabase, { claimIds: [claim.id] }) : [];
   // Files still waiting for the security scan may be sent (approval needs them clean); rejected ones never are.
-  const docs = all.filter((d) => d.scan_status !== 'infected');
+  const docs = all.filter((d) => !needsReplacement(d));
   // Only rejected files exist: say so instead of "send 1 to 5 documents".
   if (all.length > 0 && docs.length === 0) return failure('documents_not_ready', nonSecretValues(p.raw));
   const r = await submitClaim(supabase, orgId, claimType, docs.map((d) => d.id), note);

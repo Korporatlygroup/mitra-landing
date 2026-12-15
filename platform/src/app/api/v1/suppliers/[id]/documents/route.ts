@@ -1,4 +1,4 @@
-import type { NextRequest } from 'next/server';
+import { after, type NextRequest } from 'next/server';
 import { contentLengthVerdict, isSameOriginRequest } from '@/lib/http-safety';
 import { requiresMfa } from '@/lib/permissions';
 import { supplierDocUploadMetaSchema, uuidSchema } from '@/lib/schemas';
@@ -6,7 +6,8 @@ import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import { MAX_UPLOAD_BYTES } from '@/lib/upload';
 import * as priv from '@/server/privileged';
-import { scanBytes, scannerConfigured } from '@/server/scanner';
+import { runScanQueue } from '@/server/scan-queue';
+import { scanBytes, scanForUpload, scannerConfigured, scansAfterResponse } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import { ingestSupplierDocument } from '@/server/services/p5-files';
@@ -65,7 +66,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
 
     const result = await ingestSupplierDocument(
       {
-        scan: scanBytes,
+        scan: scanForUpload,
         upload: async (path, b, mime) => (await priv.uploadToBucket(priv.DOCS_BUCKET, path, b, mime)).ok,
         remove: (path) => priv.deleteFromBucket(priv.DOCS_BUCKET, path),
         register: (i) =>
@@ -87,6 +88,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
       { orgId, supplierId, fileName: file.name, declaredMime: file.type, bytes },
     );
     if (!result.ok) return jsonFail(result.errorKey);
+    if (result.scanStatus === 'pending' && scansAfterResponse()) after(() => runScanQueue(priv, scanBytes));
     return jsonOk({ id: result.id, scanStatus: result.scanStatus }, 201);
   } catch {
     return jsonFail('internal');

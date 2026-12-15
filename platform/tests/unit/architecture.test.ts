@@ -54,6 +54,11 @@ describe('privileged (service-role) boundary', () => {
       'registerProductMedia',
       'setProductMediaScan',
       'listUnscannedProductMedia',
+      'claimScans',
+      'finishScan',
+      'listScanPurges',
+      'completeScanPurge',
+      'requeueScans',
       // Phase 7: monitoring worker (whitelisted RPCs only)
       'notifyEmailRpc',
       'govWorkerRpc',
