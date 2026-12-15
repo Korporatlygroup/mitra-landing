@@ -185,7 +185,8 @@ begin
         for v_target in select * from (values ('A'),('B'),('C'),('M'),('P')) as x(label) loop
           v_expected := v_target.label = r.olabel
             and exists (select 1 from tt.spec s where s.role = r.role and s.perm = v_perm)
-            and (not (r.role like 'admin\_%' or (r.otype = 'partner' and r.role = 'owner')) or v_aal = 'aal2');
+            and (not (r.role like 'admin\_%' or (r.otype = 'partner' and r.role = 'owner')) or v_aal = 'aal2'
+              or (r.role = 'admin_super' and r.otype = 'mitra' and v_perm in ('gov:view','gov:review','gov:publish')));
           perform tt.act(r.uname, v_aal);
           v_actual := private.has_permission(tt.oid(v_target.label), v_perm);
           perform tt.pg();
@@ -200,7 +201,7 @@ begin
   perform set_config('tt.s1_bad', v_bad, true);
   perform set_config('tt.s1_n', v_n::text, true);
 end $$;
-select is(current_setting('tt.s1_bad'), '', 'S1.2 has_permission truth table: every role x aal x permission x own/other org matches seed + MFA rule');
+select is(current_setting('tt.s1_bad'), '', 'S1.2 has_permission truth table: every role x aal x permission x own/other org matches seed + government content exception');
 select is(current_setting('tt.s1_n')::int, 11 * 2 * 40 * 5, 'S1.3 truth table actually evaluated all 4400 combinations (11 users x 2 aal x 40 permissions x 5 target orgs)');
 
 -- S1.4 explicit spot checks of the MFA rule
