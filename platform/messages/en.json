@@ -1142,6 +1142,7 @@
     "yourNote": "Your note",
     "docsTitle": "Documents",
     "addDocs": "Add documents",
+    "resubmitHint": "Up to 5 files go with each submission: the new files first, then the most recent earlier ones. Files already sent stay in the review history.",
     "resubmit": "Send again",
     "send": "Send for review",
     "withdraw": "Withdraw",

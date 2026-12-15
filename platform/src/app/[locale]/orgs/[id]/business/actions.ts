@@ -1,5 +1,6 @@
 'use server';
 
+import { pickSubmission } from '@/lib/claim-docs';
 import { needsReplacement } from '@/lib/scan-status';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -172,7 +173,7 @@ export async function submitClaimAction(_prev: FormState, formData: FormData): P
   const claim = (await listClaims(supabase, orgId)).find((c) => c.claim_type === claimType);
   const all = claim ? await listDocuments(supabase, { claimIds: [claim.id] }) : [];
   // Files still waiting for the security scan may be sent (approval needs them clean); rejected ones never are.
-  const docs = all.filter((d) => !needsReplacement(d));
+  const docs = pickSubmission(all, claim);
   // Only rejected files exist: say so instead of "send 1 to 5 documents".
   if (all.length > 0 && docs.length === 0) return failure('documents_not_ready', nonSecretValues(p.raw));
   const r = await submitClaim(supabase, orgId, claimType, docs.map((d) => d.id), note);

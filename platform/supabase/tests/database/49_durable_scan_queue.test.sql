@@ -134,7 +134,7 @@ begin
 end $$;
 
 -- Migration 274: the durable scan queue (leases, retries, terminal reasons, notifications).
-select plan(27);
+select plan(33);
 
 select tt.fresh_mitra();
 select tt.mkuser(n) from unnest(array['tt_a_owner','tt_rev','tt_super']) n;
@@ -220,6 +220,23 @@ select is(tt.finish('out', 'unavailable'), 'gave_up', 'the sixth failure stops r
 select is((select count(*)::int from public.notifications where kind = 'verification.scan_stuck' and user_id = tt.uid('tt_rev')), 1, 'reviewers are told');
 insert into public.verification_claim_documents (claim_id, version, document_id) select claim_id, 1, id from public.verification_documents where id in (tt.id('out'), tt.id('enc'));
 select is(public.service_requeue_scans((select claim_id from public.verification_documents where id = tt.id('out'))), 1, 'requeue restarts the failed one, not the one needing replacement');
+
+-- VA-01: after 5 files were sent and more information was asked for, one can be replaced and the set sent again.
+select tt.mkuser('tt_b_owner');
+select tt.reg('B', tt.mkorg('business', 'Queue Org B', 'tt_b_owner'));
+select tt.prof(tt.oid('B'), 'tt_b_owner', tt.std('Beta Foods', '202001099999'));
+select tt.rep(tt.oid('B'), 'tt_b_owner');
+select tt.mkdoc('b' || n, tt.oid('B'), 'tt_b_owner', 'business_registration', 'ssm_certificate', 'clean') from generate_series(1, 6) n;
+select tt.act('tt_b_owner');
+select lives_ok($$ select public.submit_claim(tt.oid('B'), 'business_registration', array[tt.id('b1'), tt.id('b2'), tt.id('b3'), tt.id('b4'), tt.id('b5')], null) $$, 'five files are sent');
+select tt.setst((select id from public.verification_claims where org_id = tt.oid('B') and claim_type = 'business_registration'), 'needs_info');
+select tt.act('tt_b_owner');
+select throws_ok($$ select public.submit_claim(tt.oid('B'), 'business_registration', array[tt.id('b1'), tt.id('b2'), tt.id('b3'), tt.id('b4'), tt.id('b5'), tt.id('b6')], null) $$, 'PT422', 'document_count', 'six at once is still refused');
+select lives_ok($$ select public.submit_claim(tt.oid('B'), 'business_registration', array[tt.id('b2'), tt.id('b3'), tt.id('b4'), tt.id('b5'), tt.id('b6')], null) $$, 'four earlier files and the replacement are sent again');
+select tt.pg();
+select is((select count(*)::int from public.verification_claim_documents j join public.verification_claims c on c.id = j.claim_id where c.org_id = tt.oid('B') and j.version = 2), 5, 'version 2 has five files');
+select is((select count(*)::int from public.verification_claim_documents j join public.verification_claims c on c.id = j.claim_id where c.org_id = tt.oid('B') and j.version = 1), 5, 'version 1 keeps its five files');
+select is((select count(*)::int from public.verification_documents where org_id = tt.oid('B') and removed_at is not null), 0, 'no file was removed');
 
 select * from finish();
 rollback;

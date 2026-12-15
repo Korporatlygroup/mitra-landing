@@ -106,6 +106,7 @@ export default async function ClaimDocuments({
       {canSubmit && editable ? (
         <ActionForm action={submitClaimAction} submitLabel={claim && claim.version > 0 ? t('ver.resubmit') : t('ob.s5.submit')}>
           {hidden}
+          {claim && claim.version > 0 ? <p className="hint">{t('ver.resubmitHint')}</p> : null}
           <TextArea id={`note-${claimType}`} name="note" label={t('ob.s5.noteLabel')} hint={t('ob.s5.noteHint')} maxLength={1000} />
         </ActionForm>
       ) : null}

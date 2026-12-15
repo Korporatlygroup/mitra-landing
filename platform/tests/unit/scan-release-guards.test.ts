@@ -41,6 +41,12 @@ describe('the new cron starts the scan sweep and nothing else', () => {
   });
 });
 
+describe('container placement', () => {
+  it.each(['wrangler.jsonc', 'wrangler.production.jsonc'])('%s keeps the scanner in Asia Pacific', (f) => {
+    expect(read(f)).toContain('"constraints": { "regions": ["APAC"] }');
+  });
+});
+
 describe('without a scanner', () => {
   it.each([['no binding', {}], ['switched off', { CLAMD_HOST: '127.0.0.1', MALWARE_SCANNING: 'off' }]])('claims nothing (%s)', async (_n, env) => {
     vi.stubEnv('CLAMD_HOST', '');

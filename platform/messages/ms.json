@@ -1142,6 +1142,7 @@
     "yourNote": "Nota anda",
     "docsTitle": "Dokumen",
     "addDocs": "Tambah dokumen",
+    "resubmitHint": "Sehingga 5 fail dihantar bagi setiap penghantaran: fail baharu dahulu, kemudian fail terdahulu yang terkini. Fail yang telah dihantar kekal dalam sejarah semakan.",
     "resubmit": "Hantar semula",
     "send": "Hantar untuk semakan",
     "withdraw": "Tarik balik",
