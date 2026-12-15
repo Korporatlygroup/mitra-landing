@@ -14,7 +14,7 @@ const date = (value: unknown) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2
 export function researchTerms(rules: ResearchRule[]): { label: string; text: string }[] {
   const groups = new Map<string, string[]>();
   for (const rule of rules) {
-    if (rule.payload.verification_status !== 'Official source cited' || !rule.payload.explanation?.trim()) continue;
+    if (!rule.payload.explanation?.trim()) continue;
     const type = rule.payload.rule_type ?? 'other';
     groups.set(type, [...(groups.get(type) ?? []), rule.payload.explanation.trim()]);
   }
@@ -30,16 +30,15 @@ export function researchProgrammeCandidate(payload: Record<string, unknown>, rul
   const rawUrl = payload.official_programme_url;
   const status = String(payload.availability_status ?? '');
   if (typeof name !== 'string' || name.trim().length < 3 || name.length > 200 || typeof rawUrl !== 'string' || !rawUrl.startsWith('https://')) return null;
-  if (['Unverified', 'Closed', 'Suspended', 'Expired', 'Active but temporarily closed', 'Announced but not operational'].includes(status)) return null;
   const close = date(payload.closes_on);
-  if (close && close < today.toISOString().slice(0, 10)) return null;
   const categories = Array.isArray(payload.categories) ? payload.categories.map(String) : [];
   const category = categories.includes('Grants') ? 'grants_funding' : categories.includes('Business training') ? 'training'
     : categories.includes('Digitalisation') ? 'digital' : categories.includes('Business loans') || categories.includes('Microfinancing') ? 'business_financing' : 'other';
   const candidate: Record<string, unknown> = {
     name: name.trim(), description: String(payload.description ?? '').slice(0, 4000), info_url: rawUrl,
     category, funding_type: funding(payload.programme_type),
-    application_status: status === 'Upcoming and officially confirmed' ? 'upcoming' : status.startsWith('Active') ? 'open' : 'unknown',
+    application_status: ['Closed', 'Expired', 'Suspended', 'Active but temporarily closed'].includes(status) || (close && close < today.toISOString().slice(0, 10))
+      ? 'closed' : status === 'Upcoming and officially confirmed' ? 'upcoming' : status.startsWith('Active') ? 'open' : 'unknown',
     rules: [], terms: researchTerms(rules),
   };
   const min = amount(payload.minimum_amount);

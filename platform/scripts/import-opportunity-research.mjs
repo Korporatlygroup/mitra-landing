@@ -1,4 +1,4 @@
-/** Private, idempotent intake. Requires a local isolated Postgres URL and applied migration 290. */
+/** Private, idempotent intake. Hosted use requires an explicit approved target. */
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { unzipSync, strFromU8 } from 'fflate';
@@ -96,7 +96,11 @@ if (process.argv.includes('--validate')) process.exit(0);
 const url = process.env.OPPORTUNITY_DATABASE_URL;
 if (!url) throw new Error('OPPORTUNITY_DATABASE_URL is required; use --validate for offline checks');
 const address = new URL(url);
-if (!['localhost', '127.0.0.1', '::1'].includes(address.hostname)) throw new Error('Importer accepts an isolated local database only');
+if (!['localhost', '127.0.0.1', '::1'].includes(address.hostname)) {
+  const ref = process.env.OPPORTUNITY_TARGET_REF;
+  if (process.env.OPPORTUNITY_DEPLOY_APPROVED !== 'yes' || !ref || !/^[a-z0-9]{20}$/.test(ref) || !url.includes(ref))
+    throw new Error('Hosted import requires approval and a matching OPPORTUNITY_TARGET_REF');
+}
 const { default: pg } = await import('pg');
 const db = new pg.Client({ connectionString: url });
 await db.connect();

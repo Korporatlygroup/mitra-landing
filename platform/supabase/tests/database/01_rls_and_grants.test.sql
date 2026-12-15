@@ -263,13 +263,13 @@ select is(
         'request_org_membership(p_slug text, p_message text)', 'list_join_requests(p_org uuid)', 'resolve_join_request(p_request uuid, p_decision text)', 'set_email_notifications(p_on boolean)', 'admin_mfa_required()',
         'gov_save_programme_me(p_programme uuid)', 'gov_confirm_programme(p_programme uuid, p_reason text)', 'gov_unsave_programme_me(p_programme uuid)', 'gov_list_saved_me()',
         'order_action(p_order uuid, p_action text, p_note text)', 'set_order_details(p_order uuid, p_service_date date, p_deposit_note text)', 'admin_order_issues(p_limit integer)',
-        'list_reviewed_opportunities(p_kind text, p_query text, p_within_days integer)', 'list_reviewed_opportunity_actions()',
+        'list_reviewed_opportunities(p_kind text, p_query text, p_within_days integer)', 'list_reviewed_opportunity_actions()', 'get_reviewed_opportunity_detail(p_kind text, p_id text)',
         'review_opportunity_record(p_release text, p_kind text, p_id text, p_disposition text, p_reason text, p_review_until timestamp with time zone)',
         'review_opportunity_action(p_release text, p_action text, p_reason text, p_review_until timestamp with time zone)',
         'review_opportunity_rule(p_release text, p_rule_id text, p_rule jsonb, p_reason text)',
         'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
         'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 224 allow-listed public RPCs (217 previously approved plus seven opportunity research RPCs)');
+  'S7.6 authenticated can execute exactly the 225 allow-listed public RPCs (217 previously approved plus eight opportunity RPCs)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)

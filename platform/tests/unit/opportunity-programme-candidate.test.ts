@@ -11,9 +11,9 @@ describe('research programme proposals', () => {
     expect(candidate).toMatchObject({ funding_type: 'grant', category: 'grants_funding', amount_min: '1000', amount_max: '5000', currency: 'MYR', rules: [] });
     expect(candidate?.terms).toEqual([{ label: 'Research summary — mandatory; confirm with agency', text: 'Registered in Malaysia' }]);
   });
-  it('holds expired, closed and unverified items', () => {
-    expect(researchProgrammeCandidate({ ...base, closes_on: '2026-01-01' }, [], new Date('2026-12-15'))).toBeNull();
-    expect(researchProgrammeCandidate({ ...base, availability_status: 'Unverified' }, [], new Date('2026-12-15'))).toBeNull();
-    expect(researchProgrammeCandidate({ ...base, availability_status: 'Closed' }, [], new Date('2026-12-15'))).toBeNull();
+  it('preserves closed and unknown informational listings without claiming eligibility', () => {
+    expect(researchProgrammeCandidate({ ...base, closes_on: '2026-01-01' }, [], new Date('2026-12-15'))?.application_status).toBe('closed');
+    expect(researchProgrammeCandidate({ ...base, availability_status: 'Unverified' }, [], new Date('2026-12-15'))?.application_status).toBe('unknown');
+    expect(researchProgrammeCandidate({ ...base, availability_status: 'Closed' }, [], new Date('2026-12-15'))?.application_status).toBe('closed');
   });
 });

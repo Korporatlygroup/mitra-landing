@@ -9,7 +9,7 @@ const future = (days: number) => new Date(Date.now() + days * 86_400_000).toISOS
 test.beforeAll(async () => {
   const payload = { title: `Synthetic Trade Expo ${id}`, provider: 'Synthetic Agency', business_use: 'Explore verified trade opportunities.',
     country: 'MY', area: 'Kuala Lumpur', sectors: ['food'], start_date: future(7), end_date: future(9),
-    calendar_state: 'scheduled', venue: 'Synthetic Hall' };
+    calendar_state: 'scheduled', venue: 'Synthetic Hall', source_ids: ['test-source'] };
   await sql(`insert into public.opportunity_releases(id,source_sha256,record_count) values($1,repeat('a',64),1)`, [release]);
   await sql(`insert into public.opportunity_research(release_id,kind,external_id,payload,payload_sha256,disposition,reason,reviewed_by,reviewed_at,review_until)
     values($1,'event',$2,$3,repeat('b',64),'published','Synthetic evidence approved for local E2E',gen_random_uuid(),now(),now()+interval '20 days')`, [release, id, payload]);
@@ -32,6 +32,7 @@ test('reviewed opportunity search, detail and official action work in EN, MS and
     await expect(page.getByRole('heading', { name: `Synthetic Trade Expo ${id}` })).toBeVisible();
     await page.getByRole('link', { name: `Synthetic Trade Expo ${id}` }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/business-help/opportunities/event/${id}$`));
+    await expect(page.getByRole('link', { name: /example\.test/ })).toHaveCount(2);
     await expect(page.getByRole('link', { name: /Official expo/ })).toHaveAttribute('href', 'https://example.test/expo');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   }

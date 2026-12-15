@@ -6,6 +6,8 @@ import { approveResearchAction, approveResearchRule, decideResearchRule, reviewR
 import BatchProgrammeForm from './BatchProgrammeForm';
 import BatchDecisionForm from './BatchDecisionForm';
 import BatchNewsForm from './BatchNewsForm';
+import BatchProposalForm from './BatchProposalForm';
+import BatchActionForm from './BatchActionForm';
 
 type RecordRow = { release_id: string; kind: string; external_id: string; disposition: string; reason: string | null; payload: Record<string, unknown>; reviewed_at: string | null };
 type ActionRow = { release_id: string; action_id: string; record_id: string; approved: boolean; payload: { label?: string; role?: string; url?: string; note?: string } };
@@ -36,8 +38,13 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
     ? await ctx.session.supabase.from('opportunity_actions').select('release_id,action_id,record_id,approved,payload').eq('approved', false).order('action_id').range(actionPage * 50, actionPage * 50 + 49)
     : null;
   const actionRows = (actionQuery?.data ?? []) as ActionRow[];
+  const proposalQuery = ctx.canPublish ? await ctx.session.supabase.from('gov_change_proposals')
+    .select('id,candidate').eq('status', 'pending').like('external_key', 'research-%').order('created_at').limit(50) : null;
+  const proposalRows = ((proposalQuery?.data ?? []) as { id: string; candidate: { name?: string } }[])
+    .map(p => ({ id: p.id, name: p.candidate.name ?? p.id }));
   return <>
     <PageHeader title="Research review queue" sub="Private evidence and publication decisions" />
+    {ctx.canPublish && <BatchProposalForm locale={locale} proposals={proposalRows}/>}
     <form method="get" className="acard" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
       <label>Category<select name="kind" defaultValue={kind ?? ''}><option value="">All</option>{kinds.map(k => <option key={k}>{k}</option>)}</select></label>
       <label>Status<select name="state" defaultValue={state}>{['awaiting_verification','verified','published','duplicate','rejected','expired'].map(s => <option key={s}>{s}</option>)}</select></label>
@@ -110,7 +117,7 @@ export default async function ResearchQueue({ params, searchParams }: { params: 
       {page > 0 && <a href={`?state=${state}&kind=${kind ?? ''}&page=${page - 1}`}>Previous records</a>}
       {rows.length === 50 && <a href={`?state=${state}&kind=${kind ?? ''}&page=${page + 1}`}>Next records</a>}
     </nav>
-    {actionRows.length > 0 && <section><h2>External action review</h2><p>Open the official destination independently; check year, role, deadline and redirects before approving a link.</p>
+    {actionRows.length > 0 && <section><BatchActionForm locale={locale} actions={actionRows.map(a => ({ release: a.release_id, id: a.action_id, label: a.payload.label ?? a.action_id, url: safeHttpsUrl(a.payload.url) ?? '' }))}/><h2>External action review</h2><p>Open the official destination independently; check year, role, deadline and redirects before approving a link.</p>
       <ul style={{ listStyle: 'none', padding: 0 }}>{actionRows.map(a => <li key={a.action_id} className="acard" style={{ marginBlock: 12 }}>
         <h3>{a.payload.label ?? a.action_id}</h3><p>{a.record_id} · {a.payload.role}</p><p>{a.payload.url}</p>
         <form action={approveResearchAction} style={{ display: 'grid', gap: 10, maxWidth: 600 }}>

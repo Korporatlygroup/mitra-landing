@@ -1,11 +1,11 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(31);
+select plan(36);
 
 insert into public.opportunity_releases(id,source_sha256,record_count) values('test_research',repeat('a',64),1);
 insert into public.opportunity_research(release_id,kind,external_id,payload,payload_sha256,disposition,reason,reviewed_by,reviewed_at,review_until)
 values('test_research','event','test-event',
-  '{"title":"Synthetic event","country":"MY","area":"Kuala Lumpur","start_date":"2027-01-01","end_date":"2027-01-02","sectors":["food"],"reviewer_notes":"private note"}',
+  '{"title":"Synthetic event","country":"MY","area":"Kuala Lumpur","start_date":"2027-01-01","end_date":"2027-01-02","sectors":["food"],"source_ids":["s1"],"reviewer_notes":"private note"}',
   repeat('b',64),'published','Synthetic fixture reviewed',gen_random_uuid(),now(),now()+interval '1 day');
 insert into public.opportunity_sources(release_id,source_id,payload) values('test_research','s1','{"url":"https://example.test/register"}');
 insert into public.opportunity_actions(release_id,action_id,record_id,parent_kind,payload,approved,review_until,reviewed_by,reviewed_at)
@@ -21,11 +21,13 @@ select is((select count(*) from public.opportunity_research where release_id='te
 set local role anon;
 select throws_ok('select count(*) from public.opportunity_research','42501','permission denied for table opportunity_research','anonymous raw research denied');
 select throws_ok('select count(*) from public.list_reviewed_opportunities()','42501','permission denied for function list_reviewed_opportunities','anonymous projection denied');
+select throws_ok('select public.get_reviewed_opportunity_detail(''event'',''test-event'')','42501','permission denied for function get_reviewed_opportunity_detail','anonymous detail denied');
 reset role;
 select set_config('request.jwt.claims',json_build_object('sub',gen_random_uuid(),'role','authenticated')::text,true);
 set local role authenticated;
 select is((select count(*) from public.opportunity_research where release_id='test_research'),0::bigint,'ordinary user cannot read raw research');
 select is((select count(*) from public.list_reviewed_opportunities('event',null) where external_id='test-event'),1::bigint,'reviewed event discoverable');
+select is((public.get_reviewed_opportunity_detail('event','test-event')->>'source_url'),'https://example.test/register','detail exposes the official source without private notes');
 select is((select count(*) from public.list_reviewed_opportunity_actions() where external_id='test-event'),1::bigint,'reviewed action discoverable');
 select throws_ok('select public.review_opportunity_record(''test_research'',''event'',''test-event'',''rejected'',''Unapproved edit'',null)','42501','not permitted','ordinary user cannot review');
 select throws_ok($$select public.review_opportunity_rule('test_research','test-rule','{"field":"age_min","op":"gte","value":18,"quote":"At least 18 years old"}','Official source checked')$$,
@@ -101,6 +103,32 @@ set local role authenticated;
 select lives_ok($$select public.review_opportunity_action('test_research','a2','Independent form check',now()+interval '1 day')$$,'separate reviewer approves action');
 select throws_ok($$select public.review_opportunity_action('test_research','a3','Held form attempted',now()+interval '1 day')$$,
   '22023','parent, source, or URL is unverified','held action cannot publish');
+reset role;
+insert into public.gov_agencies(code,name,domain) values('RESEARCHTEST','Synthetic Research Agency','example.test');
+insert into public.gov_sources(agency_id,name,source_type,adapter,allowed_hosts,approved_urls,allowed_method)
+select id,'Synthetic research source','manual','manual',array['example.test'],array['https://example.test/programme'],'manual_entry'
+from public.gov_agencies where code='RESEARCHTEST';
+insert into public.gov_programmes(source_id,agency_id,external_key,slug,name,publication_state,verification_status,application_status)
+select s.id,s.agency_id,'research-test-programme','research-test-programme','Synthetic reviewed programme','hidden','pending_review','closed'
+from public.gov_sources s where s.name='Synthetic research source';
+insert into public.gov_change_proposals(source_id,programme_id,external_key,kind,candidate,candidate_sha256,proposed_by)
+select s.id,p.id,p.external_key,'new',
+  '{"name":"Synthetic reviewed programme","info_url":"https://example.test/programme","application_status":"closed","rules":[],"terms":[]}'::jsonb,
+  encode(extensions.digest(convert_to('{"name":"Synthetic reviewed programme","info_url":"https://example.test/programme","application_status":"closed","rules":[],"terms":[]}'::jsonb::text,'utf8'),'sha256'),'hex'),
+  (select id from opp_users where role='admin_super')
+from public.gov_programmes p join public.gov_sources s on s.id=p.source_id where p.external_key='research-test-programme';
+update public.gov_settings set enabled=true where key='publishing_enabled';
+select set_config('request.jwt.claims',json_build_object('sub',(select id from opp_users where role='admin_super'),'role','authenticated','aal','aal2')::text,true);
+set local role authenticated;
+select throws_ok($$select public.gov_decide_proposal((select id from public.gov_change_proposals where external_key='research-test-programme'),'approve','Same reviewer attempted publication','pending')$$,
+  'PT403','second_person_required','research proposer cannot publish their own programme');
+reset role;
+select set_config('request.jwt.claims',json_build_object('sub',(select id from opp_users where role='admin_content'),'role','authenticated','aal','aal2')::text,true);
+set local role authenticated;
+select lives_ok($$select public.gov_decide_proposal((select id from public.gov_change_proposals where external_key='research-test-programme'),'approve','Synthetic closed programme accepted','pending')$$,
+  'existing publisher workflow accepts a staged hidden programme');
+select is((select publication_state from public.gov_programmes where external_key='research-test-programme'),'published',
+  'approved hidden programme becomes a Navigator listing');
 reset role;
 select * from finish();
 rollback;
