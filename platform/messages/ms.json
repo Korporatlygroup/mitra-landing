@@ -1062,9 +1062,9 @@
       "title": "Butiran pendaftaran",
       "ssm": "Nombor pendaftaran SSM",
       "ssmHint": "Contoh: 202001012345 atau 1234567-A",
-      "ssmWhat": "SSM bermaksud Suruhanjaya Syarikat Malaysia. Nombor pendaftaran SSM mengenal pasti perniagaan yang berdaftar dengannya.",
-      "ssmNotProof": "Menaip nombor tidak bermakna ia sah. INOK tidak menyemaknya secara automatik; penyemak membandingkannya dengan dokumen yang anda hantar. Sehingga itu, perniagaan anda dipaparkan sebagai belum disemak.",
-      "ssmWho": "Pemilikan tunggal, perkongsian, LLP dan syarikat Sdn Bhd berdaftar dengan SSM, jadi mereka memberi nombor ini. Penjual yang tidak berdaftar melangkau langkah ini dan disemak di bawah peraturan berbeza.",
+      "ssmWhat": "Nombor pendaftaran anda daripada Suruhanjaya Syarikat Malaysia (SSM).",
+      "ssmNotProof": "INOK tidak menyemak nombor ini secara automatik — penyemak akan membandingkannya dengan dokumen anda. Sehingga itu, profil anda dipaparkan sebagai belum disemak.",
+      "ssmWho": "Pemilikan tunggal, perkongsian, LLP dan syarikat Sdn Bhd mempunyai nombor ini. Belum berdaftar? Langkau langkah ini.",
       "type": "Jenis perniagaan",
       "typeChoose": "Pilih satu"
     },
@@ -1075,11 +1075,11 @@
       "district": "Daerah",
       "address": "Alamat jalan (peribadi)",
       "postcode": "Poskod (peribadi)",
-      "privacy": "Alamat jalan dan poskod anda kekal peribadi. Alamat kediaman tidak diterbitkan. Hanya negeri dan daerah boleh dipaparkan pada profil awam anda."
+      "privacy": "Alamat jalan dan poskod anda kekal peribadi — hanya negeri dan daerah boleh dipaparkan secara awam."
     },
     "s4": {
       "title": "Pemilik perniagaan atau wakil yang dibenarkan",
-      "help": "Orang yang dibenarkan mengurus perniagaan ini di INOK, seperti pemilik, pengarah atau pekerja yang dibenarkan oleh pemilik.",
+      "help": "Pemilik, pengarah, atau orang yang diberi kuasa oleh pemilik untuk mengurus perniagaan ini di INOK.",
       "name": "Nama penuh",
       "role": "Peranan mereka dalam perniagaan",
       "email": "E-mel (pilihan)",
