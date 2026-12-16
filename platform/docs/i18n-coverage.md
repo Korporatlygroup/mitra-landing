@@ -34,3 +34,9 @@ Key parity was computed from the message files (every English key has a Bahasa M
 | Phase 7 user / admin | 105 / 249 | 0 | 0 |
 
 **Human review status: none.** Every Bahasa Melayu and Tamil string was produced or adapted by machine assistance. The operator-name change from MITRA to INOK in these languages (this integration) swapped one word only; nobody who reads Tamil or Bahasa Melayu has approved the result. Areas that need a native reviewer before public launch, in priority order: legal pages (still placeholders), error messages, the Government Assistance Navigator (eligibility wording must not mislead), reviewer-facing admin text, the redesign strings. Do not describe the translations as reviewed.
+
+## Number bounds for paid-up capital and yearly sales (2026-12-16, branch yunus/inok-matching)
+New keys in `messages/match/ms.json` and `messages/match/ta.json`: `match.field.paid_up_capital_max`, `match.field.annual_turnover_min`, `admin.manual.rf.paid_up_capital_max`, `admin.manual.rf.annual_turnover_min`. **Needs a native-speaker check:** the Bahasa Melayu and Tamil strings were written by machine assistance and have not been read by a fluent speaker.
+
+## Shorter onboarding copy (2026-12-16, branch yunus/inok-matching)
+Rewritten keys in `messages/ms.json` and `messages/ta.json`: `ob.s2.ssmWhat`, `ob.s2.ssmNotProof`, `ob.s2.ssmWho`, `ob.s3.privacy`, `ob.s4.help`. **Needs a native-speaker check:** the Bahasa Melayu and Tamil strings were written by machine assistance and have not been read by a fluent speaker.

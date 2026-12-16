@@ -127,7 +127,9 @@
    },
    "field": {
     "paid_up_capital_min": "Paid-up capital",
+    "paid_up_capital_max": "Paid-up capital",
     "annual_turnover_max": "Yearly sales",
+    "annual_turnover_min": "Yearly sales",
     "halal": "Halal status",
     "years_operating_max": "Years in business"
    }
@@ -145,7 +147,9 @@
     "rf": {
      "years_operating_max": "Years in business (maximum)",
      "paid_up_capital_min": "Paid-up capital (minimum, RM)",
+     "paid_up_capital_max": "Paid-up capital (maximum, RM)",
      "annual_turnover_max": "Yearly sales (maximum, RM)",
+     "annual_turnover_min": "Yearly sales (minimum, RM)",
      "halal": "Halal status"
     }
    },

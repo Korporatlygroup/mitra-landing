@@ -127,7 +127,9 @@
    },
    "field": {
     "paid_up_capital_min": "Modal berbayar",
+    "paid_up_capital_max": "Modal berbayar",
     "annual_turnover_max": "Jualan tahunan",
+    "annual_turnover_min": "Jualan tahunan",
     "halal": "Status halal",
     "years_operating_max": "Tahun beroperasi"
    }
@@ -145,7 +147,9 @@
     "rf": {
      "years_operating_max": "Tahun beroperasi (maksimum)",
      "paid_up_capital_min": "Modal berbayar (minimum, RM)",
+     "paid_up_capital_max": "Modal berbayar (maksimum, RM)",
      "annual_turnover_max": "Jualan tahunan (maksimum, RM)",
+     "annual_turnover_min": "Jualan tahunan (minimum, RM)",
      "halal": "Status halal"
     }
    },

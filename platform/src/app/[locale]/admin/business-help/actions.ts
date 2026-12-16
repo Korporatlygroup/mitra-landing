@@ -80,9 +80,9 @@ const adminFailure = (key: string, values?: Record<string, string>, data?: Recor
 });
 
 const CATEGORIES = ['grants_funding', 'business_financing', 'training', 'advisory', 'entrepreneurship', 'digital', 'other'] as const;
-const RULE_FIELDS = ['business_size', 'sector', 'state', 'registration', 'employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'annual_turnover_max', 'halal', 'citizenship', 'community', 'age_min', 'age_max', 'note'] as const;
+const RULE_FIELDS = ['business_size', 'sector', 'state', 'registration', 'employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'paid_up_capital_max', 'annual_turnover_min', 'annual_turnover_max', 'halal', 'citizenship', 'community', 'age_min', 'age_max', 'note'] as const;
 const RULE_OPS = ['eq', 'in', 'gte', 'lte', 'note'] as const;
-const NUMERIC_RULE_FIELDS = new Set(['employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'annual_turnover_max', 'age_min', 'age_max']);
+const NUMERIC_RULE_FIELDS = new Set(['employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'paid_up_capital_max', 'annual_turnover_min', 'annual_turnover_max', 'age_min', 'age_max']);
 const MAX_RULE_ROWS = 40;
 
 const httpsUrl = z.string().trim().max(500).regex(/^https:\/\/[A-Za-z0-9.-]+(:443)?\/\S*$/);

@@ -152,7 +152,9 @@ export function evaluateRule(rule: MatchRule, p: AssistanceProfile, today = new 
     case 'years_operating_max':
       return cmp(num(yearsOperating(p, today)), rule.value);
     case 'paid_up_capital_min':
+    case 'paid_up_capital_max':
       return cmp(num(p.paid_up_capital), rule.value);
+    case 'annual_turnover_min':
     case 'annual_turnover_max':
       return cmp(num(p.annual_turnover), rule.value);
     case 'registration': {
@@ -209,7 +211,7 @@ export function evaluateRule(rule: MatchRule, p: AssistanceProfile, today = new 
 }
 
 const PROFILE_FIELD: Record<string, keyof AssistanceProfile> = {
-  age_min: 'owner_age', age_max: 'owner_age', employees_min: 'employees', employees_max: 'employees', years_operating_min: 'years_operating', years_operating_max: 'years_operating', paid_up_capital_min: 'paid_up_capital', annual_turnover_max: 'annual_turnover', halal: 'halal',
+  age_min: 'owner_age', age_max: 'owner_age', employees_min: 'employees', employees_max: 'employees', years_operating_min: 'years_operating', years_operating_max: 'years_operating', paid_up_capital_min: 'paid_up_capital', paid_up_capital_max: 'paid_up_capital', annual_turnover_min: 'annual_turnover', annual_turnover_max: 'annual_turnover', halal: 'halal',
   registration: 'registration', community: 'community', citizenship: 'citizenship', business_size: 'business_size', sector: 'sector', state: 'state',
   incorporated_on: 'incorporated_on', state_of_incorporation: 'state_of_incorporation', country_of_incorporation: 'country_of_incorporation',
   target_market: 'target_markets', interest: 'interests', online_presence: 'online_presence', selling_platform: 'selling_platforms', chamber: 'chambers',

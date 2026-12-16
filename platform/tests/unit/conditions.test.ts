@@ -11,6 +11,37 @@ const set = (match: 'all' | 'any', ...rules: MatchRule[]): ConditionSet => ({ ma
 const outcome = (c: ConditionSet | null, p: AssistanceProfile) => assess({ conditions: c }, p, today).outcome;
 
 describe('provider conditions', () => {
+  it('evaluates paid-up capital and yearly sales between two bounds', () => {
+    const capital = set('all', rule('paid_up_capital_min', 'gte', 50_000), rule('paid_up_capital_max', 'lte', 500_000));
+    expect(outcome(capital, { paid_up_capital: 50_000 })).toBe('match');
+    expect(outcome(capital, { paid_up_capital: 500_000 })).toBe('match');
+    expect(outcome(capital, { paid_up_capital: 49_999 })).toBe('no_match');
+    expect(outcome(capital, { paid_up_capital: 200_000 })).toBe('match');
+    expect(outcome(capital, { paid_up_capital: 600_000 })).toBe('no_match');
+    expect(outcome(capital, {})).toBe('incomplete');
+    expect(assess({ conditions: capital }, {}, today).rules.map((r) => r.status)).toEqual(['unknown', 'unknown']);
+
+    const sales = set('all', rule('annual_turnover_min', 'gte', 100_000), rule('annual_turnover_max', 'lte', 1_000_000));
+    expect(outcome(sales, { annual_turnover: 100_000 })).toBe('match');
+    expect(outcome(sales, { annual_turnover: 1_000_000 })).toBe('match');
+    expect(outcome(sales, { annual_turnover: 99_999 })).toBe('no_match');
+    expect(outcome(sales, { annual_turnover: 1_000_001 })).toBe('no_match');
+    expect(outcome(sales, {})).toBe('incomplete');
+    expect(assess({ conditions: sales }, {}, today).rules.map((r) => r.status)).toEqual(['unknown', 'unknown']);
+  });
+
+  it('stores each bound under its own key and still reads rules saved with the old shared key', () => {
+    const both = (field: string, lo: string, hi: string) =>
+      parseConditions(JSON.stringify(set('all', rule(lo, 'gte', 1), rule(hi, 'lte', 9))))?.groups[0].rules.map((r) => r.field) ?? [field];
+    expect(both('capital', 'paid_up_capital_min', 'paid_up_capital_max')).toEqual(['paid_up_capital_min', 'paid_up_capital_max']);
+    expect(both('sales', 'annual_turnover_min', 'annual_turnover_max')).toEqual(['annual_turnover_min', 'annual_turnover_max']);
+    // Saved before the fix: one key for both bounds.
+    expect(both('capital', 'paid_up_capital_min', 'paid_up_capital_min')).toEqual(['paid_up_capital_min', 'paid_up_capital_max']);
+    expect(both('sales', 'annual_turnover_max', 'annual_turnover_max')).toEqual(['annual_turnover_min', 'annual_turnover_max']);
+    // A key paired with the wrong bound is still refused.
+    expect(parseConditions(JSON.stringify(set('all', rule('paid_up_capital_max', 'gte', 1))))).toBeUndefined();
+  });
+
   it('never counts a missing answer as met', () => {
     expect(outcome(set('all', rule('paid_up_capital_min', 'gte', 1)), {})).toBe('incomplete');
     expect(outcome(set('any', rule('halal', 'in', ['certified']), rule('chamber', 'in', ['fmm'])), { halal: 'applying' })).toBe('incomplete');

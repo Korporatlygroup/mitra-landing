@@ -32,8 +32,8 @@ export const FIELDS = {
   incorporated_on: { kind: 'date' },
   years_operating: { kind: 'number', gte: 'years_operating_min', lte: 'years_operating_max' },
   sector: { kind: 'choice', options: INDUSTRIES },
-  paid_up_capital: { kind: 'number', gte: 'paid_up_capital_min', lte: 'paid_up_capital_min' },
-  annual_turnover: { kind: 'number', gte: 'annual_turnover_max', lte: 'annual_turnover_max' },
+  paid_up_capital: { kind: 'number', gte: 'paid_up_capital_min', lte: 'paid_up_capital_max' },
+  annual_turnover: { kind: 'number', gte: 'annual_turnover_min', lte: 'annual_turnover_max' },
   employees: { kind: 'number', gte: 'employees_min', lte: 'employees_max' },
   registration: { kind: 'choice', options: ['registered', 'licensed', 'licensed_or_registered', 'none'] },
   online_presence: { kind: 'choice', options: ONLINE_PRESENCE },
@@ -56,6 +56,19 @@ export function fieldKey(ruleField: string): FieldKey {
   return hit?.[0] ?? 'note';
 }
 
+/**
+ * Until migration 20260701000295 both bounds of these two fields were stored under one key. Old rules (news conditions saved
+ * before the fix, and programme versions, which are append-only) still use it, so they are read as the key for their bound.
+ */
+const LEGACY_KEYS: Record<string, Partial<Record<MatchRule['op'], string>>> = {
+  paid_up_capital_min: { lte: 'paid_up_capital_max' },
+  annual_turnover_max: { gte: 'annual_turnover_min' },
+};
+export function normaliseRule<R extends { field: string; op: string }>(r: R): R {
+  const field = LEGACY_KEYS[r.field]?.[r.op as MatchRule['op']];
+  return field ? { ...r, field } : r;
+}
+
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 const ruleSchema = z
   .object({
@@ -64,6 +77,7 @@ const ruleSchema = z
     value: z.union([z.string().max(40), z.number().min(0).max(2_000_000_000), z.array(z.string().max(60)).min(1).max(40)]).optional(),
     quote: z.string().trim().min(1).max(600),
   })
+  .transform(normaliseRule)
   .refine((r) => {
     const f: FieldKind = FIELDS[fieldKey(r.field)];
     if (f.kind === 'note') return r.field === 'note' && r.op === 'note';

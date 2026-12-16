@@ -16,7 +16,7 @@ const FUNDING = ['grant', 'financing', 'subsidy', 'training', 'other'] as const;
 const CHANNELS = ['unknown', 'online', 'branch', 'form', 'enquiry'] as const;
 const STATUSES = ['unknown', 'open', 'upcoming', 'closed'] as const;
 const BENEFICIARIES = ['entrepreneur', 'organisation', 'both'] as const;
-const RULE_FIELDS = ['note', 'business_size', 'sector', 'state', 'registration', 'employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'annual_turnover_max', 'halal', 'citizenship', 'community', 'age_min', 'age_max'] as const;
+const RULE_FIELDS = ['note', 'business_size', 'sector', 'state', 'registration', 'employees_min', 'employees_max', 'years_operating_min', 'years_operating_max', 'paid_up_capital_min', 'paid_up_capital_max', 'annual_turnover_min', 'annual_turnover_max', 'halal', 'citizenship', 'community', 'age_min', 'age_max'] as const;
 const RULE_OPS = ['eq', 'in', 'gte', 'lte', 'note'] as const;
 const MAX_ROWS = 40;
 

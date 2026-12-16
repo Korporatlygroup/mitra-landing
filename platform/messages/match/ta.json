@@ -127,7 +127,9 @@
    },
    "field": {
     "paid_up_capital_min": "செலுத்தப்பட்ட மூலதனம்",
+    "paid_up_capital_max": "செலுத்தப்பட்ட மூலதனம்",
     "annual_turnover_max": "ஆண்டு விற்பனை",
+    "annual_turnover_min": "ஆண்டு விற்பனை",
     "halal": "ஹலால் நிலை",
     "years_operating_max": "வணிக ஆண்டுகள்"
    }
@@ -145,7 +147,9 @@
     "rf": {
      "years_operating_max": "வணிக ஆண்டுகள் (அதிகபட்சம்)",
      "paid_up_capital_min": "செலுத்தப்பட்ட மூலதனம் (குறைந்தபட்சம், RM)",
+     "paid_up_capital_max": "செலுத்தப்பட்ட மூலதனம் (அதிகபட்சம், RM)",
      "annual_turnover_max": "ஆண்டு விற்பனை (அதிகபட்சம், RM)",
+     "annual_turnover_min": "ஆண்டு விற்பனை (குறைந்தபட்சம், RM)",
      "halal": "ஹலால் நிலை"
     }
    },
