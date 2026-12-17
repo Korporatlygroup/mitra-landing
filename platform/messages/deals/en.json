@@ -150,7 +150,7 @@
     "consentLegend": "Required to create your account",
     "nav": {
       "work": "Work",
-      "findCustomers": "Find customers",
+      "findCustomers": "Buyer requests",
       "myDeals": "My deals",
       "businessDetails": "Business details",
       "profileListing": "Profile & listing",
@@ -175,7 +175,7 @@
     "activityMessage": "New message",
     "savedProductsHint": "Looking for products you saved?",
     "savedProducts": "Saved products",
-    "tabCustomerRequests": "Customer requests",
+    "tabCustomerRequests": "Buyer requests",
     "tabBoard": "Open requests",
     "tabResults": "Results",
     "homeNumbers": "Your numbers",

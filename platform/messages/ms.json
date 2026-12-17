@@ -434,7 +434,7 @@
           "action": "Tambah produk atau perkhidmatan"
         },
         "customers": {
-          "title": "Cari pelanggan",
+          "title": "Permintaan pembeli",
           "text": "Lihat permintaan pembeli yang sepadan dengan kerja anda dan balas yang anda mampu penuhi.",
           "action": "Lihat permintaan pelanggan"
         },
@@ -1019,7 +1019,7 @@
     "readOnly": "Peranan anda boleh menambah butiran perniagaan tetapi tidak boleh menghantar dokumen untuk semakan.",
     "staffNoVerification": "Hanya pemilik dan pengurus boleh melihat semakan.",
     "openListing": "Halaman awam anda",
-    "openRequests": "Permintaan pelanggan",
+    "openRequests": "Permintaan pembeli",
     "openBoard": "Cari permintaan pelanggan"
   },
   "claimTypes": {
@@ -1664,7 +1664,7 @@
     "browse": "Layari direktori sendiri"
   },
   "inbox": {
-    "title": "Permintaan pelanggan",
+    "title": "Permintaan pembeli",
     "filters": "Tapis permintaan",
     "filter": {
       "new": "Baharu ({n})",
@@ -2424,7 +2424,7 @@
     }
   },
   "uiNav": {
-    "buyOnInok": "Beli di INOK",
+    "buyOnInok": "Cari perniagaan",
     "tabBuy": "Beli",
     "tabSell": "Jual",
     "top": {
@@ -2634,7 +2634,7 @@
       "askOwner": "Minta pemilik atau pengurus menghantar halaman untuk disemak.",
       "updateWaiting": "Halaman anda sudah disiarkan. Perubahan baharu menunggu semakan INOK.",
       "liveStays": "Halaman yang disiarkan kekal seperti sedia ada sehingga perubahan diselesaikan.",
-      "afterPublish": "Permintaan pelanggan muncul di sini selepas halaman anda disiarkan."
+      "afterPublish": "Permintaan pembeli muncul di sini selepas halaman anda disiarkan."
     },
     "item": {
       "name": {
@@ -2731,7 +2731,7 @@
         "body": "Tambah apa yang anda jual, dengan harga atau \"Minta sebut harga\"."
       },
       "customers": {
-        "title": "Permintaan pelanggan",
+        "title": "Permintaan pembeli",
         "body": "Permintaan pembeli yang sepadan dengan perniagaan anda muncul di sini selepas halaman anda disiarkan."
       },
       "home": {

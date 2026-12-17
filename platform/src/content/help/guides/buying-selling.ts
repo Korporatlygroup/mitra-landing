@@ -6,7 +6,7 @@ const en: Guide['text']['en'] = {
   "summary": "Everything about a deal is in one place.",
   "steps": [
     "Buyers: find a business and send a message, or choose Post a request and describe what you need (up to 5 open requests and 10 a day).",
-    "Sellers: open Find customers to see requests that match your business and reply.",
+    "Sellers: open Buyer requests to see requests that match your business and reply.",
     "Keep every conversation under Work, then Messages.",
     "Agreed work appears under My orders, where you can report an issue."
   ],

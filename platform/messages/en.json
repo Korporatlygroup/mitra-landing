@@ -434,7 +434,7 @@
           "action": "Add a product or service"
         },
         "customers": {
-          "title": "Find customers",
+          "title": "Buyer requests",
           "text": "See requests from buyers that match what you do and reply to the ones you can serve.",
           "action": "See customer requests"
         },
@@ -1019,7 +1019,7 @@
     "readOnly": "Your role can add business details but cannot send documents for review.",
     "staffNoVerification": "Only owners and managers can see verification.",
     "openListing": "Your public page",
-    "openRequests": "Customer requests",
+    "openRequests": "Buyer requests",
     "openBoard": "Find customer requests"
   },
   "claimTypes": {
@@ -1664,7 +1664,7 @@
     "browse": "Browse the directory yourself"
   },
   "inbox": {
-    "title": "Customer requests",
+    "title": "Buyer requests",
     "filters": "Filter requests",
     "filter": {
       "new": "New ({n})",
@@ -2424,7 +2424,7 @@
     }
   },
   "uiNav": {
-    "buyOnInok": "Buy on INOK",
+    "buyOnInok": "Find a business",
     "tabBuy": "Buy",
     "tabSell": "Sell",
     "top": {
@@ -2634,7 +2634,7 @@
       "askOwner": "Ask an owner or manager to send the page for review.",
       "updateWaiting": "Your page is live. A newer change is waiting for INOK review.",
       "liveStays": "Your live page stays as it is until the change is sorted out.",
-      "afterPublish": "Customer requests appear here once your page is published."
+      "afterPublish": "Buyer requests appear here once your page is published."
     },
     "item": {
       "name": {
@@ -2731,7 +2731,7 @@
         "body": "Add what you sell, with a price or \"Ask for quote\"."
       },
       "customers": {
-        "title": "Customer requests",
+        "title": "Buyer requests",
         "body": "Requests from buyers that match what you do appear here once your page is published."
       },
       "home": {
