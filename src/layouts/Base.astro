@@ -4,6 +4,17 @@ import site from '../../content/site.json';
 import { getMedia, url } from '../lib/media';
 
 const { meta } = site;
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  publishedDate?: string;
+  modifiedDate?: string;
+  breadcrumbs?: { name: string; url: string }[];
+}
+const props = Astro.props as Props;
+const pageTitle = props.title ?? meta.title;
+const pageDescription = props.description ?? meta.description;
 // OG image needs an absolute URL, so it is only emitted once `site` is set in astro.config.mjs.
 const og = getMedia(site.hero.image);
 const ogImage = Astro.site && og.available && og.item?.file ? new URL(url(og.item.file), Astro.site).href : undefined;
@@ -15,16 +26,18 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{meta.title}</title>
-    <meta name="description" content={meta.description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
     {canonical && <link rel="canonical" href={canonical} />}
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={meta.title} />
-    <meta property="og:description" content={meta.description} />
+    <meta property="og:type" content={props.type ?? 'website'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     {ogImage && <meta property="og:image" content={ogImage} />}
     {ogImage && <meta name="twitter:card" content="summary_large_image" />}
     <meta name="theme-color" content="#f4a51c" />
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://inok.my/#organization', name: site.brand.name, alternateName: site.brand.expansion, url: Astro.site?.toString() ?? 'https://inok.my', description: meta.description, founder: { '@type': 'Organization', name: site.organiser.name, url: site.organiser.url } }).replace(/</g, '\\u003c')} />
+    {props.breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: props.breadcrumbs.map((item, position) => ({ '@type': 'ListItem', position: position + 1, name: item.name, item: item.url })) }).replace(/</g, '\\u003c')} />}
+    {props.type === 'article' && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: pageTitle, description: pageDescription, datePublished: props.publishedDate, dateModified: props.modifiedDate ?? props.publishedDate, author: { '@type': 'Organization', name: site.brand.name }, publisher: { '@id': 'https://inok.my/#organization' }, mainEntityOfPage: canonical }).replace(/</g, '\\u003c')} />}
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     {/* Mark JS as available before first paint so reveal styles never flash. */}
     <script is:inline>document.documentElement.classList.add('js');</script>
