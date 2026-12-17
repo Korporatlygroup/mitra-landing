@@ -20,7 +20,7 @@ language sql stable security definer set search_path = '' as $$
     p.opens_on, p.closes_on,
     case when v.data ->> 'info_url' ~ '^https://[^[:space:]]+$' then v.data ->> 'info_url' end,
     case when v.data ->> 'application_url' ~ '^https://[^[:space:]]+$' then v.data ->> 'application_url' end,
-    p.last_verified_at, greatest(p.updated_at, v.updated_at)
+    p.last_verified_at, greatest(p.created_at, v.updated_at)
   from public.gov_programmes p
   join public.gov_programme_versions v on v.id = p.current_version_id
   join public.gov_agencies a on a.id = p.agency_id
