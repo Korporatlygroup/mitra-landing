@@ -28,7 +28,7 @@ const tamil = Noto_Sans_Tamil({ subsets: ['tamil'], weight: ['400', '500', '600'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'common' });
-  return { title: { default: t('appName'), template: `%s | ${t('appName')}` }, robots: { index: false } };
+  return { title: { default: t('appName'), template: `%s | ${t('appName')}` }, robots: { index: false, follow: false } };
 }
 
 export const viewport = { width: 'device-width', initialScale: 1 };
