@@ -25,11 +25,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const detail: MetadataRoute.Sitemap = [];
   for (const locale of locales) {
-    for (let page = 1; page <= 80; page++) {
+    for (let page = 1; ; page++) {
       const r = await searchListings(supabase, { page });
       if (!r.ok) break;
       detail.push(...r.data.items.map((b) => ({ url: `${origin}/${locale}/directory/${b.slug}`, lastModified: b.published_at ?? undefined })));
-      if (r.data.items.length < PAGE_SIZE) break;
+      if (r.data.items.length === 0 || page * PAGE_SIZE >= r.data.total) break;
     }
   }
   return [...new Map([...hubs, ...detail, ...articles].map((x) => [x.url, x])).values()];

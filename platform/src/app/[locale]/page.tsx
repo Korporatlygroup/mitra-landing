@@ -51,7 +51,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="bleed home">
-      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', name: 'INOK', url: siteOrigin(), description: 'A platform helping Malaysian businesses discover suppliers, government assistance, financing and business opportunities.' }, { '@type': 'WebSite', name: 'INOK', url: siteOrigin(), potentialAction: { '@type': 'SearchAction', target: `${siteOrigin()}/${locale}/directory?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }] }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': 'https://inok.my/#organization', name: 'INOK', url: siteOrigin(), description: 'A platform helping Malaysian businesses discover suppliers, government assistance, financing and business opportunities.' }, { '@type': 'WebSite', name: 'INOK', url: siteOrigin(), potentialAction: { '@type': 'SearchAction', target: `${siteOrigin()}/${locale}/directory?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }] }} />
       <section className="hero">
         <div className="hero-disc hero-disc-a" aria-hidden="true" />
         <div className="hero-disc hero-disc-b" aria-hidden="true" />
