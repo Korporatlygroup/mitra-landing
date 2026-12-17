@@ -13,16 +13,16 @@ language sql stable security definer set search_path = '' as $$
     nullif(v.data ->> 'beneficiary_type', ''),
     case when jsonb_typeof(v.data -> 'sectors') = 'array' then v.data -> 'sectors' else '[]'::jsonb end,
     case when jsonb_typeof(v.data -> 'states') = 'array' then v.data -> 'states' else '[]'::jsonb end,
-    case when jsonb_typeof(v.data -> 'benefits') = 'array' then v.data -> 'benefits' else '[]'::jsonb end,
+    '[]'::jsonb,
     case when p.application_status in ('open', 'upcoming')
       and (p.last_checked_at is null or p.last_checked_at < now() - make_interval(hours => s.freshness_hours))
       then 'unknown' else p.application_status end,
     p.opens_on, p.closes_on,
     case when v.data ->> 'info_url' ~ '^https://[^[:space:]]+$' then v.data ->> 'info_url' end,
     case when v.data ->> 'application_url' ~ '^https://[^[:space:]]+$' then v.data ->> 'application_url' end,
-    p.last_verified_at, greatest(p.created_at, v.updated_at)
+    p.last_verified_at, v.published_at
   from public.gov_programmes p
-  join public.gov_programme_versions v on v.id = p.current_version_id
+  join public.gov_programme_versions v on v.id = p.current_version_id and v.programme_id = p.id
   join public.gov_agencies a on a.id = p.agency_id
   join public.gov_sources s on s.id = p.source_id
   where p.publication_state = 'published';
@@ -43,7 +43,7 @@ returns table (id uuid, slug text, name text, description text, agency_name text
   application_status text, opens_on date, closes_on date, official_info_url text,
   official_application_url text, last_verified_at timestamptz, updated_at timestamptz)
 language sql stable security definer set search_path = '' as $$
-  select * from private.gov_public_programme_rows() order by name
+  select * from private.gov_public_programme_rows() order by name, id
   limit greatest(1, least(coalesce(p_limit, 100), 100)) offset greatest(coalesce(p_offset, 0), 0);
 $$;
 

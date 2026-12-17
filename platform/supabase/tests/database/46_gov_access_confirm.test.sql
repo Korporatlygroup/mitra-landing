@@ -56,10 +56,15 @@ values ('00000000-0000-4000-8000-000000042501', 'Synthetic 42', 'Synthetic summa
 insert into public.news_programmes (post_id, programme_id) values ('00000000-0000-4000-8000-000000042501', '00000000-0000-4000-8000-000000042301');
 update public.gov_settings set enabled = false where key = 'publishing_enabled';
 
-select plan(18);
+select plan(25);
 
 -- ===== Signed-out callers =====
 select tt.anon();
+select is((select name from public.gov_public_programme('synthetic-42')), 'Synthetic 42', 'A0 anonymous can read the approved public projection');
+select is((select application_status from public.gov_public_programme('synthetic-42')), 'unknown', 'A0b stale open status is downgraded to unknown');
+select is((select benefits from public.gov_public_programme('synthetic-42')), '[]'::jsonb, 'A0c unavailable benefits remain empty');
+select is((select count(*)::int from public.gov_list_public_programmes(100, 0)), 1, 'A0d public list is bounded and returns published rows');
+select throws_ok($$select * from private.gov_public_programme_rows()$$, '42501', null, 'A0e private projection helper is not directly callable');
 select throws_ok($$select * from public.gov_list_programmes()$$, '42501', null, 'A1 anonymous cannot list programmes');
 select throws_ok($$select public.gov_get_programme('synthetic-42')$$, '42501', null, 'A2 anonymous cannot open a programme');
 select throws_ok($$select * from public.gov_programmes$$, '42501', null, 'A3 anonymous cannot read the table');
@@ -69,6 +74,8 @@ select throws_ok($$select public.gov_confirm_programme('00000000-0000-4000-8000-
 
 -- ===== Members =====
 select tt.act('biz');
+select is((select name from public.gov_public_programme('synthetic-42')), 'Synthetic 42', 'B1 authenticated can read the same approved public projection');
+select is((select count(*)::int from public.gov_public_programme('synthetic-42')), 1, 'B2 public projection returns only its fixed allow-listed row shape');
 select is((select is_stale from public.gov_list_programmes() where slug = 'synthetic-42'), true, 'C1 a check older than the source window is stale');
 select is((select application_status from public.gov_list_programmes() where slug = 'synthetic-42'), 'unknown', 'C2 and is not shown as open');
 select ok(public.news_conditions(array['00000000-0000-4000-8000-000000042501']::uuid[]) ? '00000000-0000-4000-8000-000000042501', 'C3 a member sees inherited conditions');

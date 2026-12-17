@@ -138,8 +138,8 @@ select is_empty(
 select is(
   (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'EXECUTE')),
-  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
-  'S7.3 anon can execute only the three public directory reads, the four public catalogue reads and the redesign public reads (news feed, live business products), nothing else in public or private');
+  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'gov_list_public_programmes', 'gov_public_programme', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
+  'S7.3 anon can execute only approved public read RPCs, including the restricted government projection, nothing else in public or private');
 
 select is_empty(
   $$ select n.nspname || '.' || c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -243,7 +243,7 @@ select is(
         'list_sourcing_documents(p_rfq uuid, p_partner uuid)', 'get_sourcing_document_access(p_doc uuid)',
         'remove_sourcing_document(p_doc uuid)',
         'gov_decide_proposal(p_proposal uuid, p_decision text, p_reason text, p_expected_status text)', 'gov_decide_source_change(p_change uuid, p_approve boolean, p_reason text)',
-        'gov_list_programmes(p_funding_type text, p_query text, p_limit integer, p_offset integer, p_category text)', 'gov_propose_manual(p_source uuid, p_programme uuid, p_candidate jsonb, p_reason text)', 'gov_review_page_change(p_change uuid, p_status text, p_note text)', 'gov_request_recheck(p_source uuid, p_reason text)', 'gov_propose_source_change(p_source uuid, p_change jsonb, p_reason text)',
+        'gov_list_programmes(p_funding_type text, p_query text, p_limit integer, p_offset integer, p_category text)', 'gov_list_public_programmes(p_limit integer, p_offset integer)', 'gov_propose_manual(p_source uuid, p_programme uuid, p_candidate jsonb, p_reason text)', 'gov_public_programme(p_slug text)', 'gov_review_page_change(p_change uuid, p_status text, p_note text)', 'gov_request_recheck(p_source uuid, p_reason text)', 'gov_propose_source_change(p_source uuid, p_change jsonb, p_reason text)',
         'gov_register_source(p_agency_code text, p_agency_name text, p_domain text, p_name text, p_type text, p_adapter text, p_hosts text[], p_urls text[], p_method text, p_restrictions text)',
         'gov_set_programme_state(p_programme uuid, p_state text, p_reason text)', 'gov_set_setting(p_key text, p_enabled boolean, p_reason text)',
         'gov_get_profile(p_org uuid)', 'gov_save_profile(p_org uuid, p_data jsonb, p_expected_version integer)', 'gov_save_programme(p_org uuid, p_programme uuid)',
@@ -269,7 +269,7 @@ select is(
         'review_opportunity_rule(p_release text, p_rule_id text, p_rule jsonb, p_reason text)',
         'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
         'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 225 allow-listed public RPCs (217 previously approved plus eight opportunity RPCs)');
+  'S7.6 authenticated can execute exactly the 227 allow-listed public RPCs (including the two restricted government projection reads)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)
