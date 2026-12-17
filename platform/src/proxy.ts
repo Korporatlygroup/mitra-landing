@@ -64,6 +64,10 @@ export default async function proxy(request: NextRequest) {
   const response = intl(source);
   for (const c of pending) response.cookies.set(c.name, c.value, c.options as Parameters<typeof response.cookies.set>[2]);
   response.headers.set('Content-Security-Policy', csp);
+  const path = request.nextUrl.pathname;
+  const privatePath = /^\/(?:en|ms|ta)\/(?:account|admin|orgs|enquiries|orders|deals|notifications|invite|mfa|reset-password)(?:\/|$)/.test(path)
+    || /^\/(?:en|ms|ta)\/business-help\/(?:find|saved|settings)(?:\/|$)/.test(path);
+  if (privatePath) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
 }
 
