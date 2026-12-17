@@ -150,7 +150,7 @@
     "consentLegend": "Diperlukan untuk mencipta akaun anda",
     "nav": {
       "work": "Kerja",
-      "findCustomers": "Cari pelanggan",
+      "findCustomers": "Permintaan pembeli",
       "myDeals": "Urusniaga saya",
       "businessDetails": "Butiran perniagaan",
       "profileListing": "Profil & penyenaraian",
@@ -175,7 +175,7 @@
     "activityMessage": "Mesej baharu",
     "savedProductsHint": "Mencari produk yang anda simpan?",
     "savedProducts": "Produk disimpan",
-    "tabCustomerRequests": "Permintaan pelanggan",
+    "tabCustomerRequests": "Permintaan pembeli",
     "tabBoard": "Permintaan terbuka",
     "tabResults": "Keputusan",
     "homeNumbers": "Angka anda",

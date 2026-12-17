@@ -17,7 +17,7 @@ describe('side menu grouping', () => {
     expect(keys(biz())).toEqual({
       overview: ['home', 'work', 'notifications'],
       business: ['b360', 'profile', 'listing', 'products', 'verification', 'team'],
-      support: ['gov', 'saved', 'news'],
+      support: ['matches', 'gov', 'saved', 'news'],
       account: ['settings', 'help', 'guides'],
     });
   });
@@ -84,6 +84,7 @@ describe('current page', () => {
   it.each([
     ['/', 'home'],
     ['/business-help/saved', 'saved'],
+    ['/business-help/find', 'matches'],
     ['/business-help', 'gov'],
     ['/business-help/settings', 'settings'],
     ['/catalogue', 'work'],

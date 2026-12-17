@@ -67,7 +67,7 @@ export const NAV_LABEL_KEYS = [
   'ws.menu.home', 'ws.menu.notifications', 'uiNav.buyOnInok', 'ws.menu.sellOnInok', 'deals.nav.findCustomers',
   'work.tabsLabel', 'deals.tabOverview', 'work.tabs.wholesale', 'work.tabs.india', 'work.tabs.post', 'work.tabs.requests', 'work.tabs.messages', 'work.tabs.quotations', 'deals.tabOrders',
   'deals.nav.businessDetails', 'ws.menu.profileEdit', 'ws.menu.listing', 'ws.menu.products', 'ws.menu.verification', 'ws.menu.team',
-  'ws.menu.govHelp', 'ws.menu.savedAssistance', 'ws.menu.news', 'ws.menu.settings', 'ws.menu.helpComplaints', 'ws.menu.helpGuides',
+  'ws.menu.matches', 'ws.menu.govHelp', 'ws.menu.savedAssistance', 'ws.menu.news', 'ws.menu.settings', 'ws.menu.helpComplaints', 'ws.menu.helpGuides',
   'p5partner.nav.requests', 'p5partner.nav.catalogue', 'p5partner.nav.suppliers', 'p5partner.nav.products', 'p5partner.nav.import',
   'ws.menu.adminConsole', 'ws.menu.adminReviews', 'ws.menu.adminListings', 'ws.menu.adminDuplicates', 'ws.menu.adminProgrammes', 'ws.menu.adminNews', 'ws.menu.adminUsers', 'ws.menu.adminAudit',
   'ws.tabHome', 'uiNav.tabBuy', 'uiNav.tabSell', 'ws.tabMessages', 'ws.tabProducts', 'p5partner.nav.requestsShort',
@@ -188,6 +188,7 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
     key: 'support',
     label: t('ws.menu.sSupport'),
     items: [
+      { key: 'matches', href: '/business-help/find', icon: 'target', label: t('ws.menu.matches'), match: ['/business-help/find'] },
       { key: 'gov', href: '/business-help', icon: 'target', label: t('ws.menu.govHelp'), match: ['/business-help'], exact: true },
       { key: 'saved', href: '/business-help/saved', icon: 'bookmark', label: t('ws.menu.savedAssistance'), match: ['/business-help/saved'] },
       { key: 'news', href: '/news', icon: 'news', label: t('ws.menu.news'), match: ['/news'] },

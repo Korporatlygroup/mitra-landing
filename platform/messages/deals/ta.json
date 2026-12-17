@@ -150,7 +150,7 @@
     "consentLegend": "உங்கள் கணக்கை உருவாக்க தேவை",
     "nav": {
       "work": "பணி",
-      "findCustomers": "வாடிக்கையாளர்களைக் கண்டறி",
+      "findCustomers": "வாங்குவோர் கோரிக்கைகள்",
       "myDeals": "என் ஒப்பந்தங்கள்",
       "businessDetails": "வணிக விவரங்கள்",
       "profileListing": "சுயவிவரம் & பட்டியல்",
@@ -175,7 +175,7 @@
     "activityMessage": "புதிய செய்தி",
     "savedProductsHint": "சேமித்த பொருட்களைத் தேடுகிறீர்களா?",
     "savedProducts": "சேமித்த பொருட்கள்",
-    "tabCustomerRequests": "வாடிக்கையாளர் கோரிக்கைகள்",
+    "tabCustomerRequests": "வாங்குவோர் கோரிக்கைகள்",
     "tabBoard": "திறந்த கோரிக்கைகள்",
     "tabResults": "முடிவுகள்",
     "homeNumbers": "உங்கள் எண்கள்",
