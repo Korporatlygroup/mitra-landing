@@ -27,13 +27,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const detail: MetadataRoute.Sitemap = [];
   for (const locale of locales) {
     const seen = new Set<string>();
-    for (let page = 1; ; page++) {
+    // search_listings deliberately bounds offsets at 1,000. Keep sitemap
+    // generation deterministic within that public window and never request a
+    // clamped page that could repeat records.
+    for (let page = 1; page <= Math.ceil(1000 / PAGE_SIZE); page++) {
       const r = await searchListings(supabase, { page });
       if (!r.ok) break;
       const fresh = r.data.items.filter((b) => !seen.has(b.slug));
       fresh.forEach((b) => seen.add(b.slug));
       detail.push(...fresh.map((b) => ({ url: `${origin}/${locale}/directory/${b.slug}` })));
-      if (r.data.items.length === 0 || fresh.length === 0 || page * PAGE_SIZE >= r.data.total) break;
+      if (r.data.items.length === 0 || fresh.length === 0 || page * PAGE_SIZE >= Math.min(r.data.total, 1000)) break;
     }
   }
   return [...new Map([...hubs, ...detail, ...articles].map((x) => [x.url, x])).values()];

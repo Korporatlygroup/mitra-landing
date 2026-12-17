@@ -293,10 +293,7 @@ export function searchListings(
   db: Db,
   f: { q?: string; categories?: string[]; country?: string; state?: string; halal?: 'halal' | 'non_halal'; page?: number; limit?: number },
 ): Promise<Result<SearchResult>> {
-  // The RPC owns the bounded offset; do not impose a page-80 ceiling here.
-  // Callers terminate from the returned total and must guard against repeated IDs
-  // if a legacy hosted RPC still clamps its offset.
-  const page = Math.max(1, f.page ?? 1);
+  const page = Math.max(1, Math.min(f.page ?? 1, 80));
   const limit = Math.max(1, Math.min(f.limit ?? PAGE_SIZE, 24));
   return rpc<SearchResult>(db, 'search_listings', {
     p_q: f.q || null,
