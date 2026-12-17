@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mitra-landing",
+  "compatibility_date": "2026-11-13",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" },
+  "previews": {}
+}
