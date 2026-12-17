@@ -18,6 +18,7 @@ const { footer, organiser } = site;
     </div>
     <div class="footer__links">
       <a href={footer.website}>{footer.website.replace(/^https?:\/\//, '')}</a>
+      <a href="/guides/">Business guides</a>
       {footer.socials.map((s: { label: string; href: string }) => <a href={s.href}>{s.label}</a>)}
       <a href="#top">{footer.backToTop}</a>
     </div>
