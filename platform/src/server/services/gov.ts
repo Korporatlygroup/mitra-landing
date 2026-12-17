@@ -67,6 +67,29 @@ export interface GovProgrammeDetail {
   } & OpportunityAttrs;
 }
 
+/** Allow-listed projection for anonymous SEO and public-information surfaces. */
+export interface PublicGovProgramme {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  agency_name: string;
+  agency_domain: string | null;
+  category: string | null;
+  funding_type: string | null;
+  beneficiary_type: string | null;
+  sectors: string[];
+  states: string[];
+  benefits: string[];
+  application_status: 'open' | 'closed' | 'upcoming' | 'unknown' | null;
+  opens_on: string | null;
+  closes_on: string | null;
+  official_info_url: string | null;
+  official_application_url: string | null;
+  last_verified_at: string | null;
+  updated_at: string;
+}
+
 export interface GovSavedRow {
   programme_id: string;
   slug: string;
@@ -134,6 +157,9 @@ export async function listAllGovProgrammes(db: Db, p: { category?: string | null
 }
 
 export const getGovProgramme = (db: Db, slug: string) => rpc<GovProgrammeDetail>(db, 'gov_get_programme', { p_slug: slug });
+export const getPublicGovProgramme = (db: Db, slug: string) => rpc<PublicGovProgramme[]>(db, 'gov_public_programme', { p_slug: slug });
+export const listPublicGovProgrammes = (db: Db, p: { limit?: number; offset?: number } = {}) =>
+  rpc<PublicGovProgramme[]>(db, 'gov_list_public_programmes', { p_limit: p.limit ?? 100, p_offset: p.offset ?? 0 });
 export const getGovProfile = (db: Db, org: string) => rpc<GovProfile>(db, 'gov_get_profile', { p_org: org });
 /**
  * The assistance answers, with anything the business already told INOK in its profile filled in where the answer is
