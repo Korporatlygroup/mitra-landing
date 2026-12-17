@@ -13,13 +13,18 @@ import { listPublicProducts } from '@/server/services/biz-products';
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
 import { reportAction } from '../actions';
+import { siteOrigin } from '@/lib/insights';
+import JsonLd from '@/components/seo/JsonLd';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   const { supabase } = await getOptionalUser();
   const r = supabase ? await getListing(supabase, slug) : null;
   const t = await getTranslations({ locale, namespace: 'dir' });
-  return { title: r?.ok ? r.data.name : t('title') };
+  const name = r?.ok ? r.data.name : t('title');
+  const description = r?.ok ? (r.data.headline || r.data.description || `Verified Malaysian business listed on INOK.`) : 'Verified Malaysian business directory listing.';
+  const url = `${siteOrigin()}/${locale}/directory/${slug}`;
+  return { title: name, description, robots: { index: Boolean(r?.ok), follow: true }, alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}/directory/${slug}`])) }, openGraph: { type: 'profile', url, title: name, description } };
 }
 
 export default async function ListingPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ ask?: string }> }) {
@@ -62,6 +67,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
 
   return (
     <>
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'LocalBusiness', name: b.name, description: b.description ?? b.headline ?? undefined, url: `${siteOrigin()}/${locale}/directory/${slug}`, address: { '@type': 'PostalAddress', addressRegion: b.state ?? undefined, addressCountry: 'MY' }, areaServed: b.serves_nationwide ? 'Malaysia' : b.serves_states }} />
       <ListingView
         data={{ ...b, slug, products }}
         locale={locale}

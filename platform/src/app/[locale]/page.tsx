@@ -11,13 +11,16 @@ import { COMMON_CATEGORIES, iconOf } from '@/lib/category-ui';
 import { MY_STATES } from '@/lib/schemas';
 import { searchListings } from '@/server/services/directory';
 import { getOptionalUser } from '@/server/session';
+import JsonLd from '@/components/seo/JsonLd';
+import { siteOrigin } from '@/lib/insights';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale;
   const nav = await getTranslations({ locale, namespace: 'nav' });
   const common = await getTranslations({ locale, namespace: 'common' });
   // The layout's title template does not apply to its own index page, so compose it here.
-  return { title: { absolute: `${nav('home')} | ${common('appName')}` } };
+  const url = `${siteOrigin()}/${locale}`;
+  return { title: { absolute: `${nav('home')} | ${common('appName')}` }, description: 'INOK helps Malaysian businesses discover verified suppliers, government assistance, financing and business opportunities.', robots: { index: true, follow: true }, alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}`])) }, openGraph: { type: 'website', url, title: `${common('appName')} | Business opportunities in Malaysia`, description: 'Discover verified suppliers, government assistance, financing and business opportunities.' } };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -48,6 +51,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="bleed home">
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', name: 'INOK', url: siteOrigin(), description: 'A platform helping Malaysian businesses discover suppliers, government assistance, financing and business opportunities.' }, { '@type': 'WebSite', name: 'INOK', url: siteOrigin(), potentialAction: { '@type': 'SearchAction', target: `${siteOrigin()}/${locale}/directory?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }] }} />
       <section className="hero">
         <div className="hero-disc hero-disc-a" aria-hidden="true" />
         <div className="hero-disc hero-disc-b" aria-hidden="true" />

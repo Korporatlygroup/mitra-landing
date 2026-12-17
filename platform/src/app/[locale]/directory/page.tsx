@@ -10,9 +10,13 @@ import { directoryQuery, parseDirectoryFilters, type DirectoryFilters } from '@/
 import { pageTitle } from '@/lib/metadata';
 import { searchListings, PAGE_SIZE, type ListingCard, type SearchResult } from '@/server/services/directory';
 import { getOptionalUser } from '@/server/session';
+import JsonLd from '@/components/seo/JsonLd';
+import { siteOrigin } from '@/lib/insights';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  return pageTitle((await params).locale, 'dir.title');
+  const locale = (await params).locale;
+  const url = `${siteOrigin()}/${locale}/directory`;
+  return { ...(await pageTitle(locale, 'dir.title')), description: 'Find verified Malaysian businesses, suppliers and services by category and state.', robots: { index: true, follow: true }, alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}/directory`])) }, openGraph: { type: 'website', url, title: 'Malaysian business directory | INOK', description: 'Find verified Malaysian businesses, suppliers and services.' } };
 }
 
 type Search = Parameters<typeof searchListings>[1];
@@ -77,6 +81,7 @@ export default async function DirectoryPage({
 
   return (
     <div className="wide dir">
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Malaysian business directory', description: 'Find verified Malaysian businesses, suppliers and services.', url: `${siteOrigin()}/${locale}/directory`, isPartOf: { '@type': 'WebSite', name: 'INOK', url: siteOrigin() } }} />
       <PageHeader title={t('dir.title')} help="country-halal-filters" locale={locale} />
       <DirectorySearch key={directoryQuery(f)} filters={f} groups={groups} countries={countryOptions(locale)} />
 
