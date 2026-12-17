@@ -24,6 +24,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     {ogImage && <meta property="og:image" content={ogImage} />}
     {ogImage && <meta name="twitter:card" content="summary_large_image" />}
     <meta name="theme-color" content="#f4a51c" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://inok.my/#organization', name: site.brand.name, alternateName: site.brand.expansion, url: Astro.site?.toString() ?? 'https://inok.my', description: meta.description, founder: { '@type': 'Organization', name: site.organiser.name, url: site.organiser.url } }).replace(/</g, '\\u003c')} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     {/* Mark JS as available before first paint so reveal styles never flash. */}
     <script is:inline>document.documentElement.classList.add('js');</script>
