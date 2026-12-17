@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteOrigin();
   const locales = ['en', 'ms', 'ta'];
   const hubs: MetadataRoute.Sitemap = locales.flatMap((l) => [
+    { url: `${origin}/${l}`, changeFrequency: 'weekly' as const },
     { url: `${origin}/${l}/news`, changeFrequency: 'daily' as const },
     { url: `${origin}/${l}/directory`, changeFrequency: 'daily' as const },
   ]);
@@ -20,16 +21,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (let page = 1; page <= 20; page++) {
     const r = await listNews(supabase, { limit: 50, page });
     if (!r.ok) break;
-    articles.push(...r.data.items.map((n) => ({ url: `${origin}${articlePath(n)}`, lastModified: n.published_at })));
+    articles.push(...r.data.items.map((n) => ({ url: `${origin}${articlePath(n)}` })));
     if (r.data.items.length < 50) break;
   }
   const detail: MetadataRoute.Sitemap = [];
   for (const locale of locales) {
+    const seen = new Set<string>();
     for (let page = 1; ; page++) {
       const r = await searchListings(supabase, { page });
       if (!r.ok) break;
-      detail.push(...r.data.items.map((b) => ({ url: `${origin}/${locale}/directory/${b.slug}`, lastModified: b.published_at ?? undefined })));
-      if (r.data.items.length === 0 || page * PAGE_SIZE >= r.data.total) break;
+      const fresh = r.data.items.filter((b) => !seen.has(b.slug));
+      fresh.forEach((b) => seen.add(b.slug));
+      detail.push(...fresh.map((b) => ({ url: `${origin}/${locale}/directory/${b.slug}` })));
+      if (r.data.items.length === 0 || fresh.length === 0 || page * PAGE_SIZE >= r.data.total) break;
     }
   }
   return [...new Map([...hubs, ...detail, ...articles].map((x) => [x.url, x])).values()];
