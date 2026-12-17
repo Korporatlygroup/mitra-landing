@@ -8,6 +8,7 @@ export function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
+const relatedGuides = guides.filter((item) => item.category === guide.category && item.slug !== guide.slug).slice(0, 3);
 const canonical = `https://inok.my/guides/${guide.slug}`;
 const breadcrumbs = [
   { name: 'INOK', url: 'https://inok.my/' },
@@ -28,6 +29,7 @@ const breadcrumbs = [
       <article class="guide-content">
         {guide.sections.map((section) => <section><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</section>)}
         <section><h2>Official sources to check</h2><ul class="source-list">{guide.sources.map((source) => <li><a href={source.href} rel="noopener noreferrer">{source.label}</a></li>)}</ul></section>
+        {relatedGuides.length > 0 && <section><h2>Related INOK guides</h2><ul class="source-list">{relatedGuides.map((item) => <li><a href={`/guides/${item.slug}`}>{item.title}</a></li>)}</ul></section>}
         <section class="guide-faq" aria-labelledby="faq-heading"><h2 id="faq-heading">Frequently asked questions</h2>{guide.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</section>
         <section class="guide-cta"><h2>Ready to find your next opportunity?</h2><p>Explore relevant programmes, businesses and opportunities on INOK.</p><a class="btn btn--dark" href={appUrl('/en/signup')}>Join INOK Today</a></section>
       </article>
