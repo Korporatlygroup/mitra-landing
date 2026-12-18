@@ -1,0 +1,70 @@
+import 'server-only';
+import { createClient } from '@supabase/supabase-js';
+import { getSupabasePublishableKey, getSupabaseUrl } from '@/lib/env';
+import { balance, opportunityPath, programmeType, PUBLIC_ID, PUBLIC_SLUG, snippet, type OpportunityKind, type PublicOpportunity } from '@/lib/public-opportunity';
+import { getPublicGovProgramme, listPublicGovProgrammes, type PublicGovProgramme } from './services/gov';
+import { failFrom, ok, type Result } from './services/result';
+
+/**
+ * Cookie-less client: always the `anon` role, whatever cookies the visitor sends. The public preview must be identical for everyone,
+ * so it never reads a session. Only the two allow-listed projections (migration 295 and 299) are called.
+ */
+const anon = () => createClient(getSupabaseUrl(), getSupabasePublishableKey(), { auth: { persistSession: false, autoRefreshToken: false } });
+
+type OppRow = {
+  kind: OpportunityKind; external_id: string; title: string; provider: string | null; summary: string | null; country: string | null; area: string | null;
+  starts_on: string | null; ends_on: string | null; closes_at: string | null; venue: string | null; published_on: string | null; reviewed_at: string | null;
+};
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+/** A programme row, or null when it must not be previewed (closed, or the provider says closed). */
+export function fromProgramme(p: PublicGovProgramme): PublicOpportunity | null {
+  if (!PUBLIC_SLUG.test(p.slug) || !p.name) return null;
+  if (p.application_status === 'closed' || (p.closes_on && p.closes_on < today())) return null;
+  return {
+    type: programmeType(p.funding_type), path: opportunityPath('programme', p.slug), title: snippet(p.name, 160) ?? p.slug, provider: snippet(p.agency_name, 120),
+    summary: snippet(p.description, 200), closesOn: p.closes_on, startsOn: p.opens_on, location: p.states.length === 1 ? snippet(p.states[0], 60) : null,
+    status: p.application_status === 'open' || p.application_status === 'upcoming' ? p.application_status : null,
+  };
+}
+
+export function fromOpportunity(r: OppRow): PublicOpportunity | null {
+  if (!PUBLIC_ID.test(r.external_id) || !r.title) return null;
+  return {
+    type: r.kind, path: `/business-help/opportunities/${r.kind}/${r.external_id}`, title: snippet(r.title, 160) ?? r.external_id, provider: snippet(r.provider, 120),
+    summary: snippet(r.summary, 200), closesOn: r.closes_at, startsOn: r.starts_on ?? r.published_on,
+    location: snippet([r.venue, r.area, r.country].filter(Boolean).join(', '), 80), status: null,
+  };
+}
+
+/** Published programmes plus reviewed events, tenders, resources and announcements, as previews. Failures degrade to what loaded. */
+export async function listPublicOpportunities(limit: number): Promise<Result<PublicOpportunity[]>> {
+  const db = anon();
+  const [prog, opps] = await Promise.all([listPublicGovProgrammes(db, { limit: 100 }), db.rpc('public_list_opportunities', { p_kind: null, p_limit: 50 })]);
+  if (!prog.ok && opps.error) return failFrom(opps.error);
+  const items = [
+    ...(prog.ok ? prog.data.flatMap((p) => fromProgramme(p) ?? []) : []),
+    ...(((opps.data ?? []) as OppRow[]).flatMap((r) => fromOpportunity(r) ?? [])),
+  ];
+  return ok(balance(items, Math.max(1, Math.min(limit, 200))));
+}
+
+/** The preview of one programme, from its slug. */
+export async function getPublicProgrammePreview(slug: string): Promise<(PublicOpportunity & { agencyDomain: string | null; verifiedAt: string | null }) | null> {
+  if (!PUBLIC_SLUG.test(slug)) return null;
+  const r = await getPublicGovProgramme(anon(), slug);
+  const row = r.ok ? r.data[0] : undefined;
+  const item = row ? fromProgramme(row) : null;
+  return row && item ? { ...item, summary: snippet(row.description, 600), agencyDomain: row.agency_domain, verifiedAt: row.last_verified_at } : null;
+}
+
+/** The preview of one reviewed event, tender, resource or announcement. */
+export async function getPublicOpportunityPreview(kind: string, id: string): Promise<PublicOpportunity | null> {
+  if (!(['event', 'tender', 'resource', 'announcement'] as string[]).includes(kind) || !PUBLIC_ID.test(id)) return null;
+  const { data, error } = await anon().rpc('public_get_opportunity', { p_kind: kind, p_id: id });
+  const row = (data as OppRow[] | null)?.[0];
+  if (error || !row) return null;
+  const item = fromOpportunity(row);
+  return item ? { ...item, summary: snippet(row.summary, 400) } : null;
+}

@@ -1,0 +1,40 @@
+{
+  "pubopp": {
+    "type": {
+      "grant": "Grant",
+      "financing": "Financing",
+      "training": "Training",
+      "event": "Trade event",
+      "tender": "Tender",
+      "resource": "Business resource",
+      "announcement": "Announcement",
+      "programme": "Support programme"
+    },
+    "status": {
+      "open": "Open, as published by the provider",
+      "upcoming": "Opening soon, as published by the provider",
+      "unconfirmed": "Dates to be confirmed with the provider"
+    },
+    "field": {
+      "provider": "Provider",
+      "closes": "Closes",
+      "opens": "Opens",
+      "starts": "Date",
+      "published": "Published",
+      "place": "Where",
+      "checked": "INOK last checked this on {date}"
+    },
+    "overview": "Overview",
+    "noSummary": "The provider has not published a short summary that INOK can show here.",
+    "datesNote": "Dates and status are as published by the provider. Check the official source before you act.",
+    "gate": {
+      "title": "Create a free account to see the full details",
+      "bodyProgramme": "The published requirements, the official application link and the INOK checks for your business are for registered members.",
+      "bodyOpportunity": "The requirements, the official source and any approved links are for registered members.",
+      "register": "Create a free account",
+      "signIn": "Sign in",
+      "back": "After you sign in or register you come straight back to this page."
+    },
+    "why": "Sign in or create a free account to see the full details of this opportunity. You will come straight back to it."
+  }
+}

@@ -28,6 +28,7 @@ export default async function LoginPage({
     <>
       <h1>{t('title')}</h1>
       {/^\/(en|ms|ta)\/(directory|catalogue)\//.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyContact')}</p> : null}
+      {/^\/(en|ms|ta)\/business-help\/(?!(?:find|saved|settings|opportunities)(?:[/?]|$))[^/?]/.test(next) ? <p className="message" data-testid="why-opportunity">{(await getTranslations({ locale, namespace: 'pubopp' }))('why')}</p> : null}
       {/^\/(en|ms|ta)\/requests\/new(\?|$)/.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyRequest')}</p> : null}
       {linkError ? (
         <p role="alert" className="message message-error">
