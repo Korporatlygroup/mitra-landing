@@ -80,5 +80,6 @@ const asOf = formatDay(new Date().toISOString().slice(0, 10));
   .opps__note { margin: 1rem 0 0; color: var(--text-muted); font-size: 0.95rem; max-width: 70ch; }
   @media (min-width: 700px) { .opps__list { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1040px) { .opps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
-  @media (max-width: 559px) { .opps__foot .btn { width: 100%; } }
+  /* Phones: all six stay, without the summaries, so the section does not become a long scroll. */
+  @media (max-width: 559px) { .opps__foot .btn { width: 100%; } .opps__summary { display: none; } .opps__card { padding: 1rem 1.1rem; gap: 0.3rem; } }
 </style>
