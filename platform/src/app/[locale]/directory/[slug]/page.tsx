@@ -77,7 +77,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
             {t('dir2.back')}
           </Link>
         }
-        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} next={next} autoOpen={ask} />}
+        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} autoOpen={ask} />}
         reviews={reviewList}
       />
 

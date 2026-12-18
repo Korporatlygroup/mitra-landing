@@ -243,3 +243,42 @@
 
 /* An amount never breaks between the currency and the figure. */
 .msum li span:last-child, .msum-total strong, .dorder-amount strong, .qcard-sums li span:last-child { white-space: nowrap; }
+
+/* ---------- Thread: day separators, runs of messages, empty thread ---------- */
+.dsep { display: flex; align-items: center; gap: 12px; align-self: stretch; margin: 6px 0 2px; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+.dsep::before, .dsep::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.bub-cont { margin-top: -6px; }
+.thread-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; margin: auto; padding: 32px 16px; max-width: 26rem; }
+.thread-empty-ico { width: 48px; height: 48px; border-radius: 999px; background: var(--brand-tint); color: var(--brand); display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- Quotation editor (wide drawer; full screen on phones) ---------- */
+.drawer:has(.qe) { width: min(780px, 100%); padding: 20px 24px 28px; }
+.qe { display: grid; gap: 16px; min-width: 0; }
+.qe-info { margin: 0; padding: 12px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-app); }
+.qe-info dt { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+.qe-info dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.qe-form { max-width: none; display: grid; gap: 14px; }
+.qe-sec { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.qe-sec > h3 { margin: 0; font-size: 1rem; }
+.qe-grid { display: grid; gap: 10px 14px; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.qe-row[hidden] { display: none; }
+.qe-item { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 12px; margin: 0; display: grid; gap: 8px 12px; grid-template-columns: repeat(6, minmax(0, 1fr)); min-width: 0; }
+.qe-item legend { font-size: 0.8125rem; font-weight: 700; color: var(--text-2); padding: 0 6px; }
+.qe-item .field { margin: 0; grid-column: span 2; min-width: 0; }
+.qe-item .qe-desc { grid-column: 1 / -1; }
+.qe-add { justify-self: start; min-height: 44px; }
+.qe-limit { margin: 0; font-size: 0.8125rem; }
+.qe .booking-fields { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 10px; min-width: 0; }
+.qe .booking-fields legend { font-weight: 700; font-size: 0.9375rem; padding: 0; }
+.qe-est { position: sticky; bottom: -1px; z-index: 2; background: #fff; border: 1px solid var(--brand-tint); border-radius: 12px; padding: 12px 16px; box-shadow: 0 -6px 14px rgba(15, 23, 42, 0.06); }
+.qe-est .qcard-sums { margin: 6px 0 0; }
+.qe-est-total { font-size: 1.0625rem; }
+.qe-est-total strong { color: var(--brand); }
+.qe-est-note { margin: 6px 0 0; font-size: 0.8125rem; }
+@media (max-width: 899px) {
+  .drawer:has(.qe) { padding: 16px 14px 24px; }
+  .qe-item { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qe-item .field { grid-column: span 1; }
+  .qe-item .field:nth-of-type(4) { grid-column: 1 / -1; }
+  .qe-sec { padding: 12px; }
+}

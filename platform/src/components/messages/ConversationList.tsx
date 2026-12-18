@@ -53,10 +53,10 @@ export default async function ConversationList({ db, locale, activeId, myOrgIds 
     <ConversationFilter label={t('biz2.messages.search')} noMatch={t('biz2.messages.noMatch')}>
     <nav aria-label={t('biz2.messages.list')} className="chat-list">
       {sorted.map((r) => {
-        const pal = paletteFor(r.id);
         const l = last.get(r.id);
         const n = r.id === activeId ? 0 : (unread.get(r.id) ?? 0);
         const name = names.get(r.id) ?? t('enq.customerHidden');
+        const pal = paletteFor(name);
         const role = myOrgIds.length ? (myOrgIds.includes(r.buyer_org_id) ? u('roleBuyer') : u('roleSeller')) : null;
         return (
           <Link key={r.id} href={`/enquiries/${r.id}`} className={`chat${n ? ' has-new' : ''}`} data-chat={`${name} ${r.topic} ${l?.body ?? r.opening_note ?? ''}`} aria-current={r.id === activeId ? 'page' : undefined}>
