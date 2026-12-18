@@ -9,7 +9,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
  * the results are not rebuilt under the visitor's thumb on every tap. The fields stay in the form either way: with JavaScript off the
  * page still works (Apply submits).
  */
-export default function FilterPanel({ children, label, count, applyLabel, clearLabel, clearHref, closeLabel }: { children: ReactNode; label: string; count: number; applyLabel: string; clearLabel: string; clearHref?: string; closeLabel: string }) {
+export default function FilterPanel({ children, label, count, applyLabel, clearLabel, clearHref, closeLabel, autoSubmit = true }: { children: ReactNode; label: string; count: number; applyLabel: string; clearLabel: string; clearHref?: string; closeLabel: string; autoSubmit?: boolean }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -20,7 +20,8 @@ export default function FilterPanel({ children, label, count, applyLabel, clearL
     document.body.style.overflow = 'hidden';
     ref.current?.querySelector<HTMLElement>('select, input, button')?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      // Escape inside a dialog or list opened from the sheet closes that, not the sheet.
+      if (e.key === 'Escape' && !e.defaultPrevented && !(e.target as Element).closest?.('dialog[open], [aria-expanded="true"]')) setOpen(false);
     };
     document.addEventListener('keydown', onKey);
     return () => {
@@ -48,7 +49,7 @@ export default function FilterPanel({ children, label, count, applyLabel, clearL
         aria-label={open ? label : undefined}
         onChange={(e) => {
           const el = e.target as HTMLElement;
-          if (el.tagName === 'SELECT' && window.matchMedia('(min-width: 900px)').matches) el.closest('form')?.requestSubmit();
+          if (autoSubmit && el.tagName === 'SELECT' && window.matchMedia('(min-width: 900px)').matches) el.closest('form')?.requestSubmit();
         }}
       >
         <div className="fp-head">

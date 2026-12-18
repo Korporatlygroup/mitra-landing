@@ -156,3 +156,15 @@ export async function openWizardStep(page: Page, step: 1 | 2 | 3): Promise<void>
 
 /** The "Recommended (n)" and "Saved (n)" links of the opportunity workspace, whatever the number. */
 export const counted = (label: string): RegExp => new RegExp(`^${label.replace(/\s*\(.*$/, '')} \\(\\d+\\)$`);
+}
+
+/** The directory's filters are behind a "Filters" button on narrow screens. Does nothing where they are already on the page. */
+export async function openDirectoryFilters(page: Page, locale: Locale = 'en'): Promise<void> {
+  const toggle = page.getByRole('button', { name: msg(locale, 'dirx.filters') }).and(page.locator('.fp-toggle'));
+  if (await toggle.isVisible()) await toggle.click();
+}
+
+export async function closeDirectoryFilters(page: Page): Promise<void> {
+  const close = page.locator('.fp-x');
+  if (await close.isVisible()) await close.click();
+}

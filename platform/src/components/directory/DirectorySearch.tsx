@@ -58,7 +58,7 @@ export default function DirectorySearch({ filters, groups, countries, total }: {
       {filters.categories.map((c) => (
         <input key={c} type="hidden" name="category" value={c} />
       ))}
-      <FilterPanel label={t('dirx.filters')} count={activeCount} applyLabel={t('dirx.showResults', { n: total })} clearLabel={t('uiDir.clearAll')} closeLabel={t('dirx.closeFilters')}>
+      <FilterPanel autoSubmit={false} label={t('dirx.filters')} count={activeCount} applyLabel={t('dirx.showResults', { n: total })} clearLabel={t('uiDir.clearAll')} closeLabel={t('dirx.closeFilters')}>
       <div className="dirx-filters">
         <CountryPicker id="dir-country" name="country" label={t('uiDir.country')} options={countries} value={filters.country} extra={{ code: 'all', name: t('uiDir.allCountries') }} onChange={(country) => go({ country, state: undefined })} />
         {filters.country === 'MY' ? (

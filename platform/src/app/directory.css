@@ -169,12 +169,11 @@ img.pf-logo { object-fit: contain; background: #fff; }
 .pf-grid li { margin: 0; min-width: 0; }
 .pf-note { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
 .pf-rows { display: flex; flex-direction: column; margin: 0; }
-.pf-row { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pf-row { padding: 12px 0; border-top: 1px solid var(--line); }
 .pf-row:first-child { border-top: 0; padding-top: 0; }
-.pf-row > svg { flex: none; margin-top: 2px; color: var(--brand); }
-.pf-row > div { min-width: 0; }
-.pf-row dt { font-size: 0.8125rem; color: var(--muted); }
-.pf-row dd { margin: 0; overflow-wrap: anywhere; }
+.pf-row dt { display: flex; align-items: center; gap: 12px; font-size: 0.8125rem; color: var(--muted); }
+.pf-row dt svg { flex: none; color: var(--brand); }
+.pf-row dd { margin: 0 0 0 30px; overflow-wrap: anywhere; }
 .pf-pre { display: block; white-space: pre-line; }
 .pf-hours summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
 .pf-links { margin: 0; padding: 0; list-style: none; }

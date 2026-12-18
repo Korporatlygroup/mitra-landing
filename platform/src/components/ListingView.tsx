@@ -247,11 +247,11 @@ export default async function ListingView({
 
   const row = (RowIcon: LucideIcon, label: string, value: ReactNode) => (
     <div className="pf-row">
-      <RowIcon size={18} aria-hidden="true" />
-      <div>
-        <dt>{label}</dt>
-        <dd>{value}</dd>
-      </div>
+      <dt>
+        <RowIcon size={18} aria-hidden="true" />
+        {label}
+      </dt>
+      <dd>{value}</dd>
     </div>
   );
   const external = (href: string, shown: string) => (
