@@ -29,6 +29,8 @@ export interface OpportunityCardProps {
   title: string;
   href: string;
   provider?: string | null;
+  /** Read by screen readers before the provider name, such as "Agency". */
+  providerLabel?: string;
   status?: { label: string; tone: IndicatorTone; prefix?: string; code?: string };
   /** A headline figure, such as the funding amount. */
   headline?: string | null;
@@ -50,7 +52,7 @@ export interface OpportunityCardProps {
  * The shared card of every opportunity type: type and status, title, provider, one headline figure, a short summary, the facts that
  * matter for this type, then View and Save. Type-specific cards are in ./cards. Always use inside a list (<ul>).
  */
-export default function OpportunityCard({ kind, kindLabel, title, href, provider, status, headline, summary, summaryLang, facts, extra, action, viewLabel, layout = 'grid', data }: OpportunityCardProps) {
+export default function OpportunityCard({ kind, kindLabel, title, href, provider, providerLabel, status, headline, summary, summaryLang, facts, extra, action, viewLabel, layout = 'grid', data }: OpportunityCardProps) {
   const Icon = KIND_ICONS[kind];
   return (
     <li className={`opc opc-${kind} opc-${layout}`} {...data}>
@@ -69,7 +71,12 @@ export default function OpportunityCard({ kind, kindLabel, title, href, provider
         <h2 className="opc-title">
           <Link href={href}>{title}</Link>
         </h2>
-        {provider ? <p className="opc-provider">{provider}</p> : null}
+        {provider ? (
+          <p className="opc-provider">
+            {providerLabel ? <span className="sr">{providerLabel}: </span> : null}
+            {provider}
+          </p>
+        ) : null}
         {headline ? <p className="opc-headline">{headline}</p> : null}
         {summary ? (
           <p className="opc-summary" lang={summaryLang}>

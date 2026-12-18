@@ -81,6 +81,7 @@ export default async function OpportunityItem({
     title: o.title,
     href: p && orgId ? `${o.href}?org=${orgId}` : o.href,
     provider: o.provider,
+    providerLabel: p ? t('card.agency') : undefined,
     status: o.status ? { label: t(`pstatus.${o.status}`), tone: STATUS_TONE[o.status], prefix: t('hub.status'), code: o.status } : undefined,
     summary: o.summary,
     summaryLang: o.summary ? textLang(o.summary) : undefined,

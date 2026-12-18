@@ -71,7 +71,7 @@ export default async function BusinessHelpHome({
     const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === 'string' ? [[k, v]] : []))).toString();
     return (
       <>
-        <PageHeader breadcrumbs={crumbs} title={t('hub.title')} sub={t('gate.intro')} />
+        <PageHeader breadcrumbs={crumbs} title={t('opps.title')} sub={t('gate.intro')} />
         <SignInGate locale={locale} next={`/${locale}/business-help${query ? `?${query}` : ''}`} />
         <p>
           <Link href="/news">{t('opps.newsAll')}</Link>
@@ -213,7 +213,7 @@ export default async function BusinessHelpHome({
     <>
       <PageHeader
         breadcrumbs={crumbs}
-        title={t('hub.title')}
+        title={t('opps.title')}
         sub={t('hub.sub')}
         actions={
           <>
@@ -297,7 +297,7 @@ export default async function BusinessHelpHome({
       ) : (
         groups.map((g) =>
           g.items.length === 0 && !g.empty ? null : (
-            <section key={g.key} data-group={g.key} aria-label={g.title ?? t('hub.title')}>
+            <section key={g.key} data-group={g.key} aria-label={g.title ?? t('opps.title')}>
               {g.title ? <h2 className="opp-group">{g.title}</h2> : null}
               {g.note ? <p className="muted">{g.note}</p> : null}
               {g.items.length === 0 ? (
