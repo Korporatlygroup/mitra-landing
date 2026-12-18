@@ -10,6 +10,7 @@ import { eligibleBuyerOrgs } from '@/lib/buyer-orgs';
 import { REPORT_REASONS } from '@/lib/schemas';
 import { getListing } from '@/server/services/directory';
 import { listPublicProducts } from '@/server/services/biz-products';
+import { publicMedia } from '@/server/services/listing-media';
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
 import { reportAction } from '../actions';
@@ -38,7 +39,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
   const r = await getListing(supabase, slug);
   if (!r.ok) notFound();
   const b = r.data;
-  const [{ data: publishedReviews }, products] = await Promise.all([supabase.rpc('list_published_business_reviews', { p_slug: slug }), listPublicProducts(supabase, slug)]);
+  const [{ data: publishedReviews }, products, media] = await Promise.all([supabase.rpc('list_published_business_reviews', { p_slug: slug }), listPublicProducts(supabase, slug), publicMedia(supabase, [slug])]);
 
   const memberships = user ? await listMyMemberships(supabase, user.id) : [];
   const orgs = eligibleBuyerOrgs(memberships);
@@ -73,6 +74,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'LocalBusiness', name: b.name, description: b.description ?? b.headline ?? undefined, url: `${siteOrigin()}/${locale}/directory/${slug}`, address: { '@type': 'PostalAddress', addressRegion: b.state ?? undefined, addressCountry: 'MY' }, areaServed: b.serves_nationwide ? 'Malaysia' : b.serves_states }} />
       <ListingView
         data={{ ...b, slug, products }}
+        media={media.get(slug)}
         locale={locale}
         back={
           <Link href="/directory" className="btn btn-secondary btn-sm" style={{ alignSelf: 'flex-start' }}>

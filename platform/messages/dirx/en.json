@@ -48,6 +48,7 @@
     "noImage": "No image yet",
     "uploaded": "Image uploaded. Submit the listing for review to publish it.",
     "removed": "Image change saved.",
-    "publicPage": "View public page"
+    "publicPage": "View public page",
+    "tooLarge": "The image is larger than 5 MB."
   }
 }

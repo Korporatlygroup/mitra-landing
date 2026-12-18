@@ -1,4 +1,6 @@
 import { getTranslations } from 'next-intl/server';
+import ListingMediaEditor, { type MediaSlot } from '@/components/business/ListingMediaEditor';
+import { ownerMedia } from '@/server/services/listing-media';
 import ActionForm from '@/components/ActionForm';
 import CategorySelectWithOther from '@/components/directory/OtherSpecify';
 import { Field } from '@/components/Field';
@@ -32,12 +34,13 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
   const base = `/orgs/${id}/business`;
   const canPublish = ctx.perms.has('listing:publish');
 
-  const [profile, listing, categories, groups, profileCats] = await Promise.all([
+  const [profile, listing, categories, groups, profileCats, media] = await Promise.all([
     getBusinessProfile(db, id),
     getOwnerListing(db, id),
     listCategories(db),
     listCategoryGroups(db),
     listProfileCategories(db, id),
+    ownerMedia(db, id),
   ]);
 
   if (!profile) {
@@ -49,6 +52,10 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
     );
   }
 
+  const slot = (kind: 'logo' | 'banner'): MediaSlot => {
+    const d = media.find((m) => m.kind === kind && m.state === 'draft');
+    return { live: media.find((m) => m.kind === kind && m.state === 'live')?.id, waiting: d && !d.removal ? d.id : undefined, removing: Boolean(d?.removal) };
+  };
   const catGroups = categoryGroups(locale, groups, categories);
   const chosen = profileCats.map((slug) => categories.find((c) => c.slug === slug)).filter((c) => c !== undefined);
   const draft = listing?.draft ?? {};
@@ -115,7 +122,6 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
         <div className="biz-identity-text">
           <h2 id="id-h">{profile.business_name}</h2>
           <p className="mut">{[cat ? catLabel(locale, cat, profile.category_other) : null, [profile.district, profile.state ?? profile.region].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</p>
-          <p className="mut biz-note">{u('logoNote')}</p>
         </div>
         {ctx.canEdit ? (
           <Link href={`${base}/onboarding?step=1`} locale={locale} className="btn btn-secondary btn-sm">
@@ -123,6 +129,7 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
           </Link>
         ) : null}
       </section>
+      {ctx.canEdit ? <ListingMediaEditor orgId={id} logo={slot('logo')} banner={slot('banner')} locked={pending} /> : null}
       <section aria-labelledby="cats-h" className="acard">
         <h2 id="cats-h" style={{ marginTop: 0 }}>
           {t('uiDir.listingCats')}

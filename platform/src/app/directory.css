@@ -188,3 +188,22 @@ img.pf-logo { object-fit: contain; background: #fff; }
   .pf-top .profile-actions .btn { flex: 1 1 100%; justify-content: center; }
   .pf-card { padding: 18px; }
 }
+
+/* Owner: logo and cover image. */
+.lm h2, .lm h3 { margin: 0 0 6px; }
+.lm h3 { font-size: 1rem; }
+.lm-note { margin: 0; font-weight: 600; }
+.lm-note:empty { display: none; }
+.lm-slots { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; }
+.lm-slot { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.lm-slot p { margin: 0; }
+.lm-slot input[type='file'] { max-width: 100%; }
+.lm-frame { display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px dashed var(--line-strong); border-radius: 12px; background: var(--brand-tint-2); }
+.lm-logo .lm-frame { width: 128px; height: 128px; }
+.lm-banner .lm-frame { width: 100%; aspect-ratio: 4 / 1; min-height: 96px; }
+.lm-frame img { width: 100%; height: 100%; object-fit: contain; }
+.lm-banner .lm-frame img { object-fit: cover; }
+.lm-status { font-size: 0.875rem; color: var(--muted); }
+.lm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 767px) { .lm-slots { grid-template-columns: minmax(0, 1fr); } }
+.bizhead-mono img, img.bizhead-mono { object-fit: contain; }

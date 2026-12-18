@@ -48,6 +48,7 @@
     "noImage": "Belum ada imej",
     "uploaded": "Imej dimuat naik. Hantar penyenaraian untuk semakan bagi menerbitkannya.",
     "removed": "Perubahan imej disimpan.",
-    "publicPage": "Lihat halaman awam"
+    "publicPage": "Lihat halaman awam",
+    "tooLarge": "Imej itu melebihi 5 MB."
   }
 }

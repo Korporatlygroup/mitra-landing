@@ -10,6 +10,7 @@ import { categoryGroups } from '@/lib/category-ui';
 import { countryName, countryOptions } from '@/lib/countries';
 import { directoryQuery, parseDirectoryFilters, type DirectoryFilters } from '@/lib/directory-filters';
 import { pageTitle } from '@/lib/metadata';
+import { publicMedia } from '@/server/services/listing-media';
 import { searchListings, PAGE_SIZE, type ListingCard, type SearchResult } from '@/server/services/directory';
 import { getOptionalUser } from '@/server/session';
 import JsonLd from '@/components/seo/JsonLd';
@@ -61,6 +62,8 @@ export default async function DirectoryPage({
     f.halal = undefined;
     data = await load(supabase, { ...search, halal: undefined }, f.reviewed);
   }
+
+  const media = supabase && data ? await publicMedia(supabase, data.items.map((b) => b.slug)) : null;
 
   const groups = data ? categoryGroups(locale, data.groups, data.categories) : [];
   const all = groups.flatMap((g) => g.items);
@@ -164,7 +167,7 @@ export default async function DirectoryPage({
             <ul className={f.view ? 'biz-grid biz-list' : 'biz-grid'}>
               {data.items.map((b) => (
                 <li key={b.slug}>
-                  <BusinessCard b={b} locale={locale} withDesc />
+                  <BusinessCard b={b} locale={locale} withDesc logoId={media?.get(b.slug)?.logo} />
                 </li>
               ))}
             </ul>
