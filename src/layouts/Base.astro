@@ -11,6 +11,8 @@ interface Props {
   publishedDate?: string;
   modifiedDate?: string;
   breadcrumbs?: { name: string; url: string }[];
+  /** Error pages: keep out of search results. */
+  noindex?: boolean;
 }
 const props = Astro.props as Props;
 const pageTitle = props.title ?? meta.title;
@@ -28,7 +30,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && !props.noindex && <link rel="canonical" href={canonical} />}
+    {props.noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={props.type ?? 'website'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -38,7 +41,13 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://inok.my/#organization', name: site.brand.name, alternateName: site.brand.expansion, url: Astro.site?.toString() ?? 'https://inok.my', description: meta.description, founder: { '@type': 'Organization', name: site.organiser.name, url: site.organiser.url } }).replace(/</g, '\\u003c')} />
     {props.breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: props.breadcrumbs.map((item, position) => ({ '@type': 'ListItem', position: position + 1, name: item.name, item: item.url })) }).replace(/</g, '\\u003c')} />}
     {props.type === 'article' && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: pageTitle, description: pageDescription, datePublished: props.publishedDate, dateModified: props.modifiedDate ?? props.publishedDate, author: { '@type': 'Organization', name: site.brand.name }, publisher: { '@id': 'https://inok.my/#organization' }, mainEntityOfPage: canonical }).replace(/</g, '\\u003c')} />}
-    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    {/* Icons are made from the approved INOK mark (tools/make_icons.py). */}
+    <link rel="icon" href={url('favicon.ico')} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={url('favicon-16.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={url('icon-192.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('apple-touch-icon.png')} />
+    <link rel="manifest" href={url('site.webmanifest')} />
     {/* Mark JS as available before first paint so reveal styles never flash. */}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
