@@ -159,7 +159,7 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
             <InfoList className="dtl-facts">
               {item.sectors?.length ? (
                 <InfoRow icon={Layers} label={t('hub.d.sectors')}>
-                  {item.sectors.join(', ')}
+                  {item.sectors.map((s) => s.replace(/[_-]+/g, ' ').replace(/^./, (c) => c.toUpperCase())).join(', ')}
                 </InfoRow>
               ) : null}
               {kind !== 'event' && kind !== 'tender' && item.country ? (
