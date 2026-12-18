@@ -5,6 +5,7 @@
  */
 import { daysUntil, publicStatus, CLOSING_SOON_DAYS, type PublicStatus } from './gov-status';
 import type { GovProgrammeRow } from '@/server/services/gov';
+import type { MatchLabel } from './gov-matching';
 import type { OpportunityKind } from '@/components/shared/opportunity/OpportunityCard';
 
 export interface ReviewedRow {
@@ -191,4 +192,12 @@ export function paginate<T>(items: T[], page: number, size = PAGE_SIZE) {
   const pages = Math.max(1, Math.ceil(items.length / size));
   const current = Math.min(Math.max(1, Math.floor(page) || 1), pages);
   return { page: current, pages, items: items.slice((current - 1) * size, current * size) };
+}
+
+/** The three words the matching pages use, mapped from the existing decision labels. Other labels keep their own wording. */
+export function matchStatus(label: MatchLabel): 'suitable' | 'info' | 'unmet' | null {
+  if (label === 'potential_match') return 'suitable';
+  if (label === 'known_requirement_not_met') return 'unmet';
+  if (label === 'more_information_needed' || label === 'requirements_not_documented' || label === 'unconfirmed_programme') return 'info';
+  return null;
 }
