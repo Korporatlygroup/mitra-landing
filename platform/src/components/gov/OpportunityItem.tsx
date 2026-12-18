@@ -1,4 +1,5 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import { saveMyProgrammeAction, unsaveMyProgrammeAction } from '@/app/[locale]/business-help/actions';
 import QuickForm from '@/components/catalogue/QuickForm';
 import { AnnouncementCard, EventCard, FinancingCard, GrantCard, ResourceCard, TenderCard, TrainingCard, type BaseCard } from '@/components/shared/opportunity/cards';
@@ -24,6 +25,7 @@ export default async function OpportunityItem({
   reasons,
   orgId,
   relevant,
+  children,
 }: {
   o: Opportunity;
   locale: string;
@@ -33,6 +35,8 @@ export default async function OpportunityItem({
   reasons?: Reason[];
   orgId?: string | null;
   relevant?: boolean;
+  /** Extra content inside the card, such as the business's own tracking. */
+  children?: ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: 'gov' });
   const fmt = opportunityFormat(await getFormatter({ locale }), locale);
@@ -50,7 +54,7 @@ export default async function OpportunityItem({
     code === 'purpose' || code === 'type' || code === 'focus' ? t(`biz.interest.${v}`) : code === 'industry' ? t(`biz.industry.${v}`) : code === 'restricted' || v === 'green' ? t(`biz.group.${v}`) : code === 'market' ? fmt.country(v) : v;
 
   const extra =
-    match || reasons?.length || relevant ? (
+    match || reasons?.length || relevant || children ? (
       <>
         {match ? (
           <p className="opc-match" data-match={match.label}>
@@ -68,6 +72,7 @@ export default async function OpportunityItem({
             {match?.missing.length ? <li data-reason="missing">{t('biz.reason.missing', { values: [...new Set(match.missing.map((m) => t(`match.field.${m}`)))].join(', ') })}</li> : null}
           </ul>
         ) : null}
+        {children}
       </>
     ) : null;
 
