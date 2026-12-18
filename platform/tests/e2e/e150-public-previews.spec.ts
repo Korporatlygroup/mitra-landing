@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { createUser, sql, uniq } from './support/db';
-import { expectNoHorizontalScroll, loginUi } from './support/ui';
+import { createUser, sql, strongPassword, uniq, uniqEmail } from './support/db';
+import { confirmEmailUi, expectNoHorizontalScroll, loginUi } from './support/ui';
 import { msg } from './support/i18n';
 
 // Signed-out preview of a reviewed opportunity, the server-side gate, and the return to the exact page after signing in.
@@ -45,6 +45,23 @@ test('signed-out preview shows approved fields only and sign-in returns to the s
   await page.locator('#email').fill(user.email);
   await page.locator('#password').fill(user.password);
   await page.locator('main form button[type=submit]').click();
+  await expect(page).toHaveURL(new RegExp(`${path}$`));
+  await expect(page.getByText(SECRET)).toBeVisible();
+});
+
+test('registering from the preview returns to the same opportunity after email confirmation', async ({ page }) => {
+  await page.goto(path);
+  await page.getByTestId('gov-gate').getByRole('link', { name: msg('en', 'pubopp.gate.register') }).click();
+  await expect(page.getByTestId('why-opportunity')).toBeVisible();
+  const email = uniqEmail('r-pub-new');
+  await page.locator('#displayName').fill('Synthetic Visitor');
+  await page.locator('#email').fill(email);
+  await page.locator('#password').fill(strongPassword());
+  await page.locator('#acceptTerms').check();
+  await page.locator('#acceptPrivacy').check();
+  await page.locator('main form button[type=submit]').click();
+  await expect(page).toHaveURL(/\/signup\/check-email/);
+  await confirmEmailUi(page, email);
   await expect(page).toHaveURL(new RegExp(`${path}$`));
   await expect(page.getByText(SECRET)).toBeVisible();
 });
