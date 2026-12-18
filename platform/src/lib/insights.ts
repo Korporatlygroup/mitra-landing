@@ -18,6 +18,11 @@ export function coverUrl(path: string | null | undefined, base = process.env.NEX
   return path && base ? `${base.replace(/\/+$/, '')}/storage/v1/object/public/insight-covers/${path}` : null;
 }
 
+/** The original illustration for a category, used when an article has no picture of its own. */
+export function illustrationUrl(category: string): string {
+  return `/news-art/${/^[a-z_]+$/.test(category) ? category : 'news'}.svg`;
+}
+
 /** The small copy of a cover, when one was made (paths ending "-w" have a "-s" sibling). */
 export function coverSrcSet(path: string | null | undefined, base = process.env.NEXT_PUBLIC_SUPABASE_URL): string | undefined {
   const wide = coverUrl(path, base);

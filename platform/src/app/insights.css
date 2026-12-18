@@ -20,12 +20,6 @@
 /* Cover: the editor's picture, or a branded tile for the category when there is none. */
 .icover { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--brand-tint); }
 .icover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.icover-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.95); }
-.icover-art::after { content: ''; position: absolute; right: -18%; bottom: -45%; width: 70%; aspect-ratio: 1; border: 18px solid rgba(255, 255, 255, 0.12); border-radius: 50%; }
-.icover-gold { background: linear-gradient(135deg, #8f5109, #c77f0e); }
-.icover-brand { background: linear-gradient(135deg, #6f1230, #a8264b); }
-.icover-ink { background: linear-gradient(135deg, #171717, #43303a); }
-.icover-blue { background: linear-gradient(135deg, #1c3274, #3156c0); }
 
 .ih-lead { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .icard-big .icover { aspect-ratio: 2 / 1; } .ih-lead { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; } }
@@ -47,14 +41,12 @@
 @media (max-width: 639px) {
   .ncard.icard.icard-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: start; }
   .icard-row .icover { aspect-ratio: 1; margin: 14px 0 0 14px; border-radius: 12px; }
-  .icard-row .icover-art svg { width: 30px; height: 30px; }
   .ncard.icard.icard-row p { display: none; }
   .icard-row .icard-body { padding: 14px 14px 14px 12px; }
 }
 .ih-side { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .ih-side li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .ih-side .icover { aspect-ratio: 4 / 3; border-radius: 10px; }
-.ih-side .icover-art svg { width: 26px; height: 26px; }
 .ih-side h3 { margin: 0; font-size: 0.9375rem; line-height: 1.35; }
 .ih-side a { color: var(--ink); font-weight: 700; line-height: 1.35; text-decoration: none; }
 .ih-side a:hover { color: var(--brand); }

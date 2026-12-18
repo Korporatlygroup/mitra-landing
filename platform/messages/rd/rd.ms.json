@@ -463,6 +463,8 @@
       "cover": "Imej muka",
       "coverHint": "PNG, JPG atau WebP. Gambar dipangkas dan dikecilkan untuk anda. Gunakan hanya gambar yang dibenarkan.",
       "removeCover": "Buang imej semasa",
+      "currentCover": "Imej muka depan semasa",
+      "noCover": "Artikel ini tiada gambar sendiri, jadi pembaca melihat ilustrasi INOK untuk kategorinya. Muat naik gambar untuk menggantikannya.",
       "keywords": "Tag editorial",
       "keywordsHint": "Dipisahkan dengan koma, contohnya Pertanian, Pemasaran. Ia membantu carian dan hashtag, tidak menentukan kelayakan.",
       "socialSummary": "Ringkasan pendek untuk media sosial",

@@ -61,6 +61,9 @@ async function readImage(file: FormDataEntryValue | null, max: number): Promise<
   if (!checked.ok) return { error: 'invalid_input' as const };
   const clean = stripImage(bytes, checked.kind);
   if (!clean.ok) return { error: 'invalid_input' as const };
+  // Public pictures are only stored after a clean virus scan, like the public PDFs; with no scanner the upload is refused.
+  const scan = await scanBytes(clean.bytes);
+  if (scan.status !== 'clean') return { error: scan.status === 'infected' ? 'file_infected' : 'scanner_unavailable' };
   return { bytes: clean.bytes, ext: checked.storageExt as 'jpg' | 'png' | 'webp', mime: checked.mime };
 }
 
@@ -90,6 +93,8 @@ export async function saveNewsPostAction(_prev: FormState, f: FormData): Promise
   if (d.intent === 'publish' && (d.category === 'stories' || d.business_slug) && !f.get('consent_confirmed')) return failure('business_consent_required');
   const picked = await readImage(f.get('cover'), MAX_COVER);
   if (picked?.error !== undefined) return failure(picked.error);
+  // A new picture needs a description for people who cannot see it.
+  if (picked && d.cover_alt.length < 3) return failure('alt_required');
   const cover = picked;
   // The small copy the picker makes for cards; without it the cover is simply used at one size.
   const pickedSmall = cover ? await readImage(f.get('cover_small'), MAX_COVER) : null;
