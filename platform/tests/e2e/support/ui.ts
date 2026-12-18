@@ -146,3 +146,13 @@ export async function openAdminWithMfa(page: Page): Promise<void> {
     await expect(page).toHaveURL(`${BASE_URL}/en/admin`);
   }
 }
+
+/** Find help & matches: opens the answers form, goes to step 1, 2 or 3 and unfolds its optional groups. */
+export async function openWizardStep(page: Page, step: 1 | 2 | 3): Promise<void> {
+  await page.locator('.wiz-card').evaluate((d) => ((d as HTMLDetailsElement).open = true));
+  await page.locator('.wiz-steps button').nth(step - 1).click();
+  await page.locator('.wiz details').evaluateAll((all) => all.forEach((d) => ((d as HTMLDetailsElement).open = true)));
+}
+
+/** The "Recommended (n)" and "Saved (n)" links of the opportunity workspace, whatever the number. */
+export const counted = (label: string): RegExp => new RegExp(`^${label.replace(/\s*\(.*$/, '')} \\(\\d+\\)$`);

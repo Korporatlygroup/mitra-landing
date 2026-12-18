@@ -30,7 +30,7 @@ test('reviewed opportunity search, detail and official action work in EN, MS and
   for (const locale of ['en', 'ms', 'ta']) {
     await page.goto(`/${locale}/business-help/opportunities?kind=event&q=${encodeURIComponent(id)}`);
     await expect(page.getByRole('heading', { name: `Synthetic Trade Expo ${id}` })).toBeVisible();
-    await page.getByRole('link', { name: `Synthetic Trade Expo ${id}` }).click();
+    await page.getByRole('link', { name: `Synthetic Trade Expo ${id}`, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/business-help/opportunities/event/${id}$`));
     await expect(page.getByRole('link', { name: /example\.test/ })).toHaveCount(2);
     await expect(page.getByRole('link', { name: /Official expo/ })).toHaveAttribute('href', 'https://example.test/expo');

@@ -1,3 +1,5 @@
+import StatusIndicator from '@/components/shared/StatusIndicator';
+import { matchStatus } from '@/lib/gov-opportunities';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { saveMyProgrammeAction, unsaveMyProgrammeAction } from '@/app/[locale]/business-help/actions';
@@ -39,6 +41,7 @@ export default async function OpportunityItem({
   children?: ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: 'gov' });
+  const status = match ? matchStatus(match.label) : null;
   const fmt = opportunityFormat(await getFormatter({ locale }), locale);
   const p = o.programme;
   const amount = p?.amount_max
@@ -57,9 +60,13 @@ export default async function OpportunityItem({
     match || reasons?.length || relevant || children ? (
       <>
         {match ? (
-          <p className="opc-match" data-match={match.label}>
-            {t(`match.${match.label}`)}
-          </p>
+          <div className="opc-match" data-match={match.label}>
+            {status ? (
+              <StatusIndicator label={t(`hub.w.s.${status}`)} tone={status === 'suitable' ? 'success' : status === 'unmet' ? 'danger' : 'warning'} />
+            ) : (
+              t(`match.${match.label}`)
+            )}
+          </div>
         ) : null}
         {relevant ? <p className="opc-match">{t('hub.card.relevant')}</p> : null}
         {reasons?.length ? (
@@ -82,7 +89,7 @@ export default async function OpportunityItem({
     href: p && orgId ? `${o.href}?org=${orgId}` : o.href,
     provider: o.provider,
     providerLabel: p ? t('card.agency') : undefined,
-    status: o.status ? { label: t(`pstatus.${o.status}`), tone: STATUS_TONE[o.status], prefix: t('hub.status'), code: o.status } : undefined,
+    status: o.status ? { label: t(`pstatus.${o.status}`), tone: STATUS_TONE[o.status], prefix: `${t('card.status')}: `, code: o.status } : undefined,
     summary: o.summary,
     summaryLang: o.summary ? textLang(o.summary) : undefined,
     viewLabel: t('hub.view'),

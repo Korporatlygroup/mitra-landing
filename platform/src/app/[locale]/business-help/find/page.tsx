@@ -94,7 +94,7 @@ export default async function FindPage({
         </p>
       ) : (
         <details className="wiz-card" open={!profile || profile.version === 0}>
-          <summary id="gov-profile-h">{t(answered ? 'hub.w.edit' : 'find.step2')}</summary>
+          <summary id="gov-profile-h">{t(answered ? 'hub.w.edit' : 'hub.w.yourAnswers')}</summary>
           {orgs.length > 1 ? (
             <p className="fchip-row">
               {orgs.map((m) => (

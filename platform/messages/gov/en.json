@@ -91,7 +91,6 @@
       "next": "Next",
       "page": "Page {n}",
       "view": "View details",
-      "status": "Status: ",
       "card": {
         "closes": "Closes {date}",
         "forWho": "Who it is for",
@@ -237,7 +236,8 @@
         "count": "{n, plural, =0 {No programmes} one {# programme} other {# programmes}}",
         "none": "No listed programme states this need yet. Browse everything, or change your answers.",
         "browse": "Browse all programmes",
-        "disclaimer": "This is an indication only. The agency decides eligibility and approval."
+        "disclaimer": "This is an indication only. The agency decides eligibility and approval.",
+        "yourAnswers": "Your answers"
       }
     }
   }

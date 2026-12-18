@@ -62,7 +62,7 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
   const panel = (
     <div className="dtl-card">
       <p className="dtl-kind">{t(`hub.kind.${kind}`)}</p>
-      {o.status ? <StatusIndicator label={t(`pstatus.${o.status}`)} tone={STATUS_TONE[o.status]} hiddenPrefix={t('hub.status')} /> : null}
+      {o.status ? <StatusIndicator label={t(`pstatus.${o.status}`)} tone={STATUS_TONE[o.status]} hiddenPrefix={`${t('card.status')}: `} /> : null}
       <InfoList>
         {item.provider ? (
           <InfoRow icon={Landmark} label={providerLabel}>

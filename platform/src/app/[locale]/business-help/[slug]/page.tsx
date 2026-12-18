@@ -125,7 +125,7 @@ export default async function ProgrammePage({
   const panel = (
     <div className="dtl-card">
       <p className="dtl-kind">{d.funding_type ? t(`type.${d.funding_type}`) : t(`hub.kind.${kind}`)}</p>
-      <StatusIndicator label={t(`pstatus.${shown}`)} tone={STATUS_TONE[shown]} hiddenPrefix={t('hub.status')} />
+      <StatusIndicator label={t(`pstatus.${shown}`)} tone={STATUS_TONE[shown]} hiddenPrefix={`${t('card.status')}: `} />
       <InfoList>
         {amount ? (
           <InfoRow icon={CircleDollarSign} label={t('hub.d.funding')}>

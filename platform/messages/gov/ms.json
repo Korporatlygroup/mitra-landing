@@ -91,7 +91,6 @@
       "next": "Seterusnya",
       "page": "Halaman {n}",
       "view": "Lihat butiran",
-      "status": "Status semasa: ",
       "card": {
         "closes": "Tutup {date}",
         "forWho": "Untuk siapa",
@@ -237,7 +236,8 @@
         "count": "{n, plural, =0 {Tiada program} other {# program}}",
         "none": "Belum ada program yang menyatakan keperluan ini. Lihat semua, atau ubah jawapan anda.",
         "browse": "Lihat semua program",
-        "disclaimer": "Ini petunjuk sahaja. Agensi yang menentukan kelayakan dan kelulusan."
+        "disclaimer": "Ini petunjuk sahaja. Agensi yang menentukan kelayakan dan kelulusan.",
+        "yourAnswers": "Jawapan anda"
       }
     }
   }
