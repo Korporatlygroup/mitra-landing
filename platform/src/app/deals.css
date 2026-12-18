@@ -271,8 +271,9 @@
 .qe .booking-fields { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 10px; min-width: 0; }
 .qe .booking-fields legend { font-weight: 700; font-size: 0.9375rem; padding: 0; }
 .qe-est { position: sticky; bottom: -1px; z-index: 2; background: #fff; border: 1px solid var(--brand-tint); border-radius: 12px; padding: 12px 16px; box-shadow: 0 -6px 14px rgba(15, 23, 42, 0.06); }
-.qe-sums { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
-.qe-sums li { display: flex; justify-content: space-between; gap: 12px; }
+.qe-sums { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: baseline; }
+.qe-sums li { display: flex; gap: 6px; }
+.qe-sums .qe-est-total { margin-left: auto; }
 .qe-sums .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .qe-est-total { font-size: 1.0625rem; }
 .qe-est-total strong { color: var(--brand); }
@@ -283,4 +284,9 @@
   .qe-item .field { grid-column: span 1; }
   .qe-item .field:nth-of-type(4) { grid-column: 1 / -1; }
   .qe-sec { padding: 12px; }
+  /* On phones the pinned bar is only the total, so it never covers the fields being typed. */
+  .qe-est { padding: 8px 12px; }
+  .qe-est > strong, .qe-sums li:not(.qe-est-total), .qe-est-note { display: none; }
+  .qe-sums { justify-content: space-between; }
+  .qe-sums .qe-est-total { flex: 1; justify-content: space-between; margin: 0; }
 }

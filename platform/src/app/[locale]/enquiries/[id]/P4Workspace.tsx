@@ -90,7 +90,7 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
         <div className="field qe-desc"><label htmlFor={`description${n}`}>{t('description')}</label><input id={`description${n}`} name={`description${n}`} maxLength={500} required={n === 1} defaultValue={field(line.description)} /></div>
         <div className="field"><label htmlFor={`quantity${n}`}>{t('quantity')}</label><input id={`quantity${n}`} name={`quantity${n}`} inputMode="decimal" required={n === 1} defaultValue={field(line.quantity)} /></div>
         <div className="field"><label htmlFor={`unit${n}`}>{t('unit')}</label><input id={`unit${n}`} name={`unit${n}`} maxLength={40} required={n === 1} defaultValue={field(line.unit)} /></div>
-        <div className="field"><label htmlFor={`unitPrice${n}`}>{t('unitPrice')} (MYR)</label><input id={`unitPrice${n}`} name={`unitPrice${n}`} inputMode="decimal" required={n === 1} defaultValue={field(line.unit_price)} /></div>
+        <div className="field"><label htmlFor={`unitPrice${n}`}>{t('unitPrice')}</label><input id={`unitPrice${n}`} name={`unitPrice${n}`} inputMode="decimal" required={n === 1} defaultValue={field(line.unit_price)} /></div>
       </fieldset>
     );
   };
@@ -108,8 +108,8 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
         <section className="qe-sec">
           <h3>{d('qeChargesTitle')}</h3>
           <div className="qe-grid">
-            <div className="field"><label htmlFor="deliveryFee">{t('deliveryFee')} (MYR)</label><input id="deliveryFee" name="deliveryFee" inputMode="decimal" defaultValue={field(initial?.delivery_fee) || '0'} /></div>
-            <div className="field"><label htmlFor="taxAmount">{t('taxAmount')} (MYR)</label><input id="taxAmount" name="taxAmount" inputMode="decimal" defaultValue={field(initial?.tax_amount) || '0'} /></div>
+            <div className="field"><label htmlFor="deliveryFee">{t('deliveryFee')}</label><input id="deliveryFee" name="deliveryFee" inputMode="decimal" defaultValue={field(initial?.delivery_fee) || '0'} /></div>
+            <div className="field"><label htmlFor="taxAmount">{t('taxAmount')}</label><input id="taxAmount" name="taxAmount" inputMode="decimal" defaultValue={field(initial?.tax_amount) || '0'} /></div>
           </div>
           <div className="field"><label htmlFor="taxTreatment">{t('taxTreatment')}</label><input id="taxTreatment" name="taxTreatment" minLength={3} maxLength={500} required defaultValue={field(initial?.tax_treatment)} /></div>
         </section>

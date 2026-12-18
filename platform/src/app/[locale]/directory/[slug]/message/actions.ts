@@ -17,7 +17,7 @@ export async function openConversationAction(formData: FormData): Promise<void> 
   const listing = await getListing(supabase, slug);
   if (!listing.ok) redirect(`/${L}/directory`);
   const t = await getTranslations({ locale: L, namespace: 'deals' });
-  const r = await startListingConversation(supabase, user.id, slug, listing.data.name, t('msgOpeningNote'));
+  const r = await startListingConversation(supabase, user.id, slug, t('msgTopic'), t('msgOpeningNote'));
   if (!r.ok) redirect(`/${L}/directory/${slug}/message?error=${encodeURIComponent(r.errorKey)}`);
   redirect(`/${L}/enquiries/${r.data.id}`);
 }

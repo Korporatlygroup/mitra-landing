@@ -55,7 +55,7 @@ export default async function MessageBusinessPage({ params, searchParams }: { pa
     );
   }
 
-  const r = await startListingConversation(s.supabase, s.user.id, slug, name, d('msgOpeningNote'));
+  const r = await startListingConversation(s.supabase, s.user.id, slug, d('msgTopic'), d('msgOpeningNote'));
   if (!r.ok) redirect(`/${locale}/directory/${slug}/message?error=${encodeURIComponent(r.errorKey)}`);
   redirect(`/${locale}/enquiries/${r.data.id}`);
 }

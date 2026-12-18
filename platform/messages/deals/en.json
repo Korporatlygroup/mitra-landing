@@ -242,7 +242,8 @@
     "qfAll": "All",
     "qfClosed": "Closed",
     "qfLabel": "Filter quotations by status",
-    "qfNone": "No quotations with this status."
+    "qfNone": "No quotations with this status.",
+    "msgTopic": "Direct message"
   },
   "errors": {
     "order_not_open": "This agreement can no longer be changed.",

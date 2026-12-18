@@ -242,7 +242,8 @@
     "qfAll": "Semua",
     "qfClosed": "Ditutup",
     "qfLabel": "Tapis sebut harga mengikut status",
-    "qfNone": "Tiada sebut harga dengan status ini."
+    "qfNone": "Tiada sebut harga dengan status ini.",
+    "msgTopic": "Mesej terus"
   },
   "errors": {
     "order_not_open": "Perjanjian ini tidak boleh diubah lagi.",
