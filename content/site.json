@@ -1156,6 +1156,44 @@
     ],
     "note": "INOK is in early onboarding, and listings are still being added."
   },
+  "opportunities": {
+    "_note": "Latest Business Opportunities preview. Items are fetched at build time from the INOK app's public, allow-listed feed (published and reviewed records only); nothing here is hard-coded. Rebuild the site to refresh. INOK is not a government agency.",
+    "label": "Latest Business Opportunities",
+    "heading": "See what is open for your business",
+    "text": "A preview of grants, financing, training, trade events, tenders and business resources reviewed by the INOK team.",
+    "gate": "Titles and short summaries are public. Requirements and official links are for registered members, and it is free to join.",
+    "independent": "INOK is an independent platform, not a government agency. Dates are as published by each provider. Check the official source before you act.",
+    "asOf": "Preview updated",
+    "read": "Read the preview",
+    "browse": { "label": "Browse all opportunities", "path": "/en/business-help" },
+    "join": { "label": "Create a free account", "path": "/en/signup?next=%2Fen%2Fbusiness-help" },
+    "empty": {
+      "heading": "No opportunities to preview right now",
+      "text": "Opportunities appear here after the INOK team has reviewed and published them. You can open Business opportunities in the app at any time."
+    },
+    "types": {
+      "grant": "Grant",
+      "financing": "Financing",
+      "training": "Training",
+      "event": "Trade event",
+      "tender": "Tender",
+      "resource": "Business resource",
+      "announcement": "Announcement",
+      "programme": "Support programme"
+    },
+    "dates": { "closes": "Closes", "starts": "Date", "opens": "Opens" }
+  },
+  "notFound": {
+    "title": "Page not found | INOK",
+    "code": "404",
+    "heading": "We could not find that page",
+    "text": "The link may be old or mistyped. These will get you back on your way.",
+    "homeLabel": "Go to the INOK home page",
+    "links": [
+      { "label": "Explore Businesses", "path": "/en/directory", "app": true },
+      { "label": "Business guides", "path": "/guides/", "app": false }
+    ]
+  },
   "directoryPromo": {
     "_note": "Closing section before the footer. The platform is in early onboarding: no counts, no claims of active suppliers or activity.",
     "label": "The INOK Directory",

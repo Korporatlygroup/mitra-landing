@@ -1,0 +1,43 @@
+---
+// Branded "page not found". Static hosts serve dist/404.html (Cloudflare: assets.not_found_handling in wrangler.jsonc).
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import Awning from '../components/Awning.astro';
+import site from '../../content/site.json';
+import { appUrl } from '../lib/content';
+
+const p = site.notFound;
+---
+
+<Base title={p.title} description={p.text} noindex>
+  <Awning />
+  <main id="main" class="nf">
+    <div class="container nf__inner">
+      <a class="nf__brand" href="/" aria-label={p.homeLabel}><Logo height={56} /></a>
+      <p class="nf__code">{p.code}</p>
+      <h1>{p.heading}</h1>
+      <p class="lead">{p.text}</p>
+      <ul class="nf__actions">
+        <li><a class="btn btn--primary" href="/">{p.homeLabel}</a></li>
+        {p.links.map((l) => (
+          <li><a class="btn nf__ghost" href={l.app ? appUrl(l.path) : l.path}>{l.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 80vh; display: grid; align-items: center; padding-block: 3rem 5rem; text-align: center; }
+  .nf__inner { display: grid; justify-items: center; }
+  .nf__brand { display: inline-block; margin-bottom: 1.5rem; color: var(--text); }
+  .nf__code { margin: 0 0 0.5rem; font-weight: 750; letter-spacing: 0.2em; color: var(--accent-text); }
+  .nf h1 { margin: 0 0 0.75rem; font-size: clamp(2rem, 6vw, 3.6rem); }
+  .nf .lead { margin: 0 auto 2rem; }
+  .nf__actions { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .nf__ghost { border: 1.5px solid var(--border-strong); color: var(--text); }
+  @media (max-width: 559px) {
+    .nf__actions { flex-direction: column; width: 100%; }
+    .nf__actions .btn { width: 100%; justify-content: center; }
+  }
+</style>
