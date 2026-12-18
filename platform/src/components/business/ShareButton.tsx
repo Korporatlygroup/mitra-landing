@@ -1,8 +1,8 @@
 'use client';
 
+import { Share2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import Icon from '@/components/ui/Icon';
 
 /** Shares the public page: the phone's share sheet where there is one, otherwise the address is copied. */
 export default function ShareButton({ title }: { title: string }) {
@@ -23,7 +23,7 @@ export default function ShareButton({ title }: { title: string }) {
   return (
     <>
       <button type="button" className="btn btn-secondary pf-share" onClick={share}>
-        <Icon name="share" size={16} />
+        <Share2 size={16} aria-hidden="true" />
         {t('dirx.share')}
       </button>
       <span role="status" className="pf-share-note">

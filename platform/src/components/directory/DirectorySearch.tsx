@@ -1,8 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState, useSyncExternalStore, type FormEvent } from 'react';
-import { Switch, useOverlay } from '@/components/ui/Overlay';
+import { useState, type FormEvent } from 'react';
+import FilterPanel from '@/components/shared/FilterPanel';
+import { Switch } from '@/components/ui/Overlay';
 import Icon from '@/components/ui/Icon';
 import { useRouter } from '@/i18n/navigation';
 import type { CategoryGroup } from '@/lib/category-ui';
@@ -16,8 +17,6 @@ import CountryPicker from './CountryPicker';
  * Directory search and filters. Every choice goes into the URL (and back to page 1), so results can be shared and the Back button works.
  * Before the page has hydrated it is a plain GET form.
  */
-const noSubscription = () => () => {};
-
 export default function DirectorySearch({ filters, groups, countries, total }: { filters: DirectoryFilters; groups: CategoryGroup[]; countries: CountryOption[]; total: number }) {
   const t = useTranslations();
   const router = useRouter();
@@ -28,10 +27,6 @@ export default function DirectorySearch({ filters, groups, countries, total }: {
     setSeen(filters.q ?? '');
     setQ(filters.q ?? '');
   }
-  // Phones: the filters are a drawer once the page has hydrated (before that they are part of the plain form).
-  const enhanced = useSyncExternalStore(noSubscription, () => true, () => false);
-  const [sheet, setSheet] = useState(false);
-  const sheetRef = useOverlay(sheet, () => setSheet(false));
   const [open, setOpen] = useState(false);
   const all = groups.flatMap((g) => g.items);
   const isFood = (slugs: string[]) => slugs.some((s) => all.find((c) => c.slug === s)?.halal);
@@ -49,7 +44,7 @@ export default function DirectorySearch({ filters, groups, countries, total }: {
   const activeCount = n + (filters.country !== 'MY' ? 1 : 0) + (filters.state ? 1 : 0) + (filters.halal ? 1 : 0) + (filters.reviewed ? 1 : 0);
 
   return (
-    <form method="get" data-enhanced={enhanced || undefined} className="dirx-search" role="search" aria-label={t('dir.searchLabel')} onSubmit={submit}>
+    <form method="get" className="dirx-search" role="search" aria-label={t('dir.searchLabel')} onSubmit={submit}>
       <div className="dirx-q">
         <Icon name="search" size={20} />
         <label className="sr" htmlFor="q">
@@ -63,20 +58,8 @@ export default function DirectorySearch({ filters, groups, countries, total }: {
       {filters.categories.map((c) => (
         <input key={c} type="hidden" name="category" value={c} />
       ))}
-      <button type="button" className="btn btn-secondary dirx-open" aria-expanded={sheet} aria-controls="dir-filters" onClick={() => setSheet(true)}>
-        <Icon name="filter" size={18} />
-        {activeCount ? t('dirx.filtersN', { n: activeCount }) : t('dirx.filters')}
-      </button>
-      {sheet ? <button type="button" className="dirx-scrim" tabIndex={-1} aria-label={t('dirx.closeFilters')} onClick={() => setSheet(false)} /> : null}
-      <div ref={sheetRef} id="dir-filters" className={`dirx-filters${sheet ? ' is-open' : ''}`} role={sheet ? 'dialog' : undefined} aria-modal={sheet || undefined} aria-label={sheet ? t('dirx.filters') : undefined}>
-        {sheet ? (
-          <div className="dirx-sheet-head">
-            <h2>{t('dirx.filters')}</h2>
-            <button type="button" className="ib" aria-label={t('dirx.closeFilters')} onClick={() => setSheet(false)}>
-              <Icon name="x" size={20} />
-            </button>
-          </div>
-        ) : null}
+      <FilterPanel label={t('dirx.filters')} count={activeCount} applyLabel={t('dirx.showResults', { n: total })} clearLabel={t('uiDir.clearAll')} closeLabel={t('dirx.closeFilters')}>
+      <div className="dirx-filters">
         <CountryPicker id="dir-country" name="country" label={t('uiDir.country')} options={countries} value={filters.country} extra={{ code: 'all', name: t('uiDir.allCountries') }} onChange={(country) => go({ country, state: undefined })} />
         {filters.country === 'MY' ? (
           <div className="field">
@@ -116,12 +99,8 @@ export default function DirectorySearch({ filters, groups, countries, total }: {
         </div>
         {filters.reviewed ? <input type="hidden" name="reviewed" value="1" /> : null}
         {filters.view ? <input type="hidden" name="view" value={filters.view} /> : null}
-        {sheet ? (
-          <button type="button" className="btn btn-primary dirx-done" onClick={() => setSheet(false)}>
-            {t('dirx.showResults', { n: total })}
-          </button>
-        ) : null}
       </div>
+      </FilterPanel>
       {food ? (
         <p className="hint" id="halal-note">
           {t('uiDir.halalFilterNote')}

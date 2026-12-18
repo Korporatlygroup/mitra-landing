@@ -1,3 +1,4 @@
+import { BadgeCheck, MapPin, MessageSquare, Package } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Icon from '@/components/ui/Icon';
 import { initialsOf } from '@/components/ui/Tag';
@@ -40,7 +41,7 @@ export default async function BusinessCard({ b, locale, withDesc, logoId }: { b:
             ) : null}
             {place ? (
               <span className="bcard-meta">
-                <Icon name="pin" size={15} />
+                <MapPin size={15} aria-hidden="true" />
                 <span>{place}</span>
               </span>
             ) : null}
@@ -48,7 +49,7 @@ export default async function BusinessCard({ b, locale, withDesc, logoId }: { b:
         </span>
         <span className="lcard-tags">
           <span className={`chip-x bcard-status ${reviewed ? 'green' : ''}`}>
-            {reviewed ? <Icon name="shield" size={14} /> : null}
+            {reviewed ? <BadgeCheck size={14} aria-hidden="true" /> : null}
             {reviewed ? t('dir2.reviewedTag') : t('dir2.notReviewed')}
           </span>
           {halalChips(b).map((h) => (
@@ -60,7 +61,7 @@ export default async function BusinessCard({ b, locale, withDesc, logoId }: { b:
         {withDesc && desc ? <span className="lcard-desc">{desc}</span> : null}
         {b.services.length > 0 ? (
           <span className="bcard-meta">
-            <Icon name="box" size={15} />
+            <Package size={15} aria-hidden="true" />
             <span>{b.services.slice(0, 3).join(' · ')}</span>
           </span>
         ) : null}
@@ -71,7 +72,7 @@ export default async function BusinessCard({ b, locale, withDesc, logoId }: { b:
         </Link>
         {b.accepting_requests ? (
           <Link href={`/directory/${b.slug}?message=1`} className="btn btn-primary" aria-label={t('dirx.messageTo', { name: b.name })}>
-            <Icon name="message" size={16} />
+            <MessageSquare size={16} aria-hidden="true" />
             {t('dirx.message')}
           </Link>
         ) : (

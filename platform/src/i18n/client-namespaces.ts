@@ -119,7 +119,6 @@ export const AREA_PATHS: Record<string, string[]> = {
     "dirx.copied",
     "dirx.copyFailed",
     "dirx.filters",
-    "dirx.filtersN",
     "dirx.share",
     "dirx.showResults",
     "orgs.create",

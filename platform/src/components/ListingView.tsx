@@ -1,8 +1,9 @@
+import { BadgeCheck, Building2, CalendarDays, Clock, Globe, Grid2x2, Leaf, Mail, MapPin, Package, Phone, Truck, type LucideIcon } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import HalalDeclarationCard from '@/components/directory/HalalDeclarationCard';
 import ShareButton from '@/components/business/ShareButton';
-import Icon, { type IconName } from '@/components/ui/Icon';
+import Icon from '@/components/ui/Icon';
 import Tag, { initialsOf, paletteFor } from '@/components/ui/Tag';
 import { catLabel } from '@/lib/category';
 import { halalChips } from '@/lib/halal';
@@ -139,7 +140,7 @@ export default async function ListingView({
             ) : null}
             {place ? (
               <span>
-                <Icon name="pin" size={16} />
+                <MapPin size={16} aria-hidden="true" />
                 {place}
               </span>
             ) : null}
@@ -244,9 +245,9 @@ export default async function ListingView({
     </div>
   );
 
-  const row = (icon: IconName, label: string, value: ReactNode) => (
+  const row = (RowIcon: LucideIcon, label: string, value: ReactNode) => (
     <div className="pf-row">
-      <Icon name={icon} size={18} />
+      <RowIcon size={18} aria-hidden="true" />
       <div>
         <dt>{label}</dt>
         <dd>{value}</dd>
@@ -265,8 +266,7 @@ export default async function ListingView({
         <h2 id="pf-info">{t('dirx.info')}</h2>
         <dl className="pf-rows">
           {hours
-            ? row(
-                'clock',
+            ? row(Clock,
                 t('dirx.hours'),
                 longHours ? (
                   <details className="pf-hours">
@@ -278,17 +278,16 @@ export default async function ListingView({
                 ),
               )
             : null}
-          {place ? row('pin', t('dirx.location'), t('dir2.areaOnly', { place })) : null}
-          {serves ? row('truck', t('dirx.serves'), serves) : null}
-          {leadTimes.length > 0 ? row('calendar', t('dirx.leadTime'), t('dir.days', { n: Math.min(...leadTimes) })) : null}
-          {minOrders.length > 0 ? row('box', t('dirx.minOrder'), minOrders[0]) : null}
-          {cats.length > 1 ? row('grid', t('dirx.categories'), cats.join(', ')) : null}
-          {halalShown.includes('unspecified') ? row('leaf', t('uiDir.halal'), t('uiDir.halalNotSpecified')) : null}
-          {data.phone ? row('phone', t('dir.phone'), <a href={`tel:${data.phone.replace(/[^+\d]/g, '')}`}>{data.phone}</a>) : null}
-          {data.email ? row('mail', t('dir.email'), <a href={`mailto:${data.email}`}>{data.email}</a>) : null}
+          {place ? row(MapPin, t('dirx.location'), t('dir2.areaOnly', { place })) : null}
+          {serves ? row(Truck, t('dirx.serves'), serves) : null}
+          {leadTimes.length > 0 ? row(CalendarDays, t('dirx.leadTime'), t('dir.days', { n: Math.min(...leadTimes) })) : null}
+          {minOrders.length > 0 ? row(Package, t('dirx.minOrder'), minOrders[0]) : null}
+          {cats.length > 1 ? row(Grid2x2, t('dirx.categories'), cats.join(', ')) : null}
+          {halalShown.includes('unspecified') ? row(Leaf, t('uiDir.halal'), t('uiDir.halalNotSpecified')) : null}
+          {data.phone ? row(Phone, t('dir.phone'), <a href={`tel:${data.phone.replace(/[^+\d]/g, '')}`}>{data.phone}</a>) : null}
+          {data.email ? row(Mail, t('dir.email'), <a href={`mailto:${data.email}`}>{data.email}</a>) : null}
           {onlineLinks.length > 0
-            ? row(
-                'globe',
+            ? row(Globe,
                 t('dirx.online'),
                 <ul className="pf-links">
                   {onlineLinks.map((l) => (
@@ -299,7 +298,7 @@ export default async function ListingView({
                 </ul>,
               )
             : null}
-          {data.published_at ? row('building', t('dirx.listedSince'), fmt.dateTime(new Date(data.published_at), { month: 'long', year: 'numeric', timeZone: 'UTC' })) : null}
+          {data.published_at ? row(Building2, t('dirx.listedSince'), fmt.dateTime(new Date(data.published_at), { month: 'long', year: 'numeric', timeZone: 'UTC' })) : null}
         </dl>
         {!data.phone && !data.email ? <p className="pf-note">{t('dir.contactInApp')}</p> : null}
       </section>
@@ -308,7 +307,7 @@ export default async function ListingView({
         {reviewed.length > 0 ? (
           reviewed.map((c) => (
             <span key={c.claim_type} className="checkrow">
-              <Icon name="shield" size={18} />
+              <BadgeCheck size={18} aria-hidden="true" />
               <span>
                 {t('preview.reviewedOn', {
                   date: fmt.dateTime(new Date(c.decided_at as string), { dateStyle: 'medium', timeZone: 'UTC' }),

@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import DirectorySearch from '@/components/directory/DirectorySearch';
+import ActiveFilterChips from '@/components/shared/ActiveFilterChips';
+import Pagination from '@/components/shared/Pagination';
 import BusinessCard from '@/components/public/BusinessCard';
 import PageHeader from '@/components/shared/PageHeader';
 import Icon from '@/components/ui/Icon';
@@ -118,31 +120,15 @@ export default async function DirectoryPage({
           <h2 id="dir-results" className="dirx-h" aria-live="polite">
             {data ? t('dir2.results', { n: data.total }) : t('uiDir.results')}
           </h2>
-          <div className="dirx-view" role="group" aria-label={t('dirx.layout')}>
+          <div className="sft-view dirx-view" role="group" aria-label={t('dirx.layout')}>
             {(['grid', 'list'] as const).map((v) => (
               <Link key={v} href={link({ view: v === 'list' ? 'list' : undefined, page: f.page })} scroll={false} aria-current={(f.view ?? 'grid') === v ? 'true' : undefined} aria-label={t(`dirx.${v}`)} title={t(`dirx.${v}`)}>
                 <Icon name={v} size={18} />
               </Link>
             ))}
           </div>
-          {active.length > 0 ? (
-            <ul className="pill-list" aria-label={t('uiDir.activeFilters')}>
-              {active.map((a) => (
-                <li key={a.name}>
-                  <Link href={a.href} className="pill-x" aria-label={t('uiDir.remove', { name: a.name })} scroll={false}>
-                    {a.name}
-                    <Icon name="x" size={14} stroke={2.4} />
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/directory" className="pill-clear" scroll={false}>
-                  {t('uiDir.clearAll')}
-                </Link>
-              </li>
-            </ul>
-          ) : null}
         </div>
+        <ActiveFilterChips chips={active.map((a) => ({ key: a.name, label: a.name, href: a.href }))} label={t('uiDir.activeFilters')} removeLabel={(name) => t('uiDir.remove', { name })} clear={{ href: '/directory', label: t('uiDir.clearAll') }} />
         <p className="review-explain">{t('dir.reviewLimit')}</p>
 
         {!data ? (
@@ -182,21 +168,7 @@ export default async function DirectoryPage({
                 </li>
               ))}
             </ul>
-            {pages > 1 ? (
-              <nav aria-label={t('dir.pages')} className="dir-pages">
-                {f.page > 1 ? (
-                  <Link href={link({ page: f.page - 1 })} className="btn btn-secondary">
-                    {t('dir.prev')}
-                  </Link>
-                ) : null}
-                <span>{t('dir.pageOf', { page: f.page, pages })}</span>
-                {f.page < pages ? (
-                  <Link href={link({ page: f.page + 1 })} className="btn btn-secondary">
-                    {t('dir.next')}
-                  </Link>
-                ) : null}
-              </nav>
-            ) : null}
+            <Pagination page={f.page} pages={pages} hrefFor={(page) => link({ page })} label={t('dir.pages')} prev={t('dir.prev')} next={t('dir.next')} pageLabel={(page) => t('dir.pageOf', { page, pages })} />
           </>
         )}
       </section>

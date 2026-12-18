@@ -59,7 +59,7 @@ export default function FilterPanel({ children, label, count, applyLabel, clearL
         </div>
         <div className="fp-fields">{children}</div>
         <div className="fp-foot">
-          <button type="submit" className="btn btn-primary btn-sm">
+          <button type="submit" className="btn btn-primary btn-sm" onClick={() => setOpen(false)}>
             {applyLabel}
           </button>
           {clearHref ? (
