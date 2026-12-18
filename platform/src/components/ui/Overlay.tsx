@@ -11,7 +11,7 @@ const noSubscription = () => () => {};
 const useMounted = () => useSyncExternalStore(noSubscription, () => true, () => false);
 
 /** Shared behaviour of drawers and dialogs: move focus in, trap Tab, close on Esc, give focus back to the trigger. */
-function useOverlay(open: boolean, onClose: () => void) {
+export function useOverlay(open: boolean, onClose: () => void) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   useEffect(() => {

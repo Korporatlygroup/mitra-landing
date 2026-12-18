@@ -35,7 +35,7 @@ let catalogue;
 const loadCatalogue = () => {
   if (catalogue) return catalogue;
   const rd = (f) => JSON.parse(readFileSync(join(root, 'messages', f), 'utf8'));
-  catalogue = mergeTree(rd('en.json'), rd('p5/partner.en.json'), rd('p5/buyer.en.json'), rd('p5/admin.en.json'), rd('p5/common.en.json'), rd('p6/en.json'), rd('rd/rd.en.json'), rd('p7/user.en.json'), rd('p7/admin.en.json'), rd('work/en.json'));
+  catalogue = mergeTree(rd('en.json'), rd('p5/partner.en.json'), rd('p5/buyer.en.json'), rd('p5/admin.en.json'), rd('p5/common.en.json'), rd('p6/en.json'), rd('rd/rd.en.json'), rd('p7/user.en.json'), rd('p7/admin.en.json'), rd('work/en.json'), rd('dirx/en.json'));
   return catalogue;
 };
 const hasPath = (p) => p.split('.').reduce((t, k) => (isTree(t) ? t[k] : undefined), loadCatalogue()) !== undefined;

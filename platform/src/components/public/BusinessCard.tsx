@@ -1,17 +1,19 @@
 import { getTranslations } from 'next-intl/server';
+import Icon from '@/components/ui/Icon';
 import { initialsOf } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
 import { catLabel } from '@/lib/category';
+import { iconOf } from '@/lib/category-ui';
 import { halalChips } from '@/lib/halal';
 import { placeText } from '@/lib/place';
 import type { ListingCard } from '@/server/services/directory';
 
 /**
- * Business listing card (directory and home): brand monogram (listings have no stored logo, and no photo is invented), name, category and
- * place, a short description, the review state (the public data holds approved claims only, so nothing is said about a pending review), the self-declared halal status (food) and two services. The card body is one link to the profile;
- * "Ask for a quote" opens the enquiry form there.
+ * Business listing card (directory and home): logo (or a monogram when none is approved), name, industry, place, review state
+ * (the public data holds approved claims only, so nothing is said about a pending review), a short description, the self-declared
+ * halal status (food) and up to three services. The body is one link to the profile; "Message business" opens the message dialog there.
  */
-export default async function BusinessCard({ b, locale, withDesc }: { b: ListingCard; locale: string; withDesc?: boolean }) {
+export default async function BusinessCard({ b, locale, withDesc, logoId }: { b: ListingCard; locale: string; withDesc?: boolean; logoId?: string }) {
   const t = await getTranslations({ locale });
   const place = placeText(locale, b);
   const reviewed = b.reviewed.some((c) => c.decided_at);
@@ -19,39 +21,63 @@ export default async function BusinessCard({ b, locale, withDesc }: { b: Listing
   return (
     <article className="bcard">
       <Link href={`/directory/${b.slug}`} className="lcard lcard-link">
-        <span className="lcard-top">
-          <span className="lcard-mono" aria-hidden="true">
-            {initialsOf(b.name)}
-          </span>
+        <span className="bcard-head">
+          {logoId ? (
+            // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
+            <img className="bcard-logo" src={`/api/v1/listing-media/${logoId}`} alt={t('dirx.logoAlt', { name: b.name })} width={56} height={56} loading="lazy" />
+          ) : (
+            <span className="lcard-mono" aria-hidden="true">
+              {initialsOf(b.name)}
+            </span>
+          )}
           <span style={{ minWidth: 0 }}>
             <strong className="lcard-name">{b.name}</strong>
-            <span className="lcard-sub">{b.category ? catLabel(locale, b.category, b.category_other) : null}</span>
-            {place ? <span className="lcard-sub">{place}</span> : null}
+            {b.category ? (
+              <span className="bcard-meta">
+                <Icon name={iconOf(b.category.icon)} size={15} />
+                <span>{catLabel(locale, b.category, b.category_other)}</span>
+              </span>
+            ) : null}
+            {place ? (
+              <span className="bcard-meta">
+                <Icon name="pin" size={15} />
+                <span>{place}</span>
+              </span>
+            ) : null}
           </span>
         </span>
-        {withDesc && desc ? <span className="lcard-desc">{desc}</span> : null}
         <span className="lcard-tags">
-          <span className={`chip-x ${reviewed ? 'green' : ''}`}>{reviewed ? t('dir2.reviewedTag') : t('dir2.notReviewed')}</span>
+          <span className={`chip-x bcard-status ${reviewed ? 'green' : ''}`}>
+            {reviewed ? <Icon name="shield" size={14} /> : null}
+            {reviewed ? t('dir2.reviewedTag') : t('dir2.notReviewed')}
+          </span>
           {halalChips(b).map((h) => (
             <span key={h} className="chip-x">
               {t(`uiDir.halalChip.${h}`)}
             </span>
           ))}
-          {b.services.slice(0, 2).map((s) => (
-            <span key={s} className="chip-x">
-              {s}
-            </span>
-          ))}
         </span>
-        <span className="dcard-go">{t('uiDir.viewBusiness')}</span>
+        {withDesc && desc ? <span className="lcard-desc">{desc}</span> : null}
+        {b.services.length > 0 ? (
+          <span className="bcard-meta">
+            <Icon name="box" size={15} />
+            <span>{b.services.slice(0, 3).join(' · ')}</span>
+          </span>
+        ) : null}
       </Link>
-      {b.accepting_requests ? (
-        <Link href={`/directory/${b.slug}?ask=1`} className="btn btn-secondary bcard-ask" aria-label={`${t('dir2.send')}: ${b.name}`}>
-          {t('dir2.send')}
+      <div className="bcard-foot">
+        <Link href={`/directory/${b.slug}`} className="btn btn-secondary" aria-label={`${t('dirx.viewProfile')}: ${b.name}`}>
+          {t('dirx.viewProfile')}
         </Link>
-      ) : (
-        <span className="bcard-busy">{t('uiDir.busy')}</span>
-      )}
+        {b.accepting_requests ? (
+          <Link href={`/directory/${b.slug}?message=1`} className="btn btn-primary" aria-label={t('dirx.messageTo', { name: b.name })}>
+            <Icon name="message" size={16} />
+            {t('dirx.message')}
+          </Link>
+        ) : (
+          <span className="bcard-busy">{t('uiDir.busy')}</span>
+        )}
+      </div>
     </article>
   );
 }
