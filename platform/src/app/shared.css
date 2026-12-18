@@ -130,3 +130,12 @@
 @media (max-width: 719px) {
   .rtable td[data-primary] { font-weight: 700; font-size: 1rem; }
 }
+
+/* Government assistance */
+.opp-cats { margin-bottom: 14px; }
+.opp-cats .tab-x { white-space: nowrap; min-height: 44px; }
+.opp-count { margin: 0 0 12px; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.opp-group { font-size: 1.0625rem; }
+.opc-match { margin: 0; font-size: 0.8125rem; font-weight: 700; color: var(--brand); }
+.opc-why { margin: 0; padding-left: 18px; font-size: 0.8125rem; color: var(--text-2); }
+.pagehead-actions .btn { display: inline-flex; align-items: center; gap: 6px; }

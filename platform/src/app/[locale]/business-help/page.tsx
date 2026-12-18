@@ -1,17 +1,24 @@
-import { getFormatter, getTranslations } from 'next-intl/server';
-import ProgrammeCard from '@/components/gov/ProgrammeCard';
+import { Bookmark, Sparkles, Target } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
+import CategoryNav from '@/components/gov/CategoryNav';
+import OpportunityItem from '@/components/gov/OpportunityItem';
 import SignInGate from '@/components/gov/SignInGate';
+import ActiveFilterChips, { type Chip } from '@/components/shared/ActiveFilterChips';
 import EmptyState from '@/components/shared/EmptyState';
+import ErrorState from '@/components/shared/ErrorState';
 import PageHeader from '@/components/shared/PageHeader';
-import TabsNav from '@/components/shared/TabsNav';
-import Icon, { type IconName } from '@/components/ui/Icon';
+import Pagination from '@/components/shared/Pagination';
+import SearchFilterToolbar, { FilterSelect } from '@/components/shared/SearchFilterToolbar';
 import { Link } from '@/i18n/navigation';
 import { matchProgramme, type AssistanceProfile, type MatchResult } from '@/lib/gov-matching';
+import { CATEGORY_KEYS, FUNDING_BANDS, inCategory, matchesFilters, paginate, SORTS, sortOpportunities, type CategoryKey, type Filters, type Opportunity, type Sort } from '@/lib/gov-opportunities';
 import { FUNDING_PURPOSES, OPPORTUNITY_TYPES, rankRelevant, relevance, toProgramme, type Relevance } from '@/lib/gov-relevance';
-import { daysUntil, PUBLIC_STATUSES, publicStatus } from '@/lib/gov-status';
+import { PUBLIC_STATUSES } from '@/lib/gov-status';
 import { eligibleAssistOrgs, INDUSTRIES } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
-import { getMatchProfile, listAllGovProgrammes, listMyGovSaved, type GovProgrammeRow } from '@/server/services/gov';
+import { opportunityRelevance } from '@/lib/opportunity-relevance';
+import { getMatchProfile, listMyGovSaved, type GovProgrammeRow } from '@/server/services/gov';
+import { listOpportunities } from '@/server/services/opportunities';
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
 
@@ -19,32 +26,29 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageTitle((await params).locale, 'gov.opps.title');
 }
 
-const TABS = ['all', 'recommended', 'saved'] as const;
-type Tab = (typeof TABS)[number];
-const TYPES = ['financing', 'grant', 'subsidy', 'training', 'other'] as const;
-
-/** The business needs offered as one-tap filters. Each one filters on what the provider published, nothing else. */
+/** The business needs offered as a filter. Each one filters on what the provider published, nothing else. */
 const has = (p: GovProgrammeRow, ...purposes: string[]) => (p.attrs?.funding_purposes ?? []).some((x) => purposes.includes(x));
 const kindIs = (p: GovProgrammeRow, ...kinds: string[]) => kinds.includes(p.attrs?.opportunity_type ?? '');
 const NEEDS = {
-  equipment: { icon: 'box', test: (p: GovProgrammeRow) => has(p, 'equipment', 'machinery') },
-  grants: { icon: 'money', test: (p: GovProgrammeRow) => p.funding_type === 'grant' || p.funding_type === 'subsidy' },
-  financing: { icon: 'trend', test: (p: GovProgrammeRow) => p.funding_type === 'financing' },
-  working_capital: { icon: 'layers', test: (p: GovProgrammeRow) => has(p, 'working_capital') },
-  expansion: { icon: 'grid', test: (p: GovProgrammeRow) => has(p, 'expansion') },
-  renovation: { icon: 'home', test: (p: GovProgrammeRow) => has(p, 'renovation') },
-  digitalisation: { icon: 'globe', test: (p: GovProgrammeRow) => has(p, 'digitalisation', 'ai_adoption') || kindIs(p, 'digitalisation', 'ai_adoption') },
-  training: { icon: 'users', test: (p: GovProgrammeRow) => p.funding_type === 'training' || has(p, 'training') || kindIs(p, 'training', 'seminar') },
-  export: { icon: 'flag', test: (p: GovProgrammeRow) => has(p, 'export') || kindIs(p, 'export') },
-} satisfies Record<string, { icon: IconName; test: (p: GovProgrammeRow) => boolean }>;
+  equipment: (p: GovProgrammeRow) => has(p, 'equipment', 'machinery'),
+  grants: (p: GovProgrammeRow) => p.funding_type === 'grant' || p.funding_type === 'subsidy',
+  financing: (p: GovProgrammeRow) => p.funding_type === 'financing',
+  working_capital: (p: GovProgrammeRow) => has(p, 'working_capital'),
+  expansion: (p: GovProgrammeRow) => has(p, 'expansion'),
+  renovation: (p: GovProgrammeRow) => has(p, 'renovation'),
+  digitalisation: (p: GovProgrammeRow) => has(p, 'digitalisation', 'ai_adoption') || kindIs(p, 'digitalisation', 'ai_adoption'),
+  training: (p: GovProgrammeRow) => p.funding_type === 'training' || has(p, 'training') || kindIs(p, 'training', 'seminar'),
+  export: (p: GovProgrammeRow) => has(p, 'export') || kindIs(p, 'export'),
+} satisfies Record<string, (p: GovProgrammeRow) => boolean>;
 type Need = keyof typeof NEEDS;
+const FUNDING_TYPES = ['financing', 'grant', 'subsidy', 'training', 'other'] as const;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PARAMS = ['cat', 'q', 'need', 'type', 'kind', 'purpose', 'industry', 'state', 'country', 'status', 'provider', 'within', 'funding', 'sort', 'view', 'tab', 'org'] as const;
 
 /**
- * Programmes & Opportunities. A signed-out visitor gets an introduction and the way to register; no programme data is read.
- * Signed in, everything shown is a published programme. The page opens on the programmes themselves (search, type
- * and tabs); matching is a separate, optional step, and a recommendation appears only for a business that answered the questions
- * (the matcher explains each one). Saving is a personal bookmark.
+ * The opportunity marketplace. A signed-out visitor gets an introduction and the way to register; no opportunity data is read.
+ * Signed in, results show at once: categories, search, compact filters, sorting and pages over what is published. Matching is a
+ * separate, optional step, and a recommendation appears only for a business that answered the questions. Saving is a bookmark.
  */
 export default async function BusinessHelpHome({
   params,
@@ -55,27 +59,19 @@ export default async function BusinessHelpHome({
 }) {
   const { locale } = await params;
   const sp = await searchParams;
-  const tab: Tab = (TABS as readonly string[]).includes(String(sp.tab)) ? (sp.tab as Tab) : 'all';
-  const type = (TYPES as readonly string[]).includes(String(sp.type)) ? String(sp.type) : '';
-  const q = (typeof sp.q === 'string' ? sp.q : '').trim().slice(0, 80);
-  const param = (k: string, allowed?: readonly string[]) => {
-    const v = typeof sp[k] === 'string' ? (sp[k] as string).slice(0, 120) : '';
+  const one = (k: string, allowed?: readonly string[]) => {
+    const v = typeof sp[k] === 'string' ? (sp[k] as string).trim().slice(0, 120) : '';
     return !allowed || allowed.includes(v) ? v : '';
   };
-  const f = {
-    kind: param('kind', OPPORTUNITY_TYPES), purpose: param('purpose', FUNDING_PURPOSES), industry: param('industry', INDUSTRIES),
-    state: param('state'), status: param('status', PUBLIC_STATUSES), provider: param('provider'),
-  };
-  const need = (typeof sp.need === 'string' && sp.need in NEEDS ? sp.need : '') as Need | '';
   const t = await getTranslations({ locale, namespace: 'gov' });
-  const fmt = await getFormatter({ locale });
   const { supabase, user } = await getOptionalUser();
+  const crumbs = { label: t('hub.breadcrumb'), items: [{ label: t('hub.crumbHome'), href: '/' }, { label: t('hub.crumb') }] };
 
-  if (!user) {
+  if (!user || !supabase) {
     const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === 'string' ? [[k, v]] : []))).toString();
     return (
       <>
-        <PageHeader title={t('opps.title')} sub={t('gate.intro')} />
+        <PageHeader breadcrumbs={crumbs} title={t('hub.title')} sub={t('gate.intro')} />
         <SignInGate locale={locale} next={`/${locale}/business-help${query ? `?${query}` : ''}`} />
         <p>
           <Link href="/news">{t('opps.newsAll')}</Link>
@@ -84,295 +80,243 @@ export default async function BusinessHelpHome({
     );
   }
 
-  const memberships = supabase ? await listMyMemberships(supabase, user.id) : [];
-  const orgs = eligibleAssistOrgs(memberships);
-  const wanted = typeof sp.org === 'string' && UUID.test(sp.org) ? sp.org : null;
-  const org = (wanted ? orgs.find((m) => m.org.id === wanted) : null) ?? orgs[0] ?? null;
+  const state: Record<(typeof PARAMS)[number], string> = {
+    cat: one('cat', CATEGORY_KEYS),
+    q: one('q').slice(0, 80),
+    need: one('need', Object.keys(NEEDS)),
+    type: one('type', FUNDING_TYPES),
+    kind: one('kind', OPPORTUNITY_TYPES),
+    purpose: one('purpose', FUNDING_PURPOSES),
+    industry: one('industry', INDUSTRIES),
+    state: one('state'),
+    country: /^[A-Z]{2}$/.test(one('country')) ? one('country') : '',
+    status: one('status', PUBLIC_STATUSES),
+    provider: one('provider'),
+    within: one('within', ['30', '90']),
+    funding: one('funding', FUNDING_BANDS),
+    sort: one('sort', SORTS),
+    view: one('view', ['grid', 'list']),
+    tab: one('tab', ['recommended', 'saved']),
+    org: UUID.test(one('org')) ? one('org') : '',
+  };
+  const category = (state.cat || 'all') as CategoryKey;
+  const sort = (state.sort || 'closing') as Sort;
+  const view = state.view === 'list' ? 'list' : 'grid';
 
-  const [listRes, profileRes, savedRes] = await Promise.all([
-    supabase ? listAllGovProgrammes(supabase) : null,
-    supabase && org ? getMatchProfile(supabase, org.org.id) : null,
-    supabase ? listMyGovSaved(supabase) : null,
-  ]);
-  const all: GovProgrammeRow[] = listRes?.ok ? listRes.data : [];
+  const memberships = await listMyMemberships(supabase, user.id);
+  const orgs = eligibleAssistOrgs(memberships);
+  const org = (state.org ? orgs.find((m) => m.org.id === state.org) : null) ?? orgs[0] ?? null;
+
+  const [data, profileRes, savedRes] = await Promise.all([listOpportunities(supabase), org ? getMatchProfile(supabase, org.org.id) : null, listMyGovSaved(supabase)]);
   const profile = profileRes?.ok ? profileRes.data : null;
   const answered = Boolean(profile && profile.version >= 1);
-  const savedIds = new Set(savedRes?.ok ? savedRes.data.map((s) => s.programme_id) : []);
+  const savedIds = new Set(savedRes.ok ? savedRes.data.map((s) => s.programme_id) : []);
 
-  const stateOf = (p: GovProgrammeRow) => publicStatus({ publication_state: 'published', verification_status: p.verification_status, application_status: p.application_status, closes_on: p.closes_on, is_stale: p.is_stale });
-  const entries = all.map((p) => {
-    const programme = toProgramme(p);
-    const match: MatchResult | null = answered && profile ? matchProgramme(programme, profile as AssistanceProfile) : null;
-    const rel: Relevance | null = match && profile ? relevance(programme, profile as AssistanceProfile, match) : null;
-    return { p, match, rel };
+  // Matching runs only for a business that answered; the rules live in lib/gov-matching and lib/gov-relevance.
+  const entries = data.items.map((o) => {
+    const programme = o.programme ? toProgramme(o.programme) : null;
+    const match: MatchResult | null = programme && answered && profile ? matchProgramme(programme, profile as AssistanceProfile) : null;
+    const rel: Relevance | null = match && programme && profile ? relevance(programme, profile as AssistanceProfile, match) : null;
+    const row = o.programme ? null : data.reviewed.find((r) => `${r.kind}:${r.external_id}` === o.key);
+    const relevant = Boolean(row && profile && answered && opportunityRelevance(row, profile).score > 0);
+    return { ...o, match, rel, programmeForRank: programme, relevant };
   });
-  // Recommended: what answers the business's stated needs first, then clearly labelled alternatives.
-  const recommended = rankRelevant(
-    entries.flatMap((e) => (e.match && e.rel && e.rel.group !== 'none' && stateOf(e.p) !== 'closed' ? [{ ...e, match: e.match, relevance: e.rel, programme: toProgramme(e.p) }] : [])),
-  );
-  const deadlines = entries
-    .filter(({ p }) => daysUntil(p.closes_on) !== null && ['open', 'closing_soon', 'upcoming'].includes(stateOf(p)))
-    .sort((a, b) => (daysUntil(a.p.closes_on) ?? 0) - (daysUntil(b.p.closes_on) ?? 0))
-    .slice(0, 5);
-  // Why the list of matches can be empty: programmes whose check has lapsed cannot be compared with anyone's answers.
-  const notRechecked = entries.filter((e) => e.match?.label === 'unconfirmed_programme').length;
-  const saved = entries.filter(({ p }) => savedIds.has(p.id));
-  const byTab = { all: entries, recommended, saved };
-  const needle = q.toLowerCase();
-  const shown = byTab[tab].filter(
-    ({ p }) =>
-      (!need || NEEDS[need].test(p)) &&
-      (!type || p.funding_type === type) &&
-      (!needle || `${p.name} ${p.agency_name}`.toLowerCase().includes(needle)) &&
-      (!f.kind || p.attrs?.opportunity_type === f.kind) &&
-      (!f.purpose || (p.attrs?.funding_purposes ?? []).includes(f.purpose)) &&
-      // A programme with no industry or state limit stays visible under every industry or state.
-      (!f.industry || p.sectors.length === 0 || p.sectors.includes(f.industry)) &&
-      (!f.state || p.states.length === 0 || p.states.includes(f.state)) &&
-      (!f.status || stateOf(p) === f.status) &&
-      (!f.provider || p.agency_name === f.provider),
-  );
-  const mine = new Set(recommended.filter((r) => r.relevance.group === 'matches').map((r) => r.p.id));
-  const groups =
-    tab === 'recommended' && answered
-      ? [
-          { key: 'matches', title: t('biz.matchesTitle'), items: shown.filter((e) => mine.has(e.p.id)), empty: t('biz.noMatches') },
-          { key: 'alternative', title: t('biz.altTitle'), items: shown.filter((e) => !mine.has(e.p.id)), empty: null },
-        ]
-      : [{ key: 'all', title: null, items: shown, empty: null }];
-  const needsUnset = answered && !(profile?.interests?.length);
+  type Entry = (typeof entries)[number];
+  const recommendedProgrammes = rankRelevant(
+    entries.flatMap((e) => (e.match && e.rel && e.programmeForRank && e.rel.group !== 'none' && e.status !== 'closed' ? [{ entry: e, match: e.match, relevance: e.rel, programme: e.programmeForRank }] : [])),
+  ).map((r) => r.entry);
+  const recommended: Entry[] = [...recommendedProgrammes, ...entries.filter((e) => e.relevant)];
+  const saved = entries.filter((e) => e.programme && savedIds.has(e.programme.id));
+  const pool = state.tab === 'recommended' ? recommended : state.tab === 'saved' ? saved : entries;
 
-  const tabLabel: Record<Tab, string> = { all: t('opps.tabAll'), recommended: t('opps.tabRec'), saved: t('opps.tabSaved') };
-  const date = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: 'UTC' });
-  const keep = (extra: Record<string, string>) => {
-    const p = new URLSearchParams();
-    if (type) p.set('type', type);
-    if (q) p.set('q', q);
-    if (need) p.set('need', need);
-    for (const [k, v] of Object.entries(f)) if (v) p.set(k, v);
-    for (const [k, v] of Object.entries(extra)) if (v) p.set(k, v);
-    const s = p.toString();
-    return s ? `?${s}` : '';
-  };
-  const filtered = Boolean(need || type || q || tab !== 'all' || Object.values(f).some(Boolean));
-  const needHref = (k: Need) => {
-    const p = new URLSearchParams(keep(tab === 'all' ? {} : { tab }).slice(1));
-    if (need === k) p.delete('need');
-    else p.set('need', k);
-    const s = p.toString();
+  const filters: Filters = { q: state.q, industry: state.industry, state: state.state, country: state.country, status: state.status, provider: state.provider, within: Number(state.within) || undefined, funding: state.funding };
+  const needFn = state.need ? NEEDS[state.need as Need] : null;
+  const filtered = pool.filter(
+    (e) =>
+      matchesFilters(e, filters) &&
+      (!needFn || Boolean(e.programme && needFn(e.programme))) &&
+      (!state.type || e.programme?.funding_type === state.type) &&
+      (!state.kind || e.programme?.attrs?.opportunity_type === state.kind) &&
+      (!state.purpose || Boolean(e.programme?.attrs?.funding_purposes?.includes(state.purpose))),
+  );
+  const inCat = filtered.filter((e) => inCategory(e, category));
+  // The recommended view keeps the relevance order unless the visitor picks a sort.
+  const ordered = state.tab === 'recommended' && !state.sort ? inCat : sortOpportunities(inCat, sort);
+
+  const href = (over: Partial<Record<(typeof PARAMS)[number] | 'page', string>>) => {
+    const qs = new URLSearchParams();
+    for (const [k, v] of Object.entries({ ...state, ...over })) if (v) qs.set(k, v);
+    const s = qs.toString();
     return `/business-help${s ? `?${s}` : ''}`;
   };
-  const filterCount = Object.values(f).filter(Boolean).length;
-  const matchHref = org ? `/business-help/find?org=${org.org.id}` : '/orgs';
+
+  const countries = [...new Set(entries.map((e) => e.country).filter((c): c is string => Boolean(c)))].sort();
+  const regionName = (c: string) => new Intl.DisplayNames([locale], { type: 'region' }).of(c) ?? c;
+  const states = [...new Set(entries.flatMap((e) => (e.programme ? e.states : e.area ? [e.area] : [])))].sort();
+  const providers = [...new Set(entries.map((e) => e.provider).filter((p): p is string => Boolean(p)))].sort();
+  const hasFunding = entries.some((e) => e.amountMax !== null);
+
+  const chipLabel: Partial<Record<(typeof PARAMS)[number], (v: string) => string>> = {
+    q: (v) => `“${v}”`,
+    need: (v) => t(`opps.need.${v}`),
+    type: (v) => t(`type.${v}`),
+    kind: (v) => t(`biz.kind.${v}`),
+    purpose: (v) => t(`biz.interest.${v}`),
+    industry: (v) => t(`biz.industry.${v}`),
+    state: (v) => v,
+    country: regionName,
+    status: (v) => t(`pstatus.${v}`),
+    provider: (v) => v,
+    within: (v) => t(v === '30' ? 'hub.f.within30' : 'hub.f.within90'),
+    funding: (v) => t(`hub.f.${v}`),
+  };
+  const chips: Chip[] = Object.entries(chipLabel).flatMap(([k, fn]) => {
+    const v = state[k as (typeof PARAMS)[number]];
+    return v ? [{ key: k, label: fn(v), href: href({ [k]: '' }) }] : [];
+  });
+  const clearHref = href({ q: '', need: '', type: '', kind: '', purpose: '', industry: '', state: '', country: '', status: '', provider: '', within: '', funding: '' });
+  const filterCount = chips.filter((c) => c.key !== 'q').length;
+
+  const matchHref = org ? `/business-help/find?org=${org.org.id}` : '/business-help/find';
+  const paged = paginate(ordered, Number(one('page')) || 1);
+  const groups: { key: string; title: string | null; note?: string; items: Entry[]; empty?: string }[] =
+    state.tab === 'recommended' && answered
+      ? (() => {
+          const matches = new Set(recommendedProgrammes.filter((e) => e.rel?.group === 'matches').map((e) => e.key));
+          return [
+            { key: 'matches', title: t('biz.matchesTitle'), items: inCat.filter((e) => matches.has(e.key)), empty: t('biz.noMatches') },
+            { key: 'alternative', title: t('biz.altTitle'), note: t('biz.altNote'), items: inCat.filter((e) => e.programme && !matches.has(e.key)) },
+            { key: 'relevant', title: t('hub.relevantGroup'), items: inCat.filter((e) => !e.programme) },
+          ];
+        })()
+      : [{ key: 'all', title: null, items: paged.items }];
+  // Why the list of matches can be empty: programmes whose check has lapsed cannot be compared with anyone's answers.
+  const notRechecked = entries.filter((e) => e.match?.label === 'unconfirmed_programme').length;
+  const noneOpen = state.tab === 'recommended' && answered && groups[0]!.items.length > 0 && !groups[0]!.items.some((e) => e.programme?.application_status === 'open');
+
+  const card = (e: Entry) => (
+    <OpportunityItem
+      key={e.key}
+      o={e as Opportunity}
+      locale={locale}
+      layout={view}
+      saved={Boolean(e.programme && savedIds.has(e.programme.id))}
+      match={e.match}
+      reasons={state.tab === 'recommended' ? e.rel?.reasons : undefined}
+      relevant={state.tab === 'recommended' && e.relevant}
+      orgId={org?.org.id}
+    />
+  );
+  const listClass = view === 'list' ? 'opplist' : 'oppgrid';
 
   return (
     <>
       <PageHeader
-        eyebrow={
-          <nav aria-label="Breadcrumb" className="crumbs" style={{ margin: 0 }}>
-            <Link href="/">{t('opps.crumbHome')}</Link>
-            <span aria-hidden="true"> / </span>
-            <span aria-current="page">{t('opps.title')}</span>
-          </nav>
-        }
-        title={t('opps.title')}
-        sub={t('opps.sub')}
-      />
-
-      <p><Link href="/business-help/opportunities" locale={locale} className="btn btn-secondary">
-        {locale === 'ms' ? 'Perdagangan, tender & sumber' : locale === 'ta' ? 'வர்த்தகம், ஒப்பந்தங்கள் & வளங்கள்' : 'Trade, tenders & resources'}
-      </Link></p>
-
-      <section className="ga-hero" aria-labelledby="opps-match">
-        <div>
-          <h2 id="opps-match">{t(answered ? 'opps.heroReadyTitle' : 'opps.heroTitle')}</h2>
-          <p>{answered ? (needsUnset ? t('biz.needsUnset') : t('biz.basedOn', { needs: (profile?.interests ?? []).map((i) => t(`biz.interest.${i}`)).join(', ') })) : t('opps.heroText')}</p>
-        </div>
-        <div className="ga-hero-actions">
-          {answered ? (
-            <>
-              <Link href="/business-help?tab=recommended" className="btn btn-gold">
-                {t('opps.heroSee', { n: recommended.length })}
-              </Link>
-              <Link href={matchHref} className="btn ga-hero-alt">
-                {t('opps.updateInterests')}
-              </Link>
-            </>
-          ) : (
-            <Link href={matchHref} className="btn btn-gold">
-              {t('opps.matchCta')}
+        breadcrumbs={crumbs}
+        title={t('hub.title')}
+        sub={t('hub.sub')}
+        actions={
+          <>
+            <Link href={matchHref} className="btn btn-primary">
+              <Target size={16} aria-hidden="true" />
+              {t('hub.find')}
             </Link>
-          )}
-        </div>
-      </section>
-
-      <nav aria-label={t('opps.needsTitle')} className="ga-needs">
-        {(Object.keys(NEEDS) as Need[]).map((k) => (
-          <Link key={k} href={needHref(k)} className="ga-need" aria-current={need === k ? 'true' : undefined} data-need={k}>
-            <Icon name={NEEDS[k].icon} size={22} />
-            <span>{t(`opps.need.${k}`)}</span>
-          </Link>
-        ))}
-      </nav>
-
-      <TabsNav
-        label={t('opps.filters')}
-        items={TABS.map((k) => ({
-          href: `/business-help${keep(k === 'all' ? {} : { tab: k })}`,
-          label: tabLabel[k],
-          count: k === 'all' ? undefined : byTab[k].length,
-          active: tab === k,
-        }))}
+            <Link href={answered ? href({ tab: 'recommended' }) : matchHref} className="btn btn-secondary" data-testid="tab-recommended">
+              <Sparkles size={16} aria-hidden="true" />
+              {t('hub.recommended', { n: recommended.length })}
+            </Link>
+            <Link href="/business-help/saved" className="btn btn-secondary">
+              <Bookmark size={16} aria-hidden="true" />
+              {t('hub.saved', { n: saved.length })}
+            </Link>
+          </>
+        }
       />
 
-      <form method="get" role="search" className="toolbar-x ga-search">
-        {tab !== 'all' ? <input type="hidden" name="tab" value={tab} /> : null}
-        {need ? <input type="hidden" name="need" value={need} /> : null}
-        {org && sp.org ? <input type="hidden" name="org" value={org.org.id} /> : null}
-        <div className="search-x">
-          <Icon name="search" size={18} />
-          <label className="sr" htmlFor="gh-q">
-            {t('opps.search')}
-          </label>
-          <input id="gh-q" name="q" type="search" maxLength={80} defaultValue={q} placeholder={t('opps.search')} />
-        </div>
-        <label className="sr" htmlFor="gh-type">
-          {t('opps.typeLabel')}
-        </label>
-        <select id="gh-type" name="type" defaultValue={type} className="select-x">
-          <option value="">{t('opps.typeAll')}</option>
-          {TYPES.map((k) => (
-            <option key={k} value={k}>
-              {t(`type.${k}`)}
-            </option>
-          ))}
-        </select>
-        <button type="submit" className="btn btn-secondary btn-sm">
-          {t('opps.searchBtn')}
-        </button>
-        {filtered ? (
-          <Link href="/business-help" className="btn btn-ghost btn-sm">
-            {t('opps.clear')}
-          </Link>
-        ) : null}
-        <details className="opps-more" open={filterCount > 0}>
-          <summary>
-            {t('biz.moreFilters')}
-            {filterCount ? ` (${filterCount})` : ''}
-          </summary>
-          <div className="toolbar-x">
-            {(
-              [
-                ['kind', t('biz.fKind'), OPPORTUNITY_TYPES.map((k) => [k, t(`biz.kind.${k}`)])],
-                ['purpose', t('biz.fPurpose'), FUNDING_PURPOSES.map((k) => [k, t(`biz.interest.${k}`)])],
-                ['industry', t('biz.fIndustry'), INDUSTRIES.map((k) => [k, t(`biz.industry.${k}`)])],
-                ['state', t('biz.fState'), [...new Set(all.flatMap((p) => p.states))].sort().map((k) => [k, k])],
-                ['status', t('biz.fStatus'), PUBLIC_STATUSES.map((k) => [k, t(`pstatus.${k}`)])],
-                ['provider', t('biz.fProvider'), [...new Set(all.map((p) => p.agency_name))].sort().map((k) => [k, k])],
-              ] as [keyof typeof f, string, string[][]][]
-            ).map(([name, label, options]) => (
-              <div key={name}>
-                <label className="sr" htmlFor={`gh-${name}`}>
-                  {label}
-                </label>
-                <select id={`gh-${name}`} name={name} defaultValue={f[name]} className="select-x">
-                  <option value="">{label}</option>
-                  {options.map(([value, text]) => (
-                    <option key={value} value={value}>
-                      {text}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ))}
-          </div>
-        </details>
-      </form>
+      <CategoryNav
+        label={t('hub.categories')}
+        current={category}
+        items={CATEGORY_KEYS.map((k) => ({ key: k, label: t(`hub.cat.${k}`), count: filtered.filter((e) => inCategory(e, k)).length, href: href({ cat: k === 'all' ? '' : k }) }))}
+      />
 
-      <div className="ga-stack">
-        <div style={{ minWidth: 0 }}>
-          {tab === 'recommended' && !answered ? (
-            <p className="banner" role="note">
-              {t(org ? 'opps.needProfile' : 'opps.trackNeedsBusiness')} <Link href={org ? `/business-help/find?org=${org.org.id}` : '/orgs'}>{t('opps.answer')}</Link>
-            </p>
-          ) : null}
-          {tab === 'recommended' && notRechecked > 0 ? (
-            <p className="banner" role="note" data-testid="not-rechecked">
-              {t('opps.notRechecked', { n: notRechecked })}
-            </p>
-          ) : null}
-          {shown.length === 0 && !(tab === 'recommended' && answered) ? (
-            <EmptyState icon="money" title={filtered ? t('opps.noMatch') : t('opps.emptyTab')} text={filtered ? t('opps.noMatchBody') : t('opps.sub')} action={filtered ? { href: '/business-help', label: t('opps.clear') } : undefined} />
-          ) : (
-            <>
-              <p className="mut" role="status" style={{ margin: '0 0 12px', fontSize: '0.875rem' }}>
-                {t('opps.results', { n: shown.length })}
-              </p>
-              {tab === 'recommended' && answered && groups.some((g) => g.key === 'matches' && g.items.length > 0 && !g.items.some((e) => e.p.application_status === 'open')) ? (
-                <p className="banner" role="note" data-testid="none-open">
-                  {t('biz.noneOpen')}
+      <SearchFilterToolbar
+        action={`/${locale}/business-help`}
+        hidden={{ cat: state.cat, tab: state.tab, view: state.view, org: state.org, type: state.type, purpose: state.purpose }}
+        search={{ name: 'q', id: 'gh-q', value: state.q, label: t('hub.searchLabel'), placeholder: t('hub.searchPlaceholder'), submit: t('hub.searchButton') }}
+        filterLabels={{ label: t('hub.filters'), apply: t('hub.apply'), clear: t('hub.clearAll'), close: t('hub.close'), count: filterCount, clearHref: filterCount ? `/${locale}${clearHref}` : undefined }}
+        filters={
+          <>
+            <FilterSelect id="gh-need" name="need" label={t('hub.f.need')} anyLabel={t('hub.f.anyNeed')} value={state.need} options={(Object.keys(NEEDS) as Need[]).map((k) => ({ value: k, label: t(`opps.need.${k}`) }))} />
+            <FilterSelect id="gh-industry" name="industry" label={t('hub.f.industry')} anyLabel={t('hub.f.anyIndustry')} value={state.industry} options={INDUSTRIES.map((k) => ({ value: k, label: t(`biz.industry.${k}`) }))} />
+            {states.length ? <FilterSelect id="gh-state" name="state" label={t('hub.f.state')} anyLabel={t('hub.f.anyState')} value={state.state} options={states.map((k) => ({ value: k, label: k }))} /> : null}
+            {countries.length ? <FilterSelect id="gh-country" name="country" label={t('hub.f.country')} anyLabel={t('hub.f.anyCountry')} value={state.country} options={countries.map((k) => ({ value: k, label: regionName(k) }))} /> : null}
+            <FilterSelect id="gh-status" name="status" label={t('hub.f.status')} anyLabel={t('hub.f.anyStatus')} value={state.status} options={PUBLIC_STATUSES.map((k) => ({ value: k, label: t(`pstatus.${k}`) }))} />
+            <FilterSelect id="gh-within" name="within" label={t('hub.f.within')} anyLabel={t('hub.f.anyWithin')} value={state.within} options={[{ value: '30', label: t('hub.f.within30') }, { value: '90', label: t('hub.f.within90') }]} />
+            {hasFunding ? <FilterSelect id="gh-funding" name="funding" label={t('hub.f.funding')} anyLabel={t('hub.f.anyFunding')} value={state.funding} options={FUNDING_BANDS.map((k) => ({ value: k, label: t(`hub.f.${k}`) }))} /> : null}
+            <FilterSelect id="gh-kind" name="kind" label={t('hub.f.kind')} anyLabel={t('hub.f.anyKind')} value={state.kind} options={OPPORTUNITY_TYPES.map((k) => ({ value: k, label: t(`biz.kind.${k}`) }))} />
+            <FilterSelect id="gh-provider" name="provider" label={t('hub.f.provider')} anyLabel={t('hub.f.anyProvider')} value={state.provider} options={providers.map((k) => ({ value: k, label: k }))} />
+          </>
+        }
+        sort={{ id: 'gh-sort', name: 'sort', label: t('hub.sortLabel'), value: sort, options: SORTS.map((k) => ({ value: k, label: t(`hub.sort.${k}`) })) }}
+        view={{ value: view, label: t('hub.viewLabel'), grid: { href: href({ view: '' }), label: t('hub.grid') }, list: { href: href({ view: 'list' }), label: t('hub.list') } }}
+      />
+
+      <ActiveFilterChips chips={chips} label={t('hub.active')} removeLabel={(name) => t('hub.removeFilter', { name })} clear={{ href: clearHref, label: t('hub.clearAll') }} />
+
+      {state.tab ? (
+        <p className="banner" role="note">
+          {t(state.tab === 'saved' ? 'hub.showingSaved' : 'hub.showingRecommended')} <Link href={href({ tab: '' })}>{t('hub.showAll')}</Link>
+        </p>
+      ) : null}
+      {state.tab === 'recommended' && !answered ? (
+        <p className="banner" role="note">
+          {t(org ? 'opps.needProfile' : 'opps.trackNeedsBusiness')} <Link href={org ? matchHref : '/orgs'}>{t('opps.answer')}</Link>
+        </p>
+      ) : null}
+      {state.tab === 'recommended' && notRechecked > 0 ? (
+        <p className="banner" role="note" data-testid="not-rechecked">
+          {t('opps.notRechecked', { n: notRechecked })}
+        </p>
+      ) : null}
+
+      {data.failed ? <ErrorState title={t('hub.loadError')} text={t('hub.loadErrorText')} action={<Link href={href({})} className="btn btn-secondary btn-sm">{t('hub.retry')}</Link>} /> : null}
+
+      <p className="opp-count" role="status">
+        {t('hub.results', { n: inCat.length })}
+      </p>
+      {noneOpen ? (
+        <p className="banner" role="note" data-testid="none-open">
+          {t('biz.noneOpen')}
+        </p>
+      ) : null}
+
+      {inCat.length === 0 && !(state.tab === 'recommended' && answered) ? (
+        data.failed ? null : (
+          <EmptyState icon="search" title={t('hub.emptyTitle')} text={chips.length || state.cat || state.tab ? t('hub.emptyText') : t('hub.emptyNone')} action={chips.length || state.cat || state.tab ? { href: '/business-help', label: t('hub.clearAll') } : undefined} />
+        )
+      ) : (
+        groups.map((g) =>
+          g.items.length === 0 && !g.empty ? null : (
+            <section key={g.key} data-group={g.key} aria-label={g.title ?? t('hub.title')}>
+              {g.title ? <h2 className="opp-group">{g.title}</h2> : null}
+              {g.note ? <p className="muted">{g.note}</p> : null}
+              {g.items.length === 0 ? (
+                <p className="banner" role="note">
+                  {g.empty}
                 </p>
-              ) : null}
-              {groups.map((g) =>
-                g.items.length === 0 && !g.empty ? null : (
-                  <section key={g.key} data-group={g.key} aria-label={g.title ?? undefined}>
-                    {g.title ? <h2 style={{ fontSize: '1.0625rem' }}>{g.title}</h2> : null}
-                    {g.key === 'alternative' ? <p className="muted">{t('biz.altNote')}</p> : null}
-                    {g.items.length === 0 ? (
-                      <p className="banner" role="note">
-                        {g.empty}
-                      </p>
-                    ) : (
-                      <ul className="xgrid xgrid-3" style={{ listStyle: 'none', padding: 0, margin: '0 0 24px' }}>
-                        {g.items.map(({ p, match, rel }) => (
-                          <ProgrammeCard key={p.id} p={p} locale={locale} match={match} reasons={tab === 'recommended' ? rel?.reasons : undefined} orgId={org?.org.id ?? null} signedIn saved={savedIds.has(p.id)} />
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                ),
+              ) : (
+                <ul className={listClass}>{g.items.map(card)}</ul>
               )}
-            </>
-          )}
-        </div>
-
-        <aside className="ga-aside" aria-label={t('opps.deadlines')}>
-          <section className="acard" aria-labelledby="opps-dates">
-            <h2 id="opps-dates" style={{ margin: 0, fontSize: '1.0625rem' }}>
-              {t('opps.deadlines')}
-            </h2>
-            {deadlines.length === 0 ? (
-              <p className="muted" style={{ margin: 0 }}>
-                {t('opps.deadlinesNone')}
-              </p>
-            ) : (
-              <ul className="ga-dates">
-                {deadlines.map(({ p }) => (
-                  <li key={p.id}>
-                    <strong>{date(p.closes_on!)}</strong>
-                    <Link href={`/business-help/${p.slug}`}>{p.name}</Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-          <details className="acard">
-            <summary>
-              <h2 id="opps-how" style={{ display: 'inline', fontSize: '1.0625rem' }}>
-                {t('opps.howTitle')}
-              </h2>
-            </summary>
-            <ol className="opps-how">
-              {(['how1', 'how2', 'how3', 'how4'] as const).map((k) => (
-                <li key={k}>{t(`opps.${k}`)}</li>
-              ))}
-            </ol>
-          </details>
-          <p style={{ margin: 0 }}>
-            <Link href="/news">{t('opps.newsAll')}</Link>
-          </p>
-        </aside>
-      </div>
+            </section>
+          ),
+        )
+      )}
+      {state.tab === 'recommended' && answered ? null : (
+        <Pagination page={paged.page} pages={paged.pages} hrefFor={(n) => href({ page: n > 1 ? String(n) : '' })} label={t('hub.pagination')} prev={t('hub.prev')} next={t('hub.next')} pageLabel={(n) => t('hub.page', { n })} />
+      )}
+      <p>
+        <Link href="/news">{t('opps.newsAll')}</Link>
+      </p>
     </>
   );
 }
