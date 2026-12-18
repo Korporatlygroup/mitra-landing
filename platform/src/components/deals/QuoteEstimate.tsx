@@ -35,7 +35,7 @@ export default function QuoteEstimate({ title, note, subtotalLabel, deliveryLabe
     <div ref={ref} className="qe-est" aria-live="polite">
       <strong>{title}</strong>
       {calc ? (
-        <ul className="qcard-sums">
+        <ul className="qe-sums">
           <li><span>{subtotalLabel}</span><span className="num">{money('MYR', calc.subtotal)}</span></li>
           <li><span>{deliveryLabel}</span><span className="num">{money('MYR', calc.deliveryFee)}</span></li>
           <li><span>{taxLabel}</span><span className="num">{money('MYR', calc.taxAmount)}</span></li>

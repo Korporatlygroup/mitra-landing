@@ -228,7 +228,7 @@
     "qeTo": "Kepada",
     "qeRefNew": "Diberikan apabila anda simpan",
     "qeCurrency": "Mata wang",
-    "qeItem": "Item {n}",
+    "qeItem": "Barang {n}",
     "qeScopeTitle": "Perkara yang diliputi sebut harga",
     "qeItemsTitle": "Item dan harga",
     "qeAddItem": "Tambah item",
@@ -238,7 +238,11 @@
     "qeMoreTitle": "Syarat lain",
     "qeEstimate": "Jumlah anggaran",
     "qeEstimateNote": "INOK mengira semula angka yang disimpan apabila anda simpan dan hantar. Hanya angka itu yang diambil kira.",
-    "qeEstimateEmpty": "Tambah item dengan kuantiti dan harga untuk melihat jumlah."
+    "qeEstimateEmpty": "Tambah item dengan kuantiti dan harga untuk melihat jumlah.",
+    "qfAll": "Semua",
+    "qfClosed": "Ditutup",
+    "qfLabel": "Tapis sebut harga mengikut status",
+    "qfNone": "Tiada sebut harga dengan status ini."
   },
   "errors": {
     "order_not_open": "Perjanjian ini tidak boleh diubah lagi.",

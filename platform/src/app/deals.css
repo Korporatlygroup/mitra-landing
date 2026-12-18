@@ -271,7 +271,9 @@
 .qe .booking-fields { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 10px; min-width: 0; }
 .qe .booking-fields legend { font-weight: 700; font-size: 0.9375rem; padding: 0; }
 .qe-est { position: sticky; bottom: -1px; z-index: 2; background: #fff; border: 1px solid var(--brand-tint); border-radius: 12px; padding: 12px 16px; box-shadow: 0 -6px 14px rgba(15, 23, 42, 0.06); }
-.qe-est .qcard-sums { margin: 6px 0 0; }
+.qe-sums { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+.qe-sums li { display: flex; justify-content: space-between; gap: 12px; }
+.qe-sums .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .qe-est-total { font-size: 1.0625rem; }
 .qe-est-total strong { color: var(--brand); }
 .qe-est-note { margin: 6px 0 0; font-size: 0.8125rem; }

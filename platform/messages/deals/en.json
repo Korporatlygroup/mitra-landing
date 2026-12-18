@@ -238,7 +238,11 @@
     "qeMoreTitle": "Other terms",
     "qeEstimate": "Estimated total",
     "qeEstimateNote": "INOK calculates the saved figures again when you save and send. Only those count.",
-    "qeEstimateEmpty": "Add an item with a quantity and price to see the total."
+    "qeEstimateEmpty": "Add an item with a quantity and price to see the total.",
+    "qfAll": "All",
+    "qfClosed": "Closed",
+    "qfLabel": "Filter quotations by status",
+    "qfNone": "No quotations with this status."
   },
   "errors": {
     "order_not_open": "This agreement can no longer be changed.",
