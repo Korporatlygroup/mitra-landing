@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { articlePath, siteOrigin } from '@/lib/insights';
 import { listNews } from '@/server/services/news';
 import { searchListings, PAGE_SIZE } from '@/server/services/directory';
+import { listPublicOpportunities } from '@/server/public-opportunities';
 import { getOptionalUser } from '@/server/session';
 
 export const dynamic = 'force-dynamic';
@@ -39,5 +40,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       if (r.data.items.length === 0 || fresh.length === 0 || page * PAGE_SIZE >= Math.min(r.data.total, 1000)) break;
     }
   }
-  return [...new Map([...hubs, ...detail, ...articles].map((x) => [x.url, x])).values()];
+  // Preview pages of published opportunities (approved public fields only). English address = canonical; the detail behind it needs an account.
+  const previews: MetadataRoute.Sitemap = [];
+  try {
+    const r = await listPublicOpportunities(200);
+    if (r.ok) previews.push(...r.data.map((o) => ({ url: `${origin}/en${o.path}`, changeFrequency: 'weekly' as const })));
+  } catch {
+    // A failed preview read must never take the whole sitemap down.
+  }
+  return [...new Map([...hubs, ...detail, ...articles, ...previews].map((x) => [x.url, x])).values()];
 }

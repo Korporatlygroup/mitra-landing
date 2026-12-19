@@ -1,0 +1,40 @@
+{
+  "pubopp": {
+    "type": {
+      "grant": "Geran",
+      "financing": "Pembiayaan",
+      "training": "Latihan",
+      "event": "Acara perdagangan",
+      "tender": "Tawaran tender",
+      "resource": "Sumber perniagaan",
+      "announcement": "Pengumuman",
+      "programme": "Program sokongan"
+    },
+    "status": {
+      "open": "Dibuka, seperti yang diterbitkan oleh penyedia",
+      "upcoming": "Akan dibuka, seperti yang diterbitkan oleh penyedia",
+      "unconfirmed": "Tarikh perlu disahkan dengan penyedia"
+    },
+    "field": {
+      "provider": "Penyedia",
+      "closes": "Tarikh tutup",
+      "opens": "Tarikh buka",
+      "starts": "Tarikh",
+      "published": "Diterbitkan",
+      "place": "Lokasi",
+      "checked": "INOK menyemak ini kali terakhir pada {date}"
+    },
+    "overview": "Ringkasan",
+    "noSummary": "Penyedia belum menerbitkan ringkasan pendek yang boleh dipaparkan oleh INOK di sini.",
+    "datesNote": "Tarikh dan status adalah seperti yang diterbitkan oleh penyedia. Semak sumber rasmi sebelum bertindak.",
+    "gate": {
+      "title": "Buat akaun percuma untuk melihat butiran penuh",
+      "bodyProgramme": "Syarat yang diterbitkan, pautan permohonan rasmi dan semakan INOK untuk perniagaan anda adalah untuk ahli berdaftar.",
+      "bodyOpportunity": "Syarat, sumber rasmi dan sebarang pautan yang diluluskan adalah untuk ahli berdaftar.",
+      "register": "Buat akaun percuma",
+      "signIn": "Log masuk",
+      "back": "Selepas log masuk atau mendaftar, anda terus kembali ke halaman ini."
+    },
+    "why": "Log masuk atau buat akaun percuma untuk melihat butiran penuh peluang ini. Anda akan terus kembali ke halaman ini."
+  }
+}

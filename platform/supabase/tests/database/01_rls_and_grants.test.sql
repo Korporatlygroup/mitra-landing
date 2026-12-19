@@ -138,7 +138,7 @@ select is_empty(
 select is(
   (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'EXECUTE')),
-  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'gov_list_public_programmes', 'gov_public_programme', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'search_catalogue', 'search_listings'],
+  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_product_media_access', 'gov_list_public_programmes', 'gov_public_programme', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'public_get_opportunity', 'public_list_opportunities', 'search_catalogue', 'search_listings'],
   'S7.3 anon can execute only approved public read RPCs, including the restricted government projection, nothing else in public or private');
 
 select is_empty(
@@ -166,7 +166,7 @@ select is(
         'list_buyer_requests(p_org uuid)', 'list_published_business_reviews(p_slug text)', 'list_request_matches(p_request uuid)',
         'list_seller_requests(p_seller_org uuid, p_filter text)', 'mark_notification_read(p_id uuid)',
         'open_listing_enquiry(p_buyer_org uuid, p_slug text, p_topic text, p_note text)',
-        'reinstate_listing(p_org uuid, p_reason text)', 'remove_document(p_doc uuid)', 'remove_member(p_org uuid, p_user uuid)',
+        'public_get_opportunity(p_kind text, p_id text)', 'public_list_opportunities(p_kind text, p_limit integer)', 'reinstate_listing(p_org uuid, p_reason text)', 'remove_document(p_doc uuid)', 'remove_member(p_org uuid, p_user uuid)',
         'remove_request(p_request uuid, p_reason text)', 'rename_org(p_org uuid, p_name text)',
         'report_content(p_type text, p_target text, p_reason text, p_note text)', 'republish_listing(p_org uuid)',
         'respond_to_invitation(p_request uuid, p_seller_org uuid, p_response text, p_note text)',
@@ -269,7 +269,7 @@ select is(
         'review_opportunity_rule(p_release text, p_rule_id text, p_rule jsonb, p_reason text)',
         'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
         'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 227 allow-listed public RPCs (including the two restricted government projection reads)');
+  'S7.6 authenticated can execute exactly the 229 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)

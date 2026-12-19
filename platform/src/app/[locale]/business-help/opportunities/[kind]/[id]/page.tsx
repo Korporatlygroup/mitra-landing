@@ -2,6 +2,15 @@ import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { getOptionalUser } from '@/server/session';
 import PageHeader from '@/components/shared/PageHeader';
+import PublicOpportunityPreview, { previewMetadata } from '@/components/gov/PublicOpportunityPreview';
+import { siteOrigin } from '@/lib/insights';
+import { getPublicOpportunityPreview } from '@/server/public-opportunities';
+
+export async function generateMetadata({ params }: { params: Promise<{ kind: string; id: string }> }) {
+  const { kind, id } = await params;
+  const preview = await getPublicOpportunityPreview(kind, id);
+  return preview ? previewMetadata(preview, siteOrigin()) : {};
+}
 
 type Item = { kind: string; external_id: string; title: string; provider: string | null; summary: string | null;
   country: string | null; area: string | null; starts_on: string | null; ends_on: string | null; closes_at: string | null;
@@ -19,7 +28,12 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
   if (!['event', 'tender', 'resource', 'announcement'].includes(kind) || id.length > 160) notFound();
   const text = copy[locale as keyof typeof copy] ?? copy.en;
   const { supabase, user } = await getOptionalUser();
-  if (!supabase || !user) notFound();
+  if (!supabase || !user) {
+    // Signed out: the approved public fields and the way in (returning to this exact address), never the members' record.
+    const preview = await getPublicOpportunityPreview(kind, id);
+    if (!preview) notFound();
+    return <PublicOpportunityPreview locale={locale} item={preview} next={`/${locale}/business-help/opportunities/${kind}/${id}`} />;
+  }
   const [{ data, error }, actionResult] = await Promise.all([
     supabase.rpc('get_reviewed_opportunity_detail', { p_kind: kind, p_id: id }),
     supabase.rpc('list_reviewed_opportunity_actions'),
