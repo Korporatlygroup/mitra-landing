@@ -18,6 +18,8 @@ test('an editor prepares an article, a publisher publishes it, and a visitor rea
   await page.getByLabel(t('news2.admin.fBody')).fill('Synthetic test text, not a real programme.\n\n## Papers to gather\n\n- Registration certificate\n- Bank statements');
   await page.getByLabel(t('news2.admin.fCategory')).selectOption('equipment');
   await page.getByLabel(t('news2.hubAdmin.cover')).setInputFiles({ name: 'cover.png', mimeType: 'image/png', buffer: PNG_1X1 });
+  // A new cover picture must be described.
+  await page.getByLabel(t('news2.hubAdmin.coverAlt')).fill('Sample cover for local testing');
   await page.getByLabel(t('news2.hubAdmin.keywords')).fill('Agriculture, Equipment');
   // An editor has no publish button.
   await expect(page.getByRole('button', { name: t('news2.admin.publish'), exact: true })).toHaveCount(0);

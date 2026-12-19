@@ -58,3 +58,16 @@ describe('sharing and traffic sources', () => {
     expect(trafficSource('<script>', 'https://example.org/', 'app.inok.my')).toBe('other');
   });
 });
+
+describe('category illustrations', () => {
+  it('has one original illustration per category and a safe fallback', async () => {
+    const { illustrationUrl } = await import('@/lib/insights');
+    const { NEWS_CATEGORIES } = await import('@/server/services/news');
+    const { existsSync } = await import('node:fs');
+    for (const c of NEWS_CATEGORIES) {
+      expect(illustrationUrl(c)).toBe(`/news-art/${c}.svg`);
+      expect(existsSync(`public/news-art/${c}.svg`)).toBe(true);
+    }
+    expect(illustrationUrl('../etc')).toBe('/news-art/news.svg');
+  });
+});

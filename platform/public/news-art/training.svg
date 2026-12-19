@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-hidden="true" focusable="false">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17306E"/><stop offset="1" stop-color="#2F4FA8"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/>
+<circle cx="1420" cy="760" r="320" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="60"/>
+<circle cx="140" cy="120" r="200" fill="rgba(255,255,255,.05)"/>
+<rect x="430" y="250" width="560" height="340" rx="16" fill="#FFF6E6" /><path d="M500 330L800 330" stroke="#C9B88F" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M500 390L900 390" stroke="#C9B88F" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M500 450L740 450" stroke="#C9B88F" stroke-width="12" stroke-linecap="round" fill="none"/><rect x="690" y="590" width="20" height="90" rx="0" fill="#FFF6E6" /><rect x="620" y="670" width="160" height="18" rx="9" fill="#FFF6E6" /><path d="M1010 440l150-70 150 70-150 70z" fill="#F5A623"/><path d="M1070 480v80q90 50 180 0v-80l-90 42z" fill="#E08E0B"/><path d="M1310 440L1310 540" stroke="#F5A623" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="1310" cy="548" r="14" fill="#F5A623" />
+</svg>
