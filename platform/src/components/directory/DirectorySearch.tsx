@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
+import FilterPanel from '@/components/shared/FilterPanel';
 import { Switch } from '@/components/ui/Overlay';
 import Icon from '@/components/ui/Icon';
 import { useRouter } from '@/i18n/navigation';
@@ -16,10 +17,16 @@ import CountryPicker from './CountryPicker';
  * Directory search and filters. Every choice goes into the URL (and back to page 1), so results can be shared and the Back button works.
  * Before the page has hydrated it is a plain GET form.
  */
-export default function DirectorySearch({ filters, groups, countries }: { filters: DirectoryFilters; groups: CategoryGroup[]; countries: CountryOption[] }) {
+export default function DirectorySearch({ filters, groups, countries, total }: { filters: DirectoryFilters; groups: CategoryGroup[]; countries: CountryOption[]; total: number }) {
   const t = useTranslations();
   const router = useRouter();
   const [q, setQ] = useState(filters.q ?? '');
+  // The address is the truth: a removed chip or the Back button also changes the search box.
+  const [seen, setSeen] = useState(filters.q ?? '');
+  if (seen !== (filters.q ?? '')) {
+    setSeen(filters.q ?? '');
+    setQ(filters.q ?? '');
+  }
   const [open, setOpen] = useState(false);
   const all = groups.flatMap((g) => g.items);
   const isFood = (slugs: string[]) => slugs.some((s) => all.find((c) => c.slug === s)?.halal);
@@ -34,6 +41,7 @@ export default function DirectorySearch({ filters, groups, countries }: { filter
     go({});
   };
   const n = filters.categories.length;
+  const activeCount = n + (filters.country !== 'MY' ? 1 : 0) + (filters.state ? 1 : 0) + (filters.halal ? 1 : 0) + (filters.reviewed ? 1 : 0);
 
   return (
     <form method="get" className="dirx-search" role="search" aria-label={t('dir.searchLabel')} onSubmit={submit}>
@@ -50,6 +58,7 @@ export default function DirectorySearch({ filters, groups, countries }: { filter
       {filters.categories.map((c) => (
         <input key={c} type="hidden" name="category" value={c} />
       ))}
+      <FilterPanel autoSubmit={false} label={t('dirx.filters')} count={activeCount} applyLabel={t('dirx.showResults', { n: total })} clearLabel={t('uiDir.clearAll')} closeLabel={t('dirx.closeFilters')}>
       <div className="dirx-filters">
         <CountryPicker id="dir-country" name="country" label={t('uiDir.country')} options={countries} value={filters.country} extra={{ code: 'all', name: t('uiDir.allCountries') }} onChange={(country) => go({ country, state: undefined })} />
         {filters.country === 'MY' ? (
@@ -89,7 +98,9 @@ export default function DirectorySearch({ filters, groups, countries }: { filter
           <span aria-hidden="true">{t('dir2.reviewedOnly')}</span>
         </div>
         {filters.reviewed ? <input type="hidden" name="reviewed" value="1" /> : null}
+        {filters.view ? <input type="hidden" name="view" value={filters.view} /> : null}
       </div>
+      </FilterPanel>
       {food ? (
         <p className="hint" id="halal-note">
           {t('uiDir.halalFilterNote')}

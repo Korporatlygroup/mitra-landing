@@ -10,6 +10,7 @@ import { eligibleBuyerOrgs } from '@/lib/buyer-orgs';
 import { REPORT_REASONS } from '@/lib/schemas';
 import { getListing } from '@/server/services/directory';
 import { listPublicProducts } from '@/server/services/biz-products';
+import { publicMedia } from '@/server/services/listing-media';
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
 import { reportAction } from '../actions';
@@ -27,20 +28,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: name, description, robots: { index: Boolean(r?.ok), follow: true }, alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}/directory/${slug}`])) }, openGraph: { type: 'profile', url, title: name, description } };
 }
 
-export default async function ListingPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ ask?: string }> }) {
+export default async function ListingPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ ask?: string; message?: string }> }) {
   const { locale, slug } = await params;
-  const ask = (await searchParams).ask === '1';
+  const sp = await searchParams;
+  const message = sp.message === '1';
+  const ask = message || sp.ask === '1';
   const t = await getTranslations({ locale });
   const { supabase, user } = await getOptionalUser();
   if (!supabase) notFound();
   const r = await getListing(supabase, slug);
   if (!r.ok) notFound();
   const b = r.data;
-  const [{ data: publishedReviews }, products] = await Promise.all([supabase.rpc('list_published_business_reviews', { p_slug: slug }), listPublicProducts(supabase, slug)]);
+  const [{ data: publishedReviews }, products, media] = await Promise.all([supabase.rpc('list_published_business_reviews', { p_slug: slug }), listPublicProducts(supabase, slug), publicMedia(supabase, [slug])]);
 
   const memberships = user ? await listMyMemberships(supabase, user.id) : [];
   const orgs = eligibleBuyerOrgs(memberships);
-  const next = encodeURIComponent(`/${locale}/directory/${slug}`);
+  // Signing in returns here with the same dialog open.
+  const next = encodeURIComponent(`/${locale}/directory/${slug}${ask ? (message ? '?message=1' : '?ask=1') : ''}`);
 
   const reviewList =
     (publishedReviews?.length ?? 0) > 0 ? (
@@ -70,6 +74,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'LocalBusiness', name: b.name, description: b.description ?? b.headline ?? undefined, url: `${siteOrigin()}/${locale}/directory/${slug}`, address: { '@type': 'PostalAddress', addressRegion: b.state ?? undefined, addressCountry: 'MY' }, areaServed: b.serves_nationwide ? 'Malaysia' : b.serves_states }} />
       <ListingView
         data={{ ...b, slug, products }}
+        media={media.get(slug)}
         locale={locale}
         back={
           <Link href="/directory" className="btn btn-secondary btn-sm" style={{ alignSelf: 'flex-start' }}>
@@ -77,7 +82,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
             {t('dir2.back')}
           </Link>
         }
-        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} next={next} autoOpen={ask} />}
+        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} next={next} autoOpen={ask} autoMode={message ? 'message' : 'quote'} />}
         reviews={reviewList}
       />
 

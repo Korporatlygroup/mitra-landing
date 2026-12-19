@@ -13,6 +13,7 @@ import { getOwnerListing, listListingEvents } from '@/server/services/directory'
 import { listCategories } from '@/server/services/verification';
 import { reviewListingAction, suspendListingAction } from '../actions';
 import PageHeader from '@/components/shared/PageHeader';
+import { draftMedia, ownerMedia } from '@/server/services/listing-media';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'adminList.reviewTitle');
@@ -31,7 +32,7 @@ export default async function AdminListingReviewPage({ params }: { params: Promi
     );
   }
   const db = session.supabase;
-  const [l, events, categories] = await Promise.all([getOwnerListing(db, orgId), listListingEvents(db, orgId, 20), listCategories(db)]);
+  const [l, events, categories, media] = await Promise.all([getOwnerListing(db, orgId), listListingEvents(db, orgId, 20), listCategories(db), ownerMedia(db, orgId)]);
   if (!l) notFound();
   const d = l.draft;
   const prof = d.profile;
@@ -64,6 +65,7 @@ export default async function AdminListingReviewPage({ params }: { params: Promi
             <ListingView
               locale={locale}
               headingLevel={2}
+              media={draftMedia(media)}
               data={{
                 name: prof.business_name,
                 category: cat,

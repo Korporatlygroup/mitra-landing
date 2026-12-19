@@ -1,9 +1,12 @@
 import { getTranslations } from 'next-intl/server';
-import ProfileForm from '@/components/gov/ProfileForm';
-import ProgrammeCard from '@/components/gov/ProgrammeCard';
+import FindWizard from '@/components/gov/FindWizard';
+import MatchBreakdown from '@/components/gov/MatchBreakdown';
+import OpportunityItem from '@/components/gov/OpportunityItem';
+import SearchFilterToolbar, { FilterSelect } from '@/components/shared/SearchFilterToolbar';
 import { Link } from '@/i18n/navigation';
 import { matchProgramme, rankMatches, type AssistanceProfile } from '@/lib/gov-matching';
-import { toProgramme } from '@/lib/gov-relevance';
+import { fromProgramme } from '@/lib/gov-opportunities';
+import { relevance, toProgramme } from '@/lib/gov-relevance';
 import { CATEGORIES } from '@/lib/gov-status';
 import { eligibleAssistOrgs, GOV_NEEDS, NEED_TO_FUNDING, parseNeed } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
@@ -55,122 +58,91 @@ export default async function FindPage({
   const types = need ? NEED_TO_FUNDING[need] : null;
   const rows = types ? all.filter((p) => p.funding_type && types.includes(p.funding_type)) : all;
   const prof: AssistanceProfile = profile ?? {};
-  const ranked = rankMatches(
-    rows.map((p) => ({
-      p,
-      programme: toProgramme(p),
-      match: matchProgramme(toProgramme(p), { ...prof, needs: need ? [need] : prof.needs }),
-    })),
+  const asked = { ...prof, needs: need ? [need] : prof.needs };
+  const answered = Boolean(profile && profile.version >= 1);
+  const all_ranked = rankMatches(
+    rows.map((p) => {
+      const programme = toProgramme(p);
+      const match = matchProgramme(programme, asked);
+      return { p, programme, match, rel: answered ? relevance(programme, asked, match) : null };
+    }),
   );
+  // Once the business has answered, what speaks to its stated needs comes first; the matcher's own order is kept inside each group.
+  const ORDER = { matches: 0, alternative: 1, none: 2 };
+  const ranked = [...all_ranked].sort((a, b) => ORDER[a.rel?.group ?? 'none'] - ORDER[b.rel?.group ?? 'none']);
 
-  const href = (over: { need?: string | null; category?: string | null }) => {
-    const qs0 = new URLSearchParams();
-    const n = over.need === undefined ? need : over.need;
-    const c = over.category === undefined ? category : over.category;
-    if (n) qs0.set('need', n);
-    if (c) qs0.set('category', c);
-    if (q) qs0.set('q', q);
-    if (org) qs0.set('org', org.org.id);
-    const qs = qs0.toString();
-    return `/business-help/find${qs ? `?${qs}` : ''}`;
-  };
+  const filterCount = [need, category].filter(Boolean).length;
 
   return (
     <>
-      <PageHeader title={t('find.title')} />
+      <PageHeader
+        breadcrumbs={{ label: t('hub.breadcrumb'), items: [{ label: t('hub.crumbHome'), href: '/' }, { label: t('hub.crumb'), href: '/business-help' }, { label: t('hub.w.title') }] }}
+        title={t('find.title')}
+        sub={t('hub.w.sub')}
+      />
       {one('saved') ? (
         <p role="status" className="message message-ok">
           {t('find.saved')}
         </p>
       ) : null}
 
-      <div className="split-x split-x-left">
-        <aside className="stack-x" style={{ gap: 16 }} aria-label={t('find.step1')}>
-          <section className="acard" aria-labelledby="gov-need-h">
-            <h2 id="gov-need-h">{t('find.step1')}</h2>
-            <nav aria-label={t('find.step1')} className="fchip-row">
-              <Link href={href({ need: null })} locale={locale} className="fchip" aria-current={need ? undefined : 'page'}>
-                {t('find.anyNeed')}
-              </Link>
-              {GOV_NEEDS.map((n) => (
-                <Link key={n} href={href({ need: n })} locale={locale} className="fchip" aria-current={need === n ? 'page' : undefined}>
-                  {t(`need.${n}`)}
+      {!org ? (
+        <p>
+          <Link href="/orgs" locale={locale} className="btn btn-primary btn-sm">
+            {t('find.noOrg')}
+          </Link>
+        </p>
+      ) : (
+        <details className="wiz-card" open={!profile || profile.version === 0}>
+          <summary id="gov-profile-h">{t(answered ? 'hub.w.edit' : 'hub.w.yourAnswers')}</summary>
+          {orgs.length > 1 ? (
+            <p className="fchip-row">
+              {orgs.map((m) => (
+                <Link key={m.org.id} href={`/business-help/find?org=${m.org.id}${need ? `&need=${need}` : ''}`} locale={locale} className="fchip" aria-current={m.org.id === org.org.id ? 'page' : undefined}>
+                  {m.org.name}
                 </Link>
               ))}
-            </nav>
-          </section>
+            </p>
+          ) : null}
+          <FindWizard key={`${org.org.id}:${profile?.version ?? 0}`} locale={locale} orgId={org.org.id} profile={profile} need={need} />
+        </details>
+      )}
 
-          {!org ? (
-            <section className="acard">
-              <div>
-                <Link href="/orgs" locale={locale} className="btn btn-primary btn-sm">
-                  {t('find.noOrg')}
-                </Link>
-              </div>
-            </section>
-          ) : (
-            <section className="acard" aria-labelledby="gov-profile-h">
-              <details open={!profile || profile.version === 0}>
-                <summary id="gov-profile-h" style={{ fontWeight: 700, cursor: 'pointer', minHeight: 32 }}>
-                  {t('find.step2')}
-                </summary>
-                {orgs.length > 1 ? (
-                  <p className="fchip-row" style={{ margin: '8px 0' }}>
-                    {orgs.map((m) => (
-                      <Link key={m.org.id} href={`/business-help/find?org=${m.org.id}${need ? `&need=${need}` : ''}`} locale={locale} className="fchip" aria-current={m.org.id === org.org.id ? 'page' : undefined}>
-                        {m.org.name}
-                      </Link>
-                    ))}
-                  </p>
-                ) : null}
-                <ProfileForm locale={locale} orgId={org.org.id} profile={profile} need={need} />
-              </details>
-            </section>
-          )}
-        </aside>
-
-        <section aria-labelledby="gov-results-h" style={{ minWidth: 0 }}>
-          <div className="sechead">
-            <h2 id="gov-results-h">{t('find.step3')}</h2>
-            <span className="mut" role="status" style={{ fontSize: '0.875rem' }}>
-              {t('find.count', { n: ranked.length })}
-            </span>
-          </div>
-          <form action={`/${locale}/business-help/find`} method="get" role="search" aria-label={t('find.searchLabel')} className="toolbar-x">
-            {need ? <input type="hidden" name="need" value={need} /> : null}
-            {category ? <input type="hidden" name="category" value={category} /> : null}
-            {org ? <input type="hidden" name="org" value={org.org.id} /> : null}
-            <div className="search-x">
-              <label htmlFor="gov-q" className="p5b-sr">
-                {t('find.searchLabel')}
-              </label>
-              <input id="gov-q" name="q" type="search" maxLength={80} defaultValue={q} placeholder={t('find.searchPlaceholder')} />
-            </div>
-            <button type="submit" className="btn btn-secondary btn-sm">
-              {t('find.searchButton')}
-            </button>
-          </form>
-          <nav aria-label={t('find.categoryLabel')} className="fchip-row" style={{ marginBottom: 16 }}>
-            <Link href={href({ category: null })} locale={locale} className="fchip" aria-current={category ? undefined : 'page'}>
-              {t('find.anyCategory')}
-            </Link>
-            {CATEGORIES.map((c) => (
-              <Link key={c} href={href({ category: c })} locale={locale} className="fchip" aria-current={category === c ? 'page' : undefined}>
-                {t(`category.${c}`)}
-              </Link>
-            ))}
-          </nav>
-          {ranked.length === 0 ? (
-            <EmptyState icon="money" title={t('find.empty')} text={t('find.step3')} />
-          ) : (
-            <ul className="xgrid xgrid-2" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-              {ranked.map(({ p, match }) => (
-                <ProgrammeCard key={p.id} p={p} locale={locale} match={org ? match : null} orgId={org?.org.id ?? null} signedIn saved={savedIds.has(p.id)} />
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
+      <section aria-labelledby="gov-results-h" style={{ minWidth: 0 }}>
+        <div className="sechead">
+          <h2 id="gov-results-h">{t('hub.w.results')}</h2>
+          <span className="mut" role="status" style={{ fontSize: '0.875rem' }}>
+            {t('hub.w.count', { n: ranked.length })}
+          </span>
+        </div>
+        <p className="muted">{t('hub.w.disclaimer')}</p>
+        <SearchFilterToolbar
+          action={`/${locale}/business-help/find`}
+          hidden={{ org: org?.org.id ?? '' }}
+          search={{ name: 'q', id: 'gov-q', value: q, label: t('find.searchLabel'), placeholder: t('find.searchPlaceholder'), submit: t('find.searchButton') }}
+          filterLabels={{ label: t('hub.filters'), apply: t('hub.apply'), clear: t('hub.clearAll'), close: t('hub.close'), count: filterCount, clearHref: filterCount || q ? `/${locale}/business-help/find${org ? `?org=${org.org.id}` : ''}` : undefined }}
+          filters={
+            <>
+              <FilterSelect id="gf-need" name="need" label={t('find.step1')} anyLabel={t('find.anyNeed')} value={need ?? ''} options={GOV_NEEDS.map((n) => ({ value: n, label: t(`need.${n}`) }))} />
+              <FilterSelect id="gf-category" name="category" label={t('find.categoryLabel')} anyLabel={t('find.anyCategory')} value={category ?? ''} options={CATEGORIES.map((c) => ({ value: c, label: t(`category.${c}`) }))} />
+            </>
+          }
+        />
+        {ranked.length === 0 ? (
+          <EmptyState icon="money" title={t('find.empty')} text={t('hub.w.none')} action={{ href: '/business-help', label: t('hub.w.browse') }} />
+        ) : (
+          <ul className="opplist">
+            {ranked.map(({ p, match, rel }) => {
+              const o = fromProgramme(p);
+              return (
+                <OpportunityItem key={p.id} o={o} locale={locale} layout="list" orgId={org?.org.id ?? null} saved={savedIds.has(p.id)} match={org ? match : null} reasons={org ? rel?.reasons : undefined}>
+                  {org ? <MatchBreakdown match={match} locale={locale} href={`/business-help/${p.slug}?org=${org.org.id}`} name={p.name} /> : null}
+                </OpportunityItem>
+              );
+            })}
+          </ul>
+        )}
+      </section>
     </>
   );
 }

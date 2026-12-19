@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createOrgAs, createUser, sql, uniq, type TestUser } from './support/db';
 import { msg } from './support/i18n';
 import { axeClean, makeReviewer } from './support/p5-buyer';
-import { expectNoHorizontalScroll, loginUi } from './support/ui';
+import { expectNoHorizontalScroll, loginUi, closeDirectoryFilters, openDirectoryFilters } from './support/ui';
 
 // E113 Directory: search, country list, all-categories dialog, halal filter, public profile, and the owner's category, country and halal fields.
 const t = (k: string, v: Record<string, string> = {}) => msg('en', k, v);
@@ -65,6 +65,7 @@ test('E113 search, country and state are in the address and change the results',
   await page.goto(`/en/directory?q=${tag}`, { waitUntil: 'networkidle' });
 
   // keyboard: type part of a country's name, choose it with Enter
+  await openDirectoryFilters(page);
   const country = page.getByRole('combobox', { name: t('uiDir.country') });
   await expect(country).toHaveValue('Malaysia');
   await country.click();
@@ -85,12 +86,15 @@ test('E113 search, country and state are in the address and change the results',
   await expect(country).toHaveValue('Singapore');
 
   // remove the country filter, then use the state list
+  await closeDirectoryFilters(page);
   await page.getByRole('link', { name: t('uiDir.remove', { name: 'Singapore' }) }).click();
   await expect(card(page, CERT)).toBeVisible();
+  await openDirectoryFilters(page);
   await page.locator('#state').selectOption('Selangor');
   await expect(page).toHaveURL(/state=Selangor/);
   await expect(card(page, SELF)).toHaveCount(0);
   await expect(card(page, CERT)).toBeVisible();
+  await closeDirectoryFilters(page);
   await expectNoHorizontalScroll(page);
 
   // nothing found: useful next steps
@@ -102,6 +106,7 @@ test('E113 search, country and state are in the address and change the results',
 
 test('E113 the categories dialog searches, selects several, clears, applies and returns focus', async ({ page }) => {
   await openDirectory(page, `?q=${tag}`);
+  await openDirectoryFilters(page);
   const open = page.locator('#dir-cats');
   await open.click();
   const dialog = page.getByRole('dialog', { name: t('uiDir.dialogTitle') });
@@ -146,6 +151,7 @@ test('E113 the halal filter appears for food only, leaves out businesses that sa
   await expect(card(page, ABROAD)).toBeVisible();
 
   await openDirectory(page, `?q=${tag}&category=catering`);
+  await openDirectoryFilters(page);
   await page.locator('#halal').selectOption('halal');
   await expect(page).toHaveURL(/halal=halal/);
   await expect(card(page, CERT)).toBeVisible();
@@ -157,6 +163,7 @@ test('E113 the halal filter appears for food only, leaves out businesses that sa
   for (const name of [CERT, SELF, QUIET]) await expect(card(page, name)).toHaveCount(0); // saying nothing is not "non-halal"
   await page.locator('#halal').selectOption('');
   await expect(card(page, QUIET)).toContainText(t('uiDir.halalChip.unspecified'));
+  await closeDirectoryFilters(page);
   await expectNoHorizontalScroll(page);
   await axeClean(page);
 

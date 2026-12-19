@@ -32,6 +32,7 @@ export default function EnquiryDialog({
   orgs,
   next,
   autoOpen = false,
+  autoMode = 'quote',
 }: {
   slug: string;
   name: string;
@@ -41,12 +42,13 @@ export default function EnquiryDialog({
   next: string;
   /** Opened straight from "Ask for a quote" on a directory card. */
   autoOpen?: boolean;
+  /** A directory card's "Message business" opens the dialog as a message. */
+  autoMode?: 'message' | 'quote';
 }) {
   const t = useTranslations();
   const locale = useLocale();
   const [open, setOpen] = useState(autoOpen);
-  // A card's "Ask for a quote" link opens the dialog as a quote request.
-  const [mode, setMode] = useState<'message' | 'quote'>('quote');
+  const [mode, setMode] = useState<'message' | 'quote'>(autoMode);
   const message = mode === 'message';
   const show = (m: 'message' | 'quote') => {
     setMode(m);
