@@ -33,7 +33,7 @@ test.beforeAll(async () => {
 test('a person without any business saves, sees, keeps and removes a programme; others cannot see it', async ({ page, browser }) => {
   const me = await createUser('e96a', { name: 'Saver One' });
   await loginUi(page, me, 'en');
-  await page.goto('/en/business-help');
+  await page.goto(`/en/business-help?q=${tag}`);
   const card = page.locator(`li[data-programme="${slug}"]`);
   await expect(card).toBeVisible();
   await card.getByRole('button', { name: new RegExp(`^${t('gov.card.save')}`) }).click();
@@ -45,7 +45,7 @@ test('a person without any business saves, sees, keeps and removes a programme; 
   const row = await sql<{ n: string }>(`select count(*) n from public.gov_saved_user s join auth.users u on u.id = s.user_id where u.email = $1`, [me.email]);
   expect(row[0]!.n).toBe('1');
 
-  await page.goto('/en/business-help?tab=saved');
+  await page.goto(`/en/business-help?tab=saved&q=${tag}`);
   await expect(page.locator(`li[data-programme="${slug}"]`)).toHaveCount(1);
   await page.goto('/en/business-help/saved');
   await expect(page.getByText(`Fixture programme ${tag}`).first()).toBeVisible();
@@ -55,11 +55,11 @@ test('a person without any business saves, sees, keeps and removes a programme; 
   const other = await ctx.newPage();
   const you = await createUser('e96b', { name: 'Saver Two' });
   await loginUi(other, you, 'en');
-  await other.goto('/en/business-help?tab=saved');
+  await other.goto(`/en/business-help?tab=saved&q=${tag}`);
   await expect(other.locator(`li[data-programme="${slug}"]`)).toHaveCount(0);
   await ctx.close();
 
-  await page.goto('/en/business-help');
+  await page.goto(`/en/business-help?q=${tag}`);
   const again = page.locator(`li[data-programme="${slug}"]`);
   await again.getByRole('button', { name: new RegExp(`^${t('gov.card.remove')}`) }).click();
   await expect(again.getByRole('button', { name: new RegExp(`^${t('gov.card.save')}`) })).toBeVisible();
