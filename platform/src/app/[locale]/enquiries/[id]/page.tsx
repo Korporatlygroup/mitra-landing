@@ -55,9 +55,9 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
 
   const beforeIso = before && !Number.isNaN(Date.parse(before)) ? new Date(before).toISOString() : null;
   const list = await ConversationList({ db, locale, activeId: id, myOrgIds: session.memberships.map((m) => m.org.id) });
-  const pal = paletteFor(id);
-  const buyerName = p.buyer_name ?? t('enq.customerHidden');
+    const buyerName = p.buyer_name ?? t('enq.customerHidden');
   const other = p.you_are === 'buyer' ? p.seller_name : buyerName;
+  const pal = paletteFor(other ?? id);
   const day = (x: string) => fmt.dateTime(mytDay(x), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' });
 
   const cur = qv?.versions.find((v) => v.id === qv.quote.current_version_id) ?? null;
@@ -71,7 +71,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
         <div className="card dw-list">{list}</div>
         <section className="card dw-thread" aria-labelledby="dw-title">
           <header className="dw-head">
-            <span className="av" style={{ background: pal.tint, color: pal.c1 }} aria-hidden="true">{initialsOf(e.topic)}</span>
+            <span className="av" style={{ background: pal.tint, color: pal.c1 }} aria-hidden="true">{initialsOf(other ?? e.topic)}</span>
             <div className="dw-head-main">
               <h1 id="dw-title">{e.topic}</h1>
               <p className="mut">{other} · <span className="dw-role">{p.you_are === 'buyer' ? u('youBuyer') : u('youSeller')}</span></p>

@@ -1,14 +1,17 @@
 import { randomUUID } from 'node:crypto';
+import { Fragment, type ReactNode } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
 import BookingTerms from '@/components/deals/BookingTerms';
 import QuotePreviewCard from '@/components/deals/QuotePreviewCard';
 import Icon from '@/components/ui/Icon';
 import QuoteDialog from '@/components/deals/QuoteDialog';
+import QuoteEstimate from '@/components/deals/QuoteEstimate';
+import QuoteLines from '@/components/deals/QuoteLines';
 import QuoteSums from '@/components/deals/QuoteSums';
 import UnsavedGuard from '@/components/deals/UnsavedGuard';
 import { Link } from '@/i18n/navigation';
-import { versionState } from '@/lib/deal-view';
+import { dayRelation, mytDay, mytDayKey, quoteRef, versionState } from '@/lib/deal-view';
 import { decodeIssueNote } from '@/lib/issue-note';
 import { formatAmount, money } from '@/lib/money';
 import { draftFromVersion } from '@/lib/quote-draft';
@@ -78,40 +81,67 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
   };
 
   const canEditQuote = side === 'seller' && (!w.quote || canDraftQuote(w.quote.status as QuoteStatus, current?.valid_until ?? null, now));
+  const filledLines = draftLines.filter((l) => field(l.description)).length;
+  const itemRow = (n: number) => {
+    const line = draftLines[n - 1] ?? {};
+    return (
+      <fieldset className="qe-item">
+        <legend>{d('qeItem', { n })}</legend>
+        <div className="field qe-desc"><label htmlFor={`description${n}`}>{t('description')}</label><input id={`description${n}`} name={`description${n}`} maxLength={500} required={n === 1} defaultValue={field(line.description)} /></div>
+        <div className="field"><label htmlFor={`quantity${n}`}>{t('quantity')}</label><input id={`quantity${n}`} name={`quantity${n}`} inputMode="decimal" required={n === 1} defaultValue={field(line.quantity)} /></div>
+        <div className="field"><label htmlFor={`unit${n}`}>{t('unit')}</label><input id={`unit${n}`} name={`unit${n}`} maxLength={40} required={n === 1} defaultValue={field(line.unit)} /></div>
+        <div className="field"><label htmlFor={`unitPrice${n}`}>{t('unitPrice')}</label><input id={`unitPrice${n}`} name={`unitPrice${n}`} inputMode="decimal" required={n === 1} defaultValue={field(line.unit_price)} /></div>
+      </fieldset>
+    );
+  };
   const form = (
-      <ActionForm action={saveQuoteAction} submitLabel={t('saveDraft')} variant="secondary" restore>
+      <ActionForm action={saveQuoteAction} submitLabel={t('saveDraft')} variant="secondary" restore className="form qe-form">
         <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="expectedVersion" value={w.quote?.version ?? 0} />
-        <div className="field"><label htmlFor="scope">{t('scope')}</label><textarea id="scope" name="scope" minLength={3} maxLength={2000} required defaultValue={field(initial?.scope)} /></div>
-        {[1, 2, 3, 4, 5].map((n) => {
-          const line = draftLines[n - 1] ?? {};
-          return <fieldset key={n}><legend>{t('description')} {n}</legend>
-            <div className="field"><label htmlFor={`description${n}`}>{t('description')}</label><input id={`description${n}`} name={`description${n}`} maxLength={500} required={n === 1} defaultValue={field(line.description)} /></div>
-            <div className="field"><label htmlFor={`quantity${n}`}>{t('quantity')}</label><input id={`quantity${n}`} name={`quantity${n}`} inputMode="decimal" required={n === 1} defaultValue={field(line.quantity)} /></div>
-            <div className="field"><label htmlFor={`unit${n}`}>{t('unit')}</label><input id={`unit${n}`} name={`unit${n}`} maxLength={40} required={n === 1} defaultValue={field(line.unit)} /></div>
-            <div className="field"><label htmlFor={`unitPrice${n}`}>{t('unitPrice')}</label><input id={`unitPrice${n}`} name={`unitPrice${n}`} inputMode="decimal" required={n === 1} defaultValue={field(line.unit_price)} /></div>
-          </fieldset>;
-        })}
-        <div className="field"><label htmlFor="deliveryFee">{t('deliveryFee')}</label><input id="deliveryFee" name="deliveryFee" inputMode="decimal" defaultValue={field(initial?.delivery_fee) || '0'} /></div>
-        <div className="field"><label htmlFor="taxAmount">{t('taxAmount')}</label><input id="taxAmount" name="taxAmount" inputMode="decimal" defaultValue={field(initial?.tax_amount) || '0'} /></div>
-        <div className="field"><label htmlFor="taxTreatment">{t('taxTreatment')}</label><input id="taxTreatment" name="taxTreatment" minLength={3} maxLength={500} required defaultValue={field(initial?.tax_treatment)} /></div>
-        <div className="field"><label htmlFor="deliveryTiming">{t('deliveryTiming')}</label><input id="deliveryTiming" name="deliveryTiming" minLength={3} maxLength={500} required defaultValue={field(initial?.delivery_timing)} /></div>
-        <div className="field"><label htmlFor="validUntil">{t('validUntil')}</label><input id="validUntil" type="date" name="validUntil" required defaultValue={field(initial?.valid_until).slice(0, 10)} /></div>
-        <fieldset className="booking-fields">
-          <legend>{d('termsTitle')}</legend>
-          <p className="mut">{d('termsHelp')}</p>
-          <div className="field"><label htmlFor="bookingDate">{d('bookingDate')}</label><input id="bookingDate" type="date" name="bookingDate" required defaultValue={field(initial?.booking_date)} /></div>
-          <div className="field"><label htmlFor="completionBy">{d('completionBy')}</label><input id="completionBy" type="date" name="completionBy" defaultValue={field(initial?.completion_by)} /></div>
-          <div className="field"><label htmlFor="depositTerms">{d('depositTerms')}</label><textarea id="depositTerms" name="depositTerms" minLength={3} maxLength={500} required defaultValue={field(initial?.deposit_terms)} /><small className="mut">{d('depositHint')}</small></div>
-          <div className="field"><label htmlFor="cancellationOption">{d('cancellation')}</label>
-            <select key={field(initial?.cancellation_option)} id="cancellationOption" name="cancellationOption" required defaultValue={field(initial?.cancellation_option)}>
-              <option value="" disabled>{d('cancellationChoose')}</option>
-              {CANCELLATION_OPTIONS.map((o) => <option key={o} value={o}>{d(`canc_${o}`)}</option>)}
-            </select>
+        <section className="qe-sec">
+          <h3>{d('qeScopeTitle')}</h3>
+          <div className="field"><label htmlFor="scope">{t('scope')}</label><textarea id="scope" name="scope" minLength={3} maxLength={2000} required defaultValue={field(initial?.scope)} /></div>
+        </section>
+        <section className="qe-sec">
+          <h3>{d('qeItemsTitle')}</h3>
+          <QuoteLines rows={[1, 2, 3, 4, 5].map((n) => itemRow(n))} initial={filledLines} addLabel={d('qeAddItem')} limitNote={d('qeItemLimit')} />
+        </section>
+        <section className="qe-sec">
+          <h3>{d('qeChargesTitle')}</h3>
+          <div className="qe-grid">
+            <div className="field"><label htmlFor="deliveryFee">{t('deliveryFee')}</label><input id="deliveryFee" name="deliveryFee" inputMode="decimal" defaultValue={field(initial?.delivery_fee) || '0'} /></div>
+            <div className="field"><label htmlFor="taxAmount">{t('taxAmount')}</label><input id="taxAmount" name="taxAmount" inputMode="decimal" defaultValue={field(initial?.tax_amount) || '0'} /></div>
           </div>
-          <div className="field"><label htmlFor="cancellationText">{d('cancellationText')}</label><textarea id="cancellationText" name="cancellationText" maxLength={500} defaultValue={field(initial?.cancellation_text)} /></div>
-        </fieldset>
-        <div className="field"><label htmlFor="terms">{t('terms')}</label><textarea id="terms" name="terms" maxLength={2000} defaultValue={field(initial?.terms)} /></div>
-        <div className="field"><label htmlFor="exclusions">{t('exclusions')}</label><textarea id="exclusions" name="exclusions" maxLength={2000} defaultValue={field(initial?.exclusions)} /></div>
+          <div className="field"><label htmlFor="taxTreatment">{t('taxTreatment')}</label><input id="taxTreatment" name="taxTreatment" minLength={3} maxLength={500} required defaultValue={field(initial?.tax_treatment)} /></div>
+        </section>
+        <section className="qe-sec">
+          <h3>{d('qeDeliveryTitle')}</h3>
+          <div className="qe-grid">
+            <div className="field"><label htmlFor="deliveryTiming">{t('deliveryTiming')}</label><input id="deliveryTiming" name="deliveryTiming" minLength={3} maxLength={500} required defaultValue={field(initial?.delivery_timing)} /></div>
+            <div className="field"><label htmlFor="validUntil">{t('validUntil')}</label><input id="validUntil" type="date" name="validUntil" required defaultValue={field(initial?.valid_until).slice(0, 10)} /></div>
+          </div>
+          <fieldset className="booking-fields">
+            <legend>{d('termsTitle')}</legend>
+            <p className="mut">{d('termsHelp')}</p>
+            <div className="qe-grid">
+              <div className="field"><label htmlFor="bookingDate">{d('bookingDate')}</label><input id="bookingDate" type="date" name="bookingDate" required defaultValue={field(initial?.booking_date)} /></div>
+              <div className="field"><label htmlFor="completionBy">{d('completionBy')}</label><input id="completionBy" type="date" name="completionBy" defaultValue={field(initial?.completion_by)} /></div>
+            </div>
+            <div className="field"><label htmlFor="depositTerms">{d('depositTerms')}</label><textarea id="depositTerms" name="depositTerms" minLength={3} maxLength={500} required defaultValue={field(initial?.deposit_terms)} /><small className="mut">{d('depositHint')}</small></div>
+            <div className="field"><label htmlFor="cancellationOption">{d('cancellation')}</label>
+              <select key={field(initial?.cancellation_option)} id="cancellationOption" name="cancellationOption" required defaultValue={field(initial?.cancellation_option)}>
+                <option value="" disabled>{d('cancellationChoose')}</option>
+                {CANCELLATION_OPTIONS.map((o) => <option key={o} value={o}>{d(`canc_${o}`)}</option>)}
+              </select>
+            </div>
+            <div className="field"><label htmlFor="cancellationText">{d('cancellationText')}</label><textarea id="cancellationText" name="cancellationText" maxLength={500} defaultValue={field(initial?.cancellation_text)} /></div>
+          </fieldset>
+        </section>
+        <section className="qe-sec">
+          <h3>{d('qeMoreTitle')}</h3>
+          <div className="field"><label htmlFor="terms">{t('terms')}</label><textarea id="terms" name="terms" maxLength={2000} defaultValue={field(initial?.terms)} /></div>
+          <div className="field"><label htmlFor="exclusions">{t('exclusions')}</label><textarea id="exclusions" name="exclusions" maxLength={2000} defaultValue={field(initial?.exclusions)} /></div>
+        </section>
+        <QuoteEstimate title={d('qeEstimate')} note={d('qeEstimateNote')} subtotalLabel={d('quoteSubtotal')} deliveryLabel={d('quoteDeliveryFee')} taxLabel={d('quoteTax')} totalLabel={d('quoteTotal')} incomplete={d('qeEstimateEmpty')} />
       </ActionForm>
   );
   const editor = (
@@ -151,27 +181,48 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
         {w.hasEarlier && w.messages[0] ? (
           <p className="deal-earlier"><Link href={`/enquiries/${enquiryId}?before=${encodeURIComponent(w.messages[0].created_at)}`} className="btn btn-secondary btn-sm">{d('earlier')}</Link></p>
         ) : null}
-        {items.length === 0 ? <p className="mut">{d('noMessages')}</p> : null}
-        {items.map((it) => {
+        {items.length === 0 ? (
+          <div className="thread-empty">
+            <span className="thread-empty-ico" aria-hidden="true"><Icon name="message" size={22} /></span>
+            <strong>{d('threadEmptyTitle', { name: side === 'buyer' ? sellerName : buyerName })}</strong>
+            <span className="mut">{d('noMessages')}</span>
+          </div>
+        ) : null}
+        {items.map((it, i) => {
+          // A day separator whenever the Malaysian calendar day changes; the sender's name only at the start of a run of their messages.
+          const day = mytDayKey(it.at);
+          const newDay = i === 0 || day !== mytDayKey(items[i - 1]!.at);
+          const rel = newDay ? dayRelation(day, now) : null;
+          const sep = newDay ? (
+            <div key={`day-${day}`} className="dsep" role="separator" aria-label={rel === 'date' ? undefined : d(rel === 'today' ? 'today' : 'yesterday')}>
+              <span>{rel === 'today' ? d('today') : rel === 'yesterday' ? d('yesterday') : fmt.dateTime(mytDay(day), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' })}</span>
+            </div>
+          ) : null;
+          const prev = items[i - 1];
+          let node: ReactNode;
           if (it.kind === 'msg') {
             const mine = it.fromBuyer === (side === 'buyer');
-            return <div key={it.id} className={mine ? 'bub me' : 'bub them'}>
-              <span className="bub-who">{it.fromBuyer ? buyerName : sellerName} <span className="bub-role">· {it.fromBuyer ? tc('buyer') : tc('seller')}</span></span>
+            const sameRun = !newDay && prev?.kind === 'msg' && prev.fromBuyer === it.fromBuyer;
+            node = <div key={it.id} className={`${mine ? 'bub me' : 'bub them'}${sameRun ? ' bub-cont' : ''}`}>
+              {sameRun ? null : <span className="bub-who">{it.fromBuyer ? buyerName : sellerName} <span className="bub-role">· {it.fromBuyer ? tc('buyer') : tc('seller')}</span></span>}
               {it.body}
               <time className="bub-meta" dateTime={it.at}>{formatMyt(it.at, locale)}</time>
             </div>;
+          } else if (it.kind === 'quote') {
+            node = quoteCard(it.version, it.id);
+          } else {
+            const isOrder = it.event.startsWith('order.');
+            node = <p key={it.id} className={`deal-event dev-line${isOrder ? ' is-order' : ''}`} data-event={it.event}>
+              <Icon name={isOrder ? 'check' : 'file'} size={16} />
+              <span className="dev-text">
+                <strong>{d(`ev_${it.event.replace('.', '_')}`)}</strong>
+                {it.note ? <span className="dev-note"> · {noteText(it.note)}</span> : null}
+                <time dateTime={it.at}> · {formatMyt(it.at, locale)}</time>
+              </span>
+              {it.orderId && it.event === 'order.created' ? <Link href={`/orders/${it.orderId}`} className="dev-link">{d('viewOrder')}</Link> : null}
+            </p>;
           }
-          if (it.kind === 'quote') return quoteCard(it.version, it.id);
-          const isOrder = it.event.startsWith('order.');
-          return <p key={it.id} className={`deal-event dev-line${isOrder ? ' is-order' : ''}`} data-event={it.event}>
-            <Icon name={isOrder ? 'check' : 'file'} size={16} />
-            <span className="dev-text">
-              <strong>{d(`ev_${it.event.replace('.', '_')}`)}</strong>
-              {it.note ? <span className="dev-note"> · {noteText(it.note)}</span> : null}
-              <time dateTime={it.at}> · {formatMyt(it.at, locale)}</time>
-            </span>
-            {it.orderId && it.event === 'order.created' ? <Link href={`/orders/${it.orderId}`} className="dev-link">{d('viewOrder')}</Link> : null}
-          </p>;
+          return <Fragment key={it.id}>{sep}{node}</Fragment>;
         })}
       </div>
       <div className="msg-composer">
@@ -181,7 +232,15 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
         </ActionForm>
         {canEditQuote ? (
           <p style={{ margin: '8px 0 0' }}>
-            <QuoteDialog defaultOpen={editOpen} buttonLabel={initial ? d('editQuote') : d('createQuote')} title={d('quoteEditorTitle')} hint={d('quoteEditorHint')} closeLabel={d('close')}>{editor}</QuoteDialog>
+            <QuoteDialog defaultOpen={editOpen} buttonLabel={initial ? d('editQuote') : d('createQuote')} title={d('quoteEditorTitle')} hint={d('quoteEditorHint')} closeLabel={d('close')}>
+              <dl className="qe-info">
+                <div><dt>{d('qeFrom')}</dt><dd>{sellerName}</dd></div>
+                <div><dt>{d('qeTo')}</dt><dd>{buyerName}</dd></div>
+                <div><dt>{d('reference')}</dt><dd>{w.quote ? quoteRef(w.quote.id) : d('qeRefNew')}</dd></div>
+                <div><dt>{d('qeCurrency')}</dt><dd>MYR</dd></div>
+              </dl>
+              {editor}
+            </QuoteDialog>
           </p>
         ) : null}
       </div>

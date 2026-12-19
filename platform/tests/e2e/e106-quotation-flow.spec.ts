@@ -59,7 +59,7 @@ test('E106 enquiry, quotation with full totals, notification link, multi-line me
   await expect(sp.locator('#unitPrice1')).toHaveValue('abc');
   await sp.locator('#unitPrice1').fill('2.50');
   await sp.getByRole('button', { name: msg('en', 'p4.saveDraft') }).click();
-  await expect(sp.getByRole('dialog')).toContainText('MYR 286.20');
+  await expect(sp.getByRole('dialog').locator('.qcard-total')).toContainText('MYR 286.20');
 
   // unsaved edits block Send until they are saved
   const send = sp.getByRole('button', { name: msg('en', 'p4.sendQuote') });
