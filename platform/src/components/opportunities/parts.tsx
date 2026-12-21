@@ -2,6 +2,8 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import StatusIndicator, { type IndicatorTone } from '@/components/shared/StatusIndicator';
 import { Link } from '@/i18n/navigation';
+import { coverSrcSet, coverUrl } from '@/lib/insights';
+import { photoFor, photoSrc } from '@/lib/opportunity-photos';
 import { daysLeft, opportunityState, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
 
 /* Icons: Lucide (ISC licence), inlined so no icon package is added. Decorative unless a label is given. */
@@ -29,12 +31,28 @@ export function LucideIcon({ name, size = 18, label }: { name: keyof typeof PATH
 
 export const TYPE_ICON: Record<PublicOpportunityType, string> = { grant: 'landmark', financing: 'wallet', training: 'graduation', event: 'calendar', tender: 'file', resource: 'book', announcement: 'megaphone', news: 'newspaper', programme: 'landmark' };
 
-/** Original INOK artwork (not a photograph): used when a record has no authorised image. Never presented as a photo of the programme or event. */
-export function Artwork({ type }: { type: PublicOpportunityType }) {
+/**
+ * The picture of an opportunity: an editorial cover when the item has its own (news), otherwise the illustrative photograph for its
+ * type. Always labelled "Illustrative image" when it is not the item's own picture; the credit is in alt-adjacent text on the preview.
+ */
+export async function TypePhoto({ type, locale, cover, eager }: { type: PublicOpportunityType; locale: string; cover?: PublicOpportunity['cover']; eager?: boolean }) {
+  const t = await getTranslations({ locale, namespace: 'pubopp.card' });
+  const src = cover ? coverUrl(cover.path) : null;
+  if (src) {
+    const srcSet = coverSrcSet(cover!.path);
+    return <span className="xopp-media"><img src={src} srcSet={srcSet} sizes={srcSet ? '(max-width: 899px) 100vw, 40rem' : undefined} alt={cover!.alt} width={1600} height={900} loading={eager ? 'eager' : 'lazy'} decoding="async" /></span>;
+  }
+  const ph = photoFor(type);
+  const set = (ext: 'avif' | 'webp') => ([480, 960, 1440] as const).map((w) => `${photoSrc(ph.key, w, ext)} ${w}w`).join(', ');
+  const sizes = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 24rem';
   return (
-    <span className={`xopp-art xopp-art-${type}`} aria-hidden="true">
-      <span className="xopp-art-awning" />
-      <LucideIcon name={TYPE_ICON[type]} size={56} />
+    <span className="xopp-media">
+      <picture>
+        <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
+        <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
+        <img src={photoSrc(ph.key, 960, 'webp')} alt={ph.alt} width={960} height={540} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      </picture>
+      <span className="xopp-ill">{t('illustrative')}</span>
     </span>
   );
 }

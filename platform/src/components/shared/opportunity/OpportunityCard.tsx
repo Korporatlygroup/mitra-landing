@@ -44,6 +44,8 @@ export interface OpportunityCardProps {
   action?: ReactNode;
   viewLabel: string;
   layout?: 'grid' | 'list';
+  /** A picture across the top of the card (public cards). */
+  media?: ReactNode;
   /** Extra attributes on the list item (for example data-programme). */
   data?: Record<`data-${string}`, string>;
 }
@@ -52,10 +54,11 @@ export interface OpportunityCardProps {
  * The shared card of every opportunity type: type and status, title, provider, one headline figure, a short summary, the facts that
  * matter for this type, then View and Save. Type-specific cards are in ./cards. Always use inside a list (<ul>).
  */
-export default function OpportunityCard({ kind, kindLabel, title, href, provider, providerLabel, status, headline, summary, summaryLang, facts, extra, action, viewLabel, layout = 'grid', data }: OpportunityCardProps) {
+export default function OpportunityCard({ kind, kindLabel, title, href, provider, providerLabel, status, headline, summary, summaryLang, facts, extra, action, viewLabel, layout = 'grid', media, data }: OpportunityCardProps) {
   const Icon = KIND_ICONS[kind];
   return (
     <li className={`opc opc-${kind} opc-${layout}`} {...data}>
+      {media ? <div className="opc-media">{media}</div> : null}
       <div className="opc-top">
         <span className="opc-ico" aria-hidden="true">
           <Icon size={20} strokeWidth={1.9} />

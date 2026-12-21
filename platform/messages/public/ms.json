@@ -50,7 +50,8 @@
       "published": "Diterbitkan",
       "opens": "Tarikh buka",
       "agency": "Agensi",
-      "status": "Keadaan"
+      "status": "Keadaan",
+      "illustrative": "Imej ilustrasi"
     },
     "hub": {
       "title": "Peluang perniagaan",
@@ -85,7 +86,8 @@
       "breadcrumb": "Jejak navigasi",
       "related": "Peluang berkaitan",
       "agency": "Agensi",
-      "verifiedLabel": "Disemak kali terakhir oleh INOK"
+      "verifiedLabel": "Disemak kali terakhir oleh INOK",
+      "photoCredit": "Foto: {name} di Unsplash. Imej ilustrasi, bukan program atau acara sebenar."
     },
     "funding": {
       "label": "Pembiayaan diterbitkan",

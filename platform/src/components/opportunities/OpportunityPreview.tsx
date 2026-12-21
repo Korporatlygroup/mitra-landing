@@ -3,11 +3,11 @@ import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { Link } from '@/i18n/navigation';
 import { siteOrigin } from '@/lib/insights';
+import { photoFor } from '@/lib/opportunity-photos';
 import { related, type PublicOpportunity } from '@/lib/public-opportunity';
 import { listPublicHub } from '@/server/public-opportunities';
 import './opportunities.css';
-import { CardMedia } from './OpportunityCard';
-import { AgencyMetadata, ApplicationStatus, FundingSummary, LucideIcon, MembershipGate, TYPE_ICON } from './parts';
+import { AgencyMetadata, TypePhoto, ApplicationStatus, FundingSummary, LucideIcon, MembershipGate, TYPE_ICON } from './parts';
 import RelatedOpportunities from './RelatedOpportunities';
 
 /**
@@ -45,7 +45,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
       }} />
       <Breadcrumbs label={t('preview.breadcrumb')} items={[{ label: t('preview.home'), href: '/' }, { label: t('hub.title'), href: '/opportunities' }, { label: item.title }]} />
       <article className="xopp-detail" data-testid="public-opportunity" aria-labelledby="xopp-detail-h">
-        <div className="xopp-detail-media"><CardMedia item={item} eager /></div>
+        <div className="xopp-detail-media"><TypePhoto type={item.type} locale={locale} cover={item.cover} eager />{item.cover ? null : <p className="xopp-credit">{t('preview.photoCredit', { name: photoFor(item.type).photographer })}</p>}</div>
         <header>
           <p className="xopp-top">
             <span className="xopp-cat"><LucideIcon name={TYPE_ICON[item.type]} size={16} />{t(`type.${item.type}`)}</span>

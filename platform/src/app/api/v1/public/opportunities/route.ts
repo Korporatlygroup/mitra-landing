@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * Read-only, anonymous list of preview cards for the INOK landing page (fetched at its build time) and any other public surface.
- * Allow-listed fields only: title, provider, a short summary, dates, place and the canonical address. No eligibility rules,
+ * Allow-listed fields only: title, provider, a short summary, dates, place, a published and verified funding amount (when there is one) and the canonical address. No eligibility rules,
  * application or source links, documents, contacts or internal records. The address is the same page for every visitor; the full
  * detail behind it needs an account. GET only, cacheable for a few minutes.
  */
@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   const origin = siteOrigin();
   const items = res.data.map((o) => ({
     type: o.type, title: o.title, provider: o.provider, summary: o.summary, closes_on: o.closesOn, starts_on: o.startsOn,
-    location: o.location, status: o.status, url: `${origin}/en${o.path}`,
+    location: o.location, status: o.status, funding_min: o.funding?.min ?? null, funding_max: o.funding?.max ?? null, url: `${origin}/en${o.path}`,
   }));
   return Response.json(
     { generated_at: new Date().toISOString(), items },

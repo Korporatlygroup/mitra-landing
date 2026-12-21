@@ -50,7 +50,8 @@
       "published": "Published",
       "opens": "Opens",
       "agency": "Agency",
-      "status": "Status"
+      "status": "Status",
+      "illustrative": "Illustrative image"
     },
     "hub": {
       "title": "Business opportunities",
@@ -85,7 +86,8 @@
       "breadcrumb": "Breadcrumb",
       "related": "Related opportunities",
       "agency": "Agency",
-      "verifiedLabel": "Last checked by INOK"
+      "verifiedLabel": "Last checked by INOK",
+      "photoCredit": "Photo: {name} on Unsplash. Illustrative image, not the actual programme or event."
     },
     "funding": {
       "label": "Published funding",
