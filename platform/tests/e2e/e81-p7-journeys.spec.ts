@@ -3,7 +3,7 @@ import { createAdmin, actorGoto, call, type Admin } from './support/p5-admin';
 import { createOrgAs, createUser, serviceClient, signedClient, sql, uniq, type TestUser } from './support/db';
 import { msg } from './support/i18n';
 import { axeClean } from './support/p5-buyer';
-import { loginUi } from './support/ui';
+import { counted, loginUi, openWizardStep } from './support/ui';
 
 // E81 (Phase 7 completion): the journeys of the Government Assistance Navigator, through the browser and the real RPCs.
 // A public discovery, B personalised matching, C application tracking, D source update with the second-editor rule,
@@ -83,22 +83,22 @@ test('A member discovery: search, filter, requirements, documents, dates not con
   await expect(card(page, 'grant')).toBeVisible();
 
   await page.goto(`/en/business-help/${slugs.grant}`);
-  for (const k of ['detail.offers', 'detail.whoFor', 'detail.documentsToPrepare', 'detail.dates', 'detail.sourceTitle']) {
+  for (const k of ['hub.d.overview', 'hub.d.for', 'hub.d.documents', 'hub.d.dates', 'hub.d.sourceTitle']) {
     await expect(page.getByRole('heading', { level: 2, name: t('en', k) })).toBeVisible();
   }
   await expect(page.locator('main')).toContainText('SSM registration');
   await expect(page.locator('main')).toContainText('Selangor sahaja'); // the agency's own wording
-  await expect(page.locator('main')).toContainText(t('en', 'detail.notConfirmed')); // no opening date was published
+  await expect(page.locator('main')).toContainText(t('en', 'hub.d.missingTitle')); // no opening date was published: said once
   await expect(page.locator('a[href="https://www.mitra.gov.my/ms/modal-insan"]').first()).toBeVisible();
   await expect(page.getByRole('link', { name: new RegExp(t('en', 'detail.applyOfficial')) })).toHaveAttribute('href', 'https://www.mitra.gov.my/apply');
-  await expect(page.getByRole('link', { name: t('en', 'detail.checkButton') })).toBeVisible();
+  await expect(page.getByRole('link', { name: t('en', 'hub.d.check') })).toBeVisible();
   await expect(page.locator('main')).not.toContainText(/guaranteed|officially eligible|approved by/i);
   await axeClean(page, 'detail');
 
   // A programme with no confirmed dates or application route never claims to be open, and offers no fake apply button.
   await page.goto(`/en/business-help/${slugs.nodate}`);
   await expect(page.getByRole('link', { name: new RegExp(t('en', 'detail.applyOfficial')) })).toHaveCount(0);
-  await expect(page.locator('main')).toContainText(t('en', 'detail.notConfirmed'));
+  await expect(page.locator('main')).toContainText(t('en', 'hub.d.missingTitle'));
 });
 
 test('B + C personalised matching, saving and self-reported application tracking', async ({ page }) => {
@@ -106,22 +106,23 @@ test('B + C personalised matching, saving and self-reported application tracking
   await loginUi(page, owner, 'en');
   await page.goto('/en/business-help');
   // The programmes page opens on the programmes with tabs (the older dashboard sections were replaced by the opportunities layout).
-  for (const k of ['tabRec', 'tabSaved']) await expect(page.getByRole('link', { name: new RegExp(`^${t('en', `opps.${k}`)}\\s*\\d*$`) })).toBeVisible();
+  for (const k of ['hub.recommended', 'hub.saved']) await expect(page.getByRole('link', { name: counted(t('en', k)) })).toBeVisible();
 
   // Nothing answered: unknown is not satisfied. Organisation-only programmes are never recommended to a shop owner.
   await page.goto(`/en/business-help/find?org=${orgId}`);
   await page.waitForLoadState('networkidle');
-  await expect(card(page, 'grant')).toContainText(t('en', 'match.more_information_needed'));
+  await expect(card(page, 'grant')).toContainText(t('en', 'hub.w.s.info'));
   await expect(card(page, 'org')).toContainText(t('en', 'match.for_organisations'));
   await page.goto('/en/business-help');
   await expect(page.locator('[data-programme]').filter({ hasText: `Beta Association Fund ${tag}` }).first()).toHaveCount(0).catch(() => undefined);
 
   // Answer the one question this programme asks.
   await page.goto(`/en/business-help/find?org=${orgId}`);
+  await openWizardStep(page, 2);
   await page.locator('#gp-state').selectOption('Selangor');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
   await expect(page.getByText(t('en', 'find.saved'))).toBeVisible();
-  await expect(card(page, 'grant')).toContainText(t('en', 'match.potential_match'));
+  await expect(card(page, 'grant')).toContainText(t('en', 'hub.w.s.suitable'));
 
   // Per-requirement explanation with source; conditions only the agency can check are said to be so.
   await page.goto(`/en/business-help/${slugs.grant}?org=${orgId}`);
@@ -136,10 +137,12 @@ test('B + C personalised matching, saving and self-reported application tracking
   // Another state: the same programme now "may not meet".
   await page.goto(`/en/business-help/find?org=${orgId}`);
   await page.locator('#gov-profile-h').click();
+  await openWizardStep(page, 2);
   await page.locator('#gp-state').selectOption('Johor');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
-  await expect(card(page, 'grant')).toContainText(t('en', 'match.known_requirement_not_met'));
+  await expect(card(page, 'grant')).toContainText(t('en', 'hub.w.s.unmet'));
   await page.locator('#gov-profile-h').click();
+  await openWizardStep(page, 2);
   await page.locator('#gp-state').selectOption('Selangor');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
 
@@ -157,6 +160,7 @@ test('B + C personalised matching, saving and self-reported application tracking
   const stage = () => sql<{ s: string }>(`select tracking_status as s from public.gov_saved where org_id = $1 and programme_id = $2`, [orgId, ids.grant]).then((r) => r[0]?.s);
   const storedVersion = saved.locator('input[name=version]');
   const version0 = await storedVersion.inputValue();
+  await saved.locator('.trk > summary').click();
   await saved.locator('select[name=tracking_status]').selectOption('ready_to_apply');
   await saved.getByRole('button', { name: t('en', 'saved.update') }).click();
   await expect.poll(stage).toBe('ready_to_apply');
@@ -320,8 +324,8 @@ test('G multilingual: Tamil and Bahasa Melayu pages, the language switch keeps t
     await expect(card(page, 'grant')).toContainText(t(L, 'card.status'));
     await axeClean(page, `${L} find`);
     await page.goto(`/${L}/business-help/${slugs.grant}`);
-    await expect(page.getByRole('heading', { level: 2, name: t(L, 'detail.offers') })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: t(L, 'detail.documentsToPrepare') })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: t(L, 'hub.d.overview') })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: t(L, 'hub.d.documents') })).toBeVisible();
     await expect(page.locator('main')).toContainText('Selangor sahaja'); // the agency's words are never translated away
     await axeClean(page, `${L} detail`);
   }
@@ -330,7 +334,7 @@ test('G multilingual: Tamil and Bahasa Melayu pages, the language switch keeps t
   await page.context().clearCookies();
   await loginUi(page, owner, 'ms');
   await page.goto('/ms/business-help');
-  await expect(page.getByRole('link', { name: new RegExp(`^${t('ms', 'opps.tabRec')}\\s*\\d*$`) })).toBeVisible();
+  await expect(page.getByRole('link', { name: counted(t('ms', 'hub.recommended')) })).toBeVisible();
   await page.goto('/ta/business-help/saved');
   await expect(page.locator('main')).toContainText(t('ta', 'saved.reportedNote'));
   await axeClean(page, 'ta saved');

@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
+import StatusIndicator from '@/components/shared/StatusIndicator';
 import { Link } from '@/i18n/navigation';
+import { matchStatus } from '@/lib/gov-opportunities';
 import type { MatchResult, RuleResult, RuleStatus } from '@/lib/gov-matching';
 import { safeHttpsUrl, textLang } from '@/lib/gov-ui';
 
@@ -18,6 +20,7 @@ export default async function MatchExplanation({ match, locale, orgId, level = 2
   const t = await getTranslations({ locale, namespace: 'gov' });
   const H = (level === 2 ? 'h2' : 'h3') as 'h2' | 'h3';
   const Sub = (level === 2 ? 'h3' : 'h4') as 'h3' | 'h4';
+  const status = matchStatus(match.label);
   const counts = {
     met: match.rules.filter((r) => r.status === 'met').length,
     notMet: match.rules.filter((r) => r.status === 'not_met').length,
@@ -31,8 +34,12 @@ export default async function MatchExplanation({ match, locale, orgId, level = 2
         ? t('match.usedVoluntary')
         : t('match.usedValue', { field: t(`match.field.${r.field}`), value: String(r.usedValue) });
   return (
-    <section aria-labelledby="gov-match-h" className="card" id="gov-match">
-      <H id="gov-match-h">{t('card.check')}</H>
+    <section aria-labelledby="gov-match-h" className="dtl-sec" id="gov-match">
+      <div className="dtl-sechead">
+        <H id="gov-match-h">{t('card.check')}</H>
+        <span className="dtl-src dtl-src-inok">{t('hub.prov.inok')}</span>
+      </div>
+      {status ? <StatusIndicator label={t(`hub.w.s.${status}`)} tone={status === 'suitable' ? 'success' : status === 'unmet' ? 'danger' : 'warning'} /> : null}
       <p>
         <strong>{t(`match.${match.label}`)}</strong>
       </p>
