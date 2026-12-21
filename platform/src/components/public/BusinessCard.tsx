@@ -75,7 +75,7 @@ export default async function BusinessCard({ b, locale, withDesc, logoId, banner
           {t('dirx.viewProfile')}
         </Link>
         {b.accepting_requests ? (
-          <Link href={`/directory/${b.slug}?message=1`} className="btn btn-primary" aria-label={`${t('dirx.message')}: ${b.name}`}>
+          <Link href={`/directory/${b.slug}/message`} className="btn btn-primary" aria-label={`${t('dirx.message')}: ${b.name}`}>
             <MessageSquare size={16} aria-hidden="true" />
             {t('dirx.message')}
           </Link>

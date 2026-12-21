@@ -4,14 +4,14 @@ import { createOrgAs, createUser, sql, uniq } from './support/db';
 import { msg } from './support/i18n';
 import { expectNoHorizontalScroll, freshContext, loginUi } from './support/ui';
 
-// E150: logo and cover image. An upload is private until the listing is approved; removal also waits for approval.
+// E152: logo and cover image. An upload is private until the listing is approved; removal also waits for approval.
 const t = (k: string, v?: Record<string, string>) => msg('en', k, v);
 const as = (userId: string, statements: string, aal = 'aal1') =>
   sql(`do $do$ begin perform set_config('request.jwt.claims', json_build_object('sub','${userId}','role','authenticated','aal','${aal}')::text, true); set local role authenticated; ${statements} end $do$`);
 
 const slot = (page: Page, kind: string) => page.locator(`.lm-slot[data-kind=${kind}]`);
 
-test('E150 owner uploads a logo; visitors see it only after approval; a stranger cannot upload', async ({ page, browser }) => {
+test('E152 owner uploads a logo; visitors see it only after approval; a stranger cannot upload', async ({ page, browser }) => {
   test.setTimeout(240_000);
   const tag = uniq('media').replace(/-/g, '');
   const owner = await createUser('e150');
@@ -61,7 +61,7 @@ test('E150 owner uploads a logo; visitors see it only after approval; a stranger
   await expect(v.getByRole('img', { name: t('dirx.logoAlt', { name }) })).toBeVisible();
   await v.goto(`/en/directory?q=${tag}`);
   await expect(v.getByRole('img', { name: t('dirx.logoAlt', { name }) })).toBeVisible();
-  await expect(v.getByRole('link', { name: `${t('dirx.message')}: ${name}` })).toHaveAttribute('href', `/en/directory/${row!.slug}?message=1`);
+  await expect(v.getByRole('link', { name: `${t('dirx.message')}: ${name}` })).toHaveAttribute('href', `/en/directory/${row!.slug}/message`);
   await expectNoHorizontalScroll(v);
 
   // removal: still public until approved again

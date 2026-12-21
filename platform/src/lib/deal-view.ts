@@ -99,3 +99,13 @@ export const quoteRef = (quotationId: string) => `Q-${quotationId.replace(/-/g, 
 
 /** A date-only value (YYYY-MM-DD) as a Date at midnight Malaysia time, so formatting in Asia/Kuala_Lumpur never moves it a day. */
 export const mytDay = (v: string) => new Date(`${v.slice(0, 10)}T00:00:00+08:00`);
+
+/** The Malaysian calendar day (YYYY-MM-DD) an instant falls on: the key the thread groups messages under, whatever the browser's zone. */
+export const mytDayKey = (iso: string): string => new Date(new Date(iso).getTime() + 8 * 3600_000).toISOString().slice(0, 10);
+
+/** Which separator a day gets in the thread: today, yesterday or its own date. */
+export function dayRelation(dayKey: string, now: Date): 'today' | 'yesterday' | 'date' {
+  const today = mytDayKey(now.toISOString());
+  if (dayKey === today) return 'today';
+  return dayKey === mytDayKey(new Date(now.getTime() - 86_400_000).toISOString()) ? 'yesterday' : 'date';
+}

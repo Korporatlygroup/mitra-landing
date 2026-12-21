@@ -53,24 +53,27 @@ export default async function ConversationList({ db, locale, activeId, myOrgIds 
     <ConversationFilter label={t('biz2.messages.search')} noMatch={t('biz2.messages.noMatch')}>
     <nav aria-label={t('biz2.messages.list')} className="chat-list">
       {sorted.map((r) => {
-        const pal = paletteFor(r.id);
         const l = last.get(r.id);
         const n = r.id === activeId ? 0 : (unread.get(r.id) ?? 0);
         const name = names.get(r.id) ?? t('enq.customerHidden');
-        const role = myOrgIds.length ? (myOrgIds.includes(r.buyer_org_id) ? u('roleBuyer') : u('roleSeller')) : null;
+        const pal = paletteFor(name);
+        const role = myOrgIds.length ? (myOrgIds.includes(r.buyer_org_id) ? u('youBuyer') : u('youSeller')) : null;
         return (
           <Link key={r.id} href={`/enquiries/${r.id}`} className={`chat${n ? ' has-new' : ''}`} data-chat={`${name} ${r.topic} ${l?.body ?? r.opening_note ?? ''}`} aria-current={r.id === activeId ? 'page' : undefined}>
-            <span className="av" style={{ background: pal.tint, color: pal.c1 }} aria-hidden="true">
+            <span className="av chat-av" style={{ background: pal.tint, color: pal.c1 }} aria-hidden="true">
               {initialsOf(name)}
+              {n ? <i className="chat-dot" /> : null}
             </span>
             <span className="chat-main">
-              <strong className="chat-name">{name}</strong>
-              <span className="chat-topic">{r.topic}</span>
-              <span className="chat-last">
-                <span className="ellipsis">{l?.body ?? r.opening_note ?? t(`enq.statuses.${r.status}`)}</span>
+              <span className="chat-row">
+                <strong className="chat-name">{name}</strong>
                 <time dateTime={l?.at ?? r.created_at}>
                   {fmt.dateTime(new Date(l?.at ?? r.created_at), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kuala_Lumpur' })}
                 </time>
+              </span>
+              <span className="chat-topic">{r.topic}</span>
+              <span className="chat-last">
+                <span className="ellipsis">{l?.body ?? r.opening_note ?? t(`enq.statuses.${r.status}`)}</span>
               </span>
               <span className="chat-tags">
                 <span className="chip-x">{t(`enq.statuses.${r.status}`)}</span>

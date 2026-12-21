@@ -28,11 +28,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: name, description, robots: { index: Boolean(r?.ok), follow: true }, alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}/directory/${slug}`])) }, openGraph: { type: 'profile', url, title: name, description } };
 }
 
-export default async function ListingPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ ask?: string; message?: string }> }) {
+export default async function ListingPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ ask?: string }> }) {
   const { locale, slug } = await params;
   const sp = await searchParams;
-  const message = sp.message === '1';
-  const ask = message || sp.ask === '1';
+  const ask = sp.ask === '1';
   const t = await getTranslations({ locale });
   const { supabase, user } = await getOptionalUser();
   if (!supabase) notFound();
@@ -44,7 +43,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
   const memberships = user ? await listMyMemberships(supabase, user.id) : [];
   const orgs = eligibleBuyerOrgs(memberships);
   // Signing in returns here with the same dialog open.
-  const next = encodeURIComponent(`/${locale}/directory/${slug}${ask ? (message ? '?message=1' : '?ask=1') : ''}`);
+  const next = encodeURIComponent(`/${locale}/directory/${slug}`);
 
   const reviewList =
     (publishedReviews?.length ?? 0) > 0 ? (
@@ -82,7 +81,7 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
             {t('dir2.back')}
           </Link>
         }
-        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} next={next} autoOpen={ask} autoMode={message ? 'message' : 'quote'} />}
+        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} autoOpen={ask} />}
         reviews={reviewList}
       />
 
