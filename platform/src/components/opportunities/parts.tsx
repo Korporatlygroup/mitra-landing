@@ -1,0 +1,99 @@
+import { getFormatter, getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
+import { Link } from '@/i18n/navigation';
+import { daysLeft, opportunityState, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
+
+/* Icons: Lucide (ISC licence), inlined so no icon package is added. Decorative unless a label is given. */
+const PATHS: Record<string, ReactNode> = {
+  lock: <><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>,
+  calendar: <><path d="M8 2v4M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></>,
+  pin: <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></>,
+  landmark: <><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 3 7h18Z" /></>,
+  wallet: <><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></>,
+  graduation: <><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0Z" /><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></>,
+  file: <><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8" /></>,
+  book: <><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></>,
+  megaphone: <><path d="m3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6" /></>,
+  newspaper: <><path d="M15 18h-5M18 14h-8" /><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /><rect width="8" height="4" x="10" y="6" rx="1" /></>,
+  search: <><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>,
+  arrow: <><path d="M5 12h14M12 5l7 7-7 7" /></>,
+};
+export function LucideIcon({ name, size = 18, label }: { name: keyof typeof PATHS | string; size?: number; label?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+      {PATHS[name]}
+    </svg>
+  );
+}
+
+export const TYPE_ICON: Record<PublicOpportunityType, string> = { grant: 'landmark', financing: 'wallet', training: 'graduation', event: 'calendar', tender: 'file', resource: 'book', announcement: 'megaphone', news: 'newspaper', programme: 'landmark' };
+
+/** Original INOK artwork (not a photograph): used when a record has no authorised image. Never presented as a photo of the programme or event. */
+export function Artwork({ type }: { type: PublicOpportunityType }) {
+  return (
+    <span className={`xopp-art xopp-art-${type}`} aria-hidden="true">
+      <span className="xopp-art-awning" />
+      <LucideIcon name={TYPE_ICON[type]} size={56} />
+    </span>
+  );
+}
+
+/** Active / upcoming / unconfirmed / published, in words. Nothing is called open unless the provider published it as open. */
+export async function ApplicationStatus({ item, locale }: { item: PublicOpportunity; locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'pubopp' });
+  const state = opportunityState(item);
+  return <span className={`xopp-state xopp-state-${state}`}>{t(`state.${state}`)}</span>;
+}
+
+/** The closing (or event) date, and how long is left. Calendar days are read as UTC; closing times in Malaysia time. */
+export async function DeadlineIndicator({ item, locale }: { item: PublicOpportunity; locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'pubopp' });
+  const fmt = await getFormatter({ locale });
+  const when = item.closesOn ?? item.startsOn;
+  if (!when) return null;
+  const label = item.closesOn ? 'card.closes' : item.type === 'event' ? 'card.starts' : item.type === 'announcement' || item.type === 'news' ? 'card.published' : 'card.opens';
+  const text = fmt.dateTime(new Date(when), { dateStyle: 'medium', timeZone: when.length === 10 ? 'UTC' : 'Asia/Kuala_Lumpur' });
+  const left = item.closesOn ? daysLeft(item.closesOn) : null;
+  return (
+    <span className="xopp-when">
+      <LucideIcon name="calendar" size={16} />
+      <span>
+        {t(label)}: <time dateTime={when}>{text}</time>
+        {left !== null && left >= 0 && left <= 30 ? <strong className="xopp-left"> {t('deadline', { n: left })}</strong> : null}
+      </span>
+    </span>
+  );
+}
+
+export function AgencyMetadata({ provider, label }: { provider: string | null; label: string }) {
+  return provider ? (
+    <p className="xopp-agency">
+      <span className="sr">{label}: </span>
+      {provider}
+    </p>
+  ) : null;
+}
+
+/** A published funding ceiling or amount. The public projection carries no amounts today, so this renders nothing until one is published; it never estimates. */
+export function FundingSummary({ amount }: { amount?: string | null }) {
+  return amount ? <p className="xopp-funding">{amount}</p> : null;
+}
+
+/** The one gate message: a plain block with the way in. The restricted content is not in the page at all. `next` is this same page. */
+export async function MembershipGate({ locale, next }: { locale: string; next: string }) {
+  const t = await getTranslations({ locale, namespace: 'pubopp.gate' });
+  const q = `?next=${encodeURIComponent(next)}`;
+  return (
+    <section className="xopp-gate" aria-labelledby="pubopp-gate" data-testid="gov-gate">
+      <span className="xopp-gate-ico" aria-hidden="true"><LucideIcon name="lock" size={22} /></span>
+      <div>
+        <h2 id="pubopp-gate">{t('title')}</h2>
+        <p>{t('body')}</p>
+        <div className="catalogue-action-row">
+          <Link href={`/signup${q}`} locale={locale} className="btn btn-primary">{t('register')}</Link>
+          <Link href={`/login${q}`} locale={locale} className="btn btn-secondary">{t('signIn')}</Link>
+        </div>
+      </div>
+    </section>
+  );
+}

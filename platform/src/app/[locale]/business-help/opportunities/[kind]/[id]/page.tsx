@@ -12,9 +12,15 @@ import { safeHttpsUrl, textLang } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
 import type { ReviewedAction } from '@/server/services/opportunities';
 import { getOptionalUser } from '@/server/session';
+import OpportunityPreview, { previewMetadata } from '@/components/opportunities/OpportunityPreview';
+import { siteOrigin } from '@/lib/insights';
+import { getPublicOpportunityPreview } from '@/server/public-opportunities';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  return pageTitle((await params).locale, 'gov.opps.title');
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; kind: string; id: string }> }) {
+  const { locale, kind, id } = await params;
+  // The approved public fields only (the same for every visitor, crawlers included).
+  const preview = await getPublicOpportunityPreview(kind, id);
+  return preview ? previewMetadata(preview, locale, siteOrigin()) : pageTitle(locale, 'gov.opps.title');
 }
 
 interface Item extends Omit<ReviewedRow, 'calendar_state'> {
@@ -35,8 +41,13 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
   if (!(KINDS as readonly string[]).includes(rawKind) || id.length > 160) notFound();
   const kind = rawKind as Kind;
   const { supabase, user } = await getOptionalUser();
-  if (!supabase || !user) notFound();
   const t = await getTranslations({ locale, namespace: 'gov' });
+  if (!supabase || !user) {
+    // Signed out: the approved public fields and the way in (returning to this exact address), never the members' record.
+    const preview = await getPublicOpportunityPreview(kind, id);
+    if (!preview) notFound();
+    return <OpportunityPreview locale={locale} item={preview} next={`/${locale}/business-help/opportunities/${kind}/${id}`} />;
+  }
   const fmt = opportunityFormat(await getFormatter({ locale }), locale);
   const [{ data, error }, actionResult, listResult] = await Promise.all([
     supabase.rpc('get_reviewed_opportunity_detail', { p_kind: kind, p_id: id }),
