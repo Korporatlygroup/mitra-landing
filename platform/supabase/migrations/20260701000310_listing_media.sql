@@ -20,8 +20,10 @@ create table public.business_listing_media (
   check (storage_path is not null or state = 'draft'),
   check ((storage_path is null) = (mime_type is null))
 );
--- No policy: rows are read and written only through the functions below.
+-- No grants: rows are read and written only through the functions below. The policy states who a row belongs to if one is ever added.
 alter table public.business_listing_media enable row level security;
+create policy business_listing_media_read on public.business_listing_media for select to authenticated
+  using (private.is_member(org_id) or private.has_platform_permission('listing:review'));
 revoke all on public.business_listing_media from public, anon, authenticated, service_role;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
