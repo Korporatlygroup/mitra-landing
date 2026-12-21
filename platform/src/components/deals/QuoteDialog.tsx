@@ -1,5 +1,6 @@
 'use client';
 
+import { FileText } from 'lucide-react';
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Drawer } from '@/components/ui/Overlay';
 
@@ -15,6 +16,7 @@ export default function QuoteDialog({ buttonLabel, title, hint, closeLabel, defa
   return (
     <>
       <button type="button" className="btn btn-secondary" onClick={() => setOpen(true)}>
+        <FileText size={18} aria-hidden="true" />
         {buttonLabel}
       </button>
       <Drawer wide open={open} onClose={() => setOpen(false)} title={title} closeLabel={closeLabel}>

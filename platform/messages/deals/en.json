@@ -243,7 +243,20 @@
     "qfClosed": "Closed",
     "qfLabel": "Filter quotations by status",
     "qfNone": "No quotations with this status.",
-    "msgTopic": "Direct message"
+    "msgTopic": "Direct message",
+    "loadingList": "Loading conversations",
+    "loadingThread": "Loading the conversation",
+    "crumbLabel": "You are here",
+    "crumbConversation": "Conversation",
+    "qcTitle": "Compare versions",
+    "qcCompare": "Compare with version {n}",
+    "qcStop": "Stop comparing",
+    "qcDetail": "Detail",
+    "qcDifference": "Difference",
+    "qcChanged": "Changed",
+    "qcSame": "Same",
+    "qhTitle": "Status history",
+    "qhNone": "Nothing has happened to this quotation yet."
   },
   "errors": {
     "order_not_open": "This agreement can no longer be changed.",

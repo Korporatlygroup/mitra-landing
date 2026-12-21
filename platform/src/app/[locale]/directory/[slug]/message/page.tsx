@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { headers } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import EmptyState from '@/components/shared/EmptyState';
+import ErrorState from '@/components/shared/ErrorState';
 import { Link } from '@/i18n/navigation';
 import { getListing } from '@/server/services/directory';
 import { startListingConversation } from '@/server/services/start-conversation';
@@ -34,8 +35,7 @@ export default async function MessageBusinessPage({ params, searchParams }: { pa
   if (error) {
     return (
       <div className="wide">
-        <EmptyState icon="message" title={d('msgStartFailed', { name })} text={e.has(error) ? e(error) : e('internal')} />
-        <p style={{ textAlign: 'center' }}>{back}</p>
+        <ErrorState title={d('msgStartFailed', { name })} text={e.has(error) ? e(error) : e('internal')} action={back} />
       </div>
     );
   }

@@ -231,7 +231,7 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
           <label htmlFor="reply-body">{d('composerLabel')}</label><textarea id="reply-body" name="body" maxLength={4000} required rows={2} />
         </ActionForm>
         {canEditQuote ? (
-          <p style={{ margin: '8px 0 0' }}>
+          <p className="msg-tools">
             <QuoteDialog defaultOpen={editOpen} buttonLabel={initial ? d('editQuote') : d('createQuote')} title={d('quoteEditorTitle')} hint={d('quoteEditorHint')} closeLabel={d('close')}>
               <dl className="qe-info">
                 <div><dt>{d('qeFrom')}</dt><dd>{sellerName}</dd></div>

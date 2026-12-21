@@ -1,9 +1,12 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import ConversationList from '@/components/messages/ConversationList';
 import { KeyValues } from '@/components/deals/DealParts';
 import DetailsPanel, { DealWorkspace, DetailsToggle } from '@/components/deals/DetailsPanel';
 import { versionLabel, versionTone } from '@/components/deals/QuotePreviewCard';
+import Breadcrumbs from '@/components/shared/Breadcrumbs';
+import { Skeleton } from '@/components/shared/Skeleton';
 import StatusBadge from '@/components/shared/StatusBadge';
 import Icon from '@/components/ui/Icon';
 import { initialsOf, paletteFor } from '@/components/ui/Tag';
@@ -25,6 +28,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const ORDER_TONE = (s: string) => (s === 'completed' ? 'green' : s === 'disputed' ? 'red' : s === 'cancelled' ? 'neutral' : 'gold') as 'green' | 'red' | 'neutral' | 'gold';
+
+function ListSkeleton({ label }: { label: string }) {
+  return (
+    <div role="status" aria-busy="true" aria-label={label} className="skel-list">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="skel-row" aria-hidden="true"><Skeleton width={40} height={40} /><span><Skeleton width="70%" height={14} /><Skeleton width="90%" /></span></div>
+      ))}
+    </div>
+  );
+}
+function ThreadSkeleton({ label }: { label: string }) {
+  return (
+    <div role="status" aria-busy="true" aria-label={label} className="skel-thread">
+      <Skeleton width="55%" height={44} className="skel-bub" /><Skeleton width="40%" height={44} className="skel-bub skel-me" /><Skeleton width="62%" height={64} className="skel-bub" />
+    </div>
+  );
+}
 
 /**
  * One conversation: the list on the left, the thread in the middle and the deal details (enquiry, quotation, agreement) in a collapsible
@@ -54,7 +74,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
   }
 
   const beforeIso = before && !Number.isNaN(Date.parse(before)) ? new Date(before).toISOString() : null;
-  const list = await ConversationList({ db, locale, activeId: id, myOrgIds: session.memberships.map((m) => m.org.id) });
+  const list = <Suspense fallback={<ListSkeleton label={d('loadingList')} />}><ConversationList db={db} locale={locale} activeId={id} myOrgIds={session.memberships.map((m) => m.org.id)} /></Suspense>;
     const buyerName = p.buyer_name ?? t('enq.customerHidden');
   const other = p.you_are === 'buyer' ? p.seller_name : buyerName;
   const pal = paletteFor(other ?? id);
@@ -80,7 +100,9 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
             {order ? <Link href={`/orders/${order.id}`} className="btn btn-primary btn-sm">{d('viewOrder')}</Link> : null}
             <DetailsToggle showLabel={d('showDetails')} hideLabel={d('hideDetails')} />
           </header>
+          <Suspense fallback={<ThreadSkeleton label={d('loadingThread')} />}>
           <P4Workspace db={db} enquiryId={id} side={p.you_are} buyerOrgId={e.buyer_org_id} sellerName={p.seller_name ?? ''} buyerName={buyerName} before={beforeIso} editOpen={edit === '1'} />
+          </Suspense>
         </section>
         <DetailsPanel title={u('context')} hideLabel={d('hideDetails')}>
           <KeyValues headingLevel={3} title={u('enquiry')} rows={[

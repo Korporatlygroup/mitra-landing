@@ -1,7 +1,7 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
-import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
+import StatusIndicator, { type IndicatorTone } from '@/components/shared/StatusIndicator';
 import { Link } from '@/i18n/navigation';
 import { money } from '@/lib/money';
 import { pageTitle } from '@/lib/metadata';
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** The list's filter tabs, by the status a person sees (an unanswered quotation past its validity date counts as expired, so as closed). */
 const FILTERS: Record<string, string[]> = { sent: ['sent'], revision_requested: ['revision_requested'], draft: ['draft'], accepted: ['accepted'], closed: ['declined', 'withdrawn', 'expired'] };
 
-const TONE: Record<string, BadgeTone> = { draft: 'gold', sent: 'brand', revision_requested: 'gold', accepted: 'green', declined: 'neutral', withdrawn: 'neutral', expired: 'gold' };
+const TONE: Record<string, IndicatorTone> = { draft: 'neutral', sent: 'info', revision_requested: 'warning', accepted: 'success', declined: 'danger', withdrawn: 'neutral', expired: 'warning' };
 
 /**
  * Every quotation the signed-in person may see, newest change first. Row-level security limits the rows to their own
@@ -56,7 +56,7 @@ export default async function QuotationsPage({ params, searchParams }: { params:
 
   return (
     <div className="wide">
-      <PageHeader title={t('work.quotations.title')} sub={t('work.quotations.sub')} />
+      <PageHeader title={t('work.quotations.title')} sub={t('work.quotations.sub')} breadcrumbs={{ label: t('deals.crumbLabel'), items: [{ label: t('work.tabs.messages'), href: '/enquiries' }, { label: t('work.quotations.title') }] }} />
       {rows.length === 0 ? (
         <EmptyState icon="file" title={t('work.quotations.empty')} text={t('work.quotations.emptyBody')} action={{ href: '/enquiries', label: t('work.tabs.messages') }} />
       ) : (
@@ -80,7 +80,7 @@ export default async function QuotationsPage({ params, searchParams }: { params:
                   <h2 style={{ fontSize: '1.0625rem' }}>
                     <Link href={href}>{e?.topic ?? t('work.quotations.title')}</Link>
                   </h2>
-                  <StatusBadge label={t(`deals.qs_${status}`)} tone={TONE[status] ?? 'neutral'} />
+                  <StatusIndicator label={t(`deals.qs_${status}`)} tone={TONE[status] ?? 'neutral'} />
                 </div>
                 <div className="meta">
                   <span>{names.get(q.enquiry_id as string) ?? t('enq.customerHidden')}</span>

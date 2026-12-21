@@ -243,7 +243,20 @@
     "qfClosed": "Ditutup",
     "qfLabel": "Tapis sebut harga mengikut status",
     "qfNone": "Tiada sebut harga dengan status ini.",
-    "msgTopic": "Mesej terus"
+    "msgTopic": "Mesej terus",
+    "loadingList": "Memuatkan perbualan",
+    "loadingThread": "Memuatkan perbualan ini",
+    "crumbLabel": "Anda di sini",
+    "crumbConversation": "Perbualan",
+    "qcTitle": "Bandingkan versi",
+    "qcCompare": "Bandingkan dengan versi {n}",
+    "qcStop": "Berhenti membandingkan",
+    "qcDetail": "Butiran",
+    "qcDifference": "Perbezaan",
+    "qcChanged": "Berubah",
+    "qcSame": "Sama",
+    "qhTitle": "Sejarah status",
+    "qhNone": "Belum ada apa-apa berlaku pada sebut harga ini."
   },
   "errors": {
     "order_not_open": "Perjanjian ini tidak boleh diubah lagi.",
