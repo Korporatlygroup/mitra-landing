@@ -11,7 +11,7 @@ const eicar = Buffer.from(['X5O!P%@AP[4\\PZX54(P^)7CC)7}$', 'EICAR-STANDARD-ANTI
 
 const started = Date.now();
 // The image ships a signature database that can be older than the Worker's 7-day limit (the guard in cloudflare/scanner-container.ts);
-// freshclam updates it when the container starts, so until that finishes the Worker correctly answers "unavailable: stale_signatures".
+// freshclam updates it on container start and the Worker asks clamd to reload it (cloudflare/scanner-container.ts), so until that finishes the Worker correctly answers "unavailable: stale_signatures".
 // Wait for a completed update, bounded, and fail with a clear message if it never arrives. The guard itself is not touched, and an
 // unscanned file is never accepted.
 const UPDATE_WAIT_MS = 300_000;

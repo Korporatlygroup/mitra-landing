@@ -10,6 +10,9 @@ const PORT = 3310;
 /** clamd needs about 40 s to load its signatures on half a vCPU; allow for a slow host and a first image pull. */
 const READY_TIMEOUT_MS = 150_000;
 const SCAN_TIMEOUT_MS = 60_000;
+/** How long a cold container may take to download a newer signature database and have clamd reload it. */
+const RELOAD_WAIT_MS = 240_000;
+const RELOAD_RETRY_MS = 8_000;
 /** Cost control: the instance stops this long after the last scan, and only due documents ever wake it. */
 const SLEEP_AFTER_MS = 5 * 60_000;
 
@@ -19,11 +22,13 @@ export class ClamAvScanner extends DurableObject {
   async scan(bytes: Uint8Array): Promise<ScanOutcome> {
     this.scanning++;
     try {
-      const version = await this.ready();
+      let version = await this.ready();
       if (!version) return unavailable('not_ready');
-      const age = Date.now() - version.signaturesAt.getTime();
-      // A freshly started container may still be updating an old image's database: the document is retried later.
-      if (age > MAX_SIGNATURE_AGE_DAYS * 86_400_000) return unavailable('stale_signatures');
+      // A cold container starts clamd on the database baked into the image while freshclam downloads a newer one; clamd is not told
+      // (freshclam finds no clamd yet), so it keeps the old one until the next scheduled check. Ask it to reload, bounded.
+      if (this.stale(version)) version = await this.reloadUntilFresh(version);
+      // Still stale after that: refuse (the guard is never loosened); the document is retried later.
+      if (this.stale(version)) return unavailable('stale_signatures');
       return parseClamdReply(await this.exchange(instreamFrames(bytes), SCAN_TIMEOUT_MS), version.engine);
     } catch (error) {
       console.error('scanner: scan failed', error instanceof Error ? error.message : String(error));
@@ -32,6 +37,26 @@ export class ClamAvScanner extends DurableObject {
       this.scanning--;
       await this.ctx.storage.setAlarm(Date.now() + SLEEP_AFTER_MS);
     }
+  }
+
+  private stale = (v: { signaturesAt: Date }) => Date.now() - v.signaturesAt.getTime() > MAX_SIGNATURE_AGE_DAYS * 86_400_000;
+
+  /** Sends RELOAD (clamd re-reads the database freshclam has written) and re-reads VERSION, for up to RELOAD_WAIT_MS. */
+  private async reloadUntilFresh(current: { engine: string; signaturesAt: Date }) {
+    const until = Date.now() + RELOAD_WAIT_MS;
+    let version = current;
+    while (this.stale(version) && Date.now() < until) {
+      try {
+        await this.exchange([new TextEncoder().encode('zRELOAD\0')], 15_000);
+        await new Promise((resolve) => setTimeout(resolve, RELOAD_RETRY_MS));
+        const next = parseVersion(await this.exchange([new TextEncoder().encode('zVERSION\0')], 5_000));
+        if (next) version = next;
+      } catch {
+        // clamd is busy reloading: try again
+      }
+    }
+    console.log('scanner: signatures', { stale: this.stale(version) });
+    return version;
   }
 
   /** Stops an idle container. */
