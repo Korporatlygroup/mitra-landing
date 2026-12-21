@@ -1181,7 +1181,9 @@
       "announcement": "Announcement",
       "programme": "Support programme"
     },
-    "dates": { "closes": "Closes", "starts": "Date", "opens": "Opens" }
+    "dates": { "closes": "Closes", "starts": "Date", "opens": "Opens" },
+    "photo": { "illustrative": "Illustrative image", "credit": "Photos: Unsplash contributors, shown as illustrations only (not the actual programme or event).", "alts": { "grant": "Colourful shophouses on a street corner in Kuala Lumpur", "financing": "Glass and steel office tower seen from below", "training": "A trainer presenting to a small group seated at a table", "event": "A busy trade exhibition hall with many booths", "tender": "Aerial view of a coastal highway interchange beside a city", "resource": "Printed forms and a pen on a wooden desk", "announcement": "The Kuala Lumpur skyline with the Petronas Towers at night", "programme": "Colourful shophouses on a street corner in Kuala Lumpur" } },
+    "upTo": "Up to"
   },
   "notFound": {
     "title": "Page not found | INOK",

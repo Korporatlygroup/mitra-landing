@@ -1,0 +1,109 @@
+{
+  "licence": {
+    "name": "Unsplash License",
+    "url": "https://unsplash.com/license",
+    "summary": "Free to use for commercial and non-commercial purposes without permission or attribution; credit is given anyway. Not a photo of any actual programme, agency, event or business: shown with the label 'Illustrative image'."
+  },
+  "processing": "Downloaded from images.unsplash.com, cropped to 16:9 and resized to 480/960/1440 px, saved as AVIF and WebP.",
+  "retrieved": "2026-12-21",
+  "photos": [
+    {
+      "key": "grant",
+      "alt": "Colourful shophouses on a street corner in Kuala Lumpur",
+      "photographer": "Annie Hatuanh",
+      "source": "https://unsplash.com/photos/Pl3ARurLdic",
+      "files": [
+        "grant-480.avif",
+        "grant-480.webp",
+        "grant-960.avif",
+        "grant-960.webp",
+        "grant-1440.avif",
+        "grant-1440.webp"
+      ]
+    },
+    {
+      "key": "financing",
+      "alt": "Glass and steel office tower seen from below",
+      "photographer": "Ruslan Valeev",
+      "source": "https://unsplash.com/photos/nt_LpPGKOWU",
+      "files": [
+        "financing-480.avif",
+        "financing-480.webp",
+        "financing-960.avif",
+        "financing-960.webp",
+        "financing-1440.avif",
+        "financing-1440.webp"
+      ]
+    },
+    {
+      "key": "training",
+      "alt": "A trainer presenting to a small group seated at a table",
+      "photographer": "Vitaly Gariev",
+      "source": "https://unsplash.com/photos/w4j16upQBqE",
+      "files": [
+        "training-480.avif",
+        "training-480.webp",
+        "training-960.avif",
+        "training-960.webp",
+        "training-1440.avif",
+        "training-1440.webp"
+      ]
+    },
+    {
+      "key": "event",
+      "alt": "A busy trade exhibition hall with many booths",
+      "photographer": "Euronewsweek Media",
+      "source": "https://unsplash.com/photos/KVvEpFVq_-U",
+      "files": [
+        "event-480.avif",
+        "event-480.webp",
+        "event-960.avif",
+        "event-960.webp",
+        "event-1440.avif",
+        "event-1440.webp"
+      ]
+    },
+    {
+      "key": "tender",
+      "alt": "Aerial view of a coastal highway interchange beside a city",
+      "photographer": "Drone Master",
+      "source": "https://unsplash.com/photos/5TZQdwl_h_U",
+      "files": [
+        "tender-480.avif",
+        "tender-480.webp",
+        "tender-960.avif",
+        "tender-960.webp",
+        "tender-1440.avif",
+        "tender-1440.webp"
+      ]
+    },
+    {
+      "key": "resource",
+      "alt": "Printed forms and a pen on a wooden desk",
+      "photographer": "2H Media",
+      "source": "https://unsplash.com/photos/PUd6C90Isp0",
+      "files": [
+        "resource-480.avif",
+        "resource-480.webp",
+        "resource-960.avif",
+        "resource-960.webp",
+        "resource-1440.avif",
+        "resource-1440.webp"
+      ]
+    },
+    {
+      "key": "announcement",
+      "alt": "The Kuala Lumpur skyline with the Petronas Towers at night",
+      "photographer": "Egor",
+      "source": "https://unsplash.com/photos/dfIAvNhmPcM",
+      "files": [
+        "announcement-480.avif",
+        "announcement-480.webp",
+        "announcement-960.avif",
+        "announcement-960.webp",
+        "announcement-1440.avif",
+        "announcement-1440.webp"
+      ]
+    }
+  ]
+}

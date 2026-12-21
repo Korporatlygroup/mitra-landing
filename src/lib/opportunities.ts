@@ -14,11 +14,13 @@ export type Opportunity = {
   closesOn: string | null;
   startsOn: string | null;
   status: 'open' | 'upcoming' | null;
+  fundingMax: number | null;
   url: string;
 };
 
 const DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:?\d{2}))?$/;
 const text = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.replace(/\s+/g, ' ').trim().slice(0, max) : null);
+const amount = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 1e10 ? Math.round(v) : null);
 const date = (v: unknown) => (typeof v === 'string' && DATE.test(v) && !Number.isNaN(Date.parse(v)) ? v : null);
 
 export function parseFeed(body: unknown, origin: string, now: Date = new Date()): Opportunity[] {
@@ -38,6 +40,7 @@ export function parseFeed(body: unknown, origin: string, now: Date = new Date())
         type: r.type as Opportunity['type'], title, url, closesOn, startsOn: date(r.starts_on),
         provider: text(r.provider, 120), summary: text(r.summary, 220),
         status: r.status === 'open' || r.status === 'upcoming' ? r.status : null,
+        fundingMax: amount(r.funding_max),
       }];
     })
     .slice(0, 3);
