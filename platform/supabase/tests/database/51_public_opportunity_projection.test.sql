@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(25);
 
 insert into public.opportunity_releases(id,source_sha256,record_count) values('r_pub_proj',repeat('a',64),9);
 insert into public.opportunity_research(release_id,kind,external_id,payload,payload_sha256,disposition,reason,reviewed_by,reviewed_at,review_until) values
@@ -16,6 +16,15 @@ insert into public.opportunity_research(release_id,kind,external_id,payload,payl
 ('r_pub_proj','resource','r pub bad id',jsonb_build_object('title','Unsafe identifier'),repeat('5',64),'published','Synthetic review',gen_random_uuid(),now(),now()+interval '1 day');
 update public.opportunity_research set review_until = now() - interval '1 second', reviewed_at = now() - interval '3 days' where release_id='r_pub_proj' and external_id='r-pub-expired';
 insert into public.opportunity_sources(release_id,source_id,payload) values('r_pub_proj','s1','{"url":"https://example.test/PRIVATE-SOURCE"}');
+
+insert into auth.users (id, aud, role, email, email_confirmed_at, created_at, updated_at) values ('00000000-0000-4000-8000-000000051001','authenticated','authenticated','r-pub-51@example.test',now(),now(),now());
+insert into public.gov_agencies (id, code, name, domain) values ('00000000-0000-4000-8000-000000051101','T51','Synthetic agency','example.test');
+insert into public.gov_sources (id, agency_id, name, source_type, adapter, allowed_hosts, allowed_method) values ('00000000-0000-4000-8000-000000051201','00000000-0000-4000-8000-000000051101','Synthetic manual source','manual','manual',array['example.test'],'manual_entry');
+insert into public.gov_programmes (id, source_id, agency_id, external_key, slug, name, funding_type, publication_state, verification_status, application_status, amount_min, amount_max, currency) values
+ ('00000000-0000-4000-8000-000000051301','00000000-0000-4000-8000-000000051201','00000000-0000-4000-8000-000000051101','k51a','r-pub-fund-ok','Funded ok','grant','published','verified','open',1000,50000,'MYR'),
+ ('00000000-0000-4000-8000-000000051302','00000000-0000-4000-8000-000000051201','00000000-0000-4000-8000-000000051101','k51b','r-pub-fund-unverified','Unverified','grant','published','pending_review','open',1000,50000,'MYR'),
+ ('00000000-0000-4000-8000-000000051303','00000000-0000-4000-8000-000000051201','00000000-0000-4000-8000-000000051101','k51c','r-pub-fund-hidden','Hidden','grant','hidden','verified','open',1000,50000,'MYR'),
+ ('00000000-0000-4000-8000-000000051304','00000000-0000-4000-8000-000000051201','00000000-0000-4000-8000-000000051101','k51d','r-pub-fund-none','No amount','grant','published','verified','open',null,null,null);
 
 set local role anon;
 select throws_ok('select count(*) from public.opportunity_research','42501','permission denied for table opportunity_research','anon still cannot read raw research');
@@ -43,5 +52,13 @@ select is((select proacl::text from pg_proc where proname='public_opportunity_ro
 select is((select has_function_privilege('anon','public.public_get_opportunity(text,text)','execute')),true,'anon can execute the public detail function');
 select is((select has_function_privilege('public','public.public_list_opportunities(text,integer)','execute')),false,'PUBLIC pseudo-role has no direct grant');
 
+reset role;
+set local role anon;
+select is((select count(*) from public.public_programme_funding(array['r-pub-fund-ok','r-pub-fund-unverified','r-pub-fund-hidden','r-pub-fund-none'])),1::bigint,'only the published and verified programme with an amount has a public amount');
+select is((select amount_max from public.public_programme_funding(array['r-pub-fund-ok'])),50000::numeric,'the published ceiling is returned');
+select is((select currency from public.public_programme_funding(array['r-pub-fund-ok'])),'MYR','in ringgit');
+select is((select count(*) from public.public_programme_funding(array['r-pub-fund-unverified'])),0::bigint,'unverified: no amount');
+select is((select count(*) from public.public_programme_funding(array['r-pub-fund-hidden'])),0::bigint,'unpublished: no amount');
+select throws_ok('select count(*) from public.gov_programmes','42501',null,'anon still cannot read the programme table');
 select * from finish();
 rollback;

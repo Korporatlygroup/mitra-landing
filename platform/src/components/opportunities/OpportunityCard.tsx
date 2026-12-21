@@ -34,6 +34,7 @@ export default async function OpportunityCard({ item, locale }: { item: PublicOp
   const t = await getTranslations({ locale, namespace: 'pubopp' });
   const fmt = await getFormatter({ locale });
   const day = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: d.length === 10 ? 'UTC' : 'Asia/Kuala_Lumpur' });
+  const rm = (v: number) => fmt.number(v, { style: 'currency', currency: 'MYR', maximumFractionDigits: 0 });
   const state = opportunityState(item);
   const left = item.closesOn ? daysLeft(item.closesOn) : null;
   const facts = [
@@ -50,6 +51,7 @@ export default async function OpportunityCard({ item, locale }: { item: PublicOp
       provider={item.provider}
       providerLabel={t('card.agency')}
       status={item.type === 'news' ? undefined : { label: t(`state.${state}`), tone: TONE[state], prefix: `${t('card.status')}: `, code: state }}
+      headline={item.funding && (item.funding.max ?? item.funding.min) !== null ? (item.funding.min !== null && item.funding.max !== null && item.funding.min !== item.funding.max ? t('funding.range', { min: rm(item.funding.min), max: rm(item.funding.max) }) : item.funding.max !== null ? t('funding.upTo', { max: rm(item.funding.max) }) : t('funding.from', { min: rm(item.funding.min!) })) : null}
       summary={item.summary}
       facts={facts}
       viewLabel={t('card.read')}
@@ -71,7 +73,7 @@ export async function FeaturedOpportunity({ item, locale }: { item: PublicOpport
         </p>
         <h2 className="xopp-title" id="xopp-featured-h"><Link href={item.path} locale={locale}>{item.title}</Link></h2>
         <AgencyMetadata provider={item.provider} label={t('card.agency')} />
-        <FundingSummary amount={null} />
+        <FundingSummary funding={item.funding} locale={locale} />
         {item.summary ? <p className="xopp-summary">{item.summary}</p> : null}
         <div className="xopp-foot">
           <DeadlineIndicator item={item} locale={locale} />

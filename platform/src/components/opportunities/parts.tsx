@@ -77,9 +77,14 @@ export function AgencyMetadata({ provider, label }: { provider: string | null; l
   ) : null;
 }
 
-/** A published funding ceiling or amount. The public projection carries no amounts today, so this renders nothing until one is published; it never estimates. */
-export function FundingSummary({ amount }: { amount?: string | null }) {
-  return amount ? <p className="xopp-funding">{amount}</p> : null;
+/** A published, verified funding amount (MYR). Renders nothing when none is published; it never estimates or infers one. */
+export async function FundingSummary({ funding, locale }: { funding?: PublicOpportunity['funding']; locale: string }) {
+  if (!funding || (funding.min === null && funding.max === null)) return null;
+  const t = await getTranslations({ locale, namespace: 'pubopp.funding' });
+  const fmt = await getFormatter({ locale });
+  const rm = (v: number) => fmt.number(v, { style: 'currency', currency: 'MYR', maximumFractionDigits: 0 });
+  const text = funding.min !== null && funding.max !== null && funding.min !== funding.max ? t('range', { min: rm(funding.min), max: rm(funding.max) }) : funding.max !== null ? t('upTo', { max: rm(funding.max) }) : t('from', { min: rm(funding.min!) });
+  return <p className="xopp-funding"><span className="sr">{t('label')}: </span>{text}</p>;
 }
 
 /** The one gate message: a plain block with the way in. The restricted content is not in the page at all. `next` is this same page. */

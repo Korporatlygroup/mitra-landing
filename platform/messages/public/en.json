@@ -86,6 +86,12 @@
       "related": "Related opportunities",
       "agency": "Agency",
       "verifiedLabel": "Last checked by INOK"
+    },
+    "funding": {
+      "label": "Published funding",
+      "upTo": "Up to {max}",
+      "from": "From {min}",
+      "range": "{min} to {max}"
     }
   }
 }

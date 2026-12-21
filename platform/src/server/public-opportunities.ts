@@ -56,6 +56,22 @@ export async function listPublicHub(): Promise<Result<PublicOpportunity[]>> {
   return ok([...base.data, ...(news.ok ? news.data.items.flatMap((n) => fromNews(n) ?? []) : [])]);
 }
 
+/** Adds the published, verified funding amount to programme items (one call). Nothing is added when none is published. */
+async function withFunding<T extends PublicOpportunity>(items: T[]): Promise<T[]> {
+  const slug = (i: T) => (/^\/business-help\/(?!opportunities\/)([a-z0-9-]{3,120})$/.exec(i.path) ?? [])[1];
+  const slugs = items.flatMap((i) => slug(i) ?? []).slice(0, 100);
+  if (!slugs.length) return items;
+  const { data, error } = await anon().rpc('public_programme_funding', { p_slugs: slugs });
+  if (error || !Array.isArray(data)) return items;
+  const by = new Map((data as { slug: string; amount_min: string | number | null; amount_max: string | number | null; currency: string }[]).filter((r) => r.currency === 'MYR').map((r) => [r.slug, r]));
+  const n = (v: string | number | null) => (v === null || v === undefined || !Number.isFinite(Number(v)) || Number(v) < 0 ? null : Number(v));
+  return items.map((i) => {
+    const r = by.get(slug(i) ?? '');
+    const min = r ? n(r.amount_min) : null, max = r ? n(r.amount_max) : null;
+    return min === null && max === null ? i : { ...i, funding: { min, max } };
+  });
+}
+
 /** Published programmes plus reviewed events, tenders, resources and announcements, as previews. Failures degrade to what loaded. */
 export async function listPublicOpportunities(limit: number): Promise<Result<PublicOpportunity[]>> {
   const db = anon();
@@ -65,7 +81,7 @@ export async function listPublicOpportunities(limit: number): Promise<Result<Pub
     ...(prog.ok ? prog.data.flatMap((p) => fromProgramme(p) ?? []) : []),
     ...(((opps.data ?? []) as OppRow[]).flatMap((r) => fromOpportunity(r) ?? [])),
   ];
-  return ok(balance(items, Math.max(1, Math.min(limit, 200))));
+  return ok(await withFunding(balance(items, Math.max(1, Math.min(limit, 200)))));
 }
 
 /** The preview of one programme, from its slug. */
@@ -73,7 +89,8 @@ export async function getPublicProgrammePreview(slug: string): Promise<(PublicOp
   if (!PUBLIC_SLUG.test(slug)) return null;
   const r = await getPublicGovProgramme(anon(), slug);
   const row = r.ok ? r.data[0] : undefined;
-  const item = row ? fromProgramme(row) : null;
+  const base = row ? fromProgramme(row) : null;
+  const item = base ? (await withFunding([base]))[0]! : null;
   return row && item ? { ...item, summary: snippet(row.description, 600), agencyDomain: row.agency_domain, verifiedAt: row.last_verified_at } : null;
 }
 

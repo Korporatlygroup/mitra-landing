@@ -21,6 +21,8 @@ export interface PublicOpportunity {
   status: 'open' | 'upcoming' | null;
   /** News only: the article's own editorial cover (a path in the public insight-covers bucket) and its alt text. Never a programme or event photo. */
   cover?: { path: string; alt: string } | null;
+  /** A published, verified amount in MYR (programmes only). Absent when none is published. */
+  funding?: { min: number | null; max: number | null } | null;
 }
 
 /** What a visitor is told about timing. `unconfirmed` is the honest default: nothing is called open unless the provider said so. */

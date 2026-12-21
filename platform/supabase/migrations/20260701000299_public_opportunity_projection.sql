@@ -59,3 +59,17 @@ revoke all on function public.public_list_opportunities(text, integer) from publ
 revoke all on function public.public_get_opportunity(text, text) from public, anon, authenticated;
 grant execute on function public.public_list_opportunities(text, integer) to anon, authenticated;
 grant execute on function public.public_get_opportunity(text, text) to anon, authenticated;
+
+-- Published funding amounts for programmes (owner-approved addition). Only a programme that is published AND verified, with the
+-- amount stored in MYR, is returned; anything else has no row, so no amount is ever shown for it. Amounts only: no rules, evidence or notes.
+create or replace function public.public_programme_funding(p_slugs text[])
+returns table(slug text, amount_min numeric, amount_max numeric, currency text)
+language sql stable security definer set search_path = '' as $$
+  select p.slug, p.amount_min, p.amount_max, p.currency
+  from public.gov_programmes p
+  where p.slug = any((select coalesce(array_agg(s), '{}') from unnest(p_slugs[1:100]) s)::text[])
+    and p.publication_state = 'published' and p.verification_status = 'verified'
+    and p.currency = 'MYR' and (p.amount_min is not null or p.amount_max is not null)
+$$;
+revoke all on function public.public_programme_funding(text[]) from public, anon, authenticated;
+grant execute on function public.public_programme_funding(text[]) to anon, authenticated;

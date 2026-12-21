@@ -53,7 +53,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
           </p>
           <h1 id="xopp-detail-h">{item.title}</h1>
           <AgencyMetadata provider={item.provider} label={t('card.agency')} />
-          <FundingSummary amount={null} />
+          <FundingSummary funding={item.funding} locale={locale} />
         </header>
         {rows.length ? (
           <dl className="kv-grid" style={{ margin: 0 }}>
