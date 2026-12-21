@@ -44,8 +44,8 @@ const asOf = formatDay(new Date().toISOString().slice(0, 10));
     )}
 
     <div class="opps__foot">
-      <a class="btn btn--dark" href={appUrl(o.join.path)} rel="noopener">{o.join.label}<Icon name="arrow" /></a>
-      <a class="btn opps__ghost" href={appUrl(o.browse.path)} rel="noopener">{o.browse.label}</a>
+      <a class="btn btn--dark" href={appUrl(o.browse.path)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
+      <a class="btn opps__ghost" href={appUrl(o.join.path)} rel="noopener">{o.join.label}</a>
     </div>
     <p class="opps__note">{o.gate}</p>
     <p class="opps__note">{o.independent}{opportunities.length > 0 && ` ${o.asOf} ${asOf}.`}</p>
@@ -78,8 +78,8 @@ const asOf = formatDay(new Date().toISOString().slice(0, 10));
   .opps__foot { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
   .opps__ghost { border: 1.5px solid var(--border-strong); color: var(--text); }
   .opps__note { margin: 1rem 0 0; color: var(--text-muted); font-size: 0.95rem; max-width: 70ch; }
-  @media (min-width: 700px) { .opps__list { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1040px) { .opps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
-  /* Phones: all six stay, without the summaries, so the section does not become a long scroll. */
+  @media (min-width: 760px) { .opps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .opps__list { gap: 1.25rem; } }
+  /* Phones: all three stay, without the summaries, so the section does not become a long scroll. */
   @media (max-width: 559px) { .opps__foot .btn { width: 100%; } .opps__summary { display: none; } .opps__card { padding: 1rem 1.1rem; gap: 0.3rem; } }
 </style>
