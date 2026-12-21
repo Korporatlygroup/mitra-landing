@@ -197,3 +197,12 @@
 .mreq > summary { padding: 10px 0; font-size: 0.875rem; font-weight: 600; cursor: pointer; min-height: 44px; }
 .mreq h3 { margin: 8px 0 4px; font-size: 0.8125rem; }
 .mreq ul { margin: 0; padding-left: 18px; font-size: 0.8125rem; }
+
+/* Touch targets: at least 44px on small screens, with a visible focus ring, across the government assistance components. */
+@media (max-width: 767px) {
+  .opc .btn, .opc-foot .btn, .opc-title a, .dtl-side .btn, .pgn-i, .afc-chip, .fp-toggle, .fp-x, .opp-cats .tab-x, .trk .btn, .mreq a, .dtl-acc a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+  .opc-title a { display: block; padding: 6px 0; }
+  .sft-search input { min-height: 44px; }
+  .wiz-nav .btn, .wiz .btn { min-height: 44px; }
+}
+.opc a:focus-visible, .opc button:focus-visible, .pgn-i:focus-visible, .afc-chip:focus-visible, .fp-toggle:focus-visible, .wiz-steps button:focus-visible, .opp-cats a:focus-visible, .dtl a:focus-visible, .dtl button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
