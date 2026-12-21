@@ -9,6 +9,7 @@ import type { NotificationRow } from '@/server/services/verification';
 const ICON: Record<NotificationTone, IconName> = { quote: 'file', message: 'message', request: 'board', order: 'check', opportunity: 'target', review: 'shield', team: 'users', sourcing: 'globe', other: 'bell' };
 const MYT = 'Asia/Kuala_Lumpur';
 const dayKey = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: MYT });
+const daysAgo = (n: number) => dayKey(new Date(Date.now() - n * 86_400_000));
 
 /** Notification rows grouped as Today / Earlier: what happened, what to do next, when, a link to the record itself and a "Mark as read" action (RPC mark_notification_read). */
 export default async function NotificationList({ locale, items }: { locale: string; items: NotificationRow[] }) {
@@ -17,7 +18,8 @@ export default async function NotificationList({ locale, items }: { locale: stri
   const today = dayKey(new Date());
   const groups = [
     { key: 'today', rows: items.filter((n) => dayKey(new Date(n.created_at)) === today) },
-    { key: 'earlier', rows: items.filter((n) => dayKey(new Date(n.created_at)) !== today) },
+    { key: 'yesterday', rows: items.filter((n) => dayKey(new Date(n.created_at)) === daysAgo(1)) },
+    { key: 'earlier', rows: items.filter((n) => ![today, daysAgo(1)].includes(dayKey(new Date(n.created_at)))) },
   ].filter((g) => g.rows.length > 0);
   return (
     <div className="stack-x" style={{ gap: 20 }}>
@@ -30,7 +32,7 @@ export default async function NotificationList({ locale, items }: { locale: stri
               const target = notificationTarget(n);
               return (
                 <li key={n.id} className={`nrow nt${n.read_at ? '' : ' unread'}`}>
-                  <span className="nrow-ico" aria-hidden="true">
+                  <span className={`nrow-ico tone-${notificationTone(n.kind)}`} aria-hidden="true">
                     <Icon name={ICON[notificationTone(n.kind)]} size={20} />
                   </span>
                   <div className="nrow-body">

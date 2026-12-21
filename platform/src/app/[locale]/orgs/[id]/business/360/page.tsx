@@ -283,17 +283,29 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
           <p className="mut" style={{ margin: 0, fontSize: '0.875rem' }}>
             {t('b360.completionHint', { done: score.done, total: score.total })}
           </p>
-          {missing.length > 0 && ctx.canEdit ? (
-            <ul className="biz-rows">
-              {missing.map((c) => (
-                <li key={c.key}>
-                  <Link href={missingHref[c.key]!}>{t(`b360.check.${c.key}.todo`)}</Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <p className="mut" style={{ margin: 0, fontSize: '0.875rem' }}>
+            {missing.length === 0 ? u('tasksAllDone') : u('tasksNext', { n: missing.length })}
+          </p>
         </section>
       </div>
+
+      <section className="acard biz-tasks" aria-labelledby="tasks-h">
+        <div className="sechead" style={{ margin: 0 }}>
+          <h2 id="tasks-h">{u('tasksTitle')}</h2>
+          <span className="mut num">{u('tasksProgress', { done: score.done, total: score.total })}</span>
+        </div>
+        <ol className="biz-tasklist">
+          {checks.map((c) => (
+            <li key={c.key} className={c.ok ? 'is-done' : 'is-todo'}>
+              <span className="biz-task-ico" aria-hidden="true">
+                <Icon name={c.ok ? 'check' : 'plus'} size={16} />
+              </span>
+              {c.ok || !ctx.canEdit ? <span className="biz-task-text">{t(`b360.check.${c.key}.label`)}</span> : <Link className="biz-task-text" href={missingHref[c.key]!}>{t(`b360.check.${c.key}.todo`)}</Link>}
+              <StatusBadge label={c.ok ? u('statusDone') : u('statusTodo')} tone={c.ok ? 'green' : 'gold'} />
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <nav aria-label={u('sectionsLabel')} className="biz-tabs">
         {sections.map((s) => (
@@ -304,29 +316,42 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
       </nav>
 
       <div className="biz-sections">
-        {sections.map((s) => (
-          <section key={s.key} id={`d-${s.key}`} className="acard biz-section" aria-labelledby={`d-${s.key}-h`}>
-            <div className="sechead" style={{ margin: 0 }}>
-              <h2 id={`d-${s.key}-h`}>{u(`sec.${s.key}`)}</h2>
-              {s.edit ? (
-                <Link href={s.edit.href} className="biz-edit-link">
-                  {s.edit.label}
-                  <span className="sr">: {u(`sec.${s.key}`)}</span>
-                </Link>
+        {sections.map((s) => {
+          const filled = s.rows.filter((r) => r.value !== none);
+          const empty = s.rows.filter((r) => r.value === none);
+          return (
+            <section key={s.key} id={`d-${s.key}`} className="acard biz-section" aria-labelledby={`d-${s.key}-h`}>
+              <div className="sechead" style={{ margin: 0 }}>
+                <h2 id={`d-${s.key}-h`}>{u(`sec.${s.key}`)}</h2>
+                {s.edit ? (
+                  <Link href={s.edit.href} className="btn btn-secondary btn-sm biz-edit-btn">
+                    <Icon name="edit" size={14} />
+                    {s.edit.label}
+                    <span className="sr">: {u(`sec.${s.key}`)}</span>
+                  </Link>
+                ) : null}
+              </div>
+              {filled.length > 0 ? (
+                <dl className="biz-dl">
+                  {filled.map((r, i) => (
+                    <div key={i} className="biz-dl-row">
+                      <dt>{r.label}</dt>
+                      <dd>{r.value}</dd>
+                      <dd className="biz-dl-vis">{visBadge(r.vis)}</dd>
+                    </div>
+                  ))}
+                </dl>
               ) : null}
-            </div>
-            <dl className="biz-dl">
-              {s.rows.map((r, i) => (
-                <div key={i} className="biz-dl-row">
-                  <dt>{r.label}</dt>
-                  <dd>{r.value}</dd>
-                  <dd className="biz-dl-vis">{visBadge(r.vis)}</dd>
-                </div>
-              ))}
-            </dl>
-            {s.note ? <p className="mut biz-note">{s.note}</p> : null}
-          </section>
-        ))}
+              {empty.length > 0 ? (
+                <p className="biz-empty-note">
+                  <Icon name="info" size={16} />
+                  <span>{u('emptyNote', { items: empty.map((r) => r.label).join(', ') })}</span>
+                </p>
+              ) : null}
+              {s.note ? <p className="mut biz-note">{s.note}</p> : null}
+            </section>
+          );
+        })}
       </div>
       {!canAssist ? <p className="mut">{u('noAssistAccess')}</p> : !g ? (
         <p className="banner" role="note">

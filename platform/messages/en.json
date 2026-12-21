@@ -497,7 +497,8 @@
         "completed": "Completed",
         "cancelled": "Cancelled",
         "disputed": "Disputed"
-      }
+      },
+      "profileLiveUnverified": "Public profile live, verification pending"
     },
     "link": {
       "website": "Website"
@@ -581,7 +582,14 @@
         "chambers": "Chambers and associations",
         "memberships": "Other memberships",
         "halalPublic": "Halal status on your public page (self-declared)"
-      }
+      },
+      "tasksTitle": "Your business readiness",
+      "tasksProgress": "{done} of {total} done",
+      "tasksAllDone": "Every check is complete.",
+      "tasksNext": "{n} still to do. Start with the first task below.",
+      "statusDone": "Done",
+      "statusTodo": "To do",
+      "emptyNote": "Not added yet: {items}"
     },
     "editor": {
       "tabsLabel": "Sections of your public page",
@@ -1253,7 +1261,8 @@
     "today": "Today",
     "earlier": "Earlier",
     "noneUnread": "You are all caught up",
-    "emptyText": "New activity on your business, requests and enquiries will appear here."
+    "emptyText": "New activity on your business, requests and enquiries will appear here.",
+    "yesterday": "Yesterday"
   },
   "adminVer": {
     "title": "Verification queue",
@@ -2554,7 +2563,7 @@
     },
     "settings": {
       "title": "Settings",
-      "sub": "Your account, business preferences, language, interests, notifications, privacy and security.",
+      "sub": "Your account, business preferences, language, notifications, privacy and security.",
       "nav": {
         "account": "Account",
         "business": "Business preferences",
@@ -2599,7 +2608,14 @@
       },
       "forBusiness": "For {name}",
       "languageNow": "Pages and emails are in {lang}.",
-      "saveLanguage": "Save language"
+      "saveLanguage": "Save language",
+      "unsaved": "Not saved yet",
+      "saveChange": "Save",
+      "showPassword": "Show",
+      "hidePassword": "Hide",
+      "emailGroup": "Email",
+      "docsTitle": "Documents",
+      "requestHint": "Say what you need, for example which information you want a copy of or corrected. INOK staff answer within the legal time."
     },
     "ver": {
       "title": "What is checked, and why",

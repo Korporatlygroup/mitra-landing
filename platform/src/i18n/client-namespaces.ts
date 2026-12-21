@@ -23,6 +23,7 @@ export const AREA_PATHS: Record<string, string[]> = {
   "account": [
     "@actions",
     "orgs.create",
+    "uiNav.settings",
     "ws.collapse",
     "ws.notifications",
     "ws.openMenu",

@@ -497,7 +497,8 @@
         "completed": "Selesai",
         "cancelled": "Dibatalkan",
         "disputed": "Dipertikaikan"
-      }
+      },
+      "profileLiveUnverified": "Profil awam aktif, pengesahan belum selesai"
     },
     "link": {
       "website": "Laman web"
@@ -581,7 +582,14 @@
         "chambers": "Dewan dan persatuan",
         "memberships": "Keahlian lain",
         "halalPublic": "Status halal pada halaman awam anda (diisytiharkan sendiri)"
-      }
+      },
+      "tasksTitle": "Kesediaan perniagaan anda",
+      "tasksProgress": "{done} daripada {total} selesai",
+      "tasksAllDone": "Semua semakan telah selesai.",
+      "tasksNext": "{n} lagi perlu dibuat. Mulakan dengan tugasan pertama di bawah.",
+      "statusDone": "Selesai",
+      "statusTodo": "Perlu dibuat",
+      "emptyNote": "Belum ditambah: {items}"
     },
     "editor": {
       "tabsLabel": "Bahagian halaman awam anda",
@@ -1253,7 +1261,8 @@
     "today": "Hari ini",
     "earlier": "Sebelumnya",
     "noneUnread": "Tiada yang tertinggal",
-    "emptyText": "Aktiviti baharu pada perniagaan, permintaan dan pertanyaan anda akan muncul di sini."
+    "emptyText": "Aktiviti baharu pada perniagaan, permintaan dan pertanyaan anda akan muncul di sini.",
+    "yesterday": "Semalam"
   },
   "adminVer": {
     "title": "Senarai semakan",
@@ -2554,7 +2563,7 @@
     },
     "settings": {
       "title": "Tetapan",
-      "sub": "Akaun, keutamaan perniagaan, bahasa, minat, pemberitahuan, privasi dan keselamatan anda.",
+      "sub": "Akaun, keutamaan perniagaan, bahasa, pemberitahuan, privasi dan keselamatan anda.",
       "nav": {
         "account": "Akaun",
         "business": "Keutamaan perniagaan",
@@ -2599,7 +2608,14 @@
       },
       "forBusiness": "Untuk {name}",
       "languageNow": "Halaman dan e-mel dalam {lang}.",
-      "saveLanguage": "Simpan bahasa"
+      "saveLanguage": "Simpan bahasa",
+      "unsaved": "Belum disimpan",
+      "saveChange": "Simpan",
+      "showPassword": "Tunjuk",
+      "hidePassword": "Sembunyi",
+      "emailGroup": "E-mel",
+      "docsTitle": "Dokumen",
+      "requestHint": "Nyatakan apa yang anda perlukan, contohnya maklumat yang anda mahu salinan atau pembetulan. Kakitangan INOK menjawab dalam tempoh yang ditetapkan undang-undang."
     },
     "ver": {
       "title": "Apa yang disemak, dan sebabnya",
