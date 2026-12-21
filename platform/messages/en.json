@@ -738,7 +738,7 @@
     "usersTitle": "INOK administrators",
     "usersIntro": "People who can run INOK. Every change is written to the audit log.",
     "noAccess": "You do not have access to this page.",
-    "auditTitle": "Audit log",
+    "auditTitle": "Audit history",
     "auditIntro": "The latest 200 entries you are allowed to see. This list is read-only.",
     "filterLabel": "Show only",
     "filterAll": "All entries",

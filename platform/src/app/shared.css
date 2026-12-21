@@ -206,3 +206,55 @@
   .wiz-nav .btn, .wiz .btn { min-height: 44px; }
 }
 .opc a:focus-visible, .opc button:focus-visible, .pgn-i:focus-visible, .afc-chip:focus-visible, .fp-toggle:focus-visible, .wiz-steps button:focus-visible, .opp-cats a:focus-visible, .dtl a:focus-visible, .dtl button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* Administration: premium record tables, review layout (shadcn Data Table / Card patterns in plain CSS tokens) */
+.adm-toolbar { align-items: center; margin-bottom: 14px; }
+.adm-count { margin-left: auto; font-size: 0.8125rem; color: var(--muted); }
+.adm-table .dtable td { vertical-align: top; }
+.adm-table .dtable td[data-primary] { min-width: 12rem; }
+.adm-kv { display: grid; gap: 4px; margin: 0; }
+.adm-kv > div { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 0.875rem; }
+.adm-kv dt { color: var(--muted); font-weight: 600; }
+.adm-kv dt::after { content: ':'; }
+.adm-kv dd { margin: 0; overflow-wrap: anywhere; }
+.adm-muted { color: var(--muted); font-size: 0.875rem; }
+.adm-tech { margin-top: 8px; font-size: 0.8125rem; }
+.adm-tech summary { cursor: pointer; color: var(--muted); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.adm-tech summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.adm-tech pre { max-height: 14rem; overflow: auto; background: var(--bg-app); padding: 8px; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 719px) {
+  .adm-table .dtable td { text-align: left; flex-direction: column; gap: 2px; }
+  .adm-table .dtable td[data-primary] { padding-top: 12px; }
+  .adm-count { margin-left: 0; width: 100%; }
+}
+
+.rvw { display: grid; gap: 20px; }
+@media (min-width: 960px) { .rvw { grid-template-columns: minmax(0, 1fr) 24rem; align-items: start; } .rvw-side { position: sticky; top: 16px; } }
+.rvw-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 12px; margin-bottom: 16px; }
+.rvw-card h2 { margin: 0; font-size: 1.0625rem; font-family: var(--font-display); }
+.rvw-help { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.rvw-warn { background: var(--gold-tint, #fff8e6); border-color: #f1d28a; }
+.rvw-warn ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.rvw-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rvw-fields { display: grid; gap: 0; margin: 0; }
+.rvw-fields > div { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+.rvw-fields > div:first-child { border-top: 0; }
+.rvw-fields dt { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.rvw-fields dd { margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 720px) { .rvw-fields > div { grid-template-columns: 12rem minmax(0, 1fr); gap: 16px; } }
+.rvw-diff { display: grid; gap: 8px; }
+.rvw-diff-row { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.rvw-diff-row:first-child { border-top: 0; }
+@media (min-width: 720px) { .rvw-diff-row { grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1fr); } }
+.rvw-old, .rvw-new { padding: 8px 10px; border-radius: 8px; font-size: 0.9375rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rvw-old { background: var(--bg-app); }
+.rvw-new { background: var(--brand-tint); }
+.rvw-tag { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.rvw-evidence { max-height: 18rem; overflow: auto; background: var(--bg-app); padding: 12px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; margin: 0; }
+.rvw-choices { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.rvw-choice { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; min-height: 44px; }
+.rvw-choice:has(input:checked) { border-color: var(--brand); background: var(--brand-tint); }
+.rvw-choice:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
+.rvw-choice input { margin-top: 3px; accent-color: var(--brand); }
+.rvw-choice strong { display: block; }
+.rvw-choice span { font-size: 0.8125rem; color: var(--muted); }

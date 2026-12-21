@@ -1,11 +1,12 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
-import DataTable from '@/components/shared/DataTable';
+import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import { auditFilterSchema } from '@/lib/schemas';
 import { AUDIT_ACTIONS, listAudit } from '@/server/services/audit';
 import { getRolePermissions } from '@/server/services/orgs';
 import { requireSession } from '@/server/session';
+import { humanizeCode, auditOutcome } from '@/lib/admin-display';
 import { pageTitle } from '@/lib/metadata';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -25,6 +26,7 @@ export default async function AuditPage({
   // Admins are sent through MFA by requireSession; owners of ordinary organisations are not.
   const s = await requireSession({ locale, path: '/admin/audit' });
   const t = await getTranslations({ locale, namespace: 'admin' });
+  const ta = await getTranslations({ locale, namespace: 'adminUx.audit' });
   const fmt = await getFormatter({ locale });
 
   // UI hint only: the database (RLS on audit_log) decides which rows come back.
@@ -45,46 +47,121 @@ export default async function AuditPage({
   const action = filter.success ? filter.data.action : undefined;
   const rows = await listAudit(s.supabase, action);
 
+  // Names for the people in the list (profiles are readable to administrators under RLS; anyone not readable shows as "Another user").
+  const actorIds = [...new Set(rows.map((r) => r.actor_user_id).filter((x): x is string => Boolean(x)))];
+  const names = new Map<string, string>();
+  if (actorIds.length) {
+    const { data } = await s.supabase.from('profiles').select('id, display_name').in('id', actorIds);
+    for (const p of data ?? []) if (p.display_name) names.set(p.id as string, p.display_name as string);
+  }
+  const eventLabel = (code: string) => (ta.has(`events.${code.replace(/\./g, '_')}`) ? ta(`events.${code.replace(/\./g, '_')}`) : humanizeCode(code));
+  const keyLabel = (k: string) => (ta.has(`detailKeys.${k}`) ? ta(`detailKeys.${k}`) : humanizeCode(k));
+  const TONE: Record<string, BadgeTone> = { ok: 'green', attention: 'red', decided: 'brand' };
+  const OUTCOME = { ok: ta('outcomeOk'), attention: ta('outcomeAttention'), decided: ta('outcomeDecided') };
+  const plain = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' || typeof v === 'boolean' ? String(v) : Array.isArray(v) ? v.map(plain).join(', ') : JSON.stringify(v));
+
   return (
     <>
-      <PageHeader title={t('auditTitle')} sub={t('auditIntro')} />
-      <form method="get" className="toolbar-x">
+      <PageHeader title={t('auditTitle')} sub={ta('intro')} />
+      <form method="get" className="toolbar-x adm-toolbar">
         <label htmlFor="action" className="sr">
           {t('filterLabel')}
         </label>
-        <select id="action" name="action" defaultValue={action ?? ''} className="select-x" style={{ minWidth: '14rem' }}>
+        <select id="action" name="action" defaultValue={action ?? ''} className="select-x" style={{ minWidth: '16rem' }}>
           <option value="">{t('filterAll')}</option>
           {AUDIT_ACTIONS.map((a) => (
             <option key={a} value={a}>
-              {a}
+              {eventLabel(a)}
             </option>
           ))}
         </select>
         <button type="submit" className="btn btn-secondary btn-sm">
           {t('filterApply')}
         </button>
+        <span className="adm-count" role="status">
+          {ta('results', { n: rows.length })} · {ta('timeNote')}
+        </span>
       </form>
       {rows.length === 0 ? (
         <EmptyState icon="list" title={t('empty')} text={t('auditIntro')} />
       ) : (
-        <DataTable
-          caption={t('auditTitle')}
-          columns={[
-            { key: 'when', label: t('when') },
-            { key: 'action', label: t('action') },
-            { key: 'who', label: t('who') },
-            { key: 'details', label: t('details') },
-          ]}
-          rows={rows.map((r) => ({
-            id: String(r.id),
-            cells: {
-              when: `${fmt.dateTime(new Date(r.at), { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC`,
-              action: <code>{r.action}</code>,
-              who: r.actor_user_id ? r.actor_user_id.slice(0, 8) : '-',
-              details: <pre className="details">{JSON.stringify(r.details)}</pre>,
-            },
-          }))}
-        />
+        <div className="dtable-wrap rtable adm-table">
+          <table className="dtable">
+            <caption className="sr">{t('auditTitle')}</caption>
+            <thead>
+              <tr>
+                {(['event', 'who', 'when', 'outcome', 'details'] as const).map((k) => (
+                  <th key={k} scope="col">
+                    {ta(`columns.${k}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => {
+                const outcome = auditOutcome(r.action);
+                const d = Object.entries(r.details ?? {}).filter(([, v]) => v !== null && v !== undefined && v !== '');
+                return (
+                  <tr key={r.id} data-action={r.action}>
+                    <td data-primary="true">
+                      <strong>{eventLabel(r.action)}</strong>
+                    </td>
+                    <td data-label={ta('columns.who')}>{r.actor_user_id ? (names.get(r.actor_user_id) ?? ta('unknownActor')) : ta('system')}</td>
+                    <td data-label={ta('columns.when')}>{`${fmt.dateTime(new Date(r.at), { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })} UTC`}</td>
+                    <td data-label={ta('columns.outcome')}>
+                      <StatusBadge label={OUTCOME[outcome]} tone={TONE[outcome]} />
+                    </td>
+                    <td data-label={ta('columns.details')} className="adm-details">
+                      {d.length ? (
+                        <dl className="adm-kv">
+                          {d.slice(0, 4).map(([k, v]) => (
+                            <div key={k}>
+                              <dt>{keyLabel(k)}</dt>
+                              <dd>{plain(v)}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      ) : (
+                        <span className="adm-muted">{ta('noDetails')}</span>
+                      )}
+                      <details className="adm-tech">
+                        <summary>{ta('techSummary')}</summary>
+                        <dl className="adm-kv">
+                          <div>
+                            <dt>{ta('techCode')}</dt>
+                            <dd>
+                              <code>{r.action}</code>
+                            </dd>
+                          </div>
+                          {r.actor_user_id ? (
+                            <div>
+                              <dt>{ta('techActor')}</dt>
+                              <dd>
+                                <code>{r.actor_user_id}</code>
+                              </dd>
+                            </div>
+                          ) : null}
+                          {r.entity_type ? (
+                            <div>
+                              <dt>{ta('techObject')}</dt>
+                              <dd>
+                                <code>
+                                  {r.entity_type}
+                                  {r.entity_id ? ` ${r.entity_id}` : ''}
+                                </code>
+                              </dd>
+                            </div>
+                          ) : null}
+                        </dl>
+                        <pre className="details">{JSON.stringify(r.details, null, 1)}</pre>
+                      </details>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </>
   );
