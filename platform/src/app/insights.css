@@ -29,9 +29,17 @@
 
 .ih-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 
-.ncard.icard { position: relative; gap: 0; padding: 0; overflow: hidden; border-radius: 16px; box-shadow: var(--shadow-card); transition: box-shadow 0.15s, transform 0.15s; }
-.ncard.icard:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+/* Card structure follows HyperUI blog cards (MIT, hyperui.dev): image on top, ring border, stretched title link, shadow on hover. */
+.ncard.icard { position: relative; gap: 0; padding: 0; overflow: hidden; border: 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(23, 23, 23, 0.05); transition: box-shadow 0.15s; }
+.ncard.icard:hover { box-shadow: 0 0 0 1px var(--line), 0 10px 28px rgba(23, 23, 23, 0.12); }
+.ncard.icard:has(a:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
+.ncard.icard h3 a::after, .icard-big h2 a::after { content: ''; position: absolute; inset: 0; }
+.ncard.icard a:focus-visible { outline: none; }
+.icard-foot > *, .icard-foot form, .icard-foot .btn { position: relative; z-index: 1; }
 .icard .icover { border-radius: 0; }
+.ncard.icard .icover img { transition: transform 0.3s; }
+.ncard.icard:hover .icover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .ncard.icard .icover img { transition: none; } .ncard.icard:hover .icover img { transform: none; } }
 .icard-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; flex: 1; min-width: 0; padding: 14px 16px 16px; }
 .ncard.icard h3 { font-size: 1.0625rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ncard.icard p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -101,4 +109,4 @@
 .ia-gallery { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 .ia-files { margin: 0; padding: 0; list-style: none; }
 .ia-files li { padding: 8px 0; border-top: 1px solid var(--line); }
-@media (prefers-reduced-motion: reduce) { .ncard.icard { transition: none; } .ncard.icard:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ncard.icard { transition: none; } }

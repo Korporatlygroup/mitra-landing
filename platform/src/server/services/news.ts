@@ -44,7 +44,7 @@ export interface Insight extends Omit<NewsDetail, 'programmes'> {
   social_summary: string | null;
   business_slug: string | null;
   programmes: string[];
-  related: { slug: string; title: string; category: NewsCategory }[];
+  related: { slug: string; title: string; category: NewsCategory; cover_path?: string | null }[];
 }
 export interface InsightDetail {
   programme_ids: string[];

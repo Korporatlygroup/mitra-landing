@@ -9,7 +9,7 @@ import ProviderConditions from '@/components/insights/ProviderConditions';
 import { ArticleBeacon, ShareBar } from '@/components/insights/ShareBar';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { articlePath, coverUrl, fileUrl, siteOrigin, templateOf, todayMy } from '@/lib/insights';
+import { articlePath, coverUrl, photoSource, fileUrl, siteOrigin, templateOf, todayMy } from '@/lib/insights';
 import { listPublicProducts } from '@/server/services/biz-products';
 import { getListing } from '@/server/services/directory';
 import { getGovProgramme, getMatchProfile, listGovProgrammes, listMyGovSaved } from '@/server/services/gov';
@@ -142,7 +142,20 @@ export default async function ArticleView({ locale, found, preview = false }: { 
 
       <figure>
         <Cover path={n.cover_path} category={n.category} alt={x.cover_alt ?? ''} eager sizes="(max-width: 800px) 100vw, 48rem" />
-        {x.cover_caption || x.cover_credit ? <figcaption>{[x.cover_caption, x.cover_credit ? t('news2.hub.photoBy', { name: x.cover_credit }) : null].filter(Boolean).join(' · ')}</figcaption> : null}
+        {x.cover_caption || x.cover_credit ? (
+          <figcaption>
+            {[x.cover_caption, x.cover_credit ? t('news2.hub.photoBy', { name: x.cover_credit }) : null].filter(Boolean).join(' · ')}
+            {photoSource(n.slug, x.cover_credit) ? (
+              <>
+                {' · '}
+                <a href={photoSource(n.slug, x.cover_credit)!.source} rel="noopener noreferrer" target="_blank">{t('news2.hub.photoSource')}</a>
+                {' ('}
+                <a href={photoSource(n.slug, x.cover_credit)!.licence} rel="noopener noreferrer" target="_blank">{photoSource(n.slug, x.cover_credit)!.licenceName}</a>
+                {')'}
+              </>
+            ) : null}
+          </figcaption>
+        ) : null}
       </figure>
 
       {kind === 'event' && (x.event_starts_on || x.event_venue || x.event_url) ? (
@@ -393,7 +406,7 @@ export default async function ArticleView({ locale, found, preview = false }: { 
           <ul className="ih-side">
             {n.related.map((r) => (
               <li key={r.slug}>
-                <Cover category={r.category} />
+                <Cover path={r.cover_path} category={r.category} sizes="7rem" />
                 <Link href={`/news/${r.slug}`}>{r.title}</Link>
               </li>
             ))}

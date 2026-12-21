@@ -182,7 +182,7 @@ export default async function AppHome({ locale }: { locale: string }) {
         ) : (
           <div className="xgrid xgrid-3">
             {newsItems.map((n) => (
-              <NewsCard key={n.id} id={n.id} title={n.title} summary={n.summary} category={catLabel(n.category)} publisher={n.publisher} date={date(n.published_at)} readLabel={t('apphome.readArticle')} />
+              <NewsCard key={n.id} id={n.id} title={n.title} summary={n.summary} category={catLabel(n.category)} categoryKey={n.category} coverPath={n.cover_path} publisher={n.publisher} date={date(n.published_at)} readLabel={t('apphome.readArticle')} />
             ))}
           </div>
         )}

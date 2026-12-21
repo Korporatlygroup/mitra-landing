@@ -423,6 +423,7 @@
       "announcedOn": "Announced on",
       "contents": "In this guide",
       "photoBy": "Photo: {name}",
+      "photoSource": "Source and licence",
       "playVideo": "Play video",
       "videoNote": "Playing loads the video from YouTube.",
       "requirements": "Conditions from the programme record",
