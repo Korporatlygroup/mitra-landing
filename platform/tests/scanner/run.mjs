@@ -10,7 +10,13 @@ const clean = Buffer.from('%PDF-1.4\nsynthetic\n%%EOF\n');
 const eicar = Buffer.from(['X5O!P%@AP[4\\PZX54(P^)7CC)7}$', 'EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'].join(''), 'latin1');
 
 const started = Date.now();
-const first = await scan(clean);
+// The image ships a signature database that can be older than the Worker's 7-day limit; freshclam updates it on start, so the Worker
+// answers "unavailable: stale_signatures" until that finishes. Wait for the update (up to 5 minutes), never accept an unscanned file.
+let first = await scan(clean);
+while (first.status === 'unavailable' && first.reason === 'stale_signatures' && Date.now() - started < 300_000) {
+  await new Promise((r) => setTimeout(r, 10_000));
+  first = await scan(clean);
+}
 console.log(`cold start and first scan: ${Math.round((Date.now() - started) / 1000)} s`, first);
 assert.equal(first.status, 'clean');
 assert.equal((await scan(eicar)).status, 'infected');
