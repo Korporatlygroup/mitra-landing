@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import Pagination from '@/components/shared/Pagination';
 import { Link } from '@/i18n/navigation';
 import type { PublicOpportunityType } from '@/lib/public-opportunity';
 import './opportunities.css';
@@ -40,15 +41,9 @@ export default async function OpportunityFilters({ locale, q, type, categories, 
   );
 }
 
-/** Link pagination: works without JavaScript, keeps search and category in the address. */
+/** Link pagination (the shared one): works without JavaScript, keeps search and category in the address. */
 export async function Pager({ locale, page, pages, q, type }: { locale: string; page: number; pages: number; q: string; type: string }) {
   if (pages <= 1) return null;
   const t = await getTranslations({ locale, namespace: 'pubopp.hub' });
-  return (
-    <nav aria-label={t('pager')} className="xopp-pager">
-      {page > 1 ? <Link href={hubHref({ type, q, page: page - 1 })} locale={locale} rel="prev" className="btn btn-secondary btn-sm">{t('prev')}</Link> : <span />}
-      <span aria-current="page">{t('page', { n: page })} / {pages}</span>
-      {page < pages ? <Link href={hubHref({ type, q, page: page + 1 })} locale={locale} rel="next" className="btn btn-secondary btn-sm">{t('next')}</Link> : <span />}
-    </nav>
-  );
+  return <Pagination page={page} pages={pages} hrefFor={(n) => hubHref({ type, q, page: n })} label={t('pager')} prev={t('prev')} next={t('next')} pageLabel={(n) => t('page', { n })} />;
 }

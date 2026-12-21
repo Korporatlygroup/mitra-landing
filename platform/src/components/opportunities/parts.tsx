@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import StatusIndicator, { type IndicatorTone } from '@/components/shared/StatusIndicator';
 import { Link } from '@/i18n/navigation';
 import { daysLeft, opportunityState, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
 
@@ -38,11 +39,13 @@ export function Artwork({ type }: { type: PublicOpportunityType }) {
   );
 }
 
+const STATE_TONE: Record<string, IndicatorTone> = { active: 'success', upcoming: 'info', unconfirmed: 'neutral', published: 'neutral' };
+
 /** Active / upcoming / unconfirmed / published, in words. Nothing is called open unless the provider published it as open. */
 export async function ApplicationStatus({ item, locale }: { item: PublicOpportunity; locale: string }) {
   const t = await getTranslations({ locale, namespace: 'pubopp' });
   const state = opportunityState(item);
-  return <span className={`xopp-state xopp-state-${state}`}>{t(`state.${state}`)}</span>;
+  return <StatusIndicator label={t(`state.${state}`)} tone={STATE_TONE[state]} hiddenPrefix={`${t('card.status')}: `} />;
 }
 
 /** The closing (or event) date, and how long is left. Calendar days are read as UTC; closing times in Malaysia time. */

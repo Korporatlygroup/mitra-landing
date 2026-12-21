@@ -1,4 +1,5 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { Link } from '@/i18n/navigation';
 import { siteOrigin } from '@/lib/insights';
@@ -42,13 +43,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
           ] },
         ],
       }} />
-      <nav aria-label={t('preview.breadcrumb')} className="xopp-crumbs">
-        <ol>
-          <li><Link href="/" locale={locale}>{t('preview.home')}</Link></li>
-          <li><Link href="/opportunities" locale={locale}>{t('hub.title')}</Link></li>
-          <li aria-current="page">{item.title}</li>
-        </ol>
-      </nav>
+      <Breadcrumbs label={t('preview.breadcrumb')} items={[{ label: t('preview.home'), href: '/' }, { label: t('hub.title'), href: '/opportunities' }, { label: item.title }]} />
       <article className="xopp-detail" data-testid="public-opportunity" aria-labelledby="xopp-detail-h">
         <div className="xopp-detail-media"><CardMedia item={item} eager /></div>
         <header>

@@ -17,13 +17,9 @@
 .xopp-cats a[aria-current] span { color: #e5e7eb; }
 .xopp-count { margin: 0; color: var(--muted); font-size: 0.875rem; }
 
-/* card */
-.xopp { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-card); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; list-style: none; }
-.xopp:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--line-strong); }
-.xopp:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
+/* featured card media and text (the grid cards are the shared .opc cards) */
 .xopp-media { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--brand-tint-2); }
 .xopp-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-.xopp:hover .xopp-media img, .xopp:hover .xopp-art { transform: scale(1.04); }
 .xopp-art { position: relative; width: 100%; height: 100%; display: grid; place-items: center; transition: transform 0.4s ease; color: var(--brand); background: linear-gradient(135deg, var(--brand-tint) 0%, #fff 100%); }
 .xopp-art-awning { position: absolute; inset: 0 0 auto 0; height: 14px; background: repeating-linear-gradient(90deg, var(--brand) 0 28px, var(--gold) 28px 56px); }
 .xopp-art-financing, .xopp-art-programme { background: linear-gradient(135deg, #fdf3dc 0%, #fff 100%); color: #8a5a00; }
@@ -36,9 +32,6 @@
 .xopp-body > * { margin: 0; }
 .xopp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .xopp-cat { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); }
-.xopp-state { padding: 2px 8px; border-radius: 999px; font-size: 0.6875rem; letter-spacing: 0.02em; text-transform: none; background: var(--tag-gray-bg); color: var(--tag-gray); }
-.xopp-state-active { background: var(--tag-green-bg); color: var(--tag-green); }
-.xopp-state-upcoming { background: var(--tag-blue-bg); color: var(--tag-blue); }
 .xopp-title { font-size: 1.0625rem; line-height: 1.3; overflow-wrap: anywhere; }
 .xopp-title a { color: var(--ink); text-decoration: none; }
 .xopp-title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
@@ -51,13 +44,16 @@
 .xopp-when svg { flex: none; margin-top: 2px; color: var(--muted); }
 .xopp-left { color: var(--tag-coral); font-weight: 700; }
 .xopp-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.875rem; color: var(--brand); }
-.xopp-lock { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+.xopp-lock { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
 .xopp-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .xopp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .xopp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 
 /* featured */
-.xopp-featured { flex-direction: column; }
+.xopp-featured { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-card); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.xopp-featured:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.xopp-featured:hover .xopp-media img, .xopp-featured:hover .xopp-art { transform: scale(1.04); }
+.xopp-featured:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
 .xopp-featured .xopp-media { aspect-ratio: 16 / 9; }
 .xopp-featured .xopp-title { font-size: 1.5rem; }
 .xopp-featured .xopp-summary { -webkit-line-clamp: 4; line-clamp: 4; font-size: 1rem; }
@@ -78,7 +74,6 @@
 .xopp-list a { color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .xopp-list a:hover { text-decoration: underline; }
 .xopp-list time { color: var(--muted); }
-.xopp-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 /* gate and cta */
 .xopp-gate { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--brand-tint-2); border: 1px solid var(--brand-tint); border-left: 4px solid var(--brand); border-radius: 14px; }
@@ -87,14 +82,10 @@
 .xopp-gate-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--brand); }
 
 /* preview */
-.xopp-crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; color: var(--muted); }
-.xopp-crumbs li + li::before { content: '/'; margin-right: 6px; }
-.xopp-crumbs a { color: var(--muted); }
-.xopp-crumbs [aria-current] { color: var(--ink); overflow-wrap: anywhere; }
 .xopp-detail { display: grid; gap: 14px; max-width: 900px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
 .xopp-detail > * { margin: 0; min-width: 0; }
 .xopp-detail-media .xopp-media { border-radius: 12px; }
 .xopp-detail h1 { font-size: 1.75rem; margin: 6px 0; overflow-wrap: anywhere; }
 .xopp-detail h2 { font-size: 1.125rem; }
 .xopp-related h2 { font-size: 1.125rem; margin: 0 0 12px; }
-@media (prefers-reduced-motion: reduce) { .xopp, .xopp-media img, .xopp-art { transition: none; } .xopp:hover { transform: none; } .xopp:hover .xopp-media img, .xopp:hover .xopp-art { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .xopp-featured, .xopp-media img, .xopp-art { transition: none; } .xopp-featured:hover, .xopp-featured:hover .xopp-media img, .xopp-featured:hover .xopp-art { transform: none; } }
