@@ -256,7 +256,10 @@
     "qcChanged": "Changed",
     "qcSame": "Same",
     "qhTitle": "Status history",
-    "qhNone": "Nothing has happened to this quotation yet."
+    "qhNone": "Nothing has happened to this quotation yet.",
+    "youPrefix": "You: ",
+    "qSearch": "Search quotations",
+    "qNoMatch": "No quotation matches your search."
   },
   "errors": {
     "order_not_open": "This agreement can no longer be changed.",

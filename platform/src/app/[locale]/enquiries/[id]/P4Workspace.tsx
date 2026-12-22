@@ -4,6 +4,7 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
 import BookingTerms from '@/components/deals/BookingTerms';
 import QuotePreviewCard from '@/components/deals/QuotePreviewCard';
+import ScrollToLatest from '@/components/messages/ScrollToLatest';
 import Icon from '@/components/ui/Icon';
 import QuoteDialog from '@/components/deals/QuoteDialog';
 import QuoteEstimate from '@/components/deals/QuoteEstimate';
@@ -42,6 +43,8 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
   const tc = await getTranslations('enq');
   const locale = await getLocale();
   const fmt = await getFormatter({ locale });
+  // Messages sit under a day separator, so each carries only its time of day (Malaysian time, as everywhere on INOK).
+  const shortTime = (at: string) => `${fmt.dateTime(new Date(at), { timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' })} MYT`;
   const noteText = (n: string) => { const x = decodeIssueNote(n); return x.reason ? `${d(`ir_${x.reason}`)}: ${x.details}` : n; };
   const [w, events] = await Promise.all([getEnquiryWorkspace(db, enquiryId, before), listDealEvents(db, enquiryId)]);
   const draft = w.draft;
@@ -204,9 +207,9 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
             const mine = it.fromBuyer === (side === 'buyer');
             const sameRun = !newDay && prev?.kind === 'msg' && prev.fromBuyer === it.fromBuyer;
             node = <div key={it.id} className={`${mine ? 'bub me' : 'bub them'}${sameRun ? ' bub-cont' : ''}`}>
-              {sameRun ? null : <span className="bub-who">{it.fromBuyer ? buyerName : sellerName} <span className="bub-role">· {it.fromBuyer ? tc('buyer') : tc('seller')}</span></span>}
+              {sameRun ? null : mine ? <span className="sr">{d('youPrefix')}</span> : <span className="bub-who">{it.fromBuyer ? buyerName : sellerName} <span className="bub-role">· {it.fromBuyer ? tc('buyer') : tc('seller')}</span></span>}
               {it.body}
-              <time className="bub-meta" dateTime={it.at}>{formatMyt(it.at, locale)}</time>
+              <time className="bub-meta" dateTime={it.at} title={formatMyt(it.at, locale)}>{shortTime(it.at)}</time>
             </div>;
           } else if (it.kind === 'quote') {
             node = quoteCard(it.version, it.id);
@@ -217,18 +220,19 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
               <span className="dev-text">
                 <strong>{d(`ev_${it.event.replace('.', '_')}`)}</strong>
                 {it.note ? <span className="dev-note"> · {noteText(it.note)}</span> : null}
-                <time dateTime={it.at}> · {formatMyt(it.at, locale)}</time>
+                <time dateTime={it.at} title={formatMyt(it.at, locale)}> · {shortTime(it.at)}</time>
               </span>
               {it.orderId && it.event === 'order.created' ? <Link href={`/orders/${it.orderId}`} className="dev-link">{d('viewOrder')}</Link> : null}
             </p>;
           }
           return <Fragment key={it.id}>{sep}{node}</Fragment>;
         })}
+        <ScrollToLatest skip={Boolean(before)} />
       </div>
       <div className="msg-composer">
         <ActionForm action={messageAction} submitLabel={d('send')} restore>
           <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="key" value={randomUUID()} />
-          <label htmlFor="reply-body">{d('composerLabel')}</label><textarea id="reply-body" name="body" maxLength={4000} required rows={2} />
+          <label htmlFor="reply-body">{d('composerLabel')}</label><textarea id="reply-body" name="body" maxLength={4000} required rows={1} placeholder={d('composerLabel')} />
         </ActionForm>
         {canEditQuote ? (
           <p className="msg-tools">

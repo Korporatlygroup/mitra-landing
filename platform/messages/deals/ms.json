@@ -256,7 +256,10 @@
     "qcChanged": "Berubah",
     "qcSame": "Sama",
     "qhTitle": "Sejarah status",
-    "qhNone": "Belum ada apa-apa berlaku pada sebut harga ini."
+    "qhNone": "Belum ada apa-apa berlaku pada sebut harga ini.",
+    "youPrefix": "Anda: ",
+    "qSearch": "Cari sebut harga",
+    "qNoMatch": "Tiada sebut harga yang sepadan dengan carian anda."
   },
   "errors": {
     "order_not_open": "Perjanjian ini tidak boleh diubah lagi.",
