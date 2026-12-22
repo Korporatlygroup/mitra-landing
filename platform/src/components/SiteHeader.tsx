@@ -1,9 +1,7 @@
 import { getTranslations } from 'next-intl/server';
-import { Suspense } from 'react';
 import { Link } from '@/i18n/navigation';
 import { getMainSiteUrl } from '@/lib/env';
 import AccountMenu from './AccountMenu';
-import LocaleSwitcher from './LocaleSwitcher';
 import PublicNav from './PublicNav';
 import Logo from './ui/Logo';
 import { initialsOf } from './ui/Tag';
@@ -21,9 +19,6 @@ export default async function SiteHeader({ locale, user }: { locale: string; use
         <Logo locale={locale} href={user ? (user.home === '/admin' ? '/admin' : '/') : mainSite} label={`INOK: ${t('common.mainSite')}`} />
         <PublicNav mainSiteUrl={mainSite} />
         <div className="pub-actions">
-          <Suspense fallback={null}>
-            <LocaleSwitcher />
-          </Suspense>
           {user ? (
             <>
               <Link href={user.home} className="btn btn-dark btn-sm">

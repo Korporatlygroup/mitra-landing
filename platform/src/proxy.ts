@@ -1,8 +1,9 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import createIntlMiddleware from 'next-intl/middleware';
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { isOversizedNonUpload } from './lib/body-guard';
 import { buildCsp, newNonce, supabaseOriginFromEnv } from './lib/csp';
+import { isAppLocale, LOCALE_ALT, LOCALE_COOKIE, resolveLocale } from './i18n/locales';
 import { routing } from './i18n/routing';
 import { sessionCookieOptions } from './lib/supabase/config';
 
@@ -61,12 +62,19 @@ export default async function proxy(request: NextRequest) {
     source = new NextRequest(request.url, { headers, method: request.method });
   }
 
-  const response = intl(source);
+  // A URL with no language prefix opens in the visitor's saved language (cookie) or Bahasa Melayu; an explicit /xx/ prefix always wins.
+  const first = request.nextUrl.pathname.split('/')[1] ?? '';
+  const unprefixed = !isAppLocale(first);
+  const chosen = unprefixed ? resolveLocale({ cookie: request.cookies.get(LOCALE_COOKIE)?.value }) : null;
+  const response =
+    unprefixed && chosen
+      ? NextResponse.redirect(new URL(`/${chosen}${request.nextUrl.pathname === '/' ? '' : request.nextUrl.pathname}${request.nextUrl.search}`, request.url))
+      : intl(source);
   for (const c of pending) response.cookies.set(c.name, c.value, c.options as Parameters<typeof response.cookies.set>[2]);
   response.headers.set('Content-Security-Policy', csp);
   const path = request.nextUrl.pathname;
-  const privatePath = /^\/(?:en|ms|ta)\/(?:account|admin|orgs|enquiries|orders|deals|notifications|invite|mfa|reset-password)(?:\/|$)/.test(path)
-    || /^\/(?:en|ms|ta)\/business-help\/(?:find|saved|settings)(?:\/|$)/.test(path);
+  const privatePath = new RegExp(`^/(?:${LOCALE_ALT})/(?:account|admin|orgs|enquiries|orders|deals|notifications|invite|mfa|reset-password)(?:/|$)`).test(path)
+    || new RegExp(`^/(?:${LOCALE_ALT})/business-help/(?:find|saved|settings)(?:/|$)`).test(path);
   if (privatePath) response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return response;
 }

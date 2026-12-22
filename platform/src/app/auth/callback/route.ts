@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, isAppLocale } from '@/i18n/locales';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
   if (parsed.data.type === 'recovery') {
     const { data } = await supabase.auth.getUser();
     const { data: profile } = data.user ? await supabase.from('profiles').select('language').eq('id', data.user.id).maybeSingle() : { data: null };
-    const lang = profile?.language === 'ms' || profile?.language === 'ta' || profile?.language === 'en' ? `/${profile.language}` : '';
+    const lang = isAppLocale(profile?.language) ? `/${profile.language}` : '';
     return NextResponse.redirect(new URL(`${lang}/reset-password`, base));
   }
 
@@ -50,7 +51,7 @@ export async function GET(request: NextRequest) {
     const meta = data.user?.user_metadata as { intent?: unknown; language?: unknown; return_to?: unknown } | undefined;
     const returnTo = safeRedirectPath(typeof meta?.return_to === 'string' ? meta.return_to : null, '');
     if (returnTo) return NextResponse.redirect(new URL(returnTo, base));
-    const lang = meta?.language === 'ms' || meta?.language === 'ta' ? meta.language : 'en';
+    const lang = isAppLocale(meta?.language) ? meta.language : DEFAULT_LOCALE;
     if (data.user && meta?.intent === 'sell') {
       const { data: orgs } = await supabase.from('memberships').select('org_id, organisations!inner(type)').eq('user_id', data.user.id).eq('status', 'active');
       const hasBusiness = (orgs ?? []).some((m) => (m as unknown as { organisations: { type: string } }).organisations?.type === 'business');

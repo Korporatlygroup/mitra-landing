@@ -1,0 +1,122 @@
+{
+  "work": {
+    "tabsLabel": "工作板块",
+    "tabs": {
+      "wholesale": "批发采购",
+      "india": "印度产品",
+      "messages": "消息",
+      "post": "发布需求",
+      "requests": "我的需求",
+      "quotations": "报价单"
+    },
+    "quotations": {
+      "title": "报价单",
+      "sub": "您发出和收到的报价。打开即可查看全部详情。",
+      "empty": "暂无报价单",
+      "emptyBody": "在对话中拟好报价单后，会显示在这里。",
+      "sent": "您是卖方",
+      "received": "您是买方",
+      "validUntil": "有效期至 {date}",
+      "open": "打开报价单",
+      "continue": "继续编辑草稿"
+    }
+  },
+  "deals": {
+    "myDeals": "工作",
+    "nav": {
+      "myDeals": "工作"
+    }
+  },
+  "req": {
+    "s1": {
+      "otherLabel": "请说明",
+      "otherHint": "用几句话说明是哪类工作。"
+    },
+    "s2": {
+      "country": "交付国家",
+      "region": "州属或地区",
+      "district": "城市或交付地点（选填）",
+      "districtHint": "例如：Subang Jaya 或 Chennai。切勿在此填写您的住家地址。"
+    },
+    "s3": {
+      "currency": "币种",
+      "currencyHint": "您的预算将保持此币种。INOK 不会换算金额。",
+      "budgetMin": "最低预算",
+      "budgetMax": "最高预算"
+    },
+    "s4": {
+      "sourcing": "国际采购要求（选填）",
+      "sourcingHint": "若货物须来自其他国家：文件、认证、运输或交付条款。"
+    },
+    "backToReview": "保存并返回检查",
+    "deleteDraft": "删除草稿",
+    "deleteTitle": "删除此草稿？",
+    "deleteText": "草稿及随之保存的联系方式将被永久删除。该草稿从未发送，因此没有企业看到过。",
+    "deleteKeep": "保留草稿",
+    "deleted": "草稿已删除。"
+  },
+  "board": {
+    "country": "交付国家",
+    "currency": "币种",
+    "amountMin": "预算最低",
+    "amountMax": "预算最高",
+    "amountHint": "选择币种后可按金额筛选。金额不会换算。",
+    "clear": "清除筛选"
+  },
+  "match": {
+    "reason": {
+      "based_in_country": "该企业位于您的交付国家。"
+    }
+  },
+  "errors": {
+    "category_other_required": "您选择了“其他”。请说明具体是什么（至少 2 个字符）。",
+    "invalid_category_other": "请用一行 2 至 80 个字符描述“其他”。",
+    "invalid_sourcing_requirements": "采购要求请控制在 1000 个字符以内。",
+    "request_not_draft": "只有从未发送的需求才能删除。",
+    "request_has_activity": "此需求已有回复或报价单，无法删除。",
+    "invalid_interest": "请选择您感兴趣的内容。",
+    "invalid_interest_message": "请填写 5 至 1000 个字符的简短留言。",
+    "interest_consent_required": "发送前请勾选同意框。",
+    "interest_rate_limited": "我们已收到您的多条消息。请稍后再试。"
+  },
+  "dir": {
+    "enquiryAdded": "您之前已与此企业有过对话，因此您的消息已添加到该对话中。请打开“消息”查看。"
+  },
+  "interest": {
+    "link": "表达意向",
+    "title": "表达意向",
+    "intro": "告诉我们您感兴趣的内容。无需账户。",
+    "name": "您的姓名",
+    "email": "电子邮件",
+    "phone": "电话号码（选填）",
+    "business": "企业名称（选填）",
+    "choice": "您对什么感兴趣？",
+    "choose": "请选择一项",
+    "choices": {
+      "buying": "向企业采购",
+      "selling": "登记我的企业并销售",
+      "sourcing": "采购货物，包括从印度采购",
+      "assistance": "政府援助信息",
+      "partnership": "作为合作伙伴与 INOK 合作",
+      "other": "其他"
+    },
+    "message": "简短留言",
+    "messageHint": "几句话即可。请勿填写身份证或银行号码。",
+    "consent": "我同意 INOK 按《隐私声明》所述保留这些资料，并就我的意向与我联系。",
+    "privacyLink": "阅读《隐私声明》",
+    "send": "发送",
+    "doneTitle": "谢谢",
+    "doneText": "我们已收到您的资料。系统不会发送确认邮件。",
+    "doneHome": "前往 INOK 首页"
+  },
+  "adm": {
+    "interest": "意向登记"
+  },
+  "interestAdmin": {
+    "title": "意向登记",
+    "intro": "通过公开“表达意向”表单发送的消息，按最新排序（最近 200 条）。",
+    "none": "尚未收到任何消息。",
+    "noAccess": "您无权访问此页面。",
+    "received": "收到时间"
+  }
+}

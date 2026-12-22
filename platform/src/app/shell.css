@@ -1002,3 +1002,18 @@ body:has(.focus-shell) > .pub-chrome {
   .focus-card { padding: 20px; border-radius: 16px; }
   .focus-card h1 { font-size: 1.5rem; }
 }
+
+/* Floating language selector (bottom-right everywhere). Sits above the mobile tab bar and sticky composers, below drawers and dialogs. */
+.lang-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 35; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.lang-fab-btn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--brand); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-pop); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.lang-fab-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+.lang-fab-btn:focus-visible, .lang-fab-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.lang-fab-menu { transform-origin: bottom right; transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s; list-style: none; margin: 0; padding: 6px; min-width: 176px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-pop); }
+.lang-fab-menu[data-state='closed'] { opacity: 0; transform: translateY(6px) scale(0.96); visibility: hidden; pointer-events: none; }
+.lang-fab-menu[data-state='open'] { opacity: 1; transform: none; }
+.lang-fab-item { width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--ink, #171717); font: inherit; font-size: 0.9375rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left; }
+.lang-fab-item:hover, .lang-fab-item[aria-checked='true'] { background: var(--brand-tint); color: var(--brand); }
+@media (max-width: 899px) { body:has(.tabbar) .lang-fab { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+body:has(.msg-composer) .lang-fab { bottom: calc(148px + env(safe-area-inset-bottom)); }
+body:has(.compare-tray) .lang-fab { bottom: calc(96px + env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) { .lang-fab-btn, .lang-fab-menu { transition: none; } .lang-fab-btn:hover { transform: none; } }
