@@ -1,0 +1,41 @@
+import { getTranslations } from 'next-intl/server';
+import MembershipBilling from '@/components/membership/MembershipBilling';
+import PageHeader from '@/components/shared/PageHeader';
+import { loadMembershipBilling } from '@/lib/membership/load';
+import { PREVIEW_VIEWS } from '@/lib/membership/preview-fixtures';
+import type { BillingNotice } from '@/lib/membership/types';
+import { pageTitle } from '@/lib/metadata';
+import { requireSession } from '@/server/session';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageTitle(locale, 'membershipBilling.title');
+}
+
+const NOTICES = new Set(['success', 'failed', 'cancelled']);
+
+/** Settings > Membership & Billing. Front end only: the billing backend supplies `loadMembershipBilling` and the typed `membershipActions`. */
+export default async function MembershipSettingsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ notice?: string; preview?: string }> }) {
+  const { locale } = await params;
+  const sp = await searchParams;
+  const session = await requireSession({ locale, path: '/settings/membership' });
+  const t = await getTranslations({ locale, namespace: 'membershipBilling' });
+
+  const mine = session.memberships.find((m) => m.org.type === 'business' && (m.role === 'owner' || m.role === 'manager')) ?? session.memberships.find((m) => m.org.type === 'business');
+  const canManage = !!mine && (mine.role === 'owner' || mine.role === 'manager');
+  // Synthetic previews exist for local screenshots only and are never reachable in production.
+  const preview = process.env.NODE_ENV !== 'production' && sp.preview ? PREVIEW_VIEWS[sp.preview] ?? null : null;
+  const view = preview ?? (mine ? await loadMembershipBilling(mine.org.id) : null);
+  const notice: BillingNotice = sp.notice && NOTICES.has(sp.notice) ? (sp.notice as BillingNotice) : null;
+
+  return (
+    <div className="pad-page">
+      <PageHeader
+        title={t('title')}
+        sub={t('sub')}
+        breadcrumbs={{ label: t('crumbLabel'), items: [{ label: t('crumbHome'), href: '/account' }, { label: t('title') }] }}
+      />
+      <MembershipBilling locale={locale} view={view} notice={notice} canManage={canManage} hasBusiness={!!mine} pricingHref="/membership" />
+    </div>
+  );
+}

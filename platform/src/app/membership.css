@@ -1,0 +1,49 @@
+/* Settings > Membership & Billing. Plain CSS on the existing tokens (brand #981B40, gold accent, Plus Jakarta headings, Geist body). */
+.mb { display: grid; gap: 16px; }
+.mb-notice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
+.mb-notice p { margin: 2px 0 0; color: var(--muted); font-size: 0.9375rem; }
+.mb-notice.ok { background: var(--tag-green-bg); border-color: #bbf7d0; color: var(--tag-green); }
+.mb-notice.ok p { color: inherit; }
+.mb-notice.bad { background: var(--tag-coral-bg); border-color: #fecaca; color: var(--tag-coral); }
+.mb-notice.bad p { color: inherit; }
+.mb-viewonly { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 0.875rem; }
+
+.mb-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px 32px; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-card); border-top: 4px solid var(--brand); animation: mb-in 0.4s ease both; }
+.mb-eyebrow { margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.mb-plan { margin: 6px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 1.375rem; }
+.mb-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mb-price-n { font-family: var(--font-heading, inherit); font-size: 2.5rem; font-weight: 800; line-height: 1; color: var(--brand); }
+.mb-price-u { color: var(--muted); font-size: 0.9375rem; }
+.mb-note { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--brand-tint-2); border: 1px solid var(--brand-tint); font-size: 0.9375rem; line-height: 1.5; }
+.mb-note.warn { background: var(--tag-gold-bg); border-color: #fde68a; color: var(--tag-gold); }
+.mb-facts { margin: 0; display: grid; gap: 0; align-content: start; }
+.mb-facts > div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.mb-facts > div:last-child { border-bottom: 0; }
+.mb-facts dt { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.875rem; }
+.mb-facts dd { margin: 0; font-weight: 600; text-align: right; }
+.mb-hero-actions { grid-column: 1 / -1; padding-top: 4px; border-top: 1px solid var(--line); }
+.mb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.mb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.mb-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-card); transition: box-shadow 0.2s ease, transform 0.2s ease; animation: mb-in 0.4s ease both; }
+.mb-card:hover { box-shadow: var(--shadow-hover); }
+.mb-card-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.0625rem; }
+.mb-card-title span { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--brand-tint); color: var(--brand); }
+.mb-card-foot .mb-actions { margin-top: 0; }
+.mb-muted { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.mb-pm { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mb-pm li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.mb-pm li > span:nth-child(2) { flex: 1; display: grid; }
+.mb-pm small { color: var(--muted); }
+.mb-pm-ico { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--bg-app); color: var(--muted); }
+.mb-bi { margin: 0; display: grid; gap: 8px; }
+.mb-bi > div { display: grid; grid-template-columns: 90px 1fr; gap: 8px; }
+.mb-bi dt { color: var(--muted); font-size: 0.875rem; }
+.mb-bi dd { margin: 0; overflow-wrap: anywhere; }
+.mb-links { display: inline-flex; gap: 12px; }
+.mb-links a { color: var(--brand); font-weight: 600; }
+.mb .dtable-wrap { border-radius: 10px; }
+
+@keyframes mb-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .mb-hero, .mb-grid { grid-template-columns: minmax(0, 1fr); } .mb-hero { padding: 18px; } .mb-price-n { font-size: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .mb-hero, .mb-card { animation: none; transition: none; } }
