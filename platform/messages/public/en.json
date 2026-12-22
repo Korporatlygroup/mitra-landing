@@ -1,0 +1,104 @@
+{
+  "pubopp": {
+    "type": {
+      "grant": "Grant",
+      "financing": "Financing",
+      "training": "Training",
+      "event": "Trade event",
+      "tender": "Tender",
+      "resource": "Business resource",
+      "announcement": "Announcement",
+      "programme": "Support programme",
+      "news": "News"
+    },
+    "status": {
+      "open": "Open, as published by the provider",
+      "upcoming": "Opening soon, as published by the provider",
+      "unconfirmed": "Dates to be confirmed with the provider"
+    },
+    "field": {
+      "provider": "Provider",
+      "closes": "Closes",
+      "opens": "Opens",
+      "starts": "Date",
+      "published": "Published",
+      "place": "Where",
+      "checked": "INOK last checked this on {date}"
+    },
+    "overview": "Overview",
+    "noSummary": "The provider has not published a short summary that INOK can show here.",
+    "datesNote": "Dates and status are as published by the provider. Check the official source before you act.",
+    "gate": {
+      "title": "Unlock the full opportunity",
+      "body": "Sign in or create an account to access eligibility requirements, application guidance and more business opportunities.",
+      "register": "Create an account",
+      "signIn": "Sign in"
+    },
+    "why": "Sign in or create a free account to see the full details of this opportunity. You will come straight back to it.",
+    "state": {
+      "active": "Active",
+      "upcoming": "Upcoming",
+      "unconfirmed": "Dates to be confirmed",
+      "published": "Published"
+    },
+    "deadline": "{n, plural, =0 {Closes today} one {# day left} other {# days left}}",
+    "card": {
+      "read": "View opportunity",
+      "lock": "Full details for members",
+      "closes": "Closes",
+      "starts": "Date",
+      "published": "Published",
+      "opens": "Opens",
+      "agency": "Agency",
+      "status": "Status"
+    },
+    "hub": {
+      "title": "Business opportunities",
+      "metaTitle": "Business opportunities in Malaysia",
+      "metaDescription": "Grants, financing, training, trade events, tenders and business resources reviewed by INOK. Read the summaries, then create a free account for the full details.",
+      "sub": "Grants, financing, training, trade events, tenders and business resources reviewed by the INOK team. Summaries are public; the full details are for members.",
+      "searchLabel": "Search opportunities",
+      "searchPlaceholder": "Name, provider or keyword",
+      "searchBtn": "Search",
+      "categories": "Categories",
+      "all": "All",
+      "results": "{n, plural, one {# opportunity} other {# opportunities}}",
+      "clear": "Clear filters",
+      "noMatch": "No opportunities match",
+      "noMatchBody": "Try another word, or clear the filters.",
+      "empty": "No opportunities are published right now",
+      "emptyBody": "Opportunities appear here after the INOK team has reviewed and published them.",
+      "featured": "Featured opportunity",
+      "deadlines": "Upcoming deadlines",
+      "announcements": "Latest announcements",
+      "events": "Trade events",
+      "pager": "Pages",
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {n}",
+      "list": "Opportunities",
+      "ctaTitle": "Get the full picture",
+      "ctaBody": "Create a free account to read the requirements and official links, and to see what suits your business.",
+      "news": "Latest news and bulletins",
+      "newsAll": "All news"
+    },
+    "preview": {
+      "home": "Home",
+      "breadcrumb": "Breadcrumb",
+      "related": "Related opportunities",
+      "agency": "Agency",
+      "verifiedLabel": "Last checked by INOK"
+    },
+    "funding": {
+      "label": "Published funding",
+      "upTo": "Up to {max}",
+      "from": "From {min}",
+      "range": "{min} – {max}",
+      "short": "Funding"
+    },
+    "latest": {
+      "title": "Latest business opportunities",
+      "all": "See all opportunities"
+    }
+  }
+}

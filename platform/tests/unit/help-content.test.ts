@@ -32,7 +32,11 @@ describe('help content', () => {
   it('"Go to feature" links are real pages', () => {
     for (const g of GUIDES) {
       const rel = g.goTo.replace('{org}', '[id]').replace('{partner}', '[id]').replace(/^\//, '');
-      expect(fs.existsSync(path.join(appDir, rel, 'page.tsx')) || (rel === '' && fs.existsSync(path.join(appDir, 'page.tsx'))), g.goTo).toBe(true);
+      // A page may sit in a route group such as business-help/(browse)/ (a folder in parentheses does not appear in the address).
+      const dir = path.join(appDir, rel);
+      const groups = fs.existsSync(dir) ? fs.readdirSync(dir).filter((d) => /^\(.+\)$/.test(d)) : [];
+      const found = fs.existsSync(path.join(dir, 'page.tsx')) || groups.some((d) => fs.existsSync(path.join(dir, d, 'page.tsx'))) || (rel === '' && fs.existsSync(path.join(appDir, 'page.tsx')));
+      expect(found, g.goTo).toBe(true);
     }
   });
   it('does not mention SSM, commissions or MITRA endorsement', () => {

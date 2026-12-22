@@ -7,10 +7,13 @@ import { Link } from '@/i18n/navigation';
 import { matchProgramme } from '@/lib/gov-matching';
 import { publicStatus } from '@/lib/gov-status';
 import { eligibleAssistOrgs, formatRm, INDUSTRIES, safeHttpsUrl, textLang } from '@/lib/gov-ui';
+import OpportunityPreview, { previewMetadata } from '@/components/opportunities/OpportunityPreview';
+import { siteOrigin } from '@/lib/insights';
 import { pageTitle } from '@/lib/metadata';
+import { getPublicProgrammePreview } from '@/server/public-opportunities';
 import { getMatchProfile, getGovProgramme, listAllGovProgrammes, listMyGovSaved } from '@/server/services/gov';
 import { listMyMemberships } from '@/server/services/orgs';
-import { requireSession } from '@/server/session';
+import { getOptionalUser, requireSession } from '@/server/session';
 import PageHeader from '@/components/shared/PageHeader';
 import { BadgeCheck, Banknote, Building2, CalendarClock, CalendarDays, CircleDollarSign, Info, Landmark, MapPin, Percent, RefreshCw, Users } from 'lucide-react';
 import DetailLayout, { DetailSection, OfficialLink } from '@/components/gov/DetailLayout';
@@ -22,8 +25,11 @@ import { fromProgramme, programmeKind, sortOpportunities } from '@/lib/gov-oppor
 const SLUG = /^[a-z0-9-]{3,120}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  return pageTitle((await params).locale, 'gov.detail.official');
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  // The approved public fields only (the same for every visitor, crawlers included); the full detail needs an account.
+  const preview = await getPublicProgrammePreview(slug);
+  return preview ? previewMetadata(preview, locale, siteOrigin()) : pageTitle(locale, 'gov.detail.official');
 }
 
 /**
@@ -45,6 +51,12 @@ export default async function ProgrammePage({
   const fmt = await getFormatter({ locale });
   const date = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: 'UTC' });
   const query = typeof sp.org === 'string' && UUID.test(sp.org) ? `?org=${sp.org}` : '';
+  // Signed out: a public summary of the approved fields with the way in; signing in or registering returns to this exact address.
+  if (!(await getOptionalUser()).user) {
+    const preview = await getPublicProgrammePreview(slug);
+    if (!preview) notFound();
+    return <OpportunityPreview locale={locale} item={preview} verifiedAt={preview.verifiedAt} next={`/${locale}/business-help/${slug}${query}`} />;
+  }
   const { supabase, user } = await requireSession({ locale, path: `/business-help/${slug}${query}`, requireMfaIfNeeded: false });
   const res = await getGovProgramme(supabase, slug);
   if (!res.ok) notFound();
