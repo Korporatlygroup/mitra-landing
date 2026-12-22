@@ -246,7 +246,7 @@ img.brand-logo { object-fit: contain; background: #fff; }
 .brand-tile-add:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-tint-2); }
 .brand-tile-add:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .brand-tile-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 100%; }
-.acard.avatar-card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px; }
+.acard.avatar-card { margin-bottom: 14px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px; }
 .avatar-pic { display: flex; align-items: center; justify-content: center; flex: none; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--brand-tint); color: var(--brand); font-size: 1.5rem; font-weight: 700; border: 1px solid var(--line); }
 .avatar-pic img { width: 100%; height: 100%; object-fit: cover; }
 .avatar-body { flex: 1 1 18rem; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
