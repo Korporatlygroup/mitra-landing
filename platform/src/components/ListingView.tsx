@@ -1,7 +1,8 @@
-import { BadgeCheck, Building2, CalendarDays, Clock, Globe, Grid2x2, Leaf, Mail, MapPin, Package, Phone, Truck, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, Building2, CalendarDays, Clock, ExternalLink, Globe, Grid2x2, Leaf, Mail, MapPin, MessageCircle, Package, Phone, Truck, type LucideIcon } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import HalalDeclarationCard from '@/components/directory/HalalDeclarationCard';
+import GalleryGrid from '@/components/business/GalleryGrid';
 import ShareButton from '@/components/business/ShareButton';
 import Icon from '@/components/ui/Icon';
 import { initialsOf, paletteFor } from '@/components/ui/Tag';
@@ -12,6 +13,7 @@ import { iconOf, type CategoryRow } from '@/lib/category-ui';
 import { placeText } from '@/lib/place';
 import { LINK_KINDS, safeLinkHref, whatsappHref, type ListingLinks } from '@/lib/links';
 import type { HalalDeclaration, ReviewedClaim, ServiceDetail } from '@/server/services/directory';
+import type { MediaIds } from '@/server/services/listing-media';
 
 export interface PublicProduct {
   id: string;
@@ -75,8 +77,8 @@ export default async function ListingView({
   back?: ReactNode;
   /** Published reviews; the section is left out when there are none. */
   reviews?: ReactNode;
-  /** Ids of the logo and cover image to show (approved ones on the public page). */
-  media?: { logo?: string; banner?: string };
+  /** Ids of the logo, cover image and gallery photos to show (approved ones on the public page). */
+  media?: MediaIds;
 }) {
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
@@ -109,6 +111,11 @@ export default async function ListingView({
     const href = safeLinkHref(kind, data.links?.[kind]);
     if (href) onlineLinks.push({ kind, label: labelOf[kind]!, href, shown: href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') });
   }
+
+  const website = onlineLinks.find((l) => l.kind === 'website');
+  const social = onlineLinks.filter((l) => l.kind !== 'website' && l.kind !== 'whatsapp');
+  const whatsapp = onlineLinks.find((l) => l.kind === 'whatsapp');
+  const gallery = media?.gallery ?? [];
 
   const head = (
     <header className="card pf-head" style={palStyle}>
@@ -151,6 +158,12 @@ export default async function ListingView({
         {actions || data.slug ? (
           <div className="profile-actions">
             {actions}
+            {website ? (
+              <a className="btn btn-secondary" href={website.href} target="_blank" rel="noopener noreferrer nofollow ugc">
+                <Globe size={16} aria-hidden="true" />
+                {t('dirx.visitWebsite')}
+              </a>
+            ) : null}
             {actions ? <ShareButton title={data.name} /> : null}
           </div>
         ) : null}
@@ -218,6 +231,16 @@ export default async function ListingView({
         </section>
       ) : null}
 
+      {gallery.length > 0 ? (
+        <section className="card pf-card" aria-labelledby="pf-gallery" id="gallery">
+          <div className="pf-card-head">
+            <h2 id="pf-gallery">{t('dirx.gallerySection')}</h2>
+            <span className="mut">{t('dirx.items', { n: gallery.length })}</span>
+          </div>
+          <GalleryGrid ids={gallery} name={data.name} />
+        </section>
+      ) : null}
+
       {data.portfolio.length > 0 ? (
         <section className="card pf-card" aria-labelledby="pf-work">
           <h2 id="pf-work">{t('dirx.work')}</h2>
@@ -255,14 +278,55 @@ export default async function ListingView({
       <dd>{value}</dd>
     </div>
   );
-  const external = (href: string, shown: string) => (
-    <a href={href} target="_blank" rel="noopener noreferrer nofollow ugc" title={t('dir.externalNote')}>
-      {shown}
-    </a>
-  );
 
   const aside = (
     <aside className="pf-aside">
+      {data.phone || data.email || website || whatsapp || social.length > 0 ? (
+        <section className="card pf-card pf-contact" aria-labelledby="pf-contact">
+          <h2 id="pf-contact">{t('dirx.contactTitle')}</h2>
+          <div className="pf-contact-actions">
+            {website ? (
+              <a className="btn btn-secondary" href={website.href} target="_blank" rel="noopener noreferrer nofollow ugc" title={t('dir.externalNote')}>
+                <Globe size={18} aria-hidden="true" />
+                <span>{website.shown}</span>
+              </a>
+            ) : null}
+            {whatsapp ? (
+              <a className="btn btn-secondary" href={whatsapp.href} target="_blank" rel="noopener noreferrer nofollow ugc" title={t('dir.externalNote')}>
+                <MessageCircle size={18} aria-hidden="true" />
+                <span>{t('dirx.whatsappBusiness')}: {whatsapp.shown}</span>
+              </a>
+            ) : null}
+            {data.phone ? (
+              <a className="btn btn-secondary" href={`tel:${data.phone.replace(/[^+\d]/g, '')}`}>
+                <Phone size={18} aria-hidden="true" />
+                <span>{data.phone}</span>
+              </a>
+            ) : null}
+            {data.email ? (
+              <a className="btn btn-secondary" href={`mailto:${data.email}`}>
+                <Mail size={18} aria-hidden="true" />
+                <span>{data.email}</span>
+              </a>
+            ) : null}
+          </div>
+          {social.length > 0 ? (
+            <>
+              <h3 className="pf-sub-h">{t('dirx.socialTitle')}</h3>
+              <ul className="pf-social">
+                {social.map((l) => (
+                  <li key={l.kind}>
+                    <a className="chip-x pf-social-link" href={l.href} target="_blank" rel="noopener noreferrer nofollow ugc" title={t('dir.externalNote')}>
+                      {l.label}
+                      <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </section>
+      ) : null}
       <section className="card pf-card" aria-labelledby="pf-info">
         <h2 id="pf-info">{t('dirx.info')}</h2>
         <dl className="pf-rows">
@@ -285,23 +349,9 @@ export default async function ListingView({
           {minOrders.length > 0 ? row(Package, t('dirx.minOrder'), minOrders[0]) : null}
           {cats.length > 1 ? row(Grid2x2, t('dirx.categories'), cats.join(', ')) : null}
           {halalShown.includes('unspecified') ? row(Leaf, t('uiDir.halal'), t('uiDir.halalNotSpecified')) : null}
-          {data.phone ? row(Phone, t('dir.phone'), <a href={`tel:${data.phone.replace(/[^+\d]/g, '')}`}>{data.phone}</a>) : null}
-          {data.email ? row(Mail, t('dir.email'), <a href={`mailto:${data.email}`}>{data.email}</a>) : null}
-          {onlineLinks.length > 0
-            ? row(Globe,
-                t('dirx.online'),
-                <ul className="pf-links">
-                  {onlineLinks.map((l) => (
-                    <li key={l.kind}>
-                      <span className="mut">{l.label}</span> {external(l.href, l.shown)}
-                    </li>
-                  ))}
-                </ul>,
-              )
-            : null}
           {data.published_at ? row(Building2, t('dirx.listedSince'), fmt.dateTime(new Date(data.published_at), { month: 'long', year: 'numeric', timeZone: 'UTC' })) : null}
         </dl>
-        {!data.phone && !data.email ? <p className="pf-note">{t('dir.contactInApp')}</p> : null}
+        {!data.phone && !data.email && !website && !whatsapp ? <p className="pf-note">{t('dir.contactInApp')}</p> : null}
       </section>
       <div className="card pf-card" data-testid="review-wording">
         {reviewed.length > 0 ? (

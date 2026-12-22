@@ -123,5 +123,77 @@
         "todo": "添加您的徽标"
       }
     }
+  },
+  "uiBiz": {
+    "home": {
+      "profileLiveUnverified": "公开资料已上线，验证待处理"
+    },
+    "details": {
+      "tasksTitle": "您的企业准备情况",
+      "tasksProgress": "已完成 {done}/{total} 项",
+      "tasksAllDone": "所有检查均已完成。",
+      "tasksNext": "还有 {n} 项待完成。请从下面的第一项开始。",
+      "statusDone": "已完成",
+      "statusTodo": "待办",
+      "emptyNote": "尚未添加：{items}"
+    }
+  },
+  "notifications": {
+    "yesterday": "昨天"
+  },
+  "uiNav": {
+    "settings": {
+      "unsaved": "尚未保存",
+      "saveChange": "保存",
+      "showPassword": "显示",
+      "hidePassword": "隐藏",
+      "emailGroup": "电子邮件",
+      "docsTitle": "文件",
+      "requestHint": "请说明您的需求，例如想获取或更正哪些信息的副本。INOK 工作人员将在法定时限内答复。"
+    }
+  },
+  "deals": {
+    "today": "今天",
+    "yesterday": "昨天",
+    "threadEmptyTitle": "开始与 {name} 的对话",
+    "msgOpeningNote": "对话已从企业资料页开始。",
+    "msgBackToProfile": "返回企业资料",
+    "msgStartFailed": "无法打开与 {name} 的对话",
+    "msgConfirmTitle": "给 {name} 发消息",
+    "msgConfirmText": "在 INOK 中打开与这家企业的对话。如果已有对话，将直接打开该对话，而不是新建。",
+    "msgOpen": "打开对话",
+    "qeFrom": "发件方",
+    "qeTo": "收件方",
+    "qeRefNew": "保存时自动分配",
+    "qeCurrency": "币种",
+    "qeItem": "项目 {n}",
+    "qeScopeTitle": "报价涵盖的内容",
+    "qeItemsTitle": "项目和价格",
+    "qeAddItem": "添加项目",
+    "qeItemLimit": "一份报价最多可包含 5 个项目。",
+    "qeChargesTitle": "运费和税费",
+    "qeDeliveryTitle": "日期和预订条款",
+    "qeMoreTitle": "其他条款",
+    "qeEstimate": "预计总额",
+    "qeEstimateNote": "保存并发送时，INOK 会重新计算保存的数字，只有这些数字有效。",
+    "qeEstimateEmpty": "添加带数量和价格的项目即可查看总额。",
+    "qfAll": "全部",
+    "qfClosed": "已关闭",
+    "qfLabel": "按状态筛选报价",
+    "qfNone": "没有此状态的报价。",
+    "msgTopic": "直接消息",
+    "loadingList": "正在加载对话",
+    "loadingThread": "正在加载对话内容",
+    "crumbLabel": "您的位置",
+    "crumbConversation": "对话",
+    "qcTitle": "比较版本",
+    "qcCompare": "与版本 {n} 比较",
+    "qcStop": "停止比较",
+    "qcDetail": "详情",
+    "qcDifference": "差异",
+    "qcChanged": "已更改",
+    "qcSame": "相同",
+    "qhTitle": "状态记录",
+    "qhNone": "此报价尚无任何动态。"
   }
 }

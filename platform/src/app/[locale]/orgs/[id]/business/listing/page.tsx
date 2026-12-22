@@ -1,6 +1,4 @@
 import { getTranslations } from 'next-intl/server';
-import ListingMediaEditor, { type MediaSlot } from '@/components/business/ListingMediaEditor';
-import { ownerMedia } from '@/server/services/listing-media';
 import ActionForm from '@/components/ActionForm';
 import CategorySelectWithOther from '@/components/directory/OtherSpecify';
 import { Field } from '@/components/Field';
@@ -15,7 +13,7 @@ import { MY_STATES } from '@/lib/schemas';
 import { requireBusinessContext } from '@/server/business-context';
 import { getOwnerListing, type DraftService } from '@/server/services/directory';
 import { getBusinessProfile, listCategories, listCategoryGroups, listProfileCategories } from '@/server/services/verification';
-import { saveListingAction, submitListingAction, withdrawListingAction } from './actions';
+import { saveListingSectionAction, submitListingAction, withdrawListingAction } from './actions';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 
@@ -34,13 +32,12 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
   const base = `/orgs/${id}/business`;
   const canPublish = ctx.perms.has('listing:publish');
 
-  const [profile, listing, categories, groups, profileCats, media] = await Promise.all([
+  const [profile, listing, categories, groups, profileCats] = await Promise.all([
     getBusinessProfile(db, id),
     getOwnerListing(db, id),
     listCategories(db),
     listCategoryGroups(db),
     listProfileCategories(db, id),
-    ownerMedia(db, id),
   ]);
 
   if (!profile) {
@@ -52,10 +49,6 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
     );
   }
 
-  const slot = (kind: 'logo' | 'banner'): MediaSlot => {
-    const d = media.find((m) => m.kind === kind && m.state === 'draft');
-    return { live: media.find((m) => m.kind === kind && m.state === 'live')?.id, waiting: d && !d.removal ? d.id : undefined, removing: Boolean(d?.removal) };
-  };
   const catGroups = categoryGroups(locale, groups, categories);
   const chosen = profileCats.map((slug) => categories.find((c) => c.slug === slug)).filter((c) => c !== undefined);
   const draft = listing?.draft ?? {};
@@ -71,6 +64,12 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
     <>
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="orgId" value={id} />
+    </>
+  );
+  const sectionHidden = (key: string) => (
+    <>
+      {hidden}
+      <input type="hidden" name="section" value={key} />
     </>
   );
   const note = listing?.review_reason;
@@ -129,7 +128,20 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
           </Link>
         ) : null}
       </section>
-      {ctx.canEdit ? <ListingMediaEditor orgId={id} logo={slot('logo')} banner={slot('banner')} locked={pending} /> : null}
+      {ctx.canEdit ? (
+        <section className="acard biz-media-link" aria-labelledby="media-h">
+          <div>
+            <h2 id="media-h" className="biz-h2">
+              {t('dirx.brandTitle')}
+            </h2>
+            <p className="mut">{t('dirx.brandIntro')}</p>
+          </div>
+          <Link href={`${base}/360#branding`} locale={locale} className="btn btn-secondary">
+            <Icon name="edit" size={16} />
+            {t('dirx.brandTitle')}
+          </Link>
+        </section>
+      ) : null}
       <section aria-labelledby="cats-h" className="acard">
         <h2 id="cats-h" style={{ marginTop: 0 }}>
           {t('uiDir.listingCats')}
@@ -172,11 +184,12 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
           ) : null}
         </section>
       ) : (
-        <ActionForm action={saveListingAction} submitLabel={t('listing.save')} className="form biz-ed-form">
-          {hidden}
-          <input type="hidden" name="expectedVersion" value={version} />
+        <div className="biz-ed-form">
+          <p className="mut biz-sections-note">{t('dirx.sectionEditing')}</p>
           <section id="sec-about" className="acard biz-section" aria-labelledby="sec-about-h">
           {head('about', 'required')}
+          <ActionForm action={saveListingSectionAction} submitLabel={t('dirx.sectionSave')} className="form biz-sec-form">
+            {sectionHidden('about')}
           <Field id="headline" name="headline" label={t('listing.headline')} hint={t('listing.headlineHint')} defaultValue={draft.headline ?? ''} maxLength={160} />
           <div className="field">
             <label htmlFor="description">{t('listing.description')}</label>
@@ -185,10 +198,13 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
             </p>
             <textarea id="description" name="description" rows={5} maxLength={2000} defaultValue={draft.description ?? ''} aria-describedby="description-hint" />
           </div>
+          </ActionForm>
           </section>
 
           <section id="sec-contact" className="acard biz-section" aria-labelledby="sec-contact-h">
             {head('contact', 'optional')}
+          <ActionForm action={saveListingSectionAction} submitLabel={t('dirx.sectionSave')} className="form biz-sec-form">
+            {sectionHidden('contact')}
             <p className="hint">{t('listing.contactHint')}</p>
             <div className="field check">
               <input id="show_phone" name="show_phone" type="checkbox" defaultChecked={Boolean(draft.show_phone)} />
@@ -200,10 +216,13 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
               <label htmlFor="show_email">{t('listing.showEmail')}</label>
             </div>
             <Field id="public_email" name="public_email" type="email" label={t('listing.publicEmail')} defaultValue={draft.public_email ?? ''} maxLength={254} />
+          </ActionForm>
           </section>
 
           <section id="sec-online" className="acard biz-section" aria-labelledby="sec-online-h">
             {head('online', 'optional')}
+          <ActionForm action={saveListingSectionAction} submitLabel={t('dirx.sectionSave')} className="form biz-sec-form">
+            {sectionHidden('online')}
             <p className="hint">{t('listing.linksHint')}</p>
             <Field id="link_whatsapp" name="link_whatsapp" label={t('listing.linkWhatsapp')} defaultValue={draft.links?.whatsapp ?? ''} maxLength={30} autoComplete="off" />
             <Field id="link_website" name="link_website" label={t('listing.linkWebsite')} defaultValue={draft.links?.website ?? ''} maxLength={300} autoComplete="url" />
@@ -214,10 +233,13 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
             <Field id="link_youtube" name="link_youtube" label={t('listing.linkYoutube')} defaultValue={draft.links?.youtube ?? ''} maxLength={300} autoComplete="off" />
             <Field id="link_google_maps" name="link_google_maps" label={t('listing.linkMaps')} defaultValue={draft.links?.google_maps ?? ''} maxLength={300} autoComplete="off" />
             <Field id="hours" name="hours" label={t('listing.hoursLabel')} hint={t('listing.hoursHint')} defaultValue={draft.hours ?? ''} maxLength={300} />
+          </ActionForm>
           </section>
 
           <section id="sec-offer" className="acard biz-section" aria-labelledby="sec-offer-h">
           {head('offer', 'required')}
+          <ActionForm action={saveListingSectionAction} submitLabel={t('dirx.sectionSave')} className="form biz-sec-form">
+            {sectionHidden('offer')}
           <p>{t('listing.servicesHint')}</p>
           {Array.from({ length: serviceRows }, (_, i) => {
             const s = services[i];
@@ -280,10 +302,13 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
           <p className="mut biz-note">
             {u('productsNote')} <Link href={`${base}/products`}>{t('ws.menu.products')}</Link>
           </p>
+          </ActionForm>
           </section>
 
           <section id="sec-work" className="acard biz-section" aria-labelledby="sec-work-h">
           {head('work', 'optional')}
+          <ActionForm action={saveListingSectionAction} submitLabel={t('dirx.sectionSave')} className="form biz-sec-form">
+            {sectionHidden('work')}
           <p>{t('listing.portfolioHint')}</p>
           {portfolio.length === 0 ? <p className="muted">{t('listing.portfolioEmpty')}</p> : <p className="muted">{t('listing.pfRemoveHint')}</p>}
           <p className="muted">{t('listing.portfolioImagesLater')}</p>
@@ -305,8 +330,9 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
               </div>
             </fieldset>
           ))}
+          </ActionForm>
           </section>
-        </ActionForm>
+        </div>
       )}
 
       {!pending && listing && canPublish && review !== 'approved' ? (
