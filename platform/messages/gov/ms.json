@@ -168,7 +168,9 @@
         "activities": "Aktiviti yang layak",
         "steps": "Langkah permohonan",
         "daysLeft": "{n} hari lagi",
-        "limitedTo": "Terhad kepada"
+        "limitedTo": "Terhad kepada",
+        "docsProgress": "{done} daripada {total} dokumen sedia",
+        "docsHint": "Tandakan setiap dokumen apabila anda menyediakannya. Tanda hanya disimpan pada peranti ini."
       },
       "prov": {
         "agency": "Diterbitkan oleh agensi",
@@ -243,7 +245,8 @@
         "browse": "Lihat semua program",
         "disclaimer": "Ini petunjuk sahaja. Agensi yang menentukan kelayakan dan kelulusan.",
         "yourAnswers": "Jawapan anda"
-      }
+      },
+      "recent": "Baru dilihat"
     }
   }
 }

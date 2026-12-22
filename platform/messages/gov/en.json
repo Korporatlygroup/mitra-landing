@@ -168,7 +168,9 @@
         "activities": "Eligible activities",
         "steps": "Application steps",
         "daysLeft": "Days left: {n}",
-        "limitedTo": "Limited to"
+        "limitedTo": "Limited to",
+        "docsProgress": "{done} of {total} documents ready",
+        "docsHint": "Tick each document as you prepare it. Your ticks stay on this device only."
       },
       "prov": {
         "agency": "Published by the agency",
@@ -243,7 +245,8 @@
         "browse": "Browse all programmes",
         "disclaimer": "This is an indication only. The agency decides eligibility and approval.",
         "yourAnswers": "Your answers"
-      }
+      },
+      "recent": "Recently viewed"
     }
   }
 }

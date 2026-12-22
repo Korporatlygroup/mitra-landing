@@ -5,7 +5,8 @@ import '@/components/opportunities/opportunities.css';
 import './detail.css';
 import { TypePhoto } from '@/components/opportunities/parts';
 import Breadcrumbs, { type Crumb } from '@/components/shared/Breadcrumbs';
-import { photoFor } from '@/lib/opportunity-photos';
+import { photoByKey, photoFor } from '@/lib/opportunity-photos';
+import { programmePhotoKey } from '@/lib/programme-photo-map';
 import type { PublicOpportunityType } from '@/lib/public-opportunity';
 
 export interface HeroFact {
@@ -50,13 +51,14 @@ export default async function DetailHero({
   photoText: string;
 }) {
   const t = await getTranslations({ locale, namespace: 'gov.hub.d' });
-  const photo = photoFor(photoType, photoPath, photoText);
+  const photoKey = programmePhotoKey(photoPath);
+  const photo = (photoKey ? photoByKey(photoKey) : null) ?? photoFor(photoType, photoPath, photoText);
   return (
     <>
       <Breadcrumbs label={crumbsLabel} items={crumbs} />
       <header className="gdt-hero gdt-in" data-testid="gdt-hero">
         <figure className="gdt-photo">
-          <TypePhoto type={photoType} seed={photoPath} text={photoText} locale={locale} eager />
+          <TypePhoto type={photoType} seed={photoPath} photoKey={photoKey} text={photoText} locale={locale} eager />
           {photo ? <figcaption>{t('photoCaption', { name: photo.photographer })}</figcaption> : null}
         </figure>
         <div className="gdt-head">

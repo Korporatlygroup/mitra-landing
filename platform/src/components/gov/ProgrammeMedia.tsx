@@ -2,6 +2,7 @@ import '@/components/opportunities/opportunities.css';
 import { TypePhoto } from '@/components/opportunities/parts';
 import type { PublicOpportunityType } from '@/lib/public-opportunity';
 import { programmeType } from '@/lib/public-opportunity';
+import { programmePhotoKey } from '@/lib/programme-photo-map';
 
 /**
  * The picture of a programme or opportunity on every member surface (cards, saved list, finder, related, home and the detail hero).
@@ -14,5 +15,5 @@ export function mediaType(kind: string, fundingType?: string | null): PublicOppo
 }
 
 export default function ProgrammeMedia({ type, path, title, summary, provider, locale, eager }: { type: PublicOpportunityType; path: string; title: string; summary?: string | null; provider?: string | null; locale: string; eager?: boolean }) {
-  return <TypePhoto type={type} seed={path} text={[title, summary, provider].join(' ')} locale={locale} eager={eager} />;
+  return <TypePhoto type={type} seed={path} photoKey={programmePhotoKey(path)} text={[title, summary, provider].join(' ')} locale={locale} eager={eager} />;
 }

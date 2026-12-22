@@ -16,6 +16,8 @@ import { getMatchProfile, getGovProgramme, listAllGovProgrammes, listMyGovSaved 
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser, requireSession } from '@/server/session';
 import { BadgeCheck, Banknote, Building2, CalendarClock, CalendarDays, CircleDollarSign, FileText, Gift, Info, Landmark, ListChecks, MapPin, Percent, RefreshCw, ScrollText, ShieldCheck, Users } from 'lucide-react';
+import DocumentChecklist from '@/components/gov/DocumentChecklist';
+import { RememberProgramme } from '@/components/gov/RecentlyViewed';
 import DetailHero, { GdtSection } from '@/components/gov/DetailHero';
 import { OfficialLink } from '@/components/gov/DetailLayout';
 import { mediaType } from '@/components/gov/ProgrammeMedia';
@@ -147,6 +149,7 @@ export default async function ProgrammePage({
 
   return (
     <>
+      <RememberProgramme slug={p.slug} name={p.name} />
       <DetailHero
         locale={locale}
         crumbs={crumbs}
@@ -345,14 +348,11 @@ export default async function ProgrammePage({
 
           {d.documents?.length ? (
             <GdtSection id="gov-docs-h" title={t('hub.d.documents')} icon={FileText} i={n++}>
-              <ul className="gdt-checks">
-                {d.documents.map((q) => (
-                  <li key={q} lang={textLang(q)}>
-                    <FileText size={16} aria-hidden="true" />
-                    <span>{q}</span>
-                  </li>
-                ))}
-              </ul>
+              <DocumentChecklist
+                id={p.id}
+                items={d.documents.map((q) => ({ text: q, lang: textLang(q) }))}
+                labels={{ progress: t('hub.d.docsProgress', { done: '{done}', total: '{total}' }), hint: t('hub.d.docsHint') }}
+              />
             </GdtSection>
           ) : null}
 

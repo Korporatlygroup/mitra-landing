@@ -1,4 +1,5 @@
 import type { PublicOpportunityType } from './public-opportunity';
+import { programmePhotoKey } from './programme-photo-map';
 
 /**
  * Illustrative photographs for the public opportunity pages: several per type, chosen deterministically per record (the same record
@@ -121,10 +122,17 @@ function candidates(type: PublicOpportunityType, seed: string, text: string): Op
 export function assignPhotos(items: Array<{ path: string; type: PublicOpportunityType; title: string; summary: string | null; provider: string | null }>, exclude: string[] = []): Record<string, string> {
   const used = new Set(exclude);
   const out: Record<string, string> = {};
+  const recent: string[] = [];
   for (const it of items) {
+    // A programme has one fixed picture (content file); it is kept unless a neighbour in this list already shows it.
+    const fixed = programmePhotoKey(it.path);
+    if (fixed && !exclude.includes(fixed) && !recent.slice(-2).includes(fixed)) {
+      out[it.path] = fixed; used.add(fixed); recent.push(fixed);
+      continue;
+    }
     const c = candidates(it.type, it.path, [it.title, it.summary, it.provider].join(' '));
-    const pick = c.find((p) => !used.has(p.key)) ?? c[0];
-    if (pick) { out[it.path] = pick.key; used.add(pick.key); }
+    const pick = c.find((p) => !used.has(p.key) && !recent.slice(-2).includes(p.key)) ?? c.find((p) => !used.has(p.key)) ?? c[0];
+    if (pick) { out[it.path] = pick.key; used.add(pick.key); recent.push(pick.key); }
   }
   return out;
 }

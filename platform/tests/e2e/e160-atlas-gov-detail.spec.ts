@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page } from '@playwright/test';
 import { createAdmin, call, type Admin } from './support/p5-admin';
 import { createOrgAs, createUser, serviceClient, sql, uniq, type TestUser } from './support/db';
 import { msg } from './support/i18n';
@@ -100,6 +100,7 @@ test('E160 detail: editorial page keeps every eligibility entry point and every 
   await loginUi(page, owner, 'en');
   // The owner answers the finder once, so the assessment and the match indicators are live.
   await page.goto(`/en/business-help/find?org=${orgId}`);
+  await page.locator('.lang-fab-btn[data-hydrated]').waitFor(); // the page is interactive before the form is used
   await openWizardStep(page, 1);
   await page.getByLabel(t('hub.w.n.equipment'), { exact: true }).check();
   await openWizardStep(page, 3);
@@ -134,6 +135,13 @@ test('E160 detail: editorial page keeps every eligibility entry point and every 
     await expect(page.getByRole('heading', { level: 2, name: t(k) })).toBeVisible();
   }
   await expect(page.locator('main')).toContainText('Quotation from the equipment supplier');
+  // Documents are a checklist the member can tick; ticks persist on this device and nothing is sent anywhere.
+  const docs = page.locator('.gdt-doclist');
+  await expect(docs).toContainText(t('hub.d.docsProgress').replace('{done}', '0').replace('{total}', '4'));
+  await docs.getByRole('checkbox', { name: /Quotation from the equipment supplier/ }).check({ force: true });
+  await expect(docs).toContainText(t('hub.d.docsProgress').replace('{done}', '1').replace('{total}', '4'));
+  await page.reload();
+  await expect(page.locator('.gdt-doclist')).toContainText(t('hub.d.docsProgress').replace('{done}', '1').replace('{total}', '4'));
   // Eligibility is kept: the panel entry, the indicative assessment and the way to change the answers.
   await expect(page.getByRole('link', { name: t('hub.d.check'), exact: true })).toHaveAttribute('href', /#gov-match$|\/business-help\/find\?org=/);
   await expect(page.locator('#gov-match')).toBeVisible();
@@ -144,6 +152,9 @@ test('E160 detail: editorial page keeps every eligibility entry point and every 
   await noSideScroll(page);
   await axeClean(page, 'en detail');
   await shoot(page, 'detail', 'grant', 'en');
+  // The programme just opened is remembered on this device and offered on the catalogue.
+  await page.goto('/en/business-help');
+  await expect(page.locator('.gdt-recent')).toContainText(`Sample Equipment Modernisation Grant ${tag}`);
 
   // Nothing is invented: a programme with almost nothing published shows no empty sections and says what is missing once.
   await page.goto(`/en/business-help/${slug.nodata}`);
@@ -192,4 +203,51 @@ test('E160 languages: Bahasa Melayu, Tamil and Chinese read in the language and 
     await noSideScroll(page);
     await shoot(page, 'catalogue', 'browse', L);
   }
+});
+
+// Short screen recordings (webm) of the key interactions, only when UI_RECORD points at a folder. Not part of the normal run.
+async function record(browser: Browser, name: string, size: { width: number; height: number }, steps: (page: Page) => Promise<void>) {
+  const dir = process.env.UI_RECORD!;
+  fs.mkdirSync(dir, { recursive: true });
+  const context = await browser.newContext({ viewport: size, recordVideo: { dir, size }, baseURL: process.env.E2E_BASE_URL ?? 'http://127.0.0.1:3471' });
+  const page = await context.newPage();
+  const video = page.video()!;
+  await loginUi(page, owner, 'en');
+  await steps(page);
+  await context.close();
+  fs.renameSync(await video.path(), path.join(dir, `${name}.webm`));
+}
+
+test('E160 recordings of the key interactions', async ({ browser }) => {
+  test.skip(!process.env.UI_RECORD, 'set UI_RECORD to a folder to record');
+  test.setTimeout(240_000);
+  const flow = (mobile: boolean) => async (page: Page) => {
+    await page.goto(`/en/business-help?org=${orgId}`);
+    await expect(page.locator('.opc-media img').first()).toBeVisible();
+    await page.waitForTimeout(700);
+    const first = page.locator('[data-programme]').first();
+    await first.hover();
+    await page.waitForTimeout(500);
+    await page.goto(`/en/business-help/${slug.grant}?org=${orgId}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.waitForTimeout(900);
+    await page.mouse.wheel(0, 700);
+    await page.waitForTimeout(500);
+    const docs = page.locator('.gdt-doclist');
+    await docs.scrollIntoViewIfNeeded();
+    for (const name of [/Business registration/, /bank statements/, /Quotation/]) {
+      await docs.getByRole('checkbox', { name }).check({ force: true });
+      await page.waitForTimeout(450);
+    }
+    const acc = page.locator('.gdt-acc summary').first();
+    if (await acc.count()) { await acc.scrollIntoViewIfNeeded(); await acc.click(); await page.waitForTimeout(700); }
+    await page.locator('.gdt-panel').getByRole('button', { name: new RegExp(`^${t('card.save')}`) }).click().catch(() => undefined);
+    await page.waitForTimeout(900);
+    if (!mobile) {
+      await page.getByRole('link', { name: t('hub.d.check'), exact: true }).click();
+      await page.waitForTimeout(900);
+    }
+  };
+  await record(browser, 'programme-detail-desktop', { width: 1280, height: 720 }, flow(false));
+  await record(browser, 'programme-detail-mobile', { width: 390, height: 844 }, flow(true));
 });

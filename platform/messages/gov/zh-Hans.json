@@ -168,7 +168,9 @@
         "activities": "符合条件的用途",
         "steps": "申请步骤",
         "daysLeft": "还剩 {n} 天",
-        "limitedTo": "仅限"
+        "limitedTo": "仅限",
+        "docsProgress": "{total} 份文件中已备好 {done} 份",
+        "docsHint": "备好一份文件就勾选一份。勾选记录只保存在此设备上。"
       },
       "prov": {
         "agency": "由机构发布",
@@ -243,7 +245,8 @@
         "browse": "浏览所有计划",
         "disclaimer": "此结果仅供参考。资格与批准由相关机构决定。",
         "yourAnswers": "您的答案"
-      }
+      },
+      "recent": "最近浏览"
     }
   }
 }
