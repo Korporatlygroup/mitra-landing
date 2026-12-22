@@ -4,13 +4,17 @@ import ActionForm from '@/components/ActionForm';
 import ConfirmAction from '@/components/business/ConfirmAction';
 import BookingTerms from '@/components/deals/BookingTerms';
 import { KeyValues, LineItemsTable, MoneySummary } from '@/components/deals/DealParts';
-import { versionLabel, versionTone } from '@/components/deals/QuotePreviewCard';
+import { versionLabel } from '@/components/deals/QuotePreviewCard';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
+import { money } from '@/lib/money';
 import { mytDay, quoteActions, quoteRef, versionState } from '@/lib/deal-view';
 import { pageTitle } from '@/lib/metadata';
 import { uuidSchema } from '@/lib/schemas';
-import { getOrderForEnquiry } from '@/server/services/deals';
+import ResponsiveTable from '@/components/shared/ResponsiveTable';
+import Breadcrumbs from '@/components/shared/Breadcrumbs';
+import StatusIndicator, { type IndicatorTone } from '@/components/shared/StatusIndicator';
+import { getOrderForEnquiry, listDealEvents } from '@/server/services/deals';
 import { getEnquiryParties } from '@/server/services/directory';
 import { getQuotationView } from '@/server/services/enquiries';
 import { canDraftQuote, type QuoteStatus } from '@/server/services/quote-state';
@@ -25,16 +29,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * The full quotation: one sent version (the current one unless `?v=` names another), every figure and condition as stored, and only the
  * actions the database allows for this side and this version. Notifications about a quotation open this page. Row-level security hides it from others.
  */
-export default async function QuotationPage({ params, searchParams }: { params: Promise<{ locale: string; quotationId: string }>; searchParams: Promise<{ v?: string }> }) {
+export default async function QuotationPage({ params, searchParams }: { params: Promise<{ locale: string; quotationId: string }>; searchParams: Promise<{ v?: string; compare?: string }> }) {
   const { locale, quotationId } = await params;
-  const { v: wanted } = await searchParams;
+  const { v: wanted, compare } = await searchParams;
   if (!uuidSchema.safeParse(quotationId).success) notFound();
   const session = await requireSession({ locale, requireOrg: true, path: `/enquiries/quotation/${quotationId}` });
   const view = await getQuotationView(session.supabase, quotationId);
   if (!view) notFound();
   const { quote, versions, items } = view;
-  const [parties, order] = await Promise.all([getEnquiryParties(session.supabase, quote.enquiry_id), getOrderForEnquiry(session.supabase, quote.enquiry_id)]);
+  const [parties, order, events] = await Promise.all([getEnquiryParties(session.supabase, quote.enquiry_id), getOrderForEnquiry(session.supabase, quote.enquiry_id), listDealEvents(session.supabase, quote.enquiry_id)]);
   if (!parties.ok) notFound();
+  const t = await getTranslations({ locale });
   const d = await getTranslations({ locale, namespace: 'deals' });
   const u = await getTranslations({ locale, namespace: 'uiDeal' });
   const fmt = await getFormatter({ locale });
@@ -63,6 +68,23 @@ export default async function QuotationPage({ params, searchParams }: { params: 
   const lines = items.filter((i) => i.quote_version_id === v.id);
   const day = (x: string) => fmt.dateTime(mytDay(x), { dateStyle: 'long', timeZone: 'Asia/Kuala_Lumpur' });
   const when = (x: string) => `${fmt.dateTime(new Date(x), { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' })} MYT`;
+  const tone = (k: string): IndicatorTone => (k === 'accepted' ? 'success' : k === 'sent' || k === 'revision_requested' || k === 'draft' ? 'warning' : k === 'declined' || k === 'withdrawn' ? 'danger' : 'neutral');
+  // Status history: the stored deal events about this quotation, in time order, each with the version it concerned.
+  const history = events.filter((e) => e.kind.startsWith('quote.') && (e.ref_id ? versions.some((x) => x.id === e.ref_id) : true));
+  const numberOf = (id: string | null) => versions.find((x) => x.id === id)?.version_number ?? null;
+  // Comparison: this version beside another one (?compare=<version id>).
+  const other = compare && compare !== v.id ? versions.find((x) => x.id === compare) : undefined;
+  const itemsOf = (id: string) => items.filter((i) => i.quote_version_id === id).map((i) => `${i.description} (${String(i.quantity)} ${i.unit})`).join('; ');
+  const cmpRows = other ? ([
+    [u('total'), money(v.currency, v.total), money(other.currency, other.total)],
+    [d('quoteSubtotal'), money(v.currency, v.subtotal), money(other.currency, other.subtotal)],
+    [d('quoteDeliveryFee'), money(v.currency, v.delivery_fee), money(other.currency, other.delivery_fee)],
+    [d('quoteTax'), money(v.currency, v.tax_amount), money(other.currency, other.tax_amount)],
+    [u('validUntil'), fmt.dateTime(new Date(v.valid_until), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }), fmt.dateTime(new Date(other.valid_until), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' })],
+    [u('serviceDate'), v.booking_date ? day(v.booking_date) : '-', other.booking_date ? day(other.booking_date) : '-'],
+    [u('delivery'), v.delivery_timing, other.delivery_timing],
+    [u('items'), itemsOf(v.id), itemsOf(other.id)],
+  ] as [string, string, string][]) : [];
   const versionLinks = await Promise.all(versions.map(async (x) => ({ x, text: await versionLabel(versionState(quote, x, versions, now)) })));
   const hidden = (
     <>
@@ -74,13 +96,14 @@ export default async function QuotationPage({ params, searchParams }: { params: 
   return (
     <div className="wide qview">
       <p className="qview-back"><Link href={conv} className="btn btn-secondary btn-sm"><Icon name="back" size={16} /> {u('backToConversation')}</Link></p>
+      <Breadcrumbs label={d('crumbLabel')} items={[{ label: t('work.tabs.messages'), href: '/enquiries' }, { label: d('crumbConversation'), href: conv }, { label: u('docTitle', { ref }) }]} />
       <header className="dhead">
         <span className="dhead-icon" aria-hidden="true"><Icon name="file" size={24} /></span>
         <div className="dhead-main">
           <h1>{u('docTitle', { ref })}</h1>
           <p className="mut">{u('version', { n: v.version_number })} · {side === 'buyer' ? u('youBuyer') : u('youSeller')}</p>
         </div>
-        <span className={`chip-x ${versionTone(state)}`}>{label}</span>
+        <StatusIndicator label={label} tone={tone(state.key)} hiddenPrefix={`${t('enq.status')}: `} />
       </header>
 
       {!state.current ? (
@@ -166,6 +189,7 @@ export default async function QuotationPage({ params, searchParams }: { params: 
                       <span>{u('version', { n: x.version_number })}</span>
                       <span className="mut">{text}</span>
                     </Link>
+                    {x.id !== v.id ? <Link href={`/enquiries/quotation/${quote.id}?v=${v.id}&compare=${x.id}`} className="qvers-cmp" aria-current={x.id === other?.id ? 'true' : undefined}>{d('qcCompare', { n: x.version_number })}</Link> : null}
                   </li>
                 ))}
               </ol>
@@ -174,6 +198,34 @@ export default async function QuotationPage({ params, searchParams }: { params: 
           <p><Link href={conv} className="btn btn-secondary">{u('openConversation')}</Link></p>
         </aside>
       </div>
+      {other ? (
+        <section className="card qcmp" aria-labelledby="qcmp-h">
+          <div className="qcmp-head">
+            <h2 id="qcmp-h">{d('qcTitle')}</h2>
+            <Link href={`/enquiries/quotation/${quote.id}?v=${v.id}`} className="btn btn-secondary btn-sm">{d('qcStop')}</Link>
+          </div>
+          <ResponsiveTable
+            caption={d('qcTitle')}
+            columns={[{ key: 'k', label: d('qcDetail'), primary: true }, { key: 'a', label: u('version', { n: v.version_number }) }, { key: 'b', label: u('version', { n: other.version_number }) }, { key: 'c', label: d('qcDifference') }]}
+            rows={cmpRows.map(([k, a, b]) => ({ id: k, highlight: a !== b, cells: { k, a, b, c: a === b ? <span className="mut">{d('qcSame')}</span> : <strong>{d('qcChanged')}</strong> } }))}
+          />
+        </section>
+      ) : null}
+      <section className="card qhist" aria-labelledby="qhist-h">
+        <h2 id="qhist-h">{d('qhTitle')}</h2>
+        {history.length === 0 ? <p className="mut">{d('qhNone')}</p> : (
+          <ol className="qhist-list">
+            {history.map((e) => (
+              <li key={e.id}>
+                <StatusIndicator label={d(`ev_${e.kind.replace('.', '_')}`)} tone={tone(e.kind.slice(6))} />
+                {numberOf(e.ref_id) ? <span className="mut"> · {u('version', { n: numberOf(e.ref_id)! })}</span> : null}
+                <time dateTime={e.created_at} className="mut"> · {when(e.created_at)}</time>
+                {e.note ? <p className="mut qhist-note">{e.note}</p> : null}
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
     </div>
   );
 }

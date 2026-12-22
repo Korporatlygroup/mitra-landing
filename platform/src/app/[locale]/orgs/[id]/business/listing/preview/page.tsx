@@ -8,6 +8,7 @@ import { requireBusinessContext } from '@/server/business-context';
 import { getOwnerListing } from '@/server/services/directory';
 import { getBusinessProfile, getVerificationSummary, listCategories, listProfileCategories } from '@/server/services/verification';
 import PageHeader from '@/components/shared/PageHeader';
+import { draftMedia, ownerMedia } from '@/server/services/listing-media';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'listing.previewTitle');
@@ -19,12 +20,13 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
   const ctx = await requireBusinessContext(locale, id, '/listing/preview');
   const db = ctx.session.supabase;
   const t = await getTranslations({ locale });
-  const [profile, listing, categories, claims, profileCats] = await Promise.all([
+  const [profile, listing, categories, claims, profileCats, media] = await Promise.all([
     getBusinessProfile(db, id),
     getOwnerListing(db, id),
     listCategories(db),
     getVerificationSummary(db, id),
     listProfileCategories(db, id),
+    ownerMedia(db, id),
   ]);
   const back = `/orgs/${id}/business/listing`;
   const draft = listing?.draft;
@@ -52,6 +54,7 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
       </p>
       <ListingView
         locale={locale}
+        media={draftMedia(media)}
         data={{
           name: profile.business_name,
           category: cat,

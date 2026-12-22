@@ -1,13 +1,14 @@
+import { BadgeCheck, Building2, CalendarDays, Clock, Globe, Grid2x2, Leaf, Mail, MapPin, Package, Phone, Truck, type LucideIcon } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import HalalDeclarationCard from '@/components/directory/HalalDeclarationCard';
-import ProfileLayout from '@/components/public/ProfileLayout';
+import ShareButton from '@/components/business/ShareButton';
 import Icon from '@/components/ui/Icon';
 import { initialsOf, paletteFor } from '@/components/ui/Tag';
 import VerifiedMark from '@/components/ui/VerifiedMark';
 import { catLabel } from '@/lib/category';
 import { halalChips } from '@/lib/halal';
-import type { CategoryRow } from '@/lib/category-ui';
+import { iconOf, type CategoryRow } from '@/lib/category-ui';
 import { placeText } from '@/lib/place';
 import { LINK_KINDS, safeLinkHref, whatsappHref, type ListingLinks } from '@/lib/links';
 import type { HalalDeclaration, ReviewedClaim, ServiceDetail } from '@/server/services/directory';
@@ -48,6 +49,7 @@ export interface ListingViewData {
   hours?: string | null;
   reviewed: ReviewedClaim[];
   accepting_requests: boolean;
+  published_at?: string | null;
   service_details: ServiceDetail[];
   portfolio: { title: string; description: string | null; category_slug?: string | null; category?: CategoryRow | null; category_other?: string | null; project_date?: string | null }[];
   serves_nationwide?: boolean;
@@ -63,6 +65,7 @@ export default async function ListingView({
   actions,
   back,
   reviews,
+  media,
 }: {
   data: ListingViewData;
   locale: string;
@@ -70,8 +73,10 @@ export default async function ListingView({
   /** Buttons next to the name (the enquiry dialog on the public page). */
   actions?: ReactNode;
   back?: ReactNode;
-  /** Published reviews for the Reviews tab. */
+  /** Published reviews; the section is left out when there are none. */
   reviews?: ReactNode;
+  /** Ids of the logo and cover image to show (approved ones on the public page). */
+  media?: { logo?: string; banner?: string };
 }) {
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
@@ -87,6 +92,10 @@ export default async function ListingView({
   const money = (cents: number) => `RM ${fmt.number(cents / 100, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const serves = data.serves_nationwide ? t('dir2.allMalaysia') : (data.serves_states ?? []).join(', ');
   const minOrders = data.service_details.filter((s) => s.min_order_qty).map((s) => `${s.min_order_qty} ${s.min_order_unit ?? ''}`.trim());
+  const leadTimes = data.service_details.map((s) => s.lead_time_days).filter((n): n is number => n !== null && n !== undefined);
+  const hours = data.hours?.trim() ?? '';
+  const longHours = hours.length > 60 || hours.includes('\n');
+  const imageUrl = (id: string) => `/api/v1/listing-media/${id}`;
 
   // Only well-formed https links to the expected hosts are rendered; anything else is dropped silently.
   const labelOf: Record<string, string> = {
@@ -102,40 +111,117 @@ export default async function ListingView({
   }
 
   const head = (
-    <div style={palStyle}>
-      <div className="profile-cover" aria-hidden="true" />
-      <div className="profile-top">
-        <div className="profile-avatar" aria-hidden="true">
-          {initialsOf(data.name)}
-        </div>
+    <header className="card pf-head" style={palStyle}>
+      {media?.banner ? (
+        // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
+        <img className="pf-cover" src={imageUrl(media.banner)} alt={t('dirx.bannerAlt', { name: data.name })} width={1200} height={300} />
+      ) : (
+        <div className="pf-cover" aria-hidden="true" />
+      )}
+      <div className="pf-top">
+        {media?.logo ? (
+          // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
+          <img className="pf-logo" src={imageUrl(media.logo)} alt={t('dirx.logoAlt', { name: data.name })} width={112} height={112} />
+        ) : (
+          <div className="pf-logo" aria-hidden="true">
+            {initialsOf(data.name)}
+          </div>
+        )}
         <div className="profile-id">
-          <span style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+          <span className="pf-name">
             <H id="listing-name">{data.name}</H>
             {reviewed.length > 0 ? <VerifiedMark label={t('dir2.verifiedLabel')} size={24} /> : null}
           </span>
-          <span className="mut" style={{ fontSize: '0.95rem' }}>
-            {[cat, place].filter(Boolean).join(' · ')}
+          <span className="pf-sub">
+            {cat ? (
+              <span>
+                <Icon name={iconOf(data.category?.icon)} size={16} />
+                {cat}
+              </span>
+            ) : null}
+            {place ? (
+              <span>
+                <MapPin size={16} aria-hidden="true" />
+                {place}
+              </span>
+            ) : null}
           </span>
-          {data.headline ? <span style={{ fontSize: '1.0625rem', color: 'var(--text-2)' }}>{data.headline}</span> : null}
+          {data.headline ? <span className="pf-headline">{data.headline}</span> : null}
         </div>
-        {actions ? <div className="profile-actions">{actions}</div> : null}
+        {actions || data.slug ? (
+          <div className="profile-actions">
+            {actions}
+            {actions ? <ShareButton title={data.name} /> : null}
+          </div>
+        ) : null}
       </div>
-    </div>
+    </header>
   );
 
-  const overview = (
-    <div className="card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 18 }}>
+  const products = data.products ?? [];
+  const itemCount = products.length + data.service_details.length;
+
+  const main = (
+    <div className="pf-main">
       {!data.accepting_requests ? (
         <p className="banner" role="note" style={{ margin: 0 }}>
           {t('dir.busy')}
         </p>
       ) : null}
-      <h2 style={{ margin: 0, fontSize: '1.25rem' }}>{t('dir.about')}</h2>
-      {data.description ? <p style={{ margin: 0, whiteSpace: 'pre-line', fontSize: '1rem', lineHeight: 1.7, color: 'var(--text-2)' }}>{data.description}</p> : <p className="mut">{t('dir.noServices')}</p>}
+      {data.description ? (
+        <section className="card pf-card" aria-labelledby="pf-about">
+          <h2 id="pf-about">{t('dir.about')}</h2>
+          <p className="pf-text">{data.description}</p>
+        </section>
+      ) : null}
+
+      {itemCount > 0 ? (
+        <section className="card pf-card" aria-labelledby="pf-offer">
+          <div className="pf-card-head">
+            <h2 id="pf-offer">{t('dirx.offer')}</h2>
+            <span className="mut">{t('dirx.items', { n: itemCount })}</span>
+          </div>
+          <ul className="pf-grid">
+            {products.map((p) => (
+              <li key={p.id} className="ocard svc-card">
+                <h3>{p.name}</h3>
+                {p.category ? <p className="mut svc-meta">{catLabel(locale, p.category, p.category_other)}</p> : null}
+                {p.description ? <p className="mut svc-desc">{p.description}</p> : null}
+                <div className="svc-foot">
+                  {p.halal_status ? <span className="chip-x">{t(`uiDir.halalChip.${p.halal_status}`)}</span> : null}
+                  <span className="chip-x brand">
+                    {p.ask_for_quote || p.price_cents === null ? t('biz2.products.askQuote') : `${t('biz2.products.from')} ${money(p.price_cents)}${p.unit ? ` / ${p.unit}` : ''}`}
+                  </span>
+                  {p.min_order ? <span className="chip-x">{t('biz2.products.minOrder', { n: p.min_order })}</span> : null}
+                </div>
+              </li>
+            ))}
+            {data.service_details.map((s, i) => (
+              <li key={`${s.name}-${i}`} className="ocard svc-card">
+                <h3>{s.name}</h3>
+                {s.category_other ? <p className="mut svc-meta">{t('uiDir.otherTag', { name: s.category_other })}</p> : null}
+                {s.description ? <p className="mut svc-desc">{s.description}</p> : null}
+                <p className="mut svc-meta">
+                  {[
+                    s.nationwide ? t('dir.allMalaysia') : s.areas.join(', '),
+                    s.min_order_qty ? `${t('dir.minOrder')}: ${s.min_order_qty} ${s.min_order_unit ?? ''}`.trim() : null,
+                    s.lead_time_days !== null && s.lead_time_days !== undefined ? `${t('dir.leadTime')}: ${t('dir.days', { n: s.lead_time_days })}` : null,
+                    s.capacity_note ? `${t('dir.capacity')}: ${s.capacity_note}` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </p>
+              </li>
+            ))}
+          </ul>
+          {data.service_details.length > 0 ? <p className="pf-note">{t('dir.statedByBusiness')}</p> : null}
+        </section>
+      ) : null}
+
       {data.portfolio.length > 0 ? (
-        <>
-          <h2 style={{ margin: '8px 0 0', fontSize: '1.25rem' }}>{t('dir.portfolio')}</h2>
-          <ul className="xgrid xgrid-2" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        <section className="card pf-card" aria-labelledby="pf-work">
+          <h2 id="pf-work">{t('dirx.work')}</h2>
+          <ul className="pf-grid">
             {data.portfolio.map((p, i) => (
               <li key={`${p.title}-${i}`} className="ocard svc-card">
                 <h3>{p.title}</h3>
@@ -153,123 +239,77 @@ export default async function ListingView({
               </li>
             ))}
           </ul>
-        </>
+        </section>
       ) : null}
-      <h2 style={{ margin: '8px 0 0', fontSize: '1.25rem' }}>{t('dir.contact')}</h2>
-      {data.phone || data.email ? (
-        <dl className="dl" style={{ margin: 0 }}>
-          {data.phone ? (
-            <>
-              <dt>{t('dir.phone')}</dt>
-              <dd>{data.phone}</dd>
-            </>
-          ) : null}
-          {data.email ? (
-            <>
-              <dt>{t('dir.email')}</dt>
-              <dd>{data.email}</dd>
-            </>
-          ) : null}
-        </dl>
-      ) : (
-        <p style={{ margin: 0 }}>{t('dir.contactInApp')}</p>
-      )}
-      {onlineLinks.length > 0 || data.hours ? (
-        <>
-          <h2 style={{ margin: '8px 0 0', fontSize: '1.25rem' }}>{t('dir.onlineTitle')}</h2>
-          <dl className="dl" style={{ margin: 0 }}>
-            {data.hours ? (
-              <>
-                <dt>{t('dir.hoursTitle')}</dt>
-                <dd>{data.hours}</dd>
-              </>
-            ) : null}
-            {onlineLinks.map((l) => (
-              <div key={l.kind} style={{ display: 'contents' }}>
-                <dt>{l.label}</dt>
-                <dd>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer nofollow ugc" title={t('dir.externalNote')}>
-                    {l.shown}
-                  </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      ) : null}
+
+      {reviews ? <div className="card pf-card">{reviews}</div> : null}
     </div>
   );
 
-  const products = data.products ?? [];
-  const services = (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {data.service_details.length === 0 && products.length === 0 ? <p className="mut">{t('dir.noServices')}</p> : null}
-      <ul className="xgrid xgrid-2" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-        {products.map((p) => (
-          <li key={p.id} className="ocard svc-card">
-            <h3>{p.name}</h3>
-            {p.category ? <p className="mut svc-meta">{catLabel(locale, p.category, p.category_other)}</p> : null}
-            {p.description ? <p className="mut svc-desc">{p.description}</p> : null}
-            <div className="svc-foot">
-              {p.halal_status ? <span className="chip-x">{t(`uiDir.halalChip.${p.halal_status}`)}</span> : null}
-              <span className="chip-x brand">
-                {p.ask_for_quote || p.price_cents === null ? t('biz2.products.askQuote') : `${t('biz2.products.from')} ${money(p.price_cents)}${p.unit ? ` / ${p.unit}` : ''}`}
-              </span>
-              {p.min_order ? <span className="chip-x">{t('biz2.products.minOrder', { n: p.min_order })}</span> : null}
-            </div>
-          </li>
-        ))}
-        {data.service_details.map((s, i) => (
-          <li key={`${s.name}-${i}`} className="ocard svc-card">
-            <h3>{s.name}</h3>
-            {s.category_other ? <p className="mut svc-meta">{t('uiDir.otherTag', { name: s.category_other })}</p> : null}
-            {s.description ? <p className="mut svc-desc">{s.description}</p> : null}
-            <p className="mut svc-meta">
-              {[
-                s.nationwide ? t('dir.allMalaysia') : s.areas.join(', '),
-                s.min_order_qty ? `${t('dir.minOrder')}: ${s.min_order_qty} ${s.min_order_unit ?? ''}`.trim() : null,
-                s.lead_time_days !== null && s.lead_time_days !== undefined ? `${t('dir.leadTime')}: ${t('dir.days', { n: s.lead_time_days })}` : null,
-                s.capacity_note ? `${t('dir.capacity')}: ${s.capacity_note}` : null,
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
-            <div className="svc-foot">
-              <span className="chip-x brand">{t('biz2.products.askQuote')}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-      {data.service_details.length > 0 ? (
-        <p className="muted" style={{ fontSize: '0.875rem', margin: 0 }}>
-          {t('dir.statedByBusiness')}
-        </p>
-      ) : null}
+  const row = (RowIcon: LucideIcon, label: string, value: ReactNode) => (
+    <div className="pf-row">
+      <dt>
+        <RowIcon size={18} aria-hidden="true" />
+        {label}
+      </dt>
+      <dd>{value}</dd>
     </div>
   );
-
-  const reviewsPanel = (
-    <div className="card" style={{ padding: 26, display: 'flex', flexDirection: 'column', gap: 10 }}>
-      {reviews ?? (
-        <>
-          <strong style={{ fontSize: '1.1rem' }}>{t('dir2.noReviews')}</strong>
-          <span className="mut" style={{ lineHeight: 1.6 }}>
-            {t('dir2.noReviewsSub')}
-          </span>
-        </>
-      )}
-    </div>
+  const external = (href: string, shown: string) => (
+    <a href={href} target="_blank" rel="noopener noreferrer nofollow ugc" title={t('dir.externalNote')}>
+      {shown}
+    </a>
   );
 
   const aside = (
-    <>
-      <div className="card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="review-wording">
+    <aside className="pf-aside">
+      <section className="card pf-card" aria-labelledby="pf-info">
+        <h2 id="pf-info">{t('dirx.info')}</h2>
+        <dl className="pf-rows">
+          {hours
+            ? row(Clock,
+                t('dirx.hours'),
+                longHours ? (
+                  <details className="pf-hours">
+                    <summary>{t('dirx.allHours')}</summary>
+                    <span className="pf-pre">{hours}</span>
+                  </details>
+                ) : (
+                  hours
+                ),
+              )
+            : null}
+          {place ? row(MapPin, t('dirx.location'), t('dir2.areaOnly', { place })) : null}
+          {serves ? row(Truck, t('dirx.serves'), serves) : null}
+          {leadTimes.length > 0 ? row(CalendarDays, t('dirx.leadTime'), t('dir.days', { n: Math.min(...leadTimes) })) : null}
+          {minOrders.length > 0 ? row(Package, t('dirx.minOrder'), minOrders[0]) : null}
+          {cats.length > 1 ? row(Grid2x2, t('dirx.categories'), cats.join(', ')) : null}
+          {halalShown.includes('unspecified') ? row(Leaf, t('uiDir.halal'), t('uiDir.halalNotSpecified')) : null}
+          {data.phone ? row(Phone, t('dir.phone'), <a href={`tel:${data.phone.replace(/[^+\d]/g, '')}`}>{data.phone}</a>) : null}
+          {data.email ? row(Mail, t('dir.email'), <a href={`mailto:${data.email}`}>{data.email}</a>) : null}
+          {onlineLinks.length > 0
+            ? row(Globe,
+                t('dirx.online'),
+                <ul className="pf-links">
+                  {onlineLinks.map((l) => (
+                    <li key={l.kind}>
+                      <span className="mut">{l.label}</span> {external(l.href, l.shown)}
+                    </li>
+                  ))}
+                </ul>,
+              )
+            : null}
+          {data.published_at ? row(Building2, t('dirx.listedSince'), fmt.dateTime(new Date(data.published_at), { month: 'long', year: 'numeric', timeZone: 'UTC' })) : null}
+        </dl>
+        {!data.phone && !data.email ? <p className="pf-note">{t('dir.contactInApp')}</p> : null}
+      </section>
+      <div className="card pf-card" data-testid="review-wording">
         {reviewed.length > 0 ? (
           <>
-            <strong style={{ fontSize: '1rem' }}>{t('dir2.reviewedHeading')}</strong>
+            <strong>{t('dir2.reviewedHeading')}</strong>
             {reviewed.map((c) => (
               <span key={c.claim_type} className="checkrow">
-                <Icon name="check" size={18} stroke={2.6} />
+                <BadgeCheck size={18} aria-hidden="true" />
                 <span>
                   {t('preview.reviewedOn', {
                     date: fmt.dateTime(new Date(c.decided_at as string), { dateStyle: 'medium', timeZone: 'UTC' }),
@@ -280,57 +320,22 @@ export default async function ListingView({
             ))}
           </>
         ) : null}
-        <span className="mut" style={{ fontSize: '0.8125rem', lineHeight: 1.5, ...(reviewed.length > 0 ? { borderTop: '1px solid #f3ebdc', paddingTop: 10 } : {}) }}>
+        <span className="pf-note">
           {t('dir.reviewLimit')} {t('dir2.reviewNote')}
         </span>
       </div>
       {data.halal || data.product_halal || data.product_non_halal ? <HalalDeclarationCard halal={data.halal ?? null} items={halalShown.filter((h) => h === 'some_halal' || h === 'some_non_halal')} locale={locale} /> : null}
-      <div className="card" style={{ padding: 22 }}>
-        {cats.length > 1 ? (
-          <div className="row">
-            <span className="mut" style={{ flex: 'none' }}>{t('uiDir.categories')}</span>
-            <span style={{ textAlign: 'right' }}>{cats.join(', ')}</span>
-          </div>
-        ) : null}
-        {halalShown.includes('unspecified') ? (
-          <div className="row">
-            <span className="mut" style={{ flex: 'none' }}>{t('uiDir.halal')}</span>
-            <span style={{ textAlign: 'right' }}>{t('uiDir.halalNotSpecified')}</span>
-          </div>
-        ) : null}
-        {serves ? (
-          <div className="row">
-            <span className="mut" style={{ flex: 'none' }}>{t('dir2.detailServes')}</span>
-            <span style={{ textAlign: 'right' }}>{serves}</span>
-          </div>
-        ) : null}
-        {minOrders.length > 0 ? (
-          <div className="row">
-            <span className="mut" style={{ flex: 'none' }}>{t('dir2.detailSmallest')}</span>
-            <span style={{ textAlign: 'right' }}>{minOrders[0]}</span>
-          </div>
-        ) : null}
-        <div className="row">
-          <span className="mut" style={{ flex: 'none' }}>{t('dir2.detailLocation')}</span>
-          <span style={{ textAlign: 'right' }}>{t('dir2.areaOnly', { place: place || cat })}</span>
-        </div>
-      </div>
-    </>
+    </aside>
   );
 
   return (
     <article className="wide profile" aria-labelledby="listing-name">
       {back}
-      <ProfileLayout
-        head={head}
-        aside={aside}
-        tabsLabel={t('dir2.tabsLabel')}
-        tabs={[
-          { key: 'overview', label: t('dir2.tabOverview'), panel: overview },
-          { key: 'services', label: t('dir2.tabServices'), panel: services },
-          { key: 'reviews', label: t('dir2.tabReviews'), panel: reviewsPanel },
-        ]}
-      />
+      {head}
+      <div className="pf-cols">
+        {main}
+        {aside}
+      </div>
     </article>
   );
 }

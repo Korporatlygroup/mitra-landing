@@ -1,0 +1,15 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(10);
+select is((select public from storage.buckets where id = 'listing-media'), false, 'the listing-media bucket is private');
+select is((select file_size_limit from storage.buckets where id = 'listing-media'), 5242880::bigint, 'the bucket limit is 5 MiB');
+select ok((select relrowsecurity from pg_class where oid = 'public.business_listing_media'::regclass), 'row level security is on');
+select is((select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'business_listing_media'), 1, 'one read policy, and no write policy');
+select ok(not has_table_privilege('anon', 'public.business_listing_media', 'select') and not has_table_privilege('authenticated', 'public.business_listing_media', 'select'), 'no direct reads');
+select ok(not has_function_privilege('authenticated', 'public.service_register_listing_media(uuid,uuid,text,text,bigint,text,text)', 'execute'), 'a signed-in user cannot register a file (only the server, after scanning)');
+select ok(not has_function_privilege('anon', 'public.remove_listing_media(uuid,text)', 'execute'), 'anonymous cannot remove');
+select ok(not has_function_privilege('anon', 'public.list_org_listing_media(uuid)', 'execute'), 'anonymous cannot list drafts');
+select throws_ok($$select public.get_listing_media_object(gen_random_uuid())$$, 'PT404', null, 'an unknown image is not found');
+select ok(exists (select 1 from pg_trigger where tgname = 'publish_listing_media' and not tgisinternal), 'images are published with the approval');
+select * from finish();
+rollback;

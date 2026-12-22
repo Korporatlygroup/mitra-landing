@@ -195,7 +195,7 @@ export async function recordRejectedUpload(
 export const MEDIA_BUCKET = 'catalogue-media';
 export const COVERS_BUCKET = 'insight-covers';
 export const FILES_BUCKET = 'insight-files';
-export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET;
+export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET | 'listing-media';
 
 export async function uploadToBucket(bucket: StorageBucket, path: string, bytes: Uint8Array, contentType: string): Promise<{ ok: boolean }> {
   try {
@@ -510,5 +510,24 @@ export async function interestRpc(name: (typeof INTEREST_RPCS)[number], args: Re
     return { error: error ? { code: error.code, message: error.message } : null };
   } catch {
     return { error: { message: 'unavailable' } };
+  }
+}
+
+// ------------------------------------------------------------------------------------------------ business logo and cover image
+export const LISTING_BUCKET = 'listing-media';
+
+/** Registers a validated, scanned image as the listing's waiting draft (the database checks the person's permission again). */
+export async function registerListingMedia(i: { orgId: string; userId: string; kind: 'logo' | 'banner'; mime: string; size: number; sha256: string; storagePath: string }): Promise<
+  { ok: true; id: string; replacedPath: string | null } | { ok: false; error: { code?: string; message?: string } }
+> {
+  try {
+    const { data, error } = await serviceClient().rpc('service_register_listing_media', {
+      p_org: i.orgId, p_user: i.userId, p_kind: i.kind, p_mime: i.mime, p_size: i.size, p_sha256: i.sha256, p_storage_path: i.storagePath,
+    });
+    if (error) return { ok: false, error: { code: error.code, message: error.message } };
+    const r = data as { id: string; replaced_path: string | null };
+    return { ok: true, id: r.id, replacedPath: r.replaced_path };
+  } catch {
+    return { ok: false, error: {} };
   }
 }
