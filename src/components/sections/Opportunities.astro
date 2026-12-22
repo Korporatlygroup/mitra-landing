@@ -20,6 +20,7 @@ const ph = (k: string, w: number, e: string) => `/opportunity-photos/${k}-${w}.$
 const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
 ---
 
+{opportunities.length > 0 && (
 <section class="opps" id="opportunities" aria-labelledby="opps-h">
   <div class="container">
     <div class="opps__head" data-reveal>
@@ -28,7 +29,6 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
       <p class="lead">{o.text}</p>
     </div>
 
-    {opportunities.length > 0 ? (
       <ul class="opps__list">
         {opportunities.map((i) => (
           <li class="opps__card">
@@ -59,12 +59,6 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
           </li>
         ))}
       </ul>
-    ) : (
-      <div class="opps__empty">
-        <h3>{o.empty.heading}</h3>
-        <p>{o.empty.text}</p>
-      </div>
-    )}
 
     <div class="opps__foot">
       <a class="btn btn--dark" href={appUrl(o.browse.path)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
@@ -72,6 +66,7 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
     </div>
   </div>
 </section>
+)}
 
 <style>
   .opps { padding-block: var(--section-y); background: var(--surface-2); scroll-margin-top: var(--nav-h); }
