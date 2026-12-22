@@ -1,35 +1,28 @@
 ---
-// One shared FAQ source: content/faq-membership.json (15 approved questions, en/ms/ta/zh-Hans, four groups).
-// The app's pricing page uses an identical copy (platform/src/content/faq/membership-faq.json).
-import faq from '../../../content/faq-membership.json';
-import { appUrl } from '../../lib/content';
-import { LANGS, type Lang } from '../../lib/i18n';
-import L from '../L.astro';
+// The 15 approved questions live in content/site.json (faq) and content/i18n/<locale>.json; the app's pricing page has no FAQ.
+import { getSite } from '../../lib/site';
+import { appUrlFor } from '../../lib/content';
 
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const faq = getSite(locale).faq;
 const groups = Object.keys(faq.groups) as (keyof typeof faq.groups)[];
 let n = 0;
-const cta = {
-  h: { en: 'Your next business opportunity starts here.', ms: 'Peluang perniagaan anda yang seterusnya bermula di sini.', ta: 'உங்கள் அடுத்த வணிக வாய்ப்பு இங்கே தொடங்குகிறது.', 'zh-Hans': '您的下一个商业机会从这里开始。' },
-  p: { en: 'Discover new connections, relevant government assistance and opportunities to grow your business.', ms: 'Temui hubungan baharu, bantuan kerajaan yang berkaitan dan peluang untuk mengembangkan perniagaan anda.', ta: 'புதிய தொடர்புகள், பொருத்தமான அரசாங்க உதவி மற்றும் உங்கள் வணிகத்தை வளர்க்கும் வாய்ப்புகளைக் கண்டறியுங்கள்.', 'zh-Hans': '发现新的人脉、相关的政府援助以及发展业务的机会。' },
-  b: { en: 'Join INOK Today', ms: 'Sertai INOK Hari Ini', ta: 'இன்றே INOK இல் சேருங்கள்', 'zh-Hans': '立即加入 INOK' },
-} as Record<string, Record<Lang, string>>;
-const appLang = (l: Lang) => (l === 'zh-Hans' ? 'en' : l);
 ---
 
 <section class="faq section" id="faq" aria-labelledby="faq-heading">
   <div class="container">
     <div class="section__head" data-reveal>
-      <h2 id="faq-heading"><L t={faq.title as Record<Lang, string>} /></h2>
+      <h2 id="faq-heading">{faq.title}</h2>
     </div>
     <div class="faq__groups">
       {groups.map((g) => (
         <div class="faq__group">
-          <h3 class="faq__gh"><L t={faq.groups[g] as Record<Lang, string>} /></h3>
+          <h3 class="faq__gh">{faq.groups[g]}</h3>
           <div class="faq__list">
             {faq.items.filter((i) => i.group === g).map((i) => (
               <details class="faq__item" name="faq" data-reveal style={`--d:${(n++ % 6) * 60}`}>
-                <summary><span class="faq__q"><L t={i.q as Record<Lang, string>} /></span><span class="faq__pm" aria-hidden="true"></span></summary>
-                <div class="faq__answer"><p><L t={i.a as Record<Lang, string>} /></p></div>
+                <summary><span class="faq__q">{i.q}</span><span class="faq__pm" aria-hidden="true"></span></summary>
+                <div class="faq__answer"><p>{i.a}</p></div>
               </details>
             ))}
           </div>
@@ -37,8 +30,8 @@ const appLang = (l: Lang) => (l === 'zh-Hans' ? 'en' : l);
       ))}
     </div>
     <div class="faq__cta">
-      <div><h2><L t={cta.h} /></h2><p><L t={cta.p} /></p></div>
-      {LANGS.map((l) => <a class="btn btn--dark" data-l={l} lang={l} href={appUrl(`/${appLang(l)}/signup`)}>{cta.b[l]}</a>)}
+      <div><h2>{faq.cta.h}</h2><p>{faq.cta.p}</p></div>
+      <a class="btn btn--dark" href={appUrlFor('/en/signup', locale)}>{faq.cta.b}</a>
     </div>
   </div>
 </section>

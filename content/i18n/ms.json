@@ -1,0 +1,455 @@
+{
+ "meta": {
+  "title": "INOK | Direktori perniagaan dan Program Strategis Pemasaran Digital",
+  "description": "INOK ialah direktori perniagaan terbuka kepada semua perniagaan, dan rumah bagi program pensijilan pemasaran digital 26 hari yang disampaikan oleh GET Academy, dengan enam hari latihan amali di Ipoh dan 20 hari pelaksanaan berbimbing untuk usahawan India Malaysia."
+ },
+ "brand": {
+  "expansion": "Direktori perniagaan"
+ },
+ "nav": [
+  {
+   "label": "Tentang program"
+  },
+  {
+   "label": "MITRA"
+  },
+  {
+   "label": "Hasil"
+  },
+  {
+   "label": "Perjalanan"
+  },
+  {
+   "label": "Temu bual"
+  },
+  {
+   "label": "Galeri"
+  },
+  {
+   "label": "Rakan kongsi"
+  },
+  {
+   "label": "Hubungi"
+  },
+  {
+   "label": "Harga & Keahlian"
+  }
+ ],
+ "navGroups": {
+  "programme": {
+   "label": "Program",
+   "caption": "Program 2024 oleh GET Academy"
+  }
+ },
+ "hero": {
+  "eyebrow": "Direktori perniagaan INOK",
+  "headline": "Daripada kedai tempatan kepada strategis digital",
+  "subline": "Enam hari latihan amali di Ipoh, kemudian 20 hari pelaksanaan berbimbing. Usahawan India Malaysia membina kemahiran untuk memasarkan dan menjual secara dalam talian.",
+  "ctas": [
+   {
+    "label": "Jalin kerjasama dengan kami"
+   },
+   {
+    "label": "Tonton sorotan"
+   },
+   {
+    "label": "Lindungi dan Kembangkan Perniagaan Anda"
+   }
+  ]
+ },
+ "getStarted": {
+  "heading": "Mulakan dengan INOK",
+  "about": {
+   "lead": "INOK ialah direktori dan pasaran dalam talian yang terbuka kepada semua perniagaan. Layari direktori mengikut kategori dan lokasi, lihat apa yang dijual oleh setiap perniagaan, dan hubungi yang sesuai dengan keperluan anda.",
+   "body": "Matlamat kami ialah membantu lebih banyak perniagaan tempatan memperoleh pelanggan sebenar. Jika anda menjalankan perniagaan, anda mendapat laman percuma yang menunjukkan apa yang anda jual dan membawa pertanyaan kepada anda. Jika anda ingin membeli, anda boleh mencari pembekal, bertanya soalan dan membandingkan sebut harga sebelum bersetuju dengan apa-apa. Dan kerana berkembang memerlukan lebih daripada jualan, INOK turut menunjukkan pembiayaan, latihan dan pameran perdagangan yang sesuai dengan perniagaan anda."
+  },
+  "signIn": {
+   "text": "Sudah mempunyai akaun?",
+   "cta": "Log masuk"
+  },
+  "features": {
+   "heading": "Apa yang boleh anda lakukan di INOK?",
+   "cta": {
+    "label": "Senaraikan perniagaan anda"
+   },
+   "directory": {
+    "title": "Direktori perniagaan",
+    "text": "Cari mengikut nama, kategori atau negeri, kemudian hantar mesej terus kepada perniagaan.",
+    "cta": "Terokai direktori"
+   },
+   "cards": [
+    {
+     "title": "Hubungan pembeli dan penjual",
+     "text": "Ajukan soalan, minta sebut harga dan bandingkannya sebelum anda bersetuju.",
+     "cta": "Minta sebut harga"
+    },
+    {
+     "title": "Produk dan perkhidmatan",
+     "text": "Lihat apa yang ditawarkan oleh setiap perniagaan, daripada barangan fizikal hingga perkhidmatan.",
+     "cta": "Temui perniagaan"
+    },
+    {
+     "title": "Perolehan tempatan dan antarabangsa",
+     "text": "Cari pembekal tempatan atau layari produk borong dari India. Pembekal masih sedang ditambah.",
+     "cta": "Layari katalog"
+    },
+    {
+     "title": "Penemuan makanan dan Halal",
+     "text": "Cari perniagaan makanan. Butiran Halal diisytiharkan sendiri oleh penjual dan bukan pensijilan oleh INOK.",
+     "cta": "Cari perniagaan makanan"
+    },
+    {
+     "title": "Bantuan kerajaan",
+     "text": "Jawab beberapa soalan dan lihat pembiayaan serta latihan yang mungkin sesuai dengan perniagaan anda.",
+     "cta": "Terokai program"
+    },
+    {
+     "title": "Peluang perniagaan",
+     "text": "Senaraikan perniagaan anda secara percuma supaya pembeli dapat menemui anda dan menghantar pertanyaan.",
+     "cta": "Cipta laman anda"
+    }
+   ],
+   "insights": {
+    "title": "Berita dan pandangan perniagaan",
+    "text": "Berita dan tarikh akhir yang berguna tentang geran, pameran perdagangan dan latihan, di satu tempat.",
+    "cta": "Baca pandangan perniagaan"
+   }
+  },
+  "steps": {
+   "heading": "Daripada mesej pertama hingga harga dipersetujui",
+   "items": [
+    {
+     "title": "Cari",
+     "text": "Cari sesebuah perniagaan, atau siarkan apa yang anda perlukan dan biar perniagaan datang kepada anda."
+    },
+    {
+     "title": "Tanya",
+     "text": "Hantar soalan anda dan simpan keseluruhan perbualan di satu tempat."
+    },
+    {
+     "title": "Bandingkan",
+     "text": "Buka setiap sebut harga dan semak harga, tarikh, deposit serta syarat pembatalan."
+    },
+    {
+     "title": "Setuju",
+     "text": "Terima sebut harga yang anda mahu. Kedua-dua pihak menyimpan rekod apa yang dipersetujui."
+    }
+   ]
+  }
+ },
+ "howItWorks": {
+  "label": "Cara INOK Berfungsi",
+  "heading": "Lima langkah mudah untuk bermula",
+  "text": "INOK terbuka kepada mana-mana perniagaan. Cipta akaun, tambah perniagaan anda, dan mula mencari rakan kongsi yang sesuai.",
+  "steps": [
+   {
+    "title": "Cipta akaun",
+    "text": "Daftar dengan alamat e-mel anda. Menyertai adalah percuma.",
+    "cta": {
+     "label": "Cipta akaun"
+    }
+   },
+   {
+    "title": "Sediakan profil perniagaan",
+    "text": "Nyatakan apa yang dilakukan oleh perniagaan anda, apa yang anda tawarkan dan cara menghubungi anda.",
+    "cta": {
+     "label": "Sediakan profil anda"
+    }
+   },
+   {
+    "title": "Hantar untuk semakan",
+    "text": "Hantar profil anda kepada pasukan INOK untuk disemak sebelum ia muncul dalam direktori.",
+    "cta": {
+     "label": "Mulakan"
+    }
+   },
+   {
+    "title": "Temui peluang perniagaan",
+    "text": "Layari direktori mengikut nama, kategori atau negeri untuk mencari perniagaan, produk dan perkhidmatan.",
+    "cta": {
+     "label": "Terokai Perniagaan"
+    }
+   },
+   {
+    "title": "Berhubung dengan pembeli dan pembekal",
+    "text": "Hubungi perniagaan yang anda temui dan mulakan perbualan tentang bekerjasama.",
+    "cta": {
+     "label": "Terokai Perniagaan"
+    }
+   }
+  ],
+  "note": "INOK berada pada peringkat awal kemasukan, dan senarai masih sedang ditambah."
+ },
+ "opportunities": {
+  "label": "Peluang Perniagaan Terkini",
+  "heading": "Lihat apa yang terbuka untuk perniagaan anda",
+  "text": "Beberapa geran, pembiayaan, latihan, acara perdagangan, tender dan sumber perniagaan yang disemak oleh pasukan INOK. Senarai penuh terdapat di halaman peluang.",
+  "read": "Baca butiran penuh",
+  "browse": {
+   "label": "Lihat semua peluang perniagaan"
+  },
+  "join": {
+   "label": "Cipta akaun percuma"
+  },
+  "empty": {
+   "heading": "Tiada peluang untuk dipratonton buat masa ini",
+   "text": "Peluang akan dipaparkan di sini selepas pasukan INOK menyemak dan menerbitkannya. Anda boleh membuka Peluang perniagaan dalam aplikasi pada bila-bila masa."
+  },
+  "types": {
+   "grant": "Geran",
+   "financing": "Pembiayaan",
+   "training": "Latihan",
+   "event": "Acara perdagangan",
+   "tender": "Tender",
+   "resource": "Sumber perniagaan",
+   "announcement": "Pengumuman",
+   "programme": "Program sokongan"
+  },
+  "dates": {
+   "closes": "Ditutup",
+   "starts": "Tarikh",
+   "opens": "Dibuka"
+  },
+  "photo": {
+   "alts": {
+    "grant": "Rumah kedai berwarna-warni di sudut jalan di Kuala Lumpur",
+    "financing": "Menara pejabat kaca dan keluli dilihat dari bawah",
+    "training": "Seorang jurulatih membuat pembentangan kepada kumpulan kecil yang duduk di meja",
+    "event": "Dewan pameran perdagangan yang sibuk dengan banyak gerai",
+    "tender": "Pemandangan udara persimpangan lebuh raya pesisir pantai di sebelah sebuah bandar",
+    "resource": "Borang bercetak dan sebatang pen di atas meja kayu",
+    "announcement": "Garis langit Kuala Lumpur dengan Menara Berkembar Petronas pada waktu malam",
+    "programme": "Rumah kedai berwarna-warni di sudut jalan di Kuala Lumpur"
+   }
+  },
+  "upTo": "Sehingga",
+  "from": "Bermula",
+  "funding": "Pembiayaan"
+ },
+ "expressInterest": {
+  "cta": "Nyatakan Minat",
+  "bands": {
+   "top": {
+    "heading": "Berminat dengan INOK?",
+    "text": "INOK berada pada peringkat awal kemasukan. Beritahu kami anda berminat."
+   },
+   "middle": {
+    "heading": "Menjalankan perniagaan sendiri?",
+    "text": "Kemukakan nama anda untuk INOK."
+   },
+   "bottom": {
+    "heading": "Mahu menjadi sebahagian daripada INOK?",
+    "text": "Pemilik perniagaan dan pembeli kedua-duanya dialu-alukan."
+   }
+  }
+ },
+ "directoryPromo": {
+  "label": "Direktori INOK",
+  "heading": "Hubungan perniagaan anda yang seterusnya bermula di sini.",
+  "text": "Temui perniagaan, terokai produk dan perkhidmatan, berhubung dengan pembekal dan cari peluang baharu di seluruh Malaysia dan seterusnya.",
+  "cards": [
+   {
+    "title": "Perniagaan & Perkhidmatan",
+    "text": "Cari perniagaan mengikut nama, kategori atau negeri."
+   },
+   {
+    "title": "Produk & Pembekal",
+    "text": "Lihat apa yang ditawarkan dan minta harga daripada pembekal."
+   },
+   {
+    "title": "Penemuan Makanan & Halal",
+    "text": "Cari perniagaan makanan. Status Halal diisytiharkan sendiri oleh penjual, bukan pensijilan."
+   },
+   {
+    "title": "Perolehan Antarabangsa",
+    "text": "Lihat melangkaui Malaysia, bermula dengan produk borong dari India."
+   }
+  ],
+  "note": "INOK berada pada peringkat awal kemasukan, dan senarai masih sedang ditambah.",
+  "cta": {
+   "label": "Terokai Perniagaan"
+  }
+ },
+ "notFound": {
+  "title": "Halaman tidak ditemui | INOK",
+  "code": "404",
+  "heading": "Kami tidak dapat menemui halaman itu",
+  "text": "Pautan mungkin sudah lama atau tersalah taip. Pautan ini akan membawa anda kembali.",
+  "homeLabel": "Pergi ke halaman utama INOK",
+  "links": [
+   {
+    "label": "Terokai Perniagaan"
+   },
+   {
+    "label": "Panduan perniagaan"
+   }
+  ]
+ },
+ "footer": {
+  "tagline": "Direktori perniagaan INOK. Program yang disampaikan oleh GET Academy.",
+  "backToTop": "Kembali ke atas"
+ },
+ "app": {
+  "origin": "https://app.inok.my",
+  "links": [
+   {
+    "label": "Terokai Perniagaan",
+    "short": "Terokai"
+   },
+   {
+    "label": "Peluang perniagaan",
+    "short": "Peluang"
+   },
+   {
+    "label": "Pandangan perniagaan",
+    "short": "Pandangan"
+   }
+  ],
+  "signIn": {
+   "label": "Log masuk"
+  },
+  "list": {
+   "label": "Senaraikan perniagaan anda"
+  },
+  "menuLabel": "Menu",
+  "appMenuHeading": "Pasaran INOK"
+ },
+ "contact": {
+  "heading": "Bersedia mengembangkan perniagaan anda dalam talian?",
+  "body": "Sama ada anda menjalankan kedai kecil atau mengetuai pertubuhan komuniti, kami akan membantu anda membina kemahiran digital yang membawa pelanggan.",
+  "labels": {
+   "submit": "Hantar pertanyaan"
+  },
+  "paths": [
+   {
+    "title": "Belajar dan berkembang secara digital",
+    "text": "Untuk pemilik perniagaan dan individu: sertai program akan datang dan bawa kedai anda ke dalam talian.",
+    "cta": "Tanya tentang program seterusnya"
+   },
+   {
+    "title": "Bawa INOK ke komuniti anda",
+    "text": "Untuk agensi, persatuan dan pertubuhan komuniti: jalankan program bersijil untuk ahli anda.",
+    "cta": "Rancang program bersama kami"
+   },
+   {
+    "title": "Ceritakan kisah anda bersama kami",
+    "text": "Kami menyeru pemilik perniagaan mendaftar bersama kami supaya kami dapat menceritakan kisah mereka kepada dunia. Daftarkan minat anda dan pasukan kami akan menghubungi anda.",
+    "cta": "Daftar untuk berkongsi kisah anda"
+   }
+  ]
+ },
+ "ui": {
+  "skip": "Langkau ke kandungan",
+  "language": "Bahasa",
+  "primary": "Utama",
+  "backToTopAria": "kembali ke atas"
+ },
+ "pricing": {
+  "h1": "Mulakan perjalanan perniagaan anda.",
+  "h2": "Berkembang bersama INOK.",
+  "lead": "Bina profil perniagaan anda, berhubung dengan rakan kongsi dan temui peluang, semuanya dalam satu keahlian.",
+  "fName": "Keahlian Pengasas",
+  "fTag": "Akses beta",
+  "fPrice": "RM0",
+  "fPer": "semasa beta",
+  "fAfter": "RM99/tahun selepas beta",
+  "fBlurb": "Mulakan dengan akses ahli penuh dan bantu membentuk INOK.",
+  "fCta": "Cipta profil percuma anda",
+  "fNote": "Tiada kad kredit diperlukan semasa beta. Tiada caj automatik apabila beta tamat.",
+  "sName": "Keahlian Standard",
+  "sTag": "Selepas pelancaran",
+  "sPrice": "RM399",
+  "sPer": "/ tahun",
+  "sAfter": "Keahlian tahunan",
+  "sBlurb": "Akses komuniti dan alat perniagaan yang sama selepas beta.",
+  "sCta": "Daftar minat",
+  "sNote": "Keahlian berbayar belum tersedia. Daftarkan minat anda dan kami akan memaklumkan apabila dibuka.",
+  "b": [
+   "Cipta dan urus profil perniagaan",
+   "Temui perniagaan dan pembekal",
+   "Akses maklumat program kerajaan",
+   "Padanan peluang yang diperibadikan",
+   "Pesanan dan sebut harga perniagaan",
+   "Alat kesediaan perniagaan",
+   "Sumber ahli dan pandangan perniagaan"
+  ],
+  "foot": "Penyenaraian perniagaan awam kekal tertakluk kepada proses semakan sedia ada.",
+  "plans": "Pelan keahlian"
+ },
+ "faq": {
+  "title": "Soalan Lazim",
+  "groups": {
+   "about": "Tentang INOK",
+   "membership": "Keahlian dan harga",
+   "government": "Bantuan kerajaan",
+   "directory": "Direktori perniagaan dan sokongan"
+  },
+  "cta": {
+   "h": "Peluang perniagaan anda yang seterusnya bermula di sini.",
+   "p": "Temui hubungan baharu, bantuan kerajaan yang berkaitan dan peluang untuk mengembangkan perniagaan anda.",
+   "b": "Sertai INOK Hari Ini"
+  },
+  "items": [
+   {
+    "q": "Apakah INOK?",
+    "a": "INOK ialah platform perniagaan yang direka untuk membantu usahawan Malaysia menemui bantuan kerajaan, berhubung dengan perniagaan lain dan mengakses sumber untuk mengembangkan syarikat mereka."
+   },
+   {
+    "q": "Mengapakah saya perlu menyertai INOK?",
+    "a": "INOK menghimpunkan rangkaian perniagaan, peluang pembiayaan, padanan program yang diperibadikan dan sumber pembangunan perniagaan dalam satu platform yang mudah."
+   },
+   {
+    "q": "Siapakah yang boleh menyertai INOK?",
+    "a": "Usahawan, perusahaan mikro, kecil dan sederhana, pembekal, penyedia perkhidmatan dan perniagaan layak yang lain boleh mendaftar dan mencipta profil perniagaan, tertakluk kepada keperluan pendaftaran platform."
+   },
+   {
+    "q": "Apakah yang termasuk dalam keahlian saya?",
+    "a": "Keahlian memberikan akses kepada penemuan perniagaan, maklumat bantuan kerajaan, padanan peluang yang diperibadikan, pesanan perniagaan, sebut harga, alat kesediaan perniagaan dan sumber ahli."
+   },
+   {
+    "q": "Apakah program Ahli Pengasas?",
+    "a": "Kohort 1 Ahli Pengasas ialah komuniti beta awal INOK, yang ditujukan kepada kira-kira 20–30 penguji yang membantu menambah baik platform dengan memberikan maklum balas, melaporkan isu dan mencadangkan penambahbaikan."
+   },
+   {
+    "q": "Adakah INOK percuma untuk disertai?",
+    "a": "Ahli pengasas yang layak boleh menyertai dengan RM0 semasa tempoh beta, mencipta profil perniagaan mereka dan mengakses ciri ahli biasa tanpa perlu memberikan kad kredit."
+   },
+   {
+    "q": "Berapakah kos keahlian selepas beta?",
+    "a": "Keahlian pengasas berharga RM99 setahun selepas tempoh beta, berbanding harga keahlian standard RM399 setahun selepas pelancaran."
+   },
+   {
+    "q": "Adakah saya akan dicaj secara automatik selepas tempoh beta?",
+    "a": "Tidak. Keahlian berbayar memerlukan persetujuan nyata anda. Menyertai beta percuma tidak memberi kuasa secara automatik untuk pembayaran pada masa hadapan."
+   },
+   {
+    "q": "Bolehkah INOK membantu saya mencari geran dan pembiayaan kerajaan?",
+    "a": "Ya. INOK menghimpunkan program kerajaan yang telah disemak, peluang pembiayaan dan sumber berkaitan untuk membantu perniagaan menemui sokongan yang ada dan memahami syarat permohonan."
+   },
+   {
+    "q": "Adakah INOK menjamin permohonan geran saya akan diluluskan?",
+    "a": "Tidak. INOK menyediakan maklumat program dan padanan kelayakan secara petunjuk. Agensi kerajaan atau penyedia program yang berkaitan menentukan kelayakan, kelulusan dan pembiayaan."
+   },
+   {
+    "q": "Bagaimanakah saya menyenaraikan perniagaan saya di INOK?",
+    "a": "Cipta akaun, lengkapkan profil perniagaan anda dan serahkan maklumat yang diperlukan. Penyenaraian perniagaan awam tertakluk kepada proses semakan dan kelulusan sedia ada."
+   },
+   {
+    "q": "Bolehkah saya menghubungi perniagaan lain melalui INOK?",
+    "a": "Ya. Ahli berdaftar boleh menemui bakal pembekal, pembeli dan rakan kongsi perniagaan, berkomunikasi melalui platform dan meminta sebut harga menggunakan alat perniagaan yang disediakan."
+   },
+   {
+    "q": "Adakah perniagaan yang disenaraikan di INOK disahkan secara rasmi?",
+    "a": "INOK menyemak maklumat perniagaan yang dihantar dan memaparkan status semakan yang berkenaan. Disenaraikan di INOK tidak secara automatik bermaksud pensijilan kerajaan atau sokongan rasmi."
+   },
+   {
+    "q": "Apakah bahasa yang disokong oleh INOK?",
+    "a": "Bahasa Melayu ialah bahasa utama, dengan Bahasa Inggeris, Tamil dan Cina Ringkas tersedia melalui pemilih bahasa."
+   },
+   {
+    "q": "Bagaimanakah saya boleh mendapatkan bantuan atau memberikan maklum balas?",
+    "a": "Gunakan Pusat Bantuan INOK, ciri hubungi atau lapor masalah untuk mendapatkan panduan dan melaporkan isu. Ahli pengasas digalakkan berkongsi maklum balas untuk membantu menambah baik platform."
+   }
+  ]
+ }
+}

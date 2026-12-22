@@ -1,8 +1,10 @@
 ---
 // Participants' own screenshots from the final report's evidence annex (site.json → evidence._note).
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Media from '../Media.astro';
 import { getMedia } from '../../lib/media';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { evidence } = site;
 const ready = (id: string) => getMedia(id).available;

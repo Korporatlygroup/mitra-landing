@@ -1,9 +1,0 @@
----
-// Renders one string in all four languages; CSS shows the one that matches <html lang> (English when none matches).
-// Used by the pricing section and FAQ until the page-wide language mechanism lands.
-import type { Lang } from '../lib/i18n';
-import { LANGS } from '../lib/i18n';
-interface Props { t: Record<Lang, string> }
-const { t } = Astro.props;
----
-{LANGS.map((l) => <span data-l={l} lang={l}>{t[l]}</span>)}

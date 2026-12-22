@@ -1,0 +1,8 @@
+---
+import Home from '../../components/Home.astro';
+import { LOCALES, DEFAULT_LOCALE } from '../../lib/site';
+
+export const getStaticPaths = () => LOCALES.filter((l) => l !== DEFAULT_LOCALE).map((locale) => ({ params: { locale } }));
+---
+
+<Home />

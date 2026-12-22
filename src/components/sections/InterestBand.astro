@@ -1,9 +1,11 @@
 ---
 // "Express Interest" call, used near the top, in the middle and near the bottom of the page.
-import site from '../../../content/site.json';
-import { appUrl } from '../../lib/content';
+import { getSite } from '../../lib/site';
+import { appUrlFor } from '../../lib/content';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
-interface Props { place: 'top' | 'middle' | 'bottom' }
+interface Props { place: 'top' | 'middle' | 'bottom'; locale?: string }
 const { place } = Astro.props;
 const interest = site.expressInterest;
 const band = interest.bands[place];
@@ -16,7 +18,7 @@ const band = interest.bands[place];
         <h2 id={`interest-${place}`}>{band.heading}</h2>
         <p>{band.text}</p>
       </div>
-      <a class="btn interest__btn" href={appUrl(interest.path)} rel="noopener">{interest.cta}</a>
+      <a class="btn interest__btn" href={appUrlFor(interest.path, locale)} rel="noopener">{interest.cta}</a>
     </div>
   </div>
 </section>

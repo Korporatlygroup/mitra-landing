@@ -1,52 +1,47 @@
 ---
-import data from '../../../content/membership.json';
-import { appUrl } from '../../lib/content';
-import { LANGS, type Lang } from '../../lib/i18n';
-import L from '../L.astro';
+import { getSite } from '../../lib/site';
+import { appUrlFor } from '../../lib/content';
 import icons from '../../lib/benefit-icons.json';
 const iconOrder = ['building-2', 'search', 'landmark', 'target', 'message-square-text', 'clipboard-check', 'book-open'] as const;
 
-const pick = (k: string) => Object.fromEntries(LANGS.map((l) => [l, (data[l] as Record<string, string>)[k]])) as Record<Lang, string>;
-const benefits = data.en.b.map((_, i) => Object.fromEntries(LANGS.map((l) => [l, data[l].b[i]])) as Record<Lang, string>);
-// Founding: registration with the plan and the return path preserved (the app validates both). The app has en/ms/ta; Chinese uses en.
-const appLang = (l: Lang) => (l === 'zh-Hans' ? 'en' : l);
-const foundingHref = (l: Lang) => appUrl(`/${appLang(l)}/signup?next=${encodeURIComponent(`/${appLang(l)}/settings/membership?plan=founding`)}`);
-const standardHref = (l: Lang) => appUrl(`/${appLang(l)}/express-interest?plan=standard`);
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const p = getSite(locale).pricing;
+// Founding: registration with the plan and the return path preserved (the app validates both).
+const foundingHref = appUrlFor(`/en/signup?next=${encodeURIComponent(`/${locale}/settings/membership?plan=founding`)}`, locale);
+const standardHref = appUrlFor('/en/express-interest?plan=standard', locale);
 const plans = [
-  { key: 'founding', p: 'f', href: foundingHref, primary: true },
-  { key: 'standard', p: 's', href: standardHref, primary: false },
-] as const;
+  { key: 'founding', name: p.fName, tag: p.fTag, price: p.fPrice, per: p.fPer, after: p.fAfter, blurb: p.fBlurb, cta: p.fCta, note: p.fNote, href: foundingHref, primary: true },
+  { key: 'standard', name: p.sName, tag: p.sTag, price: p.sPrice, per: p.sPer, after: p.sAfter, blurb: p.sBlurb, cta: p.sCta, note: p.sNote, href: standardHref, primary: false },
+];
 ---
 
 <section class="pricing section" id="pricing" aria-labelledby="pricing-heading">
   <div class="container">
     <div class="pricing__panel">
       <header class="pricing__head" data-reveal>
-        <h2 id="pricing-heading"><L t={pick('h1')} /> <em><L t={pick('h2')} /></em></h2>
-        <p><L t={pick('lead')} /></p>
+        <h2 id="pricing-heading">{p.h1} <em>{p.h2}</em></h2>
+        <p>{p.lead}</p>
       </header>
-      <ul class="pricing__cards" role="list">
+      <ul class="pricing__cards" role="list" aria-label={p.plans}>
         {plans.map((pl, i) => (
           <li class:list={['plan', `plan--${pl.key}`]} data-reveal style={`--d:${i * 140}`}>
             <div class="plan__top">
-              <div class="plan__row"><h3><L t={pick(pl.p + 'Name')} /></h3><span class="plan__tag"><L t={pick(pl.p + 'Tag')} /></span></div>
-              <p class="plan__price"><strong><L t={pick(pl.p + 'Price')} /></strong> <span><L t={pick(pl.p + 'Per')} /></span></p>
-              <p class="plan__after"><L t={pick(pl.p + 'After')} /></p>
-              <p class="plan__blurb"><L t={pick(pl.p + 'Blurb')} /></p>
+              <div class="plan__row"><h3>{pl.name}</h3><span class="plan__tag">{pl.tag}</span></div>
+              <p class="plan__price"><strong>{pl.price}</strong> <span>{pl.per}</span></p>
+              <p class="plan__after">{pl.after}</p>
+              <p class="plan__blurb">{pl.blurb}</p>
             </div>
             <ul class="plan__list" role="list">
-              {benefits.map((b, bi) => <li><svg class="plan__ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[iconOrder[bi]]} /><span><L t={b} /></span></li>)}
+              {p.b.map((b, bi) => <li><svg class="plan__ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[iconOrder[bi]]} /><span>{b}</span></li>)}
             </ul>
-            {LANGS.map((l) => (
-              <a class:list={['plan__btn', pl.primary ? 'plan__btn--primary' : 'plan__btn--outline']} href={pl.href(l)} rel="noopener" data-l={l} lang={l}>
-                {data[l][(pl.p + 'Cta') as 'fCta']} <span aria-hidden="true">→</span>
-              </a>
-            ))}
-            <p class="plan__note"><L t={pick(pl.p + 'Note')} /></p>
+            <a class:list={['plan__btn', pl.primary ? 'plan__btn--primary' : 'plan__btn--outline']} href={pl.href} rel="noopener">
+              {pl.cta} <span aria-hidden="true">→</span>
+            </a>
+            <p class="plan__note">{pl.note}</p>
           </li>
         ))}
       </ul>
-      <p class="pricing__foot"><L t={pick('foot')} /></p>
+      <p class="pricing__foot">{p.foot}</p>
     </div>
   </div>
 </section>
@@ -80,7 +75,7 @@ const plans = [
   .plan__list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .75rem; flex: 1; }
   .plan__list li { display: flex; gap: .75rem; align-items: center; }
   .plan__ic { flex: none; padding: 5px; box-sizing: border-box; border-radius: 8px; background: #fbefe9; color: #981b40; }
-  .plan__btn { align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border-radius: 10px; font-weight: 650; text-decoration: none; transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .plan__btn { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border-radius: 10px; font-weight: 650; text-decoration: none; transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
   .plan__btn--primary { background: #981b40; color: #fff; border: 1px solid #981b40; }
   .plan__btn--primary:hover { background: #7b1534; box-shadow: 0 6px 16px rgb(152 27 64 / .28); }
   .plan__btn--outline { background: #fff; color: #1c1917; border: 1px solid #c9bda9; }

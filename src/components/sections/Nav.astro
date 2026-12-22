@@ -1,12 +1,11 @@
 ---
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Logo from '../Logo.astro';
 import Icon from '../Icon.astro';
-import L from '../L.astro';
-import membership from '../../../content/membership.json';
-import { LANGS } from '../../lib/i18n';
-const pricingLabel = Object.fromEntries(LANGS.map((l) => [l, membership[l].nav])) as Record<(typeof LANGS)[number], string>;
-import { appLinks, navGroups, navLinks, signIn, listBusiness } from '../../lib/content';
+import { navModel } from '../../lib/content';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
+const { appLinks, navGroups, navLinks, signIn, listBusiness } = navModel(site, locale);
 
 // Marketplace entry points come first; the featured one (the directory) carries a search icon.
 const appIcons = ['search', 'landmark', 'news'] as const;
@@ -21,7 +20,7 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
     </a>
 
     {/* Desktop (1180 px and up): one line, visible without JS. */}
-    <nav class="nav__desktop" aria-label="Primary">
+    <nav class="nav__desktop" aria-label={site.ui.primary}>
       <ul class="nav__app">
         {appLinks.map((n) => (
           <li>
@@ -53,7 +52,6 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
           </li>
         ))}
         {navLinks.map((n) => <li><a href={n.href} data-spy={n.href}>{n.label}</a></li>)}
-        <li><a href="#pricing" data-spy="#pricing"><L t={pricingLabel} /></a></li>
       </ul>
       <ul class="nav__actions">
         <li><a href={signIn.href} rel="noopener" class="nav__signin"><Icon name="user" size={18} />{signIn.label}</a></li>
@@ -87,7 +85,6 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
         ))}
         <ul class="nav__m-more">
           {navLinks.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          <li><a href="#pricing"><L t={pricingLabel} /></a></li>
         </ul>
         <div class="nav__m-cta">
           <a class="btn btn--primary" href={listBusiness.href} rel="noopener">{listBusiness.label}</a>
