@@ -19,7 +19,7 @@
       "req": "required"
     },
     "sme": {
-      "title": "Turnover-based classification",
+      "title": "Turnover-based SME classification",
       "sector": "Main activity for this check",
       "manufacturing": "Manufacturing",
       "services": "Services and other sectors",
@@ -27,11 +27,11 @@
       "micro": "Micro (turnover-based)",
       "small": "Small (turnover-based)",
       "medium": "Medium (turnover-based)",
-      "above": "Above SME turnover range",
-      "aboveText": "Yearly sales are above RM{ceiling}, the Medium ceiling for this sector, so this is not classed as an MSME on turnover.",
+      "above": "Above the SME turnover range",
+      "aboveText": "Yearly sales are above RM{ceiling}, the Medium ceiling for this sector in the March 2024 SME Corp guideline. Some programmes may use other criteria, so this does not make the business ineligible.",
       "ranges": "Thresholds for this sector: Micro below RM{micro}; Small RM{micro} to below RM{small}; Medium RM{small} to RM{medium}.",
-      "note": "Based on yearly sales only, using the SME Corp Malaysia turnover thresholds. The official classification also looks at full-time employees, which INOK does not collect, so this is an indication, not an official SME status.",
-      "source": "SME Corp Malaysia definition"
+      "note": "Based on yearly sales only, using the March 2024 SME Corp Malaysia guideline thresholds. Employee counts are not assessed (the official classification also considers full-time employees), so this is an indication, not an official SME status.",
+      "source": "SME Corp Malaysia, Guideline for SME Definition (March 2024)"
     },
     "elig": {
       "title": "What the eligibility statuses mean",

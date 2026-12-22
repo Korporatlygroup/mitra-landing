@@ -19,7 +19,7 @@
       "req": "wajib"
     },
     "sme": {
-      "title": "Pengelasan berasaskan perolehan",
+      "title": "Pengelasan PKS berasaskan perolehan",
       "sector": "Aktiviti utama untuk semakan ini",
       "manufacturing": "Pembuatan",
       "services": "Perkhidmatan dan sektor lain",
@@ -28,10 +28,10 @@
       "small": "Kecil (berasaskan perolehan)",
       "medium": "Sederhana (berasaskan perolehan)",
       "above": "Melebihi julat perolehan PKS",
-      "aboveText": "Jualan tahunan melebihi RM{ceiling}, had atas Sederhana bagi sektor ini, maka ia tidak dikelaskan sebagai PMKS berdasarkan perolehan.",
+      "aboveText": "Jualan tahunan melebihi RM{ceiling}, had atas Sederhana bagi sektor ini dalam garis panduan SME Corp Mac 2024. Sesetengah program mungkin menggunakan kriteria lain, jadi ini tidak bermakna perniagaan tidak layak.",
       "ranges": "Had bagi sektor ini: Mikro di bawah RM{micro}; Kecil RM{micro} hingga di bawah RM{small}; Sederhana RM{small} hingga RM{medium}.",
-      "note": "Berdasarkan jualan tahunan sahaja, mengikut had perolehan SME Corp Malaysia. Pengelasan rasmi juga mengambil kira pekerja sepenuh masa, yang tidak dikumpulkan oleh INOK, jadi ini hanyalah petunjuk, bukan status PKS rasmi.",
-      "source": "Takrifan SME Corp Malaysia"
+      "note": "Berdasarkan jualan tahunan sahaja, mengikut had garis panduan SME Corp Malaysia Mac 2024. Bilangan pekerja tidak dinilai (pengelasan rasmi turut mengambil kira pekerja sepenuh masa), jadi ini hanyalah petunjuk, bukan status PKS rasmi.",
+      "source": "SME Corp Malaysia, Garis Panduan Takrifan PKS (Mac 2024)"
     },
     "elig": {
       "title": "Maksud status kelayakan",
