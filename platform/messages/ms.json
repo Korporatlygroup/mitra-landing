@@ -844,7 +844,7 @@
     "request_pending": "Anda sudah memohon untuk menyertai perniagaan ini. Sila tunggu balasan.",
     "email_unverified": "Sila sahkan alamat e-mel anda dahulu.",
     "invalid_category": "Sila pilih kategori daripada senarai.",
-    "category_required": "Sila pilih jenis perniagaan ini.",
+    "category_required": "Sila pilih jenis perniagaan utama anda untuk meneruskan.",
     "org_not_business": "Halaman ini hanya untuk organisasi perniagaan.",
     "profile_required": "Sila isi butiran perniagaan dahulu.",
     "details_incomplete": "Sebahagian butiran tiada. Sila lengkapkan langkah sebelumnya.",

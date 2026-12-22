@@ -1,0 +1,59 @@
+{
+  "reg": {
+    "primary": {
+      "label": "Primary business type",
+      "choose": "Choose your primary business type",
+      "help": "Choose the one type that best describes where most of your income comes from. Every business has one primary type."
+    },
+    "tags": {
+      "label": "Other relevant industry tags (optional, up to {n})",
+      "help": "Add more only if your business really does this work. Tags help buyers and programmes find you. They never replace your primary type."
+    },
+    "legal": {
+      "label": "Legal structure",
+      "choose": "Choose your legal structure",
+      "help": "How your business is registered with SSM, for example sole proprietorship or Sdn Bhd. This is separate from your business type."
+    },
+    "required": {
+      "legend": "Fields marked required must be filled in to continue. Everything else can be added later.",
+      "req": "required"
+    },
+    "sme": {
+      "title": "Turnover-based classification",
+      "sector": "Main activity for this check",
+      "manufacturing": "Manufacturing",
+      "services": "Services and other sectors",
+      "empty": "Enter your yearly sales to see the turnover-based classification.",
+      "micro": "Micro (turnover-based)",
+      "small": "Small (turnover-based)",
+      "medium": "Medium (turnover-based)",
+      "above": "Above SME turnover range",
+      "aboveText": "Yearly sales are above RM{ceiling}, the Medium ceiling for this sector, so this is not classed as an MSME on turnover.",
+      "ranges": "Thresholds for this sector: Micro below RM{micro}; Small RM{micro} to below RM{small}; Medium RM{small} to RM{medium}.",
+      "note": "Based on yearly sales only, using the SME Corp Malaysia turnover thresholds. The official classification also looks at full-time employees, which INOK does not collect, so this is an indication, not an official SME status.",
+      "source": "SME Corp Malaysia definition"
+    },
+    "elig": {
+      "title": "What the eligibility statuses mean",
+      "suitable": "Potentially suitable",
+      "suitableText": "Nothing we know about your business conflicts with the requirements published for this programme. Some requirements may still need to be confirmed.",
+      "info": "Further information required",
+      "infoText": "We cannot tell yet, because your profile has no answer for a requirement or the agency has not published it.",
+      "unmet": "Known requirements not met",
+      "unmetText": "At least one published requirement does not match your profile. Check that your answers are up to date.",
+      "disclaimer": "These are indications from published information, not a decision. They do not guarantee approval. Only the agency decides."
+    },
+    "guides": {
+      "title": "Related guides and news",
+      "cta": "Read related guides",
+      "fnb": "Guides, news and deadlines for food and drink businesses.",
+      "agri": "Guides, news and deadlines for agriculture and fisheries businesses.",
+      "filtered": "Showing news and guides relevant to {sector}, plus general updates.",
+      "clear": "Show all",
+      "sectorName": {
+        "food-beverage": "food and drink",
+        "agriculture": "agriculture and fisheries"
+      }
+    }
+  }
+}

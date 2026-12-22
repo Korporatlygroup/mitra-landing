@@ -22,7 +22,7 @@ export interface HalalValues {
  * Categories of a business: the main one (native list, posts `category_slug`) and up to two others (posts `extra_categories`, comma separated).
  * When any of them is food-related the halal declaration appears. The database applies the same rules again.
  */
-export default function BusinessCategoryFields({ groups, initial, label, chooseLabel, halal, other }: { groups: CategoryGroup[]; initial: string[]; label: string; chooseLabel: string; halal: HalalValues; other?: string | null }) {
+export default function BusinessCategoryFields({ groups, initial, label, chooseLabel, halal, other, primaryHint, tagsLabel, tagsHelp }: { groups: CategoryGroup[]; initial: string[]; label: string; chooseLabel: string; halal: HalalValues; other?: string | null; primaryHint?: string; tagsLabel?: string; tagsHelp?: string }) {
   const t = useTranslations('uiDir');
   const [slugs, setSlugs] = useState(initial);
   const [open, setOpen] = useState(false);
@@ -47,13 +47,18 @@ export default function BusinessCategoryFields({ groups, initial, label, chooseL
     <>
       <div className="field">
         <label htmlFor="category_slug">{label}</label>
+        {primaryHint ? (
+          <p className="hint" id="category_slug-hint">
+            {primaryHint}
+          </p>
+        ) : null}
         <CategorySelect ref={select} id="category_slug" name="category_slug" required groups={groups} empty={chooseLabel} value={primary} onChange={(e) => setPrimary(e.target.value)} />
       </div>
       <div className="field">
         <span className="field-label" id="extra-cats-l">
-          {t('moreCategories', { n: MAX_BUSINESS_CATEGORIES - 1 })}
+          {tagsLabel ?? t('moreCategories', { n: MAX_BUSINESS_CATEGORIES - 1 })}
         </span>
-        <p className="hint">{t('moreHelp')}</p>
+        <p className="hint">{tagsHelp ?? t('moreHelp')}</p>
         <input type="hidden" name="extra_categories" value={extras.join(',')} />
         {extras.length > 0 ? (
           <ul className="pill-list" aria-labelledby="extra-cats-l">

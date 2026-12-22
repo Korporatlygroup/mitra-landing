@@ -44,6 +44,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "@actions",
     "gov",
     "orgs.create",
+    "reg.sme",
     "ws.collapse",
     "ws.notifications",
     "ws.openMenu",

@@ -1,0 +1,59 @@
+{
+  "reg": {
+    "primary": {
+      "label": "Jenis perniagaan utama",
+      "choose": "Pilih jenis perniagaan utama anda",
+      "help": "Pilih satu jenis yang paling menggambarkan sumber pendapatan utama anda. Setiap perniagaan mempunyai satu jenis utama."
+    },
+    "tags": {
+      "label": "Teg industri lain yang berkaitan (pilihan, sehingga {n})",
+      "help": "Tambah hanya jika perniagaan anda benar-benar membuat kerja ini. Teg membantu pembeli dan program mencari anda. Teg tidak menggantikan jenis utama anda."
+    },
+    "legal": {
+      "label": "Struktur perundangan",
+      "choose": "Pilih struktur perundangan anda",
+      "help": "Cara perniagaan anda didaftarkan dengan SSM, contohnya pemilikan tunggal atau Sdn Bhd. Ini berbeza daripada jenis perniagaan anda."
+    },
+    "required": {
+      "legend": "Ruang bertanda wajib mesti diisi untuk meneruskan. Selebihnya boleh ditambah kemudian.",
+      "req": "wajib"
+    },
+    "sme": {
+      "title": "Pengelasan berasaskan perolehan",
+      "sector": "Aktiviti utama untuk semakan ini",
+      "manufacturing": "Pembuatan",
+      "services": "Perkhidmatan dan sektor lain",
+      "empty": "Masukkan jualan tahunan anda untuk melihat pengelasan berasaskan perolehan.",
+      "micro": "Mikro (berasaskan perolehan)",
+      "small": "Kecil (berasaskan perolehan)",
+      "medium": "Sederhana (berasaskan perolehan)",
+      "above": "Melebihi julat perolehan PKS",
+      "aboveText": "Jualan tahunan melebihi RM{ceiling}, had atas Sederhana bagi sektor ini, maka ia tidak dikelaskan sebagai PMKS berdasarkan perolehan.",
+      "ranges": "Had bagi sektor ini: Mikro di bawah RM{micro}; Kecil RM{micro} hingga di bawah RM{small}; Sederhana RM{small} hingga RM{medium}.",
+      "note": "Berdasarkan jualan tahunan sahaja, mengikut had perolehan SME Corp Malaysia. Pengelasan rasmi juga mengambil kira pekerja sepenuh masa, yang tidak dikumpulkan oleh INOK, jadi ini hanyalah petunjuk, bukan status PKS rasmi.",
+      "source": "Takrifan SME Corp Malaysia"
+    },
+    "elig": {
+      "title": "Maksud status kelayakan",
+      "suitable": "Berpotensi sesuai",
+      "suitableText": "Tiada maklumat tentang perniagaan anda yang bercanggah dengan syarat yang diterbitkan bagi program ini. Sesetengah syarat mungkin masih perlu disahkan.",
+      "info": "Maklumat lanjut diperlukan",
+      "infoText": "Kami belum dapat menentukan kerana profil anda tiada jawapan bagi sesuatu syarat atau agensi belum menerbitkannya.",
+      "unmet": "Syarat yang diketahui tidak dipenuhi",
+      "unmetText": "Sekurang-kurangnya satu syarat yang diterbitkan tidak sepadan dengan profil anda. Semak sama ada jawapan anda terkini.",
+      "disclaimer": "Ini ialah petunjuk daripada maklumat yang diterbitkan, bukan keputusan. Ia tidak menjamin kelulusan. Hanya agensi yang memutuskan."
+    },
+    "guides": {
+      "title": "Panduan dan berita berkaitan",
+      "cta": "Baca panduan berkaitan",
+      "fnb": "Panduan, berita dan tarikh akhir untuk perniagaan makanan dan minuman.",
+      "agri": "Panduan, berita dan tarikh akhir untuk perniagaan pertanian dan perikanan.",
+      "filtered": "Menunjukkan berita dan panduan yang berkaitan dengan {sector}, serta kemas kini am.",
+      "clear": "Tunjuk semua",
+      "sectorName": {
+        "food-beverage": "makanan dan minuman",
+        "agriculture": "pertanian dan perikanan"
+      }
+    }
+  }
+}
