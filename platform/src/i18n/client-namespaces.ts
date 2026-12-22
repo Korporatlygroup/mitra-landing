@@ -2,7 +2,6 @@
 // Message paths the browser needs: BASE_PATHS for every page (header and menus), AREA_PATHS for the route area that uses more.
 export const BASE_PATHS: string[] = [
   "common",
-  "gov.nav.help",
   "membership.nav",
   "nav.find",
   "nav.home",
