@@ -1,3 +1,4 @@
+import '@/app/insights.css';
 import { coverSrcSet, coverUrl, illustrationUrl } from '@/lib/insights';
 import type { NewsCategory } from '@/server/services/news';
 

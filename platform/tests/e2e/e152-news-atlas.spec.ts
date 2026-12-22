@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { sql, uniq } from './support/db';
-import { expectNoHorizontalScroll } from './support/ui';
+import { createUser, sql, uniq } from './support/db';
+import { expectNoHorizontalScroll, loginUi } from './support/ui';
 
 // News & Bulletins editorial layout: lead story, latest list with source and date, topics behind "More topics",
 // a visible source attribution on the article, and related articles as cards.
@@ -35,4 +35,23 @@ test('news hub shows the lead, dated latest list and more topics; the article sh
   await expect(page.locator('.ia-body h2')).toHaveText('What to prepare');
   await expect(page.locator('.ia-body li')).toHaveCount(2);
   await expectNoHorizontalScroll(page);
+});
+
+// Regression: the signed-in home shows news cards with pictures. The picture styles must load on the home page too, otherwise
+// the 1600px cover images overflow, the phone layout widens and the floating language button ends up off screen.
+test('the signed-in home keeps news pictures inside the screen', async ({ page }) => {
+  const tag = uniq('atlas-home');
+  await sql(
+    `insert into public.news_posts (title, summary, body, category, status, publish_at, publisher)
+     values ($1, 'Sample summary for local testing only.', 'Sample body.', 'grants', 'published', now(), 'Sample Agency')`,
+    [`Sample home story ${tag}`],
+  );
+  const u = await createUser('r-home', { language: 'en' });
+  await loginUi(page, u, 'en');
+  await page.goto('/en');
+  await expect(page.locator('.ncard img').first()).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  const fab = await page.locator('.lang-fab-btn').boundingBox();
+  const vw = page.viewportSize()!.width;
+  expect(fab!.x + fab!.width).toBeLessThanOrEqual(vw);
 });
