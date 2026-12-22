@@ -24,8 +24,9 @@ export default async function SignUpPage({ params, searchParams }: { params: Pro
   return (
     <>
       <h1>{t('title')}</h1>
-      {/^\/(en|ms|ta)\/(directory|catalogue)\//.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyContact')}</p> : null}
-      {/^\/(en|ms|ta)\/requests\/new(\?|$)/.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyRequest')}</p> : null}
+      {/^\/(en|ms|ta|zh-Hans)\/(directory|catalogue)\//.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyContact')}</p> : null}
+      {/^\/(en|ms|ta|zh-Hans)\/business-help\/(?!(?:find|saved|settings)(?:[/?]|$)|opportunities(?:\?|$))[^/?]/.test(next) ? <p className="message" data-testid="why-opportunity">{(await getTranslations({ locale, namespace: 'pubopp' }))('why')}</p> : null}
+      {/^\/(en|ms|ta|zh-Hans)\/requests\/new(\?|$)/.test(next) ? <p className="message">{(await getTranslations({ locale, namespace: 'login' }))('whyRequest')}</p> : null}
       <ActionForm action={signUpAction} submitLabel={t('submit')}>
         {intent ? <input type="hidden" name="intent" value={intent} /> : null}
         {next ? <input type="hidden" name="next" value={next} /> : null}
@@ -46,10 +47,10 @@ export default async function SignUpPage({ params, searchParams }: { params: Pro
         <details className="signup-more">
           <summary>{t('language')}</summary>
           <SelectField id="language" name="language" label={t('language')} defaultValue={locale}>
+            <option value="ms">Bahasa Melayu</option>
             <option value="en">English</option>
             <option value="ta">தமிழ்</option>
-            <option value="ms">Bahasa Melayu</option>
-          </SelectField>
+            <option value="zh-Hans">简体中文</option></SelectField>
         </details>
         <fieldset className="signup-consents">
           <legend>{(await getTranslations({ locale, namespace: 'deals' }))('consentLegend')}</legend>

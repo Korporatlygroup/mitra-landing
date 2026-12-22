@@ -1,0 +1,48 @@
+{
+  "membership": {
+    "nav": "Pricing & Membership",
+    "metaTitle": "Pricing & Membership",
+    "metaDescription": "INOK membership: Founding Membership is RM0 during beta (RM99 a year after beta). Standard Membership is RM399 a year after launch.",
+    "heading1": "Start your business journey.",
+    "heading2": "Grow together with INOK.",
+    "lead": "Build your business profile, connect with partners and discover opportunities, all in one membership.",
+    "plansLabel": "Membership plans",
+    "founding": {
+      "name": "Founding Membership",
+      "tag": "Beta access",
+      "price": "RM0",
+      "priceNote": "during beta",
+      "after": "RM99/year after beta",
+      "blurb": "Get started with full member access and help shape INOK.",
+      "cta": "Create your free profile",
+      "note": "No credit card required during beta. No automatic charge when beta ends."
+    },
+    "standard": {
+      "name": "Standard Membership",
+      "tag": "After launch",
+      "price": "RM399",
+      "priceNote": "/ year",
+      "after": "Annual membership",
+      "blurb": "Access the same business community and tools after beta.",
+      "cta": "Register interest",
+      "note": "Paid membership is not available yet. Register your interest and we will tell you when it opens."
+    },
+    "benefits": {
+      "profile": "Create and manage a business profile",
+      "discover": "Discover businesses and suppliers",
+      "government": "Access government programme information",
+      "matching": "Personalised opportunity matching",
+      "messaging": "Business messaging and quotations",
+      "readiness": "Business readiness tools",
+      "resources": "Member resources and business insights"
+    },
+    "footnote": "Public business listings remain subject to the existing review process.",
+    "settings": {
+      "title": "Membership and billing",
+      "intro": "Your membership details will appear here.",
+      "planChosen": "Selected plan: {plan}",
+      "pending": "Beta membership follows the normal verification and cohort approval. Nothing is charged.",
+      "viewPlans": "View membership plans"
+    }
+  }
+}

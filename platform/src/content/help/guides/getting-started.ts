@@ -1,6 +1,6 @@
-import type { Guide } from '../types';
+import type { GuideDef } from '../types';
 
-export const guide: Guide = {
+export const guide: GuideDef = {
   slug: 'getting-started', category: 'start', order: 1, tour: true, goTo: '/', related: ['business-profile', 'account-settings', 'troubleshooting'],
   shots: [
     { id: 'home-checklist', alt: 'The Home page with the Getting started checklist for a new business.', caption: '1. Your checklist shows what to do next.' },

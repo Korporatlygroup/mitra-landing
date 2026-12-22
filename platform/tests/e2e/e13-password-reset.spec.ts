@@ -77,8 +77,9 @@ test('E13 recovery link leads to the reset form; the new password works and the 
   const ctx = await freshContext(browser, page);
   const p = await ctx.newPage();
   await p.goto(link);
-  await expect(p).toHaveURL(/\/en\/login\?error=link_invalid$/);
-  await expect(p.locator('main [role=alert]')).toContainText(t('login.linkInvalid'));
+  await expect(p).toHaveURL(/\/(en|ms)\/login\?error=link_invalid$/);
+  const lang = /\/ms\//.test(p.url()) ? 'ms' : 'en'; // a failed link keeps the saved language, otherwise the Malay default
+  await expect(p.locator('main [role=alert]')).toContainText(msg(lang, 'login.linkInvalid'));
   await ctx.close();
 });
 

@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { LOCALE_NAMES } from '@/i18n/locales';
 import ScrollStrip from '@/components/shared/ScrollStrip';
 import ActionForm from '@/components/ActionForm';
 import { CheckField, Field, SelectField } from '@/components/Field';
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const SECTIONS = ['account', 'business', 'language', 'notifications', 'privacy', 'security'] as const;
 type Section = (typeof SECTIONS)[number];
 const ICON: Record<Section, IconName> = { account: 'users', business: 'store', language: 'globe', notifications: 'bell', privacy: 'file', security: 'lock' };
-const LANGUAGE_NAME: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', ta: 'தமிழ்' };
+const LANGUAGE_NAME: Record<string, string> = LOCALE_NAMES;
 
 /** Links to the existing page where each thing is changed (settings never duplicates those forms). */
 function SettingsLinks({ locale, items }: { locale: string; items: { href: string; icon: IconName; title: string; sub?: string }[] }) {
@@ -59,6 +60,7 @@ export default async function AccountPage({
   const s = await requireSession({ locale, path: '/account', requireMfaIfNeeded: false });
   const t = await getTranslations({ locale, namespace: 'account' });
   const u = await getTranslations({ locale, namespace: 'uiNav.settings' });
+  const mb = await getTranslations({ locale, namespace: 'membershipBilling' });
   const c = await getTranslations({ locale, namespace: 'consent' });
   const signup = await getTranslations({ locale, namespace: 'signup' });
   const [mfa, consented, marketing, myRequests, emailNotif, ws] = await Promise.all([
@@ -161,6 +163,7 @@ export default async function AccountPage({
                     { href: bb, icon: 'store', title: u('links.profile'), sub: u('links.profileSub') },
                     { href: `${bb}/listing`, icon: 'eye', title: u('links.listing'), sub: u('links.listingSub') },
                     { href: `/orgs/${business.id}/members`, icon: 'users', title: u('links.team'), sub: u('links.teamSub') },
+                    { href: '/settings/membership', icon: 'money', title: mb('title'), sub: mb('sub') },
                     { href: `/business-help/find?org=${business.id}`, icon: 'help', title: u('links.assist'), sub: u('links.assistSub') },
                     { href: '/news', icon: 'news', title: u('links.newsTopics'), sub: u('links.newsTopicsSub') },
                   ]}
@@ -185,10 +188,10 @@ export default async function AccountPage({
                 <input type="hidden" name="displayName" value={s.profile.display_name ?? ''} />
                 <input type="hidden" name="section" value="language" />
                 <SelectField id="language" name="language" label={t('language')} defaultValue={s.profile.language}>
-                  <option value="en">English</option>
                   <option value="ms">Bahasa Melayu</option>
+                  <option value="en">English</option>
                   <option value="ta">தமிழ்</option>
-                </SelectField>
+                  <option value="zh-Hans">简体中文</option></SelectField>
               </ActionForm>
             </section>
           ) : null}

@@ -9,7 +9,7 @@
 export const MAX_PLAIN_BODY_BYTES = 1024 * 1024;
 
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
-const UPLOAD_PAGE = new RegExp(`^/(en|ta|ms)/orgs/${UUID}/(business/(onboarding|verification)|partner/import)/?$|^/(en|ta|ms)/admin/news/(new|${UUID})/?$`, 'i');
+const UPLOAD_PAGE = new RegExp(`^/(en|ta|ms|zh-Hans)/orgs/${UUID}/(business/(onboarding|verification)|partner/import)/?$|^/(en|ta|ms|zh-Hans)/admin/news/(new|${UUID})/?$`, 'i');
 
 export function isOversizedNonUpload(method: string, contentLength: string | null, pathname: string): boolean {
   if (method !== 'POST' && method !== 'PUT' && method !== 'PATCH') return false;

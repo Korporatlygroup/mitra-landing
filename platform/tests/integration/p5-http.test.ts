@@ -280,14 +280,16 @@ d('partner section and entry points', () => {
     expect(aal1.headers.get('location')).toMatch(/\/mfa\//);
   });
 
-  it('the organisations list links a partner organisation to its dashboard, and the header offers Products from India to everyone', async () => {
+  it('the organisations list links a partner organisation to its dashboard, and the public header no longer lists Products from India', async () => {
     const orgs = await (await get('/en/orgs', cookieA)).text();
     expect(orgs).toContain(`/en/orgs/${orgA}/partner`);
     expect(orgs).toContain('Partner dashboard');
-    for (const [loc, text] of [['en', 'Products from India'], ['ms', 'Produk dari India']] as const) {
+    for (const loc of ['en', 'ms'] as const) {
       const home = await (await get(`/${loc}`)).text();
-      expect(home, loc).toContain(text);
-      expect(home, loc).toContain(`/${loc}/catalogue`);
+      const nav = home.slice(home.indexOf('class="pub-nav"'), home.indexOf('</nav>', home.indexOf('class="pub-nav"')));
+      expect(nav, loc).toContain(`/${loc}/opportunities`);
+      expect(nav, loc).not.toContain(`/${loc}/catalogue`);
+      expect(nav, loc).not.toContain(`/${loc}/business-help`);
     }
   });
 });

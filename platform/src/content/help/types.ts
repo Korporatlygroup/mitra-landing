@@ -1,6 +1,8 @@
-export const HELP_LANGS = ['en', 'ms', 'ta'] as const;
+export const HELP_LANGS = ['en', 'ms', 'ta', 'zh-Hans'] as const;
 export type HelpLang = (typeof HELP_LANGS)[number];
 export type L10n<T> = Record<HelpLang, T>;
+/** Authoring shape: guides and categories are written in three languages; Simplified Chinese is added from translations/zh-Hans.json. */
+export type L10nBase<T> = Record<'en' | 'ms' | 'ta', T>;
 
 export const CATEGORY_IDS = ['start', 'business', 'trade', 'growth'] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
@@ -39,6 +41,10 @@ export interface Guide {
   /** Malay and Tamil are machine drafts until a native speaker has reviewed them. */
   text: L10n<GuideText>;
 }
+
+export type GuideDef = Omit<Guide, 'text'> & { text: L10nBase<GuideText> };
+
+export type HelpCategoryDef = Omit<HelpCategory, 'title' | 'summary'> & { title: L10nBase<string>; summary: L10nBase<string> };
 
 export interface HelpCategory {
   id: CategoryId;

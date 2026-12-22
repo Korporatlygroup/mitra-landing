@@ -2,17 +2,17 @@
 // Message paths the browser needs: BASE_PATHS for every page (header and menus), AREA_PATHS for the route area that uses more.
 export const BASE_PATHS: string[] = [
   "common",
-  "gov.nav.help",
-  "nav.find",
+  "membership.nav",
+  "nav.explore",
   "nav.home",
+  "nav.insights",
   "nav.notifications",
+  "nav.opportunities",
   "nav.organisations",
   "nav.requests",
   "nav.signOut",
-  "news.nav",
   "p5buyer.nav.requests",
   "p5buyer.nav.saved",
-  "p5common.nav.catalogue",
   "p6.nav",
   "ws.accountMenu",
   "ws.menu.helpComplaints",
@@ -45,6 +45,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "@actions",
     "gov",
     "orgs.create",
+    "reg.sme",
     "ws.collapse",
     "ws.notifications",
     "ws.openMenu",
@@ -235,6 +236,16 @@ export const AREA_PATHS: Record<string, string[]> = {
     "@actions"
   ],
   "search": [
+    "orgs.create",
+    "ws.collapse",
+    "ws.notifications",
+    "ws.openMenu",
+    "ws.search",
+    "ws.tabMore",
+    "ws.tabs",
+    "ws.workspace"
+  ],
+  "settings": [
     "orgs.create",
     "ws.collapse",
     "ws.notifications",
