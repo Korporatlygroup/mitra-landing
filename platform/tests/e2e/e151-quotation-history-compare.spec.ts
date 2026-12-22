@@ -51,6 +51,13 @@ test('E151 status history and version comparison; mobile list and thread are sep
   await loginUi(page, buyer, 'en');
   await page.goto('/en/enquiries');
   await shotBoth(page, 'inbox');
+  // the conversation search hides rows that do not match and brings them back when cleared
+  await page.waitForLoadState('networkidle');
+  await page.locator('#chat-q').fill('zzzz-no-match');
+  await expect(page.locator('.chat:visible')).toHaveCount(0);
+  await page.locator('#chat-q').fill('catering');
+  await expect(page.locator('.chat:visible')).toHaveCount(1);
+  await page.locator('#chat-q').fill('');
   await page.goto(`/en/enquiries/${enquiryId}`);
   await expect(page.locator('.msg-body .qcard')).toHaveCount(2);
   await page.locator('#reply-body').fill('Thank you, can you do Friday?');
