@@ -1,3 +1,4 @@
+import { catName } from '@/lib/category';
 import type { CategoryRow } from '@/lib/category-ui';
 
 /** The only fields the public landing page may receive about a business. No contacts, no addresses, no documents, no owner data. */
@@ -22,7 +23,7 @@ export interface RawListing {
   state?: unknown; district?: unknown; country?: unknown; region?: unknown; reviewed?: unknown;
 }
 
-export function toPublicBusiness(raw: RawListing, origin: string, media: { logo?: string; banner?: string } = {}): PublicBusiness | null {
+export function toPublicBusiness(raw: RawListing, origin: string, media: { logo?: string; banner?: string } = {}, locale = 'en'): PublicBusiness | null {
   const slug = text(raw.slug, 120);
   const name = text(raw.name, 120);
   if (!slug || !name || !SLUG.test(slug)) return null;
@@ -30,5 +31,5 @@ export function toPublicBusiness(raw: RawListing, origin: string, media: { logo?
   const location = abroad ? text(raw.region, 60) : [text(raw.district, 60), text(raw.state, 60)].filter(Boolean).join(', ') || null;
   const reviewed = Array.isArray(raw.reviewed) && raw.reviewed.some((c) => !!(c as { decided_at?: unknown })?.decided_at);
   const img = (id?: string) => (id && UUID.test(id) ? `${origin}/api/v1/listing-media/${id}` : null);
-  return { slug, name, category: text(raw.category?.name_en, 80), location, reviewed, logo_url: img(media.logo), cover_url: img(media.banner), url: `${origin}/en/directory/${slug}` };
+  return { slug, name, category: raw.category?.name_en && raw.category.name_ta ? text(catName(locale, raw.category as CategoryRow), 80) : null, location, reviewed, logo_url: img(media.logo), cover_url: img(media.banner), url: `${origin}/en/directory/${slug}` };
 }
