@@ -59,7 +59,7 @@ export async function TypePhoto({ type, seed, locale, cover, eager }: { type: Pu
       <picture>
         <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
         <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
-        <img src={photoSrc(ph.key, 960, 'webp')} alt={ph.alt} width={960} height={540} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={photoSrc(ph.key, 960, 'webp')} alt="" width={960} height={540} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       </picture>
     </span>
   );
