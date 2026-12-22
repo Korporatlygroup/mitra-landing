@@ -25,6 +25,8 @@ export function msg(locale: 'en' | 'ta' | 'ms', key: string, vars: Record<string
     const withP7 = ['user', 'admin'].reduce((acc, x) => merge(acc, read(`p7/${x}.${locale}.json`)), withRd);
     // deals strings (labels the plan changed) are merged last, exactly as src/i18n/messages.ts does
     cache[locale] = merge(merge(merge(withP7, read(`deals/${locale}.json`)), read(`match/${locale}.json`)), read(`work/${locale}.json`));
+    // Government assistance workspace strings (gov.hub.*)
+    merge(cache[locale]!, read(`gov/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];
   for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;

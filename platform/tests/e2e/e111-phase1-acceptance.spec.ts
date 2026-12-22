@@ -6,7 +6,7 @@ import { msg } from './support/i18n';
 import { actorGoto, createAdmin } from './support/p5-admin';
 import { axeClean } from './support/p5-buyer';
 import { shot } from './support/qa-evidence';
-import { expectNoHorizontalScroll, loginUi } from './support/ui';
+import { expectNoHorizontalScroll, loginUi, openWizardStep } from './support/ui';
 
 const t = (k: string) => msg('en', k);
 const CRON = process.env.E2E_CRON_SECRET ?? 'e2e-cron-secret-0123456789abcdef';
@@ -114,8 +114,7 @@ test('prepared opportunities reach exactly the businesses worked out beforehand'
   await page.goto('/en/news?topic=for-you');
   await expect(page.locator('article', { hasText: gulfoodTitle })).toHaveCount(0);
   await page.goto('/en/business-help/find');
-  await page.locator('summary', { hasText: t('gov.find.step2') }).click();
-  await page.locator('summary', { hasText: t('gov.biz.more') }).click();
+  await openWizardStep(page, 3);
   await page.locator('#gp-halal').selectOption('certified');
   await page.getByRole('button', { name: t('gov.find.save') }).click();
   await expect(page).toHaveURL(/saved=1/);

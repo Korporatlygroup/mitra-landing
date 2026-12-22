@@ -4,7 +4,7 @@ import { createAdmin, call, type Admin } from './support/p5-admin';
 import { createOrgAs, createUser, serviceClient, sql, uniq, type TestUser } from './support/db';
 import { msg } from './support/i18n';
 import { axeClean } from './support/p5-buyer';
-import { loginUi } from './support/ui';
+import { loginUi, openWizardStep } from './support/ui';
 
 // E107: the management question, "I want equipment: which grants can help me?". Every programme here is a synthetic fixture,
 // published through the real two-step review, in the LOCAL database only.
@@ -59,11 +59,10 @@ test('E107 an owner states a need and sees what answers it, with reasons, and th
   const shot = (name: string) => page.screenshot({ path: path.join(shots, `${info.project.name}-${name}.png`), fullPage: true });
   await loginUi(page, owner, 'en');
   await page.goto(`/en/business-help/find?org=${orgId}`);
-  const details = page.locator('details').first();
-  if ((await details.getAttribute('open')) === null) await details.locator('summary').first().click();
-  await page.getByLabel(t('biz.interest.equipment'), { exact: true }).check();
+  await openWizardStep(page, 1);
+  await page.getByLabel(t('hub.w.n.equipment'), { exact: true }).check();
+  await openWizardStep(page, 3);
   await page.locator('#gp-funding_amount').fill('30000');
-  await page.getByText(t('biz.more')).click();
   await page.locator('#gp-industries-agriculture').check();
   await page.locator('#gp-target_markets-IN').check();
   await page.locator('#gp-citizenship').selectOption('malaysian');
@@ -86,9 +85,9 @@ test('E107 an owner states a need and sees what answers it, with reasons, and th
   await shot('02-recommended-equipment');
 
   // All opportunities keeps everything browsable, with filters.
-  await page.goto('/en/business-help');
+  await page.goto(`/en/business-help?q=${tag}`);
   for (const k of ['equip', 'loan', 'train', 'general']) await expect(card(page, k)).toBeVisible();
-  await page.goto('/en/business-help?purpose=working_capital');
+  await page.goto(`/en/business-help?purpose=working_capital&q=${tag}`);
   await expect(card(page, 'loan')).toBeVisible();
   await expect(card(page, 'equip')).toHaveCount(0);
   await shot('03-all-filtered');
@@ -104,8 +103,7 @@ test('E107 honest empty state when no confirmed programme states the need', asyn
   const org = await createOrgAs(user, 'business', `Reno ${tag}`);
   await loginUi(page, user, 'en');
   await page.goto(`/en/business-help/find?org=${org}`);
-  const details = page.locator('details').first();
-  if ((await details.getAttribute('open')) === null) await details.locator('summary').first().click();
+  await openWizardStep(page, 1);
   await page.getByLabel(t('biz.interest.import_sourcing'), { exact: true }).check();
   await page.getByRole('button', { name: t('find.save') }).click();
   await expect(page.getByText(t('find.saved'))).toBeVisible();
