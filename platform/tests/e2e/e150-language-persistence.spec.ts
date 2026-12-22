@@ -4,7 +4,7 @@ import { loginUi, logoutUi } from './support/ui';
 
 // E150: Bahasa Melayu is the default; the floating selector switches language and the choice survives refresh, sign-in and sign-out.
 const pick = async (page: import('@playwright/test').Page, name: string) => {
-  await page.locator('.lang-fab-btn').click();
+  await page.locator('.lang-fab-btn[data-hydrated]').click();
   await page.getByRole('menuitemradio', { name }).click();
 };
 
@@ -15,12 +15,12 @@ test.describe('language selector and persistence', () => {
     await page.goto('/');
     await expect(page).toHaveURL(/\/ms$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
-    await expect(page.locator('.lang-fab-btn')).toBeVisible();
+    await expect(page.locator('.lang-fab-btn[data-hydrated]')).toBeVisible();
   });
 
   test('E150 selector offers four languages, remembers the choice across refresh and root visits, and keeps explicit URLs', async ({ page }) => {
     await page.goto('/ms/directory');
-    await page.locator('.lang-fab-btn').click();
+    await page.locator('.lang-fab-btn[data-hydrated]').click();
     await expect(page.getByRole('menuitemradio')).toHaveCount(4);
     await page.keyboard.press('Escape');
     await pick(page, '简体中文');

@@ -630,7 +630,7 @@ body:has(.focus-shell) > .pub-chrome {
   overflow-wrap: anywhere;
 }
 /* legacy pages render their sections straight into the workspace: keep them readable */
-.ws-main > :not(.wide, .catalogue-wide) {
+.ws-main > :not(.wide, .catalogue-wide, .sr) {
   max-width: 68rem;
   width: 100%;
 }

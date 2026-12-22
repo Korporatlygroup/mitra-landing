@@ -159,7 +159,7 @@ export const counted = (label: string): RegExp => new RegExp(`^${label.replace(/
 
 /** Switches language with the floating selector (bottom-right globe) by the language's own name, e.g. 'Bahasa Melayu', 'தமிழ்'. */
 export async function switchLanguageUi(page: Page, nativeName: string): Promise<void> {
-  await page.locator('.lang-fab-btn').click();
+  await page.locator('.lang-fab-btn[data-hydrated]').click();
   await page.getByRole('menuitemradio', { name: nativeName }).click();
 }
 

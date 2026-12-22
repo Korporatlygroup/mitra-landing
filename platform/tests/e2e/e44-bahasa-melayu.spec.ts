@@ -19,7 +19,7 @@ async function axe(page: Page, label: string) {
 
 test('E44 language selector offers four languages, keeps the page, and the choice follows the account', async ({ page }) => {
   await page.goto('/en/login');
-  await page.locator('.lang-fab-btn').click();
+  await page.locator('.lang-fab-btn[data-hydrated]').click();
   await expect(page.getByRole('menuitemradio')).toHaveCount(4);
   await page.getByRole('menuitemradio', { name: 'Bahasa Melayu' }).click();
   await expect(page).toHaveURL(/\/ms\/login$/);
