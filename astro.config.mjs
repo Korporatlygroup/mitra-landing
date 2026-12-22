@@ -2,6 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+import site from './content/site.json' with { type: 'json' };
+
+// The directory preview reads the app's public businesses feed in the browser (connect-src) and shows approved business images (img-src).
+const appOrigin = process.env.PUBLIC_INOK_DIRECTORY_URL ? new URL(process.env.PUBLIC_INOK_DIRECTORY_URL).origin : site.app.origin;
 
 // Every file under public/, listed once here (resolved from this file, not the working directory) and
 // baked into the build as __PUBLIC_FILES__. src/lib/media.ts uses it to decide real file vs placeholder,
@@ -29,10 +33,10 @@ export default defineConfig({
       algorithm: 'SHA-256',
       directives: [
         "default-src 'self'",
-        "img-src 'self' data:",
+        `img-src 'self' data: ${appOrigin}`,
         "font-src 'self'",
         "media-src 'self'",
-        "connect-src 'self'",
+        `connect-src 'self' ${appOrigin}`,
         "object-src 'none'",
         "base-uri 'self'",
         // Add the enquiry-form host here once contact.formAction is set.

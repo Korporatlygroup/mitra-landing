@@ -43,6 +43,3 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
-
-# build-time copies of approved business images (see src/lib/directory.ts)
-public/directory-media/
