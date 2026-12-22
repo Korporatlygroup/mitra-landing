@@ -40,7 +40,10 @@ export default async function OpportunitiesHub({ params, searchParams }: { param
   const t = await getTranslations({ locale, namespace: 'pubopp.hub' });
   const fmt = await getFormatter({ locale });
   const res = await listPublicHub();
-  const all = res.ok ? res.data : [];
+  const everything = res.ok ? res.data : [];
+  // The grid is opportunities only; bulletins have their own section below.
+  const all = everything.filter((i) => i.type !== 'news');
+  const bulletins = everything.filter((i) => i.type === 'news').sort((a, b) => ((b.startsOn ?? '') < (a.startsOn ?? '') ? -1 : 1)).slice(0, 4);
   const categories = categoryCounts(all);
   const type = categories.some((c) => c.type === first(sp.type)) ? first(sp.type) : '';
   const q = first(sp.q).trim().slice(0, 80);
@@ -52,7 +55,7 @@ export default async function OpportunitiesHub({ params, searchParams }: { param
   const pages = Math.max(1, Math.ceil(rest.length / HUB_PAGE_SIZE));
   const shown = rest.slice((Math.min(page, pages) - 1) * HUB_PAGE_SIZE, Math.min(page, pages) * HUB_PAGE_SIZE);
   const deadlines = all.filter((i) => i.closesOn && (daysLeft(i.closesOn) ?? -1) >= 0).sort((a, b) => (a.closesOn! < b.closesOn! ? -1 : 1)).slice(0, 5);
-  const announcements = all.filter((i) => i.type === 'announcement' || i.type === 'news').sort((a, b) => ((b.startsOn ?? '') < (a.startsOn ?? '') ? -1 : 1)).slice(0, 4);
+  const announcements = all.filter((i) => i.type === 'announcement').sort((a, b) => ((b.startsOn ?? '') < (a.startsOn ?? '') ? -1 : 1)).slice(0, 4);
   const events = all.filter((i) => i.type === 'event').slice(0, 4);
   const origin = siteOrigin();
   const day = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: d.length === 10 ? 'UTC' : 'Asia/Kuala_Lumpur' });
@@ -104,6 +107,21 @@ export default async function OpportunitiesHub({ params, searchParams }: { param
           ) : null}
         </>
       )}
+
+      {bulletins.length > 0 ? (
+        <section className="xopp-news" aria-labelledby="xopp-news-h">
+          <h2 id="xopp-news-h">{t('news')}</h2>
+          <ul>
+            {bulletins.map((i) => (
+              <li key={i.path}>
+                <Link href={i.path} locale={locale}>{i.title}</Link>
+                {i.startsOn ? <time dateTime={i.startsOn}>{day(i.startsOn)}</time> : null}
+              </li>
+            ))}
+          </ul>
+          <p style={{ margin: 0 }}><Link href="/news" locale={locale}>{t('newsAll')}</Link></p>
+        </section>
+      ) : null}
 
       <section className="xopp-gate" aria-labelledby="xopp-cta">
         <span className="xopp-gate-ico" aria-hidden="true"><LucideIcon name="lock" size={22} /></span>

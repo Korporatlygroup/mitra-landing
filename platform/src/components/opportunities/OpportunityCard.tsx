@@ -38,7 +38,7 @@ export default async function OpportunityCard({ item, locale }: { item: PublicOp
       headline={item.funding && (item.funding.max ?? item.funding.min) !== null ? (item.funding.min !== null && item.funding.max !== null && item.funding.min !== item.funding.max ? t('funding.range', { min: rm(item.funding.min), max: rm(item.funding.max) }) : item.funding.max !== null ? t('funding.upTo', { max: rm(item.funding.max) }) : t('funding.from', { min: rm(item.funding.min!) })) : null}
       summary={item.summary}
       facts={facts}
-      media={<TypePhoto type={item.type} locale={locale} cover={item.cover} />}
+      media={<TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} />}
       viewLabel={t('card.read')}
       extra={item.type === 'news' ? null : <p className="xopp-lock"><Lock size={14} aria-hidden="true" />{t('card.lock')}</p>}
     />
@@ -49,7 +49,7 @@ export async function FeaturedOpportunity({ item, locale }: { item: PublicOpport
   const t = await getTranslations({ locale, namespace: 'pubopp' });
   return (
     <section className={`xopp-featured xopp-${item.type}`} aria-labelledby="xopp-featured-h" data-type={item.type}>
-      <TypePhoto type={item.type} locale={locale} cover={item.cover} eager />
+      <TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} eager />
       <div className="xopp-body">
         <p className="xopp-top">
           <span className="xopp-cat">{t('hub.featured')}</span>

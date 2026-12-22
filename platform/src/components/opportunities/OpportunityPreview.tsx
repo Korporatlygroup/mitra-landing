@@ -45,7 +45,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
       }} />
       <Breadcrumbs label={t('preview.breadcrumb')} items={[{ label: t('preview.home'), href: '/' }, { label: t('hub.title'), href: '/opportunities' }, { label: item.title }]} />
       <article className="xopp-detail" data-testid="public-opportunity" aria-labelledby="xopp-detail-h">
-        <div className="xopp-detail-media"><TypePhoto type={item.type} locale={locale} cover={item.cover} eager />{item.cover ? null : <p className="xopp-credit">{t('preview.photoCredit', { name: photoFor(item.type).photographer })}</p>}</div>
+        <div className="xopp-detail-media"><TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} eager />{!item.cover && photoFor(item.type, item.path) ? <p className="xopp-credit">{t('preview.photoCredit', { name: photoFor(item.type, item.path)!.photographer })}</p> : null}</div>
         <header>
           <p className="xopp-top">
             <span className="xopp-cat"><LucideIcon name={TYPE_ICON[item.type]} size={16} />{t(`type.${item.type}`)}</span>
@@ -68,6 +68,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
         <h2>{t('overview')}</h2>
         <p>{item.summary ?? t('noSummary')}</p>
         <p className="muted">{t('datesNote')}</p>
+        <p className="muted">{t('preview.independent')}</p>
       </article>
       <MembershipGate locale={locale} next={next} />
       <RelatedOpportunities items={more} locale={locale} />

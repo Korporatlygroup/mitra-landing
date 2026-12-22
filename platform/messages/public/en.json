@@ -43,7 +43,7 @@
     },
     "deadline": "{n, plural, =0 {Closes today} one {# day left} other {# days left}}",
     "card": {
-      "read": "Read more",
+      "read": "Read full details",
       "lock": "Full details for members",
       "closes": "Closes",
       "starts": "Date",
@@ -79,7 +79,9 @@
       "page": "Page {n}",
       "list": "Opportunities",
       "ctaTitle": "Get the full picture",
-      "ctaBody": "Create a free account to read the requirements and official links, and to see what suits your business."
+      "ctaBody": "Create a free account to read the requirements and official links, and to see what suits your business.",
+      "news": "Latest news and bulletins",
+      "newsAll": "All news"
     },
     "preview": {
       "home": "Home",
@@ -87,7 +89,8 @@
       "related": "Related opportunities",
       "agency": "Agency",
       "verifiedLabel": "Last checked by INOK",
-      "photoCredit": "Photo: {name} on Unsplash. Illustrative image, not the actual programme or event."
+      "photoCredit": "Photo: {name} on Unsplash. Illustrative image, not the actual programme or event.",
+      "independent": "INOK is an independent platform, not a government agency. Check the official source before you act."
     },
     "funding": {
       "label": "Published funding",

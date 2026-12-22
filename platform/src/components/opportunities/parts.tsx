@@ -35,14 +35,23 @@ export const TYPE_ICON: Record<PublicOpportunityType, string> = { grant: 'landma
  * The picture of an opportunity: an editorial cover when the item has its own (news), otherwise the illustrative photograph for its
  * type. Always labelled "Illustrative image" when it is not the item's own picture; the credit is in alt-adjacent text on the preview.
  */
-export async function TypePhoto({ type, locale, cover, eager }: { type: PublicOpportunityType; locale: string; cover?: PublicOpportunity['cover']; eager?: boolean }) {
+export async function TypePhoto({ type, seed, locale, cover, eager }: { type: PublicOpportunityType; seed: string; locale: string; cover?: PublicOpportunity['cover']; eager?: boolean }) {
   const t = await getTranslations({ locale, namespace: 'pubopp.card' });
   const src = cover ? coverUrl(cover.path) : null;
   if (src) {
     const srcSet = coverSrcSet(cover!.path);
     return <span className="xopp-media"><img src={src} srcSet={srcSet} sizes={srcSet ? '(max-width: 899px) 100vw, 40rem' : undefined} alt={cover!.alt} width={1600} height={900} loading={eager ? 'eager' : 'lazy'} decoding="async" /></span>;
   }
-  const ph = photoFor(type);
+  const ph = photoFor(type, seed);
+  if (!ph) {
+    // No relevant photograph for this type: a clean designed panel (brand colours, the type's icon), not an unrelated picture.
+    return (
+      <span className={`xopp-media xopp-fallback xopp-fb-${type}`} aria-hidden="true">
+        <span className="xopp-fb-awning" />
+        <LucideIcon name={TYPE_ICON[type]} size={48} />
+      </span>
+    );
+  }
   const set = (ext: 'avif' | 'webp') => ([480, 960, 1440] as const).map((w) => `${photoSrc(ph.key, w, ext)} ${w}w`).join(', ');
   const sizes = '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 24rem';
   return (

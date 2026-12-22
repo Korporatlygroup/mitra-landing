@@ -43,7 +43,7 @@
     },
     "deadline": "{n, plural, =0 {Tutup hari ini} other {# hari lagi}}",
     "card": {
-      "read": "Baca lagi",
+      "read": "Baca butiran penuh",
       "lock": "Butiran penuh untuk ahli",
       "closes": "Tarikh tutup",
       "starts": "Tarikh",
@@ -79,7 +79,9 @@
       "page": "Halaman {n}",
       "list": "Peluang",
       "ctaTitle": "Dapatkan gambaran penuh",
-      "ctaBody": "Buat akaun percuma untuk membaca syarat dan pautan rasmi, serta melihat apa yang sesuai untuk perniagaan anda."
+      "ctaBody": "Buat akaun percuma untuk membaca syarat dan pautan rasmi, serta melihat apa yang sesuai untuk perniagaan anda.",
+      "news": "Berita dan buletin terkini",
+      "newsAll": "Semua berita"
     },
     "preview": {
       "home": "Laman utama",
@@ -87,7 +89,8 @@
       "related": "Peluang berkaitan",
       "agency": "Agensi",
       "verifiedLabel": "Disemak kali terakhir oleh INOK",
-      "photoCredit": "Foto: {name} di Unsplash. Imej ilustrasi, bukan program atau acara sebenar."
+      "photoCredit": "Foto: {name} di Unsplash. Imej ilustrasi, bukan program atau acara sebenar.",
+      "independent": "INOK ialah platform bebas, bukan agensi kerajaan. Semak sumber rasmi sebelum bertindak."
     },
     "funding": {
       "label": "Pembiayaan diterbitkan",

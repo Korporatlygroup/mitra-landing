@@ -134,8 +134,8 @@ test('public feed and sitemap list the preview without restricted fields', async
 });
 
 test('an unknown or unpublished record is not found, and manifest icons resolve', async ({ page, request }) => {
-  // The section streams behind its loading state (Government Assistance, PR 82), so the status is already 200 when the record is found
-  // missing; the page says not found, is marked noindex and carries no record. A route-group split of loading.tsx would restore a real 404.
+  expect((await page.goto('/en/business-help/opportunities/tender/r-pub-does-not-exist'))!.status()).toBe(404);
+  expect((await page.goto('/en/business-help/no-such-programme-here'))!.status()).toBe(404);
   await page.goto('/en/business-help/opportunities/tender/r-pub-does-not-exist');
   await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
   await expect(page.getByTestId('public-opportunity')).toHaveCount(0);
