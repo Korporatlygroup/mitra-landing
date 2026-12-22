@@ -11,6 +11,8 @@ export type Opportunity = {
   title: string;
   provider: string | null;
   summary: string | null;
+  punchline: string | null;
+  punchlines: Record<string, string>;
   closesOn: string | null;
   startsOn: string | null;
   status: 'open' | 'upcoming' | null;
@@ -39,7 +41,7 @@ export function parseFeed(body: unknown, origin: string, now: Date = new Date())
       if (closesOn && (closesOn.length === 10 ? closesOn < today : Date.parse(closesOn) < now.getTime())) return [];
       return [{
         type: r.type as Opportunity['type'], title, url, closesOn, startsOn: date(r.starts_on),
-        provider: text(r.provider, 120), summary: text(r.summary, 220),
+        provider: text(r.provider, 120), summary: text(r.summary, 220), punchline: text(r.punchline, 130), punchlines: Object.fromEntries(Object.entries((r.punchlines && typeof r.punchlines === 'object' ? r.punchlines : {}) as Record<string, unknown>).flatMap(([k, v]) => (['en', 'ms', 'ta', 'zh-Hans'].includes(k) && text(v, 130) ? [[k, text(v, 130)!]] : []))),
         status: r.status === 'open' || r.status === 'upcoming' ? r.status : null,
         fundingMin: amount(r.funding_min),
         fundingMax: amount(r.funding_max),
