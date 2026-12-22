@@ -9,8 +9,7 @@ export default function PublicNav({ mainSiteUrl }: { mainSiteUrl: string }) {
   const path = usePathname();
   const items = [
     { href: '/directory', label: t('nav.find') },
-    { href: '/catalogue', label: t('p5common.nav.catalogue') },
-    { href: '/business-help', label: t('gov.nav.help') },
+    { href: '/business-help', label: t('common.navOpportunities') },
     { href: '/news', label: t('news.nav') },
   ];
   return (
