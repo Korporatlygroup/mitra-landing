@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { setGovPrefsAction } from '../actions';
+import { setGovPrefsAction } from '../../actions';
 import ActionForm from '@/components/ActionForm';
 import { REMINDER_DAY_CHOICES } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';

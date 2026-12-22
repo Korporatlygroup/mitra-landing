@@ -4,7 +4,7 @@ import OpportunityItem from '@/components/gov/OpportunityItem';
 import EmptyState from '@/components/shared/EmptyState';
 import { fromProgramme, sortOpportunities, type Opportunity } from '@/lib/gov-opportunities';
 import type { GovProgrammeRow } from '@/server/services/gov';
-import { updateGovTrackingAction, unsaveGovProgrammeAction } from '../actions';
+import { updateGovTrackingAction, unsaveGovProgrammeAction } from '../../actions';
 import QuickForm from '@/components/catalogue/QuickForm';
 import ActionForm from '@/components/ActionForm';
 import { Link } from '@/i18n/navigation';

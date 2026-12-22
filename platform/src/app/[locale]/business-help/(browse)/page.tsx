@@ -2,7 +2,8 @@ import { Bookmark, Sparkles, Target } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import CategoryNav from '@/components/gov/CategoryNav';
 import OpportunityItem from '@/components/gov/OpportunityItem';
-import SignInGate from '@/components/gov/SignInGate';
+import LatestOpportunities from '@/components/opportunities/LatestOpportunities';
+import { MembershipGate } from '@/components/opportunities/parts';
 import ActiveFilterChips, { type Chip } from '@/components/shared/ActiveFilterChips';
 import EmptyState from '@/components/shared/EmptyState';
 import ErrorState from '@/components/shared/ErrorState';
@@ -72,7 +73,8 @@ export default async function BusinessHelpHome({
     return (
       <>
         <PageHeader breadcrumbs={crumbs} title={t('opps.title')} sub={t('gate.intro')} />
-        <SignInGate locale={locale} next={`/${locale}/business-help${query ? `?${query}` : ''}`} />
+        <LatestOpportunities locale={locale} />
+        <MembershipGate locale={locale} next={`/${locale}/business-help${query ? `?${query}` : ''}`} />
         <p>
           <Link href="/news">{t('opps.newsAll')}</Link>
         </p>
@@ -232,6 +234,8 @@ export default async function BusinessHelpHome({
           </>
         }
       />
+
+      <LatestOpportunities locale={locale} />
 
       <CategoryNav
         label={t('hub.categories')}

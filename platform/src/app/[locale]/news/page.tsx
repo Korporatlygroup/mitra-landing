@@ -13,6 +13,7 @@ import {
 } from '@/server/services/news';
 import { getBusinessProfile, listCategories } from '@/server/services/verification';
 import { getWorkspace } from '@/server/workspace';
+import LatestOpportunities from '@/components/opportunities/LatestOpportunities';
 import { followTopicAction, toggleSaveNewsAction } from './actions';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -425,6 +426,7 @@ export default async function NewsPage({
           </Link>
         </div>
       )}
+      {!q && topic !== 'saved' ? <LatestOpportunities locale={locale} count={3} /> : null}
     </div>
   );
 }
