@@ -6,6 +6,8 @@ import { CheckField, Field, SelectField } from '@/components/Field';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge from '@/components/shared/StatusBadge';
+import PasswordInput from '@/components/settings/PasswordInput';
+import SwitchSettingForm from '@/components/settings/SwitchSettingForm';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
 import { safeRedirectPath } from '@/lib/safe-redirect';
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageTitle((await params).locale, 'uiNav.settings.title');
 }
 
-const SECTIONS = ['account', 'business', 'language', 'interests', 'notifications', 'privacy', 'security'] as const;
+const SECTIONS = ['account', 'business', 'language', 'notifications', 'privacy', 'security'] as const;
 type Section = (typeof SECTIONS)[number];
 const ICON: Record<Section, IconName> = { account: 'users', business: 'store', language: 'globe', interests: 'bookmark', notifications: 'bell', privacy: 'file', security: 'lock' };
 const LANGUAGE_NAME: Record<string, string> = LOCALE_NAMES;
@@ -71,7 +73,7 @@ export default async function AccountPage({
   ]);
   const next = safeRedirectPath(typeof sp.next === 'string' ? sp.next : null, '');
   // Data requests are part of Privacy; the earlier ?section=data address keeps working.
-  const wanted = sp.section === 'data' ? 'privacy' : String(sp.section);
+  const wanted = sp.section === 'data' ? 'privacy' : sp.section === 'interests' ? 'business' : String(sp.section);
   const section: Section = (SECTIONS as readonly string[]).includes(wanted) ? (wanted as Section) : 'account';
   const active = ws?.org ?? null;
   const business = active?.type === 'business' ? active : (ws?.orgs.find((o) => o.type === 'business') ?? null);
@@ -163,6 +165,7 @@ export default async function AccountPage({
                     { href: `/orgs/${business.id}/members`, icon: 'users', title: u('links.team'), sub: u('links.teamSub') },
                     { href: '/settings/membership', icon: 'money', title: mb('title'), sub: mb('sub') },
                     { href: `/business-help/find?org=${business.id}`, icon: 'help', title: u('links.assist'), sub: u('links.assistSub') },
+                    { href: '/news', icon: 'news', title: u('links.newsTopics'), sub: u('links.newsTopicsSub') },
                   ]}
                 />
               </>
@@ -193,16 +196,6 @@ export default async function AccountPage({
             </section>
           ) : null}
 
-          {section === 'interests' ? (
-            <SettingsLinks
-              locale={locale}
-              items={[
-                { href: '/news', icon: 'news', title: u('links.newsTopics'), sub: u('links.newsTopicsSub') },
-                ...(business ? [{ href: `/business-help/find?org=${business.id}`, icon: 'target' as const, title: u('links.assistNeeds'), sub: u('links.assistNeedsSub') }] : []),
-              ]}
-            />
-          ) : null}
-
           {section === 'security' ? (
             <div className="stack-x">
               <section className="acard" aria-labelledby="pw-h">
@@ -211,17 +204,24 @@ export default async function AccountPage({
                 </h3>
                 <ActionForm action={changePasswordAction} submitLabel={t('changePassword')}>
                   <input type="hidden" name="locale" value={locale} />
-                  <Field id="password" name="password" type="password" label={t('newPassword')} hint={t('passwordHint')} required autoComplete="new-password" minLength={10} maxLength={72} />
+                  <PasswordInput id="password" name="password" label={t('newPassword')} hint={t('passwordHint')} />
                 </ActionForm>
               </section>
               <section className="acard" aria-labelledby="mfa-h">
-                <div className="rrow-top">
-                  <h3 id="mfa-h" style={{ margin: 0 }}>
-                    {t('mfaTitle')}
-                  </h3>
-                  <StatusBadge label={mfa.verifiedFactorId ? t('mfaStateOn') : t('mfaStateOff')} tone={mfa.verifiedFactorId ? 'green' : 'neutral'} />
+                <div className="sec-status">
+                  <span className={`sec-status-ico${mfa.verifiedFactorId ? ' on' : ''}`} aria-hidden="true">
+                    <Icon name="shield" size={20} />
+                  </span>
+                  <div style={{ flex: 1 }}>
+                    <h3 id="mfa-h" style={{ margin: 0 }}>
+                      {t('mfaTitle')}
+                    </h3>
+                    <p className="mut" style={{ margin: 0, fontSize: '0.875rem' }}>
+                      {mfa.verifiedFactorId ? t('mfaOn') : t('mfaOff')}
+                    </p>
+                  </div>
+                  <StatusBadge label={mfa.verifiedFactorId ? t('mfaStateOn') : t('mfaStateOff')} tone={mfa.verifiedFactorId ? 'green' : 'gold'} />
                 </div>
-                <p style={{ margin: 0 }}>{mfa.verifiedFactorId ? t('mfaOn') : t('mfaOff')}</p>
                 {mfa.verifiedFactorId ? null : (
                   <div>
                     <Link href="/mfa/enrol" locale={locale} className="btn btn-secondary">
@@ -237,36 +237,21 @@ export default async function AccountPage({
             <div className="stack-x">
               <section className="acard" aria-labelledby="en-h">
                 <h3 id="en-h" style={{ margin: 0 }}>
-                  {t('emailNotifTitle')}
+                  {u('emailGroup')}
                 </h3>
-                <p style={{ margin: 0 }}>{t('emailNotifIntro')}</p>
-                <ActionForm action={setEmailNotificationsAction} submitLabel={t('emailNotifSave')}>
-                  <input type="hidden" name="locale" value={locale} />
-                  <CheckField id="notify" name="notify" label={t('emailNotifLabel')} required={false} defaultChecked={emailNotif} />
-                </ActionForm>
-              </section>
-              <section className="acard" aria-labelledby="mk-h">
-                <h3 id="mk-h" style={{ margin: 0 }}>
-                  {t('marketingTitle')}
-                </h3>
-                <p style={{ margin: 0 }}>{t('marketingIntro')}</p>
-                <ActionForm action={setMarketingAction} submitLabel={t('marketingSave')}>
-                  <input type="hidden" name="locale" value={locale} />
-                  <CheckField id="marketing" name="marketing" label={signup('acceptMarketing')} required={false} defaultChecked={marketing} />
-                </ActionForm>
+                <SwitchSettingForm action={setEmailNotificationsAction} id="notify" name="notify" title={t('emailNotifTitle')} description={t('emailNotifIntro')} saved={emailNotif} hidden={{ locale }} />
+                <SwitchSettingForm action={setMarketingAction} id="marketing" name="marketing" title={t('marketingTitle')} description={t('marketingIntro')} saved={marketing} hidden={{ locale }} />
               </section>
               <SettingsLinks
                 locale={locale}
-                items={[
-                  { href: '/business-help/settings', icon: 'target', title: u('links.govAlerts'), sub: u('links.govAlertsSub') },
-                  { href: '/notifications', icon: 'bell', title: u('links.allNotifs'), sub: u('links.allNotifsSub') },
-                ]}
+                items={[{ href: '/business-help/settings', icon: 'target', title: u('links.govAlerts'), sub: u('links.govAlertsSub') }]}
               />
             </div>
           ) : null}
 
           {section === 'privacy' ? (
             <div className="stack-x">
+              <h3 style={{ margin: 0 }}>{u('docsTitle')}</h3>
               <SettingsLinks
                 locale={locale}
                 items={[
@@ -290,7 +275,8 @@ export default async function AccountPage({
                   </SelectField>
                   <div className="field">
                     <label htmlFor="request-details">{t('requestDetails')}</label>
-                    <textarea id="request-details" name="details" required maxLength={2000} rows={4} />
+                    <p id="request-details-hint" className="hint">{u('requestHint')}</p>
+                    <textarea id="request-details" name="details" required maxLength={2000} rows={4} aria-describedby="request-details-hint" />
                   </div>
                 </ActionForm>
               </section>
