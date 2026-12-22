@@ -1,5 +1,8 @@
 import { CATEGORIES } from './categories';
-import type { CategoryId, Guide, HelpLang } from './types';
+import type { CategoryId, Guide, GuideDef, GuideText, HelpLang } from './types';
+import msText from './translations/ms.json';
+import taText from './translations/ta.json';
+import zhText from './translations/zh-Hans.json';
 import { guide as a1 } from './guides/getting-started';
 import { guide as a2 } from './guides/account-settings';
 import { guide as a3 } from './guides/troubleshooting';
@@ -16,7 +19,13 @@ import { guide as a13 } from './guides/government-assistance';
 import { guide as a14 } from './guides/business-details';
 import { guide as a15 } from './guides/team-members';
 
-export const GUIDES: Guide[] = [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15];
+const DEFS: GuideDef[] = [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15];
+const tr = (all: unknown, slug: string): GuideText | undefined => (all as Record<string, GuideText | undefined>)[slug];
+/** Where the source file still carries English for Malay or Tamil, the reviewed-draft translation in translations/<lang>.json replaces it; Chinese is always from its file. */
+export const GUIDES: Guide[] = DEFS.map((g) => ({
+  ...g,
+  text: { en: g.text.en, ms: tr(msText, g.slug) ?? g.text.ms, ta: tr(taText, g.slug) ?? g.text.ta, 'zh-Hans': tr(zhText, g.slug) ?? g.text.en },
+}));
 export { CATEGORIES };
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
 export const guidesIn = (c: CategoryId) => GUIDES.filter((g) => g.category === c).sort((a, b) => a.order - b.order);

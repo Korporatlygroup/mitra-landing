@@ -1,7 +1,7 @@
-import type { Guide } from '../types';
+import type { GuideDef } from '../types';
 
 // Malay and Tamil reuse the English text until the machine drafts are written and reviewed.
-const en: Guide['text']['en'] = {
+const en: GuideDef['text']['en'] = {
   "title": "Business details",
   "summary": "Review how complete your business information is. Some people call this the Business Readiness Passport; in INOK it is the Business details page, not a separate feature.",
   "steps": [
@@ -19,7 +19,7 @@ const en: Guide['text']['en'] = {
   ]
 };
 
-export const guide: Guide = {
+export const guide: GuideDef = {
   slug: "business-details", category: "business", order: 5, tour: false, goTo: "/orgs/{org}/business/360", related: ["business-profile","government-assistance"],
   shots: [
     { id: 'business-details', alt: 'The Business details page with the completion score.', caption: '1. The Business details page lists what is missing.' },
