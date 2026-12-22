@@ -1023,3 +1023,4 @@ body:has(.compare-tray) .lang-fab { bottom: calc(96px + env(safe-area-inset-bott
 .lang-fab { pointer-events: none; }
 .lang-fab-btn, .lang-fab-menu[data-state='open'] { pointer-events: auto; }
 @media (max-width: 899px) { main#main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
+body:has(.compare-tray) main#main { padding-bottom: calc(50vh + 24px); }

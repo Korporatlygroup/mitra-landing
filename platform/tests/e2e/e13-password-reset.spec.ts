@@ -77,7 +77,7 @@ test('E13 recovery link leads to the reset form; the new password works and the 
   const ctx = await freshContext(browser, page);
   const p = await ctx.newPage();
   await p.goto(link);
-  await expect(p).toHaveURL(/\/en\/login\?error=link_invalid$/);
+  await expect(p).toHaveURL(/\/(en|ms)\/login\?error=link_invalid$/);
   await expect(p.locator('main [role=alert]')).toContainText(t('login.linkInvalid'));
   await ctx.close();
 });

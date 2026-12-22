@@ -3,7 +3,7 @@ import { createAdmin, actorGoto, call, type Admin } from './support/p5-admin';
 import { createOrgAs, createUser, serviceClient, signedClient, sql, uniq, type TestUser } from './support/db';
 import { msg } from './support/i18n';
 import { axeClean } from './support/p5-buyer';
-import { counted, loginUi, openWizardStep } from './support/ui';
+import { counted, loginUi, switchLanguageUi, openWizardStep } from './support/ui';
 
 // E81 (Phase 7 completion): the journeys of the Government Assistance Navigator, through the browser and the real RPCs.
 // A public discovery, B personalised matching, C application tracking, D source update with the second-editor rule,
@@ -341,6 +341,6 @@ test('G multilingual: Tamil and Bahasa Melayu pages, the language switch keeps t
   // Switching language keeps the page and the category filter (anonymous: the switcher is in the public bar).
   await page.context().clearCookies();
   await page.goto('/en/business-help?type=grant');
-  await page.getByRole('navigation', { name: msg('en', 'common.languageLabel') }).getByRole('link', { name: msg('en', 'common.langMsFull') }).click();
+  await switchLanguageUi(page, 'Bahasa Melayu');
   await expect(page).toHaveURL(/\/ms\/business-help\?.*type=grant/);
 });

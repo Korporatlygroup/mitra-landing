@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, isAppLocale } from '@/i18n/locales';
+import { DEFAULT_LOCALE, isAppLocale, LOCALE_COOKIE, resolveLocale } from '@/i18n/locales';
 import type { EmailOtpType } from '@supabase/supabase-js';
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   const next = safeRedirectPath(params.get('next'), '/');
   const parsed = querySchema.safeParse({ token_hash: params.get('token_hash'), type: params.get('type') });
-  const failed = () => NextResponse.redirect(new URL('/login?error=link_invalid', base));
+  const failed = () => NextResponse.redirect(new URL(`/${resolveLocale({ cookie: request.cookies.get(LOCALE_COOKIE)?.value })}/login?error=link_invalid`, base));
   if (!parsed.success) return failed();
 
   const supabase = await createClient();
