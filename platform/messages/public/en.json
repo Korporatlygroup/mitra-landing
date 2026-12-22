@@ -29,10 +29,10 @@
     "noSummary": "The provider has not published a short summary that INOK can show here.",
     "datesNote": "Dates and status are as published by the provider. Check the official source before you act.",
     "gate": {
-      "title": "Unlock the full opportunity",
-      "body": "Sign in or create an account to access eligibility requirements, application guidance and more business opportunities.",
-      "register": "Create an account",
-      "signIn": "Sign in"
+      "title": "Unlock this opportunity",
+      "body": "Join INOK to discover the eligibility requirements and application process.",
+      "register": "Create your free profile",
+      "signIn": "Already a member? Sign in"
     },
     "why": "Sign in or create a free account to see the full details of this opportunity. You will come straight back to it.",
     "state": {
@@ -43,7 +43,7 @@
     },
     "deadline": "{n, plural, =0 {Closes today} one {# day left} other {# days left}}",
     "card": {
-      "read": "View opportunity",
+      "read": "Read more",
       "lock": "Full details for members",
       "closes": "Closes",
       "starts": "Date",

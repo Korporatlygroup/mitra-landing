@@ -121,3 +121,6 @@
   .xopp-media img { transition: none; }
   .opc:hover .xopp-media img, .xopp-featured:hover .xopp-media img { transform: none; }
 }
+.xopp-signin { align-self: center; font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.xopp-signin:hover { text-decoration-thickness: 2px; }
+.xopp-gate .catalogue-action-row { align-items: center; }

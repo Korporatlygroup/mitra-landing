@@ -1,3 +1,4 @@
+import { punchline, punchlines } from '@/lib/punchline';
 import { siteOrigin } from '@/lib/insights';
 import { listFundedOpportunities, listPublicOpportunities } from '@/server/public-opportunities';
 
@@ -16,7 +17,7 @@ export async function GET(request: Request) {
   if (!res.ok) return Response.json({ error: 'unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   const origin = siteOrigin();
   const items = res.data.map((o) => ({
-    type: o.type, title: o.title, provider: o.provider, summary: o.summary, closes_on: o.closesOn, starts_on: o.startsOn,
+    type: o.type, title: o.title, provider: o.provider, summary: o.summary, punchline: punchline(o, 'en'), punchlines: punchlines(o), closes_on: o.closesOn, starts_on: o.startsOn,
     location: o.location, status: o.status, funding_min: o.funding?.min ?? null, funding_max: o.funding?.max ?? null, url: `${origin}/en${o.path}`,
   }));
   return Response.json(

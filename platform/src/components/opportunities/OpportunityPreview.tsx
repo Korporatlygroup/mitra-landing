@@ -44,7 +44,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
       }} />
       <Breadcrumbs label={t('preview.breadcrumb')} items={[{ label: t('preview.home'), href: '/' }, { label: t('hub.title'), href: '/opportunities' }, { label: item.title }]} />
       <article className="xopp-detail" data-testid="public-opportunity" aria-labelledby="xopp-detail-h">
-        <div className="xopp-detail-media"><TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} eager /></div>
+        <div className="xopp-detail-media"><TypePhoto type={item.type} seed={item.path} text={[item.title, item.summary, item.provider].join(' ')} locale={locale} cover={item.cover} eager /></div>
         <header>
           <p className="xopp-top">
             <span className="xopp-cat"><LucideIcon name={TYPE_ICON[item.type]} size={16} />{t(`type.${item.type}`)}</span>

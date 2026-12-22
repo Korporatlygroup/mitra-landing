@@ -35,14 +35,14 @@ export const TYPE_ICON: Record<PublicOpportunityType, string> = { grant: 'landma
  * The picture of an opportunity: an editorial cover when the item has its own (news), otherwise the illustrative photograph for its
  * type. Always labelled "Illustrative image" when it is not the item's own picture; the credit is in alt-adjacent text on the preview.
  */
-export async function TypePhoto({ type, seed, locale, cover, eager }: { type: PublicOpportunityType; seed: string; locale: string; cover?: PublicOpportunity['cover']; eager?: boolean }) {
+export async function TypePhoto({ type, seed, text, locale, cover, eager }: { type: PublicOpportunityType; seed: string; text?: string; locale: string; cover?: PublicOpportunity['cover']; eager?: boolean }) {
   const t = await getTranslations({ locale, namespace: 'pubopp.card' });
   const src = cover ? coverUrl(cover.path) : null;
   if (src) {
     const srcSet = coverSrcSet(cover!.path);
     return <span className="xopp-media"><img src={src} srcSet={srcSet} sizes={srcSet ? '(max-width: 899px) 100vw, 40rem' : undefined} alt={cover!.alt} width={1600} height={900} loading={eager ? 'eager' : 'lazy'} decoding="async" /></span>;
   }
-  const ph = photoFor(type, seed);
+  const ph = photoFor(type, seed, text);
   if (!ph) {
     // No relevant photograph for this type: a clean designed panel (brand colours, the type's icon), not an unrelated picture.
     return (
@@ -125,7 +125,7 @@ export async function MembershipGate({ locale, next }: { locale: string; next: s
         <p>{t('body')}</p>
         <div className="catalogue-action-row">
           <Link href={`/signup${q}`} locale={locale} className="btn btn-primary">{t('register')}</Link>
-          <Link href={`/login${q}`} locale={locale} className="btn btn-secondary">{t('signIn')}</Link>
+          <Link href={`/login${q}`} locale={locale} className="xopp-signin">{t('signIn')}</Link>
         </div>
       </div>
     </section>

@@ -124,7 +124,7 @@ test('public feed and sitemap list the preview without restricted fields', async
   expect(body).not.toContain(SECRET);
   expect(body).not.toContain('example.test/members-only');
   for (const item of JSON.parse(body).items) {
-    expect(Object.keys(item).sort()).toEqual(['closes_on', 'funding_max', 'funding_min', 'location', 'provider', 'starts_on', 'status', 'summary', 'title', 'type', 'url']);
+    expect(Object.keys(item).sort()).toEqual(['closes_on', 'funding_max', 'funding_min', 'location', 'provider', 'punchline', 'punchlines', 'starts_on', 'status', 'summary', 'title', 'type', 'url']);
   }
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).toContain(path);

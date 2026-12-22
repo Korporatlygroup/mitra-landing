@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import SharedCard, { type OpportunityKind } from '@/components/shared/opportunity/OpportunityCard';
 import { daysLeft, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
+import { punchline } from '@/lib/punchline';
 import './opportunities.css';
 import { AgencyMetadata, TypePhoto, DeadlineIndicator, FundingSummary, LucideIcon, TYPE_ICON } from './parts';
 
@@ -35,9 +36,9 @@ export default async function OpportunityCard({ item, locale }: { item: PublicOp
       provider={item.provider}
       providerLabel={t('card.agency')}
       headline={money ? <><span className="xopp-fl">{t('funding.short')}</span> {money}</> : null}
-      summary={item.summary}
+      summary={punchline(item, locale)}
       facts={facts}
-      media={<TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} />}
+      media={<TypePhoto type={item.type} seed={item.path} text={[item.title, item.summary, item.provider].join(' ')} locale={locale} cover={item.cover} />}
       viewLabel={t('card.read')}
       extra={item.type === 'news' ? null : <p className="xopp-lock"><Lock size={14} aria-hidden="true" />{t('card.lock')}</p>}
     />
@@ -45,10 +46,11 @@ export default async function OpportunityCard({ item, locale }: { item: PublicOp
 }
 
 export async function FeaturedOpportunity({ item, locale }: { item: PublicOpportunity; locale: string }) {
+  const line = punchline(item, locale);
   const t = await getTranslations({ locale, namespace: 'pubopp' });
   return (
     <section className={`xopp-featured xopp-${item.type}`} aria-labelledby="xopp-featured-h" data-type={item.type}>
-      <TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} eager />
+      <TypePhoto type={item.type} seed={item.path} text={[item.title, item.summary, item.provider].join(' ')} locale={locale} cover={item.cover} eager />
       <div className="xopp-body">
         <p className="xopp-top">
           <span className="xopp-cat">{t('hub.featured')}</span>
@@ -57,7 +59,7 @@ export async function FeaturedOpportunity({ item, locale }: { item: PublicOpport
         <h2 className="xopp-title" id="xopp-featured-h"><Link href={item.path} locale={locale}>{item.title}</Link></h2>
         <AgencyMetadata provider={item.provider} label={t('card.agency')} />
         <FundingSummary funding={item.funding} locale={locale} />
-        {item.summary ? <p className="xopp-summary">{item.summary}</p> : null}
+        {line ? <p className="xopp-summary">{line}</p> : null}
         <div className="xopp-foot">
           <DeadlineIndicator item={item} locale={locale} />
           <span className="xopp-more">{t('card.read')}<LucideIcon name="arrow" size={16} /></span>
