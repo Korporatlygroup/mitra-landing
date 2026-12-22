@@ -184,7 +184,7 @@
   "label": "Peluang Perniagaan Terkini",
   "heading": "Lihat apa yang terbuka untuk perniagaan anda",
   "text": "Beberapa geran, pembiayaan, latihan, acara perdagangan, tender dan sumber perniagaan yang disemak oleh pasukan INOK. Senarai penuh terdapat di halaman peluang.",
-  "read": "Baca butiran penuh",
+  "read": "Baca lagi",
   "browse": {
    "label": "Lihat semua peluang perniagaan"
   },
@@ -220,6 +220,38 @@
     "resource": "Borang bercetak dan sebatang pen di atas meja kayu",
     "announcement": "Garis langit Kuala Lumpur dengan Menara Berkembar Petronas pada waktu malam",
     "programme": "Rumah kedai berwarna-warni di sudut jalan di Kuala Lumpur"
+   },
+   "keyAlts": {
+    "financing-1": "Bangunan pejabat kaca dan keluli dilihat dari bawah",
+    "financing-2": "Kalkulator, syiling dan wang kertas di atas meja",
+    "financing-3": "Kalkulator di atas kertas bersama sebatang pen",
+    "financing-4": "Kalkulator teal dan pen putih",
+    "training-1": "Seorang jurulatih membuat pembentangan kepada kumpulan kecil yang duduk di meja",
+    "training-2": "Seorang pembentang dan sekumpulan orang di sekeliling meja dengan komputer riba",
+    "training-3": "Sekumpulan orang di dalam bilik dengan skrin projektor",
+    "training-4": "Seorang pembentang di bilik mesyuarat pejabat moden",
+    "event-1": "Dewan pameran perdagangan yang sibuk dengan banyak gerai",
+    "tender-1": "Pandangan udara persimpangan lebuh raya pantai di sebelah bandar",
+    "resource-1": "Borang bercetak dan pen di atas meja kayu",
+    "resource-2": "Borang, pen dan pokok di atas meja kayu",
+    "resource-3": "Komputer riba, nota dan borang di atas meja kayu",
+    "resource-4": "Buku nota dan komputer riba di meja kerja",
+    "tech-1": "Orang menulis kod pada monitor di ruang kerja",
+    "tech-2": "Orang bekerja dengan komputer riba di sebuah meja",
+    "manufacturing-1": "Seorang pekerja mengendalikan peralatan di kilang",
+    "manufacturing-2": "Pekerja menjahit tekstil di sebuah kilang besar",
+    "food-1": "Orang membakar sate di gerai makanan luar",
+    "food-2": "Seorang tukang masak di gerai makanan jalanan",
+    "agriculture-1": "Dua orang bekerja dengan komputer riba di luar rumah hijau",
+    "agriculture-2": "Dua orang menjaga tumbuhan di rumah hijau",
+    "trade-1": "Kapal kontena dipandu bot tunda di pelabuhan",
+    "trade-2": "Seorang wanita bekerja di komputer di sebuah gudang",
+    "women-1": "Empat wanita bertemu di meja kafe",
+    "women-2": "Dua wanita bekerjasama di pejabat",
+    "youth-1": "Anak muda bekerja dengan komputer riba di pejabat",
+    "youth-2": "Rakan sekerja ketawa bersama di hadapan komputer riba",
+    "energy-1": "Seorang juruteknik memasang panel solar",
+    "energy-2": "Seorang pekerja berjaket keselamatan dan topi keledar di tapak solar"
    }
   },
   "upTo": "Sehingga",
@@ -367,14 +399,14 @@
   "openPhoto": "Buka foto: {alt}",
   "scrollToProgramme": "Tatal ke program",
   "playsThrough": "Dimainkan berterusan: bahagian seterusnya bermula apabila satu bahagian tamat.",
+  "partsCount": "{n} bahagian",
   "part": "Bahagian {n}",
   "partOf": "Bahagian {n} daripada {total}",
   "choosePart": "{label}: pilih bahagian",
   "mobileNav": "Utama (mudah alih)",
   "browse": "Layari",
   "imageSoon": "Imej akan datang",
-  "businessGuides": "Panduan perniagaan (dalam bahasa Inggeris)",
-  "partsCount": "{n} bahagian"
+  "businessGuides": "Panduan perniagaan (dalam bahasa Inggeris)"
  },
  "pricing": {
   "h1": "Mulakan perjalanan perniagaan anda.",
@@ -483,18 +515,6 @@
     "a": "Gunakan Pusat Bantuan INOK, ciri hubungi atau lapor masalah untuk mendapatkan panduan dan melaporkan isu. Ahli pengasas digalakkan berkongsi maklum balas untuk membantu menambah baik platform."
    }
   ]
- },
- "directoryPreview": {
-  "label": "Direktori perniagaan",
-  "heading": "Kenali perniagaan di INOK",
-  "text": "Beberapa perniagaan yang telah diterbitkan. Layari direktori penuh tanpa log masuk.",
-  "all": "Semua",
-  "more": "Lebih banyak kategori",
-  "explore": "Terokai semua perniagaan",
-  "reviewed": "Disemak oleh INOK",
-  "notReviewed": "Belum disemak",
-  "filterLabel": "Tapis perniagaan mengikut kategori",
-  "reviewNote": "Status semakan menunjukkan sama ada INOK telah menyemak maklumat yang dihantar oleh perniagaan. Ia bukan pensijilan kerajaan."
  },
  "about": {
   "heading": "Mengapa INOK",

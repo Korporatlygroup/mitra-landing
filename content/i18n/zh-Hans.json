@@ -184,7 +184,7 @@
   "label": "最新商业机会",
   "heading": "了解适合您企业的开放机会",
   "text": "由 INOK 团队审核的部分补助金、融资、培训、贸易活动、招标和商业资源。完整列表请见商业机会页面。",
-  "read": "阅读详情",
+  "read": "了解更多",
   "browse": {
    "label": "查看所有商业机会"
   },
@@ -220,6 +220,38 @@
     "resource": "木桌上的打印表格和一支笔",
     "announcement": "夜晚的 Kuala Lumpur 天际线与双子塔",
     "programme": "Kuala Lumpur 街角色彩缤纷的店屋"
+   },
+   "keyAlts": {
+    "financing-1": "从下往上看的玻璃钢结构写字楼",
+    "financing-2": "桌上的计算器、硬币和钞票",
+    "financing-3": "纸张上的计算器和一支笔",
+    "financing-4": "一台青绿色计算器和一支白色的笔",
+    "training-1": "讲师向围坐在桌旁的小组做讲解",
+    "training-2": "主讲人和围坐在摆着笔记本电脑的桌旁的一群人",
+    "training-3": "房间里有投影屏幕和一群人",
+    "training-4": "现代办公室会议室里的主讲人",
+    "event-1": "熙熙攘攘、展位众多的贸易展览厅",
+    "tender-1": "城市旁沿海高速公路立交的鸟瞰图",
+    "resource-1": "木桌上的打印表格和一支笔",
+    "resource-2": "木桌上的表格、笔和一盆植物",
+    "resource-3": "木桌上的笔记本电脑、笔记和表格",
+    "resource-4": "工作台上的笔记本和笔记本电脑",
+    "tech-1": "人们在工作区对着显示器编写代码",
+    "tech-2": "人们围坐在桌旁使用笔记本电脑工作",
+    "manufacturing-1": "工厂里操作设备的工人",
+    "manufacturing-2": "大工厂里缝制纺织品的工人",
+    "food-1": "人们在户外小吃摊烤沙爹",
+    "food-2": "街边小吃摊的厨师",
+    "agriculture-1": "两个人在温室外用笔记本电脑工作",
+    "agriculture-2": "两个人在温室里照料植物",
+    "trade-1": "港口里由拖船引导的集装箱船",
+    "trade-2": "女士在仓库里使用电脑工作",
+    "women-1": "四位女士在咖啡馆桌旁会面",
+    "women-2": "两位女士在办公室合作",
+    "youth-1": "年轻人在办公室用笔记本电脑工作",
+    "youth-2": "同事们围着笔记本电脑一起大笑",
+    "energy-1": "技术人员正在安装太阳能板",
+    "energy-2": "穿着安全背心、戴着安全帽的工人在太阳能场地"
    }
   },
   "upTo": "最高",
@@ -367,14 +399,14 @@
   "openPhoto": "打开照片：{alt}",
   "scrollToProgramme": "滚动到项目介绍",
   "playsThrough": "连续播放：一段结束后自动播放下一段。",
+  "partsCount": "共 {n} 部分",
   "part": "第 {n} 部分",
   "partOf": "第 {n} 部分，共 {total} 部分",
   "choosePart": "{label}：选择部分",
   "mobileNav": "主导航（手机）",
   "browse": "浏览",
   "imageSoon": "图片即将上线",
-  "businessGuides": "商业指南（英文）",
-  "partsCount": "共 {n} 部分"
+  "businessGuides": "商业指南（英文）"
  },
  "pricing": {
   "h1": "开启您的创业之旅。",
@@ -483,18 +515,6 @@
     "a": "请使用 INOK 的帮助中心、联系或问题报告功能获取指引并报告问题。我们鼓励创始会员分享反馈，帮助完善平台。"
    }
   ]
- },
- "directoryPreview": {
-  "label": "商业名录",
-  "heading": "认识 INOK 上的企业",
-  "text": "几家已发布的企业。无需登录即可浏览完整名录。",
-  "all": "全部",
-  "more": "更多类别",
-  "explore": "浏览所有企业",
-  "reviewed": "已由 INOK 审核",
-  "notReviewed": "尚未审核",
-  "filterLabel": "按类别筛选企业",
-  "reviewNote": "审核状态显示 INOK 是否已审核该企业提交的信息。这不是政府认证。"
  },
  "about": {
   "heading": "为什么选择 INOK",

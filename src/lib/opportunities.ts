@@ -5,48 +5,10 @@
 import http from 'node:http';
 import https from 'node:https';
 import site from '../../content/site.json';
-
-export type Opportunity = {
-  type: keyof typeof site.opportunities.types;
-  title: string;
-  provider: string | null;
-  summary: string | null;
-  closesOn: string | null;
-  startsOn: string | null;
-  status: 'open' | 'upcoming' | null;
-  fundingMin: number | null;
-  fundingMax: number | null;
-  url: string;
-};
-
-const DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+(Z|[+-]\d{2}:?\d{2}))?$/;
-const text = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.replace(/\s+/g, ' ').trim().slice(0, max) : null);
-const amount = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 && v < 1e10 ? Math.round(v) : null);
-const date = (v: unknown) => (typeof v === 'string' && DATE.test(v) && !Number.isNaN(Date.parse(v)) ? v : null);
-
-export function parseFeed(body: unknown, origin: string, now: Date = new Date()): Opportunity[] {
-  const items = (body as { items?: unknown } | null)?.items;
-  if (!Array.isArray(items)) return [];
-  const today = now.toISOString().slice(0, 10);
-  return items
-    .flatMap((raw): Opportunity[] => {
-      const r = (raw ?? {}) as Record<string, unknown>;
-      const title = text(r.title, 160);
-      const url = text(r.url, 400);
-      if (!title || !url || typeof r.type !== 'string' || !Object.hasOwn(site.opportunities.types, r.type)) return [];
-      if (!url.startsWith(`${origin}/en/business-help/`) || /[?#\s"<>]/.test(url)) return [];
-      const closesOn = date(r.closes_on);
-      if (closesOn && (closesOn.length === 10 ? closesOn < today : Date.parse(closesOn) < now.getTime())) return [];
-      return [{
-        type: r.type as Opportunity['type'], title, url, closesOn, startsOn: date(r.starts_on),
-        provider: text(r.provider, 120), summary: text(r.summary, 220),
-        status: r.status === 'open' || r.status === 'upcoming' ? r.status : null,
-        fundingMin: amount(r.funding_min),
-        fundingMax: amount(r.funding_max),
-      }];
-    })
-    .slice(0, 6);
-}
+import { parseFeed, formatDay, type Opportunity } from './opp-parse';
+export { formatDay, parseFeed };
+export type { Opportunity };
+export const opportunityTypes = Object.keys(site.opportunities.types);
 
 // node:http with its own one-off connection, not fetch: on Windows, fetch's pooled sockets still closing when `astro build` exits
 // crash Node (libuv "UV_HANDLE_CLOSING" assertion), which would fail a by-hand deploy.
@@ -78,7 +40,7 @@ async function load(): Promise<Opportunity[]> {
   const feed = process.env.INOK_OPPORTUNITIES_URL ?? `${site.app.origin}/api/v1/public/opportunities?limit=6&funded=1`;
   if (feed === 'off') return [];
   try {
-    return parseFeed(await getJson(feed), site.app.origin);
+    return parseFeed(await getJson(feed), site.app.origin, opportunityTypes);
   } catch (e) {
     console.warn(`[opportunities] feed unavailable, showing the empty state: ${(e as Error).message}`);
     return [];
@@ -87,6 +49,3 @@ async function load(): Promise<Opportunity[]> {
 
 export const opportunities = await load();
 
-/** Calendar dates are shown as written; timestamps (tender closing) in Malaysian time. */
-export const formatDay = (value: string) =>
-  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: value.length === 10 ? 'UTC' : 'Asia/Kuala_Lumpur' }).format(new Date(value));
