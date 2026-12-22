@@ -58,6 +58,7 @@ export default async function AccountPage({
   const s = await requireSession({ locale, path: '/account', requireMfaIfNeeded: false });
   const t = await getTranslations({ locale, namespace: 'account' });
   const u = await getTranslations({ locale, namespace: 'uiNav.settings' });
+  const mb = await getTranslations({ locale, namespace: 'membershipBilling' });
   const c = await getTranslations({ locale, namespace: 'consent' });
   const signup = await getTranslations({ locale, namespace: 'signup' });
   const [mfa, consented, marketing, myRequests, emailNotif, ws] = await Promise.all([
@@ -160,6 +161,7 @@ export default async function AccountPage({
                     { href: bb, icon: 'store', title: u('links.profile'), sub: u('links.profileSub') },
                     { href: `${bb}/listing`, icon: 'eye', title: u('links.listing'), sub: u('links.listingSub') },
                     { href: `/orgs/${business.id}/members`, icon: 'users', title: u('links.team'), sub: u('links.teamSub') },
+                    { href: '/settings/membership', icon: 'money', title: mb('title'), sub: mb('sub') },
                     { href: `/business-help/find?org=${business.id}`, icon: 'help', title: u('links.assist'), sub: u('links.assistSub') },
                   ]}
                 />

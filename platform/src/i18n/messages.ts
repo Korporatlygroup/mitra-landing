@@ -37,6 +37,16 @@ import msWork from '../../messages/work/ms.json';
 import enGov from '../../messages/gov/en.json';
 import taGov from '../../messages/gov/ta.json';
 import msGov from '../../messages/gov/ms.json';
+import enMember from '../../messages/member/en.json';
+import taMember from '../../messages/member/ta.json';
+import msMember from '../../messages/member/ms.json';
+import enPublic from '../../messages/public/en.json';
+import taPublic from '../../messages/public/ta.json';
+import msPublic from '../../messages/public/ms.json';
+import enMembership from '../../messages/membership/en.json';
+import taMembership from '../../messages/membership/ta.json';
+import msMembership from '../../messages/membership/ms.json';
+import zhMembership from '../../messages/membership/zh-Hans.json';
 import zhHans from '../../messages/zh-Hans.json';
 import zhPartner from '../../messages/p5/partner.zh-Hans.json';
 import zhBuyer from '../../messages/p5/buyer.zh-Hans.json';
@@ -66,14 +76,14 @@ const merge = (...parts: Tree[]): Tree => {
 };
 
 const BASE_MESSAGES = {
-  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov),
-  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov),
-  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov),
+  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMember, enPublic, enMembership),
+  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMember, taPublic, taMembership),
+  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMember, msPublic, msMembership),
 } as const;
 
 // Simplified Chinese: translated user-facing namespaces over the English tree, so any key not yet translated (admin screens) falls back to English.
 const ENGLISH = BASE_MESSAGES.en as Tree;
-const ZH_HANS = merge(ENGLISH, zhHans, zhPartner, zhBuyer, zhCommon, zhSourcing, zhRd, zhP7User, zhDeals, zhMatch, zhWork, zhGov);
+const ZH_HANS = merge(ENGLISH, zhHans, zhPartner, zhBuyer, zhCommon, zhSourcing, zhRd, zhP7User, zhDeals, zhMatch, zhWork, zhGov, zhMembership);
 export const MESSAGES = { ...BASE_MESSAGES, 'zh-Hans': ZH_HANS } as { en: Tree; ta: Tree; ms: Tree; 'zh-Hans': Tree };
 
 export type Locale = keyof typeof MESSAGES;

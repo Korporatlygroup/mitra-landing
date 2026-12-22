@@ -11,6 +11,7 @@ export default function PublicNav({ mainSiteUrl }: { mainSiteUrl: string }) {
     { href: '/directory', label: t('nav.find') },
     { href: '/business-help', label: t('common.navOpportunities') },
     { href: '/news', label: t('news.nav') },
+    { href: '/membership', label: t('membership.nav') },
   ];
   return (
     <nav aria-label={t('common.mainNav')} className="pub-nav">
