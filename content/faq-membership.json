@@ -1,0 +1,276 @@
+{
+  "title": {
+    "en": "Frequently Asked Questions",
+    "ms": "Soalan Lazim",
+    "ta": "அடிக்கடி கேட்கப்படும் கேள்விகள்",
+    "zh-Hans": "常见问题"
+  },
+  "groups": {
+    "about": {
+      "en": "About INOK",
+      "ms": "Tentang INOK",
+      "ta": "INOK பற்றி",
+      "zh-Hans": "关于 INOK"
+    },
+    "membership": {
+      "en": "Membership and pricing",
+      "ms": "Keahlian dan harga",
+      "ta": "உறுப்பினர் மற்றும் விலை",
+      "zh-Hans": "会员与价格"
+    },
+    "government": {
+      "en": "Government assistance",
+      "ms": "Bantuan kerajaan",
+      "ta": "அரசாங்க உதவி",
+      "zh-Hans": "政府援助"
+    },
+    "directory": {
+      "en": "Business directory and support",
+      "ms": "Direktori perniagaan dan sokongan",
+      "ta": "வணிக அடைவு மற்றும் ஆதரவு",
+      "zh-Hans": "商业名录与支持"
+    }
+  },
+  "items": [
+    {
+      "id": "q1",
+      "group": "about",
+      "q": {
+        "en": "What is INOK?",
+        "ms": "Apakah INOK?",
+        "ta": "INOK என்றால் என்ன?",
+        "zh-Hans": "INOK 是什么？"
+      },
+      "a": {
+        "en": "INOK is a business platform designed to help Malaysian entrepreneurs discover government assistance, connect with other businesses and access resources to grow their companies.",
+        "ms": "INOK ialah platform perniagaan yang direka untuk membantu usahawan Malaysia menemui bantuan kerajaan, berhubung dengan perniagaan lain dan mengakses sumber untuk mengembangkan syarikat mereka.",
+        "ta": "INOK என்பது மலேசிய தொழில்முனைவோர் அரசாங்க உதவிகளைக் கண்டறியவும், மற்ற வணிகங்களுடன் இணையவும், தங்கள் நிறுவனங்களை வளர்க்கத் தேவையான வளங்களைப் பெறவும் உதவ வடிவமைக்கப்பட்ட ஒரு வணிகத் தளம்.",
+        "zh-Hans": "INOK 是一个商业平台，旨在帮助马来西亚创业者发现政府援助、与其他企业建立联系，并获取发展企业所需的资源。"
+      }
+    },
+    {
+      "id": "q2",
+      "group": "about",
+      "q": {
+        "en": "Why should I join INOK?",
+        "ms": "Mengapakah saya perlu menyertai INOK?",
+        "ta": "நான் ஏன் INOK இல் சேர வேண்டும்?",
+        "zh-Hans": "为什么应该加入 INOK？"
+      },
+      "a": {
+        "en": "INOK brings business networking, funding opportunities, personalised programme matching and business development resources together in one convenient platform.",
+        "ms": "INOK menghimpunkan rangkaian perniagaan, peluang pembiayaan, padanan program yang diperibadikan dan sumber pembangunan perniagaan dalam satu platform yang mudah.",
+        "ta": "INOK வணிகத் தொடர்பு வலையமைப்பு, நிதி வாய்ப்புகள், தனிப்பயனாக்கப்பட்ட திட்டப் பொருத்தம், வணிக மேம்பாட்டு வளங்கள் ஆகியவற்றை ஒரே வசதியான தளத்தில் இணைக்கிறது.",
+        "zh-Hans": "INOK 将商业人脉、融资机会、个性化项目匹配和企业发展资源整合在一个便捷的平台上。"
+      }
+    },
+    {
+      "id": "q3",
+      "group": "about",
+      "q": {
+        "en": "Who can join INOK?",
+        "ms": "Siapakah yang boleh menyertai INOK?",
+        "ta": "INOK இல் யார் சேரலாம்?",
+        "zh-Hans": "谁可以加入 INOK？"
+      },
+      "a": {
+        "en": "Entrepreneurs, micro, small and medium enterprises, suppliers, service providers and other eligible businesses can register and create a business profile, subject to the platform's registration requirements.",
+        "ms": "Usahawan, perusahaan mikro, kecil dan sederhana, pembekal, penyedia perkhidmatan dan perniagaan layak yang lain boleh mendaftar dan mencipta profil perniagaan, tertakluk kepada keperluan pendaftaran platform.",
+        "ta": "தொழில்முனைவோர், குறு, சிறு மற்றும் நடுத்தர நிறுவனங்கள், விநியோகஸ்தர்கள், சேவை வழங்குநர்கள் மற்றும் தகுதியுள்ள பிற வணிகங்கள், தளத்தின் பதிவுத் தேவைகளுக்கு உட்பட்டு, பதிவு செய்து வணிகச் சுயவிவரத்தை உருவாக்கலாம்.",
+        "zh-Hans": "创业者、微型、中小型企业、供应商、服务提供商及其他符合条件的企业，均可在符合平台注册要求的前提下注册并创建企业档案。"
+      }
+    },
+    {
+      "id": "q4",
+      "group": "about",
+      "q": {
+        "en": "What is included in my membership?",
+        "ms": "Apakah yang termasuk dalam keahlian saya?",
+        "ta": "எனது உறுப்பினர் திட்டத்தில் என்ன உள்ளடங்கும்?",
+        "zh-Hans": "我的会员资格包含什么？"
+      },
+      "a": {
+        "en": "Membership provides access to business discovery, government assistance information, personalised opportunity matching, business messaging, quotations, business readiness tools and member resources.",
+        "ms": "Keahlian memberikan akses kepada penemuan perniagaan, maklumat bantuan kerajaan, padanan peluang yang diperibadikan, pesanan perniagaan, sebut harga, alat kesediaan perniagaan dan sumber ahli.",
+        "ta": "உறுப்பினர் திட்டம் வணிகக் கண்டறிதல், அரசாங்க உதவித் தகவல், தனிப்பயனாக்கப்பட்ட வாய்ப்புப் பொருத்தம், வணிகச் செய்திகள், விலைப்புள்ளிகள், வணிகத் தயார்நிலைக் கருவிகள் மற்றும் உறுப்பினர் வளங்களுக்கான அணுகலை வழங்குகிறது.",
+        "zh-Hans": "会员资格可使用企业发现、政府援助信息、个性化机会匹配、企业消息、报价、企业准备度工具和会员资源。"
+      }
+    },
+    {
+      "id": "q5",
+      "group": "about",
+      "q": {
+        "en": "What is the Founding Member programme?",
+        "ms": "Apakah program Ahli Pengasas?",
+        "ta": "நிறுவன உறுப்பினர் திட்டம் என்றால் என்ன?",
+        "zh-Hans": "什么是创始会员计划？"
+      },
+      "a": {
+        "en": "Founding Member Cohort 1 is INOK's initial beta community, intended for approximately 20–30 testers who help improve the platform by providing feedback, reporting issues and suggesting improvements.",
+        "ms": "Kohort 1 Ahli Pengasas ialah komuniti beta awal INOK, yang ditujukan kepada kira-kira 20–30 penguji yang membantu menambah baik platform dengan memberikan maklum balas, melaporkan isu dan mencadangkan penambahbaikan.",
+        "ta": "நிறுவன உறுப்பினர் குழு 1 என்பது INOK இன் தொடக்கப் பீட்டா சமூகம்; கருத்துகளை வழங்கி, சிக்கல்களைத் தெரிவித்து, மேம்பாடுகளைப் பரிந்துரைத்து தளத்தை மேம்படுத்த உதவும் சுமார் 20–30 சோதனையாளர்களுக்காக உருவாக்கப்பட்டது.",
+        "zh-Hans": "创始会员第一批是 INOK 最初的测试社区，面向约 20–30 名测试者，他们通过提供反馈、报告问题和提出改进建议来帮助完善平台。"
+      }
+    },
+    {
+      "id": "q6",
+      "group": "membership",
+      "q": {
+        "en": "Is INOK free to join?",
+        "ms": "Adakah INOK percuma untuk disertai?",
+        "ta": "INOK இல் சேர இலவசமா?",
+        "zh-Hans": "加入 INOK 是免费的吗？"
+      },
+      "a": {
+        "en": "Eligible founding members can join for RM0 during the beta period, create their business profiles and access normal member features without providing a credit card.",
+        "ms": "Ahli pengasas yang layak boleh menyertai dengan RM0 semasa tempoh beta, mencipta profil perniagaan mereka dan mengakses ciri ahli biasa tanpa perlu memberikan kad kredit.",
+        "ta": "தகுதியுள்ள நிறுவன உறுப்பினர்கள் பீட்டா காலத்தில் RM0 இல் சேர்ந்து, தங்கள் வணிகச் சுயவிவரங்களை உருவாக்கி, கடன் அட்டை வழங்காமலேயே வழக்கமான உறுப்பினர் அம்சங்களைப் பயன்படுத்தலாம்.",
+        "zh-Hans": "符合条件的创始会员在测试期内可以 RM0 加入，创建企业档案并使用常规会员功能，无需提供信用卡。"
+      }
+    },
+    {
+      "id": "q7",
+      "group": "membership",
+      "q": {
+        "en": "How much does membership cost after beta?",
+        "ms": "Berapakah kos keahlian selepas beta?",
+        "ta": "பீட்டாவுக்குப் பிறகு உறுப்பினர் கட்டணம் எவ்வளவு?",
+        "zh-Hans": "测试期结束后会员费用是多少？"
+      },
+      "a": {
+        "en": "Founding membership costs RM99 per year following the beta period, compared with the standard membership price of RM399 per year after launch.",
+        "ms": "Keahlian pengasas berharga RM99 setahun selepas tempoh beta, berbanding harga keahlian standard RM399 setahun selepas pelancaran.",
+        "ta": "பீட்டா காலத்திற்குப் பிறகு நிறுவன உறுப்பினர் கட்டணம் ஆண்டுக்கு RM99; அறிமுகத்திற்குப் பிறகு நிலையான உறுப்பினர் கட்டணம் ஆண்டுக்கு RM399.",
+        "zh-Hans": "测试期结束后，创始会员费用为每年 RM99；正式推出后，标准会员价格为每年 RM399。"
+      }
+    },
+    {
+      "id": "q8",
+      "group": "membership",
+      "q": {
+        "en": "Will I be charged automatically after the beta period?",
+        "ms": "Adakah saya akan dicaj secara automatik selepas tempoh beta?",
+        "ta": "பீட்டா காலத்திற்குப் பிறகு தானாகவே கட்டணம் வசூலிக்கப்படுமா?",
+        "zh-Hans": "测试期结束后会自动扣费吗？"
+      },
+      "a": {
+        "en": "No. Paid membership requires your explicit agreement. Joining the free beta does not automatically authorise future payments.",
+        "ms": "Tidak. Keahlian berbayar memerlukan persetujuan nyata anda. Menyertai beta percuma tidak memberi kuasa secara automatik untuk pembayaran pada masa hadapan.",
+        "ta": "இல்லை. கட்டண உறுப்பினருக்கு உங்கள் வெளிப்படையான ஒப்புதல் தேவை. இலவசப் பீட்டாவில் சேர்வது எதிர்காலக் கட்டணங்களுக்குத் தானாக அங்கீகாரம் அளிப்பதாகாது.",
+        "zh-Hans": "不会。付费会员需要您的明确同意。加入免费测试并不意味着自动授权未来的付款。"
+      }
+    },
+    {
+      "id": "q9",
+      "group": "government",
+      "q": {
+        "en": "Can INOK help me find government grants and financing?",
+        "ms": "Bolehkah INOK membantu saya mencari geran dan pembiayaan kerajaan?",
+        "ta": "அரசாங்க மானியங்களையும் நிதியுதவியையும் கண்டறிய INOK உதவுமா?",
+        "zh-Hans": "INOK 能帮我找到政府补助和融资吗？"
+      },
+      "a": {
+        "en": "Yes. INOK brings together reviewed government programmes, financing opportunities and related resources to help businesses discover available support and understand application requirements.",
+        "ms": "Ya. INOK menghimpunkan program kerajaan yang telah disemak, peluang pembiayaan dan sumber berkaitan untuk membantu perniagaan menemui sokongan yang ada dan memahami syarat permohonan.",
+        "ta": "ஆம். மதிப்பாய்வு செய்யப்பட்ட அரசாங்கத் திட்டங்கள், நிதி வாய்ப்புகள் மற்றும் தொடர்புடைய வளங்களை INOK ஒன்றிணைக்கிறது; இது வணிகங்கள் கிடைக்கும் ஆதரவைக் கண்டறியவும் விண்ணப்பத் தேவைகளைப் புரிந்துகொள்ளவும் உதவுகிறது.",
+        "zh-Hans": "可以。INOK 汇集经审核的政府项目、融资机会和相关资源，帮助企业发现可用的支持并了解申请要求。"
+      }
+    },
+    {
+      "id": "q10",
+      "group": "government",
+      "q": {
+        "en": "Does INOK guarantee that my grant application will be approved?",
+        "ms": "Adakah INOK menjamin permohonan geran saya akan diluluskan?",
+        "ta": "எனது மானிய விண்ணப்பம் அங்கீகரிக்கப்படும் என்று INOK உறுதி அளிக்குமா?",
+        "zh-Hans": "INOK 保证我的补助申请一定获批吗？"
+      },
+      "a": {
+        "en": "No. INOK provides programme information and indicative eligibility matching. The relevant government agency or programme provider determines eligibility, approval and funding.",
+        "ms": "Tidak. INOK menyediakan maklumat program dan padanan kelayakan secara petunjuk. Agensi kerajaan atau penyedia program yang berkaitan menentukan kelayakan, kelulusan dan pembiayaan.",
+        "ta": "இல்லை. INOK திட்டத் தகவலையும் சுட்டிக்காட்டும் தகுதிப் பொருத்தத்தையும் வழங்குகிறது. தகுதி, ஒப்புதல் மற்றும் நிதியை சம்பந்தப்பட்ட அரசாங்க நிறுவனம் அல்லது திட்ட வழங்குநரே தீர்மானிக்கிறார்.",
+        "zh-Hans": "不保证。INOK 提供项目信息和参考性的资格匹配。资格、批准和资助由相关政府机构或项目提供方决定。"
+      }
+    },
+    {
+      "id": "q11",
+      "group": "directory",
+      "q": {
+        "en": "How do I list my business on INOK?",
+        "ms": "Bagaimanakah saya menyenaraikan perniagaan saya di INOK?",
+        "ta": "எனது வணிகத்தை INOK இல் எவ்வாறு பட்டியலிடுவது?",
+        "zh-Hans": "如何在 INOK 上列出我的企业？"
+      },
+      "a": {
+        "en": "Create an account, complete your business profile and submit the required information. Public business listings are subject to the existing review and approval process.",
+        "ms": "Cipta akaun, lengkapkan profil perniagaan anda dan serahkan maklumat yang diperlukan. Penyenaraian perniagaan awam tertakluk kepada proses semakan dan kelulusan sedia ada.",
+        "ta": "ஒரு கணக்கை உருவாக்கி, உங்கள் வணிகச் சுயவிவரத்தை நிறைவு செய்து, தேவையான தகவல்களைச் சமர்ப்பிக்கவும். பொது வணிகப் பட்டியல்கள் தற்போதுள்ள மதிப்பாய்வு மற்றும் ஒப்புதல் செயல்முறைக்கு உட்பட்டவை.",
+        "zh-Hans": "创建账户，完善企业档案并提交所需信息。公开的企业列表须经现有的审核和批准流程。"
+      }
+    },
+    {
+      "id": "q12",
+      "group": "directory",
+      "q": {
+        "en": "Can I contact other businesses through INOK?",
+        "ms": "Bolehkah saya menghubungi perniagaan lain melalui INOK?",
+        "ta": "INOK வழியாக மற்ற வணிகங்களைத் தொடர்பு கொள்ளலாமா?",
+        "zh-Hans": "我可以通过 INOK 联系其他企业吗？"
+      },
+      "a": {
+        "en": "Yes. Registered members can discover potential suppliers, buyers and business partners, communicate through the platform and request quotations using the available business tools.",
+        "ms": "Ya. Ahli berdaftar boleh menemui bakal pembekal, pembeli dan rakan kongsi perniagaan, berkomunikasi melalui platform dan meminta sebut harga menggunakan alat perniagaan yang disediakan.",
+        "ta": "ஆம். பதிவு செய்த உறுப்பினர்கள் சாத்தியமான விநியோகஸ்தர்கள், வாங்குபவர்கள் மற்றும் வணிகக் கூட்டாளர்களைக் கண்டறிந்து, தளம் வழியாகத் தொடர்பு கொண்டு, கிடைக்கும் வணிகக் கருவிகளைப் பயன்படுத்தி விலைப்புள்ளிகளைக் கோரலாம்.",
+        "zh-Hans": "可以。注册会员可以发现潜在的供应商、买家和商业伙伴，通过平台沟通，并使用现有的商业工具索取报价。"
+      }
+    },
+    {
+      "id": "q13",
+      "group": "directory",
+      "q": {
+        "en": "Are businesses listed on INOK officially verified?",
+        "ms": "Adakah perniagaan yang disenaraikan di INOK disahkan secara rasmi?",
+        "ta": "INOK இல் பட்டியலிடப்பட்ட வணிகங்கள் அதிகாரப்பூர்வமாகச் சரிபார்க்கப்பட்டவையா?",
+        "zh-Hans": "INOK 上列出的企业是否经过官方验证？"
+      },
+      "a": {
+        "en": "INOK reviews submitted business information and displays the applicable review status. Being listed on INOK does not automatically constitute government certification or official endorsement.",
+        "ms": "INOK menyemak maklumat perniagaan yang dihantar dan memaparkan status semakan yang berkenaan. Disenaraikan di INOK tidak secara automatik bermaksud pensijilan kerajaan atau sokongan rasmi.",
+        "ta": "சமர்ப்பிக்கப்பட்ட வணிகத் தகவல்களை INOK மதிப்பாய்வு செய்து, பொருந்தும் மதிப்பாய்வு நிலையைக் காட்டுகிறது. INOK இல் பட்டியலிடப்படுவது தானாகவே அரசாங்கச் சான்றிதழ் அல்லது அதிகாரப்பூர்வ ஒப்புதலாகாது.",
+        "zh-Hans": "INOK 会审核提交的企业信息并显示相应的审核状态。在 INOK 上列出并不自动等同于政府认证或官方背书。"
+      }
+    },
+    {
+      "id": "q14",
+      "group": "directory",
+      "q": {
+        "en": "What languages does INOK support?",
+        "ms": "Apakah bahasa yang disokong oleh INOK?",
+        "ta": "INOK எந்த மொழிகளை ஆதரிக்கிறது?",
+        "zh-Hans": "INOK 支持哪些语言？"
+      },
+      "a": {
+        "en": "Bahasa Melayu is the primary language, with English, Tamil and Simplified Chinese available through the language selector.",
+        "ms": "Bahasa Melayu ialah bahasa utama, dengan Bahasa Inggeris, Tamil dan Cina Ringkas tersedia melalui pemilih bahasa.",
+        "ta": "மலாய் மொழி முதன்மை மொழி; ஆங்கிலம், தமிழ் மற்றும் எளிய சீனம் ஆகியவை மொழித் தேர்வி வழியாகக் கிடைக்கின்றன.",
+        "zh-Hans": "马来语是主要语言，英语、泰米尔语和简体中文可通过语言选择器切换。"
+      }
+    },
+    {
+      "id": "q15",
+      "group": "directory",
+      "q": {
+        "en": "How can I get help or provide feedback?",
+        "ms": "Bagaimanakah saya boleh mendapatkan bantuan atau memberikan maklum balas?",
+        "ta": "உதவி பெறவோ கருத்து தெரிவிக்கவோ எவ்வாறு?",
+        "zh-Hans": "如何获得帮助或提供反馈？"
+      },
+      "a": {
+        "en": "Use INOK's Help Centre, contact or report-a-problem features to receive guidance and report issues. Founding members are encouraged to share feedback to help improve the platform.",
+        "ms": "Gunakan Pusat Bantuan INOK, ciri hubungi atau lapor masalah untuk mendapatkan panduan dan melaporkan isu. Ahli pengasas digalakkan berkongsi maklum balas untuk membantu menambah baik platform.",
+        "ta": "வழிகாட்டுதலைப் பெறவும் சிக்கல்களைத் தெரிவிக்கவும் INOK இன் உதவி மையம், தொடர்பு அல்லது சிக்கலைப் புகாரளிக்கும் வசதிகளைப் பயன்படுத்துங்கள். தளத்தை மேம்படுத்த நிறுவன உறுப்பினர்கள் கருத்துகளைப் பகிர ஊக்குவிக்கப்படுகிறார்கள்.",
+        "zh-Hans": "请使用 INOK 的帮助中心、联系或问题报告功能获取指引并报告问题。我们鼓励创始会员分享反馈，帮助完善平台。"
+      }
+    }
+  ]
+}

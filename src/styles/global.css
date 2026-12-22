@@ -66,3 +66,11 @@ img, video { max-width: 100%; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
   .js [data-reveal].is-pre { opacity: 1; transform: none; }
 }
+
+/* ---------- Four-language strings (components/L.astro): the one matching <html lang> shows; English otherwise ---------- */
+[data-l] { display: none; }
+span[data-l='en'] { display: contents; }
+a[data-l='en'] { display: flex; }
+html:lang(ms) [data-l], html:lang(ta) [data-l], html:lang(zh) [data-l] { display: none; }
+html:lang(ms) span[data-l='ms'], html:lang(ta) span[data-l='ta'], html:lang(zh) span[data-l='zh-Hans'] { display: contents; }
+html:lang(ms) a[data-l='ms'], html:lang(ta) a[data-l='ta'], html:lang(zh) a[data-l='zh-Hans'] { display: flex; }

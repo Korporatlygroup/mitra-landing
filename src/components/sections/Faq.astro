@@ -1,55 +1,73 @@
 ---
+// One shared FAQ source: content/faq-membership.json (15 approved questions, en/ms/ta/zh-Hans, four groups).
+// The app's pricing page uses an identical copy (platform/src/content/faq/membership-faq.json).
+import faq from '../../../content/faq-membership.json';
 import { appUrl } from '../../lib/content';
+import { LANGS, type Lang } from '../../lib/i18n';
+import L from '../L.astro';
 
-const items = [
-  ['Why should I join INOK?', 'INOK brings business opportunities, potential customers, suppliers and government assistance together in one platform. Instead of spending hours searching across multiple websites, you can discover relevant opportunities, increase your business visibility and make more informed decisions about your business growth.'],
-  ['How can INOK help my business grow?', 'INOK helps businesses expand their reach, discover new customers, connect with suppliers and access valuable business support. Through its business directory, opportunity matching and government assistance resources, INOK helps you identify practical opportunities at different stages of your business journey.'],
-  ['What makes INOK different from other business directories?', 'INOK goes beyond simply listing your business. It combines business networking, buyer requests, government assistance, financing opportunities and business insights in one platform, helping business owners discover opportunities relevant to their needs.'],
-  ['How can I attract new customers and connect with suppliers?', 'Create a business profile and showcase your products and services in the INOK Business Directory. Potential customers can discover your business, while you can explore buyer requests, connect with suppliers and initiate new business relationships.'],
-  ['How can I discover government grants and financing opportunities?', 'INOK brings together information on government grants, business financing, incentives and support programmes from Malaysian agencies. Explore available programmes, understand their requirements and access official application channels without having to search across multiple government websites.'],
-  ['How does INOK match opportunities to my business profile?', 'INOK uses information such as your industry, location, business category and business activities to identify relevant programmes and opportunities. This helps you focus on options that are more relevant to your business. Final eligibility and approval remain subject to the respective programme provider.'],
-  ['Can INOK help me expand into international markets?', 'INOK helps businesses explore international sourcing opportunities, trade-related information and potential commercial connections. Businesses looking to expand beyond Malaysia can discover relevant resources and opportunities to support their international growth plans.'],
-  ['Is INOK suitable for small businesses and startups?', 'Yes. INOK is designed to support entrepreneurs, startups, microenterprises, SMEs and established businesses across different industries. Whether you are starting a business or expanding an existing one, you can discover resources and connections relevant to your needs.'],
-  ['Can I explore INOK before registering?', 'Yes. You can explore the public business directory and available business insights before creating an account. Register to access additional platform features, personalise your experience and connect with other businesses.'],
-  ['How do I get started?', 'Simply create an INOK account and complete your business profile. You can then explore the business directory, discover relevant government assistance, browse business opportunities and start connecting with potential business partners.'],
-] as const;
+const groups = Object.keys(faq.groups) as (keyof typeof faq.groups)[];
+let n = 0;
+const cta = {
+  h: { en: 'Your next business opportunity starts here.', ms: 'Peluang perniagaan anda yang seterusnya bermula di sini.', ta: 'உங்கள் அடுத்த வணிக வாய்ப்பு இங்கே தொடங்குகிறது.', 'zh-Hans': '您的下一个商业机会从这里开始。' },
+  p: { en: 'Discover new connections, relevant government assistance and opportunities to grow your business.', ms: 'Temui hubungan baharu, bantuan kerajaan yang berkaitan dan peluang untuk mengembangkan perniagaan anda.', ta: 'புதிய தொடர்புகள், பொருத்தமான அரசாங்க உதவி மற்றும் உங்கள் வணிகத்தை வளர்க்கும் வாய்ப்புகளைக் கண்டறியுங்கள்.', 'zh-Hans': '发现新的人脉、相关的政府援助以及发展业务的机会。' },
+  b: { en: 'Join INOK Today', ms: 'Sertai INOK Hari Ini', ta: 'இன்றே INOK இல் சேருங்கள்', 'zh-Hans': '立即加入 INOK' },
+} as Record<string, Record<Lang, string>>;
+const appLang = (l: Lang) => (l === 'zh-Hans' ? 'en' : l);
 ---
 
 <section class="faq section" id="faq" aria-labelledby="faq-heading">
   <div class="container">
-    <div class="section__head">
-      <p class="faq__eyebrow">Questions answered</p>
-      <h2 id="faq-heading">Frequently Asked Questions</h2>
+    <div class="section__head" data-reveal>
+      <h2 id="faq-heading"><L t={faq.title as Record<Lang, string>} /></h2>
     </div>
-    <div class="faq__list">
-      {items.map(([question, answer]) => (
-        <details class="faq__item">
-          <summary>{question}<span aria-hidden="true">+</span></summary>
-          <div class="faq__answer"><p>{answer}</p></div>
-        </details>
+    <div class="faq__groups">
+      {groups.map((g) => (
+        <div class="faq__group">
+          <h3 class="faq__gh"><L t={faq.groups[g] as Record<Lang, string>} /></h3>
+          <div class="faq__list">
+            {faq.items.filter((i) => i.group === g).map((i) => (
+              <details class="faq__item" name="faq" data-reveal style={`--d:${(n++ % 6) * 60}`}>
+                <summary><span class="faq__q"><L t={i.q as Record<Lang, string>} /></span><span class="faq__pm" aria-hidden="true"></span></summary>
+                <div class="faq__answer"><p><L t={i.a as Record<Lang, string>} /></p></div>
+              </details>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
     <div class="faq__cta">
-      <div><h2>Your next business opportunity starts here.</h2><p>Discover new connections, relevant government assistance and opportunities to grow your business.</p></div>
-      <a class="btn btn--dark" href={appUrl('/en/signup')}>Join INOK Today</a>
+      <div><h2><L t={cta.h} /></h2><p><L t={cta.p} /></p></div>
+      {LANGS.map((l) => <a class="btn btn--dark" data-l={l} lang={l} href={appUrl(`/${appLang(l)}/signup`)}>{cta.b[l]}</a>)}
     </div>
   </div>
 </section>
 
 <style>
   .faq { background: var(--surface-2); }
-  .faq__eyebrow { margin: 0 0 .75rem; color: var(--accent-text); font-size: .85rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-  .faq__list { max-width: 54rem; border-top: 1px solid var(--border-strong); }
-  .faq__item { border-bottom: 1px solid var(--border-strong); background: var(--surface); }
-  .faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.35rem; cursor: pointer; font: 650 1.08rem/1.3 var(--font-display); list-style: none; }
+  .faq__groups { max-width: 54rem; }
+  .faq__gh { margin: 2rem 0 .25rem; font-size: .8rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #981b40; }
+  .faq__list { border-top: 1px solid var(--border-strong); }
+  .faq__item { border-bottom: 1px solid var(--border-strong); background: var(--surface); transition: background-color .2s ease; interpolate-size: allow-keywords; }
+  .faq__item:hover { background: #fffdf8; }
+  .faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.35rem; cursor: pointer; font: 650 1.05rem/1.35 var(--font-display); list-style: none; transition: color .2s ease; }
   .faq__item summary::-webkit-details-marker { display: none; }
-  .faq__item summary span { flex: none; color: var(--accent-text); font: 400 1.6rem/1 var(--font-sans); }
-  .faq__item[open] summary span { transform: rotate(45deg); }
+  .faq__item summary:hover { color: #981b40; }
+  .faq__item summary:focus-visible { outline: 3px solid #f5a623; outline-offset: -3px; }
+  .faq__pm { position: relative; flex: none; width: 20px; height: 20px; color: #981b40; }
+  .faq__pm::before, .faq__pm::after { content: ''; position: absolute; left: 3px; right: 3px; top: 9px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s ease; }
+  .faq__pm::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__pm::after { transform: rotate(0); }
+  /* Smooth open/close where the browser supports ::details-content (otherwise it simply toggles). */
+  .faq__item::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .3s ease, opacity .3s ease, content-visibility .3s allow-discrete; }
+  .faq__item[open]::details-content { block-size: auto; opacity: 1; }
   .faq__answer { padding: 0 1.35rem 1.25rem; color: var(--text-muted); }
   .faq__answer p { max-width: 68ch; margin: 0; }
   .faq__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; margin-top: clamp(2.5rem, 6vw, 4.5rem); padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius-lg); background: var(--brand); color: var(--brand-ink); }
   .faq__cta h2 { margin: 0 0 .35rem; font-size: clamp(1.7rem, 3vw, 2.5rem); }
   .faq__cta p { max-width: 55ch; margin: 0; }
   .faq__cta .btn { background: var(--brand-ink); color: var(--on-accent); }
+  .faq__cta a[data-l] { align-items: center; justify-content: center; }
   @media (max-width: 559px) { .faq__cta .btn { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .faq__item::details-content, .faq__pm::before, .faq__pm::after { transition: none; } }
 </style>
