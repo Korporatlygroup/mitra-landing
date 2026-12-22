@@ -121,6 +121,10 @@ test('public feed and sitemap list the preview without restricted fields', async
   const feed = await request.get('/api/v1/public/opportunities?limit=12');
   expect(feed.status()).toBe(200);
   const body = await feed.text();
+  expect(feed.headers()['access-control-allow-origin']).toBeUndefined();
+  const withOrigin = await request.get('/api/v1/public/opportunities?limit=1', { headers: { origin: 'https://inok.my' } });
+  expect(withOrigin.headers()['access-control-allow-origin']).toBe('https://inok.my');
+  expect((await request.get('/api/v1/public/opportunities?limit=1', { headers: { origin: 'https://evil.example' } })).headers()['access-control-allow-origin']).toBeUndefined();
   expect(body).not.toContain(SECRET);
   expect(body).not.toContain('example.test/members-only');
   for (const item of JSON.parse(body).items) {
