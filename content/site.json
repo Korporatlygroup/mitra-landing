@@ -1161,7 +1161,7 @@
     "label": "Latest Business Opportunities",
     "heading": "See what is open for your business",
     "text": "A few of the grants, financing, training, trade events, tenders and business resources reviewed by the INOK team. The full list is on the opportunities page.",
-    "read": "Read full details",
+    "read": "View opportunity",
     "browse": { "label": "See all business opportunities", "path": "/en/opportunities" },
     "join": { "label": "Create a free account", "path": "/en/signup?next=%2Fen%2Fbusiness-help" },
     "empty": {
