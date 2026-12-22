@@ -1,0 +1,271 @@
+{
+ "gov": {
+  "biz": {
+   "interest": {
+    "equipment": "购置设备",
+    "machinery": "购置机械",
+    "working_capital": "营运资金",
+    "expansion": "业务扩张",
+    "renovation": "装修翻新",
+    "digitalisation": "数字化转型",
+    "marketing": "营销推广",
+    "ai_adoption": "应用人工智能",
+    "training": "员工培训",
+    "export": "出口",
+    "import_sourcing": "进口与采购",
+    "grants": "补助金",
+    "financing": "企业融资",
+    "events": "贸易展会与交流活动"
+   },
+   "kind": {
+    "grant": "政府补助金",
+    "government_financing": "政府支持融资",
+    "bank_financing": "银行融资",
+    "subsidy": "补贴",
+    "training": "培训",
+    "digitalisation": "数字化计划",
+    "ai_adoption": "人工智能计划",
+    "seminar": "研讨会",
+    "trade_fair": "贸易展会",
+    "export": "出口机遇",
+    "sourcing": "采购机遇",
+    "development_programme": "企业发展计划"
+   },
+   "industry": {
+    "food-beverage": "餐饮",
+    "retail-shop": "零售店",
+    "tailoring-apparel": "裁缝与服装",
+    "beauty-wellness": "美容与保健",
+    "home-services": "家居与维修服务",
+    "education-training": "教育与培训",
+    "tech-digital": "科技与数字",
+    "manufacturing": "制造与手工艺",
+    "agriculture": "农业",
+    "transport-logistics": "运输与物流",
+    "events-hospitality": "活动与酒店服务",
+    "professional-services": "专业服务"
+   },
+   "halalStatus": {
+    "certified": "已获清真认证",
+    "applying": "申请中",
+    "not_certified": "未认证",
+    "not_applicable": "不适用"
+   },
+   "yesno": {
+    "yes": "是",
+    "no": "否"
+   },
+   "reason": {
+    "purpose": "符合您的资金需求：{values}",
+    "type": "符合您的意向：{values}",
+    "industry": "与您的行业相关：{values}",
+    "state": "适用于您所在州属的企业：{values}",
+    "market": "符合您想拓展的市场：{values}",
+    "general": "不限行业或州属",
+    "purpose_unstated": "提供机构未说明可用于您的需求",
+    "amount_fits": "您的金额在已公布的范围内",
+    "amount_above_max": "您需要的金额超过已公布的上限",
+    "amount_below_min": "您需要的金额低于已公布的下限",
+    "status_unconfirmed": "INOK 近期未能确认此项",
+    "conditions_undocumented": "提供机构的条件未完全公布。请先向其咨询",
+    "missing": "请补充您的资料以便核对：{values}",
+    "focus": "仅限：{values}",
+    "restricted": "仅限特定群体：{values}。请确认您是否符合资格",
+    "guarantee": "这是支持银行贷款的担保，本身不会向您发放资金",
+    "applications_not_confirmed": "尚未确认开放申请。请向提供机构查询"
+   },
+   "interests": "您在寻找什么？",
+   "interestsHint": "请选择所有适用项。此处所有问题均为选填。",
+   "amount": "您大约需要多少资金？（RM，选填）",
+   "more": "更多企业资料（选填）",
+   "industries": "您的行业（最多 3 个）",
+   "markets": "您想销售、采购或拓展的国家",
+   "yearEstablished": "企业创办年份",
+   "sellsOnline": "您是否在线上销售？",
+   "platforms": "您销售所用的网店或社交媒体",
+   "memberships": "您所属的商会或协会",
+   "halal": "清真状态",
+   "paidUp": "实收资本（RM，选填）",
+   "turnover": "年销售额（RM，选填）",
+   "moreFilters": "更多筛选",
+   "fKind": "机遇类型",
+   "fPurpose": "资助用途",
+   "fIndustry": "行业",
+   "fState": "州属",
+   "fStatus": "状态",
+   "fProvider": "提供机构",
+   "matchesTitle": "符合您的需求",
+   "altTitle": "可能相关",
+   "altNote": "这些项目尚未确认符合您的需求。请向提供机构核实条件。",
+   "noMatches": "我们的列表中暂无已确认涵盖您需求的机遇。列表仍在不断增加。",
+   "needsUnset": "告诉我们您的需求，以获得更好的推荐。",
+   "basedOn": "根据您的需求：{needs}。",
+   "update": "更新我的需求",
+   "repayable": "需偿还",
+   "notRepayable": "无需偿还",
+   "why": "为何向您显示",
+   "group": {
+    "women": "女性创办的企业",
+    "youth": "青年",
+    "persons_with_disabilities": "残障人士",
+    "other_group": "提供机构指定的群体",
+    "green": "绿色或可持续发展项目"
+   },
+   "noneOpen": "目前没有任何匹配项目确认开放申请。规划前请向提供机构核实。",
+   "incorporatedOn": "成立或注册日期（选填）",
+   "stateInc": "注册所在州属（选填）",
+   "countryInc": "注册所在国家（选填）"
+  },
+  "opps": {
+   "tabAll": "所有机遇",
+   "tabRec": "为我推荐"
+  },
+  "match": {
+   "requirements_not_documented": "要求未公布",
+   "explain": {
+    "requirements_not_documented": "提供机构未公布我们可核对的条件。申请前请先向其咨询。"
+   },
+   "field": {
+    "paid_up_capital_min": "实收资本",
+    "annual_turnover_max": "年销售额",
+    "halal": "清真状态",
+    "years_operating_max": "经营年限"
+   }
+  },
+  "admin": {
+   "manual": {
+    "opportunity_type": "机遇类型",
+    "tagsHint": "以下标签用于匹配。仅勾选提供机构自身页面所述的内容。",
+    "funding_purposes": "可资助的用途",
+    "target_markets": "相关市场",
+    "repayment_required": "是否需要偿还？",
+    "financing_rate": "融资利率",
+    "fees": "费用",
+    "event_location": "活动地点",
+    "rf": {
+     "years_operating_max": "经营年限（上限）",
+     "paid_up_capital_min": "实收资本（下限，RM）",
+     "annual_turnover_max": "年销售额（上限，RM）",
+     "halal": "清真状态"
+    }
+   },
+   "fields": {
+    "opportunity_type": "机遇类型",
+    "funding_purposes": "可资助的用途",
+    "target_markets": "相关市场",
+    "repayment_required": "是否需要偿还？",
+    "financing_rate": "融资利率",
+    "fees": "费用",
+    "event_location": "活动地点",
+    "grant_repayable": "是否需要偿还？"
+   }
+  },
+  "f": {
+   "bumiputera": "土著"
+  },
+  "cond": {
+   "title": "提供机构的条件",
+   "hint": "仅记录提供机构公布的内容，并沿用其原文措辞。若为面向所有人的通用机遇，请留空。",
+   "all": "须全部满足",
+   "any": "至少满足一项",
+   "betweenGroups": "各组之间",
+   "inGroup": "本组之内",
+   "group": "条件组 {n}",
+   "fieldLabel": "条件涉及的内容",
+   "compare": "比较方式",
+   "value": "值",
+   "onOrAfter": "当天或之后",
+   "onOrBefore": "当天或之前",
+   "atLeast": "至少",
+   "atMost": "至多",
+   "anyOf": "以下任一项",
+   "quote": "提供机构的原文",
+   "remove": "移除条件",
+   "addCondition": "向本组添加条件",
+   "addGroup": "再添加一组",
+   "addFirst": "添加条件",
+   "previewTitle": "匹配预览",
+   "previewHint": "基于已保存的文章。仅显示总数，不会指明具体企业。",
+   "fromProgramme": "未填写条件，因此采用所关联计划的条件（满足任一计划即可）。",
+   "cMatch": "匹配",
+   "cIncomplete": "信息缺失",
+   "cNoMatch": "不匹配",
+   "totals": "共 {total} 家已注册企业。其中 {email} 家匹配的企业已要求接收电子邮件更新（此处不会发送邮件）。",
+   "missingTitle": "最常缺失的答案",
+   "announced": "应用内已通知：{n} 条。",
+   "notAnnounced": "尚未通知。",
+   "providerTitle": "提供机构的要求",
+   "anyGroup": "满足以下任一组条件即可。",
+   "allGroups": "以下每一组条件均适用。",
+   "anyOfThese": "至少满足其中一项：",
+   "allOfThese": "须全部满足：",
+   "missingList": "仍需提供：{list}。",
+   "disclaimer": "INOK 仅转达此信息。录取与否由提供机构决定。",
+   "updateProfile": "更新我的企业资料",
+   "outcome": {
+    "match": "您的答案与可比较的条件没有冲突。",
+    "incomplete": "目前无法比较。",
+    "no_match": "根据您的答案，至少有一项条件未满足。"
+   },
+   "state": {
+    "met": "您的答案符合",
+    "not_met": "与您的答案不符",
+    "unknown": "尚未作答",
+    "agency": "由提供机构决定"
+   },
+   "field": {
+    "country_of_incorporation": "注册国家",
+    "state_of_incorporation": "注册所在州属",
+    "state": "企业运营所在州属",
+    "incorporated_on": "成立日期",
+    "years_operating": "经营年限",
+    "sector": "产品或业务类别",
+    "paid_up_capital": "实收资本（RM）",
+    "annual_turnover": "年营业额（RM）",
+    "employees": "员工人数",
+    "registration": "企业注册",
+    "online_presence": "线上业务",
+    "selling_platform": "线上销售平台",
+    "chamber": "商会会员资格",
+    "halal": "清真认证（自行声明）",
+    "target_market": "目标国家",
+    "interest": "企业发展意向",
+    "community": "群体（仅限提供机构有说明时）",
+    "citizenship": "国籍",
+    "owner_age": "负责人年龄",
+    "note": "提供机构评估的其他条件"
+   },
+   "opt": {
+    "licensed_or_registered": "已注册或持有牌照",
+    "online_presence": {
+     "website": "自有网站",
+     "social_media": "社交媒体页面",
+     "marketplace": "电商平台店铺",
+     "none": "无线上业务"
+    },
+    "selling_platform": {
+     "own_website": "自有网站",
+     "shopee": "Shopee",
+     "lazada": "Lazada",
+     "tiktok_shop": "TikTok Shop",
+     "facebook": "Facebook",
+     "instagram": "Instagram",
+     "whatsapp": "WhatsApp",
+     "food_delivery": "外卖应用",
+     "other": "其他平台"
+    },
+    "chamber": {
+     "maicci": "MAICCI（印度裔商会）",
+     "acccim": "ACCCIM（华人商会）",
+     "dpmm": "DPMM（马来商会）",
+     "micci": "MICCI（国际商会）",
+     "nccim": "NCCIM（全国商会）",
+     "fmm": "FMM（制造商联合会）",
+     "sme_association": "中小企业协会",
+     "other": "其他商会或协会",
+     "none": "不属于任何商会或协会"
+    }
+   }
+  }
+ }
+}

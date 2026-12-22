@@ -1,6 +1,6 @@
-import type { Guide } from '../types';
+import type { GuideDef } from '../types';
 
-export const guide: Guide = {
+export const guide: GuideDef = {
   slug: 'account-settings', category: 'start', order: 2, tour: false, goTo: '/account', related: ['getting-started', 'troubleshooting'],
   shots: [
     { id: 'account', alt: 'The My account page.', caption: '1. Your details, password and second step.' },

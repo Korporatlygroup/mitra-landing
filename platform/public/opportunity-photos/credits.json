@@ -1,0 +1,431 @@
+{
+  "licence": {
+    "name": "Unsplash License",
+    "url": "https://unsplash.com/license",
+    "summary": "Free to use for commercial and non-commercial purposes without permission or attribution; credit is given anyway. Not a photo of any actual programme, agency, event or business: shown with the label 'Illustrative image'."
+  },
+  "processing": "Downloaded from images.unsplash.com, cropped to 16:9 and resized to 480/960/1440 px, saved as AVIF and WebP.",
+  "retrieved": "2026-12-22",
+  "photos": [
+    {
+      "key": "financing-1",
+      "alt": "Glass and steel office tower seen from below",
+      "photographer": "Ruslan Valeev",
+      "source": "https://unsplash.com/photos/nt_LpPGKOWU",
+      "files": [
+        "financing-1-480.avif",
+        "financing-1-480.webp",
+        "financing-1-960.avif",
+        "financing-1-960.webp",
+        "financing-1-1440.avif",
+        "financing-1-1440.webp"
+      ]
+    },
+    {
+      "key": "financing-2",
+      "alt": "A calculator, coins and banknotes on a desk",
+      "photographer": "Sasun Bughdaryan",
+      "source": "https://unsplash.com/photos/X4VwfPzy_2o",
+      "files": [
+        "financing-2-480.avif",
+        "financing-2-480.webp",
+        "financing-2-960.avif",
+        "financing-2-960.webp",
+        "financing-2-1440.avif",
+        "financing-2-1440.webp"
+      ]
+    },
+    {
+      "key": "financing-3",
+      "alt": "A calculator on papers with a pen",
+      "photographer": "FIN",
+      "source": "https://unsplash.com/photos/741iShluYhk",
+      "files": [
+        "financing-3-480.avif",
+        "financing-3-480.webp",
+        "financing-3-960.avif",
+        "financing-3-960.webp",
+        "financing-3-1440.avif",
+        "financing-3-1440.webp"
+      ]
+    },
+    {
+      "key": "financing-4",
+      "alt": "A teal calculator and a white pen",
+      "photographer": "Sasun Bughdaryan",
+      "source": "https://unsplash.com/photos/mQ4dmENW2sM",
+      "files": [
+        "financing-4-480.avif",
+        "financing-4-480.webp",
+        "financing-4-960.avif",
+        "financing-4-960.webp",
+        "financing-4-1440.avif",
+        "financing-4-1440.webp"
+      ]
+    },
+    {
+      "key": "training-1",
+      "alt": "A trainer presenting to a small group seated at a table",
+      "photographer": "Vitaly Gariev",
+      "source": "https://unsplash.com/photos/w4j16upQBqE",
+      "files": [
+        "training-1-480.avif",
+        "training-1-480.webp",
+        "training-1-960.avif",
+        "training-1-960.webp",
+        "training-1-1440.avif",
+        "training-1-1440.webp"
+      ]
+    },
+    {
+      "key": "training-2",
+      "alt": "A presenter and a group around a table with laptops",
+      "photographer": "Campaign Creators",
+      "source": "https://unsplash.com/photos/gMsnXqILjp4",
+      "files": [
+        "training-2-480.avif",
+        "training-2-480.webp",
+        "training-2-960.avif",
+        "training-2-960.webp",
+        "training-2-1440.avif",
+        "training-2-1440.webp"
+      ]
+    },
+    {
+      "key": "training-3",
+      "alt": "A group in a room with a projector screen",
+      "photographer": "Quilia",
+      "source": "https://unsplash.com/photos/1-aA2Fadydc",
+      "files": [
+        "training-3-480.avif",
+        "training-3-480.webp",
+        "training-3-960.avif",
+        "training-3-960.webp",
+        "training-3-1440.avif",
+        "training-3-1440.webp"
+      ]
+    },
+    {
+      "key": "training-4",
+      "alt": "A presenter in a modern office meeting room",
+      "photographer": "Vitaly Gariev",
+      "source": "https://unsplash.com/photos/TCZ12fCpFVw",
+      "files": [
+        "training-4-480.avif",
+        "training-4-480.webp",
+        "training-4-960.avif",
+        "training-4-960.webp",
+        "training-4-1440.avif",
+        "training-4-1440.webp"
+      ]
+    },
+    {
+      "key": "event-1",
+      "alt": "A busy trade exhibition hall with many booths",
+      "photographer": "Euronewsweek Media",
+      "source": "https://unsplash.com/photos/KVvEpFVq_-U",
+      "files": [
+        "event-1-480.avif",
+        "event-1-480.webp",
+        "event-1-960.avif",
+        "event-1-960.webp",
+        "event-1-1440.avif",
+        "event-1-1440.webp"
+      ]
+    },
+    {
+      "key": "tender-1",
+      "alt": "Aerial view of a coastal highway interchange beside a city",
+      "photographer": "Drone Master",
+      "source": "https://unsplash.com/photos/5TZQdwl_h_U",
+      "files": [
+        "tender-1-480.avif",
+        "tender-1-480.webp",
+        "tender-1-960.avif",
+        "tender-1-960.webp",
+        "tender-1-1440.avif",
+        "tender-1-1440.webp"
+      ]
+    },
+    {
+      "key": "resource-1",
+      "alt": "Printed forms and a pen on a wooden desk",
+      "photographer": "2H Media",
+      "source": "https://unsplash.com/photos/PUd6C90Isp0",
+      "files": [
+        "resource-1-480.avif",
+        "resource-1-480.webp",
+        "resource-1-960.avif",
+        "resource-1-960.webp",
+        "resource-1-1440.avif",
+        "resource-1-1440.webp"
+      ]
+    },
+    {
+      "key": "resource-2",
+      "alt": "Forms, a pen and a plant on a wooden desk",
+      "photographer": "2H Media",
+      "source": "https://unsplash.com/photos/spScdgWY-_c",
+      "files": [
+        "resource-2-480.avif",
+        "resource-2-480.webp",
+        "resource-2-960.avif",
+        "resource-2-960.webp",
+        "resource-2-1440.avif",
+        "resource-2-1440.webp"
+      ]
+    },
+    {
+      "key": "resource-3",
+      "alt": "A laptop, notes and forms on a wooden desk",
+      "photographer": "2H Media",
+      "source": "https://unsplash.com/photos/3q4V539j_bw",
+      "files": [
+        "resource-3-480.avif",
+        "resource-3-480.webp",
+        "resource-3-960.avif",
+        "resource-3-960.webp",
+        "resource-3-1440.avif",
+        "resource-3-1440.webp"
+      ]
+    },
+    {
+      "key": "resource-4",
+      "alt": "A notebook and laptop on a work desk",
+      "photographer": "Yen Vu",
+      "source": "https://unsplash.com/photos/TdgfSyDoWBE",
+      "files": [
+        "resource-4-480.avif",
+        "resource-4-480.webp",
+        "resource-4-960.avif",
+        "resource-4-960.webp",
+        "resource-4-1440.avif",
+        "resource-4-1440.webp"
+      ]
+    },
+    {
+      "key": "tech-1",
+      "alt": "People coding at monitors in a workspace",
+      "photographer": "Compagnons",
+      "source": "https://unsplash.com/photos/Im_cQ6hQo10",
+      "files": [
+        "tech-1-480.avif",
+        "tech-1-480.webp",
+        "tech-1-960.avif",
+        "tech-1-960.webp",
+        "tech-1-1440.avif",
+        "tech-1-1440.webp"
+      ]
+    },
+    {
+      "key": "tech-2",
+      "alt": "People working on laptops at a table",
+      "photographer": "Annie Spratt",
+      "source": "https://unsplash.com/photos/QckxruozjRg",
+      "files": [
+        "tech-2-480.avif",
+        "tech-2-480.webp",
+        "tech-2-960.avif",
+        "tech-2-960.webp",
+        "tech-2-1440.avif",
+        "tech-2-1440.webp"
+      ]
+    },
+    {
+      "key": "manufacturing-1",
+      "alt": "A worker in a factory handling equipment",
+      "photographer": "Alireza Hatami",
+      "source": "https://unsplash.com/photos/zekShM5_K64",
+      "files": [
+        "manufacturing-1-480.avif",
+        "manufacturing-1-480.webp",
+        "manufacturing-1-960.avif",
+        "manufacturing-1-960.webp",
+        "manufacturing-1-1440.avif",
+        "manufacturing-1-1440.webp"
+      ]
+    },
+    {
+      "key": "manufacturing-2",
+      "alt": "Workers sewing textiles in a large factory",
+      "photographer": "EqualStock",
+      "source": "https://unsplash.com/photos/dh1EDCiQ6lg",
+      "files": [
+        "manufacturing-2-480.avif",
+        "manufacturing-2-480.webp",
+        "manufacturing-2-960.avif",
+        "manufacturing-2-960.webp",
+        "manufacturing-2-1440.avif",
+        "manufacturing-2-1440.webp"
+      ]
+    },
+    {
+      "key": "food-1",
+      "alt": "People grilling satay at an outdoor food stall",
+      "photographer": "Kelvin Zyteng",
+      "source": "https://unsplash.com/photos/dbncYfDL1aE",
+      "files": [
+        "food-1-480.avif",
+        "food-1-480.webp",
+        "food-1-960.avif",
+        "food-1-960.webp",
+        "food-1-1440.avif",
+        "food-1-1440.webp"
+      ]
+    },
+    {
+      "key": "food-2",
+      "alt": "A cook at a street food stall",
+      "photographer": "Kishor",
+      "source": "https://unsplash.com/photos/ak54gAwKBKk",
+      "files": [
+        "food-2-480.avif",
+        "food-2-480.webp",
+        "food-2-960.avif",
+        "food-2-960.webp",
+        "food-2-1440.avif",
+        "food-2-1440.webp"
+      ]
+    },
+    {
+      "key": "agriculture-1",
+      "alt": "Two people working with a laptop outside a greenhouse",
+      "photographer": "Land O'Lakes, Inc.",
+      "source": "https://unsplash.com/photos/JUivXruBs2U",
+      "files": [
+        "agriculture-1-480.avif",
+        "agriculture-1-480.webp",
+        "agriculture-1-960.avif",
+        "agriculture-1-960.webp",
+        "agriculture-1-1440.avif",
+        "agriculture-1-1440.webp"
+      ]
+    },
+    {
+      "key": "agriculture-2",
+      "alt": "Two people tending plants in a greenhouse",
+      "photographer": "Vitaly Gariev",
+      "source": "https://unsplash.com/photos/vVT5-IhHl64",
+      "files": [
+        "agriculture-2-480.avif",
+        "agriculture-2-480.webp",
+        "agriculture-2-960.avif",
+        "agriculture-2-960.webp",
+        "agriculture-2-1440.avif",
+        "agriculture-2-1440.webp"
+      ]
+    },
+    {
+      "key": "trade-1",
+      "alt": "A container ship guided by tugboats in port",
+      "photographer": "william william",
+      "source": "https://unsplash.com/photos/NndKt2kF1L4",
+      "files": [
+        "trade-1-480.avif",
+        "trade-1-480.webp",
+        "trade-1-960.avif",
+        "trade-1-960.webp",
+        "trade-1-1440.avif",
+        "trade-1-1440.webp"
+      ]
+    },
+    {
+      "key": "trade-2",
+      "alt": "A woman working at a computer in a warehouse",
+      "photographer": "EqualStock",
+      "source": "https://unsplash.com/photos/F4jr9DQMyqc",
+      "files": [
+        "trade-2-480.avif",
+        "trade-2-480.webp",
+        "trade-2-960.avif",
+        "trade-2-960.webp",
+        "trade-2-1440.avif",
+        "trade-2-1440.webp"
+      ]
+    },
+    {
+      "key": "women-1",
+      "alt": "Four women meeting at a cafe table",
+      "photographer": "LinkedIn Sales Solutions",
+      "source": "https://unsplash.com/photos/IjkIOe-2fF4",
+      "files": [
+        "women-1-480.avif",
+        "women-1-480.webp",
+        "women-1-960.avif",
+        "women-1-960.webp",
+        "women-1-1440.avif",
+        "women-1-1440.webp"
+      ]
+    },
+    {
+      "key": "women-2",
+      "alt": "Two women collaborating in an office",
+      "photographer": "LinkedIn Sales Solutions",
+      "source": "https://unsplash.com/photos/46bom4lObsA",
+      "files": [
+        "women-2-480.avif",
+        "women-2-480.webp",
+        "women-2-960.avif",
+        "women-2-960.webp",
+        "women-2-1440.avif",
+        "women-2-1440.webp"
+      ]
+    },
+    {
+      "key": "youth-1",
+      "alt": "Young people working on laptops in an office",
+      "photographer": "Annie Spratt",
+      "source": "https://unsplash.com/photos/sggw4-qDD54",
+      "files": [
+        "youth-1-480.avif",
+        "youth-1-480.webp",
+        "youth-1-960.avif",
+        "youth-1-960.webp",
+        "youth-1-1440.avif",
+        "youth-1-1440.webp"
+      ]
+    },
+    {
+      "key": "youth-2",
+      "alt": "Colleagues laughing together at a laptop",
+      "photographer": "Cherrydeck",
+      "source": "https://unsplash.com/photos/rMILC1PIwM0",
+      "files": [
+        "youth-2-480.avif",
+        "youth-2-480.webp",
+        "youth-2-960.avif",
+        "youth-2-960.webp",
+        "youth-2-1440.avif",
+        "youth-2-1440.webp"
+      ]
+    },
+    {
+      "key": "energy-1",
+      "alt": "A technician installing a solar panel",
+      "photographer": "Markus Spiske",
+      "source": "https://unsplash.com/photos/rNn_TU8dvoY",
+      "files": [
+        "energy-1-480.avif",
+        "energy-1-480.webp",
+        "energy-1-960.avif",
+        "energy-1-960.webp",
+        "energy-1-1440.avif",
+        "energy-1-1440.webp"
+      ]
+    },
+    {
+      "key": "energy-2",
+      "alt": "A worker in a safety vest and hard hat at a solar site",
+      "photographer": "Sikwe Scarter",
+      "source": "https://unsplash.com/photos/hBE96YanOlM",
+      "files": [
+        "energy-2-480.avif",
+        "energy-2-480.webp",
+        "energy-2-960.avif",
+        "energy-2-960.webp",
+        "energy-2-1440.avif",
+        "energy-2-1440.webp"
+      ]
+    }
+  ]
+}

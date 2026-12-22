@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import HalalDeclarationCard from '@/components/directory/HalalDeclarationCard';
 import ProfileLayout from '@/components/public/ProfileLayout';
 import Icon from '@/components/ui/Icon';
-import Tag, { initialsOf, paletteFor } from '@/components/ui/Tag';
+import { initialsOf, paletteFor } from '@/components/ui/Tag';
+import VerifiedMark from '@/components/ui/VerifiedMark';
 import { catLabel } from '@/lib/category';
 import { halalChips } from '@/lib/halal';
 import type { CategoryRow } from '@/lib/category-ui';
@@ -110,7 +111,7 @@ export default async function ListingView({
         <div className="profile-id">
           <span style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
             <H id="listing-name">{data.name}</H>
-            {reviewed.length > 0 ? <Tag tone="green">{t('dir2.reviewedTag')}</Tag> : <Tag tone="gray">{t('dir2.notReviewed')}</Tag>}
+            {reviewed.length > 0 ? <VerifiedMark label={t('dir2.verifiedLabel')} size={24} /> : null}
           </span>
           <span className="mut" style={{ fontSize: '0.95rem' }}>
             {[cat, place].filter(Boolean).join(' · ')}
@@ -263,23 +264,23 @@ export default async function ListingView({
   const aside = (
     <>
       <div className="card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="review-wording">
-        <strong style={{ fontSize: '1rem' }}>{t('dir2.reviewedHeading')}</strong>
         {reviewed.length > 0 ? (
-          reviewed.map((c) => (
-            <span key={c.claim_type} className="checkrow">
-              <Icon name="check" size={18} stroke={2.6} />
-              <span>
-                {t('preview.reviewedOn', {
-                  date: fmt.dateTime(new Date(c.decided_at as string), { dateStyle: 'medium', timeZone: 'UTC' }),
-                  scope: t(`claimScope.${c.claim_type}`),
-                })}
+          <>
+            <strong style={{ fontSize: '1rem' }}>{t('dir2.reviewedHeading')}</strong>
+            {reviewed.map((c) => (
+              <span key={c.claim_type} className="checkrow">
+                <Icon name="check" size={18} stroke={2.6} />
+                <span>
+                  {t('preview.reviewedOn', {
+                    date: fmt.dateTime(new Date(c.decided_at as string), { dateStyle: 'medium', timeZone: 'UTC' }),
+                    scope: t(`claimScope.${c.claim_type}`),
+                  })}
+                </span>
               </span>
-            </span>
-          ))
-        ) : (
-          <span>{t('dir.notReviewed')}</span>
-        )}
-        <span className="mut" style={{ fontSize: '0.8125rem', lineHeight: 1.5, borderTop: '1px solid #f3ebdc', paddingTop: 10 }}>
+            ))}
+          </>
+        ) : null}
+        <span className="mut" style={{ fontSize: '0.8125rem', lineHeight: 1.5, ...(reviewed.length > 0 ? { borderTop: '1px solid #f3ebdc', paddingTop: 10 } : {}) }}>
           {t('dir.reviewLimit')} {t('dir2.reviewNote')}
         </span>
       </div>

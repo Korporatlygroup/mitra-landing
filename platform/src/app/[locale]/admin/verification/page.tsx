@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
+import { AdminPager, AdminSearch } from '@/components/admin/AdminListControls';
 import ClaimReview from '@/components/admin/ClaimReview';
 import RouteDrawer from '@/components/admin/RouteDrawer';
 import DataTable from '@/components/shared/DataTable';
@@ -8,6 +9,7 @@ import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import TabsNav from '@/components/shared/TabsNav';
 import { Link } from '@/i18n/navigation';
+import { adminHref, adminListState, adminSlice } from '@/lib/admin-list';
 import { pageTitle } from '@/lib/metadata';
 import { retryStuckScansAction } from './actions';
 import { claimStatusFilterSchema, uuidSchema } from '@/lib/schemas';
@@ -51,7 +53,9 @@ export default async function AdminVerificationPage({
   const claimParam = uuidSchema.safeParse(sp.claim);
   const [items, counts] = await Promise.all([listQueue(session.supabase, filter), queueCounts(session.supabase)]);
   const openCount = (counts.submitted ?? 0) + (counts.in_review ?? 0);
-  const closeHref = `/admin/verification?status=${filter}`;
+  const list = adminListState(sp);
+  const shown = adminSlice(items, list, (c) => `${c.org_name} ${t(`claimTypes.${c.claim_type}`)}`);
+  const closeHref = adminHref('/admin/verification', { status: filter, q: list.q, page: shown.page });
 
   return (
     <>
@@ -68,7 +72,9 @@ export default async function AdminVerificationPage({
         ]}
       />
 
-      {items.length === 0 ? (
+      <AdminSearch locale={locale} action="/admin/verification" q={list.q} total={shown.total} keep={{ status: filter }} />
+
+      {shown.total === 0 ? (
         <EmptyState icon="shield" title={t('adminVer.empty')} text={t('adm2.queueSub')} />
       ) : (
         <DataTable
@@ -80,7 +86,7 @@ export default async function AdminVerificationPage({
             { key: 'waiting', label: t('adm2.waiting') },
             { key: 'action', label: t('adm2.review') },
           ]}
-          rows={items.map((c) => ({
+          rows={shown.rows.map((c) => ({
             id: c.id,
             highlight: claimParam.success && claimParam.data === c.id,
             cells: {
@@ -94,7 +100,7 @@ export default async function AdminVerificationPage({
                   <span style={c.age_days >= 3 ? { color: 'var(--tag-coral)', fontWeight: 700 } : undefined}>{t('adminVer.ageDays', { days: c.age_days })}</span>
                 ),
               action: (
-                <Link href={`/admin/verification?status=${filter}&claim=${c.id}`} className="btn btn-secondary btn-sm" aria-label={`${t('adm2.review')}: ${c.org_name}`}>
+                <Link href={adminHref('/admin/verification', { status: filter, q: list.q, page: shown.page, claim: c.id })} className="btn btn-secondary btn-sm" aria-label={`${t('adm2.review')}: ${c.org_name}`}>
                   {t('adm2.review')}
                 </Link>
               ),
@@ -102,6 +108,7 @@ export default async function AdminVerificationPage({
           }))}
         />
       )}
+      <AdminPager locale={locale} path="/admin/verification" page={shown.page} pages={shown.pages} params={{ status: filter, q: list.q }} />
 
       {claimParam.success ? (
         <RouteDrawer title={t('adminVer.title')} closeHref={closeHref}>

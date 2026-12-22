@@ -1,9 +1,11 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
+import { AdminPager, AdminSearch } from '@/components/admin/AdminListControls';
 import { SelectField } from '@/components/Field';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import { Link } from '@/i18n/navigation';
+import { adminListState, adminSlice } from '@/lib/admin-list';
 import { pageTitle } from '@/lib/metadata';
 import { requireModerator } from '@/server/reviewer';
 import { getRequestForModeration, listOpenReports } from '@/server/services/directory';
@@ -13,8 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageTitle((await params).locale, 'adminList.reportsTitle');
 }
 
-export default async function AdminReportsPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AdminReportsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale } = await params;
+  const list = adminListState(await searchParams);
   const { session, canReviewListings, canModerateRequests } = await requireModerator(locale, '/admin/reports');
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
@@ -29,8 +32,9 @@ export default async function AdminReportsPage({ params }: { params: Promise<{ l
     );
   }
   const reports = await listOpenReports(session.supabase);
+  const paged = adminSlice(reports, list, (r) => `${r.note ?? ''} ${r.reason} ${r.target_type}`);
   const cards = await Promise.all(
-    reports.map(async (r) => ({ r, req: r.request_id && canModerateRequests ? await getRequestForModeration(session.supabase, r.request_id) : null })),
+    paged.rows.map(async (r) => ({ r, req: r.request_id && canModerateRequests ? await getRequestForModeration(session.supabase, r.request_id) : null })),
   );
 
   return (
@@ -44,6 +48,7 @@ export default async function AdminReportsPage({ params }: { params: Promise<{ l
           </Link>
         }
       />
+      <AdminSearch locale={locale} action="/admin/reports" q={list.q} total={paged.total} />
       {cards.length === 0 ? (
         <EmptyState icon="flag" title={t('adminList.noReports')} text={t('adminList.reportsIntro')} />
       ) : (
@@ -84,6 +89,7 @@ export default async function AdminReportsPage({ params }: { params: Promise<{ l
           ))}
         </ul>
       )}
+      <AdminPager locale={locale} path="/admin/reports" page={paged.page} pages={paged.pages} params={{ q: list.q }} />
     </>
   );
 }

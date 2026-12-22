@@ -6,7 +6,7 @@ type Tree = { [k: string]: string | Tree };
 const cache: Record<string, Tree> = {};
 
 /** Looks a message up by dotted key in messages/<locale>.json (read at run time; the app owns the files). */
-export function msg(locale: 'en' | 'ta' | 'ms', key: string, vars: Record<string, string> = {}): string {
+export function msg(locale: 'en' | 'ta' | 'ms' | 'zh-Hans', key: string, vars: Record<string, string> = {}): string {
   if (!cache[locale]) {
     const read = (f: string) => JSON.parse(fs.readFileSync(path.join(platformDir, 'messages', f), 'utf8')) as Tree;
     // main file plus the Phase 5 area files (messages/p5/<area>.<locale>.json), merged by top-level namespace like src/i18n/messages.ts
@@ -24,9 +24,15 @@ export function msg(locale: 'en' | 'ta' | 'ms', key: string, vars: Record<string
     // Phase 7 completion strings (messages/p7/<area>.<locale>.json) extend the gov namespace
     const withP7 = ['user', 'admin'].reduce((acc, x) => merge(acc, read(`p7/${x}.${locale}.json`)), withRd);
     // deals strings (labels the plan changed) are merged last, exactly as src/i18n/messages.ts does
-    cache[locale] = merge(merge(merge(withP7, read(`deals/${locale}.json`)), read(`match/${locale}.json`)), read(`work/${locale}.json`));
+    cache[locale] = merge(merge(merge(merge(withP7, read(`deals/${locale}.json`)), read(`match/${locale}.json`)), read(`work/${locale}.json`)), read(`public/${locale}.json`));
     // Government assistance workspace strings (gov.hub.*)
     merge(cache[locale]!, read(`gov/${locale}.json`));
+    merge(cache[locale]!, read(`member/${locale}.json`));
+    merge(cache[locale]!, read(`membership/${locale}.json`));
+    // registration improvements (reg.*)
+    merge(cache[locale]!, read(`reg/${locale}.json`));
+    // administration screens (adminUx.*): src/i18n/messages.ts merges messages/adminux/<locale>.json
+    merge(cache[locale]!, read(`adminux/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];
   for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;

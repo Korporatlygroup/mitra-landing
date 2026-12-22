@@ -36,7 +36,7 @@ describe('message files', () => {
   it('Tamil strings contain Tamil script', () => {
     const exempt = new Set(['_meta', 'common.appName', 'common.langEn', 'common.langMs', 'common.langMsFull']);
     for (const [k, v] of Object.entries(ft)) {
-      if (exempt.has(k)) continue;
+      if (exempt.has(k) || k.endsWith('.price')) continue; // prices are numerals, e.g. RM399
       expect(/[஀-௿]/.test(String(v)), k).toBe(true);
     }
   });
@@ -56,6 +56,7 @@ describe('message files', () => {
     let same = 0;
     for (const [k, v] of Object.entries(fm)) {
       if (k === 'common.langTa' || k === 'common.langTaFull') continue;
+      if (k.endsWith('.price')) continue; // prices are numerals, identical in every language
       expect(/[஀-௿]/.test(String(v)), k).toBe(false);
       if (String(v) === String(fe[k])) same++;
     }

@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { hreflangLanguages } from '@/lib/alternates';
 import DirectorySearch from '@/components/directory/DirectorySearch';
 import BusinessCard from '@/components/public/BusinessCard';
 import PageHeader from '@/components/shared/PageHeader';
@@ -16,7 +17,7 @@ import { siteOrigin } from '@/lib/insights';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale;
   const url = `${siteOrigin()}/${locale}/directory`;
-  return { ...(await pageTitle(locale, 'dir.title')), description: 'Find verified Malaysian businesses, suppliers and services by category and state.', robots: { index: true, follow: true }, alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}/directory`])) }, openGraph: { type: 'website', url, title: 'Malaysian business directory | INOK', description: 'Find verified Malaysian businesses, suppliers and services.' } };
+  return { ...(await pageTitle(locale, 'dir.title')), description: 'Find verified Malaysian businesses, suppliers and services by category and state.', robots: { index: true, follow: true }, alternates: { canonical: url, languages: hreflangLanguages(`/directory`) }, openGraph: { type: 'website', url, title: 'Malaysian business directory | INOK', description: 'Find verified Malaysian businesses, suppliers and services.' } };
 }
 
 type Search = Parameters<typeof searchListings>[1];

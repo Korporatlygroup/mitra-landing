@@ -1,0 +1,48 @@
+{
+  "membership": {
+    "nav": "Harga & Keahlian",
+    "metaTitle": "Harga & Keahlian",
+    "metaDescription": "Keahlian INOK: Keahlian Pengasas ialah RM0 semasa beta (RM99 setahun selepas beta). Keahlian Standard ialah RM399 setahun selepas pelancaran.",
+    "heading1": "Mulakan perjalanan perniagaan anda.",
+    "heading2": "Berkembang bersama INOK.",
+    "lead": "Bina profil perniagaan anda, berhubung dengan rakan kongsi dan temui peluang, semuanya dalam satu keahlian.",
+    "plansLabel": "Pelan keahlian",
+    "founding": {
+      "name": "Keahlian Pengasas",
+      "tag": "Akses beta",
+      "price": "RM0",
+      "priceNote": "semasa beta",
+      "after": "RM99/tahun selepas beta",
+      "blurb": "Mulakan dengan akses ahli penuh dan bantu membentuk INOK.",
+      "cta": "Cipta profil percuma anda",
+      "note": "Tiada kad kredit diperlukan semasa beta. Tiada caj automatik apabila beta tamat."
+    },
+    "standard": {
+      "name": "Keahlian Standard",
+      "tag": "Selepas pelancaran",
+      "price": "RM399",
+      "priceNote": "/ tahun",
+      "after": "Keahlian tahunan",
+      "blurb": "Akses komuniti dan alat perniagaan yang sama selepas beta.",
+      "cta": "Daftar minat",
+      "note": "Keahlian berbayar belum tersedia. Daftarkan minat anda dan kami akan memaklumkan apabila dibuka."
+    },
+    "benefits": {
+      "profile": "Cipta dan urus profil perniagaan",
+      "discover": "Temui perniagaan dan pembekal",
+      "government": "Akses maklumat program kerajaan",
+      "matching": "Padanan peluang yang diperibadikan",
+      "messaging": "Pesanan dan sebut harga perniagaan",
+      "readiness": "Alat kesediaan perniagaan",
+      "resources": "Sumber ahli dan pandangan perniagaan"
+    },
+    "footnote": "Penyenaraian perniagaan awam kekal tertakluk kepada proses semakan sedia ada.",
+    "settings": {
+      "title": "Keahlian dan bil",
+      "intro": "Butiran keahlian anda akan dipaparkan di sini.",
+      "planChosen": "Pelan dipilih: {plan}",
+      "pending": "Keahlian beta mengikut pengesahan biasa dan kelulusan kohort. Tiada caj dikenakan.",
+      "viewPlans": "Lihat pelan keahlian"
+    }
+  }
+}

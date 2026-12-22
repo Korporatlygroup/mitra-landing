@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createBusinessOwner, orgPath } from './support/biz';
 import { addMember, createUser, sql, uniq } from './support/db';
 import { msg } from './support/i18n';
-import { createOrgUi, expectNoHorizontalScroll, loginUi } from './support/ui';
+import { createOrgUi, expectNoHorizontalScroll, loginUi, switchLanguageUi } from './support/ui';
 
 // E45: realistic mistakes and detours with synthetic accounts, on a phone (360px) and a desktop: leaving forms incomplete,
 // invalid input, switching language halfway, resuming a request, missing permission, empty states. Not user research.
@@ -70,8 +70,7 @@ test('E45 seller: empty states, incomplete and invalid forms, portfolio add, pre
   await axe(page, 'listing editor with a portfolio example');
 
   // switch language halfway: same page, same saved values, Bahasa Melayu labels (the workspace tucks the switcher in the account menu)
-  await page.getByRole('button', { name: msg('en', 'ws.accountMenu'), exact: true }).click();
-  await page.getByRole('navigation', { name: t('common.languageLabel') }).getByRole('link', { name: msg('en', 'common.langMsFull') }).click();
+  await switchLanguageUi(page, 'Bahasa Melayu');
   await expect(page).toHaveURL(/\/ms\/orgs\/.*\/business\/listing/);
   await expect(page.locator('#headline')).toHaveValue('Home cooked meals for offices');
   await expect(page.locator('#pf_title_0')).toHaveValue(`Office lunch for 60 ${tag}`);

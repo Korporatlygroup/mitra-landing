@@ -164,6 +164,42 @@
         "financing": "Pembiayaan perniagaan"
       },
       "submit": "Rekod keputusan"
+    },
+    "dash": {
+      "tileNews": "Draf berita dan dalam semakan",
+      "tileReports": "Laporan untuk ditangani",
+      "tileReviews": "Ulasan untuk disederhanakan",
+      "tileDuplicates": "Kemungkinan pendua",
+      "tileRequests": "Permintaan data",
+      "tileIssues": "Isu pesanan",
+      "sumWaiting": "{n} item menunggu dalam baris gilir yang anda boleh lihat.",
+      "sumClear": "Tiada apa-apa menunggu dalam baris gilir yang anda boleh lihat.",
+      "queues": "Baris gilir",
+      "noAccess": "Tidak tersedia untuk peranan anda",
+      "openQueue": "Buka baris gilir",
+      "nothing": "Tiada yang menunggu",
+      "recent": "Aktiviti terkini yang direkodkan",
+      "allActivity": "Sejarah audit",
+      "noActivity": "Belum ada aktiviti direkodkan."
+    },
+    "list": {
+      "searchLabel": "Cari dalam senarai ini",
+      "searchPlaceholder": "Cari mengikut nama",
+      "search": "Cari",
+      "results": "{n} hasil",
+      "clear": "Kosongkan carian",
+      "pager": "Halaman",
+      "prev": "Sebelumnya",
+      "next": "Seterusnya",
+      "page": "Halaman {n}",
+      "technical": "Rekod teknikal (pentadbir sahaja)",
+      "verification": "Pengesahan",
+      "publication": "Penerbitan",
+      "verificationHidden": "Tidak dipaparkan untuk peranan anda",
+      "verificationDocs": "{n} dokumen diluluskan",
+      "verificationNone": "Tiada dokumen diluluskan",
+      "verificationNote": "Daripada semakan dokumen. Berasingan daripada kelengkapan profil dan penerbitan.",
+      "previousDecisions": "Keputusan terdahulu"
     }
   }
 }

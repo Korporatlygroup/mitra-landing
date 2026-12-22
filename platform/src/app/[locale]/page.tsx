@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { hreflangLanguages } from '@/lib/alternates';
 import ScopedMessages from '@/components/ScopedMessages';
 import AppHome from '@/components/home/AppHome';
 import BusinessCard from '@/components/public/BusinessCard';
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const common = await getTranslations({ locale, namespace: 'common' });
   // The layout's title template does not apply to its own index page, so compose it here.
   const url = `${siteOrigin()}/${locale}`;
-  return { title: { absolute: `${nav('home')} | ${common('appName')}` }, description: 'INOK helps Malaysian businesses discover verified suppliers, government assistance, financing and business opportunities.', robots: { index: true, follow: true }, alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}`])) }, openGraph: { type: 'website', url, title: `${common('appName')} | Business opportunities in Malaysia`, description: 'Discover verified suppliers, government assistance, financing and business opportunities.' } };
+  return { title: { absolute: `${nav('home')} | ${common('appName')}` }, description: 'INOK helps Malaysian businesses discover verified suppliers, government assistance, financing and business opportunities.', robots: { index: true, follow: true }, alternates: { canonical: url, languages: hreflangLanguages(``) }, openGraph: { type: 'website', url, title: `${common('appName')} | Business opportunities in Malaysia`, description: 'Discover verified suppliers, government assistance, financing and business opportunities.' } };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -99,9 +100,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <strong>{t('home2.floatBizName')}</strong>
                 <span className="mut" style={{ fontSize: '0.8125rem' }}>
                   {t('home2.floatBizMeta')}
-                </span>
-                <span style={{ display: 'flex', gap: 6, marginTop: 4 }}>
-                  <Tag tone="green">{t('dir2.reviewedTag')}</Tag>
                 </span>
               </div>
             </div>

@@ -164,6 +164,42 @@
         "financing": "Business financing"
       },
       "submit": "Record decision"
+    },
+    "dash": {
+      "tileNews": "News drafts and in review",
+      "tileReports": "Reports to handle",
+      "tileReviews": "Reviews to moderate",
+      "tileDuplicates": "Possible duplicates",
+      "tileRequests": "Data requests",
+      "tileIssues": "Order issues",
+      "sumWaiting": "{n} items are waiting across the queues you can see.",
+      "sumClear": "Nothing is waiting in the queues you can see.",
+      "queues": "Queues",
+      "noAccess": "Not available to your role",
+      "openQueue": "Open queue",
+      "nothing": "Nothing waiting",
+      "recent": "Latest recorded activity",
+      "allActivity": "Audit history",
+      "noActivity": "No activity recorded yet."
+    },
+    "list": {
+      "searchLabel": "Search this list",
+      "searchPlaceholder": "Search by name",
+      "search": "Search",
+      "results": "{n} results",
+      "clear": "Clear search",
+      "pager": "Pages",
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {n}",
+      "technical": "Technical record (administrators only)",
+      "verification": "Verification",
+      "publication": "Publication",
+      "verificationHidden": "Not shown for your role",
+      "verificationDocs": "{n} documents approved",
+      "verificationNone": "No approved documents",
+      "verificationNote": "From the document review. Separate from profile completeness and publication.",
+      "previousDecisions": "Previous decisions"
     }
   }
 }

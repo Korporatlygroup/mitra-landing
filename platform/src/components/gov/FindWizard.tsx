@@ -2,6 +2,7 @@
 
 import { Banknote, Cpu, GraduationCap, Globe, TrendingUp, Wallet, Wrench, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import TurnoverClass from '@/components/reg/TurnoverClass';
 import { useEffect, useState } from 'react';
 import { saveGovProfileAction } from '@/app/[locale]/business-help/actions';
 import { FormMessage, SubmitButton, useRestoringAction } from '@/components/ActionForm';
@@ -225,7 +226,7 @@ export default function FindWizard({ locale, orgId, profile, need }: { locale: s
           <div className="wiz-grid">
             {num('funding_amount', 'funding_amount', t('biz.amount'), v.funding_amount, 100000000)}
             {num('paid_up_capital', 'paid_up_capital', t('biz.paidUp'), v.paid_up_capital, 2000000000)}
-            {num('annual_turnover', 'annual_turnover', t('biz.turnover'), v.annual_turnover, 2000000000)}
+            <TurnoverClass label={t('biz.turnover')} value={v.annual_turnover} industries={v.industries?.length ? v.industries : v.sector ? [v.sector] : []} />
           </div>
         </fieldset>
         <fieldset>

@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { switchOrgAction } from '@/app/[locale]/orgs/actions';
 import AccountMenu from '@/components/AccountMenu';
-import LocaleSwitcher from '@/components/LocaleSwitcher';
 import Icon from '@/components/ui/Icon';
 import Logo from '@/components/ui/Logo';
 import { usePopover } from '@/components/ui/Overlay';
@@ -356,7 +355,7 @@ export default function WorkspaceChrome(p: ChromeProps) {
                 </>
               )}
             </Disclosure>
-            <AccountMenu initials={p.initials} name={p.userName} email={p.userEmail} variant="workspace" mainSiteUrl={p.mainSiteUrl} language={<Suspense fallback={null}><LocaleSwitcher /></Suspense>} />
+            <AccountMenu initials={p.initials} name={p.userName} email={p.userEmail} variant="workspace" mainSiteUrl={p.mainSiteUrl} />
           </div>
         </div>
       </header>
