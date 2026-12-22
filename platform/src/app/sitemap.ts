@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${origin}/${l}/news`, changeFrequency: 'daily' as const },
     { url: `${origin}/${l}/directory`, changeFrequency: 'daily' as const },
     { url: `${origin}/${l}/opportunities`, changeFrequency: 'daily' as const },
+    { url: `${origin}/${l}/membership`, changeFrequency: 'monthly' as const },
   ]);
   const { supabase } = await getOptionalUser();
   if (!supabase) return hubs;
