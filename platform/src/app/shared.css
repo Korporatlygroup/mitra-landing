@@ -207,3 +207,21 @@
   .wiz-nav .btn, .wiz .btn { min-height: 44px; }
 }
 .opc a:focus-visible, .opc button:focus-visible, .pgn-i:focus-visible, .afc-chip:focus-visible, .fp-toggle:focus-visible, .wiz-steps button:focus-visible, .opp-cats a:focus-visible, .dtl a:focus-visible, .dtl button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* Profile completeness (admin): amber = something is missing, green = complete. Icon and words always accompany the colour. */
+.compl { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 0.8125rem; font-weight: 700; line-height: 1.3; border: 1px solid transparent; }
+.compl-complete { color: var(--tag-green); background: var(--tag-green-bg); border-color: #86d9a3; }
+.compl-incomplete { color: var(--tag-gold); background: var(--tag-gold-bg); border-color: #f2c46b; }
+.compl-panel { border-radius: 14px; padding: 16px 18px; margin: 16px 0; border: 1px solid var(--line); border-left-width: 6px; background: #fff; }
+.compl-panel.compl-p-incomplete { border-left-color: #d9961a; }
+.compl-panel.compl-p-complete { border-left-color: #2f9e5b; }
+.compl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; justify-content: space-between; }
+.compl-head h2 { margin: 0; font-size: 1.0625rem; }
+.compl-note { margin: 8px 0 0; color: var(--muted); font-size: 0.875rem; }
+.compl-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.compl-list li { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; }
+.compl-list .ic { flex: none; }
+.compl-list .ok { color: var(--tag-green); }
+.compl-list .gap { color: var(--tag-gold); font-weight: 600; }
+.compl-count { font-size: 0.8125rem; color: var(--muted); }
+.compl-cell { display: grid; gap: 4px; justify-items: start; }
