@@ -244,6 +244,16 @@ export const AREA_PATHS: Record<string, string[]> = {
     "ws.tabs",
     "ws.workspace"
   ],
+  "settings": [
+    "orgs.create",
+    "ws.collapse",
+    "ws.notifications",
+    "ws.openMenu",
+    "ws.search",
+    "ws.tabMore",
+    "ws.tabs",
+    "ws.workspace"
+  ],
   "signup": [
     "@actions"
   ],
