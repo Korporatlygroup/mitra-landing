@@ -184,9 +184,9 @@
     },
     "list": {
       "searchLabel": "Search this list",
-      "searchPlaceholder": "Search by name",
+      "searchPlaceholder": "Type to search",
       "search": "Search",
-      "results": "{n} results",
+      "results": "Results: {n}",
       "clear": "Clear search",
       "pager": "Pages",
       "prev": "Previous",
@@ -199,7 +199,9 @@
       "verificationDocs": "{n} documents approved",
       "verificationNone": "No approved documents",
       "verificationNote": "From the document review. Separate from profile completeness and publication.",
-      "previousDecisions": "Previous decisions"
+      "previousDecisions": "Previous decisions",
+      "reviewPending": "Waiting for review",
+      "reviewFlagged": "Flagged"
     }
   }
 }

@@ -184,7 +184,7 @@
     },
     "list": {
       "searchLabel": "இந்தப் பட்டியலில் தேடு",
-      "searchPlaceholder": "பெயரால் தேடு",
+      "searchPlaceholder": "தேட தட்டச்சு செய்யவும்",
       "search": "தேடு",
       "results": "{n} முடிவுகள்",
       "clear": "தேடலை அழி",
@@ -199,7 +199,9 @@
       "verificationDocs": "{n} ஆவணங்கள் அங்கீகரிக்கப்பட்டன",
       "verificationNone": "அங்கீகரிக்கப்பட்ட ஆவணங்கள் இல்லை",
       "verificationNote": "ஆவண மதிப்பாய்விலிருந்து. சுயவிவர முழுமை மற்றும் வெளியீட்டிலிருந்து தனியானது.",
-      "previousDecisions": "முந்தைய முடிவுகள்"
+      "previousDecisions": "முந்தைய முடிவுகள்",
+      "reviewPending": "மதிப்பாய்வுக்காகக் காத்திருக்கிறது",
+      "reviewFlagged": "குறிக்கப்பட்டது"
     }
   }
 }

@@ -184,7 +184,7 @@
     },
     "list": {
       "searchLabel": "Cari dalam senarai ini",
-      "searchPlaceholder": "Cari mengikut nama",
+      "searchPlaceholder": "Taip untuk mencari",
       "search": "Cari",
       "results": "{n} hasil",
       "clear": "Kosongkan carian",
@@ -199,7 +199,9 @@
       "verificationDocs": "{n} dokumen diluluskan",
       "verificationNone": "Tiada dokumen diluluskan",
       "verificationNote": "Daripada semakan dokumen. Berasingan daripada kelengkapan profil dan penerbitan.",
-      "previousDecisions": "Keputusan terdahulu"
+      "previousDecisions": "Keputusan terdahulu",
+      "reviewPending": "Menunggu semakan",
+      "reviewFlagged": "Ditandakan"
     }
   }
 }
