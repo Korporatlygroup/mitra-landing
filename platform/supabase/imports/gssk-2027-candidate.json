@@ -1,0 +1,52 @@
+{
+  "external_key": "gssk-2027",
+  "name": "Geran Sokongan Sektor Kebudayaan (GSSK) 2027",
+  "description": "Cultural Sector Support Grant 2027 provides partial financial support for eligible arts, culture, heritage and creative-industry programmes and events in Malaysia. It is not intended to cover the full cost of an event.",
+  "funding_type": "grant",
+  "amount_max": "300000",
+  "currency": "MYR",
+  "application_channel": "online",
+  "application_url": "https://e-insentif.motac.gov.my/",
+  "info_url": "https://www.motac.gov.my/pengumuman/geran-sokongan-sektor-kebudayaan-gssk-2027/",
+  "opens_on": "2026-12-17",
+  "closes_on": "2027-05-31",
+  "application_status": "open",
+  "documents": [
+    "Latest GSSK 2027 guidelines and supporting documents from MOTAC",
+    "Valid registration and supporting corporate, organisation or cooperative information as applicable",
+    "Malay-language proposal paper describing the programme, budget, objectives, audience, promotion and expected impact",
+    "Evidence of venue or local-authority approval where applicable",
+    "One printed copy submitted to the MOTAC secretariat within 10 days after the online application"
+  ],
+  "terms": [
+    "Responsible department: Bahagian Dasar Kebudayaan, Ministry of Tourism, Arts and Culture Malaysia (MOTAC)",
+    "Programme implementation period: 17 January 2027 to 15 October 2027",
+    "Eligible applicants: active registered arts, culture and heritage NGOs or associations; registered non-profit organisations; registered cooperatives whose objectives include arts, culture or heritage; experienced private companies established for at least one year whose constitution includes arts, culture or heritage; and other government-registered entities endorsed by MOTAC",
+    "Not eligible: government ministries, departments, statutory bodies or agencies; federal or state GLCs and government-owned companies; MAKUM; unregistered organisations; political or religious organisations; individuals; entities with outstanding MOTAC-related debts; and government-blacklisted entities",
+    "Eligible activities are physical or digital programmes held in Malaysia during 2027, including exhibitions or expos, festivals or carnivals, performances, competitions, conferences, seminars, workshops, symposiums, colloquia and other MOTAC-endorsed equivalents",
+    "Activities must align with arts, culture and heritage, including language and literature, gastronomy, martial arts, festivals, crafts, traditional clothing, visual arts, digital or immersive media, music, dance, theatre, design and related local heritage fields",
+    "Funding is partial support and does not cover the full cost of the programme or event",
+    "The applicant must have working capital covering at least 5% of total event or programme cost",
+    "Each entity may receive consideration for up to two applications; a second application is considered only after the first programme report is complete and must have different content",
+    "Applications for programmes already in progress or completed are not considered",
+    "Programmes must not include unlawful, extremist, hateful, discriminatory, political-party, sexual, tobacco, vaping, drug, gambling or alcohol-related content, or content contrary to public order or national interests",
+    "A programme must not begin before MOTAC issues the Surat Setuju Terima (SST)",
+    "Applications are subject to the remaining allocation",
+    "The proposal must be in Bahasa Melayu; MOTAC may contact applicants for a presentation if required"
+  ],
+  "rules": [],
+  "review_notes": [
+    "Confirmed from MOTAC announcement dated 10 December 2026: name, agency, department, dates, ceiling, partial-support nature and portal.",
+    "2027 guidelines and appendices were retrieved from the MOTAC-linked Google Drive folder on 18 December 2026; eligibility and conditions are transcribed from the 2027 documents, not carried over from 2026.",
+    "Organisation type, constitutional-objective, debt and blacklisting conditions require documentary or agency assessment and are intentionally not machine-matched."
+  ],
+  "extraction_status": "complete",
+  "category": "grants_funding",
+  "beneficiary_type": "organisation",
+  "sectors": ["arts", "culture", "heritage", "creative_industries"],
+  "states": ["Malaysia"],
+  "opportunity_type": "grant",
+  "funding_purposes": [],
+  "provider_country": "Malaysia",
+  "eligible_countries": ["Malaysia"]
+}
