@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import CompletenessIndicator from '@/components/shared/CompletenessIndicator';
+import Icon from '@/components/ui/Icon';
 import ActionForm from '@/components/ActionForm';
 import ListingView from '@/components/ListingView';
 import { halalOf } from '@/lib/halal';
@@ -8,8 +10,10 @@ import { Link } from '@/i18n/navigation';
 import type { ListingLinks } from '@/lib/links';
 import { pageTitle } from '@/lib/metadata';
 import { uuidSchema } from '@/lib/schemas';
+import { profileCompleteness } from '@/lib/profile-completeness';
 import { requireModerator } from '@/server/reviewer';
 import { getOwnerListing, listListingEvents } from '@/server/services/directory';
+import { loadCompletenessInputs } from '@/server/services/profile-completeness';
 import { listCategories } from '@/server/services/verification';
 import { reviewListingAction, suspendListingAction } from '../actions';
 import PageHeader from '@/components/shared/PageHeader';
@@ -21,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AdminListingReviewPage({ params }: { params: Promise<{ locale: string; orgId: string }> }) {
   const { locale, orgId } = await params;
   if (!uuidSchema.safeParse(orgId).success) notFound();
-  const { session, canReviewListings } = await requireModerator(locale, `/admin/listings/${orgId}`);
+  const { session, canReviewListings, canReadVerification } = await requireModerator(locale, `/admin/listings/${orgId}`);
   const t = await getTranslations({ locale });
   if (!canReviewListings) {
     return (
@@ -33,6 +37,7 @@ export default async function AdminListingReviewPage({ params }: { params: Promi
   const db = session.supabase;
   const [l, events, categories] = await Promise.all([getOwnerListing(db, orgId), listListingEvents(db, orgId, 20), listCategories(db)]);
   if (!l) notFound();
+  const comp = profileCompleteness((await loadCompletenessInputs(db, [l], canReadVerification)).get(l.org_id));
   const d = l.draft;
   const prof = d.profile;
   const cat = categories.find((c) => c.id === prof?.category_id) ?? null;
@@ -56,6 +61,27 @@ export default async function AdminListingReviewPage({ params }: { params: Promi
         <StatusChip status={pending ? 'needs_info' : l.live_status === 'published' ? 'approved' : l.live_status === 'suspended' ? 'rejected' : 'none'} label={`${t(`listing.live.${l.live_status}`)} / ${t(`listing.review.${l.review_status}`)}`} />
       </p>
       <p className="muted">{t('adminList.privacyNote')}</p>
+
+      <section className={`compl-panel compl-p-${comp.complete ? 'complete' : 'incomplete'}`} aria-labelledby="compl-h" data-testid="profile-completeness">
+        <div className="compl-head">
+          <h2 id="compl-h">{t('p5admin.compl.title')}</h2>
+          <CompletenessIndicator result={comp} labels={{ complete: t('p5admin.compl.complete'), incomplete: t('p5admin.compl.incomplete'), prefix: t('p5admin.compl.prefix') }} />
+        </div>
+        <p className="compl-note">
+          {t('p5admin.compl.doneOf', { done: comp.done, total: comp.total })}. {comp.complete ? t('p5admin.compl.completeNote') : t('p5admin.compl.incompleteNote')}
+        </p>
+        <ul className="compl-list">
+          {comp.checks.map((c) => (
+            <li key={c.key} className={c.ok ? 'ok' : 'gap'}>
+              <Icon name={c.ok ? 'check' : 'alert'} size={16} />
+              <span>
+                {t(`p5admin.compl.checks.${c.key}`)}
+                <span className="sr">: {c.ok ? t('p5admin.compl.met') : t('p5admin.compl.missing')}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {pending && prof ? (
         <>
