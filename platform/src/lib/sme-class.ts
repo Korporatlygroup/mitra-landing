@@ -7,6 +7,9 @@
  * The official definition also considers full-time employees (either test qualifies). INOK does not collect a verified employee
  * count, so this is a turnover-only indication and must always be labelled "turnover-based classification". A turnover above the
  * Medium ceiling is NOT an SME on this test ("above"). It is display help only: it never feeds eligibility, matching or scoring.
+ * Version note: the figures are the SME Corp definition endorsed by NSDC in 2013 and restated on its SME Definition page and in the
+ * Sept 2020 guideline. The official site and PDFs return 403 to automated fetch, so this was confirmed from search extracts only: re-check
+ * on the live page before release. (A RM25 million / 150 employee figure in the 2020 PDF is for manufacturing-related services, not used here.)
  * Source: https://smecorp.gov.my/index.php/en/policies/2020-02-11-08-01-24/sme-definition
  */
 export type SmeSector = 'manufacturing' | 'services';
