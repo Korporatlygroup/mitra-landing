@@ -215,12 +215,27 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
     .nav__desktop { display: flex; }
     .nav__quick, .nav__mobile { display: none; }
   }
-  /* 1180-1279: the two longer marketplace labels use their short form. */
-  @media (min-width: 1180px) and (max-width: 1279px) {
+  /* 1180-1339: the two longer marketplace labels use their short form. */
+  @media (min-width: 1180px) and (max-width: 1599px) {
+    .nav__desktop a, .nav__group summary { padding-inline: 0.4rem; }
+  }
+  @media (min-width: 1180px) and (max-width: 1339px) {
     .nav__long { display: none; }
+    .nav__desktop a, .nav__group summary { padding-inline: 0.35rem; }
     .nav__short { display: inline; }
   }
-  @media (min-width: 1440px) {
+  @media (min-width: 1700px) {
     .nav__desktop { gap: 0.5rem; }
+  }
+  /* Long Malay and Tamil labels do not fit one line: keep the menu layout until the bar has room. */
+  @media (min-width: 1180px) and (max-width: 1519px) {
+    :global(html:lang(ms)) .nav__desktop { display: none; }
+    :global(html:lang(ms)) .nav__quick { display: flex; }
+    :global(html:lang(ms)) .nav__mobile { display: block; }
+  }
+  @media (min-width: 1180px) {
+    :global(html:lang(ta)) .nav__desktop { display: none; }
+    :global(html:lang(ta)) .nav__quick { display: flex; }
+    :global(html:lang(ta)) .nav__mobile { display: block; }
   }
 </style>

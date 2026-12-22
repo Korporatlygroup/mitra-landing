@@ -54,14 +54,14 @@ const plans = [
   .pricing__head h2 em { display: block; font-style: normal; color: #981b40; }
   .pricing__head p { margin: 0; color: #57534e; font-size: 1.08rem; }
   .pricing__cards { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; max-width: 66rem; align-items: stretch; }
-  .plan { position: relative; display: flex; flex-direction: column; padding: 1.5rem; background: #fff; border: 1px solid #e7dfd2; border-radius: 18px; box-shadow: 0 1px 2px rgb(60 40 20 / .05); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+  .plan { min-width: 0; position: relative; display: flex; flex-direction: column; padding: 1.5rem; background: #fff; border: 1px solid #e7dfd2; border-radius: 18px; box-shadow: 0 1px 2px rgb(60 40 20 / .05); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
   .plan:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgb(60 40 20 / .14); }
   :global(.js) .plan.plan[data-reveal]:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgb(60 40 20 / .14); transition-delay: 0ms; }
   .plan--founding { border: 1.5px solid #981b40; box-shadow: 0 0 0 4px rgb(245 166 35 / .12), 0 1px 2px rgb(60 40 20 / .05); }
   .plan--founding::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1.5px; height: 3px; border-radius: 0 0 3px 3px; background: #f5a623; }
   .plan__top { display: flex; flex-direction: column; background: #f8f3ea; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; min-height: 17rem; }
   .plan--founding .plan__top { background: #fbefe9; }
-  .plan__row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+  .plan__row { flex-wrap: wrap; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
   .plan__row h3 { margin: 0; font-size: 1.2rem; }
   .plan__tag { flex: none; padding: .25rem .75rem; border: 1px solid #d9cfbf; border-radius: 999px; background: #fff; font-size: .78rem; font-weight: 650; color: #44403c; }
   .plan--founding .plan__tag { border-color: #f5a623; color: #7a4a00; }
