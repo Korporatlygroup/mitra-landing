@@ -1156,6 +1156,45 @@
     ],
     "note": "INOK is in early onboarding, and listings are still being added."
   },
+  "opportunities": {
+    "_note": "Latest Business Opportunities preview. Items are fetched at build time from the INOK app's public, allow-listed feed (published and reviewed records only); nothing here is hard-coded. Rebuild the site to refresh. INOK is not a government agency.",
+    "label": "Latest Business Opportunities",
+    "heading": "See what is open for your business",
+    "text": "A few of the grants, financing, training, trade events, tenders and business resources reviewed by the INOK team. The full list is on the opportunities page.",
+    "read": "View opportunity",
+    "browse": { "label": "See all business opportunities", "path": "/en/opportunities" },
+    "join": { "label": "Create a free account", "path": "/en/signup?next=%2Fen%2Fbusiness-help" },
+    "empty": {
+      "heading": "No opportunities to preview right now",
+      "text": "Opportunities appear here after the INOK team has reviewed and published them. You can open Business opportunities in the app at any time."
+    },
+    "types": {
+      "grant": "Grant",
+      "financing": "Financing",
+      "training": "Training",
+      "event": "Trade event",
+      "tender": "Tender",
+      "resource": "Business resource",
+      "announcement": "Announcement",
+      "programme": "Support programme"
+    },
+    "dates": { "closes": "Closes", "starts": "Date", "opens": "Opens" },
+    "photo": { "alts": { "grant": "Colourful shophouses on a street corner in Kuala Lumpur", "financing": "Glass and steel office tower seen from below", "training": "A trainer presenting to a small group seated at a table", "event": "A busy trade exhibition hall with many booths", "tender": "Aerial view of a coastal highway interchange beside a city", "resource": "Printed forms and a pen on a wooden desk", "announcement": "The Kuala Lumpur skyline with the Petronas Towers at night", "programme": "Colourful shophouses on a street corner in Kuala Lumpur" } },
+    "upTo": "Up to",
+    "from": "From",
+    "funding": "Funding"
+  },
+  "notFound": {
+    "title": "Page not found | INOK",
+    "code": "404",
+    "heading": "We could not find that page",
+    "text": "The link may be old or mistyped. These will get you back on your way.",
+    "homeLabel": "Go to the INOK home page",
+    "links": [
+      { "label": "Explore Businesses", "path": "/en/directory", "app": true },
+      { "label": "Business guides", "path": "/guides/", "app": false }
+    ]
+  },
   "directoryPromo": {
     "_note": "Closing section before the footer. The platform is in early onboarding: no counts, no claims of active suppliers or activity.",
     "label": "The INOK Directory",

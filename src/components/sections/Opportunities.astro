@@ -1,0 +1,113 @@
+---
+// Latest Business Opportunities: public previews only. Each card links to the same app address for everyone; the app decides,
+// on the server, what a visitor or a member may see there. Copy comes from site.json.
+import site from '../../../content/site.json';
+import Icon from '../Icon.astro';
+import { appUrl } from '../../lib/content';
+import { formatDay, opportunities } from '../../lib/opportunities';
+
+const o = site.opportunities;
+const icons = { grant: 'landmark', financing: 'landmark', training: 'user', event: 'globe', tender: 'news', resource: 'news', announcement: 'news', programme: 'landmark' } as const;
+const sets = { grant: 4, programme: 4, financing: 4, training: 4, event: 1, tender: 1, resource: 4, announcement: 0 } as const;
+const setKey = { programme: 'grant' } as const;
+// One picture per card, chosen from the type's set by the record's address, so the same record always gets the same picture.
+const hash = (str: string) => [...str].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const pick = (t: keyof typeof sets, url: string) => {
+  const n = sets[t];
+  return n ? `${(setKey as Record<string, string>)[t] ?? t}-${(hash(url) % n) + 1}` : null;
+};
+const ph = (k: string, w: number, e: string) => `/opportunity-photos/${k}-${w}.${e}`;
+const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
+---
+
+{opportunities.length > 0 && (
+<section class="opps" id="opportunities" aria-labelledby="opps-h">
+  <div class="container">
+    <div class="opps__head" data-reveal>
+      <p class="opps__label">{o.label}</p>
+      <h2 id="opps-h">{o.heading}</h2>
+      <p class="lead">{o.text}</p>
+    </div>
+
+      <ul class="opps__list">
+        {opportunities.map((i) => (
+          <li class="opps__card">
+            <span class="opps__photo">
+              {pick(i.type, i.url) ? (
+                <picture>
+                  <source type="image/avif" srcset={`${ph(pick(i.type, i.url)!, 480, 'avif')} 480w, ${ph(pick(i.type, i.url)!, 960, 'avif')} 960w`} sizes="(max-width: 759px) 100vw, 33vw" />
+                  <source type="image/webp" srcset={`${ph(pick(i.type, i.url)!, 480, 'webp')} 480w, ${ph(pick(i.type, i.url)!, 960, 'webp')} 960w`} sizes="(max-width: 759px) 100vw, 33vw" />
+                  <img src={ph(pick(i.type, i.url)!, 480, 'webp')} alt={o.photo.alts[i.type]} width="480" height="270" loading="lazy" decoding="async" />
+                </picture>
+              ) : (
+                <span class="opps__fallback" aria-hidden="true"><Icon name={icons[i.type]} size={44} /></span>
+              )}
+            </span>
+            <p class="opps__type"><Icon name={icons[i.type]} size={18} />{o.types[i.type]}</p>
+            <h3><a href={i.url} rel="noopener">{i.title}</a></h3>
+            {i.provider && <p class="opps__provider">{i.provider}</p>}
+            {(i.fundingMax ?? i.fundingMin) !== null && (
+              <p class="opps__funding"><span class="opps__fl">{o.funding}</span>{i.fundingMin !== null && i.fundingMax !== null && i.fundingMin !== i.fundingMax ? `${rm(i.fundingMin)} \u2013 ${rm(i.fundingMax)}` : i.fundingMax !== null ? `${o.upTo} ${rm(i.fundingMax)}` : `${o.from} ${rm(i.fundingMin!)}`}</p>
+            )}
+            {i.summary && <p class="opps__summary">{i.summary}</p>}
+            {i.closesOn ? (
+              <p class="opps__date">{o.dates.closes}: <time datetime={i.closesOn}>{formatDay(i.closesOn)}</time></p>
+            ) : i.startsOn ? (
+              <p class="opps__date">{i.type === 'event' || i.type === 'announcement' ? o.dates.starts : o.dates.opens}: <time datetime={i.startsOn}>{formatDay(i.startsOn)}</time></p>
+            ) : null}
+            <p class="opps__more" aria-hidden="true">{o.read}<Icon name="arrow" size={16} /></p>
+          </li>
+        ))}
+      </ul>
+
+    <div class="opps__foot">
+      <a class="btn btn--dark" href={appUrl(o.browse.path)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
+      <a class="btn opps__ghost" href={appUrl(o.join.path)} rel="noopener">{o.join.label}</a>
+    </div>
+  </div>
+</section>
+)}
+
+<style>
+  .opps { padding-block: var(--section-y); background: var(--surface-2); scroll-margin-top: var(--nav-h); }
+  .opps__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .opps__label { margin: 0 0 0.75rem; font-size: 0.85rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+  .opps h2 { margin-bottom: 0.35em; }
+  @keyframes opps-rise { from { transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .opps__card { animation: opps-rise 0.5s ease-out both; }
+  .opps__card:nth-child(2) { animation-delay: 70ms; } .opps__card:nth-child(3) { animation-delay: 140ms; } .opps__card:nth-child(4) { animation-delay: 210ms; } .opps__card:nth-child(5) { animation-delay: 280ms; } .opps__card:nth-child(6) { animation-delay: 350ms; }
+  @media (prefers-reduced-motion: reduce) { .opps__card { animation: none; } .opps__photo img { transition: none; } .opps__card:hover .opps__photo img { transform: none; } }
+  .opps__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .opps__card { position: relative; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; padding: 1.35rem; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface); overflow-wrap: anywhere; }
+  .opps__photo { position: relative; display: block; margin: -1.35rem -1.35rem 0.35rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px 18px 0 0; background: var(--surface-2); }
+  .opps__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .opps__card:hover .opps__photo img { transform: scale(1.04); }
+  .opps__fallback { display: grid; place-items: center; width: 100%; height: 100%; color: var(--accent-text); background: linear-gradient(135deg, var(--surface-2), var(--surface)); }
+  .opps__funding { font-weight: 750; font-size: 1.15rem; color: var(--text); }
+  .opps__fl { display: block; font-size: 0.72rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .opps__photo img { transition: none; } .opps__card:hover .opps__photo img { transform: none; } }
+  .opps__card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  .opps__card p { margin: 0; line-height: 1.5; }
+  .opps__type { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 750; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-text); }
+  .opps h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+  .opps h3 a { color: var(--text); text-decoration: none; }
+  /* The whole card is one target; the link keeps the title as its name. */
+  .opps h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; }
+  .opps h3 a:focus-visible { outline: none; }
+  .opps__card:focus-within { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .opps__provider, .opps__summary { color: var(--text-muted); }
+  .opps__summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .opps__date { font-weight: 700; }
+  .opps__card .opps__more { display: flex; align-items: center; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; font-weight: 700; color: var(--accent-text); }
+  .opps__empty { padding: 1.75rem; border: 1px dashed var(--border-strong); border-radius: 18px; background: var(--surface); }
+  .opps__empty h3 { margin-bottom: 0.4rem; }
+  .opps__empty p { margin: 0; color: var(--text-muted); max-width: 60ch; }
+  .opps__foot { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .opps__ghost { border: 1.5px solid var(--border-strong); color: var(--text); }
+  .opps__note { margin: 1rem 0 0; color: var(--text-muted); font-size: 0.95rem; max-width: 70ch; }
+  @media (min-width: 560px) { .opps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .opps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .opps__list { gap: 1.25rem; } }
+  /* Phones: all cards stay, without the summaries, so the section does not become a long scroll. */
+  @media (max-width: 559px) { .opps__foot .btn { width: 100%; } .opps__summary { display: none; } .opps__card { padding: 1rem 1.1rem; gap: 0.3rem; } }
+</style>

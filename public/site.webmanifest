@@ -1,0 +1,15 @@
+{
+  "name": "INOK",
+  "short_name": "INOK",
+  "description": "INOK helps Malaysian businesses get found, find suppliers and discover business opportunities.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#fffcf6",
+  "theme_color": "#f4a51c",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
