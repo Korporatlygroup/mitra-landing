@@ -1017,3 +1017,9 @@ body:has(.focus-shell) > .pub-chrome {
 body:has(.msg-composer) .lang-fab { bottom: calc(148px + env(safe-area-inset-bottom)); }
 body:has(.compare-tray) .lang-fab { bottom: calc(96px + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) { .lang-fab-btn, .lang-fab-menu { transition: none; } .lang-fab-btn:hover { transform: none; } }
+
+/* The selector wrapper must never swallow clicks meant for the page: only the toggle and an open menu take pointer events, and phone
+   pages end with room below the content so the last button can scroll clear of the floating toggle. */
+.lang-fab { pointer-events: none; }
+.lang-fab-btn, .lang-fab-menu[data-state='open'] { pointer-events: auto; }
+@media (max-width: 899px) { main#main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } }
