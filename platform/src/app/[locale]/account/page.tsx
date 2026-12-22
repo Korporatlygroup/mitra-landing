@@ -6,7 +6,10 @@ import { CheckField, Field, SelectField } from '@/components/Field';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge from '@/components/shared/StatusBadge';
+import AvatarEditor from '@/components/settings/AvatarEditor';
 import PasswordInput from '@/components/settings/PasswordInput';
+import { initialsOf } from '@/components/ui/Tag';
+import { myAvatarExists } from '@/server/services/listing-media';
 import SwitchSettingForm from '@/components/settings/SwitchSettingForm';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
@@ -24,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 const SECTIONS = ['account', 'business', 'language', 'notifications', 'privacy', 'security'] as const;
 type Section = (typeof SECTIONS)[number];
-const ICON: Record<Section, IconName> = { account: 'users', business: 'store', language: 'globe', interests: 'bookmark', notifications: 'bell', privacy: 'file', security: 'lock' };
+const ICON: Record<Section, IconName> = { account: 'users', business: 'store', language: 'globe', notifications: 'bell', privacy: 'file', security: 'lock' };
 const LANGUAGE_NAME: Record<string, string> = LOCALE_NAMES;
 
 /** Links to the existing page where each thing is changed (settings never duplicates those forms). */
@@ -135,6 +138,10 @@ export default async function AccountPage({
             <p role="status" className="message message-ok">
               {t('saved')}
             </p>
+          ) : null}
+
+          {section === 'account' ? (
+            <AvatarEditor initials={initialsOf(s.profile.display_name || s.user.email)} hasAvatar={await myAvatarExists(s.supabase)} />
           ) : null}
 
           {section === 'account' ? (

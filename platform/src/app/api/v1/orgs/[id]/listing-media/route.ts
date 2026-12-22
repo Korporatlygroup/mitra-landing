@@ -8,6 +8,7 @@ import { uuidSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import * as priv from '@/server/privileged';
+import { isMediaKind } from '@/server/services/listing-media';
 import { scanForUpload, scannerConfigured } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
@@ -17,7 +18,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 type Context = { params: Promise<{ id: string }> };
-const kindOf = (v: unknown) => (v === 'logo' || v === 'banner' ? v : null);
+const kindOf = (v: unknown) => (isMediaKind(v) ? v : null);
 
 /** Same order of checks as the other upload routes: same origin, session, membership with business:edit (and MFA where the role needs it). */
 async function editor(request: NextRequest, context: Context) {
@@ -35,7 +36,7 @@ async function editor(request: NextRequest, context: Context) {
 }
 
 /**
- * POST multipart/form-data: `kind` (logo|banner), `file` (png, jpeg or webp, at most 5 MiB). Metadata is stripped before hashing and
+ * POST multipart/form-data: `kind` (logo, banner or gallery_1 to gallery_6), `file` (png, jpeg or webp, at most 5 MiB). Metadata is stripped before hashing and
  * scanning. Nothing is stored unless the scan is clean. The image stays private until the listing is approved again.
  */
 export async function POST(request: NextRequest, context: Context) {
@@ -88,7 +89,7 @@ export async function POST(request: NextRequest, context: Context) {
   }
 }
 
-/** DELETE ?kind=logo|banner: discards a waiting upload, or marks the live image for removal at the next approval. */
+/** DELETE ?kind=logo|banner|gallery_1..6: discards a waiting upload, or marks the live image for removal at the next approval. */
 export async function DELETE(request: NextRequest, context: Context) {
   try {
     const who = await editor(request, context);

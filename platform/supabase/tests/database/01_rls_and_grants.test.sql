@@ -158,7 +158,7 @@ select is(
   ARRAY(SELECT x FROM unnest(ARRAY['accept_invitation(p_token text)', 'create_invitation(p_org uuid, p_email text, p_role member_role)',
         'create_org(p_type org_type, p_name text)', 'decide_claim(p_claim uuid, p_decision text, p_reason text, p_expected_version integer)',
         'end_request(p_request uuid, p_status text, p_reason text)', 'enquiry_parties(p_enquiry uuid)', 'find_candidates(p_request uuid, p_broaden boolean)',
-        'get_document_access(p_doc uuid)', 'get_listing(p_slug text)', 'get_listing_media(p_slugs text[])', 'get_listing_media_object(p_id uuid)', 'get_request_for_seller(p_request uuid, p_seller_org uuid)',
+        'get_document_access(p_doc uuid)', 'get_listing(p_slug text)', 'get_listing_media(p_slugs text[])', 'get_listing_media_object(p_id uuid)', 'get_my_avatar()', 'get_request_for_seller(p_request uuid, p_seller_org uuid)',
         'get_verification_summary(p_org uuid)', 'grant_consent(p_purpose text, p_version text)',
         'handle_report(p_report uuid, p_action text, p_note text)', 'invite_seller(p_request uuid, p_seller_org uuid)',
         'list_board_requests(p_seller_org uuid, p_category text, p_state text, p_offset integer, p_country text, p_currency text, p_amount_min numeric, p_amount_max numeric)',
@@ -166,7 +166,7 @@ select is(
         'list_buyer_requests(p_org uuid)', 'list_org_listing_media(p_org uuid)', 'list_published_business_reviews(p_slug text)', 'list_request_matches(p_request uuid)',
         'list_seller_requests(p_seller_org uuid, p_filter text)', 'mark_notification_read(p_id uuid)',
         'open_listing_enquiry(p_buyer_org uuid, p_slug text, p_topic text, p_note text)',
-        'public_get_opportunity(p_kind text, p_id text)', 'public_list_opportunities(p_kind text, p_limit integer)', 'public_programme_funding(p_slugs text[])', 'reinstate_listing(p_org uuid, p_reason text)', 'remove_document(p_doc uuid)', 'remove_listing_media(p_org uuid, p_kind text)', 'remove_member(p_org uuid, p_user uuid)',
+        'public_get_opportunity(p_kind text, p_id text)', 'public_list_opportunities(p_kind text, p_limit integer)', 'public_programme_funding(p_slugs text[])', 'reinstate_listing(p_org uuid, p_reason text)', 'remove_document(p_doc uuid)', 'remove_listing_media(p_org uuid, p_kind text)', 'remove_member(p_org uuid, p_user uuid)', 'remove_my_avatar()',
         'remove_request(p_request uuid, p_reason text)', 'rename_org(p_org uuid, p_name text)',
         'report_content(p_type text, p_target text, p_reason text, p_note text)', 'republish_listing(p_org uuid)',
         'respond_to_invitation(p_request uuid, p_seller_org uuid, p_response text, p_note text)',
@@ -269,7 +269,7 @@ select is(
         'review_opportunity_rule(p_release text, p_rule_id text, p_rule jsonb, p_reason text)',
         'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
         'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 234 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
+  'S7.6 authenticated can execute exactly the 236 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)
@@ -283,8 +283,8 @@ select is(
   (select array_agg(p.proname::text order by p.proname)
    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and has_function_privilege('service_role', p.oid, 'EXECUTE')),
-  array['bootstrap_first_admin', 'claim_notification_emails', 'email_recipient', 'email_suppress', 'email_unsubscribe', 'gov_claim_jobs', 'gov_complete_job', 'gov_dispatch_outbox', 'gov_enqueue_due_jobs', 'gov_enqueue_reminders', 'gov_fail_job', 'gov_job_source', 'gov_last_validators', 'gov_mark_email', 'gov_mark_missing', 'gov_mark_unchanged', 'gov_record_page', 'gov_submit_candidate', 'mark_notification_email', 'news_digest_candidates', 'news_digest_claim', 'news_digest_items', 'news_digest_posts', 'news_digest_release', 'news_send_reminders', 'opportunity_audience', 'opportunity_pending', 'opportunity_record', 'service_auth_attempt', 'service_claim_scans', 'service_complete_scan_purge', 'service_complete_sourcing_cleanup', 'service_finish_scan', 'service_list_scan_purges', 'service_list_sourcing_cleanup', 'service_list_unscanned_documents', 'service_list_unscanned_product_media', 'service_list_unscanned_supplier_documents', 'service_org_recipient_emails', 'service_queue_sourcing_cleanup', 'service_record_auth_event', 'service_record_rejected_upload', 'service_register_document', 'service_register_listing_media', 'service_register_product_media', 'service_register_sourcing_document', 'service_register_supplier_document', 'service_requeue_scans', 'service_send_sourcing_reminders', 'service_set_product_media_scan', 'service_set_scan_result', 'service_set_supplier_document_scan', 'service_submit_interest', 'stats_record'],
-  'S7.8 service_role executes exactly the 53 allow-listed service_* / bootstrap / worker functions from public (3 opportunity announcement RPCs, 8 up to Phase 4, 6 from Phase 5, 9 from Phase 6, 10 Phase 7 worker RPCs, 4 weekly digest RPCs, 2 notification email RPCs, 1 express interest, 5 scan queue)');
+  array['bootstrap_first_admin', 'claim_notification_emails', 'email_recipient', 'email_suppress', 'email_unsubscribe', 'gov_claim_jobs', 'gov_complete_job', 'gov_dispatch_outbox', 'gov_enqueue_due_jobs', 'gov_enqueue_reminders', 'gov_fail_job', 'gov_job_source', 'gov_last_validators', 'gov_mark_email', 'gov_mark_missing', 'gov_mark_unchanged', 'gov_record_page', 'gov_submit_candidate', 'mark_notification_email', 'news_digest_candidates', 'news_digest_claim', 'news_digest_items', 'news_digest_posts', 'news_digest_release', 'news_send_reminders', 'opportunity_audience', 'opportunity_pending', 'opportunity_record', 'service_auth_attempt', 'service_claim_scans', 'service_complete_scan_purge', 'service_complete_sourcing_cleanup', 'service_finish_scan', 'service_list_scan_purges', 'service_list_sourcing_cleanup', 'service_list_unscanned_documents', 'service_list_unscanned_product_media', 'service_list_unscanned_supplier_documents', 'service_org_recipient_emails', 'service_queue_sourcing_cleanup', 'service_record_auth_event', 'service_record_rejected_upload', 'service_register_document', 'service_register_listing_media', 'service_register_product_media', 'service_register_sourcing_document', 'service_register_supplier_document', 'service_register_user_avatar', 'service_requeue_scans', 'service_send_sourcing_reminders', 'service_set_product_media_scan', 'service_set_scan_result', 'service_set_supplier_document_scan', 'service_submit_interest', 'stats_record'],
+  'S7.8 service_role executes exactly the 54 allow-listed service_* / bootstrap / worker functions from public (3 opportunity announcement RPCs, 8 up to Phase 4, 6 from Phase 5, 9 from Phase 6, 10 Phase 7 worker RPCs, 4 weekly digest RPCs, 2 notification email RPCs, 1 express interest, 5 scan queue)');
 
 select is_empty(
   $$ select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace

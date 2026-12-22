@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(10);
+select plan(17);
 select is((select public from storage.buckets where id = 'listing-media'), false, 'the listing-media bucket is private');
 select is((select file_size_limit from storage.buckets where id = 'listing-media'), 5242880::bigint, 'the bucket limit is 5 MiB');
 select ok((select relrowsecurity from pg_class where oid = 'public.business_listing_media'::regclass), 'row level security is on');
@@ -11,5 +11,12 @@ select ok(not has_function_privilege('anon', 'public.remove_listing_media(uuid,t
 select ok(not has_function_privilege('anon', 'public.list_org_listing_media(uuid)', 'execute'), 'anonymous cannot list drafts');
 select throws_ok($$select public.get_listing_media_object(gen_random_uuid())$$, 'PT404', null, 'an unknown image is not found');
 select ok(exists (select 1 from pg_trigger where tgname = 'publish_listing_media' and not tgisinternal), 'images are published with the approval');
+select lives_ok($$select 'gallery_1'::text ~ '^(logo|banner|gallery_[1-6])$'$$, 'gallery slots 1 to 6 are valid kinds');
+select throws_ok($$insert into public.business_listing_media (org_id, kind, state, created_by) values (gen_random_uuid(), 'gallery_7', 'draft', gen_random_uuid())$$, '23514', null, 'a seventh gallery photo is not a valid kind');
+select ok(not exists (select 1 from information_schema.column_privileges where table_name = 'profiles' and column_name in ('avatar_path', 'avatar_mime') and grantee in ('anon', 'authenticated') and privilege_type <> 'SELECT'), 'avatar columns cannot be written directly (the file is served only through an authorising route)');
+select ok(not has_function_privilege('authenticated', 'public.service_register_user_avatar(uuid,text,text)', 'execute'), 'a signed-in user cannot register an avatar (only the server, after scanning)');
+select ok(not has_function_privilege('anon', 'public.get_my_avatar()', 'execute') and not has_function_privilege('anon', 'public.remove_my_avatar()', 'execute'), 'anonymous has no avatar access');
+select ok(has_function_privilege('authenticated', 'public.get_my_avatar()', 'execute') and has_function_privilege('authenticated', 'public.remove_my_avatar()', 'execute'), 'a signed-in user manages their own avatar');
+select throws_ok($$select public.get_my_avatar()$$, 'PT401', null, 'anonymous cannot read an avatar');
 select * from finish();
 rollback;

@@ -517,7 +517,7 @@ export async function interestRpc(name: (typeof INTEREST_RPCS)[number], args: Re
 export const LISTING_BUCKET = 'listing-media';
 
 /** Registers a validated, scanned image as the listing's waiting draft (the database checks the person's permission again). */
-export async function registerListingMedia(i: { orgId: string; userId: string; kind: 'logo' | 'banner'; mime: string; size: number; sha256: string; storagePath: string }): Promise<
+export async function registerListingMedia(i: { orgId: string; userId: string; kind: string; mime: string; size: number; sha256: string; storagePath: string }): Promise<
   { ok: true; id: string; replacedPath: string | null } | { ok: false; error: { code?: string; message?: string } }
 > {
   try {
@@ -527,6 +527,19 @@ export async function registerListingMedia(i: { orgId: string; userId: string; k
     if (error) return { ok: false, error: { code: error.code, message: error.message } };
     const r = data as { id: string; replaced_path: string | null };
     return { ok: true, id: r.id, replacedPath: r.replaced_path };
+  } catch {
+    return { ok: false, error: {} };
+  }
+}
+
+/** Registers a validated, scanned personal profile picture (private to its owner). Returns the replaced file so it can be deleted. */
+export async function registerUserAvatar(i: { userId: string; mime: string; storagePath: string }): Promise<
+  { ok: true; replacedPath: string | null } | { ok: false; error: { code?: string; message?: string } }
+> {
+  try {
+    const { data, error } = await serviceClient().rpc('service_register_user_avatar', { p_user: i.userId, p_mime: i.mime, p_storage_path: i.storagePath });
+    if (error) return { ok: false, error: { code: error.code, message: error.message } };
+    return { ok: true, replacedPath: (data as { replaced_path: string | null }).replaced_path };
   } catch {
     return { ok: false, error: {} };
   }
