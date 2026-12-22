@@ -1,0 +1,218 @@
+{
+ "business-profile": {
+  "title": "Profil perniagaan",
+  "summary": "Sediakan halaman yang dilihat pelanggan dalam direktori.",
+  "steps": [
+   "Buka Profil perniagaan di menu sisi. Perniagaan baharu bermula dengan permulaan pantas: tiga langkah ringkas.",
+   "Langkah 1: nama perniagaan, jenis perniagaan, perakuan halal jika berkenaan, dan sama ada anda berdaftar.",
+   "Langkah 2: negara dan negeri atau wilayah.",
+   "Langkah 3: tajuk utama (10 hingga 120 aksara), penerangan (30 hingga 2000 aksara), sekurang-kurangnya satu perkhidmatan dan, jika mahu, nombor WhatsApp. Menghantar langkah ini akan menghantar halaman awam anda untuk semakan.",
+   "Untuk menambah maklumat lain kemudian (orang yang diberi kuasa, alamat peribadi, kenalan, pautan, portfolio), buka semula Profil perniagaan atau butiran penuh."
+  ],
+  "outcome": "Halaman awam anda disimpan dan dipaparkan sebagai telah dihantar untuk semakan.",
+  "faq": [
+   {
+    "q": "Apakah yang perlu diisi untuk menghantar semakan?",
+    "a": "Negeri atau wilayah, tajuk utama, penerangan dan sekurang-kurangnya satu perkhidmatan. Nombor pendaftaran, dokumen dan produk adalah pilihan."
+   }
+  ]
+ },
+ "verification": {
+  "title": "Muat naik dokumen dan pengesahan perniagaan",
+  "summary": "Semakan pilihan yang menambah lencana disemak pada halaman anda. Ia tidak pernah menghalang penerbitan.",
+  "steps": [
+   "Buka Pengesahan di menu sisi (hanya untuk ahli yang mempunyai kebenaran).",
+   "Pilih perkara yang hendak disemak dan jenis dokumen. Fail yang diterima: PDF, JPG atau PNG, sehingga 10 MB setiap satu.",
+   "Pilih Muat naik. Setiap fail menjalani imbasan keselamatan automatik.",
+   "Jika PDF dihadkan atau dilindungi kata laluan, ia akan ditolak: buka fail itu, pilih Cetak, kemudian Simpan sebagai PDF, dan muat naik salinan tersebut.",
+   "Anda boleh menghantar perkara itu untuk semakan semasa imbasan masih menunggu. Kakitangan tidak boleh meluluskannya sehingga setiap dokumen mempunyai imbasan yang bersih.",
+   "Lihat status pada halaman Pengesahan. Jika INOK meminta maklumat tambahan, tambahkannya dan hantar semula."
+  ],
+  "outcome": "Dokumen memaparkan \"Telah diimbas, selamat digunakan\" dan perkara itu bergerak ke dalam semakan, kemudian diluluskan atau memerlukan maklumat tambahan.",
+  "faq": [
+   {
+    "q": "Saya menerima mesej bahawa semakan virus belum disediakan.",
+    "a": "Fail tidak boleh dimuat naik dan disemak sehingga semakan virus dihidupkan, dan sesuatu perkara tidak boleh diluluskan sehingga dokumennya disemak. Halaman awam anda masih boleh diterbitkan tanpa pengesahan."
+   },
+   {
+    "q": "Adakah ini diperlukan untuk muncul dalam direktori?",
+    "a": "Tidak. Hanya semakan halaman awam anda yang diperlukan."
+   }
+  ]
+ },
+ "approval": {
+  "title": "Kelulusan perniagaan",
+  "summary": "Kakitangan INOK menyemak halaman awam anda sebelum ia muncul dalam direktori.",
+  "steps": [
+   "Lengkapkan halaman awam anda dan pilih Hantar untuk semakan.",
+   "Tunggu semakan selesai. Anda akan dimaklumkan. Semasa halaman dalam semakan, anda tidak boleh mengubahnya; pilih Tarik balik daripada semakan jika perlu mengeditnya. Anda boleh terus menggunakan bahagian lain INOK pada masa yang sama.",
+   "Jika perubahan diminta, baca nota itu, edit halaman dan hantar semula.",
+   "Apabila diluluskan, halaman diterbitkan dan muncul dalam direktori dan carian.",
+   "Kemudian anda boleh mengedit halaman yang diterbitkan, menjeda atau menyahterbitkannya, dan menerbitkannya semula, di bawah Urus penyenaraian."
+  ],
+  "outcome": "Status tertera diluluskan dan diterbitkan, dan perniagaan itu boleh ditemui dalam direktori.",
+  "faq": [
+   {
+    "q": "Apakah maksud setiap status?",
+    "a": "Draf, Dalam semakan, Diluluskan, Perubahan diminta atau Tidak diterima. Hanya halaman yang diluluskan dan diterbitkan bersifat awam."
+   }
+  ]
+ },
+ "products-services": {
+  "title": "Produk dan perkhidmatan",
+  "summary": "Senaraikan apa yang anda jual supaya pembeli dapat melihatnya pada halaman anda.",
+  "steps": [
+   "Buka Produk saya di menu sisi dan pilih Tambah produk atau perkhidmatan.",
+   "Isi borang dan simpan sebagai draf, atau hantar untuk semakan.",
+   "Kakitangan INOK menyemaknya. Jika perubahan diminta, edit dan hantar semula.",
+   "Produk yang aktif muncul pada halaman awam anda. Arkibkan item yang tidak lagi anda tawarkan."
+  ],
+  "outcome": "Produk dipaparkan sebagai aktif di bawah Produk.",
+  "faq": [
+   {
+    "q": "Adakah status halal disemak?",
+    "a": "Tidak. Maklumat halal diisytiharkan oleh perniagaan dan INOK tidak menyemaknya."
+   }
+  ]
+ },
+ "business-directory": {
+  "title": "Direktori perniagaan",
+  "summary": "Cari perniagaan yang telah diluluskan oleh INOK.",
+  "steps": [
+   "Buka Beli di INOK di menu sisi (Beli pada telefon, Cari perniagaan apabila belum log masuk).",
+   "Taip apa yang anda perlukan, contohnya pakaian seragam atau katering.",
+   "Pilih jenis perniagaan atau negeri jika mahu menyempitkan senarai.",
+   "Buka sesebuah perniagaan untuk membaca halamannya, menghantar mesej atau meminta sebut harga.",
+   "Jika tiada yang sepadan, pilih Hantar permintaan sebagai gantinya."
+  ],
+  "outcome": "Anda melihat bilangan perniagaan yang ditemui dan satu kad untuk setiap satu.",
+  "faq": [
+   {
+    "q": "Mengapa sesebuah perniagaan tiada?",
+    "a": "Hanya perniagaan yang diluluskan dan diterbitkan akan muncul."
+   }
+  ]
+ },
+ "country-halal-filters": {
+  "title": "Penapis negara dan halal",
+  "summary": "Sempitkan direktori mengikut lokasi dan status halal.",
+  "steps": [
+   "Buka direktori dan gunakan penapis di sebelah atau di atas hasil carian.",
+   "Pilih negara, kemudian negeri jika berkenaan.",
+   "Pilih pilihan halal jika ia berkenaan dengan jenis perniagaan.",
+   "Gunakan penapis disemak untuk memaparkan hanya perniagaan yang mempunyai semakan yang telah dibuat.",
+   "Kosongkan penapis untuk melihat semuanya semula."
+  ],
+  "outcome": "Bilangan dan kad berubah mengikut penapis.",
+  "faq": [
+   {
+    "q": "Adakah INOK menyemak status halal?",
+    "a": "Tidak. Ia diisytiharkan oleh setiap perniagaan dan dipaparkan sebagai pengisytiharan sendiri."
+   }
+  ]
+ },
+ "buying-selling": {
+  "title": "Membeli dan menjual",
+  "summary": "Segala-galanya tentang sesuatu urusan ada di satu tempat.",
+  "steps": [
+   "Pembeli: cari perniagaan dan hantar mesej, atau pilih Hantar permintaan dan terangkan apa yang anda perlukan (sehingga 5 permintaan terbuka dan 10 sehari).",
+   "Penjual: buka Permintaan pembeli untuk melihat permintaan yang sepadan dengan perniagaan anda dan balas.",
+   "Simpan setiap perbualan di bawah Kerja, kemudian Mesej.",
+   "Kerja yang dipersetujui muncul di bawah Pesanan saya, di mana anda boleh melaporkan masalah."
+  ],
+  "outcome": "Perbualan dan pesanan anda disenaraikan di bawah Urusan.",
+  "faq": [
+   {
+    "q": "Adakah penjual melihat setiap permintaan?",
+    "a": "Tidak. Hanya permintaan yang sepadan dengan perniagaan anda yang diterbitkan."
+   }
+  ]
+ },
+ "messages-quotations": {
+  "title": "Mesej dan sebut harga",
+  "summary": "Berbual dengan perniagaan dan bandingkan harga.",
+  "steps": [
+   "Buka Mesej dan pilih satu perbualan.",
+   "Untuk bertanya harga, gunakan Minta sebut harga pada halaman perniagaan.",
+   "Penjual menyediakan dan menghantar sebut harga daripada permintaan itu.",
+   "Pembeli membaca sebut harga dan boleh memilih Terima sebut harga, Tolak atau Minta perubahan.",
+   "Sebut harga disenaraikan di bawah Sebut harga."
+  ],
+  "outcome": "Sebut harga memaparkan statusnya dalam senarai.",
+  "faq": [
+   {
+    "q": "Di manakah sebut harga saya?",
+    "a": "Mesej, kemudian Sebut harga."
+   }
+  ]
+ },
+ "international-sourcing": {
+  "title": "Pencarian sumber antarabangsa",
+  "summary": "Cari produk dari India melalui rakan kongsi INOK.",
+  "steps": [
+   "Buka Kerja, kemudian Sumber borong atau Produk dari India.",
+   "Layari katalog, atau mulakan permintaan borong.",
+   "Minta harga untuk produk yang anda suka, dan simpan atau bandingkan produk.",
+   "Rakan kongsi: sediakan profil rakan kongsi anda (aplikasi pengesah diperlukan), tunggu kelulusan, kemudian tambah pembekal dan produk."
+  ],
+  "outcome": "Permintaan anda muncul dalam senarai.",
+  "faq": [
+   {
+    "q": "Siapakah yang boleh menjadi rakan kongsi?",
+    "a": "Organisasi rakan kongsi yang diluluskan oleh kakitangan INOK."
+   }
+  ]
+ },
+ "government-assistance": {
+  "title": "Bantuan kerajaan",
+  "summary": "Cari program yang mungkin sesuai dengan perniagaan anda.",
+  "steps": [
+   "Buka Bantuan kerajaan di menu (Sokongan perniagaan).",
+   "Jawab soalan padanan tentang perniagaan anda.",
+   "Baca setiap padanan. Padanan ialah cadangan, bukan kelulusan atau keputusan kelayakan.",
+   "Simpan program yang ingin anda ikuti dan baca laman rasmi mereka."
+  ],
+  "outcome": "Anda melihat program yang sepadan dan senarai simpanan anda.",
+  "faq": [
+   {
+    "q": "Adakah INOK meluluskan permohonan?",
+    "a": "Tidak. INOK hanya membantu anda mencari program; mohon kepada pemilik program."
+   }
+  ]
+ },
+ "business-details": {
+  "title": "Butiran perniagaan",
+  "summary": "Semak sejauh mana lengkapnya maklumat perniagaan anda. Sesetengah orang menyebutnya Pasport Kesediaan Perniagaan; dalam INOK ia ialah halaman Butiran perniagaan, bukan ciri yang berasingan.",
+  "steps": [
+   "Buka Butiran perniagaan di menu sisi.",
+   "Baca skor kelengkapan dan senarai perkara yang masih kurang.",
+   "Ikuti pautan untuk melengkapkan bahagian yang kurang.",
+   "Butiran peribadi seperti alamat anda tidak dipaparkan pada halaman awam anda."
+  ],
+  "outcome": "Skor meningkat apabila anda mengisi lebih banyak maklumat.",
+  "faq": [
+   {
+    "q": "Adakah terdapat pasport yang berasingan?",
+    "a": "Tidak. Butiran perniagaan ialah halamannya."
+   }
+  ]
+ },
+ "team-members": {
+  "title": "Pengurusan pasukan dan ahli",
+  "summary": "Jemput orang dan berikan mereka peranan.",
+  "steps": [
+   "Buka Pasukan & ahli di menu sisi.",
+   "Pilih Jemput ahli, masukkan e-mel mereka dan pilih peranan: pemilik, pengurus, kakitangan atau penonton.",
+   "Mereka membuka jemputan, log masuk atau mendaftar, dan menerima.",
+   "Tukar peranan atau buang ahli daripada halaman yang sama; ahli boleh keluar sendiri.",
+   "Gunakan penukar organisasi jika anda tergolong dalam beberapa organisasi."
+  ],
+  "outcome": "Orang itu muncul dalam senarai ahli.",
+  "faq": [
+   {
+    "q": "Apakah yang boleh dilakukan oleh penonton?",
+    "a": "Melihat sahaja; mereka tidak boleh mengedit."
+   }
+  ]
+ }
+}

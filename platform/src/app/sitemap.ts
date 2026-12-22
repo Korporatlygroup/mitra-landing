@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { LOCALES } from '@/i18n/locales';
 import { articlePath, siteOrigin } from '@/lib/insights';
 import { listNews } from '@/server/services/news';
 import { searchListings, PAGE_SIZE } from '@/server/services/directory';
@@ -10,7 +11,7 @@ export const dynamic = 'force-dynamic';
 /** Public pages that are meant to be found: the insights hub and every published article, once each. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteOrigin();
-  const locales = ['en', 'ms', 'ta'];
+  const locales = LOCALES;
   const hubs: MetadataRoute.Sitemap = locales.flatMap((l) => [
     { url: `${origin}/${l}`, changeFrequency: 'weekly' as const },
     { url: `${origin}/${l}/news`, changeFrequency: 'daily' as const },

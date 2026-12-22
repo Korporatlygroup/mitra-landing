@@ -1,4 +1,5 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { hreflangLanguages } from '@/lib/alternates';
 import BulletinPrefs from '@/components/workspace/BulletinPrefs';
 import Cover from '@/components/insights/Cover';
 import Icon from '@/components/ui/Icon';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t('title'),
     description: t('hub.metaDescription'),
     robots: { index: true, follow: true },
-    alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}/news`])) },
+    alternates: { canonical: url, languages: hreflangLanguages(`/news`) },
     openGraph: { type: 'website', url, title: t('title'), description: t('hub.metaDescription'), siteName: 'INOK' },
   };
 }

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createBusinessOwner } from './support/biz';
-import { addMitraMember, loginUi, openAdminWithMfa, submitSignUp } from './support/ui';
+import { addMitraMember, loginUi, openAdminWithMfa, openPublicMenu, submitSignUp } from './support/ui';
 import { createUser, strongPassword, uniqEmail } from './support/db';
 import { BASE_URL } from './support/env';
 import { msg } from './support/i18n';
@@ -176,6 +176,7 @@ test('E140 sign-in keeps the query of the requested page (chosen product, partne
 
 test('a visitor has a Home link in the menu, and contacting a business explains why to sign in', async ({ page }) => {
   await page.goto('/en/directory');
+  await openPublicMenu(page);
   await expect(page.locator('.pub-nav').getByRole('link', { name: msg('en', 'nav.home'), exact: true })).toHaveAttribute('href', MAIN);
   for (const path of ['login', 'signup']) {
     await page.goto(`/en/${path}?next=%2Fen%2Fdirectory%2Fsome-business`);

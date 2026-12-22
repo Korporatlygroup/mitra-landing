@@ -1,7 +1,7 @@
-import type { Guide } from '../types';
+import type { GuideDef } from '../types';
 
 // Malay and Tamil reuse the English text until the machine drafts are written and reviewed.
-const en: Guide['text']['en'] = {
+const en: GuideDef['text']['en'] = {
   "title": "Document upload and business verification",
   "summary": "Optional checks that add a reviewed badge to your page. They never block publishing.",
   "steps": [
@@ -25,7 +25,7 @@ const en: Guide['text']['en'] = {
   ]
 };
 
-export const guide: Guide = {
+export const guide: GuideDef = {
   slug: "verification", category: "business", order: 2, tour: false, goTo: "/orgs/{org}/business/verification", related: ["approval","troubleshooting"],
   shots: [
     { id: 'verification', alt: 'The Verification page with the document upload field.', caption: '1. The page title. 2. Choose a PDF, JPG or PNG file up to 10 MB to upload.' },
