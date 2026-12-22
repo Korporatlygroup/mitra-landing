@@ -46,15 +46,9 @@ test('listing links: unsafe values are refused with a clear message; valid ones 
   const org = persona('seller').orgId;
   const fill = async (vals: Record<string, string>) => {
     await a.goto(`/en/orgs/${org}/business/listing`);
-    if (!(await a.page.locator('#headline').count())) return false; // pending review: form is hidden
-    await a.page.locator('#headline').fill('PROD TEST fresh catering for events');
-    await a.page.locator('#description').fill('PROD TEST description of at least thirty characters for the listing draft.');
-    if (!(await a.page.locator('#svc_name_0').inputValue())) {
-      await a.page.locator('#svc_name_0').fill('PROD TEST catering');
-      await a.page.locator('#svc_nat_0').check();
-    }
+    if (!(await a.page.locator('#sec-online').count())) return false; // pending review: form is hidden
     for (const [id, v] of Object.entries(vals)) await a.page.locator(`#${id}`).fill(v);
-    await a.page.locator('main form button[type=submit]').first().click();
+    await a.page.locator('#sec-online button[type=submit]').click(); // each section saves on its own
     return true;
   };
   await a.check('prod-links', 'a javascript: website is refused with a visible error', async () => {
@@ -71,7 +65,7 @@ test('listing links: unsafe values are refused with a clear message; valid ones 
   });
   await a.check('prod-links', 'valid links and hours are saved', async () => {
     await fill({ link_whatsapp: '012-345 6789', link_website: 'prod-test-kedai.com.my', link_facebook: 'facebook.com/prodtest', link_instagram: 'https://www.instagram.com/prodtest/', link_google_maps: 'https://maps.app.goo.gl/prodtest', hours: 'Mon-Fri 9am-6pm' });
-    await expect(a.page.getByText(t('listing.saved'))).toBeVisible({ timeout: 20_000 });
+    await expect(a.page.getByText(t('dirx.sectionSaved'))).toBeVisible({ timeout: 20_000 });
   });
   await a.check('prod-links', 'the saved values come back normalised', async () => {
     await a.goto(`/en/orgs/${org}/business/listing`);

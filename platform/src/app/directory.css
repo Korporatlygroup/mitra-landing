@@ -49,7 +49,6 @@
 .bcard { display: flex; flex-direction: column; width: 100%; min-width: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; transition: border-color 0.15s, box-shadow 0.15s; }
 .bcard:hover { border-color: var(--brand); box-shadow: 0 8px 24px rgb(0 0 0 / 0.08); }
 .bcard:has(a:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
-.bcard-cover { display: block; width: 100%; height: 96px; object-fit: cover; background: var(--tag-gray-bg); }
 .bcard .lcard { flex: 1; height: auto; border: 0; background: transparent; padding-bottom: 14px; }
 .bcard .lcard-link:hover, .bcard .lcard-link:focus-visible { box-shadow: none; }
 .bcard .lcard-top { align-items: flex-start; }
@@ -97,6 +96,8 @@
 
 .dirx-lead { margin: 0; color: var(--muted); }
 .dirx-search .fp { flex: none; }
+/* The filters are one grid of their own: inside the panel's auto-fill grid they were squeezed into the first narrow column. */
+.dirx-search .fp-fields { display: block; }
 @media (min-width: 900px) { .dirx-search .fp-foot { display: none; } }
 .dir-tile .dir-tile-name { flex: 1; }
 .dir-tile-n { flex: none; min-width: 26px; padding: 2px 8px; border-radius: 999px; background: var(--brand-tint); color: var(--brand); font-size: 0.8125rem; text-align: center; box-sizing: border-box; }
@@ -113,7 +114,6 @@
 .biz-grid.biz-list { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 768px) {
   .biz-list .bcard { flex-direction: row; align-items: center; }
-  .biz-list .bcard-cover { width: 160px; height: 100%; min-height: 120px; flex: none; }
   .biz-list .bcard-foot { flex: 0 0 210px; flex-direction: column; padding: 20px; }
   .biz-list .bcard-foot .btn { flex: none; }
 }
@@ -246,7 +246,7 @@ img.brand-logo { object-fit: contain; background: #fff; }
 .brand-tile-add:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-tint-2); }
 .brand-tile-add:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .brand-tile-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 100%; }
-.avatar-card { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.acard.avatar-card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px; }
 .avatar-pic { display: flex; align-items: center; justify-content: center; flex: none; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: var(--brand-tint); color: var(--brand); font-size: 1.5rem; font-weight: 700; border: 1px solid var(--line); }
 .avatar-pic img { width: 100%; height: 100%; object-fit: cover; }
 .avatar-body { flex: 1 1 18rem; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -272,3 +272,8 @@ img.brand-logo { object-fit: contain; background: #fff; }
   .brand-row-actions .btn { flex: 1 1 auto; justify-content: center; }
   .crop-actions .btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* The hidden file input behind the upload buttons. Fixed, so it never adds to the page width (a plain visually-hidden input kept its static position at the right edge). */
+.pick-input { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Cards stay one size: the logo or monogram identifies the business; the cover belongs on the profile page. */

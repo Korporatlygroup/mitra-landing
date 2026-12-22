@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { createBusinessOwner, createReviewer, onboardUi, orgPath, reviewerGoto } from './support/biz';
+import { createBusinessOwner, createReviewer, onboardUi, orgPath, reviewerGoto, saveListingSection } from './support/biz';
 import { createUser, signedClient, sql, uniq } from './support/db';
 import { msg } from './support/i18n';
 import { createOrgUi, expectNoHorizontalScroll, freshContext, loginUi, logoutUi } from './support/ui';
@@ -56,8 +56,7 @@ test('E40 seller publishes, buyer posts a request and invites, seller replies, e
   await page.locator('#svc_unit_0').fill('pcs');
   await page.locator('#svc_lead_0').fill('14');
   await page.locator('#pf_title_0').fill('Restaurant staff uniforms');
-  await page.getByRole('button', { name: t('listing.save'), exact: true }).click();
-  await expect(page.getByText(t('listing.saved'))).toBeVisible();
+  await saveListingSection(page, ['about', 'contact', 'offer', 'work']);
 
   // Nothing is public yet.
   const anon = await freshContext(browser, page);

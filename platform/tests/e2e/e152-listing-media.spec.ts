@@ -4,12 +4,13 @@ import { createOrgAs, createUser, sql, uniq } from './support/db';
 import { msg } from './support/i18n';
 import { expectNoHorizontalScroll, freshContext, loginUi } from './support/ui';
 
-// E152: logo and cover image. An upload is private until the listing is approved; removal also waits for approval.
+// E152: logo upload through the API route (the crop dialog and the editor screens are covered by E153). An upload is private until the
+// listing is approved; removal also waits for approval; a file's metadata is stripped.
 const t = (k: string, v?: Record<string, string>) => msg('en', k, v);
 const as = (userId: string, statements: string, aal = 'aal1') =>
   sql(`do $do$ begin perform set_config('request.jwt.claims', json_build_object('sub','${userId}','role','authenticated','aal','${aal}')::text, true); set local role authenticated; ${statements} end $do$`);
 
-const slot = (page: Page, kind: string) => page.locator(`.lm-slot[data-kind=${kind}]`);
+const row = (page: Page, kind: string) => page.locator(`.brand-row[data-kind=${kind}]`);
 
 test('E152 owner uploads a logo; visitors see it only after approval; a stranger cannot upload', async ({ page, browser }) => {
   test.setTimeout(240_000);
@@ -28,11 +29,12 @@ test('E152 owner uploads a logo; visitors see it only after approval; a stranger
   };
 
   await loginUi(page, owner, 'en');
-  await page.goto(orgPath('en', orgId, '/listing'));
-  const logo = slot(page, 'logo');
-  await logo.locator('input[type=file]').setInputFiles(pngWithMetadata({ name: 'logo.png' }));
-  await logo.getByRole('button', { name: t('dirx.upload') }).click();
-  await expect(logo).toContainText(t('dirx.waiting'));
+  await page.goto(orgPath('en', orgId, '/360'));
+  const logo = row(page, 'logo');
+  const up = await page.request.post(`/api/v1/orgs/${orgId}/listing-media`, { headers: { origin: new URL(page.url()).origin }, multipart: { kind: 'logo', file: pngWithMetadata({ name: 'logo.png' }) } });
+  expect(up.status()).toBe(201);
+  await page.reload();
+  await expect(logo).toContainText(t('dirx.statusWaiting'));
   await expectNoHorizontalScroll(page);
   const [draftRow] = await sql<{ id: string }>(`select id from public.business_listing_media where org_id = $1 and state = 'draft'`, [orgId]);
   const url = `/api/v1/listing-media/${draftRow!.id}`;
@@ -56,18 +58,18 @@ test('E152 owner uploads a logo; visitors see it only after approval; a stranger
 
   await approve();
   expect((await v.request.get(url)).status()).toBe(200);
-  const [row] = await sql<{ slug: string }>('select slug from public.business_listings where org_id = $1', [orgId]);
-  await v.goto(`/en/directory/${row!.slug}`);
+  const [listing] = await sql<{ slug: string }>('select slug from public.business_listings where org_id = $1', [orgId]);
+  await v.goto(`/en/directory/${listing!.slug}`);
   await expect(v.getByRole('img', { name: t('dirx.logoAlt', { name }) })).toBeVisible();
   await v.goto(`/en/directory?q=${tag}`);
   await expect(v.getByRole('img', { name: t('dirx.logoAlt', { name }) })).toBeVisible();
-  await expect(v.getByRole('link', { name: `${t('dirx.message')}: ${name}` })).toHaveAttribute('href', `/en/directory/${row!.slug}/message`);
+  await expect(v.getByRole('link', { name: `${t('dirx.message')}: ${name}` })).toHaveAttribute('href', `/en/directory/${listing!.slug}/message`);
   await expectNoHorizontalScroll(v);
 
   // removal: still public until approved again
   await page.reload();
-  await logo.getByRole('button', { name: `${t('dirx.remove')}: ${t('dirx.logo')}` }).click();
-  await expect(logo).toContainText(t('dirx.willRemove'));
+  await logo.getByRole('button', { name: t('dirx.removeItem', { item: t('dirx.logo') }) }).click();
+  await expect(logo).toContainText(t('dirx.statusRemoving'));
   expect((await v.request.get(url)).status()).toBe(200);
   await approve();
   expect((await v.request.get(url)).status()).toBe(404);

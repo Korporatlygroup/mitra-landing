@@ -3,7 +3,7 @@ import path from 'node:path';
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { extractTekunScheme } from '../../src/server/gov/tekun';
 import { actorGoto, call, createAdmin, createPartner, type Admin } from '../e2e/support/p5-admin';
-import { clickSend, createBusinessOwner, gotoStep, orgPath, smallPdf, uploadDoc, fillStep1, fillStep2, fillStep3, fillStep4 } from '../e2e/support/biz';
+import { clickSend, createBusinessOwner, gotoStep, orgPath, saveListingSection, smallPdf, uploadDoc, fillStep1, fillStep2, fillStep3, fillStep4 } from '../e2e/support/biz';
 import { createOrgAs, createUser, serviceClient, sql, uniq, uniqEmail, strongPassword, type TestUser } from '../e2e/support/db';
 import { platformDir } from '../e2e/support/env';
 import { acceptQuotation, backToConversation, dl, fillBookingTerms, openQuotation, openQuoteEditor, requestChanges } from '../e2e/support/deals-ui';
@@ -139,8 +139,7 @@ test('whole platform journey at laptop size', async ({ browser }) => {
   await sp.locator('#svc_name_0').fill(`Custom uniforms ${tag}`);
   await sp.locator('#svc_cat_0').selectOption('tailoring-apparel');
   await shot(sp, 'listing-editor', 'Public listing editor (filled in)', 'Headline, description, contact choices and the services offered.');
-  await sp.getByRole('button', { name: t('listing.save'), exact: true }).click();
-  await expect(sp.getByText(t('listing.saved'))).toBeVisible();
+  await saveListingSection(sp, ['about', 'contact', 'offer']);
   await shot(sp, 'listing-saved', 'Listing saved (draft)');
   await sp.getByRole('button', { name: t('listing.send'), exact: true }).click();
   await expect(sp.getByRole('heading', { name: t('listing.pendingTitle') })).toBeVisible();

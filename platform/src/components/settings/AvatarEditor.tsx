@@ -71,7 +71,7 @@ export default function AvatarEditor({ initials, hasAvatar }: { initials: string
       <div className="avatar-body">
         <h2 id="avatar-h">{t('avatarTitle')}</h2>
         <p className="mut">{t('avatarHint')}</p>
-        <input ref={input} type="file" accept={PICK_TYPES.join(',')} className="sr" tabIndex={-1} aria-hidden="true" onChange={onPick} data-testid="avatar-file" />
+        <input ref={input} type="file" accept={PICK_TYPES.join(',')} className="pick-input" tabIndex={-1} aria-hidden="true" onChange={onPick} data-testid="avatar-file" />
         <div className="brand-row-actions">
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => input.current?.click()} disabled={busy} aria-busy={busy}>
             <Camera size={16} aria-hidden="true" />

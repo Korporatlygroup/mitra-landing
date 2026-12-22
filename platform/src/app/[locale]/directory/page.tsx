@@ -168,7 +168,7 @@ export default async function DirectoryPage({
             <ul className={f.view ? 'biz-grid biz-list' : 'biz-grid'}>
               {data.items.map((b) => (
                 <li key={b.slug}>
-                  <BusinessCard b={b} locale={locale} withDesc logoId={media?.get(b.slug)?.logo} bannerId={media?.get(b.slug)?.banner} />
+                  <BusinessCard b={b} locale={locale} withDesc logoId={media?.get(b.slug)?.logo} />
                 </li>
               ))}
             </ul>

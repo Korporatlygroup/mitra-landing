@@ -15,17 +15,13 @@ import type { ListingCard } from '@/server/services/directory';
  * beside the name only where an approved review exists (nothing is said about an unreviewed business), a short description, the self-declared
  * halal status (food) and up to three services. The body is one link to the profile; "Message business" opens the message dialog there.
  */
-export default async function BusinessCard({ b, locale, withDesc, logoId, bannerId }: { b: ListingCard; locale: string; withDesc?: boolean; logoId?: string; bannerId?: string }) {
+export default async function BusinessCard({ b, locale, withDesc, logoId }: { b: ListingCard; locale: string; withDesc?: boolean; logoId?: string }) {
   const t = await getTranslations({ locale });
   const place = placeText(locale, b);
   const reviewed = b.reviewed.some((c) => c.decided_at);
   const desc = b.headline || b.summary || null;
   return (
     <article className="bcard">
-      {bannerId ? (
-        // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
-        <img className="bcard-cover" src={`/api/v1/listing-media/${bannerId}`} alt="" width={640} height={160} loading="lazy" />
-      ) : null}
       <Link href={`/directory/${b.slug}`} className="lcard lcard-link">
         <span className="bcard-head">
           {logoId ? (

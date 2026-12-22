@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { createBusinessOwner, orgPath } from './support/biz';
+import { createBusinessOwner, orgPath, saveListingSection } from './support/biz';
 import { addMember, createUser, sql, uniq } from './support/db';
 import { msg } from './support/i18n';
 import { createOrgUi, expectNoHorizontalScroll, loginUi, switchLanguageUi } from './support/ui';
@@ -55,8 +55,8 @@ test('E45 seller: empty states, incomplete and invalid forms, portfolio add, pre
   await page.locator('#description').fill('We cook fresh lunch boxes and cater for small events across Selangor, every working day.');
   await page.locator('#svc_name_0').fill('');
   await page.locator('#pf_title_0').fill(`Lunch boxes ${tag}`);
-  await page.getByRole('button', { name: t('listing.save'), exact: true }).click();
-  await expect(page.locator('.form-message-slot')).toContainText(/\S/);
+  await page.locator('#sec-offer').getByRole('button', { name: t('dirx.sectionSave'), exact: true }).click();
+  await expect(page.locator('#sec-offer .form-message-slot')).toContainText(/\S/);
   await expect(page.locator('#headline')).toHaveValue('Home cooked meals for offices');
 
   // fill the service, add a portfolio example with a type of work and a month, save
@@ -65,8 +65,7 @@ test('E45 seller: empty states, incomplete and invalid forms, portfolio add, pre
   await page.locator('#pf_cat_0').selectOption('food-beverage');
   await page.locator('#pf_date_0').fill('2026-03');
   await page.locator('#pf_desc_0').fill('Boxed lunches for an office event.');
-  await page.getByRole('button', { name: t('listing.save'), exact: true }).click();
-  await expect(page.getByText(t('listing.saved'))).toBeVisible();
+  await saveListingSection(page, ['about', 'offer', 'work']);
   await axe(page, 'listing editor with a portfolio example');
 
   // switch language halfway: same page, same saved values, Bahasa Melayu labels (the workspace tucks the switcher in the account menu)
@@ -89,8 +88,7 @@ test('E45 seller: empty states, incomplete and invalid forms, portfolio add, pre
   await page.locator('#pf_title_0').fill('');
   await page.locator('#pf_desc_0').fill('');
   await page.locator('#pf_date_0').fill('');
-  await page.getByRole('button', { name: t('listing.save'), exact: true }).click();
-  await expect(page.getByText(t('listing.saved'))).toBeVisible();
+  await saveListingSection(page, 'work');
   await page.goto(orgPath('en', seller.orgId, '/listing'));
   await expect(page.locator('main')).toContainText(t('listing.portfolioEmpty'));
 });

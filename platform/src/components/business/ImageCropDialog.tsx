@@ -47,15 +47,25 @@ export default function ImageCropDialog({ file, spec, title, onCancel, onDone }:
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
 
   useEffect(() => {
-    const url = URL.createObjectURL(file);
-    const el = new Image();
-    el.onload = () => {
-      setImg(el);
-      setSrc(url);
+    // A data: URL, not a blob: URL: the site's Content-Security-Policy allows data: images but not blob: ones.
+    let alive = true;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const url = String(reader.result);
+      const el = new Image();
+      el.onload = () => {
+        if (!alive) return;
+        setImg(el);
+        setSrc(url);
+      };
+      el.onerror = () => alive && setFailed(true);
+      el.src = url;
     };
-    el.onerror = () => setFailed(true);
-    el.src = url;
-    return () => URL.revokeObjectURL(url);
+    reader.onerror = () => alive && setFailed(true);
+    reader.readAsDataURL(file);
+    return () => {
+      alive = false;
+    };
   }, [file]);
 
   // The frame is sized by CSS (aspect-ratio); its real pixel size is measured so the maths matches what is on screen.

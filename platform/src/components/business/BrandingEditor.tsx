@@ -132,7 +132,7 @@ export default function BrandingEditor({
         <h2 id="brand-h">{t('brandTitle')}</h2>
         <p className="mut">{locked ? t('brandLocked') : t('brandIntro')}</p>
       </div>
-      <input ref={input} type="file" accept={PICK_TYPES.join(',')} className="sr" tabIndex={-1} aria-hidden="true" onChange={onPick} data-testid="brand-file" />
+      <input ref={input} type="file" accept={PICK_TYPES.join(',')} className="pick-input" tabIndex={-1} aria-hidden="true" onChange={onPick} data-testid="brand-file" />
       <p role="status" className="lm-note">
         {note}
       </p>
