@@ -29,10 +29,10 @@
     "noSummary": "The provider has not published a short summary that INOK can show here.",
     "datesNote": "Dates and status are as published by the provider. Check the official source before you act.",
     "gate": {
-      "title": "Unlock this opportunity",
-      "body": "Join INOK to discover the eligibility requirements and application process.",
-      "register": "Create your free profile",
-      "signIn": "Already a member? Sign in"
+      "title": "Sign in to continue reading",
+      "body": "Members see the eligibility requirements, documents and how to apply.",
+      "register": "Create a free account",
+      "signIn": "Sign in"
     },
     "why": "Sign in or create a free account to see the full details of this opportunity. You will come straight back to it.",
     "state": {
@@ -50,7 +50,8 @@
       "published": "Published",
       "opens": "Opens",
       "agency": "Agency",
-      "status": "Status"
+      "status": "Status",
+      "byLine": "{type} from {provider}"
     },
     "hub": {
       "title": "Business opportunities",

@@ -11,7 +11,7 @@ const AG = '00000000-0000-4000-8000-0000000a6001', SRC = '00000000-0000-4000-800
 const PROGS = [
   ['r-snip-cip-spark', 'CIP Spark (E2E)', 'grant', 150000, 'Conditional pre-seed support for technology development and pre-commercialisation.'],
   ['r-snip-cip-sprint', 'CIP Sprint (E2E)', 'grant', 600000, 'Conditional convertible grant for commercialising technology.'],
-  ['r-snip-halal-fund', 'Halal Food Fund (E2E)', 'grant', 40000, 'Support for halal food producers. Members-only detail follows here.'],
+  ['r-snip-halal-fund', 'Halal Food Fund (E2E)', 'grant', 40000, 'Support for halal food producers. ' + 'Members-only detail follows here and goes on for a long time. '.repeat(6) + 'LONGCANARY-e151'],
   ['r-snip-micro-loan', 'Women Micro Loan (E2E)', 'financing', 30000, 'Microfinancing for women entrepreneurs.'],
 ] as const;
 const REQ = 'members-only-requirement-e151';
@@ -117,4 +117,25 @@ test('labels in ms, ta and zh-Hans', async ({ page }) => {
     await page.goto(`/${L}/business-help/${PROGS[0][0]}`);
     await expect(page.getByTestId('gov-gate')).toContainText(label(L, 'title'));
   }
+});
+
+test('the wall: decorative filler only, identical for every programme, no restricted text anywhere in the response', async ({ page, request }) => {
+  const texts: string[] = [];
+  for (const [slug, name] of [PROGS[0], PROGS[2]]) {
+    const res = await request.get(`/en/business-help/${slug}`);
+    const html = await res.text(); // the HTML includes the flight (RSC) payload
+    for (const secret of [REQ, 'LONGCANARY-e151', 'example.test/p']) expect(html).not.toContain(secret);
+    await page.goto(`/en/business-help/${slug}`);
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    const wall = page.getByTestId('gov-gate');
+    await expect(wall.getByRole('heading', { name: msg('en', 'pubopp.gate.title') })).toBeVisible();
+    await expect(page.getByText('Unlock this opportunity')).toHaveCount(0);
+    await expect(wall.locator('.xopp-wall-ghost')).toHaveAttribute('aria-hidden', 'true');
+    await expect(wall.locator('.xopp-wall-ghost a, .xopp-wall-ghost button')).toHaveCount(0);
+    await expect(wall.getByRole('link', { name: msg('en', 'pubopp.gate.signIn') })).toHaveAttribute('href', `/en/login?next=${encodeURIComponent(`/en/business-help/${slug}`)}`);
+    texts.push(await wall.locator('.xopp-wall-ghost').innerText());
+    await expect(page.locator('.xopp-intro')).not.toContainText('LONGCANARY');
+    await expectNoHorizontalScroll(page);
+  }
+  expect(texts[0]).toBe(texts[1]);
 });

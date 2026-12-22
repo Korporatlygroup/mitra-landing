@@ -6,6 +6,7 @@ import { siteOrigin } from '@/lib/insights';
 import { related, type PublicOpportunity } from '@/lib/public-opportunity';
 import { listPublicHub } from '@/server/public-opportunities';
 import './opportunities.css';
+import { punchline } from '@/lib/punchline';
 import { assignPhotos } from '@/lib/opportunity-photos';
 import { AgencyMetadata, TypePhoto, FundingSummary, LucideIcon, MembershipGate, TYPE_ICON } from './parts';
 import RelatedOpportunities from './RelatedOpportunities';
@@ -29,13 +30,14 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
   if (item.location) rows.push([t('field.place'), item.location]);
   if (verifiedAt) rows.push([t('preview.verifiedLabel'), day(verifiedAt)]);
   const url = `${origin}/${locale}${item.path}`;
+  const intro = punchline(item, locale);
 
   return (
     <div className="xopp-page">
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@graph': [
-          { '@type': 'WebPage', '@id': url, url, name: item.title, description: item.summary ?? undefined, inLanguage: locale, isAccessibleForFree: true, dateModified: verifiedAt ?? undefined, publisher: { '@type': 'Organization', name: 'INOK', url: origin } },
+          { '@type': 'WebPage', '@id': url, url, name: item.title, description: intro ?? undefined, inLanguage: locale, isAccessibleForFree: true, dateModified: verifiedAt ?? undefined, publisher: { '@type': 'Organization', name: 'INOK', url: origin } },
           { '@type': 'BreadcrumbList', itemListElement: [
             { '@type': 'ListItem', position: 1, name: t('preview.home'), item: `${origin}/${locale}` },
             { '@type': 'ListItem', position: 2, name: t('hub.title'), item: `${origin}/${locale}/opportunities` },
@@ -64,10 +66,9 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
             ))}
           </dl>
         ) : null}
-        <p>{item.summary ?? t('noSummary')}</p>
-        <p className="muted">{t('datesNote')}</p>
+        {intro ? <p className="xopp-intro">{intro}</p> : null}
+        <MembershipGate locale={locale} next={next} />
       </article>
-      <MembershipGate locale={locale} next={next} />
       <RelatedOpportunities items={more} locale={locale} exclude={Object.values(assignPhotos([item]))} />
     </div>
   );
@@ -75,7 +76,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
 
 /** Unique title, description, canonical, language alternates and social tags from the published public fields. */
 export function previewMetadata(item: PublicOpportunity, locale: string, origin: string) {
-  const description = item.summary ?? undefined;
+  const description = punchline(item, locale) ?? undefined;
   const url = `${origin}/${locale}${item.path}`;
   return {
     title: item.title,

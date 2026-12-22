@@ -37,7 +37,7 @@ export default async function OpportunityCard({ item, locale, photoKey }: { item
       provider={item.provider}
       providerLabel={t('card.agency')}
       headline={money ? <><span className="xopp-fl">{t('funding.short')}</span> {money}</> : null}
-      summary={punchline(item, locale)}
+      summary={punchline(item, locale) ?? (item.provider ? t('card.byLine', { type: t(`type.${item.type}`), provider: item.provider }) : null)}
       facts={facts}
       media={<TypePhoto type={item.type} seed={item.path} text={[item.title, item.summary, item.provider].join(' ')} photoKey={photoKey} locale={locale} cover={item.cover} />}
       viewLabel={t('card.read')}
@@ -47,8 +47,8 @@ export default async function OpportunityCard({ item, locale, photoKey }: { item
 }
 
 export async function FeaturedOpportunity({ item, locale }: { item: PublicOpportunity; locale: string }) {
-  const line = punchline(item, locale);
   const t = await getTranslations({ locale, namespace: 'pubopp' });
+  const line = punchline(item, locale) ?? (item.provider ? t('card.byLine', { type: t(`type.${item.type}`), provider: item.provider }) : null);
   return (
     <section className={`xopp-featured xopp-${item.type}`} aria-labelledby="xopp-featured-h" data-type={item.type}>
       <TypePhoto type={item.type} seed={item.path} text={[item.title, item.summary, item.provider].join(' ')} locale={locale} cover={item.cover} eager />

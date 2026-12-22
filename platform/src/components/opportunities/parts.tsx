@@ -113,19 +113,33 @@ export async function FundingSummary({ funding, locale }: { funding?: PublicOppo
   return <p className="xopp-funding"><span className="sr">{t('label')}: </span>{text}</p>;
 }
 
-/** The one gate message: a plain block with the way in. The restricted content is not in the page at all. `next` is this same page. */
+// Decorative filler for the blurred area: the same neutral text for every opportunity, never read from a record. aria-hidden, not focusable.
+const FILLER = [
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+  'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+  'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.',
+];
+
+/**
+ * The inline registration wall: decorative blurred placeholder text that fades into the page, with the way in centred over it. The
+ * restricted content is not in the page at all (this text is static filler). `next` is this same page, so signing in or registering
+ * returns the person to the exact opportunity.
+ */
 export async function MembershipGate({ locale, next }: { locale: string; next: string }) {
   const t = await getTranslations({ locale, namespace: 'pubopp.gate' });
   const q = `?next=${encodeURIComponent(next)}`;
   return (
-    <section className="xopp-gate" aria-labelledby="pubopp-gate" data-testid="gov-gate">
-      <span className="xopp-gate-ico" aria-hidden="true"><LucideIcon name="lock" size={22} /></span>
-      <div>
+    <section className="xopp-wall" aria-labelledby="pubopp-gate" data-testid="gov-gate">
+      <div className="xopp-wall-ghost" aria-hidden="true">
+        {FILLER.map((x) => <p key={x.slice(0, 12)}>{x}</p>)}
+      </div>
+      <div className="xopp-wall-card">
+        <span className="xopp-gate-ico" aria-hidden="true"><LucideIcon name="lock" size={22} /></span>
         <h2 id="pubopp-gate">{t('title')}</h2>
         <p>{t('body')}</p>
-        <div className="catalogue-action-row">
-          <Link href={`/signup${q}`} locale={locale} className="btn btn-primary">{t('register')}</Link>
-          <Link href={`/login${q}`} locale={locale} className="xopp-signin">{t('signIn')}</Link>
+        <div className="xopp-wall-actions">
+          <Link href={`/login${q}`} locale={locale} className="btn btn-primary">{t('signIn')}</Link>
+          <Link href={`/signup${q}`} locale={locale} className="xopp-signin">{t('register')}</Link>
         </div>
       </div>
     </section>
