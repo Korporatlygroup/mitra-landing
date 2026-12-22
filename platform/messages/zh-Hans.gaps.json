@@ -807,5 +807,33 @@
    "reportDismissed": "举报已驳回。",
    "reportActioned": "产品已暂停,针对它的举报已关闭。"
   }
+ },
+ "uiBiz": {
+  "home": {
+   "profileLiveUnverified": "公开资料已上线，验证待处理"
+  },
+  "details": {
+   "tasksTitle": "您的企业准备情况",
+   "tasksProgress": "已完成 {done}/{total} 项",
+   "tasksAllDone": "所有检查均已完成。",
+   "tasksNext": "还有 {n} 项待完成。请从下面的第一项开始。",
+   "statusDone": "已完成",
+   "statusTodo": "待办",
+   "emptyNote": "尚未添加：{items}"
+  }
+ },
+ "notifications": {
+  "yesterday": "昨天"
+ },
+ "uiNav": {
+  "settings": {
+   "unsaved": "尚未保存",
+   "saveChange": "保存",
+   "showPassword": "显示",
+   "hidePassword": "隐藏",
+   "emailGroup": "电子邮件",
+   "docsTitle": "文件",
+   "requestHint": "请说明您的需求，例如想获取或更正哪些信息的副本。INOK 工作人员将在法定时限内答复。"
+  }
  }
 }
