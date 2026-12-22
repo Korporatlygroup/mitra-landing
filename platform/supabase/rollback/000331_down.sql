@@ -1,4 +1,4 @@
--- ROLLBACK for 20260701000296_gated_articles.sql. NOT a migration (kept outside supabase/migrations so it is never applied automatically).
+-- ROLLBACK for 20260701000331_gated_articles.sql. NOT a migration (kept outside supabase/migrations so it is never applied automatically).
 -- Restores insight_get and insights_search exactly as they were in 000244 and drops the two private helpers.
 begin;
 create or replace function public.insight_get(p_key text) returns jsonb
