@@ -26,14 +26,23 @@ const topics: Array<[string, RegExp]> = [
   ['trade', /(export|matrade|logistic|transport|shipping|warehouse|market development|trade fair)/i],
 ];
 const byType: Record<string, string[]> = { grant: ['youth', 'tech', 'trade'], programme: ['youth', 'tech', 'trade'], financing: ['financing'], training: ['training'], event: ['event'], tender: ['tender'], resource: ['resource'] };
-// One picture per card, stable for a record: by topic, else by type, chosen by a hash of its address.
+// One picture per card, stable for a record and never repeated within the strip: best unused candidate in list order, topical group first, then neighbouring groups.
 const hash = (str: string) => [...str].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-const pick = (i: { type: string; url: string; title: string; summary: string | null; provider: string | null }) => {
+const keysOf = (g: string) => Array.from({ length: groups[g] ?? 0 }, (_, n) => `${g}-${n + 1}`);
+const rot = (a: string[], seed: string) => (a.length ? [...a.slice(hash(seed) % a.length), ...a.slice(0, hash(seed) % a.length)] : a);
+const used = new Set<string>();
+const chosen = new Map<string, string>();
+for (const i of opportunities) {
   const words = `${i.title} ${i.summary ?? ''} ${i.provider ?? ''}`;
-  const topic = i.type === 'event' || i.type === 'tender' ? undefined : topics.find(([, re]) => re.test(words))?.[0];
-  const keys = (topic ? [topic] : byType[i.type] ?? []).flatMap((g) => Array.from({ length: groups[g] ?? 0 }, (_, n) => `${g}-${n + 1}`));
-  return keys.length ? keys[hash(i.url) % keys.length]! : null;
-};
+  const fixed = i.type === 'event' || i.type === 'tender';
+  const topic = fixed ? undefined : topics.find(([, re]) => re.test(words))?.[0];
+  const own = (topic ? [topic] : byType[i.type] ?? []).flatMap(keysOf);
+  const near = fixed ? [] : topics.map(([g]) => g).filter((g) => g !== topic).flatMap(keysOf);
+  const c = [...rot(own, i.url), ...rot(near, i.url)];
+  const k = c.find((x) => !used.has(x)) ?? c[0];
+  if (k) { used.add(k); chosen.set(i.url, k); }
+}
+const pick = (i: { url: string }) => chosen.get(i.url) ?? null;
 import credits from '../../../public/opportunity-photos/credits.json';
 const altOf = (k: string) => credits.photos.find((x: { key: string }) => x.key === k)?.alt ?? '';
 const ph = (k: string, w: number, e: string) => `/opportunity-photos/${k}-${w}.${e}`;
@@ -116,7 +125,7 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
   .opps h3 a:focus-visible { outline: none; }
   .opps__card:focus-within { outline: 3px solid var(--brand); outline-offset: 3px; }
   .opps__provider, .opps__summary { color: var(--text-muted); }
-  .opps__summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+ 
   .opps__date { font-weight: 700; }
   .opps__card .opps__more { display: flex; align-items: center; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; font-weight: 700; color: var(--accent-text); }
   .opps__empty { padding: 1.75rem; border: 1px dashed var(--border-strong); border-radius: 18px; background: var(--surface); }
