@@ -17,11 +17,11 @@ async function axe(page: Page, label: string) {
   await expectNoHorizontalScroll(page);
 }
 
-test('E44 language switcher offers EN, TA and BM, keeps the page, and the choice follows the account', async ({ page }) => {
+test('E44 language selector offers four languages, keeps the page, and the choice follows the account', async ({ page }) => {
   await page.goto('/en/login');
-  const nav = page.getByRole('navigation', { name: msg('en', 'common.languageLabel') });
-  await expect(nav.getByRole('link')).toHaveCount(3);
-  await nav.getByRole('link', { name: msg('en', 'common.langMsFull') }).click();
+  await page.locator('.lang-fab-btn[data-hydrated]').click();
+  await expect(page.getByRole('menuitemradio')).toHaveCount(4);
+  await page.getByRole('menuitemradio', { name: 'Bahasa Melayu' }).click();
   await expect(page).toHaveURL(/\/ms\/login$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ms');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(m('login.title'));

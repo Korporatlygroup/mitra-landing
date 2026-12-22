@@ -1,9 +1,8 @@
 import { getTranslations } from 'next-intl/server';
-import { Suspense } from 'react';
 import { Link } from '@/i18n/navigation';
 import { getMainSiteUrl } from '@/lib/env';
 import AccountMenu from './AccountMenu';
-import LocaleSwitcher from './LocaleSwitcher';
+import HeaderMenu from './HeaderMenu';
 import PublicNav from './PublicNav';
 import Logo from './ui/Logo';
 import { initialsOf } from './ui/Tag';
@@ -19,11 +18,12 @@ export default async function SiteHeader({ locale, user }: { locale: string; use
     <header className="pub-top">
       <div className="pub-wrap">
         <Logo locale={locale} href={user ? (user.home === '/admin' ? '/admin' : '/') : mainSite} label={`INOK: ${t('common.mainSite')}`} />
+        <HeaderMenu
+          label={t('common.menu')}
+          quick={user ? null : <Link href="/login" className="btn btn-secondary btn-sm pub-quick">{t('nav.signIn')}</Link>}
+        >
         <PublicNav mainSiteUrl={mainSite} />
         <div className="pub-actions">
-          <Suspense fallback={null}>
-            <LocaleSwitcher />
-          </Suspense>
           {user ? (
             <>
               <Link href={user.home} className="btn btn-dark btn-sm">
@@ -42,6 +42,7 @@ export default async function SiteHeader({ locale, user }: { locale: string; use
             </>
           )}
         </div>
+        </HeaderMenu>
       </div>
     </header>
   );

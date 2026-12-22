@@ -1,6 +1,6 @@
-import type { Guide } from '../types';
+import type { GuideDef } from '../types';
 
-export const guide: Guide = {
+export const guide: GuideDef = {
   slug: 'troubleshooting', category: 'start', order: 3, tour: false, goTo: '/complaints', related: ['getting-started', 'verification', 'approval'],
   shots: [
     { id: 'help-search', alt: 'The Help & Guides page with a search for the word upload.', caption: '1. Type a word to find the guide that mentions it.' },

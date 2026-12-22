@@ -7,6 +7,7 @@ import { addMitraMember, expectNoHorizontalScroll, loginUi, openAdminWithMfa } f
 
 // E141: regression tests for the UI findings of the 14 December audit (UI-001, 003, 004, 006, 007). UI-002 is in E100.
 const LOCALES = ['en', 'ms', 'ta'] as const;
+const PUBLIC_LOCALES = ['en', 'ms', 'ta', 'zh-Hans'] as const;
 const OLD_WORDING = { en: 'Review in progress', ms: 'Semakan sedang dijalankan', ta: 'மதிப்பாய்வு நடைபெறுகிறது' } as const;
 
 async function publishedListing(tag: string) {
@@ -23,7 +24,7 @@ async function publishedListing(tag: string) {
 }
 
 // The public pages no longer print "Not reviewed yet" / "Reviewed by INOK": a verified business gets a small check beside its name, an unverified one gets nothing.
-const RETIRED_BADGES = ['Not reviewed yet', 'Reviewed by INOK', 'Belum disemak', 'Disemak oleh INOK', 'இன்னும் மதிப்பாய்வு செய்யப்படவில்லை', 'INOK மதிப்பாய்வு செய்தது'];
+const RETIRED_BADGES = ['Not reviewed yet', 'Reviewed by INOK', 'Belum disemak', 'Disemak oleh INOK', 'இன்னும் மதிப்பாய்வு செய்யப்படவில்லை', 'INOK மதிப்பாய்வு செய்தது', '尚未审核', 'INOK 已审核'];
 
 test('E141 UI-001: an unverified business shows no badge, icon or review text; a verified one shows the check', async ({ page }) => {
   const tag = uniq('e141').toLowerCase();
@@ -32,12 +33,12 @@ test('E141 UI-001: an unverified business shows no badge, icon or review text; a
   const verified = await publishedListing(vtag);
   await sql(`insert into public.verification_claims(org_id, claim_type, status, version, submitted_at, decided_at) values ($1,'business_registration','approved',1, now(), now())`, [verified.orgId]);
   try {
-    for (const l of LOCALES) {
+    for (const l of PUBLIC_LOCALES) {
       await page.goto(`/${l}/directory?q=${tag}`);
       const card = page.locator('a.lcard-link').filter({ hasText: name });
       await expect(card).toBeVisible();
       await expect(card.locator('[data-testid="verified-mark"]')).toHaveCount(0);
-      for (const w of [...RETIRED_BADGES, OLD_WORDING[l]]) await expect(page.locator('main')).not.toContainText(w);
+      for (const w of [...RETIRED_BADGES, ...(l === 'zh-Hans' ? [] : [OLD_WORDING[l]])]) await expect(page.locator('main')).not.toContainText(w);
       await expectNoHorizontalScroll(page);
       await page.goto(`/${l}/directory/${tag}`);
       await expect(page.locator('.profile-id')).toBeVisible();
@@ -58,7 +59,7 @@ test('E141 UI-001: an unverified business shows no badge, icon or review text; a
 
 test('E141 public navigation: Business Opportunities, Business Insights, Explore Businesses and Pricing & Membership only', async ({ page }, info) => {
   const mobile = info.project.name === 'mobile';
-  for (const l of LOCALES) {
+  for (const l of PUBLIC_LOCALES) {
     await page.goto(`/${l}`);
     const nav = page.locator('.pub-nav');
     const links = nav.locator('a.nl[href*="/"]:not([href^="http"])');

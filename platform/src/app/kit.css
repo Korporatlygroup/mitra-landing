@@ -336,25 +336,25 @@ dt { overflow-wrap: normal; word-break: normal; }
 .pub-top { background: #fffcf6; backdrop-filter: none; }
 .ws-top { background: #fff; backdrop-filter: none; }
 
-/* Public header on phones: logo, language and Sign in first; below them the links and the call-to-action wrap so that none is out of sight. */
+/* Public header on phones (<= 720px): logo, quick Sign in and a Menu button in one row; the page links and "List your business" open in a panel below. */
+.pub-menu-btn, .pub-quick { display: none; }
+.pub-collapse { display: contents; }
 @media (max-width: 720px) {
-  /* Several rows tall here, so it scrolls away instead of covering the page. */
-  header.pub-top { position: relative; }
-  .pub-top .pub-wrap { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding-top: 6px; padding-bottom: 6px; }
-  .pub-top .logo { width: auto; margin-right: auto; min-height: 40px; }
-  .pub-top .pub-actions, .pub-top .pub-nav { display: contents; }
-  .pub-top .pub-actions > .btn-secondary { white-space: nowrap; }
-  /* A full-width break: what is ordered after it starts on the next line. */
-  .pub-top .pub-wrap::after { content: ''; order: 1; width: 100%; }
-  .pub-top .nl { order: 2; min-height: 36px; padding: 0 10px; font-size: 0.875rem; white-space: nowrap; }
-  .pub-top .pub-actions > .btn-dark { order: 3; margin-left: auto; white-space: normal; text-align: center; line-height: 1.2; height: auto; min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+  header.pub-top { position: sticky; }
+  .pub-top .pub-wrap { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 6px 12px; }
+  .pub-top .logo { width: auto; margin-right: auto; min-height: 44px; }
+  .pub-quick { display: inline-flex; white-space: nowrap; min-height: 44px; }
+  .pub-menu-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+  .pub-menu-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .pub-collapse { display: none; width: 100%; flex-direction: column; gap: 4px; padding: 6px 0 10px; border-top: 1px solid var(--line); }
+  .pub-collapse[data-open='true'] { display: flex; }
+  .pub-top .pub-nav { display: flex; flex-direction: column; gap: 2px; flex: none; justify-content: flex-start; }
+  .pub-top .nl { min-height: 44px; padding: 0 12px; font-size: 1rem; border-radius: 10px; }
+  .pub-top .pub-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding-top: 6px; }
+  .pub-top .pub-actions .btn { width: 100%; min-height: 44px; justify-content: center; }
+  .pub-top .pub-actions > .btn-secondary { display: none; }
 }
-@media (max-width: 400px) {
-  .pub-top .pub-wrap { padding-left: 12px; padding-right: 12px; }
-  .pub-top .logo-word { font-size: 1.1rem; }
-  .pub-top .pub-actions .btn { padding-left: 10px; padding-right: 10px; font-size: 0.8125rem; }
-  .pub-top .lang { min-width: 34px; padding: 0 7px; }
-}
+@media (max-width: 400px) { .pub-top .logo-word { font-size: 1.1rem; } }
 
 /* Messages: list and thread sit side by side from 900px (the shell has a side menu, so this is about 1130px of screen) */
 .msg-left { flex: 0 1 300px; max-width: 340px; }

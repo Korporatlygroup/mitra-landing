@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
-import { Geist, Noto_Sans_Tamil, Plus_Jakarta_Sans } from 'next/font/google';
+import { Geist, Noto_Sans_SC, Noto_Sans_Tamil, Plus_Jakarta_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import SiteFooter from '@/components/SiteFooter';
+import LanguageFab from '@/components/LanguageFab';
 import SiteHeader from '@/components/SiteHeader';
 import { BASE_PATHS } from '@/i18n/client-namespaces';
 import { pickMessages } from '@/i18n/pick-messages';
@@ -25,6 +26,8 @@ import '../shared.css';
 const geist = Geist({ subsets: ['latin', 'latin-ext'], variable: '--font-geist', display: 'swap' });
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], weight: ['500', '600', '700'], variable: '--font-jakarta', display: 'swap' });
 const tamil = Noto_Sans_Tamil({ subsets: ['tamil'], weight: ['400', '500', '600', '700'], variable: '--font-tamil', display: 'swap' });
+// Simplified Chinese: Noto Sans SC is sliced by unicode-range and not preloaded, so other languages download none of it.
+const chinese = Noto_Sans_SC({ weight: ['400', '500', '700'], variable: '--font-sc', display: 'swap', preload: false });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -50,7 +53,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   }
 
   return (
-    <html lang={locale} className={`${geist.variable} ${jakarta.variable} ${tamil.variable}`}>
+    <html lang={locale} className={`${geist.variable} ${jakarta.variable} ${tamil.variable} ${chinese.variable}`}>
       <body>
         <NextIntlClientProvider locale={locale} messages={pickMessages(messages as Record<string, unknown>, BASE_PATHS) as never}>
           <a className="skip-link" href="#main">
@@ -63,6 +66,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <div className="pub-chrome">
             <SiteFooter locale={locale} />
           </div>
+          <LanguageFab label={t('common.languageLabel')} signedIn={Boolean(user)} />
         </NextIntlClientProvider>
       </body>
     </html>
