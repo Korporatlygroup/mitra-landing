@@ -43,7 +43,7 @@
     },
     "deadline": "{n, plural, =0 {Tutup hari ini} other {# hari lagi}}",
     "card": {
-      "read": "Baca butiran penuh",
+      "read": "Lihat peluang",
       "lock": "Butiran penuh untuk ahli",
       "closes": "Tarikh tutup",
       "starts": "Tarikh",

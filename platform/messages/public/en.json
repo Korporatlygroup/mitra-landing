@@ -43,7 +43,7 @@
     },
     "deadline": "{n, plural, =0 {Closes today} one {# day left} other {# days left}}",
     "card": {
-      "read": "Read full details",
+      "read": "View opportunity",
       "lock": "Full details for members",
       "closes": "Closes",
       "starts": "Date",

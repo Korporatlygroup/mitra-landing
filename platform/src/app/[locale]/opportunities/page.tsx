@@ -50,7 +50,7 @@ export default async function OpportunitiesHub({ params, searchParams }: { param
   const plain = !type && !q;
   const matching = sortByDeadline(searchItems(all.filter((i) => !type || i.type === type), q));
   const page = Math.max(1, Math.min(Number.parseInt(first(sp.page), 10) || 1, 200));
-  const featured: PublicOpportunity | null = plain && page === 1 ? (matching.find((i) => i.type !== 'news' && i.closesOn) ?? matching.find((i) => i.type !== 'news') ?? null) : null;
+  const featured: PublicOpportunity | null = plain && page === 1 && matching.length >= 4 ? (matching.find((i) => i.type !== 'news' && i.closesOn) ?? matching.find((i) => i.type !== 'news') ?? null) : null;
   const rest = featured ? matching.filter((i) => i !== featured) : matching;
   const pages = Math.max(1, Math.ceil(rest.length / HUB_PAGE_SIZE));
   const shown = rest.slice((Math.min(page, pages) - 1) * HUB_PAGE_SIZE, Math.min(page, pages) * HUB_PAGE_SIZE);

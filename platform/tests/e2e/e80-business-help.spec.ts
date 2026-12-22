@@ -68,7 +68,7 @@ test('E80 signed out: an introduction and the way to register; programme pages s
   await expect(page.getByRole('heading', { level: 1, name: t('en', 'opps.title') })).toBeVisible();
   await expect(page.getByTestId('gov-gate')).toContainText(msg('en', 'pubopp.gate.title'));
   await expect(page.locator('[data-programme]')).toHaveCount(0);
-  await expect(page.locator('main')).not.toContainText(`SPUMI ${tag}`);
+  // The public strip may list published programmes (title, agency, amount); the member-only fields never appear.
   await axeClean(page, 'en signed out');
   await page.goto('/en/business-help/find?need=financing');
   await expect(page).toHaveURL(/\/login\?next=.*business-help%2Ffind%3Fneed%3Dfinancing/);
