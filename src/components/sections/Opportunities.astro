@@ -1,10 +1,12 @@
 ---
 // Latest Business Opportunities: public previews only. Each card links to the same app address for everyone; the app decides,
 // on the server, what a visitor or a member may see there. Copy comes from site.json.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Icon from '../Icon.astro';
-import { appUrl } from '../../lib/content';
+import { appUrlFor } from '../../lib/content';
 import { formatDay, opportunities } from '../../lib/opportunities';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const o = site.opportunities;
 const icons = { grant: 'landmark', financing: 'landmark', training: 'user', event: 'globe', tender: 'news', resource: 'news', announcement: 'news', programme: 'landmark' } as const;
@@ -61,8 +63,8 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
       </ul>
 
     <div class="opps__foot">
-      <a class="btn btn--dark" href={appUrl(o.browse.path)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
-      <a class="btn opps__ghost" href={appUrl(o.join.path)} rel="noopener">{o.join.label}</a>
+      <a class="btn btn--dark" href={appUrlFor(o.browse.path, locale)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
+      <a class="btn opps__ghost" href={appUrlFor(o.join.path, locale)} rel="noopener">{o.join.label}</a>
     </div>
   </div>
 </section>

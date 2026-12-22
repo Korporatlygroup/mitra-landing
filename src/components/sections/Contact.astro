@@ -1,7 +1,9 @@
 ---
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Awning from '../Awning.astro';
 import Partners from './Partners.astro';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { contact } = site;
 const whatsapp = contact.whatsapp ? `https://wa.me/${String(contact.whatsapp).replace(/\D/g, '')}` : null;

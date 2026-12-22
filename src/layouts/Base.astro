@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css';
-import site from '../../content/site.json';
+import { getSite, LOCALES, DEFAULT_LOCALE, homePath } from '../lib/site';
+import LangFab from '../components/LangFab.astro';
 import { getMedia, url } from '../lib/media';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { meta } = site;
 interface Props {
@@ -21,16 +24,19 @@ const pageDescription = props.description ?? meta.description;
 const og = getMedia(site.hero.image);
 const ogImage = Astro.site && og.available && og.item?.file ? new URL(url(og.item.file), Astro.site).href : undefined;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const alt = props.altPath === undefined ? [] : LOCALES.map((l) => ({ l, href: new URL(`${homePath(l)}${props.altPath}`, 'https://inok.my').href }));
 ---
 
 <!doctype html>
-<html lang={meta.lang}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {canonical && !props.noindex && <link rel="canonical" href={canonical} />}
+    {alt.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
+    {alt.length > 0 && <link rel="alternate" hreflang="x-default" href={alt.find((a) => a.l === DEFAULT_LOCALE)!.href} />}
     {props.noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={props.type ?? 'website'} />
     <meta property="og:title" content={pageTitle} />
@@ -52,10 +58,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{site.ui.skip}</a>
     <slot />
+    {props.altPath !== undefined && <LangFab locale={locale} altPath={props.altPath} label={site.ui.language} />}
     <script>
       import '../scripts/motion';
+      import '../scripts/lang';
     </script>
   </body>
 </html>

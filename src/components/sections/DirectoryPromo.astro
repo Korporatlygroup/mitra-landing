@@ -1,8 +1,10 @@
 ---
 // Closing call into the INOK directory, just before the footer.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Icon from '../Icon.astro';
-import { appUrl } from '../../lib/content';
+import { appUrlFor } from '../../lib/content';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const promo = site.directoryPromo;
 type IconName = Parameters<typeof Icon>[0]['name'];
@@ -25,7 +27,7 @@ type IconName = Parameters<typeof Icon>[0]['name'];
       ))}
     </ul>
     <div class="promo__foot">
-      <a class="btn btn--dark" href={appUrl(promo.cta.path)} rel="noopener">{promo.cta.label}<Icon name="arrow" /></a>
+      <a class="btn btn--dark" href={appUrlFor(promo.cta.path, locale)} rel="noopener">{promo.cta.label}<Icon name="arrow" /></a>
       <p>{promo.note}</p>
     </div>
   </div>

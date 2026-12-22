@@ -1,9 +1,11 @@
 ---
 // The MITRA-funded programme, told as GET Academy's delivery: what MITRA's funding made possible and what we built with it.
 // Deliberately no MITRA track-record figures: this section showcases our work, not MITRA's (user decision 2026-11-07).
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Media from '../Media.astro';
 import { getMedia } from '../../lib/media';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { mitra } = site;
 // Claims flagged "verify" stay hidden until confirmed against the records.

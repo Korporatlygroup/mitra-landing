@@ -1,5 +1,7 @@
 ---
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { impact } = site;
 // Figures flagged "verify" stay hidden until confirmed against the records.

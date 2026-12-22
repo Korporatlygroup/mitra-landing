@@ -1,10 +1,12 @@
 ---
 // "Get started with INOK": what the platform is, what you can do on it, and how a deal happens.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import FeatureArt from '../FeatureArt.astro';
 import Icon from '../Icon.astro';
 import KedaiStreet from '../KedaiStreet.astro';
-import { appUrl } from '../../lib/content';
+import { appUrlFor } from '../../lib/content';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const gs = site.getStarted;
 const f = gs.features;
@@ -17,13 +19,13 @@ const f = gs.features;
       <div class="gs__prose">
         <p class="gs__lead">{gs.about.lead}</p>
         <p>{gs.about.body}</p>
-        <p class="gs__signin">{gs.signIn.text} <a href={appUrl(gs.signIn.path)} rel="noopener"><Icon name="user" size={16} />{gs.signIn.cta}</a></p>
+        <p class="gs__signin">{gs.signIn.text} <a href={appUrlFor(gs.signIn.path, locale)} rel="noopener"><Icon name="user" size={16} />{gs.signIn.cta}</a></p>
       </div>
     </div>
 
     <div class="gs__bar">
       <h2 class="gs__h2">{f.heading}</h2>
-      <a class="btn btn--primary" href={appUrl(f.cta.path)} rel="noopener">{f.cta.label}</a>
+      <a class="btn btn--primary" href={appUrlFor(f.cta.path, locale)} rel="noopener">{f.cta.label}</a>
     </div>
 
     <div class="gs__grid">
@@ -31,7 +33,7 @@ const f = gs.features;
         <div class="dirc__copy">
           <h3 id="gs-dir-h">{f.directory.title}</h3>
           <p>{f.directory.text}</p>
-          <a class="dirc__btn" href={appUrl(f.directory.path)} rel="noopener">{f.directory.cta}<Icon name="arrow" /></a>
+          <a class="dirc__btn" href={appUrlFor(f.directory.path, locale)} rel="noopener">{f.directory.cta}<Icon name="arrow" /></a>
         </div>
         <div class="dirc__art"><KedaiStreet /></div>
       </article>
@@ -41,7 +43,7 @@ const f = gs.features;
           <FeatureArt name={c.art} />
           <h3>{c.title}</h3>
           <p>{c.text}</p>
-          <a class="gs__link" href={appUrl(c.path)} rel="noopener">{c.cta}<Icon name="arrow" size={18} /></a>
+          <a class="gs__link" href={appUrlFor(c.path, locale)} rel="noopener">{c.cta}<Icon name="arrow" size={18} /></a>
         </article>
       ))}
 
@@ -49,7 +51,7 @@ const f = gs.features;
         <FeatureArt name={f.insights.art} />
         <h3>{f.insights.title}</h3>
         <p>{f.insights.text}</p>
-        <a class="gs__link" href={appUrl(f.insights.path)} rel="noopener">{f.insights.cta}<Icon name="arrow" size={18} /></a>
+        <a class="gs__link" href={appUrlFor(f.insights.path, locale)} rel="noopener">{f.insights.cta}<Icon name="arrow" size={18} /></a>
       </article>
     </div>
 
