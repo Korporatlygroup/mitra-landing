@@ -152,6 +152,8 @@ export default async function AppHome({ locale }: { locale: string }) {
                     amount={p.amount_max ? (p.amount_min && p.amount_min !== p.amount_max ? `${formatRm(p.amount_min)} – ${formatRm(p.amount_max)}` : money(null, p.amount_max)) : t('apphome.amountNone')}
                     deadline={p.closes_on ? date(`${p.closes_on}T00:00:00Z`) : null}
                     detailsLabel={t('apphome.viewDetails')}
+                    fundingType={p.funding_type}
+                    locale={locale}
                   />
                 );
               })}

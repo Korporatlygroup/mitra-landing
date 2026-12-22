@@ -11,6 +11,7 @@ import type { Reason } from '@/lib/gov-relevance';
 import type { PublicStatus } from '@/lib/gov-status';
 import { textLang } from '@/lib/gov-ui';
 import { opportunityFormat } from './format';
+import ProgrammeMedia, { mediaType } from './ProgrammeMedia';
 
 export const STATUS_TONE: Record<PublicStatus, 'success' | 'warning' | 'info' | 'neutral'> = { open: 'success', closing_soon: 'warning', upcoming: 'info', check: 'neutral', closed: 'neutral' };
 
@@ -97,6 +98,7 @@ export default async function OpportunityItem({
     extra,
     action: p ? <QuickForm action={saved ? unsaveMyProgrammeAction : saveMyProgrammeAction} fields={{ programmeId: p.id }} label={saved ? t('card.remove') : t('card.save')} srName={o.title} /> : null,
     data: p ? { 'data-programme': p.slug } : { 'data-opportunity': o.key },
+    media: <ProgrammeMedia type={p ? mediaType(o.kind, p.funding_type) : mediaType(o.kind)} path={o.href} title={o.title} summary={o.summary} provider={o.provider} locale={locale} />,
   };
 
   switch (o.kind) {
