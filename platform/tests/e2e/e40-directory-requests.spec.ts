@@ -93,8 +93,9 @@ test('E40 seller publishes, buyer posts a request and invites, seller replies, e
   await ap.getByRole('button', { name: t('dir.search'), exact: true }).click();
   const card = ap.locator('a.lcard-link').filter({ hasText: bizName });
   await expect(card).toBeVisible();
-  // UI-001: nothing was sent for review, so no review is claimed to be under way.
-  await expect(card).toContainText(t('dir2.notReviewed'));
+  // UI-001: nothing was sent for review, so the card shows no verification mark and no review wording.
+  await expect(card.getByTestId('verified-mark')).toHaveCount(0);
+  await expect(card).not.toContainText(/Not reviewed yet|Reviewed by INOK/);
   await expect(card).not.toContainText(/Review in progress/i);
   await expectNoHorizontalScroll(ap);
   await card.click();

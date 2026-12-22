@@ -1,7 +1,7 @@
-import type { Guide } from '../types';
+import type { GuideDef } from '../types';
 
 // Malay and Tamil reuse the English text until the machine drafts are written and reviewed.
-const en: Guide['text']['en'] = {
+const en: GuideDef['text']['en'] = {
   "title": "Team and member management",
   "summary": "Invite people and give them a role.",
   "steps": [
@@ -20,7 +20,7 @@ const en: Guide['text']['en'] = {
   ]
 };
 
-export const guide: Guide = {
+export const guide: GuideDef = {
   slug: "team-members", category: "business", order: 6, tour: true, goTo: "/orgs/{org}/members", related: ["account-settings"],
   shots: [
     { id: 'members', alt: 'The Team and members page.', caption: '1. The member list and the invite button.' },

@@ -35,7 +35,7 @@ let catalogue;
 const loadCatalogue = () => {
   if (catalogue) return catalogue;
   const rd = (f) => JSON.parse(readFileSync(join(root, 'messages', f), 'utf8'));
-  catalogue = mergeTree(rd('en.json'), rd('p5/partner.en.json'), rd('p5/buyer.en.json'), rd('p5/admin.en.json'), rd('p5/common.en.json'), rd('p6/en.json'), rd('rd/rd.en.json'), rd('p7/user.en.json'), rd('p7/admin.en.json'), rd('work/en.json'));
+  catalogue = mergeTree(rd('en.json'), rd('p5/partner.en.json'), rd('p5/buyer.en.json'), rd('p5/admin.en.json'), rd('p5/common.en.json'), rd('p6/en.json'), rd('rd/rd.en.json'), rd('p7/user.en.json'), rd('p7/admin.en.json'), rd('work/en.json'), rd('member/en.json'), rd('membership/en.json'));
   return catalogue;
 };
 const hasPath = (p) => p.split('.').reduce((t, k) => (isTree(t) ? t[k] : undefined), loadCatalogue()) !== undefined;
@@ -125,7 +125,8 @@ const minimal = (set) => [...set].filter((p) => ![...set].some((q) => q !== p &&
 
 export function analyse() {
   const layout = join(localeDir, 'layout.tsx');
-  const base = reach([layout]);
+  // error.tsx renders inside the locale layout (it is its error boundary), so what it needs ships with the base set.
+  const base = reach([layout, join(localeDir, 'error.tsx')]);
   const areas = {};
   const dynamic = [...base.dynamic];
   for (const name of readdirSync(localeDir)) {

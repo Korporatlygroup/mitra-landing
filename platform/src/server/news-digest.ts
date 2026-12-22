@@ -1,3 +1,4 @@
+import { LOCALES } from '@/i18n/locales';
 import { messagesFor, type Locale } from '@/i18n/messages';
 import { assess, type ConditionSet } from '@/lib/conditions';
 import type { AssistanceProfile } from '@/lib/gov-matching';
@@ -61,7 +62,7 @@ const dig = (locale: Locale, key: string): string => {
   const tree = (messagesFor(locale) as { news2?: { digest?: Record<string, string> } }).news2?.digest;
   return tree?.[key] ?? '';
 };
-const langOf = (l: string): Locale => ((['en', 'ta', 'ms'] as const).includes(l as Locale) ? (l as Locale) : 'en');
+const langOf = (l: string): Locale => ((LOCALES as readonly string[]).includes(l) ? (l as Locale) : 'en');
 
 /** One run stays inside the Worker's limits; whoever is left is picked up by the next run. */
 const MAX_PER_RUN = 20;

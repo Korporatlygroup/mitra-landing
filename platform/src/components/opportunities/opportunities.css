@@ -1,0 +1,137 @@
+/* Public opportunity hub, cards and preview. Plain CSS on the existing tokens (globals.css). Card structure follows the HyperUI
+   "blog card" pattern (MIT licence; markup re-written, no Tailwind). Hover: a small lift and an image zoom, nothing else. */
+.xopp-page, .xopp-hub { display: grid; gap: 24px; min-width: 0; }
+.xopp-hub { gap: 32px; }
+.xopp-hub-head h1 { margin: 0 0 8px; }
+.xopp-hub-head p { margin: 0; max-width: 62ch; color: var(--muted); }
+
+.xopp-filters { display: grid; gap: 14px; }
+.xopp-search { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.xopp-search-box { flex: 1 1 16rem; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--input-line); border-radius: 12px; background: #fff; color: var(--muted); }
+.xopp-search-box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: var(--ink); min-height: 40px; }
+.xopp-search-box:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint); }
+.xopp-cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x proximity; }
+.xopp-cats a { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+.xopp-cats a span { color: var(--muted); font-weight: 500; }
+.xopp-cats a[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.xopp-cats a[aria-current] span { color: #e5e7eb; }
+.xopp-count { margin: 0; color: var(--muted); font-size: 0.875rem; }
+
+/* featured card media and text (the grid cards are the shared .opc cards) */
+.xopp-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--brand-tint-2); }
+.opc-media .xopp-media img, .xopp-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.xopp-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 16px; min-width: 0; }
+.xopp-body > * { margin: 0; }
+.xopp-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.xopp-cat { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); }
+.xopp-title { font-size: 1.0625rem; line-height: 1.3; overflow-wrap: anywhere; }
+.xopp-title a { color: var(--ink); text-decoration: none; }
+.xopp-title a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.xopp-title a:focus-visible { outline: none; }
+.xopp-agency { color: var(--muted); font-size: 0.875rem; }
+.xopp-funding { font-weight: 700; color: var(--ink); }
+.xopp-summary { color: var(--text-2); font-size: 0.9375rem; line-height: 1.5; }
+.xopp-foot { margin-top: auto; padding-top: 8px; display: grid; gap: 6px; }
+.xopp-when { display: flex; gap: 8px; align-items: flex-start; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.xopp-when svg { flex: none; margin-top: 2px; color: var(--muted); }
+.xopp-left { color: var(--tag-coral); font-weight: 700; }
+.xopp-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.875rem; color: var(--brand); }
+.xopp-lock { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+.xopp-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .xopp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .xopp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+
+/* featured */
+.xopp-featured { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-card); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.xopp-featured:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.xopp-featured:hover .xopp-media img { transform: scale(1.04); }
+.xopp-featured:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
+.xopp-featured .xopp-media { aspect-ratio: 16 / 9; }
+.xopp-featured .xopp-title { font-size: 1.5rem; }
+.xopp-featured .xopp-summary { font-size: 1rem; }
+@media (min-width: 900px) {
+  .xopp-featured { flex-direction: row; }
+  .xopp-featured .xopp-media { flex: 1.2; aspect-ratio: auto; min-height: 320px; }
+  .xopp-featured .xopp-body { flex: 1; padding: 28px; justify-content: center; }
+  .xopp-featured .xopp-foot { margin-top: 12px; }
+}
+
+/* side lists */
+.xopp-side { display: grid; gap: 16px; }
+@media (min-width: 900px) { .xopp-side { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.xopp-list { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.xopp-list h2 { margin: 0 0 10px; font-size: 1rem; }
+.xopp-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.xopp-list li { display: grid; gap: 2px; font-size: 0.875rem; }
+.xopp-list a { color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.xopp-list a:hover { text-decoration: underline; }
+.xopp-list time { color: var(--muted); }
+
+/* gate and cta */
+.xopp-gate-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--brand); }
+
+/* preview */
+.xopp-detail { display: grid; gap: 14px; max-width: 900px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.xopp-detail > * { margin: 0; min-width: 0; }
+.xopp-detail-media .xopp-media { border-radius: 12px; }
+.xopp-detail h1 { font-size: 1.75rem; margin: 6px 0; overflow-wrap: anywhere; }
+.xopp-detail h2 { font-size: 1.125rem; }
+.xopp-related h2 { font-size: 1.125rem; margin: 0 0 12px; }
+@media (prefers-reduced-motion: reduce) { .xopp-featured, .xopp-media img { transition: none; } .xopp-featured:hover, .xopp-featured:hover .xopp-media img { transform: none; } }
+
+.opc-media .xopp-media { border-radius: 0; }
+.opc-media img { transition: transform 0.4s ease; }
+.opc:hover .opc-media img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .opc-media img { transition: none; } .opc:hover .opc-media img { transform: none; } }
+
+/* designed fallback (no relevant photograph for the type) */
+.xopp-fallback { display: grid; place-items: center; background: linear-gradient(135deg, var(--brand-tint) 0%, #fff 100%); color: var(--brand); }
+.xopp-fb-awning { position: absolute; inset: 0 0 auto 0; height: 12px; background: repeating-linear-gradient(90deg, var(--brand) 0 28px, var(--gold) 28px 56px); }
+.xopp-fb-announcement, .xopp-fb-news { background: linear-gradient(135deg, var(--tag-violet-bg) 0%, #fff 100%); color: var(--tag-violet); }
+
+.xopp-news { display: grid; gap: 12px; }
+.xopp-news ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.xopp-news li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.xopp-news li a { font-weight: 600; color: var(--ink); }
+.xopp-news time { color: var(--muted); font-size: 0.875rem; }
+.xopp-latest { display: grid; gap: 12px; margin: 0 0 24px; }
+.xopp-latest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.xopp-latest-head h2 { margin: 0; }
+.xopp-fl { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+/* Motion: light, CSS only. Cards rise in with a short stagger (this also plays when a category or page changes, as the grid is re-rendered),
+   photographs ease in on hover, category chips fade between states. Switched off for people who ask for reduced motion. */
+/* Movement only, no opacity: text keeps its full contrast during the entrance. */
+@keyframes xopp-rise { from { transform: translateY(10px); } to { transform: none; } }
+.xopp-grid > li, .xopp-featured { animation: xopp-rise 0.45s ease-out both; }
+.xopp-grid > li:nth-child(2) { animation-delay: 60ms; }
+.xopp-grid > li:nth-child(3) { animation-delay: 120ms; }
+.xopp-grid > li:nth-child(4) { animation-delay: 180ms; }
+.xopp-grid > li:nth-child(5) { animation-delay: 240ms; }
+.xopp-grid > li:nth-child(n+6) { animation-delay: 300ms; }
+.xopp-media img { transition: transform 0.5s ease; }
+.opc:hover .xopp-media img, .xopp-featured:hover .xopp-media img { transform: scale(1.04); }
+.xopp-media { overflow: hidden; }
+.xopp-chip, .xopp-cats a { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .xopp-grid > li, .xopp-featured { animation: none; }
+  .xopp-media img { transition: none; }
+  .opc:hover .xopp-media img, .xopp-featured:hover .xopp-media img { transform: none; }
+}
+.xopp-signin { align-self: center; font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.xopp-signin:hover { text-decoration-thickness: 2px; }
+.xopp-grid .opc-summary { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; }
+
+/* Inline registration wall: blurred decorative filler that fades into the card, the way in centred over it. */
+.xopp-intro { font-size: 1.0625rem; line-height: 1.55; color: var(--text); max-width: 62ch; }
+.xopp-wall { position: relative; margin-top: 4px; min-height: 15rem; }
+.xopp-wall-ghost { filter: blur(6px); opacity: 0.85; user-select: none; pointer-events: none; color: var(--text-2); -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 95%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 95%); }
+.xopp-wall-ghost p { margin: 0 0 12px; line-height: 1.6; }
+.xopp-wall-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 12px; background: radial-gradient(ellipse 60% 55% at 50% 50%, #fff 55%, rgba(255, 255, 255, 0) 100%); animation: xopp-wall-rise 0.5s ease-out both; }
+.xopp-wall-card h2 { margin: 6px 0 0; font-size: 1.375rem; }
+.xopp-wall-card p { margin: 0 0 10px; color: var(--text-2); max-width: 42ch; }
+.xopp-wall-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: center; }
+.xopp-wall-actions .btn { min-width: 11rem; }
+@keyframes xopp-wall-rise { from { transform: translateY(10px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .xopp-wall-card { animation: none; } }
+@media (max-width: 639px) { .xopp-wall { min-height: 19rem; } .xopp-wall-actions { flex-direction: column; width: 100%; } .xopp-wall-actions .btn { width: 100%; } }

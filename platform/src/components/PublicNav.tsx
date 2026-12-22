@@ -8,10 +8,10 @@ export default function PublicNav({ mainSiteUrl }: { mainSiteUrl: string }) {
   const t = useTranslations();
   const path = usePathname();
   const items = [
-    { href: '/directory', label: t('nav.find') },
-    { href: '/catalogue', label: t('p5common.nav.catalogue') },
-    { href: '/business-help', label: t('gov.nav.help') },
-    { href: '/news', label: t('news.nav') },
+    { href: '/opportunities', label: t('nav.opportunities') },
+    { href: '/news', label: t('nav.insights') },
+    { href: '/directory', label: t('nav.explore') },
+    { href: '/membership', label: t('membership.nav') },
   ];
   return (
     <nav aria-label={t('common.mainNav')} className="pub-nav">

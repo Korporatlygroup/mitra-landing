@@ -1,7 +1,7 @@
-import type { Guide } from '../types';
+import type { GuideDef } from '../types';
 
 // Malay and Tamil reuse the English text until the machine drafts are written and reviewed.
-const en: Guide['text']['en'] = {
+const en: GuideDef['text']['en'] = {
   "title": "Business profile",
   "summary": "Set up the page customers see in the directory.",
   "steps": [
@@ -20,7 +20,7 @@ const en: Guide['text']['en'] = {
   ]
 };
 
-export const guide: Guide = {
+export const guide: GuideDef = {
   slug: "business-profile", category: "business", order: 1, tour: true, goTo: "/orgs/{org}/business/listing", related: ["verification","approval","business-details"],
   text: { en, ms: en, ta: en },
 };
