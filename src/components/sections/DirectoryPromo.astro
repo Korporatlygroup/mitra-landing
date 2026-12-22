@@ -2,7 +2,6 @@
 // Closing call into the INOK directory, just before the footer.
 import site from '../../../content/site.json';
 import Icon from '../Icon.astro';
-import { appUrl } from '../../lib/content';
 
 const promo = site.directoryPromo;
 type IconName = Parameters<typeof Icon>[0]['name'];
@@ -25,7 +24,6 @@ type IconName = Parameters<typeof Icon>[0]['name'];
       ))}
     </ul>
     <div class="promo__foot">
-      <a class="btn btn--dark" href={appUrl(promo.cta.path)} rel="noopener">{promo.cta.label}<Icon name="arrow" /></a>
       <p>{promo.note}</p>
     </div>
   </div>
@@ -45,5 +43,4 @@ type IconName = Parameters<typeof Icon>[0]['name'];
   .promo__foot p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
   @media (min-width: 620px) { .promo__grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1000px) { .promo__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
-  @media (max-width: 559px) { .promo__foot .btn { width: 100%; } }
 </style>

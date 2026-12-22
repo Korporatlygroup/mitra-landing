@@ -1,0 +1,114 @@
+---
+// Directory preview: at most eight published businesses (4 x 2 on desktop). Data comes from the app's public feed at build time
+// (src/lib/directory.ts); hidden when there is nothing to show. Category chips switch panels without a request.
+import site from '../../../content/site.json';
+import Icon from '../Icon.astro';
+import { appUrl } from '../../lib/content';
+import { directory } from '../../lib/directory';
+
+const d = site.directoryPreview;
+const dir = appUrl('/en/directory');
+const panels = [{ key: 'all', name: d.all, items: directory.all, href: dir }, ...directory.chips.map((c) => ({ key: c.slug, name: c.name, items: c.items, href: `${dir}?category=${c.slug}` }))];
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
+---
+
+{directory.all.length > 0 && (
+<section class="dp" id="directory-preview" aria-labelledby="dp-h" data-dp>
+  <div class="container">
+    <div class="dp__head" data-reveal>
+      <p class="dp__label">{d.label}</p>
+      <h2 id="dp-h">{d.heading}</h2>
+      <p class="lead">{d.text}</p>
+    </div>
+
+    <ul class="dp__chips" aria-label={d.filterLabel}>
+      {panels.map((p, i) => (
+        <li><a class="dp__chip" href={p.href} rel="noopener" data-chip={p.key} aria-pressed={i === 0 ? 'true' : 'false'}>{p.name}</a></li>
+      ))}
+      <li><a class="dp__chip dp__chip--more" href={dir} rel="noopener" data-more>{d.more}<Icon name="arrow" size={14} /></a></li>
+    </ul>
+
+    {panels.map((p, i) => (
+      <ul class="dp__grid" data-panel={p.key} hidden={i !== 0}>
+        {p.items.map((b, n) => (
+          <li class="dp__card" style={`--n:${n}`}>
+            <a class="dp__link" href={b.url} rel="noopener">
+              <span class="dp__cover">
+                {b.cover ? <img src={b.cover} alt="" width="480" height="270" loading="lazy" decoding="async" /> : <span class="dp__cover-fallback" aria-hidden="true"></span>}
+              </span>
+              <span class="dp__logo">
+                {b.logo ? <img src={b.logo} alt="" width="56" height="56" loading="lazy" decoding="async" /> : <span aria-hidden="true">{initials(b.name)}</span>}
+              </span>
+              <span class="dp__name">{b.name}</span>
+              {b.category && <span class="dp__meta">{b.category}</span>}
+              {b.location && <span class="dp__meta dp__meta--loc"><Icon name="pin" size={14} />{b.location}</span>}
+              <span class:list={['dp__status', b.reviewed && 'is-reviewed']}>{b.reviewed ? d.reviewed : d.notReviewed}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ))}
+
+    <div class="dp__foot">
+      <a class="btn btn--primary dp__explore" href={dir} rel="noopener">{d.explore}<Icon name="arrow" /></a>
+      <p>{d.reviewNote}</p>
+    </div>
+  </div>
+</section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-dp]').forEach((root) => {
+    const chips = root.querySelectorAll<HTMLAnchorElement>('[data-chip]');
+    const more = root.querySelector<HTMLAnchorElement>('[data-more]');
+    const dir = more?.href ?? '';
+    chips.forEach((chip) =>
+      chip.addEventListener('click', (e) => {
+        e.preventDefault();
+        const key = chip.dataset.chip;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== key; });
+        if (more) more.href = key === 'all' ? dir : `${dir}?category=${key}`;
+      }),
+    );
+  });
+</script>
+
+<style>
+  .dp { padding-block: var(--section-y); background: var(--surface); }
+  .dp__head { max-width: 46rem; margin-bottom: 1.5rem; }
+  .dp__label { margin: 0 0 0.75rem; font-size: 0.85rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+  .dp h2 { margin-bottom: 0.35em; }
+  .dp__chips { list-style: none; margin: 0 0 1.5rem; padding: 0 0 4px; display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: thin; }
+  .dp__chips li { flex: none; }
+  .dp__chip { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: inherit; font-weight: 650; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+  .dp__chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .dp__chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .dp__chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+  .dp__chip--more { border-style: dashed; color: var(--accent-text); }
+  .dp__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dp__grid[hidden] { display: none; }
+  .dp__card { animation: dp-in 0.45s var(--ease-out, ease-out) both; animation-delay: calc(var(--n) * 50ms); }
+  @keyframes dp-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .dp__link { display: flex; flex-direction: column; gap: 0.2rem; height: 100%; padding: 0 0 1rem; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface); color: inherit; text-decoration: none; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+  .dp__link:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgb(92 15 40 / 0.5); border-color: var(--accent); }
+  .dp__link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .dp__link > :not(.dp__cover):not(.dp__logo) { margin-inline: 1rem; }
+  .dp__cover { display: block; aspect-ratio: 16 / 9; background: var(--surface-2); overflow: hidden; }
+  .dp__cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+  .dp__link:hover .dp__cover img { transform: scale(1.04); }
+  .dp__cover-fallback { display: block; width: 100%; height: 100%; background: linear-gradient(135deg, var(--brand-soft), var(--surface-2)); }
+  .dp__logo { display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 0.4rem 1rem; border: 3px solid var(--surface); border-radius: 14px; background: var(--brand-soft); color: var(--accent); font-weight: 800; overflow: hidden; position: relative; }
+  .dp__logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .dp__name { font-family: var(--font-display, inherit); font-weight: 750; font-size: 1.05rem; line-height: 1.25; }
+  .dp__meta { font-size: 0.9rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 0.3rem; }
+  .dp__status { margin-top: 0.4rem; align-self: flex-start; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--surface-2); font-size: 0.8rem; font-weight: 650; color: var(--text-muted); }
+  .dp__status.is-reviewed { background: #e6f3e8; color: #1d5a2c; }
+  .dp__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+  .dp__foot p { margin: 0; color: var(--text-muted); font-size: 0.9rem; max-width: 36rem; }
+  @media (min-width: 640px) { .dp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .dp__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
+  @media (max-width: 639px) { .dp__grid { gap: 0.75rem; } .dp__cover { aspect-ratio: 3 / 2; } .dp__link > :not(.dp__cover):not(.dp__logo) { margin-inline: 0.75rem; } .dp__logo { margin-left: 0.75rem; width: 48px; height: 48px; margin-top: -24px; } .dp__name { font-size: 0.95rem; } .dp__meta { font-size: 0.82rem; } }
+  @media (max-width: 479px) { .dp__foot .btn { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .dp__card { animation: none; } .dp__link, .dp__chip, .dp__cover img { transition: none; } .dp__link:hover, .dp__chip:hover { transform: none; } .dp__link:hover .dp__cover img { transform: none; } }
+</style>
