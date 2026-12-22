@@ -30,11 +30,11 @@
 @media (min-width: 900px) {
   .ncard.icard.icard-big { display: block; min-height: 33rem; background: #2a0c18; color: #fff; box-shadow: none; }
   .icard-big .icover { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
-  .ncard.icard.icard-big .icard-body { position: absolute; inset: auto 0 0 0; flex: none; gap: 10px; padding: 120px 28px 24px; background: linear-gradient(to top, rgba(26, 6, 13, 0.94) 0%, rgba(26, 6, 13, 0.78) 50%, rgba(26, 6, 13, 0)); }
-  .ncard.icard.icard-big h2 a, .ncard.icard.icard-big h2 a:hover { color: #fff; }
+  .ncard.icard.icard-big .icard-body { position: absolute; inset: auto 0 0 0; flex: none; gap: 10px; padding: 250px 28px 26px; background: linear-gradient(to top, rgba(20, 4, 10, 0.97) 0%, rgba(20, 4, 10, 0.95) 48%, rgba(20, 4, 10, 0.88) 64%, rgba(20, 4, 10, 0.6) 82%, rgba(20, 4, 10, 0.25) 94%, rgba(20, 4, 10, 0)); }
+  .ncard.icard.icard-big h2 a, .ncard.icard.icard-big h2 a:hover { color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
   .ncard.icard.icard-big p { color: #f5e8ec; }
-  .ncard.icard.icard-big .meta, .ncard.icard.icard-big .meta span { color: #f1d9e0; }
-  .ncard.icard.icard-big .meta .chip-x { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+  .ncard.icard.icard-big .meta, .ncard.icard.icard-big .meta span { color: #fff; font-size: 0.9375rem; font-weight: 600; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+  .ncard.icard.icard-big .meta .chip-x { background: rgba(20, 4, 10, 0.55); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
   .ncard.icard.icard-big .meta .chip-x.gold, .ncard.icard.icard-big .icard-foot .chip-x.gold { background: #f5a623; color: #2a0c18; border-color: #f5a623; }
   .ncard.icard.icard-big .btn-ghost { color: #fff; }
   .icard-big a:focus-visible, .ncard.icard.icard-big:has(a:focus-visible) { outline-color: #ffd78a; }
