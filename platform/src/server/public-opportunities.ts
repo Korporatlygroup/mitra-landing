@@ -95,7 +95,7 @@ export async function getPublicProgrammePreview(slug: string): Promise<(PublicOp
   const row = r.ok ? r.data[0] : undefined;
   const base = row ? fromProgramme(row) : null;
   const item = base ? (await withFunding([base]))[0]! : null;
-  return row && item ? { ...item, summary: snippet(row.description, 600), agencyDomain: row.agency_domain, verifiedAt: row.last_verified_at } : null;
+  return row && item ? { ...item, summary: snippet(row.description, 200), agencyDomain: row.agency_domain, verifiedAt: row.last_verified_at } : null;
 }
 
 /** The preview of one reviewed event, tender, resource or announcement. */
@@ -105,7 +105,7 @@ export async function getPublicOpportunityPreview(kind: string, id: string): Pro
   const row = (data as OppRow[] | null)?.[0];
   if (error || !row) return null;
   const item = fromOpportunity(row);
-  return item ? { ...item, summary: snippet(row.summary, 400) } : null;
+  return item ? { ...item, summary: snippet(row.summary, 200) } : null;
 }
 
 /**

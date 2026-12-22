@@ -68,9 +68,6 @@
 .xopp-list time { color: var(--muted); }
 
 /* gate and cta */
-.xopp-gate { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--brand-tint-2); border: 1px solid var(--brand-tint); border-left: 4px solid var(--brand); border-radius: 14px; }
-.xopp-gate h2 { margin: 0 0 4px; font-size: 1.125rem; }
-.xopp-gate p { margin: 0 0 12px; color: var(--text-2); max-width: 60ch; }
 .xopp-gate-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff; color: var(--brand); }
 
 /* preview */
@@ -123,5 +120,18 @@
 }
 .xopp-signin { align-self: center; font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
 .xopp-signin:hover { text-decoration-thickness: 2px; }
-.xopp-gate .catalogue-action-row { align-items: center; }
 .xopp-grid .opc-summary { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; }
+
+/* Inline registration wall: blurred decorative filler that fades into the card, the way in centred over it. */
+.xopp-intro { font-size: 1.0625rem; line-height: 1.55; color: var(--text); max-width: 62ch; }
+.xopp-wall { position: relative; margin-top: 4px; min-height: 15rem; }
+.xopp-wall-ghost { filter: blur(6px); opacity: 0.85; user-select: none; pointer-events: none; color: var(--text-2); -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 95%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 95%); }
+.xopp-wall-ghost p { margin: 0 0 12px; line-height: 1.6; }
+.xopp-wall-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 12px; background: radial-gradient(ellipse 60% 55% at 50% 50%, #fff 55%, rgba(255, 255, 255, 0) 100%); animation: xopp-wall-rise 0.5s ease-out both; }
+.xopp-wall-card h2 { margin: 6px 0 0; font-size: 1.375rem; }
+.xopp-wall-card p { margin: 0 0 10px; color: var(--text-2); max-width: 42ch; }
+.xopp-wall-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: center; }
+.xopp-wall-actions .btn { min-width: 11rem; }
+@keyframes xopp-wall-rise { from { transform: translateY(10px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .xopp-wall-card { animation: none; } }
+@media (max-width: 639px) { .xopp-wall { min-height: 19rem; } .xopp-wall-actions { flex-direction: column; width: 100%; } .xopp-wall-actions .btn { width: 100%; } }

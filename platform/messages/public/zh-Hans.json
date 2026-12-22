@@ -29,10 +29,10 @@
     "noSummary": "提供机构尚未发布 INOK 可在此显示的简短摘要。",
     "datesNote": "日期和状态以提供机构公布为准。行动前请核对官方来源。",
     "gate": {
-      "title": "解锁此机会",
-      "body": "加入 INOK，了解资格要求和申请流程。",
-      "register": "创建您的免费档案",
-      "signIn": "已是会员？登录"
+      "title": "登录以继续阅读",
+      "body": "会员可查看资格要求、所需文件和申请方式。",
+      "register": "创建免费账户",
+      "signIn": "登录"
     },
     "why": "登录或创建免费账户，即可查看此机会的完整详情。您将直接回到此页面。",
     "state": {
@@ -50,7 +50,8 @@
       "published": "发布",
       "opens": "开放",
       "agency": "机构",
-      "status": "状态"
+      "status": "状态",
+      "byLine": "{provider}提供的{type}"
     },
     "hub": {
       "title": "商业机会",
