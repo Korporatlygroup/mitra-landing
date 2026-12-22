@@ -1,9 +1,11 @@
 ---
 // Renders one media.json entry as <img>, <video> or a labelled placeholder when the file is missing.
 import { getMedia, url } from '../lib/media';
+import { getSite } from '../lib/site';
 
 interface Props {
   id?: string | null;
+  locale?: string;
   sizes?: string;
   eager?: boolean;
   fit?: 'cover' | 'contain';
@@ -12,8 +14,10 @@ interface Props {
   class?: string;
 }
 
-const { id, sizes = '100vw', eager = false, fit = 'cover', background = false, class: cls = '' } = Astro.props;
-const { item, available, hasSmall, hasPoster } = getMedia(id);
+const { id, locale: localeProp, sizes = '100vw', eager = false, fit = 'cover', background = false, class: cls = '' } = Astro.props;
+const locale = localeProp ?? Astro.currentLocale ?? 'ms';
+const soon = getSite(locale).ui.imageSoon;
+const { item, available, hasSmall, hasPoster } = getMedia(id, locale);
 const w = item?.w ?? 1600;
 const h = item?.h ?? 1000;
 ---
@@ -67,9 +71,9 @@ const h = item?.h ?? 1000;
     class:list={['media', 'media--placeholder', cls]}
     style={`aspect-ratio: ${w} / ${h}`}
     role="img"
-    aria-label={item?.alt ?? 'Image coming soon'}
+    aria-label={item?.alt ?? soon}
   >
-    <span>{item?.alt ?? 'Image coming soon'}</span>
+    <span>{item?.alt ?? soon}</span>
   </div>
 )}
 

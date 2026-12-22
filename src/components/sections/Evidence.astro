@@ -94,7 +94,7 @@ const sites = (evidence.websites?.items ?? []).filter((w) => ready(w.media));
                     <Media id={w.media} sizes="(min-width: 1000px) 380px, (min-width: 640px) 45vw, 92vw" />
                   </span>
                   <span class="site__name">{w.business}</span>
-                  <span class="site__by">{w.name} · Visit the site ↗</span>
+                  <span class="site__by">{w.name} · {evidence.websites.visit}</span>
                 </a>
               </li>
             ))}

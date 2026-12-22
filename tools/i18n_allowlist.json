@@ -1,0 +1,43 @@
+{
+ "exact": [
+  "MITRA",
+  "Menu",
+  "Tender",
+  "GET Academy",
+  "INOK",
+  "HRD Corp",
+  "MDEC",
+  "TEN",
+  "tech@korporatlygroup.com",
+  "Ganesh Kumar Manokara",
+  "Megan Raj",
+  "Elton Kuah",
+  "Kong Wai Theng",
+  "Jagathis Kumar Manakora",
+  "Sharmila",
+  "Letchumy",
+  "Kavitha",
+  "Mugilan",
+  "Kogilavani",
+  "Sivakumar",
+  "Yeshodaran",
+  "TikTok: PINKY MUA",
+  "PINKY MUA",
+  "Sharmila Beauty Centre",
+  "Lalis Smart Enterprise",
+  "Lali's Smart Collection",
+  "Kogilavani's Coway",
+  "Cynosure Network",
+  "SEGi College Subang Jaya",
+  "Tamil",
+  "Global Experiential Training Academy",
+  "Google Ads",
+  "CapCut",
+  "ChatGPT",
+  "_blank"
+ ],
+ "patterns": [
+  "^Level 33, Ilham Tower, Kuala Lumpur$",
+  "^\u00a9 2026 GET Academy"
+ ]
+}

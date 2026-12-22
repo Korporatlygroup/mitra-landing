@@ -14,7 +14,7 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
 
 <header class="nav" data-nav>
   <div class="container nav__inner">
-    <a class="nav__brand" href="#top" aria-label={`${site.brand.name}, ${site.brand.expansion}, back to top`}>
+    <a class="nav__brand" href="#top" aria-label={`${site.brand.name}, ${site.brand.expansion}, ${site.ui.backToTopAria}`}>
       <Logo height={36} />
       <span class="nav__expansion">{site.brand.expansion}</span>
     </a>
@@ -72,7 +72,7 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
     {/* Mobile menu: native disclosure, works without JS; JS only closes it after a tap. */}
     <details class="nav__mobile">
       <summary aria-label={site.app.menuLabel}><span class="burger" aria-hidden="true"></span></summary>
-      <nav aria-label="Primary (mobile)">
+      <nav aria-label={site.ui.mobileNav}>
         <p class="nav__m-h">{site.app.appMenuHeading}</p>
         <ul class="nav__m-app">
           {appLinks.map((n, i) => <li><a href={n.href} rel="noopener"><Icon name={appIcons[i] ?? 'arrow'} size={20} />{n.label}</a></li>)}
@@ -96,7 +96,7 @@ const featured = appLinks.find((l) => l.featured) ?? appLinks[0];
 
 {/* Phones: Explore Businesses is docked to the bottom edge. Outside <header>, whose backdrop-filter would
     otherwise become the containing block of this fixed bar. */}
-<nav class="tabbar" aria-label="Browse">
+<nav class="tabbar" aria-label={site.ui.browse}>
   <a href={featured.href} rel="noopener"><Icon name="search" size={20} />{featured.label}</a>
 </nav>
 

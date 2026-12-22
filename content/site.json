@@ -4,7 +4,24 @@
     "skip": "Skip to content",
     "language": "Language",
     "primary": "Primary",
-    "backToTopAria": "back to top"
+    "backToTopAria": "back to top",
+    "pairing": "The pairing",
+    "filterPhotos": "Filter photos by day",
+    "photoViewer": "Photo viewer",
+    "close": "Close",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "openPhoto": "Open photo: {alt}",
+    "scrollToProgramme": "Scroll to the programme",
+    "playsThrough": "Plays straight through: the next part starts when one ends.",
+    "part": "Part {n}",
+    "partOf": "Part {n} of {total}",
+    "choosePart": "{label}: choose a part",
+    "mobileNav": "Primary (mobile)",
+    "browse": "Browse",
+    "imageSoon": "Image coming soon",
+    "businessGuides": "Business guides",
+    "partsCount": "{n} parts"
   },
   "meta": {
     "title": "INOK | Business directory and Digital Marketing Strategist Programme",
@@ -657,7 +674,14 @@
         "cta": "Register to share your story",
         "subject": "I want to share my business story"
       }
-    ]
+    ],
+    "directLead": "Or write to us at",
+    "formLabels": {
+      "name": "Name",
+      "organisation": "Organisation",
+      "email": "Email",
+      "message": "Message"
+    }
   },
   "footer": {
     "address": "Level 33, Ilham Tower, Kuala Lumpur",
@@ -1032,7 +1056,8 @@
           "media": "site-yeshodaran",
           "url": "https://sites.google.com/view/yeshodaran-tour-director/home"
         }
-      ]
+      ],
+      "visit": "Visit the site ↗"
     }
   },
   "getStarted": {

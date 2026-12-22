@@ -318,31 +318,63 @@
   "heading": "Bersedia mengembangkan perniagaan anda dalam talian?",
   "body": "Sama ada anda menjalankan kedai kecil atau mengetuai pertubuhan komuniti, kami akan membantu anda membina kemahiran digital yang membawa pelanggan.",
   "labels": {
-   "submit": "Hantar pertanyaan"
+   "submit": "Hantar pertanyaan",
+   "whatsapp": "Berbual di WhatsApp",
+   "email": "Hantar e-mel kepada kami"
   },
   "paths": [
    {
     "title": "Belajar dan berkembang secara digital",
     "text": "Untuk pemilik perniagaan dan individu: sertai program akan datang dan bawa kedai anda ke dalam talian.",
-    "cta": "Tanya tentang program seterusnya"
+    "cta": "Tanya tentang program seterusnya",
+    "subject": "Saya mahu belajar dan berkembang secara digital"
    },
    {
     "title": "Bawa INOK ke komuniti anda",
     "text": "Untuk agensi, persatuan dan pertubuhan komuniti: jalankan program bersijil untuk ahli anda.",
-    "cta": "Rancang program bersama kami"
+    "cta": "Rancang program bersama kami",
+    "subject": "Membawa INOK ke komuniti kami"
    },
    {
     "title": "Ceritakan kisah anda bersama kami",
     "text": "Kami menyeru pemilik perniagaan mendaftar bersama kami supaya kami dapat menceritakan kisah mereka kepada dunia. Daftarkan minat anda dan pasukan kami akan menghubungi anda.",
-    "cta": "Daftar untuk berkongsi kisah anda"
+    "cta": "Daftar untuk berkongsi kisah anda",
+    "subject": "Saya mahu berkongsi kisah perniagaan saya"
    }
-  ]
+  ],
+  "fallback": {
+   "label": "Layari geta.com.my"
+  },
+  "directLead": "Atau tulis kepada kami di",
+  "formLabels": {
+   "name": "Nama",
+   "organisation": "Organisasi",
+   "email": "E-mel",
+   "message": "Mesej"
+  }
  },
  "ui": {
   "skip": "Langkau ke kandungan",
   "language": "Bahasa",
   "primary": "Utama",
-  "backToTopAria": "kembali ke atas"
+  "backToTopAria": "kembali ke atas",
+  "pairing": "Pasangan ini",
+  "filterPhotos": "Tapis foto mengikut hari",
+  "photoViewer": "Pemapar foto",
+  "close": "Tutup",
+  "prevPhoto": "Foto sebelumnya",
+  "nextPhoto": "Foto seterusnya",
+  "openPhoto": "Buka foto: {alt}",
+  "scrollToProgramme": "Tatal ke program",
+  "playsThrough": "Dimainkan berterusan: bahagian seterusnya bermula apabila satu bahagian tamat.",
+  "part": "Bahagian {n}",
+  "partOf": "Bahagian {n} daripada {total}",
+  "choosePart": "{label}: pilih bahagian",
+  "mobileNav": "Utama (mudah alih)",
+  "browse": "Layari",
+  "imageSoon": "Imej akan datang",
+  "businessGuides": "Panduan perniagaan (dalam bahasa Inggeris)",
+  "partsCount": "{n} bahagian"
  },
  "pricing": {
   "h1": "Mulakan perjalanan perniagaan anda.",
@@ -463,5 +495,578 @@
   "notReviewed": "Belum disemak",
   "filterLabel": "Tapis perniagaan mengikut kategori",
   "reviewNote": "Status semakan menunjukkan sama ada INOK telah menyemak maklumat yang dihantar oleh perniagaan. Ia bukan pensijilan kerajaan."
+ },
+ "about": {
+  "heading": "Mengapa INOK",
+  "body": [
+   "Setiap usahawan datang dengan perniagaan sendiri dan dipasangkan dengan rakan Gen Z, dan setiap pelajaran adalah tentang mengembangkan perniagaan itu.",
+   "Perniagaan kecil dalam komuniti India Malaysia sering mempunyai produk yang kukuh tetapi kekurangan masa atau sokongan untuk membawanya ke dalam talian. INOK direka untuk mengubah keadaan itu: kemahiran pemasaran digital yang praktikal, diajar secara bersemuka, kemudian diterapkan pada perniagaan sebenar dengan bimbingan mentor.",
+   "Selama enam hari di Ipoh, peserta mempelajari strategi, kandungan, pengiklanan, alat AI dan jualan di pasar dalam talian bersama pengamal yang menjalankan kempen seperti ini sebagai pekerjaan mereka. Kemudian mereka menghabiskan 20 hari melaksanakannya dalam talian, dengan mentor yang menyemak perkembangan dari semasa ke semasa.",
+   "Program Pensijilan Digital Marketing Strategist disampaikan oleh GET Academy dengan pembiayaan daripada MITRA, Unit Transformasi Komuniti India Malaysia, dan disijilkan oleh SEGi College Subang Jaya, rakan pendidikan strategik GET Academy dalam SEGi University & Colleges."
+  ],
+  "imageCaption": "Menyusun pelan bersama-sama, Ipoh",
+  "formula": {
+   "eyebrow": "Salah satu formula kejayaan kami",
+   "heading": "Strategi kami berbeza",
+   "text": "Kami memasangkan seorang Gen Z berpendidikan dengan seorang usahawan yang belum mahir digital. Seorang membawa produk, pelanggan dan pengalaman bertahun-tahun menjalankan perniagaan; seorang lagi membawa kemahiran digital. Bekerja seiring, mereka membawa perniagaan itu ke dalam talian bersama-sama.",
+   "pair": [
+    "Gen Z berpendidikan",
+    "Usahawan baharu dalam digital"
+   ],
+   "result": "Perniagaan yang menjual dalam talian"
+  }
+ },
+ "impact": {
+  "heading": "Program dalam angka",
+  "stats": [
+   {
+    "label": "hari pembelajaran berstruktur",
+    "source": "Reka bentuk program"
+   },
+   {
+    "label": "hari latihan amali secara bersemuka",
+    "source": "Reka bentuk program"
+   },
+   {
+    "label": "hari pelaksanaan dalam talian dengan bimbingan mentor",
+    "source": "Reka bentuk program"
+   },
+   {
+    "value": "6 bulan",
+    "label": "latihan sambil bekerja untuk perantis",
+    "source": "Penerangan GET Academy"
+   }
+  ],
+  "dayLabels": {
+   "inclass": "Bersemuka di Ipoh",
+   "online": "Dalam talian dengan mentor"
+  },
+  "gridHint": "Halakan tetikus atau ketik mana-mana hari untuk melihat fasanya.",
+  "dayWord": "Hari",
+  "daysWord": "hari"
+ },
+ "curriculum": {
+  "heading": "Apa yang peserta pelajari",
+  "intro": "Tiga bidang utama merentasi enam hari itu. Setiap pelajaran diajar, ditunjukkan, kemudian diterapkan pada perniagaan sebenar sebelum sesi tamat, jadi tiada siapa pulang dengan teori semata-mata.",
+  "groups": [
+   {
+    "title": "Strategi",
+    "modules": [
+     {
+      "title": "Strategi pemasaran digital",
+      "text": "Bagaimana pemasaran dalam talian membawa pelanggan, serta cara menetapkan matlamat, memilih saluran yang sesuai dan mengukur apa yang berkesan apabila masa dan bajet terhad."
+     },
+     {
+      "title": "Mengenali pelanggan sasaran anda",
+      "text": "Membina persona pelanggan: siapa yang membeli, di mana mereka meluangkan masa dalam talian, masalah apa yang diselesaikan produk untuk mereka dan apa yang mendorong mereka bertindak."
+     },
+     {
+      "title": "Kedudukan perniagaan dan produk",
+      "text": "Apa yang membezakan produk mereka, cara menyatakannya dalam satu baris, dan cara mempersembahkannya supaya menonjol daripada pesaing."
+     }
+    ],
+    "intro": "Sebelum menyiarkan apa-apa, ada pelan dahulu. Peserta belajar berfikir seperti pemasar tentang kedai mereka sendiri."
+   },
+   {
+    "title": "Kandungan dan media sosial",
+    "modules": [
+     {
+      "title": "Penyuntingan video dengan CapCut",
+      "text": "Merakam dan menyunting video menegak yang pendek menggunakan telefon: potongan, sari kata, muzik dan pembukaan yang menarik perhatian."
+     },
+     {
+      "title": "Kandungan media sosial",
+      "text": "Merancang apa yang hendak disiarkan dan bila, menulis kapsyen yang menjual, serta merakam, menyiarkan dan bersiaran langsung di TikTok."
+     },
+     {
+      "title": "Pemasaran Facebook dan Instagram",
+      "text": "Menyediakan dan menamakan halaman perniagaan, membina pengikut, dan menukar pengikut menjadi pelanggan melalui hantaran dan cerita."
+     }
+    ],
+    "intro": "Kemudian kandungan yang menjual, dihasilkan dengan telefon di dalam poket mereka."
+   },
+   {
+    "title": "Iklan, AI dan jualan",
+    "modules": [
+     {
+      "title": "Google Ads",
+      "text": "Cara carian berbayar berfungsi, cara menjangkau orang yang sudah mencari apa yang anda jual, dan cara mengawal perbelanjaan."
+     },
+     {
+      "title": "ChatGPT untuk perniagaan",
+      "text": "Menggunakan AI sebagai pembantu harian untuk menyusun kapsyen, keterangan produk, skrip video dan idea kandungan dalam beberapa minit."
+     },
+     {
+      "title": "Berjual di Shopee dan Lazada",
+      "text": "Memilih produk, mencari pembekal dan menyediakan kedai di pasar dalam talian, supaya pelanggan dapat menemui dan membeli melangkaui pengikut peserta sendiri."
+     }
+    ],
+    "intro": "Akhir sekali, alat yang meluaskan capaian dan memuktamadkan jualan."
+   }
+  ]
+ },
+ "journey": {
+  "heading": "Perjalanan 26 hari",
+  "steps": [
+   {
+    "date": "Hari 1",
+    "module": "Modul 1 dan 2",
+    "title": "Kenali diri anda",
+    "text": "Program dibuka dengan asas pemasaran digital, kemudian terus beralih kepada peserta sendiri. Setiap orang memilih satu perniagaan yang akan mereka kembangkan sepanjang program dan membina persona untuknya: siapa yang menjalankannya, apa yang dijual dan mengapa itu penting kepada pelanggan. Sebelum hari berakhir, mereka sudah menyunting video pendek pertama mereka di CapCut, langkah demi langkah.",
+    "takeaway": "gambaran jelas tentang perniagaan sendiri, dan video pertama yang disunting."
+   },
+   {
+    "date": "Hari 2",
+    "module": "Modul 3",
+    "title": "Kenali produk anda",
+    "text": "Peserta menyediakan halaman perniagaan mereka di Facebook dan Instagram, daripada menamakan halaman hingga memutuskan apa yang hendak disiarkan. Jurulatih kemudian membimbing mereka melalui Google Ads: cara carian berbayar berfungsi, siapa yang melihat iklan dan berapa kos untuk menjangkau mereka. Hari ditutup dengan ChatGPT sebagai alat kerja untuk kapsyen, keterangan produk dan idea kandungan.",
+    "takeaway": "halaman perniagaan sedia digunakan, dan pembantu AI untuk kandungan harian."
+   },
+   {
+    "date": "Hari 3",
+    "module": "Modul 3 dan 4",
+    "title": "Kenali pelanggan anda",
+    "text": "Tumpuan beralih daripada produk kepada orang yang membelinya. Peserta mengenal pasti siapa pelanggan mereka dan apa yang membuat mereka berhenti menatal, kemudian mempraktikkannya: mereka merakam video bermaklumat dan memuat naiknya ke TikTok semasa sesi, dengan jurulatih bersedia membantu.",
+    "takeaway": "video yang disiarkan di akaun TikTok sendiri, dihasilkan di dalam kelas."
+   },
+   {
+    "date": "Hari 4",
+    "module": "Modul 5 dan 6",
+    "title": "Kenali kedudukan anda",
+    "text": "Hari keempat tentang di mana hendak muncul dalam talian dan apa yang perlu dikatakan di sana. Peserta belajar memilih topik TikTok yang menjual, merakam kandungan di lokasi luar, dan belajar bersiaran langsung: menyediakan, mengekalkan penonton dan menukar penonton menjadi pembeli.",
+    "takeaway": "pelan untuk kandungan TikTok, dan keyakinan untuk bersiaran langsung."
+   },
+   {
+    "date": "Hari 5",
+    "module": "Modul 6",
+    "title": "Kenali strategi anda",
+    "text": "Seterusnya pasar dalam talian. Peserta belajar bagaimana Shopee dan Lazada berfungsi untuk penjual kecil: memilih produk yang akan laku, mencari pembekal yang boleh dipercayai, dan menyediakan kedai yang dipercayai pelanggan.",
+    "takeaway": "cara berjual dalam talian melangkaui pengikut sendiri."
+   },
+   {
+    "date": "Hari 6",
+    "module": "Modul 4",
+    "title": "Jadikan tular",
+    "text": "Hari terakhir di bilik darjah merangkum seluruh minggu itu. Cabaran pemasaran tular menguji setiap kemahiran, sesi penjenamaan produk secara amali menunjukkan bagaimana persembahan menjual, dan peserta mengadakan sesi jualan langsung di TikTok.",
+    "takeaway": "penjenamaan yang menjadikan produk menonjol, diuji secara langsung."
+   },
+   {
+    "date": "20 hari",
+    "title": "Pelaksanaan berbimbing",
+    "text": "Kembali ke kedai masing-masing, peserta melaksanakan pelan itu dalam talian: menyiarkan kandungan, bersiaran langsung dan membina halaman mereka, dengan mentor menyemak perkembangan dari semasa ke semasa. Inilah masanya keputusan pertama muncul, daripada pengikut baharu hingga jualan dalam talian yang pertama.",
+    "takeaway": "perniagaan yang sudah beroperasi dalam talian, bukan sekadar pelan."
+   },
+   {
+    "date": "Graduasi",
+    "title": "Disijilkan",
+    "text": "Peserta yang menamatkan program menerima sijil Certified Professional in Digital Marketing Strategist, yang dikeluarkan oleh SEGi College Subang Jaya, rakan pendidikan strategik GET Academy. Para pelatih kemudian beralih kepada penempatan berbayar yang menjalankan projek pemasaran digital sebenar."
+   }
+  ],
+  "phases": {
+   "inclass": "Di kelas, Ipoh",
+   "online": "Dalam talian, bersama mentor"
+  },
+  "intro": "Enam hari di bilik darjah di Ipoh, kemudian dua puluh hari melaksanakannya. Setiap hari dibina atas hari sebelumnya, dan setiap pelajaran diterapkan pada perniagaan sebenar sebelum sesi tamat. Jurukamera kami merakam setiap hari: tekan main pada mana-mana hari untuk menontonnya.",
+  "takeawayLabel": "Mereka pulang dengan:",
+  "filmCaption": "Dirakam pada {day} oleh jurukamera program."
+ },
+ "trainer": {
+  "heading": "Dipimpin oleh pengamal",
+  "role": "Jurulatih utama, GET Academy · Bekas Ketua Inisiatif Kemahiran Kebangsaan AI Malaysia, Microsoft",
+  "bio": "Pakar transformasi digital dan jurulatih perniagaan dengan pengalaman lebih 20 tahun dalam latihan dan penempatan, daripada HRDF Train & Place (2009) hingga Penjana (2020). Ganesh membantu usahawan, organisasi dan institusi menerima pakai teknologi, mengeram perniagaan dan berkembang.",
+  "bigStat": {
+   "label": "rakyat Malaysia dilengkapi kemahiran AI merentasi kementerian, agensi kerajaan, pendidikan, industri dan komuniti"
+  },
+  "expertise": [
+   {
+    "title": "Transformasi digital dan perniagaan",
+    "text": "Penerimaan teknologi, pengeraman perniagaan dan pertumbuhan strategik merentasi pelbagai sektor."
+   },
+   {
+    "title": "Perniagaan rentas sempadan",
+    "text": "Kemasukan pasaran, perkongsian dan pengembangan di seluruh APAC, India dan Asia Tengah."
+   },
+   {
+    "title": "Penglibatan institusi",
+    "text": "Kerja bersama kerajaan, pendidikan dan industri dalam AI, keusahawanan dan pembangunan tenaga kerja."
+   }
+  ],
+  "achievementsHeading": "Rekod pencapaian",
+  "achievements": [
+   "Bekas Ketua Inisiatif Kemahiran Kebangsaan AI Malaysia, Microsoft",
+   "Memenangi projek Kementerian Pendidikan: analisis jurang, pelan penambahbaikan, serta transformasi organisasi dan kepimpinan",
+   "Alumni terhormat program 10X1000, sebahagian daripada Alibaba Group",
+   "Mewakili Malaysia di libat sama serantau Rangkaian Pendidikan Keusahawanan UNESCO (EE-Net) di Uzbekistan",
+   "Ahli, Jawatankuasa Pembangunan Modal Insan MMK, Kerajaan Negeri Pulau Pinang",
+   "Penyedia latihan yang diluluskan CPD Group"
+  ],
+  "team": {
+   "heading": "Pasukan pengajar",
+   "intro": "Encik Ganesh mengetuai program bersama empat pakar, masing-masing mengajar bahagian perniagaan digital yang mereka amalkan setiap hari: video, pemasaran digital, e-dagang dan penjenamaan makanan.",
+   "items": [
+    {
+     "role": "Jurukamera dan penyunting video",
+     "taught": "Hari 1 hingga 6 · Penyuntingan video dengan CapCut",
+     "bio": "Jurukamera yang masih aktif bekerja, kameranya telah merakam video muzik, potret, produk dan majlis perkahwinan. Megan berada di dalam bilik itu sepanjang enam hari, mengajar peserta merakam dan menyunting video sendiri menggunakan telefon, langkah demi langkah.",
+     "credentials": [
+      "Diploma Reka Bentuk Grafik",
+      "Jurukamera dan penyunting video muzik",
+      "Fotografi dan videografi potret, produk dan perkahwinan"
+     ]
+    },
+    {
+     "role": "Perunding pemasaran digital",
+     "taught": "Hari 2 · Facebook, Instagram, Google Ads dan ChatGPT",
+     "bio": "Seorang jurutera yang menjadi pemasar digital, Elton telah menyampaikan perkhidmatan pemasaran digital kepada perniagaan sejak 2009, dengan tumpuan pada penyelidikan pasaran, transformasi digital dan pemikiran reka bentuk.",
+     "credentials": [
+      "BEng (Hons) Kejuruteraan Elektrik dan Elektronik, University of Nottingham",
+      "Perkhidmatan pemasaran digital sejak 2009",
+      "Risikan dan penyelidikan pasaran",
+      "Transformasi digital, inovasi dan pemikiran reka bentuk"
+     ]
+    },
+    {
+     "role": "Jurulatih dan perunding e-dagang",
+     "taught": "Hari 4 dan 5 · TikTok, Shopee dan Lazada",
+     "bio": "Seorang ahli farmasi yang menjalankan farmasi komuniti lebih lima belas tahun sebelum beralih ke e-dagang. Kong kini melatih penjual di Lazada, Shopee dan TikTok serta menasihati syarikat tentang cara mengendalikan kedai dalam talian mereka.",
+     "credentials": [
+      "Jurulatih Bertauliah Kanan Lazada (sejak 2020)",
+      "Jurulatih Bertauliah HRDF (sejak 2021)",
+      "Jurulatih bebas untuk Lazada, Shopee dan TikTok",
+      "Perunding dan pengurus e-dagang untuk syarikat (sejak 2021)",
+      "Sarjana Muda Farmasi, Universiti Malaya"
+     ]
+    },
+    {
+     "role": "Chef · Sous Chef, Happy Go Lucky (F&B), Singapura",
+     "taught": "Hari 6 · Penjenamaan perniagaan makanan, dengan demonstrasi memasak secara langsung",
+     "bio": "Chef profesional dengan pengalaman lebih dua puluh tahun di dapur hotel dan restoran di Kuala Lumpur dan Singapura. Pada hari terakhir di bilik darjah, Jagathis memasak di hadapan peserta untuk menunjukkan bagaimana persembahan menjual makanan.",
+     "credentials": [
+      "Sous Chef, Happy Go Lucky (F&B) Pte Ltd, Singapura (sejak 2015)",
+      "Chef de Cuisine, 1 Market by Chef Wan (2013 hingga 2015)",
+      "Junior Sous Chef, Concorde Hotel Singapore (2008 hingga 2013)",
+      "Dilatih di Concorde Hotel Kuala Lumpur dan Novotel Singapore"
+     ]
+    }
+   ]
+  }
+ },
+ "gallery": {
+  "heading": "Galeri",
+  "filters": [
+   {
+    "label": "Semua"
+   },
+   {
+    "label": "Hari 1"
+   },
+   {
+    "label": "Hari 2"
+   }
+  ],
+  "showAll": "Papar semua {n} foto",
+  "showLess": "Papar lebih sedikit"
+ },
+ "partners": {
+  "heading": "Rakan kongsi dan akreditasi",
+  "delivererLabel": "Disampaikan oleh",
+  "credentialsLabel": "Disijilkan dan diiktiraf oleh",
+  "deliverer": {
+   "facts": [
+    "Ditubuhkan 2012",
+    "Diluluskan HRD Corp",
+    "Diluluskan MDEC",
+    "Pemegang francais SEGi"
+   ],
+   "description": "Akademi latihan di Kuala Lumpur yang berkembang daripada lebih sedekad mengajar menjadi rakan pembangunan pemasaran digital dan keusahawanan. Kurikulumnya diakreditasi oleh SEGi University & Colleges dan oleh Talent Expert Network (TEN) MDEC."
+  },
+  "items": [
+   {
+    "role": "Penyedia latihan yang diluluskan"
+   },
+   {
+    "role": "Penyedia yang diluluskan"
+   },
+   {
+    "role": "Diiktiraf"
+   },
+   {
+    "role": "Pembiaya program"
+   }
+  ],
+  "certifierLabel": "Disijilkan oleh",
+  "certifier": {
+   "role": "Rakan Pendidikan Strategik · mengeluarkan sijil program",
+   "group": "Sebahagian daripada SEGi University & Colleges"
+  }
+ },
+ "mitra": {
+  "eyebrow": "Dibiayai oleh MITRA · Disampaikan oleh GET Academy",
+  "heading": "MITRA menyokongnya. Kami membinanya.",
+  "intro": "MITRA, Unit Transformasi Komuniti India Malaysia, membiayai INOK untuk memberikan pemilik perniagaan India Malaysia kemahiran pemasaran digital yang sebenar. GET Academy menjadikan pembiayaan itu satu program lengkap: direka, diajar, dibimbing dan disijilkan, dari awal hingga akhir.",
+  "imageCaption": "Bekerja bersama-sama, Ipoh",
+  "deliveredHeading": "Apa yang kami sampaikan",
+  "delivered": [
+   {
+    "title": "Dibina untuk komuniti yang MITRA layani",
+    "text": "Direka berdasarkan usahawan India Malaysia dan kedai mereka sendiri. Setiap pelajaran diterapkan pada perniagaan sebenar, bukan kajian kes."
+   },
+   {
+    "title": "Enam hari bersemuka di Ipoh",
+    "text": "Sesi amali dalam strategi, kandungan, iklan, AI dan jualan di pasar dalam talian, dikendalikan oleh pengamal yang menjalankan kempen seperti ini sebagai pekerjaan mereka."
+   },
+   {
+    "title": "20 hari susulan berbimbing",
+    "text": "Selepas bilik darjah, peserta melaksanakan pelan mereka dalam talian dengan mentor yang menyemak perkembangan."
+   },
+   {
+    "title": "Disijilkan oleh SEGi College Subang Jaya",
+    "text": "Sijil dikeluarkan melalui rakan pendidikan strategik GET Academy dalam SEGi University & Colleges."
+   },
+   {
+    "title": "Terus ke penempatan kerja berbayar",
+    "text": "Para pelatih beralih kepada penempatan berbayar selama kira-kira enam bulan, menjalankan projek pemasaran digital sebenar."
+   }
+  ],
+  "statement": "MITRA membiayai peluang itu. GET Academy menjadikannya bermakna.",
+  "cta": {
+   "label": "Jalankan INOK untuk komuniti anda"
+  }
+ },
+ "results": {
+  "eyebrow": "Hasil",
+  "heading": "Kedai sebenar. Hasil sebenar.",
+  "intro": "Peserta bukan sekadar belajar pemasaran digital. Mereka menggunakannya pada perniagaan sebenar semasa program masih berjalan, dan angka pun menyusul.",
+  "stats": [
+   {
+    "label": "tontonan pada video yang disiarkan oleh perniagaan kecil seorang peserta semasa program"
+   },
+   {
+    "label": "tontonan pada satu sesi jualan siaran langsung"
+   },
+   {
+    "label": "tanda suka pada sesi jualan langsung seorang peserta, dengan pesanan dalam talian pertama dalam beberapa hari"
+   },
+   {
+    "value": "6 hari",
+    "label": "bagi seorang peserta membina laman web perniagaan dari kosong"
+   }
+  ],
+  "wins": [
+   {
+    "title": "Dari kosong kepada jualan pertama",
+    "text": "Seorang peserta membawa kedai TikTok daripada sesi jualan langsung pertamanya kepada pesanan dalam talian pertama dalam beberapa hari selepas meninggalkan bilik darjah."
+   },
+   {
+    "title": "Video yang tersebar jauh",
+    "text": "Video pendek yang dirakam dan disunting di dalam kelas menjangkau beribu-ribu penonton, bukti bahawa perniagaan tempatan boleh meraih perhatian dalam talian."
+   },
+   {
+    "title": "Laman web, dibina di dalam kelas",
+    "text": "Peserta melancarkan laman web portfolio untuk perniagaan mereka. Seorang membina laman lengkap dalam tempoh enam hari itu."
+   },
+   {
+    "title": "Pencipta di hadapan kamera",
+    "text": "Peserta merakam, menyunting dan menyiarkan video TikTok mereka sendiri di dalam kelas, kemudian mengadakan sesi jualan langsung."
+   }
+  ],
+  "imageCaption": "Merakam kandungan untuk perniagaan sendiri, di dalam kelas",
+  "placement": {
+   "title": "Terus ke penempatan berbayar",
+   "text": "Program diteruskan selepas graduasi: para pelatih beralih kepada penempatan kerja berbayar selama kira-kira enam bulan, menjalankan projek pemasaran digital sebenar."
+  },
+  "sourceNote": "Hasil daripada tangkapan skrin akaun peserta sendiri, dikumpulkan dalam laporan akhir program.",
+  "evidenceLink": {
+   "label": "Lihat bukti"
+  }
+ },
+ "interviews": {
+  "eyebrow": "Temu bual",
+  "heading": "Dalam kata-kata mereka sendiri",
+  "intro": "Duduk bersama pemilik perniagaan INOK: apa yang mereka jual, apa yang diperlukan untuk bermula, dan apa yang membuat mereka terus bertahan. Dua perbualan disiarkan sebagai siri pendek, dan lebih ramai peserta bercakap kepada kamera di bawah.",
+  "items": [
+   {
+    "title": "Daripada malu kamera kepada menghasilkan video",
+    "text": "Menghadap kamera pada mulanya terasa menakutkan. Pelajaran CapCut yang sabar dan langkah demi langkah mengubah segalanya. Dalam bahasa Tamil."
+   },
+   {
+    "title": "Bukan sekadar nota: terus melakukannya dari hari pertama",
+    "text": "Kursus lain bermakna mencatat nota. Di sini, peserta membuat dan menyunting video sebenar sejak hari pertama dan menggunakan ChatGPT untuk menulis teks mereka. Dalam bahasa Tamil."
+   },
+   {
+    "title": "Dua hari berlalu",
+    "text": "Dirakam selepas Hari 2: mengapa pelajaran CapCut langkah demi langkah serta sesi Facebook dan Instagram itu berbaloi. Dalam bahasa Tamil dan Inggeris."
+   }
+  ],
+  "series": [
+   {
+    "label": "Siri 1",
+    "title": "Membina perniagaan pelancongan, dan pelajaran sepanjang jalan",
+    "text": "Seorang pengendali pelancongan bercakap tentang keluarga, kepercayaan, pelajaran yang sukar, dan mengapa anda mesti sentiasa merancang."
+   },
+   {
+    "label": "Siri 2",
+    "title": "Daripada gerai pasar malam kepada kedai minyak wangi di TikTok",
+    "text": "Shopee, pasar malam, malah pani puri. Kini perniagaan minyak wangi di TikTok, dijalankan dari rumah supaya keluarga didahulukan."
+   }
+  ],
+  "itemsHeading": "Lebih banyak suara daripada program",
+  "storyCall": {
+   "eyebrow": "Kisah anda seterusnya",
+   "heading": "Ada kisah perniagaan yang patut diceritakan?",
+   "text": "Kami menyeru pemilik perniagaan mendaftar bersama kami supaya kami dapat menceritakan kisah mereka kepada dunia.",
+   "cta": "Daftarkan minat anda"
+  }
+ },
+ "kpis": {
+  "eyebrow": "KPI program",
+  "heading": "Keperluan program, dan bagaimana kami menyampaikannya",
+  "intro": "INOK dibiayai berdasarkan set output dan KPI yang jelas. Berikut setiap satunya, kerja yang menyampaikannya, dan bukti yang direkodkan.",
+  "labels": {
+   "how": "Bagaimana kami menyampaikannya",
+   "evidence": "Bukti:",
+   "target": "Sasaran"
+  },
+  "items": [
+   {
+    "how": "Enam hari modul strategi merangkumi persona pelanggan, Facebook, Instagram, Google Ads, ChatGPT, TikTok dan pasar dalam talian, setiap satunya diterapkan pada perniagaan peserta sendiri pada hari yang sama.",
+    "evidence": "jadual harian, lembaran kehadiran bertandatangan, foto dan filem harian.",
+    "target": "Merancang, menjalankan dan menilai strategi media sosial dan kempen pemasaran"
+   },
+   {
+    "how": "Peserta merakam dan menyiarkan video TikTok mereka sendiri serta mengadakan sesi langsung di dalam kelas, dan melancarkan laman web portfolio untuk perniagaan mereka. Seorang membina laman lengkap dalam tempoh enam hari itu.",
+    "evidence": "video yang disiarkan, sesi langsung dan laman web portfolio.",
+    "target": "Bimbingan amali untuk membangunkan dan melancarkan alat digital bagi perniagaan"
+   },
+   {
+    "how": "Enam modul membawa setiap peserta daripada Kenali Diri Anda kepada Kenali Strategi Anda: menentukan kedudukan perniagaan, memahami pelanggan, memilih produk untuk dijual dan mencari pembekal.",
+    "evidence": "jadual modul dan laporan serah terima peserta.",
+    "target": "Mempelajari kaedah keusahawanan: strategi, pemasaran dan operasi"
+   },
+   {
+    "how": "TikTok, Shopee, Lazada, CapCut dan ChatGPT diajar dan dipraktikkan secara amali dalam sesi, pada telefon dan akaun peserta sendiri, bukan sekadar ditunjukkan.",
+    "evidence": "jadual, foto dan filem harian.",
+    "target": "Setiap peserta menggunakan e-dagang dan alat digital"
+   },
+   {
+    "how": "Peserta mencipta atau mengembangkan akaun TikTok dan melancarkan laman web portfolio. Satu kedai TikTok membuat jualan dalam talian pertamanya dalam beberapa hari selepas fasa bilik darjah.",
+    "evidence": "tangkapan skrin akaun peserta dalam laporan akhir.",
+    "target": "Menjadikan produk mudah dicapai melalui aplikasi pemasaran"
+   },
+   {
+    "how": "Kuiz sebelum dan selepas menjejaki kemajuan dalam matlamat perniagaan, kehadiran dalam talian, wawasan pelanggan dan penghasilan kandungan. Para pelatih kemudian beralih kepada penempatan berbayar selama kira-kira enam bulan.",
+    "evidence": "keputusan kuiz dan rekod penempatan.",
+    "target": "Kemahiran pemasaran yang lebih kukuh dan kebolehpekerjaan"
+   }
+  ]
+ },
+ "evidence": {
+  "eyebrow": "Bukti",
+  "heading": "Jangan hanya percaya kata-kata kami",
+  "intro": "Kami mengukur kemajuan dengan dua cara: apa yang peserta tahu sebelum dan selepas hari-hari bilik darjah, dan apa yang perniagaan mereka sebenarnya lakukan dalam talian. Di bawah ialah cara kami mengukurnya, kemudian tangkapan skrin peserta sendiri seperti yang dikemukakan dalam laporan akhir program.",
+  "items": [
+   {
+    "points": [
+     "9,020 tontonan pada video yang beliau siarkan semasa program",
+     "2.7K penonton pada satu sesi langsung: lebih banyak tontonan daripada 100% pencipta LIVE dengan jumlah pengikut yang setara, mengikut kiraan TikTok sendiri",
+     "12 pengikut baharu daripada satu siaran langsung itu"
+    ]
+   },
+   {
+    "channel": "Kedai minyak wangi TikTok",
+    "points": [
+     "2 jam jualan langsung, 607 tontonan dan 12.4K tanda suka",
+     "108 penonton pada satu sesi langsung selama 1 jam 19 minit",
+     "3 pesanan dalam talian pertamanya, dalam beberapa hari selepas fasa bilik darjah"
+    ]
+   },
+   {
+    "business": "Akaun TikTok yang baharu sepenuhnya",
+    "channel": "Bermula dari kosong di dalam kelas",
+    "points": [
+     "Menyediakan akaun TikTok beliau semasa program",
+     "Enam video disiarkan; lima melepasi 100 tontonan setiap satu",
+     "8 pengikut pertama dan 82 tanda suka"
+    ]
+   },
+   {
+    "channel": "Sistem CCTV dan keselamatan",
+    "points": [
+     "Membina laman web perniagaan lengkap dari kosong",
+     "Siap dalam tempoh enam hari bilik darjah"
+    ]
+   }
+  ],
+  "quiz": {
+   "title": "Contoh helaian jawapan",
+   "text": "Jawapan seorang peserta, sebelum menyertai (kiri) dan selepas (kanan). Ia ialah penilaian kendiri: ia menunjukkan setakat mana keyakinan peserta melakukan setiap tugas, daripada asas keusahawanan hingga menggunakan ChatGPT, Google Ads dan TikTok Shop."
+  },
+  "sourceNote": "Tangkapan skrin daripada laporan akhir yang dikemukakan kepada MITRA (lampiran bukti). Tarikh, pendapatan dan nama pengguna lain telah dipotong.",
+  "measure": {
+   "heading": "Bagaimana kami mengukur kemajuan",
+   "knowledge": {
+    "label": "01 · Pengetahuan",
+    "title": "Soalan yang sama, sebelum dan selepas",
+    "text": "Sebelum menyertai dan sekali lagi selepas hari-hari bilik darjah, peserta menjawab penilaian kendiri yang sama: “Adakah anda tahu cara untuk…?” merentasi enam bidang menjalankan perniagaan dalam talian. Soalan yang dijawab “Tidak” atau “Saya tidak tahu” pada awalnya dijawab “Ya” pada akhirnya. Kemajuan setiap peserta kemudian ditulis dalam laporan serah terima individu, merangkumi sepuluh kemahiran daripada menetapkan objektif yang jelas hingga analitik media sosial.",
+    "areas": [
+     "Matlamat dan cabaran perniagaan",
+     "Pengetahuan dan kemahiran",
+     "Strategi pemasaran semasa",
+     "Kehadiran dalam talian dan e-dagang",
+     "Wawasan pelanggan",
+     "Penghasilan kandungan"
+    ],
+    "link": {
+     "label": "Lihat contoh helaian jawapan"
+    }
+   },
+   "business": {
+    "label": "02 · Perniagaan",
+    "title": "Apa yang perniagaan mereka lakukan dalam talian",
+    "text": "Laporan serah terima setiap peserta menjejaki akaun dan saluran mereka sendiri, merentasi setiap peringkat berjual dalam talian:",
+    "aspects": [
+     {
+      "aspect": "Capaian",
+      "text": "tontonan pada video yang disiarkan seorang peserta semasa program"
+     },
+     {
+      "aspect": "Jualan langsung",
+      "text": "penonton pada satu sesi langsung, dan 2 jam jualan langsung oleh peserta lain"
+     },
+     {
+      "aspect": "Penglibatan",
+      "text": "tanda suka pada sesi jualan langsung seorang peserta"
+     },
+     {
+      "aspect": "Khalayak",
+      "text": "pengikut baharu daripada satu sesi langsung; akaun baharu sepenuhnya mencapai 8 pengikut pertamanya"
+     },
+     {
+      "aspect": "Jualan",
+      "text": "pesanan dalam talian pertama untuk satu kedai, dalam beberapa hari selepas fasa bilik darjah"
+     },
+     {
+      "aspect": "Kehadiran web",
+      "text": "perniagaan yang mempunyai laman web sendiri yang dibuat melalui program, satu dibina dari kosong dalam enam hari"
+     }
+    ]
+   }
+  },
+  "websites": {
+   "title": "Laman web yang dibuat dalam program",
+   "text": "Lima laman web perniagaan, masih aktif hingga hari ini. Klik dan lihat sendiri.",
+   "items": [
+    {},
+    {},
+    {},
+    {
+     "business": "Perkhidmatan pengangkutan"
+    },
+    {
+     "business": "Pengarah lawatan"
+    }
+   ],
+   "visit": "Layari laman web ↗"
+  }
  }
 }
