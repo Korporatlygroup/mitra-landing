@@ -30,7 +30,7 @@
 .xopp-title a:focus-visible { outline: none; }
 .xopp-agency { color: var(--muted); font-size: 0.875rem; }
 .xopp-funding { font-weight: 700; color: var(--ink); }
-.xopp-summary { color: var(--text-2); font-size: 0.9375rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.xopp-summary { color: var(--text-2); font-size: 0.9375rem; line-height: 1.5; }
 .xopp-foot { margin-top: auto; padding-top: 8px; display: grid; gap: 6px; }
 .xopp-when { display: flex; gap: 8px; align-items: flex-start; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
 .xopp-when svg { flex: none; margin-top: 2px; color: var(--muted); }
@@ -48,7 +48,7 @@
 .xopp-featured:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
 .xopp-featured .xopp-media { aspect-ratio: 16 / 9; }
 .xopp-featured .xopp-title { font-size: 1.5rem; }
-.xopp-featured .xopp-summary { -webkit-line-clamp: 4; line-clamp: 4; font-size: 1rem; }
+.xopp-featured .xopp-summary { font-size: 1rem; }
 @media (min-width: 900px) {
   .xopp-featured { flex-direction: row; }
   .xopp-featured .xopp-media { flex: 1.2; aspect-ratio: auto; min-height: 320px; }
@@ -91,7 +91,7 @@
 .xopp-fallback { display: grid; place-items: center; background: linear-gradient(135deg, var(--brand-tint) 0%, #fff 100%); color: var(--brand); }
 .xopp-fb-awning { position: absolute; inset: 0 0 auto 0; height: 12px; background: repeating-linear-gradient(90deg, var(--brand) 0 28px, var(--gold) 28px 56px); }
 .xopp-fb-announcement, .xopp-fb-news { background: linear-gradient(135deg, var(--tag-violet-bg) 0%, #fff 100%); color: var(--tag-violet); }
-.xopp-grid .opc-summary { -webkit-line-clamp: 2; line-clamp: 2; }
+
 .xopp-news { display: grid; gap: 12px; }
 .xopp-news ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .xopp-news li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -121,3 +121,7 @@
   .xopp-media img { transition: none; }
   .opc:hover .xopp-media img, .xopp-featured:hover .xopp-media img { transform: none; }
 }
+.xopp-signin { align-self: center; font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.xopp-signin:hover { text-decoration-thickness: 2px; }
+.xopp-gate .catalogue-action-row { align-items: center; }
+.xopp-grid .opc-summary { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; }
