@@ -1,5 +1,30 @@
 {
   "p5admin": {
+    "compl": {
+      "prefix": "Completeness:",
+      "complete": "Profile complete",
+      "incomplete": "Profile incomplete",
+      "column": "Profile",
+      "missingCount": "{count, plural, one {# requirement missing} other {# requirements missing}}",
+      "title": "Profile completeness",
+      "doneOf": "{done} of {total} requirements met",
+      "completeNote": "Every requirement we check is met. This is information only: the listing stays unpublished until you decide below.",
+      "incompleteNote": "These requirements are not met yet. You can still decide below; completeness never approves or changes a listing on its own.",
+      "met": "Met",
+      "missing": "Missing",
+      "checks": {
+        "name": "Business name",
+        "category": "Business category",
+        "registration": "Registration details (SSM number, or marked unregistered)",
+        "location": "Location (state or region)",
+        "address": "Business address",
+        "representative": "Authorised representative",
+        "description": "Headline and description",
+        "links": "Website or social media link",
+        "services": "At least one service listed",
+        "documents": "Verification documents approved by a reviewer"
+      }
+    },
     "nav": {
       "label": "Catalogue administration",
       "catalogue": "Catalogue (administration)",

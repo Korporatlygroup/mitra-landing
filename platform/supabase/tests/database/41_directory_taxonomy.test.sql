@@ -78,8 +78,8 @@ $$;
 select plan(71);
 
 -- ============================ TAXONOMY ============================
-select is((select count(*)::int from public.business_category_groups), 14, 'T1 fourteen industry groups');
-select is((select count(*)::int from public.business_categories where active), 108, 'T2 108 active categories');
+select is((select count(*)::int from public.business_category_groups), 15, 'T1 fifteen industry groups (travel and tourism added by 330)');
+select is((select count(*)::int from public.business_categories where active), 114, 'T2 114 active categories (six travel and tourism added by 330)');
 select is((select count(*)::int from public.business_categories where slug in ('food-beverage','retail-shop','tailoring-apparel','beauty-wellness',
   'home-services','education-training','tech-digital','manufacturing','agriculture','transport-logistics','events-hospitality','professional-services','other')),
   13, 'T3 every original slug is kept');
@@ -228,7 +228,7 @@ select ok(tt.found(public.search_listings(p_q => 'Zq7', p_country => 'SG'), tt.o
 select throws_ok($$ select public.search_listings(p_country => 'SG', p_state => 'Johor') $$, 'PT422', 'invalid_state', 'P16 a Malaysian state needs Malaysia');
 select throws_ok($$ select public.search_listings(p_halal => 'yes') $$, 'PT422', 'invalid_halal', 'P17 unknown halal filter');
 select throws_ok($$ select public.search_listings(p_country => 'XX') $$, 'PT422', 'invalid_country', 'P18 unknown country');
-select is(jsonb_array_length(public.search_listings() -> 'groups'), 14, 'P19 the search payload carries the groups');
+select is(jsonb_array_length(public.search_listings() -> 'groups'), 15, 'P19 the search payload carries the groups');
 select ok((select (x ->> 'n')::int >= 1 from jsonb_array_elements(public.search_listings() -> 'categories') x where x ->> 'slug' = 'catering'),
   'P20 and per-category counts');
 select tt.pg();

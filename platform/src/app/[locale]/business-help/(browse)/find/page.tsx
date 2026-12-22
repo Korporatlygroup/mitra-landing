@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import FindWizard from '@/components/gov/FindWizard';
+import EligibilityStatusGuide from '@/components/reg/EligibilityStatusGuide';
 import MatchBreakdown from '@/components/gov/MatchBreakdown';
 import OpportunityItem from '@/components/gov/OpportunityItem';
 import SearchFilterToolbar, { FilterSelect } from '@/components/shared/SearchFilterToolbar';
@@ -116,6 +117,7 @@ export default async function FindPage({
           </span>
         </div>
         <p className="muted">{t('hub.w.disclaimer')}</p>
+        <EligibilityStatusGuide locale={locale} />
         <SearchFilterToolbar
           action={`/${locale}/business-help/find`}
           hidden={{ org: org?.org.id ?? '' }}
