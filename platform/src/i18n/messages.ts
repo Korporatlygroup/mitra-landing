@@ -43,6 +43,9 @@ import msPublic from '../../messages/public/ms.json';
 import enMembership from '../../messages/membership/en.json';
 import taMembership from '../../messages/membership/ta.json';
 import msMembership from '../../messages/membership/ms.json';
+import enReg from '../../messages/reg/en.json';
+import taReg from '../../messages/reg/ta.json';
+import msReg from '../../messages/reg/ms.json';
 import enMember from '../../messages/member/en.json';
 import taMember from '../../messages/member/ta.json';
 import msMember from '../../messages/member/ms.json';
@@ -64,9 +67,9 @@ const merge = (...parts: Tree[]): Tree => {
 };
 
 export const MESSAGES = {
-  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMember, enPublic, enMembership),
-  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMember, taPublic, taMembership),
-  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMember, msPublic, msMembership),
+  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMember, enPublic, enMembership, enReg),
+  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMember, taPublic, taMembership, taReg),
+  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMember, msPublic, msMembership, msReg),
 } as const;
 
 export type Locale = keyof typeof MESSAGES;

@@ -29,6 +29,8 @@ export function msg(locale: 'en' | 'ta' | 'ms', key: string, vars: Record<string
     merge(cache[locale]!, read(`gov/${locale}.json`));
     merge(cache[locale]!, read(`member/${locale}.json`));
     merge(cache[locale]!, read(`membership/${locale}.json`));
+    // registration improvements (reg.*)
+    merge(cache[locale]!, read(`reg/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];
   for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;

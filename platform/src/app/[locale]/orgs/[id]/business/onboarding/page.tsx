@@ -11,7 +11,9 @@ import Logo from '@/components/ui/Logo';
 import LivePreview from '@/components/workspace/LivePreview';
 import { Link } from '@/i18n/navigation';
 import { catLabel, catName } from '@/lib/category';
-import { categoryGroups } from '@/lib/category-ui';
+import { categoryGroups, MAX_BUSINESS_CATEGORIES } from '@/lib/category-ui';
+import RelatedGuides from '@/components/reg/RelatedGuides';
+import { insightSectorsFor } from '@/lib/insights-links';
 import { countryOptions } from '@/lib/countries';
 import { placeText } from '@/lib/place';
 import { pageTitle } from '@/lib/metadata';
@@ -94,7 +96,7 @@ export default async function OnboardingPage({
     const cat0 = categories.find((c) => c.id === profile?.category_id);
     const registered = profile?.registration_status === 'registered';
     const sections: { key: string; title: string; done: boolean; skip?: boolean; lines: string[]; step: number }[] = [
-      { key: 'identity', title: t('ob.s1.title'), done: Boolean(profile), step: 1, lines: [profile?.business_name ?? '', cat0 ? catLabel(locale, cat0, profile?.category_other) : '', profile ? (registered ? t('ob.s1.yes') : t('ob.s1.no')) : ''].filter(Boolean) },
+      { key: 'identity', title: t('ob.s1.title'), done: Boolean(profile), step: 1, lines: [profile?.business_name ?? '', cat0 ? `${t('reg.primary.label')}: ${catLabel(locale, cat0, profile?.category_other)}` : '', profile ? (registered ? t('ob.s1.yes') : t('ob.s1.no')) : ''].filter(Boolean) },
       { key: 'registration', title: t('ob.s2.title'), done: Boolean(profile?.ssm_number), skip: Boolean(profile) && !registered, step: 2, lines: [profile?.ssm_number ?? '', profile?.business_type ? t(`businessTypes.${profile.business_type}`) : ''].filter(Boolean) },
       { key: 'location', title: t('ob.s3.title'), done: Boolean(profile?.state || profile?.region), step: 3, lines: [(profile ? placeText(locale, profile) : ''), priv?.address_line ? t('onb2.addressSaved') : ''].filter(Boolean) },
       { key: 'rep', title: t('ob.s4.title'), done: Boolean(rep?.full_name), step: 4, lines: [rep?.full_name ?? '', rep?.role_title ? t(`repRoles.${rep.role_title}`) : ''].filter(Boolean) },
@@ -163,14 +165,18 @@ export default async function OnboardingPage({
     body = (
       <>
         <h1>{t('ob.s1.title')}</h1>
+        <p className="muted" style={{ margin: 0 }}>{t('reg.required.legend')}</p>
         <ActionForm action={saveStep1Action} submitLabel={t('ob.next')} secondary={secondary}>
           {hidden}
-          <Field id="business_name" name="business_name" label={t('ob.s1.name')} defaultValue={profile?.business_name ?? ctx.org.name} required minLength={2} maxLength={160} />
+          <Field id="business_name" name="business_name" label={t('ob.s1.name')} requiredLabel={t('reg.required.req')} defaultValue={profile?.business_name ?? ctx.org.name} required minLength={2} maxLength={160} />
           <BusinessCategoryFields
             groups={categoryGroups(locale, groups, categories)}
             initial={profileCats}
-            label={t('ob.s1.category')}
+            label={t('reg.primary.label')}
             chooseLabel={t('ob.s1.categoryChoose')}
+            primaryHint={t('reg.primary.help')}
+            tagsLabel={t('reg.tags.label', { n: MAX_BUSINESS_CATEGORIES - 1 })}
+            tagsHelp={t('reg.tags.help')}
             other={profile?.category_other}
             halal={{ status: profile?.halal_status ?? 'not_provided', issuer: profile?.halal_issuer ?? null, certRef: profile?.halal_cert_ref ?? null, expiry: profile?.halal_expiry ?? null }}
           />
@@ -203,10 +209,10 @@ export default async function OnboardingPage({
         </p>
         <ActionForm action={saveStep2Action} submitLabel={t('ob.next')} secondary={secondary}>
           {hidden}
-          <Field id="ssm_number" name="ssm_number" label={t('ob.s2.ssm')} hint={t('ob.s2.ssmHint')} defaultValue={profile?.ssm_number ?? ''} required maxLength={20} />
-          <SelectField id="business_type" name="business_type" label={t('ob.s2.type')} defaultValue={profile?.business_type ?? ''}>
+          <Field id="ssm_number" name="ssm_number" label={t('ob.s2.ssm')} requiredLabel={t('reg.required.req')} hint={t('ob.s2.ssmHint')} defaultValue={profile?.ssm_number ?? ''} required maxLength={20} />
+          <SelectField id="business_type" name="business_type" label={t('reg.legal.label')} hint={t('reg.legal.help')} defaultValue={profile?.business_type ?? ''}>
             <option value="" disabled>
-              {t('ob.s2.typeChoose')}
+              {t('reg.legal.choose')}
             </option>
             {BUSINESS_TYPES.map((bt) => (
               <option key={bt} value={bt}>
@@ -390,6 +396,7 @@ export default async function OnboardingPage({
             <Icon name="info" size={18} />
             <span>{t('onb2.saves')}</span>
           </div>
+          <RelatedGuides locale={locale} sectors={insightSectorsFor(profileCats.map((slug) => categories.find((c) => c.slug === slug)?.group_slug))} />
         </aside>
       </div>
     </div>
