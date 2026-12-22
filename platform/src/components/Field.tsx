@@ -41,17 +41,24 @@ export function SelectField({
   label,
   children,
   defaultValue,
+  hint,
 }: {
   id: string;
   name: string;
   label: string;
   children: ReactNode;
   defaultValue?: string;
+  hint?: string;
 }) {
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <select id={id} name={name} defaultValue={defaultValue}>
+      {hint ? (
+        <p id={`${id}-hint`} className="hint">
+          {hint}
+        </p>
+      ) : null}
+      <select id={id} name={name} defaultValue={defaultValue} aria-describedby={hint ? `${id}-hint` : undefined}>
         {children}
       </select>
     </div>

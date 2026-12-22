@@ -1,6 +1,6 @@
-import type { HelpCategory } from './types';
+import type { HelpCategory, HelpCategoryDef } from './types';
 
-export const CATEGORIES: HelpCategory[] = [
+const DEFS: HelpCategoryDef[] = [
   {
     id: 'start',
     order: 1,
@@ -42,3 +42,11 @@ export const CATEGORIES: HelpCategory[] = [
     },
   },
 ];
+
+const ZH: Record<string, { title: string; summary: string }> = {
+  start: { title: '快速入门', summary: '创建账户，熟悉各个页面，并解决常见问题。' },
+  business: { title: '您的企业', summary: '设置您的页面、提交审核、添加产品并管理团队。' },
+  trade: { title: '查找、购买与销售', summary: '搜索名录、发送消息、发布需求并处理报价单。' },
+  growth: { title: '发展业务', summary: '了解政府援助、国际采购和业务准备情况。' },
+};
+export const CATEGORIES: HelpCategory[] = DEFS.map((c) => ({ ...c, title: { ...c.title, 'zh-Hans': ZH[c.id]?.title ?? c.title.en }, summary: { ...c.summary, 'zh-Hans': ZH[c.id]?.summary ?? c.summary.en } }));

@@ -7,6 +7,10 @@ import { addMitraMember, expectNoHorizontalScroll, loginUi, openAdminWithMfa } f
 
 // E141: regression tests for the UI findings of the 14 December audit (UI-001, 003, 004, 006, 007). UI-002 is in E100.
 const LOCALES = ['en', 'ms', 'ta'] as const;
+const PUBLIC_LOCALES = ['en', 'ms', 'ta', 'zh-Hans'] as const;
+// The shared msg() helper has no zh-Hans bundles for every area yet, so the Simplified Chinese labels are written out here.
+const ZH: Record<string, string> = { 'nav.opportunities': '商业机会', 'nav.insights': '商业洞察', 'nav.explore': '探索企业', 'membership.nav': '', 'dir2.verifiedLabel': 'INOK 已审核' };
+const label = (l: (typeof PUBLIC_LOCALES)[number], key: string) => (l === 'zh-Hans' ? ZH[key]! : msg(l, key));
 const OLD_WORDING = { en: 'Review in progress', ms: 'Semakan sedang dijalankan', ta: 'மதிப்பாய்வு நடைபெறுகிறது' } as const;
 
 async function publishedListing(tag: string) {
@@ -22,22 +26,60 @@ async function publishedListing(tag: string) {
   return { orgId, name };
 }
 
-test('E141 UI-001: a business that sent nothing for review is "not reviewed yet", never "review in progress"', async ({ page }) => {
+// The public pages no longer print "Not reviewed yet" / "Reviewed by INOK": a verified business gets a small check beside its name, an unverified one gets nothing.
+const RETIRED_BADGES = ['Not reviewed yet', 'Reviewed by INOK', 'Belum disemak', 'Disemak oleh INOK', 'இன்னும் மதிப்பாய்வு செய்யப்படவில்லை', 'INOK மதிப்பாய்வு செய்தது', '尚未审核', 'INOK 已审核'];
+
+test('E141 UI-001: an unverified business shows no badge, icon or review text; a verified one shows the check', async ({ page }) => {
   const tag = uniq('e141').toLowerCase();
   const { orgId, name } = await publishedListing(tag);
+  const vtag = uniq('e141v').toLowerCase();
+  const verified = await publishedListing(vtag);
+  await sql(`insert into public.verification_claims(org_id, claim_type, status, version, submitted_at, decided_at) values ($1,'business_registration','approved',1, now(), now())`, [verified.orgId]);
   try {
-    for (const l of LOCALES) {
+    for (const l of PUBLIC_LOCALES) {
       await page.goto(`/${l}/directory?q=${tag}`);
       const card = page.locator('a.lcard-link').filter({ hasText: name });
-      await expect(card).toContainText(msg(l, 'dir2.notReviewed'));
-      await expect(page.locator('main')).not.toContainText(OLD_WORDING[l]);
+      await expect(card).toBeVisible();
+      await expect(card.locator('[data-testid="verified-mark"]')).toHaveCount(0);
+      for (const w of [...RETIRED_BADGES, ...(l === 'zh-Hans' ? [] : [OLD_WORDING[l]])]) await expect(page.locator('main')).not.toContainText(w);
       await expectNoHorizontalScroll(page);
       await page.goto(`/${l}/directory/${tag}`);
-      await expect(page.locator('.profile-id')).toContainText(msg(l, 'dir2.notReviewed'));
-      await expect(page.locator('main')).not.toContainText(OLD_WORDING[l]);
+      await expect(page.locator('.profile-id')).toBeVisible();
+      await expect(page.locator('.profile-id [data-testid="verified-mark"]')).toHaveCount(0);
+      for (const w of RETIRED_BADGES) await expect(page.locator('main')).not.toContainText(w);
+
+      await page.goto(`/${l}/directory?q=${vtag}`);
+      const vcard = page.locator('a.lcard-link').filter({ hasText: verified.name });
+      await expect(vcard.getByRole('img', { name: label(l, 'dir2.verifiedLabel') })).toHaveCount(1);
+      for (const w of RETIRED_BADGES) await expect(page.locator('main')).not.toContainText(w);
+      await page.goto(`/${l}/directory/${vtag}`);
+      await expect(page.locator('.profile-id').getByRole('img', { name: label(l, 'dir2.verifiedLabel') })).toBeVisible();
     }
   } finally {
-    await sql(`update public.business_listings set live_status = 'unpublished' where org_id = $1`, [orgId]);
+    await sql(`update public.business_listings set live_status = 'unpublished' where org_id = any($1::uuid[])`, [[orgId, verified.orgId]]);
+  }
+});
+
+test('E141 public navigation: Business Opportunities, Business Insights, Explore Businesses and Pricing & Membership only', async ({ page }, info) => {
+  const mobile = info.project.name === 'mobile';
+  for (const l of PUBLIC_LOCALES) {
+    await page.goto(`/${l}`);
+    const nav = page.locator('.pub-nav');
+    const links = nav.locator('a.nl[href*="/"]:not([href^="http"])');
+    const want: [string, string][] = [
+      [`/${l}/opportunities`, 'nav.opportunities'], [`/${l}/news`, 'nav.insights'], [`/${l}/directory`, 'nav.explore'], [`/${l}/membership`, 'membership.nav'],
+    ];
+    for (const [href, key] of want) {
+      const a = nav.locator(`a[href="${href}"]`);
+      await expect(a, key).toHaveCount(1);
+      if (label(l, key)) await expect(a).toHaveText(label(l, key));
+    }
+    await expect(links).toHaveCount(4);
+    await expect(nav.locator('a[href$="/business-help"], a[href$="/catalogue"]')).toHaveCount(0);
+    if (!mobile) {
+      await expect(nav).toBeVisible();
+      await expectNoHorizontalScroll(page);
+    }
   }
 });
 

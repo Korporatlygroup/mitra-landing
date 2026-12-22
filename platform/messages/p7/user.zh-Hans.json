@@ -1,0 +1,232 @@
+{
+  "gov": {
+    "opps": {
+      "crumbHome": "首页",
+      "title": "计划与机遇",
+      "sub": "发现经审核的补助金、融资和援助计划。",
+      "cardRec": "推荐",
+      "cardNew": "新机遇",
+      "cardClosing": "即将截止",
+      "cardSaved": "已收藏的计划",
+      "hintRec": "根据您的回答",
+      "hintNew": "近 30 天内核查过",
+      "hintClosing": "开放中，30 天内截止",
+      "hintSaved": "在您的清单中",
+      "tabAll": "所有计划",
+      "tabRec": "推荐",
+      "tabNew": "最新",
+      "tabClosing": "即将截止",
+      "tabSaved": "已收藏",
+      "emptyTab": "此视图暂无计划。",
+      "needProfile": "回答几个有关您企业的问题，即可查看推荐。",
+      "answer": "回答问题",
+      "signInSave": "登录后可收藏计划并查看推荐。",
+      "howTitle": "使用方式",
+      "how1": "发现计划",
+      "how2": "查看机遇",
+      "how3": "核对要求",
+      "how4": "通过官方机构申请",
+      "newsTitle": "最新新闻与公告",
+      "newsNone": "尚未发布任何新闻。",
+      "newsAll": "所有新闻",
+      "mySaved": "您收藏的计划",
+      "mySavedNone": "您还没有收藏任何计划。",
+      "browse": "浏览计划",
+      "trackNeedsBusiness": "添加企业后，还可跟踪您的申请。",
+      "filters": "视图",
+      "search": "搜索计划或机构",
+      "searchBtn": "搜索",
+      "typeLabel": "类型",
+      "typeAll": "所有类型",
+      "noMatch": "没有匹配的计划",
+      "noMatchBody": "试试其他关键词或其他类型。",
+      "clear": "清除筛选",
+      "matchTitle": "找到适合您企业的援助",
+      "matchText": "回答几个问题，即可查看可能适合的计划及理由。选填。",
+      "matchCta": "开始匹配",
+      "results": "{n} 项计划",
+      "heroTitle": "找到适合您企业的援助",
+      "heroText": "回答几个选填的企业问题，即可查看哪些计划可能相关及原因。",
+      "heroReadyTitle": "为您的企业精选",
+      "heroSee": "查看推荐（{n}）",
+      "updateInterests": "更新我的意向",
+      "needsTitle": "您的企业需要什么？",
+      "need": {
+        "equipment": "设备与机械",
+        "grants": "补助金",
+        "financing": "企业融资",
+        "working_capital": "营运资金",
+        "expansion": "业务扩张",
+        "renovation": "装修翻新",
+        "digitalisation": "数字化",
+        "training": "培训",
+        "export": "出口机遇"
+      },
+      "deadlines": "即将到来的申请截止日期",
+      "deadlinesNone": "目前没有已公布的截止日期。",
+      "notRechecked": "INOK 近期未重新核查的计划：{n} 项。我们暂时无法将这些计划与您的答案比较，请向提供机构确认。"
+    },
+    "dstatus": {
+      "open": "开放中",
+      "upcoming": "即将开放",
+      "dates_not_confirmed": "未确认（日期未公布）",
+      "under_review": "INOK 审核中",
+      "stale": "未确认（需重新核查）",
+      "closed": "已截止",
+      "archived": "不再列出"
+    },
+    "category": {
+      "grants_funding": "补助金与资助",
+      "business_financing": "企业融资",
+      "training": "培训与技能提升",
+      "advisory": "企业咨询",
+      "entrepreneurship": "创业发展",
+      "digital": "数字与科技支持",
+      "other": "其他企业扶持"
+    },
+    "find": {
+      "categoryLabel": "援助类型",
+      "anyCategory": "所有类型",
+      "searchLabel": "搜索计划",
+      "searchPlaceholder": "计划名称，例如 SPUMI",
+      "searchButton": "搜索"
+    },
+    "dash": {
+      "recommended": "为您的企业推荐",
+      "recommendedHint": "已公布条件与您所述情况相符，或只需补充少量信息的计划。仅供参考。",
+      "recommendedEmpty": "暂无可推荐的内容。请在查找页面回答几个问题，我们会将您的企业与各项计划进行比较。",
+      "needOrg": "创建企业资料后即可查看。",
+      "needSignIn": "登录后即可查看。",
+      "fresh": "新机遇",
+      "freshEmpty": "近 30 天内没有已确认的计划。",
+      "closing": "即将截止",
+      "closingHint": "仅显示未来 30 天内有已确认截止日期的计划。",
+      "closingEmpty": "未来 30 天内没有已确认的截止日期。",
+      "saved": "已收藏的计划",
+      "savedEmpty": "您还没有收藏任何计划。",
+      "applications": "我的申请",
+      "applicationsEmpty": "暂无申请记录。开始准备时，请更改已收藏计划的状态。",
+      "training": "培训与企业扶持",
+      "trainingEmpty": "暂无已确认的培训或企业扶持计划。"
+    },
+    "match": {
+      "potential_match": "可能符合资格",
+      "more_information_needed": "需要补充信息",
+      "known_requirement_not_met": "根据您的答案不符合资格",
+      "unconfirmed_programme": "无法评估：近期未重新核查",
+      "for_organisations": "面向组织，不适用于个体店主",
+      "explain": {
+        "potential_match": "您的答案符合我们可核对的条件。这不是批准：资格由机构决定。",
+        "more_information_needed": "我们还需要一些信息，才能将您的企业与此计划比较。",
+        "known_requirement_not_met": "根据您的答案，至少有一项已公布条件似乎未满足。如果某个答案已过时，请更新。",
+        "unconfirmed_programme": "INOK 近期未在官方页面重新核查此计划，无法进行比较。请向机构确认。",
+        "for_organisations": "此计划面向协会、非政府组织或培训机构，因此我们不会将其与个体企业比较。",
+        "unavailable": "提供机构表示申请已截止，或已公布的截止日期已过。请向提供机构询问是否会有下一轮。"
+      },
+      "rule": {
+        "met": "已满足",
+        "not_met": "似乎未满足",
+        "unknown": "需要信息",
+        "agency": "需人工核实"
+      },
+      "reason": {
+        "meets": "您的答案满足此条件。",
+        "does_not_meet": "您的答案不满足此条件。",
+        "not_answered": "您尚未回答此问题。",
+        "agency_only": "只有机构才能核查此项，INOK 无法评估。"
+      },
+      "usedLabel": "使用的信息",
+      "usedNone": "未使用您的任何答案",
+      "usedVoluntary": "您的选填答案（保密）",
+      "usedValue": "{field}：{value}",
+      "source": "官方来源",
+      "counts": "已满足 {met} 项，未满足 {notMet} 项，需要信息 {unknown} 项，需人工核实 {agency} 项。",
+      "disclaimer": "仅为参考评估。资格与批准由官方机构决定。",
+      "signInButton": "登录后核对",
+      "unavailable": "不可用或已截止"
+    },
+    "detail": {
+      "notConfirmed": "未确认",
+      "closedNote": "此计划已截止，或其截止日期已过。除非机构再次公布，否则请勿以此作为规划依据。",
+      "checkButton": "检查是否适合我",
+      "applyOfficial": "前往官方网站申请",
+      "offers": "提供什么",
+      "type": "援助类型",
+      "originalWording": "机构原文（{language}）",
+      "fallbackNote": "机构仅以{language}发布了此文本，INOK 未作翻译。上方的简要信息由 INOK 撰写，并非官方译文。",
+      "lang": {
+        "ms": "马来语",
+        "en": "英语"
+      },
+      "whoFor": "适合对象",
+      "beneficiaryLabel": "面向",
+      "beneficiary": {
+        "entrepreneur": "个体创业者和小型企业",
+        "organisation": "组织（协会、非政府组织、培训机构）",
+        "both": "个体企业和组织均可"
+      },
+      "sectors": "适用行业",
+      "states": "适用地区",
+      "organisationNote": "这不是店主可直接申请的补助金。",
+      "documentsToPrepare": "需准备的文件",
+      "dates": "相关日期",
+      "opensLabel": "开放",
+      "closesLabel": "截止",
+      "sourceTitle": "信息来源",
+      "notVerifiedYet": "INOK 尚未确认。",
+      "reminder": "设置提醒",
+      "stale": "规划前请向提供机构确认：我们近期未确认此信息。"
+    },
+    "saved": {
+      "status": {
+        "interested": "有意向",
+        "preparing": "准备文件中",
+        "ready_to_apply": "可以申请",
+        "applied_externally": "已申请",
+        "awaiting_decision": "等待回复",
+        "outcome_recorded": "已收到结果",
+        "not_interested": "已结束，不再跟进"
+      },
+      "reportedNote": "状态由您自行填报，未与政府机构同步。",
+      "officialInstructions": "官方申请方式"
+    },
+    "settings": {
+      "reminderDays": "截止日期提醒",
+      "reminderDaysHint": "我们只会提醒机构已确认的截止日期。日期未确认时，不会发送提醒。",
+      "daysBefore": "截止前 {n} 天",
+      "daysRequired": "请至少选择一个提醒天数，或关闭上方的截止日期通知。"
+    },
+    "notif": {
+      "recheck": "您收藏的某项计划需要重新核查。其当前状态近期无法确认。"
+    },
+    "pstatus": {
+      "open": "开放申请",
+      "closing_soon": "即将截止",
+      "upcoming": "即将开放",
+      "check": "请向提供机构确认",
+      "closed": "申请已截止"
+    },
+    "card": {
+      "contactProvider": "金额：请联系提供机构"
+    },
+    "gate": {
+      "intro": "经 INOK 审核的企业补助金、融资和培训。",
+      "title": "创建免费账户即可查看计划",
+      "body": "计划详情和匹配功能仅限注册会员使用。",
+      "articleBody": "登录或创建免费账户，即可查看与本文相关的计划详情。",
+      "what1": "附官方来源及 INOK 最近核查日期的计划",
+      "what2": "有关您企业的选填问题，并与各项已公布条件比较",
+      "what3": "已收藏的计划和截止日期提醒。资格始终由机构决定。",
+      "register": "创建免费账户",
+      "signIn": "登录"
+    }
+  },
+  "errors": {
+    "programme_exists": "此来源下已存在同名计划。请改为编辑该计划。",
+    "no_change": "与已发布版本相比没有任何更改。",
+    "duplicate": "相同的更改已在等待审核。",
+    "result": "该核查结果无法使用。",
+    "status": "该选项不可用。",
+    "not_enabled": "此来源已关闭。请先启用。"
+  }
+}

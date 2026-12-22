@@ -6,7 +6,7 @@ import { createAdmin, actorGoto, call, type Admin } from './support/p5-admin';
 import { createOrgAs, createUser, serviceClient, sql, uniq, type TestUser } from './support/db';
 import { msg } from './support/i18n';
 import { axeClean } from './support/p5-buyer';
-import { loginUi } from './support/ui';
+import { counted, loginUi, openWizardStep } from './support/ui';
 
 // E80 (Phase 7): business help. Real TEKUN SPUMI conditions (saved fixture pages) are published through the real review RPCs, then
 // every journey runs through the browser at 360px and 1280px: browsing without an account, matching with explanations, saving and
@@ -63,16 +63,20 @@ test.afterAll(async () => {
 
 const card = (page: import('@playwright/test').Page, s: string) => page.locator(`[data-programme="${s}"]`);
 
-test('E80 signed out: an introduction and the way to register; programme pages ask for sign-in and return there', async ({ page }) => {
+test('E80 signed out: an introduction and the way to register; programme pages show a public summary; sign-in returns there', async ({ page }) => {
   await page.goto('/en/business-help');
   await expect(page.getByRole('heading', { level: 1, name: t('en', 'opps.title') })).toBeVisible();
-  await expect(page.getByTestId('gov-gate')).toContainText(t('en', 'gate.title'));
+  await expect(page.getByTestId('gov-gate')).toContainText(msg('en', 'pubopp.gate.title'));
   await expect(page.locator('[data-programme]')).toHaveCount(0);
-  await expect(page.locator('main')).not.toContainText(`SPUMI ${tag}`);
+  // The public strip may list published programmes (title, agency, amount); the member-only fields never appear.
   await axeClean(page, 'en signed out');
   await page.goto('/en/business-help/find?need=financing');
   await expect(page).toHaveURL(/\/login\?next=.*business-help%2Ffind%3Fneed%3Dfinancing/);
+  // A programme's own address shows a public summary (approved fields only) with the way in.
   await page.goto(`/en/business-help/${slug}`);
+  await expect(page.getByTestId('public-opportunity')).toBeVisible();
+  await expect(page.getByTestId('gov-gate')).toContainText(msg('en', 'pubopp.gate.title'));
+  await page.getByTestId('gov-gate').getByRole('link', { name: msg('en', 'pubopp.gate.signIn') }).click();
   await expect(page).toHaveURL(new RegExp(`/login\\?next=.*${slug}`));
   // Signing in from that page brings the person back to the programme they asked for.
   const visitor = await createUser('g80-return');
@@ -86,8 +90,8 @@ test('E80 member: browse, see published facts and evidence dates; nothing claims
   await loginUi(page, await createUser('g80-member'), 'en');
   await page.goto('/en/business-help');
   await expect(page.getByRole('heading', { level: 1, name: t('en', 'opps.title') })).toBeVisible();
-  for (const k of ['tabAll', 'tabRec', 'tabSaved']) await expect(page.getByRole('link', { name: new RegExp(`^${t('en', `opps.${k}`)}\\s*\\d*$`) })).toBeVisible();
-  await expect(page.locator('main')).toContainText(t('en', 'independent'));
+  for (const k of ['hub.recommended', 'hub.saved']) await expect(page.getByRole('link', { name: counted(t('en', k)) })).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(t('en', 'independent'));
   await axeClean(page, 'en home');
 
   await page.goto('/en/business-help/find?need=financing');
@@ -123,13 +127,13 @@ for (const L of ['ta', 'ms'] as const) {
     await page.goto(`/${L}/business-help`);
     await expect(page.locator('html')).toHaveAttribute('lang', L);
     await expect(page.getByRole('heading', { level: 1, name: t(L, 'opps.title') })).toBeVisible();
-    await expect(page.locator('main')).toContainText(t(L, 'independent'));
+    await expect(page.locator('main')).not.toContainText(t(L, 'independent'));
     await axeClean(page, `${L} home`);
     await page.goto(`/${L}/business-help/find?need=financing`);
     await expect(card(page, slug)).toContainText(t(L, 'card.agency'));
     await axeClean(page, `${L} find`);
     await page.goto(`/${L}/business-help/${slug}`);
-    await expect(page.locator('main')).toContainText(t(L, 'detail.offers'));
+    await expect(page.locator('main')).toContainText(t(L, 'hub.d.overview'));
     await expect(page.locator('main')).toContainText('Berumur 18'); // the agency text is never re-translated
     await axeClean(page, `${L} detail`);
   });
@@ -141,15 +145,17 @@ test('E80 business owner: answers, explained match, save, self-reported tracking
   await page.goto('/en/business-help/find?need=financing');
   await page.waitForLoadState('networkidle');
   // Before answering anything: unknown is never treated as satisfied.
-  await expect(card(page, slug)).toContainText(t('en', 'match.more_information_needed'));
+  await expect(card(page, slug)).toContainText(t('en', 'hub.w.s.info'));
 
+  await openWizardStep(page, 2);
   await page.locator('#gp-registration').selectOption('registered');
+  await openWizardStep(page, 3);
   await page.locator('#gp-community').selectOption('indian');
   await page.locator('#gp-citizenship').selectOption('malaysian');
   await page.locator('#gp-age').fill('40');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
   await expect(page.getByText(t('en', 'find.saved'))).toBeVisible();
-  await expect(card(page, slug)).toContainText(t('en', 'match.potential_match'));
+  await expect(card(page, slug)).toContainText(t('en', 'hub.w.s.suitable'));
 
   await page.goto(`/en/business-help/${slug}`);
   await expect(page.locator('main')).toContainText(t('en', 'match.fits'));
@@ -159,10 +165,10 @@ test('E80 business owner: answers, explained match, save, self-reported tracking
   // An age outside the published range: shown as not met, with the quoted rule.
   await page.goto('/en/business-help/find?need=financing');
   await page.waitForLoadState('networkidle');
-  await page.locator('#gov-profile-h').click();
+  await openWizardStep(page, 3);
   await page.locator('#gp-age').fill('70');
   await page.getByRole('button', { name: t('en', 'find.save') }).click();
-  await expect(card(page, slug)).toContainText(t('en', 'match.known_requirement_not_met'));
+  await expect(card(page, slug)).toContainText(t('en', 'hub.w.s.unmet'));
 
   // Save and track.
   await card(page, slug).getByRole('button', { name: new RegExp(t('en', 'card.save')) }).click();
@@ -171,6 +177,7 @@ test('E80 business owner: answers, explained match, save, self-reported tracking
   const saved = page.locator(`[data-programme="${slug}"]`);
   await expect(saved).toContainText(`SPUMI ${tag}`);
   await expect(page.locator('main')).toContainText(t('en', 'saved.note'));
+  await saved.locator('.trk > summary').click();
   await saved.locator('select[name=tracking_status]').selectOption('applied_externally');
   await saved.locator('input[name=applied_on]').fill('2026-11-01');
   await saved.getByRole('button', { name: t('en', 'saved.update') }).click();

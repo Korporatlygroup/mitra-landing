@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { hreflangLanguages } from '@/lib/alternates';
 import { notFound } from 'next/navigation';
 import ActionForm from '@/components/ActionForm';
 import { SelectField, TextArea } from '@/components/Field';
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const name = r?.ok ? r.data.name : t('title');
   const description = r?.ok ? (r.data.headline || r.data.description || `Verified Malaysian business listed on INOK.`) : 'Verified Malaysian business directory listing.';
   const url = `${siteOrigin()}/${locale}/directory/${slug}`;
-  return { title: name, description, robots: { index: Boolean(r?.ok), follow: true }, alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}/directory/${slug}`])) }, openGraph: { type: 'profile', url, title: name, description } };
+  return { title: name, description, robots: { index: Boolean(r?.ok), follow: true }, alternates: { canonical: url, languages: hreflangLanguages(`/directory/${slug}`) }, openGraph: { type: 'profile', url, title: name, description } };
 }
 
 export default async function ListingPage({ params, searchParams }: { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ ask?: string }> }) {

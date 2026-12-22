@@ -1,15 +1,16 @@
+import { DEFAULT_LOCALE, isAppLocale, type AppLocale } from '@/i18n/locales';
 import { fail, failFrom, ok, type Db, type Result } from './result';
 
 export interface Profile {
   display_name: string;
-  language: 'en' | 'ta' | 'ms';
+  language: AppLocale;
 }
 
 interface SignUpArgs {
   email: string;
   password: string;
   displayName: string;
-  language: 'en' | 'ta' | 'ms';
+  language: AppLocale;
   redirectTo: string;
   consentVersion: string;
   /** Optional marketing consent: recorded only when the box was ticked. */
@@ -63,13 +64,13 @@ export async function signOut(supabase: Db): Promise<void> {
 export async function getProfile(supabase: Db, userId: string): Promise<Profile> {
   const { data } = await supabase.from('profiles').select('display_name, language').eq('id', userId).maybeSingle();
   const row = data as Profile | null;
-  return { display_name: row?.display_name ?? '', language: row?.language === 'ta' || row?.language === 'ms' ? row.language : 'en' };
+  return { display_name: row?.display_name ?? '', language: isAppLocale(row?.language) ? row.language : DEFAULT_LOCALE };
 }
 
 export async function updateProfile(
   supabase: Db,
   userId: string,
-  p: { displayName: string; language: 'en' | 'ta' | 'ms' },
+  p: { displayName: string; language: AppLocale },
 ): Promise<Result<null>> {
   const { error } = await supabase
     .from('profiles')

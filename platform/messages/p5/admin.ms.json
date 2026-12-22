@@ -1,5 +1,30 @@
 {
   "p5admin": {
+    "compl": {
+      "prefix": "Kelengkapan:",
+      "complete": "Profil lengkap",
+      "incomplete": "Profil tidak lengkap",
+      "column": "Profil",
+      "missingCount": "{count, plural, other {# keperluan belum dipenuhi}}",
+      "title": "Kelengkapan profil",
+      "doneOf": "{done} daripada {total} keperluan dipenuhi",
+      "completeNote": "Semua keperluan yang disemak telah dipenuhi. Ini maklumat sahaja: penyenaraian kekal tidak diterbitkan sehingga anda membuat keputusan di bawah.",
+      "incompleteNote": "Keperluan ini belum dipenuhi. Anda masih boleh membuat keputusan di bawah; kelengkapan tidak pernah meluluskan atau mengubah penyenaraian dengan sendirinya.",
+      "met": "Dipenuhi",
+      "missing": "Tiada",
+      "checks": {
+        "name": "Nama perniagaan",
+        "category": "Kategori perniagaan",
+        "registration": "Butiran pendaftaran (nombor SSM, atau ditanda tidak berdaftar)",
+        "location": "Lokasi (negeri atau wilayah)",
+        "address": "Alamat perniagaan",
+        "representative": "Wakil yang diberi kuasa",
+        "description": "Tajuk dan penerangan",
+        "links": "Pautan laman web atau media sosial",
+        "services": "Sekurang-kurangnya satu perkhidmatan disenaraikan",
+        "documents": "Dokumen pengesahan diluluskan oleh penyemak"
+      }
+    },
     "nav": {
       "label": "Pentadbiran katalog",
       "catalogue": "Katalog (pentadbiran)",

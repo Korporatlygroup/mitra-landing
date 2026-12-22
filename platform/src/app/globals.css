@@ -59,7 +59,7 @@
   --shadow-pop: 0 12px 32px rgba(15, 23, 42, 0.14);
   --shadow-drawer: -12px 0 32px rgba(15, 23, 42, 0.16);
 
-  --font: var(--font-geist), 'Geist', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, var(--font-tamil), 'Noto Sans Tamil', 'Latha', 'Nirmala UI', sans-serif;
+  --font: var(--font-geist), 'Geist', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, var(--font-tamil), 'Noto Sans Tamil', 'Latha', 'Nirmala UI', var(--font-sc), 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-display: var(--font-jakarta), 'Plus Jakarta Sans', var(--font);
   --font-ta: var(--font-tamil), 'Noto Sans Tamil', 'Latha', 'Nirmala UI', sans-serif;
   --brand-ink: #171717;

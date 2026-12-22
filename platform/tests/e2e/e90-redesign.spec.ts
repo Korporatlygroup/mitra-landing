@@ -5,7 +5,7 @@ import { claimOf, createBusinessOwner, createReviewer, onboardUi, reviewerGoto, 
 import { createUser, sql, uniq, type TestUser } from './support/db';
 import { msg } from './support/i18n';
 import { dl, openPanelSection, openQuoteEditor } from './support/deals-ui';
-import { expectNoHorizontalScroll, freshContext, loginUi } from './support/ui';
+import { expectNoHorizontalScroll, freshContext, loginUi, switchLanguageUi } from './support/ui';
 
 // E90: the redesign. Every new control is used for real: the public home and directory, the owner dashboard, products and services
 // (draft, review, public page), the enquiry dialog, the requests board and its drawer, Messages, the top-bar search, news and the
@@ -28,7 +28,7 @@ test.describe('public site', () => {
   test('home search, category tile, directory filters and the language switch', async ({ page }) => {
     await page.goto('/en');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(t('home2.heroA'));
-    await expect(page.getByRole('link', { name: t('nav.find'), exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: t('nav.explore'), exact: true })).toBeVisible();
     await page.getByRole('searchbox').first().fill('uniform').catch(() => undefined);
     await page.locator('input[name=q]').first().fill('uniform');
     await page.getByRole('button', { name: t('home2.search'), exact: true }).click();
@@ -49,7 +49,7 @@ test.describe('public site', () => {
     await expect(page.getByRole('link', { name: t('dir2.postRequest'), exact: true })).toBeVisible();
 
     // Language switch keeps the page.
-    await page.getByRole('link', { name: 'தமிழ் – Tamil' }).click().catch(async () => page.getByRole('link', { name: msg('en', 'common.langTaFull') }).click());
+    await switchLanguageUi(page, 'தமிழ்');
     await expect(page).toHaveURL(/\/ta\/directory/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ta');
     await axe(page, 'directory ta');
@@ -282,8 +282,7 @@ test.describe.serial('business workspace journey', () => {
     await page.getByRole('link', { name: t('ws.seeAll'), exact: true }).click();
     await expect(page).toHaveURL(/\/en\/notifications/);
     // Account menu: language and sign out.
-    await page.getByRole('button', { name: t('ws.accountMenu'), exact: true }).click();
-    await page.getByRole('link', { name: msg('en', 'common.langTaFull') }).click();
+    await switchLanguageUi(page, 'தமிழ்');
     await expect(page).toHaveURL(/\/ta\/notifications/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ta');
     // Org switch keeps the person on the same page.

@@ -1,7 +1,7 @@
-import type { Guide } from '../types';
+import type { GuideDef } from '../types';
 
 // Malay and Tamil reuse the English text until the machine drafts are written and reviewed.
-const en: Guide['text']['en'] = {
+const en: GuideDef['text']['en'] = {
   "title": "Country and halal filters",
   "summary": "Narrow the directory by place and halal status.",
   "steps": [
@@ -20,7 +20,7 @@ const en: Guide['text']['en'] = {
   ]
 };
 
-export const guide: Guide = {
+export const guide: GuideDef = {
   slug: "country-halal-filters", category: "trade", order: 2, tour: false, goTo: "/directory", related: ["business-directory"],
   shots: [
     { id: 'directory', alt: 'The directory page with its filters.', caption: '1. Search box. 2. Filters for place and halal status.' },
