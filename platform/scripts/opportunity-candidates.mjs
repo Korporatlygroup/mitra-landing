@@ -15,6 +15,24 @@ const MARKETS = new Set(['MY', 'IN', 'SG', 'ID', 'TH', 'VN', 'BN', 'CN', 'JP', '
 // Conditions about who may apply. Anything else (amounts, tenure, margins) is a term, not an eligibility rule.
 const ELIGIBILITY = new Set(['ownership', 'applicant_age', 'sector', 'operating_years', 'operating_months', 'paid_up_capital', 'annual_turnover', 'business_size', 'registration', 'group', 'existing_financing']);
 
+// Only government agencies and government-backed banks may be listed. Every record must say which it is ("provider_type");
+// anything else (a private organiser, a commercial bank, or "owner_decision_needed") is refused and never becomes a candidate.
+// The database applies the same rule when a research record is published (migration 20260701000333).
+export const ALLOWED_PROVIDER_TYPES = Object.freeze(['government', 'government_backed_bank']);
+export function providerAllowed(r) {
+  return ALLOWED_PROVIDER_TYPES.includes(r?.provider_type);
+}
+/** Splits records into those that may become candidates and those refused, with the reason for each refusal. */
+export function partitionByProvider(records) {
+  const allowed = [];
+  const refused = [];
+  for (const r of records) {
+    if (providerAllowed(r)) allowed.push(r);
+    else refused.push({ title: r?.title, provider: r?.provider, provider_type: r?.provider_type ?? null });
+  }
+  return { allowed, refused };
+}
+
 const clip = (s, n) => (typeof s === 'string' && s.length > n ? s.slice(0, n - 1) + '…' : s);
 
 export function rulesFor(conditions = []) {
@@ -49,6 +67,7 @@ export function restrictedTo(r) {
 }
 
 export function toCandidate(r) {
+  if (!providerAllowed(r)) throw new Error(`refused: provider type ${JSON.stringify(r?.provider_type ?? null)} is not allowed (${r?.title})`);
   const sectors = [...new Set((r.industries ?? []).map((i) => SECTOR.find(([re]) => re.test(i))?.[1] ?? 'other'))];
   const money = r.currency === 'MYR';
   const c = {
@@ -76,7 +95,9 @@ export function toCandidate(r) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = new URL('../docs/opportunity-research/', import.meta.url);
   const records = JSON.parse(readFileSync(new URL('opportunities.json', dir), 'utf8'));
-  const out = records.map((r) => ({ provider: r.provider, domain: r.provider_domain, checked_on: r.checked_on, candidate: toCandidate(r) }));
+  const { allowed, refused } = partitionByProvider(records);
+  const out = allowed.map((r) => ({ provider: r.provider, provider_type: r.provider_type, domain: r.provider_domain, checked_on: r.checked_on, candidate: toCandidate(r) }));
   writeFileSync(new URL('candidates.json', dir), JSON.stringify(out, null, 1) + '\n');
-  console.log(`${out.length} candidates written (nothing published).`);
+  console.log(`${out.length} candidates written (nothing published). ${refused.length} refused:`);
+  for (const x of refused) console.log(`  refused (${x.provider_type ?? 'no provider type'}): ${x.title} [${x.provider}]`);
 }
