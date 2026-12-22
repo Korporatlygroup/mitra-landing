@@ -28,6 +28,7 @@ export function msg(locale: 'en' | 'ta' | 'ms', key: string, vars: Record<string
     // Government assistance workspace strings (gov.hub.*)
     merge(cache[locale]!, read(`gov/${locale}.json`));
     merge(cache[locale]!, read(`member/${locale}.json`));
+    merge(cache[locale]!, read(`membership/${locale}.json`));
     // registration improvements (reg.*)
     merge(cache[locale]!, read(`reg/${locale}.json`));
   }
