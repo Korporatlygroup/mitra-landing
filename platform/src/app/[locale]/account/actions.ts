@@ -104,3 +104,13 @@ export async function submitPrivacyRequestAction(_prev: FormState, formData: For
   revalidatePath(`/${parsed.data.locale}/account`);
   return success('account.requestSent');
 }
+
+/** Saves the language chosen in the floating selector as the signed-in user's preference (no-op for visitors). */
+export async function saveLanguagePreferenceAction(language: string): Promise<void> {
+  const parsed = localeSchema.safeParse(language);
+  if (!parsed.success) return;
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return;
+  await supabase.from('profiles').update({ language: parsed.data }).eq('id', data.user.id);
+}

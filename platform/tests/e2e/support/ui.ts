@@ -5,7 +5,7 @@ import { confirmLink, waitForMail } from './mail';
 import { msg } from './i18n';
 import { freshCode } from './totp';
 
-export type Locale = 'en' | 'ta' | 'ms';
+export type Locale = 'en' | 'ta' | 'ms' | 'zh-Hans';
 
 /** Fails if the page scrolls horizontally (checked at the project viewport). */
 export async function expectNoHorizontalScroll(page: Page): Promise<void> {
@@ -156,3 +156,17 @@ export async function openWizardStep(page: Page, step: 1 | 2 | 3): Promise<void>
 
 /** The "Recommended (n)" and "Saved (n)" links of the opportunity workspace, whatever the number. */
 export const counted = (label: string): RegExp => new RegExp(`^${label.replace(/\s*\(.*$/, '')} \\(\\d+\\)$`);
+
+/** Switches language with the floating selector (bottom-right globe) by the language's own name, e.g. 'Bahasa Melayu', 'தமிழ்'. */
+export async function switchLanguageUi(page: Page, nativeName: string): Promise<void> {
+  await page.locator('.lang-fab-btn[data-hydrated]').click();
+  await page.getByRole('menuitemradio', { name: nativeName }).click();
+}
+
+/** Opens the phone header menu when it is collapsed (no-op on desktop). */
+export async function openPublicMenu(page: Page): Promise<void> {
+  const btn = page.locator('.pub-menu-btn');
+  if (await btn.isVisible()) {
+    if ((await btn.getAttribute('aria-expanded')) !== 'true') await btn.click();
+  }
+}

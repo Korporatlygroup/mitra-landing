@@ -6,7 +6,7 @@ type Tree = { [k: string]: string | Tree };
 const cache: Record<string, Tree> = {};
 
 /** Looks a message up by dotted key in messages/<locale>.json (read at run time; the app owns the files). */
-export function msg(locale: 'en' | 'ta' | 'ms', key: string, vars: Record<string, string> = {}): string {
+export function msg(locale: 'en' | 'ta' | 'ms' | 'zh-Hans', key: string, vars: Record<string, string> = {}): string {
   if (!cache[locale]) {
     const read = (f: string) => JSON.parse(fs.readFileSync(path.join(platformDir, 'messages', f), 'utf8')) as Tree;
     // main file plus the Phase 5 area files (messages/p5/<area>.<locale>.json), merged by top-level namespace like src/i18n/messages.ts
@@ -29,6 +29,8 @@ export function msg(locale: 'en' | 'ta' | 'ms', key: string, vars: Record<string
     merge(cache[locale]!, read(`gov/${locale}.json`));
     merge(cache[locale]!, read(`member/${locale}.json`));
     merge(cache[locale]!, read(`membership/${locale}.json`));
+    // registration improvements (reg.*)
+    merge(cache[locale]!, read(`reg/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];
   for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;

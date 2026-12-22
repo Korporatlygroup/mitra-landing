@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { LOCALE_NAMES } from '@/i18n/locales';
 import ScrollStrip from '@/components/shared/ScrollStrip';
 import ActionForm from '@/components/ActionForm';
 import { CheckField, Field, SelectField } from '@/components/Field';
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const SECTIONS = ['account', 'business', 'language', 'interests', 'notifications', 'privacy', 'security'] as const;
 type Section = (typeof SECTIONS)[number];
 const ICON: Record<Section, IconName> = { account: 'users', business: 'store', language: 'globe', interests: 'bookmark', notifications: 'bell', privacy: 'file', security: 'lock' };
-const LANGUAGE_NAME: Record<string, string> = { en: 'English', ms: 'Bahasa Melayu', ta: 'தமிழ்' };
+const LANGUAGE_NAME: Record<string, string> = LOCALE_NAMES;
 
 /** Links to the existing page where each thing is changed (settings never duplicates those forms). */
 function SettingsLinks({ locale, items }: { locale: string; items: { href: string; icon: IconName; title: string; sub?: string }[] }) {
@@ -184,10 +185,10 @@ export default async function AccountPage({
                 <input type="hidden" name="displayName" value={s.profile.display_name ?? ''} />
                 <input type="hidden" name="section" value="language" />
                 <SelectField id="language" name="language" label={t('language')} defaultValue={s.profile.language}>
-                  <option value="en">English</option>
                   <option value="ms">Bahasa Melayu</option>
+                  <option value="en">English</option>
                   <option value="ta">தமிழ்</option>
-                </SelectField>
+                  <option value="zh-Hans">简体中文</option></SelectField>
               </ActionForm>
             </section>
           ) : null}

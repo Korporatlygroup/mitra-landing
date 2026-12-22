@@ -57,7 +57,8 @@ export const SCHEMA_ERROR_KEYS = [
   ...P5_SCHEMA_ERROR_KEYS,
 ] as const;
 
-export const LOCALES = ['en', 'ta', 'ms'] as const;
+export { LOCALES } from '@/i18n/locales';
+import { LOCALES } from '@/i18n/locales';
 export const localeSchema = z.enum(LOCALES, 'invalid_language');
 
 export const emailSchema = z

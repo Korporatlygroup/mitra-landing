@@ -125,7 +125,8 @@ const minimal = (set) => [...set].filter((p) => ![...set].some((q) => q !== p &&
 
 export function analyse() {
   const layout = join(localeDir, 'layout.tsx');
-  const base = reach([layout]);
+  // error.tsx renders inside the locale layout (it is its error boundary), so what it needs ships with the base set.
+  const base = reach([layout, join(localeDir, 'error.tsx')]);
   const areas = {};
   const dynamic = [...base.dynamic];
   for (const name of readdirSync(localeDir)) {

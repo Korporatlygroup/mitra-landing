@@ -1,9 +1,11 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { hreflangLanguages } from '@/lib/alternates';
 import BulletinPrefs from '@/components/workspace/BulletinPrefs';
 import Cover from '@/components/insights/Cover';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import { catName } from '@/lib/category';
+import { isInsightSector } from '@/lib/insights-links';
 import { recommend, siteOrigin, todayMy, type Feedback, type Reason, type ReaderProfile } from '@/lib/insights';
 import { getOptionalUser } from '@/server/session';
 import { getMatchProfile } from '@/server/services/gov';
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: t('title'),
     description: t('hub.metaDescription'),
     robots: { index: true, follow: true },
-    alternates: { canonical: url, languages: Object.fromEntries(['en', 'ms', 'ta'].map((l) => [l, `${siteOrigin()}/${l}/news`])) },
+    alternates: { canonical: url, languages: hreflangLanguages(`/news`) },
     openGraph: { type: 'website', url, title: t('title'), description: t('hub.metaDescription'), siteName: 'INOK' },
   };
 }
@@ -76,9 +78,11 @@ export default async function NewsPage({
   const feedback: Feedback = { hidden: new Set(mine.filter((m) => m.useful === false).map((m) => m.post_id)), liked: new Set(mine.filter((m) => m.useful).map((m) => m.category)) };
 
   const q = (typeof sp.q === 'string' ? sp.q : '').trim().slice(0, 80);
+  // Set by "Read related guides" (food and drink, agriculture): keeps posts for that sector plus general posts.
+  const sector = isInsightSector(sp.sector) ? sp.sector : null;
   const raw = typeof sp.topic === 'string' ? sp.topic : '';
   const topics: readonly string[] = [...new Set<string>([...NEWS_CATEGORIES, ...NEWS_TAGS])];
-  const topic: string = raw === 'calendar' || (raw === 'saved' && user) || (raw === 'for-you' && personal) || topics.includes(raw) ? raw : personal && !raw && !q ? 'for-you' : 'all';
+  const topic: string = raw === 'calendar' || (raw === 'saved' && user) || (raw === 'for-you' && personal) || topics.includes(raw) ? raw : personal && !raw && !q && !sector ? 'for-you' : 'all';
   const page = Math.max(1, Math.min(80, Number(typeof sp.page === 'string' ? sp.page : '1') || 1));
 
   let data: { total: number; items: NewsItem[] } = { total: 0, items: [] };
@@ -101,7 +105,7 @@ export default async function NewsPage({
     for (const r of ranked) reasons.set(r.item.id, r.reasons);
     data = { total: ranked.length, items: ranked.slice((page - 1) * NEWS_PAGE, page * NEWS_PAGE).map((r) => r.item) };
   } else if (topic !== 'calendar') {
-    const res = await listNews(supabase, { category: topics.includes(topic) ? (topic as NewsCategory | NewsTag) : null, savedOnly: topic === 'saved', page });
+    const res = await listNews(supabase, { category: topics.includes(topic) ? (topic as NewsCategory | NewsTag) : null, sector, savedOnly: topic === 'saved', page });
     if (res.ok) data = res.data;
   }
   const pages = Math.max(1, Math.ceil(data.total / NEWS_PAGE));
@@ -125,7 +129,7 @@ export default async function NewsPage({
   const extra: CardMeta = meta?.ok ? meta.data : {};
   const reminders = mine.filter((m) => m.remind && m.on && m.on >= todayMy());
 
-  const href = (tp: string, p = 1) => `/news?topic=${tp}${p > 1 ? `&page=${p}` : ''}`;
+  const href = (tp: string, p = 1) => `/news?topic=${tp}${sector ? `&sector=${sector}` : ''}${p > 1 ? `&page=${p}` : ''}`;
   const day = (d: string) => fmt.dateTime(new Date(d), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kuala_Lumpur' });
   const plain = (d: string) => fmt.dateTime(new Date(`${d}T00:00:00Z`), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const topicLabel = (k: string) => (k in TAG_LABEL ? t(`news2.${TAG_LABEL[k as keyof typeof TAG_LABEL]}`) : t(`news2.hub.cat.${k as NewsCategory}`));
@@ -236,6 +240,12 @@ export default async function NewsPage({
           </Link>
         ))}
       </nav>
+      {sector ? (
+        <p className="muted" data-testid="sector-filter">
+          {t('reg.guides.filtered', { sector: t(`reg.guides.sectorName.${sector}`) })}{' '}
+          <Link href="/news">{t('reg.guides.clear')}</Link>
+        </p>
+      ) : null}
 
       {lead ? (
         <section aria-labelledby="lead-h">
