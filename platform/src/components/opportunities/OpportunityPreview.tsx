@@ -6,6 +6,7 @@ import { siteOrigin } from '@/lib/insights';
 import { related, type PublicOpportunity } from '@/lib/public-opportunity';
 import { listPublicHub } from '@/server/public-opportunities';
 import './opportunities.css';
+import { assignPhotos } from '@/lib/opportunity-photos';
 import { AgencyMetadata, TypePhoto, FundingSummary, LucideIcon, MembershipGate, TYPE_ICON } from './parts';
 import RelatedOpportunities from './RelatedOpportunities';
 
@@ -44,7 +45,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
       }} />
       <Breadcrumbs label={t('preview.breadcrumb')} items={[{ label: t('preview.home'), href: '/' }, { label: t('hub.title'), href: '/opportunities' }, { label: item.title }]} />
       <article className="xopp-detail" data-testid="public-opportunity" aria-labelledby="xopp-detail-h">
-        <div className="xopp-detail-media"><TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} eager /></div>
+        <div className="xopp-detail-media"><TypePhoto type={item.type} seed={item.path} text={[item.title, item.summary, item.provider].join(' ')} locale={locale} cover={item.cover} eager /></div>
         <header>
           <p className="xopp-top">
             <span className="xopp-cat"><LucideIcon name={TYPE_ICON[item.type]} size={16} />{t(`type.${item.type}`)}</span>
@@ -67,7 +68,7 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
         <p className="muted">{t('datesNote')}</p>
       </article>
       <MembershipGate locale={locale} next={next} />
-      <RelatedOpportunities items={more} locale={locale} />
+      <RelatedOpportunities items={more} locale={locale} exclude={Object.values(assignPhotos([item]))} />
     </div>
   );
 }

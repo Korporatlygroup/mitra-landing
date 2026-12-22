@@ -1,4 +1,5 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 import { getSupabasePublishableKey, getSupabaseUrl } from '@/lib/env';
 import { balance, opportunityPath, programmeType, PUBLIC_ID, PUBLIC_SLUG, snippet, type OpportunityKind, type PublicOpportunity } from '@/lib/public-opportunity';
@@ -17,6 +18,9 @@ type OppRow = {
   starts_on: string | null; ends_on: string | null; closes_at: string | null; venue: string | null; published_on: string | null; reviewed_at: string | null;
 };
 
+/** First 16 hex of sha256 over the whitespace-normalised published description (same normalisation as `snippet`). */
+const hashText = (t: string | null) => createHash('sha256').update((t ?? '').replace(/<[^>]*>/g, ' ').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim()).digest('hex').slice(0, 16);
+
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** A programme row, or null when it must not be previewed (closed, or the provider says closed). */
@@ -25,7 +29,7 @@ export function fromProgramme(p: PublicGovProgramme): PublicOpportunity | null {
   if (p.application_status === 'closed' || (p.closes_on && p.closes_on < today())) return null;
   return {
     type: programmeType(p.funding_type), path: opportunityPath('programme', p.slug), title: snippet(p.name, 160) ?? p.slug, provider: snippet(p.agency_name, 120),
-    summary: snippet(p.description, 200), closesOn: p.closes_on, startsOn: p.opens_on, location: p.states.length === 1 ? snippet(p.states[0], 60) : null,
+    summary: snippet(p.description, 200), descHash: hashText(p.description), closesOn: p.closes_on, startsOn: p.opens_on, location: p.states.length === 1 ? snippet(p.states[0], 60) : null,
     status: p.application_status === 'open' || p.application_status === 'upcoming' ? p.application_status : null,
   };
 }

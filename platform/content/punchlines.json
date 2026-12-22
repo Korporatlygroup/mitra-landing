@@ -1,0 +1,479 @@
+{
+ "_note": "Short, factual one-liners for public snippets, written from each published summary only (no requirements, no invented facts). source_hash = first 16 hex of sha256 of the whitespace-normalised published description; when it no longer matches the card falls back to a derived first sentence. ms, ta and zh-Hans are first drafts and need native-speaker review before they are treated as final.",
+ "review": {
+  "ms": "needs native review",
+  "ta": "needs native review",
+  "zh-Hans": "needs native review"
+ },
+ "entries": {
+  "2026-working-capital-financing-campaign-670e25b6": {
+   "punchline_en": "Working capital financing from SME Bank, with up to RM1 million available.",
+   "punchline_ms": "Pembiayaan modal kerja daripada SME Bank, sehingga RM1 juta.",
+   "punchline_ta": "SME Bank வழங்கும் நடைமுறை மூலதன நிதி, RM1 மில்லியன் வரை.",
+   "punchline_zh-Hans": "SME Bank 提供的营运资金融资，最高可达 RM100 万。",
+   "source_hash": "693cf90fc6c0174b"
+  },
+  "aim-ikhtiar-financing-scheme-spi--0a49d1": {
+   "punchline_en": "Microfinancing of up to RM30,000 from Amanah Ikhtiar Malaysia for women entrepreneurs.",
+   "punchline_ms": "Pembiayaan mikro sehingga RM30,000 daripada Amanah Ikhtiar Malaysia untuk usahawan wanita.",
+   "punchline_ta": "பெண் தொழில்முனைவோருக்கு Amanah Ikhtiar Malaysia வழங்கும் RM30,000 வரையிலான சிறுநிதி.",
+   "punchline_zh-Hans": "Amanah Ikhtiar Malaysia 为女企业家提供的微型融资，最高 RM30,000。",
+   "source_hash": "816f13d759ff7bf5"
+  },
+  "brief-i-7190dc89": {
+   "punchline_en": "Business continuity financing from Bank Rakyat for Indian SMEs.",
+   "punchline_ms": "Pembiayaan kesinambungan perniagaan daripada Bank Rakyat untuk PKS India.",
+   "punchline_ta": "இந்திய சிறு நடுத்தர நிறுவனங்களுக்கு Bank Rakyat வழங்கும் வணிகத் தொடர்ச்சி நிதி.",
+   "punchline_zh-Hans": "Bank Rakyat 为印裔中小企业提供的业务持续融资。",
+   "source_hash": "c3e56a81d009c3bb"
+  },
+  "bsn-micro-madani-mula-niaga-1bf81a9a": {
+   "punchline_en": "Micro financing from BSN to help new small businesses get started.",
+   "punchline_ms": "Pembiayaan mikro BSN untuk membantu perniagaan kecil baharu bermula.",
+   "punchline_ta": "புதிய சிறு வணிகங்கள் தொடங்க உதவும் BSN சிறுநிதி.",
+   "punchline_zh-Hans": "BSN 微型融资，助新成立的小型企业起步。",
+   "source_hash": "0568063794ef53b9"
+  },
+  "bsn-micro-madani-wanita-60ab3a": {
+   "punchline_en": "BSN micro financing for women-owned micro businesses, covering working capital, assets and renovation.",
+   "punchline_ms": "Pembiayaan mikro BSN untuk perniagaan mikro milik wanita: modal kerja, aset dan pengubahsuaian.",
+   "punchline_ta": "பெண்களுக்குச் சொந்தமான குறுந்தொழில்களுக்கான BSN சிறுநிதி: மூலதனம், சொத்துகள், புதுப்பிப்பு.",
+   "punchline_zh-Hans": "BSN 为女性拥有的微型企业提供融资，涵盖营运资金、资产和装修。",
+   "source_hash": "c493cec8659e405d"
+  },
+  "bsn-micro-i-madani-penjaja-i-9496762b": {
+   "punchline_en": "BSN micro financing for micro, small and hawker enterprises.",
+   "punchline_ms": "Pembiayaan mikro BSN untuk perusahaan mikro, kecil dan penjaja.",
+   "punchline_ta": "குறு, சிறு மற்றும் சிறுவியாபாரிகளுக்கான BSN சிறுநிதி.",
+   "punchline_zh-Hans": "BSN 为微型、小型和小贩企业提供的微型融资。",
+   "source_hash": "339780ff2d2c37e7"
+  },
+  "bsn-micro-i-madani-wanita-31a074df": {
+   "punchline_en": "BSN micro financing for women-owned and operated micro businesses.",
+   "punchline_ms": "Pembiayaan mikro BSN untuk perniagaan mikro yang dimiliki dan dijalankan wanita.",
+   "punchline_ta": "பெண்கள் நடத்தும் குறுந்தொழில்களுக்கான BSN சிறுநிதி.",
+   "punchline_zh-Hans": "BSN 为女性拥有并经营的微型企业提供融资。",
+   "source_hash": "59d6215190bbe1cb"
+  },
+  "bumiputera-economic-development-programme-56f8d97f": {
+   "punchline_en": "Long-term financing for PuTERA35 projects such as halal supply chains, healthcare and food security.",
+   "punchline_ms": "Pembiayaan jangka panjang untuk projek PuTERA35 seperti rantaian bekalan halal, penjagaan kesihatan dan keselamatan makanan.",
+   "punchline_ta": "ஹலால் விநியோகச் சங்கிலி, சுகாதாரம், உணவுப் பாதுகாப்பு போன்ற PuTERA35 திட்டங்களுக்கான நீண்டகால நிதி.",
+   "punchline_zh-Hans": "为清真供应链、医疗保健和粮食安全等 PuTERA35 项目提供的长期融资。",
+   "source_hash": "3fe6983b636b766f"
+  },
+  "bumiputera-expansion-and-catalyst-fund-5b773112": {
+   "punchline_en": "Partner financing for Bumiputera enterprises: working capital, assets, contracts and projects.",
+   "punchline_ms": "Pembiayaan rakan kongsi untuk perusahaan Bumiputera: modal kerja, aset, kontrak dan projek.",
+   "punchline_ta": "பூமிபுத்ரா நிறுவனங்களுக்கான கூட்டாளர் நிதி: மூலதனம், சொத்துகள், ஒப்பந்தங்கள், திட்டங்கள்.",
+   "punchline_zh-Hans": "为土著企业提供的合作融资：营运资金、资产、合约和项目。",
+   "source_hash": "5251a941d500e04c"
+  },
+  "bumiputera-sabah-sarawak-scale-up-fund-3f7ddac7": {
+   "punchline_en": "Working capital or asset financing for Sabah and Sarawak Bumiputera SMEs.",
+   "punchline_ms": "Pembiayaan modal kerja atau perolehan aset untuk PKS Bumiputera Sabah dan Sarawak.",
+   "punchline_ta": "சபா, சரவாக் பூமிபுத்ரா சிறு நடுத்தர நிறுவனங்களுக்கான மூலதனம் அல்லது சொத்து நிதி.",
+   "punchline_zh-Hans": "为沙巴和砂拉越土著中小企业提供营运资金或资产融资。",
+   "source_hash": "f677a6d6197cfb98"
+  },
+  "bumiputera-strategic-acquisition-fund-8bf97c9b": {
+   "punchline_en": "Term finance for acquisitions, buyouts and international expansion.",
+   "punchline_ms": "Pembiayaan berjangka untuk pengambilalihan, pembelian pengurusan dan pengembangan antarabangsa.",
+   "punchline_ta": "கையகப்படுத்தல், வாங்குதல் மற்றும் சர்வதேச விரிவாக்கத்துக்கான கால நிதி.",
+   "punchline_zh-Hans": "为收购、买断和国际扩张提供的定期融资。",
+   "source_hash": "7b1759b915aaf149"
+  },
+  "business-accelerator-programme-rmk-12-c36db409": {
+   "punchline_en": "Soft financing for MSME working capital from SME Bank.",
+   "punchline_ms": "Pembiayaan mudah untuk modal kerja PMKS daripada SME Bank.",
+   "punchline_ta": "SME Bank வழங்கும் சிறு நடுத்தர வணிக மூலதனத்துக்கான மென்கடன் நிதி.",
+   "punchline_zh-Hans": "SME Bank 为中小微企业营运资金提供的优惠融资。",
+   "source_hash": "afa8cc2f472d2427"
+  },
+  "cip-spark-c14b8f23": {
+   "punchline_en": "Pre-seed support for developing and pre-commercialising your technology.",
+   "punchline_ms": "Sokongan pra-benih untuk membangunkan dan pra-pengkomersialan teknologi anda.",
+   "punchline_ta": "உங்கள் தொழில்நுட்பத்தை உருவாக்கவும் வணிகமயமாக்கும் முன்னேற்பாட்டுக்குமான ஆரம்பநிலை ஆதரவு.",
+   "punchline_zh-Hans": "支持您开发技术并为商业化做准备的种子前期资助。",
+   "source_hash": "63a847e4e6328415"
+  },
+  "cip-sprint-763aa037": {
+   "punchline_en": "A conditional convertible grant to help you commercialise your technology.",
+   "punchline_ms": "Geran boleh tukar bersyarat untuk membantu anda mengkomersialkan teknologi anda.",
+   "punchline_ta": "உங்கள் தொழில்நுட்பத்தை வணிகமயமாக்க உதவும் நிபந்தனைக்குட்பட்ட மாற்றத்தக்க மானியம்.",
+   "punchline_zh-Hans": "有条件的可转换资助，助您将技术商业化。",
+   "source_hash": "c8cef8562fb1086d"
+  },
+  "dana-pembangunan-teknologi-1-282e96e9": {
+   "punchline_en": "Funding to develop technology concepts aligned with MySTIE.",
+   "punchline_ms": "Pembiayaan untuk membangunkan konsep teknologi selaras dengan MySTIE.",
+   "punchline_ta": "MySTIE உடன் இணைந்த தொழில்நுட்பக் கருத்துகளை உருவாக்குவதற்கான நிதி.",
+   "punchline_zh-Hans": "资助开发符合 MySTIE 的技术概念。",
+   "source_hash": "5856a57b8c802d7a"
+  },
+  "digital-content-grant-2026-marketing-commercialisation-grant-520dc7c5": {
+   "punchline_en": "Funding to scale commercially promising digital products.",
+   "punchline_ms": "Pembiayaan untuk meluaskan produk digital yang berpotensi komersial.",
+   "punchline_ta": "வணிக வாய்ப்புள்ள டிஜிட்டல் தயாரிப்புகளை விரிவுபடுத்துவதற்கான நிதி.",
+   "punchline_zh-Hans": "资助具商业潜力的数码产品扩大规模。",
+   "source_hash": "043303c6cba76536"
+  },
+  "digital-content-grant-2026-mega-grant-b8d97075": {
+   "punchline_en": "Funding to develop original Malaysian digital content IP for global markets.",
+   "punchline_ms": "Pembiayaan untuk membangunkan IP kandungan digital asli Malaysia bagi pasaran global.",
+   "punchline_ta": "உலகச் சந்தைக்கான மலேசிய டிஜிட்டல் உள்ளடக்க அறிவுசார் சொத்தை உருவாக்குவதற்கான நிதி.",
+   "punchline_zh-Hans": "资助开发面向全球市场的马来西亚原创数码内容知识产权。",
+   "source_hash": "563e9be6b930aa75"
+  },
+  "digital-infrastructure-high-impact-sectors-programme-3eb7b17c": {
+   "punchline_en": "Financing for high-impact activities such as automation, digital infrastructure and smart farming.",
+   "punchline_ms": "Pembiayaan untuk aktiviti berimpak tinggi seperti automasi, infrastruktur digital dan pertanian pintar.",
+   "punchline_ta": "தானியக்கம், டிஜிட்டல் உள்கட்டமைப்பு, ஸ்மார்ட் விவசாயம் போன்ற அதிக தாக்க நடவடிக்கைகளுக்கான நிதி.",
+   "punchline_zh-Hans": "为自动化、数码基础设施和智慧农业等高影响力活动提供融资。",
+   "source_hash": "e3346e2d2ffce1eb"
+  },
+  "geran-agropreneur-nextgen-bantuan-peluang-kedua-4f62b5d9": {
+   "punchline_en": "Funding to restart an interrupted NextGen agropreneur project after a disaster.",
+   "punchline_ms": "Pembiayaan untuk memulakan semula projek Agropreneur NextGen yang terganggu akibat bencana.",
+   "punchline_ta": "பேரிடரால் தடைபட்ட NextGen வேளாண் தொழில்முனைவு திட்டத்தை மீண்டும் தொடங்குவதற்கான நிதி.",
+   "punchline_zh-Hans": "资助因灾害中断的 NextGen 农业创业项目重新启动。",
+   "source_hash": "059c737760c311af"
+  },
+  "geran-agropreneur-nextgen-scale-up-bbcf75ec": {
+   "punchline_en": "Technology funding for upstream farming, including automation and green technology.",
+   "punchline_ms": "Pembiayaan teknologi untuk pertanian huluan, termasuk automasi dan teknologi hijau.",
+   "punchline_ta": "தானியக்கம், பசுமைத் தொழில்நுட்பம் உள்ளிட்ட மேல்நிலை விவசாயத்துக்கான தொழில்நுட்ப நிதி.",
+   "punchline_zh-Hans": "为上游农业提供技术资助，包括自动化和绿色科技。",
+   "source_hash": "dbd2c2d110fd09b2"
+  },
+  "geran-agropreneur-nextgen-start-up-a165f9e8": {
+   "punchline_en": "Cash support for agriculture and agri-food project costs.",
+   "punchline_ms": "Sokongan tunai untuk kos projek pertanian dan agromakanan.",
+   "punchline_ta": "வேளாண்மை மற்றும் வேளாண் உணவுத் திட்டச் செலவுகளுக்கான பணஉதவி.",
+   "punchline_zh-Hans": "为农业和农业食品项目成本提供现金资助。",
+   "source_hash": "5b9476c210fc999a"
+  },
+  "geran-sejahtera-madani-announced-in-budget-2027--dffffc": {
+   "punchline_en": "Announced in Budget 2027: grants of up to RM5,000 for micro traders; applications not yet confirmed.",
+   "punchline_ms": "Diumumkan dalam Bajet 2027: geran sehingga RM5,000 untuk peniaga mikro; permohonan belum disahkan.",
+   "punchline_ta": "பட்ஜெட் 2027 இல் அறிவிப்பு: குறுவணிகர்களுக்கு RM5,000 வரை மானியம்; விண்ணப்பங்கள் இன்னும் உறுதிசெய்யப்படவில்லை.",
+   "punchline_zh-Hans": "2027 年财政预算案宣布：为微型商家提供最高 RM5,000 资助；申请尚未确认。",
+   "source_hash": "3af226a56aee6a96"
+  },
+  "geran-sokongan-sektor-kebudayaan-2026-4dce76fa": {
+   "punchline_en": "Support for arts, culture and heritage events.",
+   "punchline_ms": "Sokongan untuk acara seni, budaya dan warisan.",
+   "punchline_ta": "கலை, பண்பாடு மற்றும் மரபுரிமை நிகழ்வுகளுக்கான ஆதரவு.",
+   "punchline_zh-Hans": "支持艺术、文化和传统遗产活动。",
+   "source_hash": "1c8597179268b2a6"
+  },
+  "geran-usahawan-bangsa-johor-2023-c5aebe02": {
+   "punchline_en": "Equipment and machinery grant for Johor microbusiness clusters (archived).",
+   "punchline_ms": "Geran peralatan dan jentera untuk kluster perniagaan mikro Johor (diarkibkan).",
+   "punchline_ta": "ஜொகூர் குறுவணிகக் குழுக்களுக்கான உபகரணம் மற்றும் இயந்திர மானியம் (காப்பகம்).",
+   "punchline_zh-Hans": "柔佛微型企业集群的设备与机械资助（已存档）。",
+   "source_hash": "b8b6c0692206ebc5"
+  },
+  "geran-usahawan-perak-sejahtera-2026-gerak-9694afba": {
+   "punchline_en": "A one-off productivity grant for Perak businesses.",
+   "punchline_ms": "Geran produktiviti sekali sahaja untuk perniagaan Perak.",
+   "punchline_ta": "பேராக் வணிகங்களுக்கான ஒருமுறை உற்பத்தித்திறன் மானியம்.",
+   "punchline_zh-Hans": "为霹雳企业提供的一次性生产力资助。",
+   "source_hash": "d8770f8cee950ff7"
+  },
+  "geran-usahawan-perak-sejahtera-2026-gerak--9995ae63": {
+   "punchline_en": "A one-off productivity grant for Perak firms, in the GeRAK+ tier.",
+   "punchline_ms": "Geran produktiviti sekali sahaja untuk firma Perak, peringkat GeRAK+.",
+   "punchline_ta": "GeRAK+ நிலையில் பேராக் நிறுவனங்களுக்கான ஒருமுறை உற்பத்தித்திறன் மானியம்.",
+   "punchline_zh-Hans": "为霹雳企业提供的一次性生产力资助（GeRAK+ 级别）。",
+   "source_hash": "179bdc9e5bd96cc7"
+  },
+  "go-digital-sarawak-aae6aa1d": {
+   "punchline_en": "Non-repayable equipment support for adopting digital tools in Sarawak.",
+   "punchline_ms": "Sokongan peralatan tanpa bayaran balik untuk menggunakan alat digital di Sarawak.",
+   "punchline_ta": "சரவாக்கில் டிஜிட்டல் கருவிகளைப் பயன்படுத்த திருப்பிச் செலுத்தத் தேவையில்லாத உபகரண உதவி.",
+   "punchline_zh-Hans": "为砂拉越企业采用数码工具提供无需偿还的设备资助。",
+   "source_hash": "75f89f6a42d9b626"
+  },
+  "islamic-working-capital-project-financing-b2bae708": {
+   "punchline_en": "Partner financing for Bumiputera enterprises working on contracts and tenders.",
+   "punchline_ms": "Pembiayaan rakan kongsi untuk perusahaan Bumiputera yang mengusahakan kontrak dan tender.",
+   "punchline_ta": "ஒப்பந்தங்கள், ஏலங்களில் ஈடுபடும் பூமிபுத்ரா நிறுவனங்களுக்கான கூட்டாளர் நிதி.",
+   "punchline_zh-Hans": "为承接合约和投标的土著企业提供合作融资。",
+   "source_hash": "0c30b851a724a34c"
+  },
+  "js-sez-nimp-cosif-scheme-1f7011ce": {
+   "punchline_en": "Co-investment through capital market platforms for NIMP sector companies in JS-SEZ.",
+   "punchline_ms": "Pelaburan bersama melalui platform pasaran modal untuk syarikat sektor NIMP di JS-SEZ.",
+   "punchline_ta": "JS-SEZ இல் NIMP துறை நிறுவனங்களுக்கான மூலதனச் சந்தை தளங்கள் வழி இணை முதலீடு.",
+   "punchline_zh-Hans": "通过资本市场平台，为 JS-SEZ 内的 NIMP 行业公司提供联合投资。",
+   "source_hash": "12a491b11fa103eb"
+  },
+  "madani-development-programme-2-0-4730d694": {
+   "punchline_en": "Financing for MADANI and RMK13 projects, from infrastructure and utilities to food security.",
+   "punchline_ms": "Pembiayaan projek MADANI dan RMK13, daripada infrastruktur dan utiliti hingga keselamatan makanan.",
+   "punchline_ta": "உள்கட்டமைப்பு, பயன்பாடுகள் முதல் உணவுப் பாதுகாப்பு வரை MADANI மற்றும் RMK13 திட்டங்களுக்கான நிதி.",
+   "punchline_zh-Hans": "为 MADANI 和 RMK13 项目提供融资，涵盖基础设施、公用事业和粮食安全。",
+   "source_hash": "cb84a892eeb7dd24"
+  },
+  "malaysia-digital-acceleration-grant-artificial-intelligence-3ce650ba": {
+   "punchline_en": "Funding to help you build and sell commercial AI products and services.",
+   "punchline_ms": "Pembiayaan untuk membantu anda membina dan menjual produk dan perkhidmatan AI komersial.",
+   "punchline_ta": "வணிக AI தயாரிப்புகள் மற்றும் சேவைகளை உருவாக்கி விற்க உதவும் நிதி.",
+   "punchline_zh-Hans": "资助您开发并销售商业人工智能产品和服务。",
+   "source_hash": "ff5aa14b6b6391d7"
+  },
+  "market-development-grant-af781b2f": {
+   "punchline_en": "Reimbursable support for promoting Malaysian products and services abroad.",
+   "punchline_ms": "Sokongan bayaran balik untuk mempromosikan produk dan perkhidmatan Malaysia di luar negara.",
+   "punchline_ta": "மலேசியப் பொருட்கள், சேவைகளை வெளிநாடுகளில் ஊக்குவிக்க திருப்பிச் செலுத்தப்படும் ஆதரவு.",
+   "punchline_zh-Hans": "为在海外推广马来西亚产品和服务提供的报销式支持。",
+   "source_hash": "bfa40a9a57d3c0a8"
+  },
+  "micro-brief-i-22f911c2": {
+   "punchline_en": "Micro financing from Bank Rakyat for Indian microentrepreneurs.",
+   "punchline_ms": "Pembiayaan mikro Bank Rakyat untuk usahawan mikro India.",
+   "punchline_ta": "இந்திய குறுதொழில்முனைவோருக்கு Bank Rakyat வழங்கும் சிறுநிதி.",
+   "punchline_zh-Hans": "Bank Rakyat 为印裔微型企业家提供的微型融资。",
+   "source_hash": "a5350193dd4abc23"
+  },
+  "myabe-nimp-cosif-scheme-50decf36": {
+   "punchline_en": "NIMP co-investment through participating capital market platforms for MyABE companies.",
+   "punchline_ms": "Pelaburan bersama NIMP melalui platform pasaran modal untuk syarikat MyABE.",
+   "punchline_ta": "MyABE நிறுவனங்களுக்கான மூலதனச் சந்தை தளங்கள் வழி NIMP இணை முதலீடு.",
+   "punchline_zh-Hans": "通过参与的资本市场平台，为 MyABE 公司提供 NIMP 联合投资。",
+   "source_hash": "62b384a07eff4798"
+  },
+  "mycif-environmental-social-impact-scheme-f6ff7ca1": {
+   "punchline_en": "Impact investment for businesses working in qualifying focus areas.",
+   "punchline_ms": "Pelaburan impak untuk perniagaan dalam bidang fokus yang layak.",
+   "punchline_ta": "தகுதியான கவனப் பகுதிகளில் செயல்படும் வணிகங்களுக்கான தாக்க முதலீடு.",
+   "punchline_zh-Hans": "为从事合资格重点领域的企业提供影响力投资。",
+   "source_hash": "02d779299fd4b8d8"
+  },
+  "mycif-food-security-scheme-8dd81250": {
+   "punchline_en": "Investment for upstream agriculture, bio-economy and agritech businesses.",
+   "punchline_ms": "Pelaburan untuk perniagaan pertanian huluan, bioekonomi dan teknologi tani.",
+   "punchline_ta": "மேல்நிலை விவசாயம், உயிர்ப் பொருளாதாரம், வேளாண் தொழில்நுட்ப வணிகங்களுக்கான முதலீடு.",
+   "punchline_zh-Hans": "为上游农业、生物经济和农业科技企业提供投资。",
+   "source_hash": "511c7119e2d22cd1"
+  },
+  "mycif-general-msme-scheme-2e2ab164": {
+   "punchline_en": "Investment campaigns for MSMEs through the MyCIF scheme.",
+   "punchline_ms": "Kempen pelaburan untuk PMKS melalui skim MyCIF.",
+   "punchline_ta": "MyCIF திட்டம் வழி சிறு நடுத்தர வணிகங்களுக்கான முதலீட்டுப் பிரச்சாரங்கள்.",
+   "punchline_zh-Hans": "通过 MyCIF 计划为中小微企业开展的投资活动。",
+   "source_hash": "26fb652841e930f3"
+  },
+  "mycif-silver-economy-scheme-ac1d7a72": {
+   "punchline_en": "Investment for services and innovation that meet ageing and care needs.",
+   "punchline_ms": "Pelaburan untuk perkhidmatan dan inovasi yang memenuhi keperluan penuaan dan penjagaan.",
+   "punchline_ta": "முதுமை மற்றும் பராமரிப்புத் தேவைகளுக்கான சேவைகள், புதுமைகளுக்கான முதலீடு.",
+   "punchline_zh-Hans": "为满足老龄化与照护需求的服务和创新提供投资。",
+   "source_hash": "48120014da97c270"
+  },
+  "mysmelady-3-0-announced-in-budget-2027--044e7a": {
+   "punchline_en": "Announced in Budget 2027: up to RM3 million financing for women-owned businesses, not yet open.",
+   "punchline_ms": "Diumumkan dalam Bajet 2027: pembiayaan sehingga RM3 juta untuk perniagaan milik wanita, belum dibuka.",
+   "punchline_ta": "பட்ஜெட் 2027 இல் அறிவிப்பு: பெண்களின் வணிகங்களுக்கு RM3 மில்லியன் வரை நிதி; இன்னும் திறக்கப்படவில்லை.",
+   "punchline_zh-Hans": "2027 年财政预算案宣布：为女性拥有的企业提供最高 RM300 万融资，尚未开放。",
+   "source_hash": "b4236ca032258d72"
+  },
+  "national-energy-transition-facility-ee1f442b": {
+   "punchline_en": "Energy transition investment covering efficiency, renewables, hydrogen and green mobility.",
+   "punchline_ms": "Pelaburan peralihan tenaga meliputi kecekapan, tenaga boleh baharu, hidrogen dan mobiliti hijau.",
+   "punchline_ta": "திறன், புதுப்பிக்கத்தக்க ஆற்றல், ஹைட்ரஜன், பசுமைப் போக்குவரத்து உள்ளிட்ட ஆற்றல் மாற்ற முதலீடு.",
+   "punchline_zh-Hans": "涵盖能效、可再生能源、氢能和绿色出行的能源转型投资。",
+   "source_hash": "757092162172630a"
+  },
+  "nimp-strategic-co-investment-fund-fd77b214": {
+   "punchline_en": "Co-investment for NIMP companies through participating capital market platforms.",
+   "punchline_ms": "Pelaburan bersama untuk syarikat NIMP melalui platform pasaran modal yang mengambil bahagian.",
+   "punchline_ta": "பங்கேற்கும் மூலதனச் சந்தை தளங்கள் வழி NIMP நிறுவனங்களுக்கான இணை முதலீடு.",
+   "punchline_zh-Hans": "通过参与的资本市场平台，为 NIMP 公司提供联合投资。",
+   "source_hash": "17e3454b06294329"
+  },
+  "pembiayaan-prosper-41a05404": {
+   "punchline_en": "Tawarruq financing for equipment, renovations and working capital.",
+   "punchline_ms": "Pembiayaan tawarruq untuk peralatan, pengubahsuaian dan modal kerja.",
+   "punchline_ta": "உபகரணம், புதுப்பிப்பு, மூலதனத்துக்கான தவர்ருக் நிதி.",
+   "punchline_zh-Hans": "用于设备、装修和营运资金的 Tawarruq 融资。",
+   "source_hash": "96dc217bbb0fbf94"
+  },
+  "program-graduan-ke-arah-keusahawanan-00cb96d4": {
+   "punchline_en": "A business grant for graduate and school-leaver entrepreneurs in Sarawak.",
+   "punchline_ms": "Geran perniagaan untuk usahawan graduan dan lepasan sekolah di Sarawak.",
+   "punchline_ta": "சரவாக்கில் பட்டதாரி மற்றும் பள்ளி முடித்த தொழில்முனைவோருக்கான வணிக மானியம்.",
+   "punchline_zh-Hans": "为砂拉越毕业生和离校生创业者提供的创业资助。",
+   "source_hash": "0a5c15fb8a381b0d"
+  },
+  "program-pembiayaan-usahawan-mikro-64509813": {
+   "punchline_en": "Micro financing from Agrobank for operating costs and fixed assets in food and agriculture.",
+   "punchline_ms": "Pembiayaan mikro Agrobank untuk kos operasi dan aset tetap dalam makanan dan pertanian.",
+   "punchline_ta": "உணவு, வேளாண்மையில் செயல்பாட்டுச் செலவு, நிலைச் சொத்துகளுக்கான Agrobank சிறுநிதி.",
+   "punchline_zh-Hans": "Agrobank 为食品和农业的营运开支及固定资产提供微型融资。",
+   "source_hash": "ec744eee0ef38366"
+  },
+  "program-tunas-usahawan-belia-bumiputera-skala-2027-c1ab2961": {
+   "punchline_en": "Entrepreneurship training and mentoring for young Bumiputera entrepreneurs, with a possible business grant.",
+   "punchline_ms": "Latihan dan bimbingan keusahawanan untuk usahawan belia Bumiputera, dengan kemungkinan geran perniagaan.",
+   "punchline_ta": "இளம் பூமிபுத்ரா தொழில்முனைவோருக்கான பயிற்சி, வழிகாட்டல்; வணிக மானியத்துக்கும் வாய்ப்பு.",
+   "punchline_zh-Hans": "为土著青年创业者提供创业培训和辅导，并有机会获得创业资助。",
+   "source_hash": "fdcc0551d878b3c1"
+  },
+  "program-usahawan-teknikal-dan-vokasional-58a1d120": {
+   "punchline_en": "A business grant for technical and vocational entrepreneurs in Sarawak.",
+   "punchline_ms": "Geran perniagaan untuk usahawan teknikal dan vokasional di Sarawak.",
+   "punchline_ta": "சரவாக்கில் தொழில்நுட்ப, தொழிற்கல்வி தொழில்முனைவோருக்கான வணிக மானியம்.",
+   "punchline_zh-Hans": "为砂拉越技术与职业教育背景创业者提供的创业资助。",
+   "source_hash": "f2b113c6312c965e"
+  },
+  "renewable-energy-transition-programme-0cee5652": {
+   "punchline_en": "Financing for energy projects covering efficiency, renewables, green hydrogen and electric mobility.",
+   "punchline_ms": "Pembiayaan projek tenaga meliputi kecekapan, tenaga boleh baharu, hidrogen hijau dan mobiliti elektrik.",
+   "punchline_ta": "திறன், புதுப்பிக்கத்தக்க ஆற்றல், பசுமை ஹைட்ரஜன், மின் போக்குவரத்து ஆற்றல் திட்டங்களுக்கான நிதி.",
+   "punchline_zh-Hans": "为能效、可再生能源、绿色氢能和电动出行等能源项目提供融资。",
+   "source_hash": "2bae28f7268c5cbd"
+  },
+  "sarawak-micro-credit-scheme-type-1-68a97bed": {
+   "punchline_en": "A Sarawak soft loan for business operations and investment.",
+   "punchline_ms": "Pinjaman mudah Sarawak untuk operasi dan pelaburan perniagaan.",
+   "punchline_ta": "வணிக செயல்பாடு, முதலீட்டுக்கான சரவாக் மென்கடன்.",
+   "punchline_zh-Hans": "砂拉越优惠贷款，用于业务营运和投资。",
+   "source_hash": "e27f33d075461f38"
+  },
+  "sarawak-micro-credit-scheme-type-2-0e9a7582": {
+   "punchline_en": "A Sarawak soft loan for business operations and investment (Type 2).",
+   "punchline_ms": "Pinjaman mudah Sarawak untuk operasi dan pelaburan perniagaan (Jenis 2).",
+   "punchline_ta": "வணிக செயல்பாடு, முதலீட்டுக்கான சரவாக் மென்கடன் (வகை 2).",
+   "punchline_zh-Hans": "砂拉越优惠贷款，用于业务营运和投资（第 2 类）。",
+   "source_hash": "e27f33d075461f38"
+  },
+  "semiconductor-financing-programme-e39ee19e": {
+   "punchline_en": "Financing for semiconductor supply chain companies, covering manufacturing, equipment and technology.",
+   "punchline_ms": "Pembiayaan untuk syarikat rantaian bekalan semikonduktor: pembuatan, peralatan dan teknologi.",
+   "punchline_ta": "உற்பத்தி, உபகரணம், தொழில்நுட்பம் உள்ளிட்ட குறைகடத்தி விநியோகச் சங்கிலி நிறுவனங்களுக்கான நிதி.",
+   "punchline_zh-Hans": "为半导体供应链企业提供融资，涵盖制造、设备和技术。",
+   "source_hash": "dd0fe1939f470e38"
+  },
+  "semiconductor-scheme-13c1d742": {
+   "punchline_en": "Co-investment for companies in the semiconductor value chain.",
+   "punchline_ms": "Pelaburan bersama untuk syarikat dalam rantaian nilai semikonduktor.",
+   "punchline_ta": "குறைகடத்தி மதிப்புச் சங்கிலி நிறுவனங்களுக்கான இணை முதலீடு.",
+   "punchline_zh-Hans": "为半导体价值链企业提供联合投资。",
+   "source_hash": "f3c87ab69d88a649"
+  },
+  "skim-pembangunan-usahawan-masyarakat-india-436b2293": {
+   "punchline_en": "Tawarruq business financing from TEKUN for Indian community entrepreneurs.",
+   "punchline_ms": "Pembiayaan perniagaan tawarruq TEKUN untuk usahawan masyarakat India.",
+   "punchline_ta": "இந்திய சமூகத் தொழில்முனைவோருக்கு TEKUN வழங்கும் தவர்ருக் வணிக நிதி.",
+   "punchline_zh-Hans": "TEKUN 为印裔社群创业者提供的 Tawarruq 创业融资。",
+   "source_hash": "d30bc6ad1803ac22"
+  },
+  "skim-pembangunan-usahawan-masyarakat-india-spumi--b6fb97": {
+   "punchline_en": "Business financing from TEKUN to encourage innovative entrepreneurship in the Indian community.",
+   "punchline_ms": "Pembiayaan perniagaan TEKUN untuk menggalakkan keusahawanan inovatif dalam masyarakat India.",
+   "punchline_ta": "இந்திய சமூகத்தில் புதுமையான தொழில்முனைவை ஊக்குவிக்கும் TEKUN வணிக நிதி.",
+   "punchline_zh-Hans": "TEKUN 为鼓励印裔社群创新创业提供的融资。",
+   "source_hash": "1323b27a2b3ca05c"
+  },
+  "skim-pembiayaan-peningkatan-perniagaan-terengganu-84f62d5c": {
+   "punchline_en": "Al-Qardh Al-Hasan business expansion financing from Yayasan Pembangunan Usahawan Terengganu.",
+   "punchline_ms": "Pembiayaan pengembangan perniagaan Al-Qardh Al-Hasan daripada Yayasan Pembangunan Usahawan Terengganu.",
+   "punchline_ta": "Yayasan Pembangunan Usahawan Terengganu வழங்கும் Al-Qardh Al-Hasan வணிக விரிவாக்க நிதி.",
+   "punchline_zh-Hans": "Yayasan Pembangunan Usahawan Terengganu 提供的 Al-Qardh Al-Hasan 业务扩展融资。",
+   "source_hash": "e3048c00f67bc844"
+  },
+  "skim-pembiayaan-perniagaan-khas-wanita-ab317192": {
+   "punchline_en": "Expansion financing from MARA for Bumiputera women entrepreneurs.",
+   "punchline_ms": "Pembiayaan pengembangan MARA untuk usahawan wanita Bumiputera.",
+   "punchline_ta": "பூமிபுத்ரா பெண் தொழில்முனைவோருக்கு MARA வழங்கும் விரிவாக்க நிதி.",
+   "punchline_zh-Hans": "MARA 为土著女企业家提供的业务扩展融资。",
+   "source_hash": "50baf3edb7c80330"
+  },
+  "skim-pembiayaan-tekun-niaga-0d0650d7": {
+   "punchline_en": "Tawarruq business financing from TEKUN for Bumiputera entrepreneurs.",
+   "punchline_ms": "Pembiayaan perniagaan tawarruq TEKUN untuk usahawan Bumiputera.",
+   "punchline_ta": "பூமிபுத்ரா தொழில்முனைவோருக்கு TEKUN வழங்கும் தவர்ருக் வணிக நிதி.",
+   "punchline_zh-Hans": "TEKUN 为土著创业者提供的 Tawarruq 创业融资。",
+   "source_hash": "09edf1a6877aab02"
+  },
+  "skim-pinjaman-harapan-fe238a35": {
+   "punchline_en": "Extra trading capital for hawkers and small businesses in Penang.",
+   "punchline_ms": "Modal perdagangan tambahan untuk penjaja dan perniagaan kecil di Pulau Pinang.",
+   "punchline_ta": "பினாங்கில் சிறுவியாபாரிகள், சிறு வணிகங்களுக்கான கூடுதல் வணிக மூலதனம்.",
+   "punchline_zh-Hans": "为槟城小贩和小型企业提供额外周转资金。",
+   "source_hash": "616d458f7dcf741d"
+  },
+  "skim-pinjaman-industri-kecil-dan-sederhana-6a9c75cc": {
+   "punchline_en": "A soft loan for established Bumiputera SMEs in Sarawak.",
+   "punchline_ms": "Pinjaman mudah untuk PKS Bumiputera yang mantap di Sarawak.",
+   "punchline_ta": "சரவாக்கில் நிலைபெற்ற பூமிபுத்ரா சிறு நடுத்தர நிறுவனங்களுக்கான மென்கடன்.",
+   "punchline_zh-Hans": "为砂拉越成熟的土著中小企业提供的优惠贷款。",
+   "source_hash": "e1c2b4806f05f0db"
+  },
+  "smart-manufacturing-scheme-3650a4a5": {
+   "punchline_en": "Co-investment for companies undertaking smart manufacturing transformation.",
+   "punchline_ms": "Pelaburan bersama untuk syarikat yang menjalankan transformasi pembuatan pintar.",
+   "punchline_ta": "ஸ்மார்ட் உற்பத்தி மாற்றத்தை மேற்கொள்ளும் நிறுவனங்களுக்கான இணை முதலீடு.",
+   "punchline_zh-Hans": "为推进智能制造转型的公司提供联合投资。",
+   "source_hash": "a9ecb7ded5a36f19"
+  },
+  "sme-bank-vanigham-financing-scheme-b6c977": {
+   "punchline_en": "Financing from SME Bank with a government profit-rate subsidy for Indian entrepreneurs.",
+   "punchline_ms": "Pembiayaan SME Bank dengan subsidi kadar keuntungan kerajaan untuk usahawan India.",
+   "punchline_ta": "அரசின் இலாப விகித மானியத்துடன் இந்திய தொழில்முனைவோருக்கு SME Bank வழங்கும் நிதி.",
+   "punchline_zh-Hans": "SME Bank 为印裔创业者提供的融资，附政府利润率补贴。",
+   "source_hash": "ca0cbf429c4040e0"
+  },
+  "sme-stabilisation-relief-facility-dc58b233": {
+   "punchline_en": "Working capital to help viable MSMEs affected by Middle East disruptions.",
+   "punchline_ms": "Modal kerja untuk membantu PMKS berdaya maju yang terjejas oleh gangguan Timur Tengah.",
+   "punchline_ta": "மத்திய கிழக்குச் சீர்குலைவால் பாதிக்கப்பட்ட நிலைத்தன்மையுள்ள சிறு நடுத்தர வணிகங்களுக்கான மூலதனம்.",
+   "punchline_zh-Hans": "为受中东局势干扰影响的可行中小微企业提供营运资金。",
+   "source_hash": "3f13b1d97a1c18c9"
+  },
+  "sustainable-development-transition-programme-0eae7da4": {
+   "punchline_en": "Financing for projects that show measurable green development and low-carbon transition.",
+   "punchline_ms": "Pembiayaan untuk projek yang menunjukkan pembangunan hijau dan peralihan rendah karbon yang boleh diukur.",
+   "punchline_ta": "அளவிடக்கூடிய பசுமை மேம்பாடு, குறைந்த கார்பன் மாற்றத்தைக் காட்டும் திட்டங்களுக்கான நிதி.",
+   "punchline_zh-Hans": "为展现可衡量绿色发展和低碳转型的项目提供融资。",
+   "source_hash": "932f313af25be44d"
+  },
+  "tabung-usahawan-tani-negeri-pulau-pinang-ee359201": {
+   "punchline_en": "Extra capital for Penang microentrepreneurs in agriculture, fisheries and livestock.",
+   "punchline_ms": "Modal tambahan untuk usahawan mikro Pulau Pinang dalam pertanian, perikanan dan ternakan.",
+   "punchline_ta": "வேளாண்மை, மீன்பிடி, கால்நடையில் பினாங்கு குறுதொழில்முனைவோருக்கான கூடுதல் மூலதனம்.",
+   "punchline_zh-Hans": "为槟城农业、渔业和畜牧业微型创业者提供额外资金。",
+   "source_hash": "cab11456d33b3a24"
+  },
+  "tekun-women-entrepreneur-financing-scheme-skim-pembiayaan-usahawan-wanita--d9f8a2": {
+   "punchline_en": "TEKUN financing of up to RM30,000 at a 4% profit rate for women entrepreneurs.",
+   "punchline_ms": "Pembiayaan TEKUN sehingga RM30,000 pada kadar keuntungan 4% untuk usahawan wanita.",
+   "punchline_ta": "பெண் தொழில்முனைவோருக்கு 4% இலாப விகிதத்தில் RM30,000 வரை TEKUN நிதி.",
+   "punchline_zh-Hans": "TEKUN 为女企业家提供最高 RM30,000、利润率 4% 的融资。",
+   "source_hash": "e602816c7c3ceb1a"
+  },
+  "tourism-infrastructure-programme-8a48954a": {
+   "punchline_en": "Financing for tourism infrastructure, ecotourism, heritage and urban renewal projects.",
+   "punchline_ms": "Pembiayaan untuk infrastruktur pelancongan, ekopelancongan, warisan dan projek pembaharuan bandar.",
+   "punchline_ta": "சுற்றுலா உள்கட்டமைப்பு, சூழல் சுற்றுலா, மரபுரிமை, நகர்ப்புறப் புதுப்பிப்புத் திட்டங்களுக்கான நிதி.",
+   "punchline_zh-Hans": "为旅游基础设施、生态旅游、文化遗产和城市更新项目提供融资。",
+   "source_hash": "caed3a3524fe97f3"
+  },
+  "transportation-logistics-programme-3c35ccae": {
+   "punchline_en": "Financing for logistics assets, warehouses and transport working capital.",
+   "punchline_ms": "Pembiayaan untuk aset logistik, gudang dan modal kerja pengangkutan.",
+   "punchline_ta": "தளவாடச் சொத்துகள், கிடங்குகள், போக்குவரத்து மூலதனத்துக்கான நிதி.",
+   "punchline_zh-Hans": "为物流资产、仓库和运输营运资金提供融资。",
+   "source_hash": "807cb31f3de70286"
+  },
+  "uyarvu-madani-2026-startup-accelerator-grant-for-indian-entrepreneurs-8729f0": {
+   "punchline_en": "A non-repayable MITRA grant of up to RM50,000 for Indian entrepreneurs.",
+   "punchline_ms": "Geran MITRA tanpa bayaran balik sehingga RM50,000 untuk usahawan India.",
+   "punchline_ta": "இந்திய தொழில்முனைவோருக்கு RM50,000 வரை திருப்பிச் செலுத்தத் தேவையில்லாத MITRA மானியம்.",
+   "punchline_zh-Hans": "MITRA 为印裔创业者提供的免偿还资助，最高 RM50,000。",
+   "source_hash": "d32de77980683db7"
+  }
+ }
+}

@@ -1,3 +1,4 @@
+import { assignPhotos } from '@/lib/opportunity-photos';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import JsonLd from '@/components/seo/JsonLd';
 import { FeaturedOpportunity, OpportunityGrid } from '@/components/opportunities/OpportunityCard';
@@ -82,7 +83,7 @@ export default async function OpportunitiesHub({ params, searchParams }: { param
           {featured ? <FeaturedOpportunity item={featured} locale={locale} /> : null}
           <p className="xopp-count" role="status">{t('results', { n: matching.length })}</p>
           {shown.length > 0 ? (
-            <OpportunityGrid items={shown} locale={locale} label={t('list')} />
+            <OpportunityGrid items={shown} locale={locale} label={t('list')} exclude={featured ? Object.values(assignPhotos([featured])) : []} />
           ) : !featured ? (
             <section className="acard"><h2 style={{ margin: 0 }}>{t('noMatch')}</h2><p style={{ margin: 0 }}>{t('noMatchBody')}</p><p style={{ margin: 0 }}><Link href="/opportunities" locale={locale} className="btn btn-secondary">{t('clear')}</Link></p></section>
           ) : null}

@@ -43,6 +43,7 @@ import msMember from '../../messages/member/ms.json';
 import enPublic from '../../messages/public/en.json';
 import taPublic from '../../messages/public/ta.json';
 import msPublic from '../../messages/public/ms.json';
+import zhPublic from '../../messages/public/zh-Hans.json';
 import enMembership from '../../messages/membership/en.json';
 import taMembership from '../../messages/membership/ta.json';
 import msMembership from '../../messages/membership/ms.json';
@@ -86,7 +87,7 @@ const BASE_MESSAGES = {
 
 // Simplified Chinese: translated user-facing namespaces over the English tree, so any key not yet translated (admin screens) falls back to English.
 const ENGLISH = BASE_MESSAGES.en as Tree;
-const ZH_HANS = merge(ENGLISH, zhHans, zhPartner, zhBuyer, zhCommon, zhSourcing, zhRd, zhP7User, zhDeals, zhMatch, zhWork, zhGov, zhMembership);
+const ZH_HANS = merge(ENGLISH, zhHans, zhPartner, zhBuyer, zhCommon, zhSourcing, zhRd, zhP7User, zhDeals, zhMatch, zhWork, zhGov, zhMembership, zhPublic);
 export const MESSAGES = { ...BASE_MESSAGES, 'zh-Hans': ZH_HANS } as { en: Tree; ta: Tree; ms: Tree; 'zh-Hans': Tree };
 
 export type Locale = keyof typeof MESSAGES;

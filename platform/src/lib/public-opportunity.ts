@@ -23,6 +23,8 @@ export interface PublicOpportunity {
   cover?: { path: string; alt: string } | null;
   /** A published, verified amount in MYR (programmes only). Absent when none is published. */
   funding?: { min: number | null; max: number | null } | null;
+  /** Programmes only: short hash of the full published description, so a reviewed punchline is used only while that text is unchanged. */
+  descHash?: string;
 }
 
 /** What a visitor is told about timing. `unconfirmed` is the honest default: nothing is called open unless the provider said so. */

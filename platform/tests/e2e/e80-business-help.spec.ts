@@ -91,7 +91,7 @@ test('E80 member: browse, see published facts and evidence dates; nothing claims
   await page.goto('/en/business-help');
   await expect(page.getByRole('heading', { level: 1, name: t('en', 'opps.title') })).toBeVisible();
   for (const k of ['hub.recommended', 'hub.saved']) await expect(page.getByRole('link', { name: counted(t('en', k)) })).toBeVisible();
-  await expect(page.locator('main')).toContainText(t('en', 'independent'));
+  await expect(page.locator('main')).not.toContainText(t('en', 'independent'));
   await axeClean(page, 'en home');
 
   await page.goto('/en/business-help/find?need=financing');
@@ -127,7 +127,7 @@ for (const L of ['ta', 'ms'] as const) {
     await page.goto(`/${L}/business-help`);
     await expect(page.locator('html')).toHaveAttribute('lang', L);
     await expect(page.getByRole('heading', { level: 1, name: t(L, 'opps.title') })).toBeVisible();
-    await expect(page.locator('main')).toContainText(t(L, 'independent'));
+    await expect(page.locator('main')).not.toContainText(t(L, 'independent'));
     await axeClean(page, `${L} home`);
     await page.goto(`/${L}/business-help/find?need=financing`);
     await expect(card(page, slug)).toContainText(t(L, 'card.agency'));
