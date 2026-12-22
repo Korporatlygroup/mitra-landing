@@ -8,10 +8,16 @@ import { formatDay, opportunities } from '../../lib/opportunities';
 
 const o = site.opportunities;
 const icons = { grant: 'landmark', financing: 'landmark', training: 'user', event: 'globe', tender: 'news', resource: 'news', announcement: 'news', programme: 'landmark' } as const;
-const photo = { grant: 'grant', programme: 'grant', financing: 'financing', training: 'training', event: 'event', tender: 'tender', resource: 'resource', announcement: 'announcement' } as const;
-const ph = (t: keyof typeof photo, w: number, e: string) => `/opportunity-photos/${photo[t]}-${w}.${e}`;
+const sets = { grant: 4, programme: 4, financing: 4, training: 4, event: 1, tender: 1, resource: 4, announcement: 0 } as const;
+const setKey = { programme: 'grant' } as const;
+// One picture per card, chosen from the type's set by the record's address, so the same record always gets the same picture.
+const hash = (str: string) => [...str].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const pick = (t: keyof typeof sets, url: string) => {
+  const n = sets[t];
+  return n ? `${(setKey as Record<string, string>)[t] ?? t}-${(hash(url) % n) + 1}` : null;
+};
+const ph = (k: string, w: number, e: string) => `/opportunity-photos/${k}-${w}.${e}`;
 const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
-const asOf = formatDay(new Date().toISOString().slice(0, 10));
 ---
 
 <section class="opps" id="opportunities" aria-labelledby="opps-h">
@@ -27,12 +33,16 @@ const asOf = formatDay(new Date().toISOString().slice(0, 10));
         {opportunities.map((i) => (
           <li class="opps__card">
             <span class="opps__photo">
-              <picture>
-                <source type="image/avif" srcset={`${ph(i.type, 480, 'avif')} 480w, ${ph(i.type, 960, 'avif')} 960w`} sizes="(max-width: 759px) 100vw, 33vw" />
-                <source type="image/webp" srcset={`${ph(i.type, 480, 'webp')} 480w, ${ph(i.type, 960, 'webp')} 960w`} sizes="(max-width: 759px) 100vw, 33vw" />
-                <img src={ph(i.type, 480, 'webp')} alt={o.photo.alts[i.type]} width="480" height="270" loading="lazy" decoding="async" />
-              </picture>
-              <span class="opps__ill">{o.photo.illustrative}</span>
+              {pick(i.type, i.url) ? (
+                <picture>
+                  <source type="image/avif" srcset={`${ph(pick(i.type, i.url)!, 480, 'avif')} 480w, ${ph(pick(i.type, i.url)!, 960, 'avif')} 960w`} sizes="(max-width: 759px) 100vw, 33vw" />
+                  <source type="image/webp" srcset={`${ph(pick(i.type, i.url)!, 480, 'webp')} 480w, ${ph(pick(i.type, i.url)!, 960, 'webp')} 960w`} sizes="(max-width: 759px) 100vw, 33vw" />
+                  <img src={ph(pick(i.type, i.url)!, 480, 'webp')} alt={o.photo.alts[i.type]} width="480" height="270" loading="lazy" decoding="async" />
+                </picture>
+              ) : (
+                <span class="opps__fallback" aria-hidden="true"><Icon name={icons[i.type]} size={44} /></span>
+              )}
+              {pick(i.type, i.url) && <span class="opps__ill">{o.photo.illustrative}</span>}
             </span>
             <p class="opps__type"><Icon name={icons[i.type]} size={18} />{o.types[i.type]}</p>
             <h3><a href={i.url} rel="noopener">{i.title}</a></h3>
@@ -59,9 +69,6 @@ const asOf = formatDay(new Date().toISOString().slice(0, 10));
       <a class="btn btn--dark" href={appUrl(o.browse.path)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
       <a class="btn opps__ghost" href={appUrl(o.join.path)} rel="noopener">{o.join.label}</a>
     </div>
-    <p class="opps__note">{o.gate}</p>
-    {opportunities.length > 0 && <p class="opps__note">{o.photo.credit}</p>}
-    <p class="opps__note">{o.independent}{opportunities.length > 0 && ` ${o.asOf} ${asOf}.`}</p>
   </div>
 </section>
 
@@ -75,6 +82,7 @@ const asOf = formatDay(new Date().toISOString().slice(0, 10));
   .opps__photo { position: relative; display: block; margin: -1.35rem -1.35rem 0.35rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px 18px 0 0; background: var(--surface-2); }
   .opps__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
   .opps__card:hover .opps__photo img { transform: scale(1.04); }
+  .opps__fallback { display: grid; place-items: center; width: 100%; height: 100%; color: var(--accent-text); background: linear-gradient(135deg, var(--surface-2), var(--surface)); }
   .opps__ill { position: absolute; left: 0.6rem; bottom: 0.6rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(23, 23, 23, 0.72); color: #fff; font-size: 0.72rem; font-weight: 650; }
   .opps__funding { font-weight: 750; color: var(--text); }
   @media (prefers-reduced-motion: reduce) { .opps__photo img { transition: none; } .opps__card:hover .opps__photo img { transform: none; } }
@@ -88,7 +96,7 @@ const asOf = formatDay(new Date().toISOString().slice(0, 10));
   .opps h3 a:focus-visible { outline: none; }
   .opps__card:focus-within { outline: 3px solid var(--brand); outline-offset: 3px; }
   .opps__provider, .opps__summary { color: var(--text-muted); }
-  .opps__summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .opps__summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .opps__date { font-weight: 700; }
   .opps__card .opps__more { display: flex; align-items: center; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; font-weight: 700; color: var(--accent-text); }
   .opps__empty { padding: 1.75rem; border: 1px dashed var(--border-strong); border-radius: 18px; background: var(--surface); }

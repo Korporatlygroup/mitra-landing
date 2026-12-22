@@ -1161,10 +1161,7 @@
     "label": "Latest Business Opportunities",
     "heading": "See what is open for your business",
     "text": "A few of the grants, financing, training, trade events, tenders and business resources reviewed by the INOK team. The full list is on the opportunities page.",
-    "gate": "Titles and short summaries are public. Requirements and official links are for registered members, and it is free to join.",
-    "independent": "INOK is an independent platform, not a government agency. Dates are as published by each provider. Check the official source before you act.",
-    "asOf": "Preview updated",
-    "read": "Read the preview",
+    "read": "Read full details",
     "browse": { "label": "See all business opportunities", "path": "/en/opportunities" },
     "join": { "label": "Create a free account", "path": "/en/signup?next=%2Fen%2Fbusiness-help" },
     "empty": {
@@ -1182,7 +1179,7 @@
       "programme": "Support programme"
     },
     "dates": { "closes": "Closes", "starts": "Date", "opens": "Opens" },
-    "photo": { "illustrative": "Illustrative image", "credit": "Photos: Unsplash contributors, shown as illustrations only (not the actual programme or event).", "alts": { "grant": "Colourful shophouses on a street corner in Kuala Lumpur", "financing": "Glass and steel office tower seen from below", "training": "A trainer presenting to a small group seated at a table", "event": "A busy trade exhibition hall with many booths", "tender": "Aerial view of a coastal highway interchange beside a city", "resource": "Printed forms and a pen on a wooden desk", "announcement": "The Kuala Lumpur skyline with the Petronas Towers at night", "programme": "Colourful shophouses on a street corner in Kuala Lumpur" } },
+    "photo": { "illustrative": "Illustrative image", "alts": { "grant": "Colourful shophouses on a street corner in Kuala Lumpur", "financing": "Glass and steel office tower seen from below", "training": "A trainer presenting to a small group seated at a table", "event": "A busy trade exhibition hall with many booths", "tender": "Aerial view of a coastal highway interchange beside a city", "resource": "Printed forms and a pen on a wooden desk", "announcement": "The Kuala Lumpur skyline with the Petronas Towers at night", "programme": "Colourful shophouses on a street corner in Kuala Lumpur" } },
     "upTo": "Up to"
   },
   "notFound": {
