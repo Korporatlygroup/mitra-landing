@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { createUser, sql, strongPassword, uniqEmail } from './support/db';
 import { confirmEmailUi, expectNoHorizontalScroll, loginUi } from './support/ui';
@@ -106,11 +108,13 @@ test('signed in: Read more goes straight to the full programme', async ({ page }
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 });
 
-test('labels in ms and ta', async ({ page }) => {
-  for (const L of ['ms', 'ta'] as const) {
+test('labels in ms, ta and zh-Hans', async ({ page }) => {
+  const zh = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'messages', 'public', 'zh-Hans.json'), 'utf8')).pubopp;
+  const label = (L: 'ms' | 'ta' | 'zh-Hans', k: 'read' | 'title') => (L === 'zh-Hans' ? (k === 'read' ? zh.card.read : zh.gate.title) : msg(L, k === 'read' ? 'pubopp.card.read' : 'pubopp.gate.title'));
+  for (const L of ['ms', 'ta', 'zh-Hans'] as const) {
     await page.goto(`/${L}/opportunities?q=E2E`);
-    await expect(card(page, PROGS[0][1]).getByRole('link', { name: new RegExp(msg(L, 'pubopp.card.read')) })).toBeVisible();
+    await expect(card(page, PROGS[0][1]).getByRole('link', { name: new RegExp(label(L, 'read')) })).toBeVisible();
     await page.goto(`/${L}/business-help/${PROGS[0][0]}`);
-    await expect(page.getByTestId('gov-gate')).toContainText(msg(L, 'pubopp.gate.title'));
+    await expect(page.getByTestId('gov-gate')).toContainText(label(L, 'title'));
   }
 });

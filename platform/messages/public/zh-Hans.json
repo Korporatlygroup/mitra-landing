@@ -1,0 +1,104 @@
+{
+  "pubopp": {
+    "type": {
+      "grant": "补助金",
+      "financing": "融资",
+      "training": "培训",
+      "event": "贸易活动",
+      "tender": "招标",
+      "resource": "商业资源",
+      "announcement": "公告",
+      "programme": "扶持计划",
+      "news": "新闻"
+    },
+    "status": {
+      "open": "开放申请（以提供机构公布为准）",
+      "upcoming": "即将开放（以提供机构公布为准）",
+      "unconfirmed": "日期待提供机构确认"
+    },
+    "field": {
+      "provider": "提供机构",
+      "closes": "截止",
+      "opens": "开放",
+      "starts": "日期",
+      "published": "发布",
+      "place": "地点",
+      "checked": "INOK 于 {date} 最近核查"
+    },
+    "overview": "概览",
+    "noSummary": "提供机构尚未发布 INOK 可在此显示的简短摘要。",
+    "datesNote": "日期和状态以提供机构公布为准。行动前请核对官方来源。",
+    "gate": {
+      "title": "解锁此机会",
+      "body": "加入 INOK，了解资格要求和申请流程。",
+      "register": "创建您的免费档案",
+      "signIn": "已是会员？登录"
+    },
+    "why": "登录或创建免费账户，即可查看此机会的完整详情。您将直接回到此页面。",
+    "state": {
+      "active": "进行中",
+      "upcoming": "即将开始",
+      "unconfirmed": "日期待确认",
+      "published": "已发布"
+    },
+    "deadline": "{n, plural, =0 {今天截止} other {还剩 # 天}}",
+    "card": {
+      "read": "了解更多",
+      "lock": "完整详情仅限会员",
+      "closes": "截止",
+      "starts": "日期",
+      "published": "发布",
+      "opens": "开放",
+      "agency": "机构",
+      "status": "状态"
+    },
+    "hub": {
+      "title": "商业机会",
+      "metaTitle": "马来西亚商业机会",
+      "metaDescription": "由 INOK 审核的补助金、融资、培训、贸易活动、招标和商业资源。先阅读摘要，再创建免费账户查看完整详情。",
+      "sub": "由 INOK 团队审核的补助金、融资、培训、贸易活动、招标和商业资源。摘要公开；完整详情仅限会员。",
+      "searchLabel": "搜索机会",
+      "searchPlaceholder": "名称、提供机构或关键词",
+      "searchBtn": "搜索",
+      "categories": "类别",
+      "all": "全部",
+      "results": "{n, plural, other {# 个机会}}",
+      "clear": "清除筛选",
+      "noMatch": "没有符合的机会",
+      "noMatchBody": "请尝试其他关键词，或清除筛选。",
+      "empty": "目前没有已发布的机会",
+      "emptyBody": "INOK 团队审核并发布后，机会将显示在这里。",
+      "featured": "精选机会",
+      "deadlines": "即将截止",
+      "announcements": "最新公告",
+      "events": "贸易活动",
+      "pager": "页码",
+      "prev": "上一页",
+      "next": "下一页",
+      "page": "第 {n} 页",
+      "list": "机会",
+      "ctaTitle": "了解完整信息",
+      "ctaBody": "创建免费账户，查看要求和官方链接，并了解哪些适合您的业务。",
+      "news": "最新新闻与简报",
+      "newsAll": "全部新闻"
+    },
+    "preview": {
+      "home": "首页",
+      "breadcrumb": "面包屑导航",
+      "related": "相关机会",
+      "agency": "机构",
+      "verifiedLabel": "INOK 最近核查"
+    },
+    "funding": {
+      "label": "已公布资助额",
+      "upTo": "最高 {max}",
+      "from": "起 {min}",
+      "range": "{min} – {max}",
+      "short": "资助额"
+    },
+    "latest": {
+      "title": "最新商业机会",
+      "all": "查看全部机会"
+    }
+  }
+}
