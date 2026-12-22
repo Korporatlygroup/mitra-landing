@@ -1,7 +1,9 @@
 ---
 // The programme's funded outputs and KPIs, each with how it was delivered and the evidence.
 // Wording mirrors the final report's KPI table (site.json → kpis._note); no participant counts.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { kpis } = site;
 ---

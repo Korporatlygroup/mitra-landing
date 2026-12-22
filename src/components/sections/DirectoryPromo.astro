@@ -1,7 +1,9 @@
 ---
 // Closing call into the INOK directory, just before the footer.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Icon from '../Icon.astro';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const promo = site.directoryPromo;
 type IconName = Parameters<typeof Icon>[0]['name'];

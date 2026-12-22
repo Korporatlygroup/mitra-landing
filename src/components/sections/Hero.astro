@@ -1,8 +1,10 @@
 ---
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Media from '../Media.astro';
 import Awning from '../Awning.astro';
 import { getMedia } from '../../lib/media';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { hero } = site;
 const video = getMedia(hero.video);

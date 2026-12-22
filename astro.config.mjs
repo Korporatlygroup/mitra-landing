@@ -20,6 +20,8 @@ const publicFiles = fs
 // Static output. Set `site` once hosting is decided (geta.com.my / korporatlygroup.com / standalone).
 export default defineConfig({
   output: 'static',
+  // Bahasa Melayu is the default and lives at "/"; English, Tamil and Simplified Chinese live under /en/, /ta/ and /zh-Hans/.
+  i18n: { defaultLocale: 'ms', locales: ['ms', 'en', 'ta', 'zh-Hans'], routing: { prefixDefaultLocale: false } },
   vite: {
     define: { __PUBLIC_FILES__: JSON.stringify(publicFiles) },
     // Emit every asset (incl. small font subsets) as a file rather than a data: URI, so font-src stays 'self'.

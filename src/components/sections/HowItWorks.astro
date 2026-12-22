@@ -1,8 +1,10 @@
 ---
 // "How INOK Works": five numbered steps. All copy comes from site.json.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Icon from '../Icon.astro';
-import { appUrl } from '../../lib/content';
+import { appUrlFor } from '../../lib/content';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const h = site.howItWorks;
 type IconName = Parameters<typeof Icon>[0]['name'];
@@ -21,7 +23,7 @@ type IconName = Parameters<typeof Icon>[0]['name'];
           <span class="how__icon"><Icon name={s.icon as IconName} size={26} /></span>
           <h3><span class="how__num">{i + 1}.</span> {s.title}</h3>
           <p>{s.text}</p>
-          <a class="how__link" href={appUrl(s.cta.path)} rel="noopener">{s.cta.label}<Icon name="arrow" size={16} /></a>
+          <a class="how__link" href={appUrlFor(s.cta.path, locale)} rel="noopener">{s.cta.label}<Icon name="arrow" size={16} /></a>
         </li>
       ))}
     </ol>

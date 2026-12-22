@@ -1,10 +1,12 @@
 ---
 // Latest Business Opportunities: public previews only. Each card links to the same app address for everyone; the app decides,
 // on the server, what a visitor or a member may see there. Copy comes from site.json.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Icon from '../Icon.astro';
-import { appUrl } from '../../lib/content';
+import { appUrlFor } from '../../lib/content';
 import { formatDay, opportunities } from '../../lib/opportunities';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const o = site.opportunities;
 const icons = { grant: 'landmark', financing: 'landmark', training: 'user', event: 'globe', tender: 'news', resource: 'news', announcement: 'news', programme: 'landmark' } as const;
@@ -61,8 +63,8 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
       </ul>
 
     <div class="opps__foot">
-      <a class="btn btn--dark" href={appUrl(o.browse.path)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
-      <a class="btn opps__ghost" href={appUrl(o.join.path)} rel="noopener">{o.join.label}</a>
+      <a class="btn btn--dark" href={appUrlFor(o.browse.path, locale)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
+      <a class="btn opps__ghost" href={appUrlFor(o.join.path, locale)} rel="noopener">{o.join.label}</a>
     </div>
   </div>
 </section>
@@ -73,6 +75,10 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
   .opps__head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
   .opps__label { margin: 0 0 0.75rem; font-size: 0.85rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
   .opps h2 { margin-bottom: 0.35em; }
+  @keyframes opps-rise { from { transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .opps__card { animation: opps-rise 0.5s ease-out both; }
+  .opps__card:nth-child(2) { animation-delay: 70ms; } .opps__card:nth-child(3) { animation-delay: 140ms; } .opps__card:nth-child(4) { animation-delay: 210ms; } .opps__card:nth-child(5) { animation-delay: 280ms; } .opps__card:nth-child(6) { animation-delay: 350ms; }
+  @media (prefers-reduced-motion: reduce) { .opps__card { animation: none; } .opps__photo img { transition: none; } .opps__card:hover .opps__photo img { transform: none; } }
   .opps__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .opps__card { position: relative; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; padding: 1.35rem; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface); overflow-wrap: anywhere; }
   .opps__photo { position: relative; display: block; margin: -1.35rem -1.35rem 0.35rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px 18px 0 0; background: var(--surface-2); }

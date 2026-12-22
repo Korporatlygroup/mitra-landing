@@ -1,8 +1,10 @@
 ---
 // What participants achieved with what they learned. Every figure comes from the final report (site.json → results._note).
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Media from '../Media.astro';
 import { getMedia } from '../../lib/media';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { results } = site;
 const hasImage = getMedia(results.image).available;

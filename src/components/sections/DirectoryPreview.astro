@@ -2,12 +2,14 @@
 // Directory preview: at most eight published businesses, read by the visitor's browser from the app's public feed when the page
 // loads (so new businesses show within the feed's 5-minute cache, with no rebuild). Hidden until real data arrives; stays hidden on
 // any failure. Cards are built with textContent only. Category names come from the feed, translated by the app.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Icon from '../Icon.astro';
-import { appUrl } from '../../lib/content';
+import { appUrlFor } from '../../lib/content';
 
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 const d = site.directoryPreview;
-const dir = appUrl('/en/directory');
+const dir = appUrlFor('/en/directory', locale);
 const feed = import.meta.env.PUBLIC_INOK_DIRECTORY_URL ?? `${site.app.origin}/api/v1/public/businesses`;
 ---
 
