@@ -34,7 +34,7 @@ const { about } = site;
           <h3>{about.formula.heading}</h3>
           <p>{about.formula.text}</p>
         </div>
-        <ol class="formula__sum" aria-label="The pairing">
+        <ol class="formula__sum" aria-label={site.ui.pairing}>
           <li class="formula__part">{about.formula.pair[0]}</li>
           <li class="formula__op" aria-hidden="true">+</li>
           <li class="formula__part">{about.formula.pair[1]}</li>

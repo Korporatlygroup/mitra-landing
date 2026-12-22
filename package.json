@@ -7,7 +7,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "i18n:diff": "node tools/i18n_diff.mjs",
+    "i18n:check": "node tools/i18n_diff.mjs --check",
+    "prebuild": "npm run i18n:check"
   },
   "engines": {
     "node": ">=20"

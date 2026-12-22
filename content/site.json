@@ -4,7 +4,24 @@
     "skip": "Skip to content",
     "language": "Language",
     "primary": "Primary",
-    "backToTopAria": "back to top"
+    "backToTopAria": "back to top",
+    "pairing": "The pairing",
+    "filterPhotos": "Filter photos by day",
+    "photoViewer": "Photo viewer",
+    "close": "Close",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "openPhoto": "Open photo: {alt}",
+    "scrollToProgramme": "Scroll to the programme",
+    "playsThrough": "Plays straight through: the next part starts when one ends.",
+    "part": "Part {n}",
+    "partOf": "Part {n} of {total}",
+    "choosePart": "{label}: choose a part",
+    "mobileNav": "Primary (mobile)",
+    "browse": "Browse",
+    "imageSoon": "Image coming soon",
+    "businessGuides": "Business guides",
+    "partsCount": "{n} parts"
   },
   "meta": {
     "title": "INOK | Business directory and Digital Marketing Strategist Programme",
@@ -657,7 +674,14 @@
         "cta": "Register to share your story",
         "subject": "I want to share my business story"
       }
-    ]
+    ],
+    "directLead": "Or write to us at",
+    "formLabels": {
+      "name": "Name",
+      "organisation": "Organisation",
+      "email": "Email",
+      "message": "Message"
+    }
   },
   "footer": {
     "address": "Level 33, Ilham Tower, Kuala Lumpur",
@@ -1032,7 +1056,8 @@
           "media": "site-yeshodaran",
           "url": "https://sites.google.com/view/yeshodaran-tour-director/home"
         }
-      ]
+      ],
+      "visit": "Visit the site ↗"
     }
   },
   "getStarted": {
@@ -1249,6 +1274,38 @@
         "resource": "Printed forms and a pen on a wooden desk",
         "announcement": "The Kuala Lumpur skyline with the Petronas Towers at night",
         "programme": "Colourful shophouses on a street corner in Kuala Lumpur"
+      },
+      "keyAlts": {
+        "financing-1": "Glass and steel office tower seen from below",
+        "financing-2": "A calculator, coins and banknotes on a desk",
+        "financing-3": "A calculator on papers with a pen",
+        "financing-4": "A teal calculator and a white pen",
+        "training-1": "A trainer presenting to a small group seated at a table",
+        "training-2": "A presenter and a group around a table with laptops",
+        "training-3": "A group in a room with a projector screen",
+        "training-4": "A presenter in a modern office meeting room",
+        "event-1": "A busy trade exhibition hall with many booths",
+        "tender-1": "Aerial view of a coastal highway interchange beside a city",
+        "resource-1": "Printed forms and a pen on a wooden desk",
+        "resource-2": "Forms, a pen and a plant on a wooden desk",
+        "resource-3": "A laptop, notes and forms on a wooden desk",
+        "resource-4": "A notebook and laptop on a work desk",
+        "tech-1": "People coding at monitors in a workspace",
+        "tech-2": "People working on laptops at a table",
+        "manufacturing-1": "A worker in a factory handling equipment",
+        "manufacturing-2": "Workers sewing textiles in a large factory",
+        "food-1": "People grilling satay at an outdoor food stall",
+        "food-2": "A cook at a street food stall",
+        "agriculture-1": "Two people working with a laptop outside a greenhouse",
+        "agriculture-2": "Two people tending plants in a greenhouse",
+        "trade-1": "A container ship guided by tugboats in port",
+        "trade-2": "A woman working at a computer in a warehouse",
+        "women-1": "Four women meeting at a cafe table",
+        "women-2": "Two women collaborating in an office",
+        "youth-1": "Young people working on laptops in an office",
+        "youth-2": "Colleagues laughing together at a laptop",
+        "energy-1": "A technician installing a solar panel",
+        "energy-2": "A worker in a safety vest and hard hat at a solar site"
       }
     },
     "upTo": "Up to",

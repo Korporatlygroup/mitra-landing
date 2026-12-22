@@ -11,15 +11,16 @@ const site = getSite(locale);
 
 const o = site.opportunities;
 const typeLabels = o.types as Record<string, string>;
-// The app has ms, en and ta; Simplified Chinese visitors land on the English page.
-const appLocale = locale === 'ms' || locale === 'ta' ? locale : 'en';
+// The app has ms, en, ta and zh-Hans: link to the visitor's own language.
+const appLocale = locale;
 const go = (url: string) => url.replace('/en/business-help/', `/${appLocale}/business-help/`);
 const icons: Record<string, IconName> = { grant: 'landmark', financing: 'landmark', training: 'user', event: 'globe', tender: 'news', resource: 'news', announcement: 'news', programme: 'landmark' } as const;
 import { assignPhotos } from '../../lib/opp-photos';
 const chosen = assignPhotos(opportunities);
 const pick = (i: { url: string }) => chosen.get(i.url) ?? null;
 import credits from '../../../public/opportunity-photos/credits.json';
-const altOf = (k: string) => credits.photos.find((x: { key: string }) => x.key === k)?.alt ?? '';
+const keyAlts = (o.photo as { keyAlts?: Record<string, string> }).keyAlts ?? {};
+const altOf = (k: string) => keyAlts[k] ?? credits.photos.find((x: { key: string }) => x.key === k)?.alt ?? '';
 const ph = (k: string, w: number, e: string) => `/opportunity-photos/${k}-${w}.${e}`;
 const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
 ---
@@ -78,7 +79,7 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
       </li>
     </template>
     <template id="opps-icons">{Object.values(icons).filter((v, n, a) => a.indexOf(v) === n).map((n) => <span data-icon={n}><Icon name={n} size={18} /></span>)}</template>
-    <script type="application/json" id="opps-cfg" set:html={JSON.stringify({ origin: site.app.origin, locale, appLocale, types: o.types, icons, upTo: o.upTo, closes: o.dates.closes, opens: o.dates.opens, starts: o.dates.starts, alts: Object.fromEntries(credits.photos.map((x: { key: string; alt: string }) => [x.key, x.alt])) })} />
+    <script type="application/json" id="opps-cfg" set:html={JSON.stringify({ origin: site.app.origin, locale, appLocale, types: o.types, icons, upTo: o.upTo, closes: o.dates.closes, opens: o.dates.opens, starts: o.dates.starts, alts: Object.fromEntries(credits.photos.map((x: { key: string; alt: string }) => [x.key, altOf(x.key)])) })} />
 
     <div class="opps__foot">
       <a class="btn btn--dark" href={appUrlFor(o.browse.path, locale)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>

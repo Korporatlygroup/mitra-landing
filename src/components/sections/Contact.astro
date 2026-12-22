@@ -31,17 +31,17 @@ const icons: Record<string, string> = {
       <p class="contact__body" data-reveal style="--d:80">{contact.body}</p>
       {contact.email && (
         <p class="contact__direct" data-reveal style="--d:120">
-          Or write to us at <a href={email!}>{contact.email}</a>
+          {contact.directLead} <a href={email!}>{contact.email}</a>
         </p>
       )}
     </div>
 
     {formAction ? (
       <form class="form" method="post" action={formAction} data-reveal style="--d:160">
-        <label>Name<input name="name" autocomplete="name" maxlength="100" required /></label>
-        <label>Organisation<input name="organisation" autocomplete="organization" maxlength="150" /></label>
-        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-        <label>Message<textarea name="message" rows="4" maxlength="2000"></textarea></label>
+        <label>{contact.formLabels.name}<input name="name" autocomplete="name" maxlength="100" required /></label>
+        <label>{contact.formLabels.organisation}<input name="organisation" autocomplete="organization" maxlength="150" /></label>
+        <label>{contact.formLabels.email}<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+        <label>{contact.formLabels.message}<textarea name="message" rows="4" maxlength="2000"></textarea></label>
         {/* Honeypot: hidden from people, filled by bots; the form service should drop submissions that set it. */}
         <input class="visually-hidden" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn btn--dark" type="submit">{contact.labels.submit}</button>

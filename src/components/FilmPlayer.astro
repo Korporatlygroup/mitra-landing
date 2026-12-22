@@ -3,8 +3,11 @@
 // buttons; when a part ends, the next one plays. Without JS only part 1 shows.
 import type { Part } from '../lib/content';
 
-interface Props { parts: Part[]; label: string }
+import { getSite } from '../lib/site';
+import { fill } from '../lib/content';
+interface Props { parts: Part[]; label: string; locale?: string }
 const { parts, label } = Astro.props;
+const ui = getSite(Astro.props.locale ?? Astro.currentLocale ?? 'ms').ui;
 const first = parts[0];
 ---
 
@@ -26,7 +29,7 @@ const first = parts[0];
       </video>
     </div>
     {parts.length > 1 && (
-      <div class="film__parts" role="group" aria-label={`${label}: choose a part`}>
+      <div class="film__parts" role="group" aria-label={fill(ui.choosePart, { label })}>
         {parts.map((p, n) => (
           <button
             type="button"
@@ -35,9 +38,9 @@ const first = parts[0];
             data-src={p.src}
             data-poster={p.poster}
             data-alt={p.alt}
-            aria-label={`Part ${n + 1} of ${parts.length}`}
+            aria-label={fill(ui.partOf, { n: n + 1, total: parts.length })}
           >
-            Part {n + 1}
+            {fill(ui.part, { n: n + 1 })}
           </button>
         ))}
       </div>

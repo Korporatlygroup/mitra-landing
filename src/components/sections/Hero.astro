@@ -3,6 +3,7 @@ import { getSite } from '../../lib/site';
 import Media from '../Media.astro';
 import Awning from '../Awning.astro';
 import { getMedia } from '../../lib/media';
+import { localizeHref } from '../../lib/content';
 const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
 const site = getSite(locale);
 
@@ -29,12 +30,12 @@ const words = hero.headline.split(' ');
     <div class="hero__ctas">
       {hero.ctas.map((c) => (
         c.style === 'tagline'
-          ? <a class="btn btn--secondary" href={c.href} rel="noopener">{c.label}</a>
-          : <a class:list={['btn', `btn--${c.style}`]} href={c.videoUrl ?? c.href}>{c.label}</a>
+          ? <a class="btn btn--secondary" href={localizeHref(c.href, locale)} rel="noopener">{c.label}</a>
+          : <a class:list={['btn', `btn--${c.style}`]} href={c.videoUrl ?? localizeHref(c.href, locale)}>{c.label}</a>
       ))}
     </div>
   </div>
-  <a class="hero__cue" href="#about" aria-label="Scroll to the programme">
+  <a class="hero__cue" href="#about" aria-label={site.ui.scrollToProgramme}>
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
   </a>
 </section>

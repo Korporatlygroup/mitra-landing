@@ -3,11 +3,13 @@
 // Only parts/films whose file exists render (lib/content.ts).
 import { getSite } from '../../lib/site';
 import Media from '../Media.astro';
-import { readyInterviews as items, readySeries as series, showInterviews } from '../../lib/content';
+import { readyInterviewsFor, readySeriesFor, showInterviews, fill, localizeHref } from '../../lib/content';
 const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
 const site = getSite(locale);
 
-const { interviews } = site;
+const { interviews, ui } = site;
+const items = readyInterviewsFor(site);
+const series = readySeriesFor(site, locale);
 ---
 
 {showInterviews && (
@@ -39,11 +41,11 @@ const { interviews } = site;
                 </video>
               </div>
               <div class="series__text">
-                <p class="series__label">{s.label} · {s.parts.length} parts</p>
+                <p class="series__label">{s.label} · {fill(ui.partsCount, { n: s.parts.length })}</p>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
                 {s.parts.length > 1 && (
-                  <div class="series__parts" role="group" aria-label={`${s.label}: choose a part`}>
+                  <div class="series__parts" role="group" aria-label={fill(ui.choosePart, { label: s.label })}>
                     {s.parts.map((p, n) => (
                       <button
                         type="button"
@@ -52,14 +54,14 @@ const { interviews } = site;
                         data-src={p.src}
                         data-poster={p.poster}
                         data-alt={p.alt}
-                        aria-label={`Part ${n + 1} of ${s.parts.length}`}
+                        aria-label={fill(ui.partOf, { n: n + 1, total: s.parts.length })}
                       >
                         {n + 1}
                       </button>
                     ))}
                   </div>
                 )}
-                {s.parts.length > 1 && <p class="series__hint">Plays straight through: the next part starts when one ends.</p>}
+                {s.parts.length > 1 && <p class="series__hint">{ui.playsThrough}</p>}
               </div>
             </article>
           ))}
@@ -74,7 +76,7 @@ const { interviews } = site;
           {items.map((it, i) => (
             <figure class="interview" data-reveal style={`--d:${120 + i * 80}`}>
               <div class="interview__player">
-                <Media id={it.media} sizes="(min-width: 1100px) 400px, (min-width: 800px) 50vw, 100vw" />
+                <Media id={it.media} locale={locale} sizes="(min-width: 1100px) 400px, (min-width: 800px) 50vw, 100vw" />
               </div>
               <figcaption>
                 <span class="interview__title">{it.title}</span>
@@ -92,7 +94,7 @@ const { interviews } = site;
             <h3>{interviews.storyCall.heading}</h3>
             <p class="story-call__text">{interviews.storyCall.text}</p>
           </div>
-          <a class="btn btn--dark story-call__btn" href={interviews.storyCall.href}>{interviews.storyCall.cta}</a>
+          <a class="btn btn--dark story-call__btn" href={localizeHref(interviews.storyCall.href, locale)}>{interviews.storyCall.cta}</a>
         </aside>
       )}
     </div>

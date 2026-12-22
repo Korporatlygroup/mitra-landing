@@ -10,7 +10,7 @@ const { journey } = site;
 const steps = journey.steps
   .filter((s) => !('verify' in s && s.verify))
   // A step's film (its parts that exist) takes the place of its photo.
-  .map((s) => ({ ...s, parts: videoParts(('film' in s && s.film) || []) }));
+  .map((s) => ({ ...s, parts: videoParts(('film' in s && s.film) || [], undefined, locale) }));
 const phaseLabel = (p?: string) => journey.phases[(p ?? 'inclass') as 'inclass' | 'online'];
 const first = steps[0];
 ---
@@ -53,7 +53,7 @@ const first = steps[0];
             )}
             {s.parts.length > 0 ? (
               <div class="step__media step__media--film">
-                <FilmPlayer parts={s.parts} label={`${s.date} film`} />
+                <FilmPlayer parts={s.parts} label={s.date} locale={locale} />
                 {journey.filmCaption && <p class="step__caption">{journey.filmCaption.replace('{day}', s.date)}</p>}
               </div>
             ) : s.image && (
