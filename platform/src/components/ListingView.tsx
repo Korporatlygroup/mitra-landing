@@ -263,25 +263,27 @@ export default async function ListingView({
 
   const aside = (
     <>
-      {reviewed.length > 0 ? (
-        <div className="card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="review-wording">
-          <strong style={{ fontSize: '1rem' }}>{t('dir2.reviewedHeading')}</strong>
-          {reviewed.map((c) => (
-            <span key={c.claim_type} className="checkrow">
-              <Icon name="check" size={18} stroke={2.6} />
-              <span>
-                {t('preview.reviewedOn', {
-                  date: fmt.dateTime(new Date(c.decided_at as string), { dateStyle: 'medium', timeZone: 'UTC' }),
-                  scope: t(`claimScope.${c.claim_type}`),
-                })}
+      <div className="card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 12 }} data-testid="review-wording">
+        {reviewed.length > 0 ? (
+          <>
+            <strong style={{ fontSize: '1rem' }}>{t('dir2.reviewedHeading')}</strong>
+            {reviewed.map((c) => (
+              <span key={c.claim_type} className="checkrow">
+                <Icon name="check" size={18} stroke={2.6} />
+                <span>
+                  {t('preview.reviewedOn', {
+                    date: fmt.dateTime(new Date(c.decided_at as string), { dateStyle: 'medium', timeZone: 'UTC' }),
+                    scope: t(`claimScope.${c.claim_type}`),
+                  })}
+                </span>
               </span>
-            </span>
-          ))}
-          <span className="mut" style={{ fontSize: '0.8125rem', lineHeight: 1.5, borderTop: '1px solid #f3ebdc', paddingTop: 10 }}>
-            {t('dir.reviewLimit')} {t('dir2.reviewNote')}
-          </span>
-        </div>
-      ) : null}
+            ))}
+          </>
+        ) : null}
+        <span className="mut" style={{ fontSize: '0.8125rem', lineHeight: 1.5, ...(reviewed.length > 0 ? { borderTop: '1px solid #f3ebdc', paddingTop: 10 } : {}) }}>
+          {t('dir.reviewLimit')} {t('dir2.reviewNote')}
+        </span>
+      </div>
       {data.halal || data.product_halal || data.product_non_halal ? <HalalDeclarationCard halal={data.halal ?? null} items={halalShown.filter((h) => h === 'some_halal' || h === 'some_non_halal')} locale={locale} /> : null}
       <div className="card" style={{ padding: 22 }}>
         {cats.length > 1 ? (
