@@ -42,12 +42,13 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
               ) : (
                 <span class="opps__fallback" aria-hidden="true"><Icon name={icons[i.type]} size={44} /></span>
               )}
-              {pick(i.type, i.url) && <span class="opps__ill">{o.photo.illustrative}</span>}
             </span>
             <p class="opps__type"><Icon name={icons[i.type]} size={18} />{o.types[i.type]}</p>
             <h3><a href={i.url} rel="noopener">{i.title}</a></h3>
             {i.provider && <p class="opps__provider">{i.provider}</p>}
-            {i.fundingMax && <p class="opps__funding">{o.upTo} {rm(i.fundingMax)}</p>}
+            {(i.fundingMax ?? i.fundingMin) !== null && (
+              <p class="opps__funding"><span class="opps__fl">{o.funding}</span>{i.fundingMin !== null && i.fundingMax !== null && i.fundingMin !== i.fundingMax ? `${rm(i.fundingMin)} \u2013 ${rm(i.fundingMax)}` : i.fundingMax !== null ? `${o.upTo} ${rm(i.fundingMax)}` : `${o.from} ${rm(i.fundingMin!)}`}</p>
+            )}
             {i.summary && <p class="opps__summary">{i.summary}</p>}
             {i.closesOn ? (
               <p class="opps__date">{o.dates.closes}: <time datetime={i.closesOn}>{formatDay(i.closesOn)}</time></p>
@@ -83,8 +84,8 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
   .opps__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
   .opps__card:hover .opps__photo img { transform: scale(1.04); }
   .opps__fallback { display: grid; place-items: center; width: 100%; height: 100%; color: var(--accent-text); background: linear-gradient(135deg, var(--surface-2), var(--surface)); }
-  .opps__ill { position: absolute; left: 0.6rem; bottom: 0.6rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: rgba(23, 23, 23, 0.72); color: #fff; font-size: 0.72rem; font-weight: 650; }
-  .opps__funding { font-weight: 750; color: var(--text); }
+  .opps__funding { font-weight: 750; font-size: 1.15rem; color: var(--text); }
+  .opps__fl { display: block; font-size: 0.72rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); }
   @media (prefers-reduced-motion: reduce) { .opps__photo img { transition: none; } .opps__card:hover .opps__photo img { transform: none; } }
   .opps__card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
   .opps__card p { margin: 0; line-height: 1.5; }
@@ -105,8 +106,9 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
   .opps__foot { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
   .opps__ghost { border: 1.5px solid var(--border-strong); color: var(--text); }
   .opps__note { margin: 1rem 0 0; color: var(--text-muted); font-size: 0.95rem; max-width: 70ch; }
-  @media (min-width: 760px) { .opps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 560px) { .opps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .opps__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (min-width: 1040px) { .opps__list { gap: 1.25rem; } }
-  /* Phones: all three stay, without the summaries, so the section does not become a long scroll. */
+  /* Phones: all cards stay, without the summaries, so the section does not become a long scroll. */
   @media (max-width: 559px) { .opps__foot .btn { width: 100%; } .opps__summary { display: none; } .opps__card { padding: 1rem 1.1rem; gap: 0.3rem; } }
 </style>

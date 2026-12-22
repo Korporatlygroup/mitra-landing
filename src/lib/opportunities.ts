@@ -14,6 +14,7 @@ export type Opportunity = {
   closesOn: string | null;
   startsOn: string | null;
   status: 'open' | 'upcoming' | null;
+  fundingMin: number | null;
   fundingMax: number | null;
   url: string;
 };
@@ -40,10 +41,11 @@ export function parseFeed(body: unknown, origin: string, now: Date = new Date())
         type: r.type as Opportunity['type'], title, url, closesOn, startsOn: date(r.starts_on),
         provider: text(r.provider, 120), summary: text(r.summary, 220),
         status: r.status === 'open' || r.status === 'upcoming' ? r.status : null,
+        fundingMin: amount(r.funding_min),
         fundingMax: amount(r.funding_max),
       }];
     })
-    .slice(0, 3);
+    .slice(0, 6);
 }
 
 // node:http with its own one-off connection, not fetch: on Windows, fetch's pooled sockets still closing when `astro build` exits
@@ -73,7 +75,7 @@ const getJson = (address: string) =>
   });
 
 async function load(): Promise<Opportunity[]> {
-  const feed = process.env.INOK_OPPORTUNITIES_URL ?? `${site.app.origin}/api/v1/public/opportunities?limit=3`;
+  const feed = process.env.INOK_OPPORTUNITIES_URL ?? `${site.app.origin}/api/v1/public/opportunities?limit=6&funded=1`;
   if (feed === 'off') return [];
   try {
     return parseFeed(await getJson(feed), site.app.origin);
