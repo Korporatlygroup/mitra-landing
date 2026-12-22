@@ -8,6 +8,9 @@ const site = getSite(locale);
 
 const { meta } = site;
 interface Props {
+  locale?: string;
+  /** Path appended to each locale home for hreflang alternates; omit for no alternates. */
+  altPath?: string;
   title?: string;
   description?: string;
   type?: 'website' | 'article';

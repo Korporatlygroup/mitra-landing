@@ -5,7 +5,7 @@ import { appUrlFor } from '../../lib/content';
 const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
 const site = getSite(locale);
 
-interface Props { place: 'top' | 'middle' | 'bottom' }
+interface Props { place: 'top' | 'middle' | 'bottom'; locale?: string }
 const { place } = Astro.props;
 const interest = site.expressInterest;
 const band = interest.bands[place];
