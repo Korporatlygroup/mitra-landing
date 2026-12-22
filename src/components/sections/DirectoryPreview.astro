@@ -1,0 +1,172 @@
+---
+// Directory preview: at most eight published businesses, read by the visitor's browser from the app's public feed when the page
+// loads (so new businesses show within the feed's 5-minute cache, with no rebuild). Hidden until real data arrives; stays hidden on
+// any failure. Cards are built with textContent only. Category names come from the feed, translated by the app.
+import { getSite } from '../../lib/site';
+import Icon from '../Icon.astro';
+import { appUrlFor } from '../../lib/content';
+
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
+const d = site.directoryPreview;
+const dir = appUrlFor('/en/directory', locale);
+const feed = import.meta.env.PUBLIC_INOK_DIRECTORY_URL ?? `${site.app.origin}/api/v1/public/businesses`;
+---
+
+<section class="dp" id="directory-preview" aria-labelledby="dp-h" data-dp data-feed={feed} data-dir={dir} data-all={d.all} data-reviewed={d.reviewed} data-notreviewed={d.notReviewed} hidden>
+  <div class="container">
+    <div class="dp__head">
+      <p class="dp__label">{d.label}</p>
+      <h2 id="dp-h">{d.heading}</h2>
+      <p class="lead">{d.text}</p>
+    </div>
+
+    <ul class="dp__chips" aria-label={d.filterLabel} data-chips>
+      <li><a class="dp__chip dp__chip--more" href={dir} rel="noopener" data-dp-more>{d.more}<Icon name="arrow" size={14} /></a></li>
+    </ul>
+
+    <ul class="dp__grid" data-grid aria-live="polite"></ul>
+
+    <div class="dp__foot">
+      <a class="btn btn--primary dp__explore" href={dir} rel="noopener">{d.explore}<Icon name="arrow" /></a>
+      <p>{d.reviewNote}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  type Biz = { slug: string; name: string; category: string | null; location: string | null; reviewed: boolean; logo_url: string | null; cover_url: string | null; url: string };
+  type Feed = { items: Biz[]; categories: { slug: string; name: string; count: number }[] };
+  const SLUG = /^[a-z0-9-]{2,120}$/;
+
+  const root = document.querySelector<HTMLElement>('[data-dp]');
+  if (root) {
+    const base = new URL(root.dataset.feed!);
+    const origin = base.origin;
+    const dir = root.dataset.dir!;
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const chips = root.querySelector<HTMLElement>('[data-chips]')!;
+    const more = root.querySelector<HTMLAnchorElement>('[data-dp-more]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const cache = new Map<string, Biz[]>();
+    const locale = ['ms', 'ta'].includes(document.documentElement.lang.slice(0, 2)) ? document.documentElement.lang.slice(0, 2) : 'en';
+
+    const el = (tag: string, cls?: string, text?: string) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    };
+    const img = (src: string | null, cls: string, size: number) => {
+      if (!src || !src.startsWith(`${origin}/api/v1/listing-media/`) || /[\s"<>]/.test(src)) return null;
+      const i = el('img', cls) as HTMLImageElement;
+      i.src = src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.width = size; i.height = size;
+      return i;
+    };
+
+    const card = (b: Biz, n: number) => {
+      const li = el('li', 'dp__card');
+      li.style.setProperty('--n', String(n));
+      const a = el('a', 'dp__link') as HTMLAnchorElement;
+      a.href = b.url; a.rel = 'noopener';
+      const cover = img(b.cover_url, 'dp__cover-img', 480);
+      if (cover) { const c = el('span', 'dp__cover'); c.append(cover); a.append(c); a.classList.add('has-cover'); }
+      const logo = el('span', 'dp__logo');
+      const li2 = img(b.logo_url, 'dp__logo-img', 56);
+      if (li2) logo.append(li2); else { logo.textContent = b.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join(''); logo.setAttribute('aria-hidden', 'true'); }
+      const head = el('span', 'dp__head-row');
+      const text = el('span', 'dp__text');
+      text.append(el('span', 'dp__name', b.name));
+      if (b.category) text.append(el('span', 'dp__meta', b.category));
+      if (b.location) text.append(el('span', 'dp__meta dp__meta--loc', b.location));
+      head.append(logo, text);
+      a.append(head, el('span', `dp__status${b.reviewed ? ' is-reviewed' : ''}`, b.reviewed ? root.dataset.reviewed : root.dataset.notreviewed));
+      li.append(a);
+      return li;
+    };
+
+    const parse = (body: unknown): Feed | null => {
+      const f = body as Feed;
+      if (!f || !Array.isArray(f.items)) return null;
+      const items = f.items.filter((b) => b && typeof b.name === 'string' && SLUG.test(String(b.slug)) && b.url === `${origin}/en/directory/${b.slug}`).slice(0, 8);
+      const categories = (Array.isArray(f.categories) ? f.categories : []).filter((c) => c && /^[a-z0-9-]{2,80}$/.test(String(c.slug)) && typeof c.name === 'string').slice(0, 4);
+      return { items, categories };
+    };
+    const load = async (category?: string) => {
+      const u = new URL(base);
+      u.searchParams.set('limit', '8'); u.searchParams.set('locale', locale);
+      if (category) u.searchParams.set('category', category);
+      const r = await fetch(u, { headers: { accept: 'application/json' } });
+      if (!r.ok) throw new Error(String(r.status));
+      return parse(await r.json());
+    };
+
+    const show = (items: Biz[], animate: boolean) => {
+      const paint = () => { grid.replaceChildren(...items.map(card)); grid.classList.remove('is-out'); };
+      if (animate && !reduce.matches) { grid.classList.add('is-out'); setTimeout(paint, 140); } else paint();
+    };
+
+    load().then((feed) => {
+      if (!feed || feed.items.length === 0) return;
+      cache.set('', feed.items);
+      const buttons: HTMLButtonElement[] = [];
+      const add = (key: string, name: string) => {
+        const li = el('li'); const b = el('button', 'dp__chip', name) as HTMLButtonElement;
+        b.type = 'button'; b.setAttribute('aria-pressed', String(key === ''));
+        b.addEventListener('click', async () => {
+          buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          more.href = key ? `${dir}?category=${key}` : dir;
+          try {
+            if (!cache.has(key)) cache.set(key, (await load(key))?.items ?? []);
+            show(cache.get(key)!, true);
+          } catch { /* keep what is shown */ }
+        });
+        buttons.push(b); li.append(b); chips.insertBefore(li, more.parentElement);
+      };
+      add('', root.dataset.all!);
+      feed.categories.forEach((c) => add(c.slug, c.name));
+      show(feed.items, false);
+      root.hidden = false;
+    }).catch(() => { /* the section stays hidden */ });
+  }
+</script>
+
+<style is:global>
+  .dp { padding-block: var(--section-y); background: var(--surface); }
+  .dp[hidden] { display: none; }
+  .dp__head { max-width: 46rem; margin-bottom: 1.5rem; }
+  .dp__label { margin: 0 0 0.75rem; font-size: 0.85rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+  .dp h2 { margin-bottom: 0.35em; }
+  .dp__chips { list-style: none; margin: 0 0 1.5rem; padding: 0 0 4px; display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: thin; }
+  .dp__chips li { flex: none; }
+  .dp__chip { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-weight: 650; font-size: 0.95rem; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+  .dp__chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .dp__chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .dp__chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
+  .dp__chip--more { border-style: dashed; color: var(--accent-text); }
+  .dp__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); transition: opacity 0.14s; }
+  .dp__grid.is-out { opacity: 0; }
+  .dp__card { animation: dp-in 0.4s var(--ease-out, ease-out) both; animation-delay: calc(var(--n) * 45ms); }
+  @keyframes dp-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .dp__link { display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; height: 100%; padding: 1rem; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface); color: inherit; text-decoration: none; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+  .dp__link.has-cover { padding-top: 0; }
+  .dp__link:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -18px rgb(92 15 40 / 0.5); border-color: var(--accent); }
+  .dp__link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .dp__cover { display: block; aspect-ratio: 16 / 9; margin: 0 -1rem; overflow: hidden; background: var(--surface-2); }
+  .dp__cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+  .dp__link:hover .dp__cover img { transform: scale(1.04); }
+  .dp__head-row { display: flex; align-items: flex-start; gap: 0.75rem; min-width: 0; }
+  .dp__logo { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--brand-soft); color: var(--accent); font-weight: 800; overflow: hidden; }
+  .dp__logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .dp__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .dp__name { font-weight: 750; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .dp__meta { font-size: 0.86rem; color: var(--text-muted); }
+  .dp__status { align-self: flex-start; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--surface-2); font-size: 0.8rem; font-weight: 650; color: var(--text-muted); }
+  .dp__status.is-reviewed { background: #e6f3e8; color: #1d5a2c; }
+  .dp__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+  .dp__foot p { margin: 0; color: var(--text-muted); font-size: 0.9rem; max-width: 36rem; }
+  @media (min-width: 640px) { .dp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+  @media (min-width: 1000px) { .dp__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
+  @media (max-width: 479px) { .dp__foot .btn { width: 100%; } .dp__link { padding: 0.85rem; } .dp__cover { margin: 0 -0.85rem; } .dp__logo { width: 40px; height: 40px; border-radius: 12px; } .dp__name { font-size: 0.95rem; } }
+  @media (prefers-reduced-motion: reduce) { .dp__card { animation: none; } .dp__grid { transition: none; } .dp__link, .dp__chip, .dp__cover img { transition: none; } .dp__link:hover, .dp__chip:hover { transform: none; } .dp__link:hover .dp__cover img { transform: none; } }
+</style>

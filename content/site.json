@@ -1274,6 +1274,19 @@
       }
     ]
   },
+  "directoryPreview": {
+    "_note": "Business directory preview: up to eight published businesses from the app's public feed, hidden when the feed is empty or unavailable.",
+    "label": "Business directory",
+    "heading": "Meet businesses on INOK",
+    "text": "A few published businesses. Browse the full directory without signing in.",
+    "all": "All",
+    "more": "More categories",
+    "explore": "Explore all businesses",
+    "reviewed": "Reviewed by INOK",
+    "notReviewed": "Not reviewed yet",
+    "filterLabel": "Filter businesses by category",
+    "reviewNote": "Review status shows whether INOK has reviewed the business's submitted information. It is not government certification."
+  },
   "directoryPromo": {
     "_note": "Closing section before the footer. The platform is in early onboarding: no counts, no claims of active suppliers or activity.",
     "label": "The INOK Directory",

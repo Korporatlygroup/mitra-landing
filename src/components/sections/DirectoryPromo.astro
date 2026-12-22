@@ -2,7 +2,6 @@
 // Closing call into the INOK directory, just before the footer.
 import { getSite } from '../../lib/site';
 import Icon from '../Icon.astro';
-import { appUrlFor } from '../../lib/content';
 const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
 const site = getSite(locale);
 
@@ -27,7 +26,6 @@ type IconName = Parameters<typeof Icon>[0]['name'];
       ))}
     </ul>
     <div class="promo__foot">
-      <a class="btn btn--dark" href={appUrlFor(promo.cta.path, locale)} rel="noopener">{promo.cta.label}<Icon name="arrow" /></a>
       <p>{promo.note}</p>
     </div>
   </div>
@@ -47,5 +45,4 @@ type IconName = Parameters<typeof Icon>[0]['name'];
   .promo__foot p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
   @media (min-width: 620px) { .promo__grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1000px) { .promo__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
-  @media (max-width: 559px) { .promo__foot .btn { width: 100%; } }
 </style>
