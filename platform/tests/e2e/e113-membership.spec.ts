@@ -14,12 +14,9 @@ test('E113 pricing page is public, shows both plans and the nav item in Bahasa M
   await expectNoHorizontalScroll(page);
 });
 
-test('E113 FAQ accordion opens with aria-expanded', async ({ page }) => {
+test('E113 the pricing page has no FAQ', async ({ page }) => {
   await page.goto('/en/membership');
-  const first = page.locator('button.faq-trigger').first();
-  await expect(first).toHaveAttribute('aria-expanded', 'false');
-  await first.click();
-  await expect(first).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('button.faq-trigger')).toHaveCount(0);
 });
 
 test('E113 founding button keeps the plan through sign-in and lands on membership settings', async ({ page }) => {

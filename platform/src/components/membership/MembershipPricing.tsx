@@ -1,17 +1,21 @@
+import { Building2, ClipboardCheck, BookOpen, Landmark, MessageSquareText, Search, Target, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import FaqAccordion from './FaqAccordion';
-import { faqGroups, faqTitle } from '@/content/faq/membership-faq';
-import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import { BENEFIT_KEYS, PLAN_KEYS, type PlanKey } from '@/lib/membership/plans';
 import { planHref } from '@/lib/membership/redirect';
+import MemMotion from './MemMotion';
 
-/** The two membership cards (same benefits on both) and the FAQ. Public, no client JS: animation is CSS only and reduced-motion safe. */
+const BENEFIT_ICON: Record<(typeof BENEFIT_KEYS)[number], LucideIcon> = {
+  profile: Building2, discover: Search, government: Landmark, matching: Target, messaging: MessageSquareText, readiness: ClipboardCheck, resources: BookOpen,
+};
+
+/** The two membership cards (same benefits on both). Public, CSS plus one small IntersectionObserver for the reveal; reduced-motion safe. */
 export default async function MembershipPricing({ locale, signedIn }: { locale: string; signedIn: boolean }) {
   const t = await getTranslations({ locale, namespace: 'membership' });
   return (
-    <div className="mem">
-      <header className="mem-head">
+    <div className="mem wide">
+      <MemMotion />
+      <header className="mem-head" data-reveal>
         <h1 className="mem-h1">
           {t('heading1')} <span>{t('heading2')}</span>
         </h1>
@@ -19,7 +23,7 @@ export default async function MembershipPricing({ locale, signedIn }: { locale: 
       </header>
       <ul className="mem-cards" aria-label={t('plansLabel')}>
         {PLAN_KEYS.map((k: PlanKey, i) => (
-          <li key={k} className={`mem-card mem-${k}`} style={{ animationDelay: `${i * 120}ms` }} data-testid={`plan-${k}`}>
+          <li key={k} className={`mem-card mem-${k}`} data-reveal style={{ '--d': i * 140 } as React.CSSProperties} data-testid={`plan-${k}`}>
             <div className="mem-top">
               <div className="mem-row">
                 <h2 className="mem-name">{t(`${k}.name`)}</h2>
@@ -32,12 +36,15 @@ export default async function MembershipPricing({ locale, signedIn }: { locale: 
               <p className="mem-blurb">{t(`${k}.blurb`)}</p>
             </div>
             <ul className="mem-list">
-              {BENEFIT_KEYS.map((b) => (
-                <li key={b}>
-                  <Icon name="check" size={16} stroke={2.4} className="mem-tick" />
-                  <span>{t(`benefits.${b}`)}</span>
-                </li>
-              ))}
+              {BENEFIT_KEYS.map((b) => {
+                const Ic = BENEFIT_ICON[b];
+                return (
+                  <li key={b}>
+                    <Ic size={18} strokeWidth={1.9} className="mem-tick" aria-hidden="true" />
+                    <span>{t(`benefits.${b}`)}</span>
+                  </li>
+                );
+              })}
             </ul>
             <Link href={planHref(k, signedIn, locale)} className={`mem-btn ${k === 'founding' ? 'mem-btn-primary' : 'mem-btn-outline'}`} data-testid={`plan-cta-${k}`}>
               {t(`${k}.cta`)} <span aria-hidden="true" className="mem-arrow">→</span>
@@ -46,13 +53,7 @@ export default async function MembershipPricing({ locale, signedIn }: { locale: 
           </li>
         ))}
       </ul>
-      <p className="mem-foot">
-        <Icon name="shield" size={16} /> {t('footnote')}
-      </p>
-      <section className="mem-faq" aria-labelledby="mem-faq-h">
-        <h2 id="mem-faq-h">{faqTitle(locale)}</h2>
-        <FaqAccordion groups={faqGroups(locale)} />
-      </section>
+      <p className="mem-foot">{t('footnote')}</p>
     </div>
   );
 }

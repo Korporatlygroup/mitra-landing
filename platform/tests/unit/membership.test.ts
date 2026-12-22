@@ -40,15 +40,3 @@ describe('membership messages', () => {
     expect(((MESSAGES.ms as Record<string, Record<string, string>>).membership).nav).toBe('Harga & Keahlian');
   });
 });
-
-import { faqGroups, faqTitle } from '@/content/faq/membership-faq';
-describe('shared FAQ', () => {
-  it('has 15 questions in four groups, all four languages filled', () => {
-    for (const l of ['en', 'ms', 'ta', 'zh-Hans']) {
-      const g = faqGroups(l);
-      expect(g.map((x) => x.items.length)).toEqual([5, 3, 2, 5]);
-      for (const i of g.flatMap((x) => x.items)) { expect(i.q.length).toBeGreaterThan(5); expect(i.a.length).toBeGreaterThan(10); }
-    }
-    expect(faqTitle('ms')).toBe('Soalan Lazim');
-  });
-});
