@@ -39,13 +39,13 @@ test('sidebar keeps 248px across modules, collapses only on request, remembers i
     await a.page.getByRole('button', { name: t('ws.collapse') }).click();
     await expect.poll(width).toBe(248);
   });
-  await a.check('prod-shell', 'Programmes & Opportunities: title, four filter cards, tabs, how it works, news, independence notice', async () => {
+  await a.check('prod-shell', 'Programmes & Opportunities: title, four filter cards, tabs, how it works, news', async () => {
     await a.goto('/en/business-help');
     await expect(a.page.getByRole('heading', { level: 1, name: t('gov.opps.title') })).toBeVisible();
     for (const k of ['cardRec', 'cardNew', 'cardClosing', 'cardSaved']) await expect(a.page.locator('.opps-card').filter({ hasText: t(`gov.opps.${k}`) })).toBeVisible();
     for (const k of ['tabAll', 'tabRec', 'tabSaved']) await expect(a.page.getByRole('link', { name: t(`gov.opps.${k}`), exact: true })).toBeVisible();
     await expect(a.page.getByRole('heading', { name: t('gov.opps.howTitle') })).toBeVisible();
-    await expect(a.page.locator('main')).toContainText(t('gov.independent'));
+    await expect(a.page.locator('main')).not.toContainText(t('gov.independent')); // the sentence was removed by owner decision
   });
   await a.check('prod-shell', 'the saved list opens without asking for a business', async () => {
     await a.goto('/en/business-help/saved');

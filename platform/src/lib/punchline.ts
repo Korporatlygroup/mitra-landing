@@ -13,11 +13,20 @@ const slugOf = (path: string) => (/^\/business-help\/(?!opportunities\/)([a-z0-9
  * never a cut-off fragment.
  */
 export function firstSentence(summary: string | null | undefined): string | null {
-  const s = (summary ?? '').trim();
-  if (!s) return null;
-  const m = /^(.+?[.!?])(\s|$)/.exec(s.endsWith('…') ? s.slice(0, -1) : s);
-  const one = m ? m[1]! : s.endsWith('…') ? null : /[.!?]$/.test(s) ? s : `${s}.`;
-  return one && one.length <= MAX && !one.includes('…') ? one : null;
+  const raw = (summary ?? '').trim();
+  if (!raw) return null;
+  const cut = raw.endsWith('…') || raw.endsWith('...'); // the database snippet was shortened: only text before the cut is trustworthy
+  const s = raw.replace(/(…|\.\.\.)$/, '').trim();
+  const m = /^(.+?[.!?])(\s|$)/.exec(s);
+  if (m && !(cut && m[0].length === s.length && !/[.!?]$/.test(raw))) {
+    if (m[1]!.length <= MAX) return m[1]!;
+  } else if (!cut && s.length <= MAX) return /[.!?]$/.test(s) ? s : `${s}.`;
+  // Too long for one line: the longest complete clause (ends at a comma, semicolon or colon) that fits, else nothing. Never a cut-off fragment.
+  const limit = Math.min(MAX, s.length - 1);
+  let at = -1;
+  for (const mm of s.slice(0, limit + 1).matchAll(/[,;:]\s/g)) at = mm.index!;
+  const clause = at >= 30 ? s.slice(0, at).trim() : '';
+  return clause ? `${clause}.` : null;
 }
 
 /**

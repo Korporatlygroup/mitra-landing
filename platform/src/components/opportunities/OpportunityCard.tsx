@@ -5,6 +5,7 @@ import SharedCard, { type OpportunityKind } from '@/components/shared/opportunit
 import { daysLeft, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
 import { punchline } from '@/lib/punchline';
 import './opportunities.css';
+import { assignPhotos } from '@/lib/opportunity-photos';
 import { AgencyMetadata, TypePhoto, DeadlineIndicator, FundingSummary, LucideIcon, TYPE_ICON } from './parts';
 
 /** The shared card has seven kinds; articles are shown as announcements, labelled "News". */
@@ -14,7 +15,7 @@ const KIND: Record<PublicOpportunityType, OpportunityKind> = { grant: 'grant', p
  * The public card is the shared opportunity card (platform/src/components/shared/opportunity) with a lock cue under the facts.
  * Only approved public fields are passed in. Use inside a <ul>.
  */
-export default async function OpportunityCard({ item, locale }: { item: PublicOpportunity; locale: string }) {
+export default async function OpportunityCard({ item, locale, photoKey }: { item: PublicOpportunity; locale: string; photoKey?: string }) {
   const t = await getTranslations({ locale, namespace: 'pubopp' });
   const fmt = await getFormatter({ locale });
   const day = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: d.length === 10 ? 'UTC' : 'Asia/Kuala_Lumpur' });
@@ -38,7 +39,7 @@ export default async function OpportunityCard({ item, locale }: { item: PublicOp
       headline={money ? <><span className="xopp-fl">{t('funding.short')}</span> {money}</> : null}
       summary={punchline(item, locale)}
       facts={facts}
-      media={<TypePhoto type={item.type} seed={item.path} text={[item.title, item.summary, item.provider].join(' ')} locale={locale} cover={item.cover} />}
+      media={<TypePhoto type={item.type} seed={item.path} text={[item.title, item.summary, item.provider].join(' ')} photoKey={photoKey} locale={locale} cover={item.cover} />}
       viewLabel={t('card.read')}
       extra={item.type === 'news' ? null : <p className="xopp-lock"><Lock size={14} aria-hidden="true" />{t('card.lock')}</p>}
     />
@@ -70,10 +71,11 @@ export async function FeaturedOpportunity({ item, locale }: { item: PublicOpport
 }
 
 /** A responsive grid of shared cards: 3 columns on desktop, 2 on tablet, 1 on mobile. */
-export function OpportunityGrid({ items, locale, label }: { items: PublicOpportunity[]; locale: string; label: string }) {
+export function OpportunityGrid({ items, locale, label, exclude }: { items: PublicOpportunity[]; locale: string; label: string; exclude?: string[] }) {
+  const photos = assignPhotos(items, exclude);
   return (
     <ul className="xopp-grid" aria-label={label}>
-      {items.map((item) => <OpportunityCard key={item.path} item={item} locale={locale} />)}
+      {items.map((item) => <OpportunityCard key={item.path} item={item} locale={locale} photoKey={photos[item.path]} />)}
     </ul>
   );
 }

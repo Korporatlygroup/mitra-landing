@@ -105,4 +105,30 @@ export function photoFor(type: PublicOpportunityType, seed: string, text = ''): 
   const set = topic ? PHOTOS[topic] : (SET[type] ?? []).flatMap((g) => PHOTOS[g] ?? []);
   return set?.length ? set[hash(seed) % set.length]! : null;
 }
+/** Candidate photos for a record, best first: its topic or type group, then the other topical groups (rotated by its hash) so a busy list never has to repeat. */
+function candidates(type: PublicOpportunityType, seed: string, text: string): OpportunityPhoto[] {
+  const topic = type === 'event' || type === 'tender' ? undefined : TOPICS.find(([, re]) => re.test(text))?.[0];
+  const own = topic ? PHOTOS[topic] ?? [] : (SET[type] ?? []).flatMap((g) => PHOTOS[g] ?? []);
+  const rot = (a: OpportunityPhoto[]) => (a.length ? [...a.slice(hash(seed) % a.length), ...a.slice(0, hash(seed) % a.length)] : a);
+  const near = type === 'event' || type === 'tender' ? [] : TOPICS.map(([g]) => g).filter((g) => g !== topic).flatMap((g) => PHOTOS[g] ?? []);
+  return [...rot(own), ...rot(near)];
+}
+
+/**
+ * Photos for a whole list: topical and stable, and never the same picture twice within the view (or the `exclude` keys, such as the page's hero).
+ * Items take their best unused candidate in list order; only when every candidate is used does a picture repeat.
+ */
+export function assignPhotos(items: Array<{ path: string; type: PublicOpportunityType; title: string; summary: string | null; provider: string | null }>, exclude: string[] = []): Record<string, string> {
+  const used = new Set(exclude);
+  const out: Record<string, string> = {};
+  for (const it of items) {
+    const c = candidates(it.type, it.path, [it.title, it.summary, it.provider].join(' '));
+    const pick = c.find((p) => !used.has(p.key)) ?? c[0];
+    if (pick) { out[it.path] = pick.key; used.add(pick.key); }
+  }
+  return out;
+}
+
+export const photoByKey = (key: string): OpportunityPhoto | null => Object.values(PHOTOS).flat().find((p) => p.key === key) ?? null;
+
 export const photoSrc = (key: string, w: 480 | 960 | 1440, ext: 'avif' | 'webp') => `/opportunity-photos/${key}-${w}.${ext}`;
