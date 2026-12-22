@@ -3,45 +3,20 @@
 // on the server, what a visitor or a member may see there. Copy comes from site.json.
 import { getSite } from '../../lib/site';
 import Icon from '../Icon.astro';
+type IconName = Parameters<typeof Icon>[0]['name'];
 import { appUrlFor } from '../../lib/content';
 import { formatDay, opportunities } from '../../lib/opportunities';
 const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
 const site = getSite(locale);
 
 const o = site.opportunities;
+const typeLabels = o.types as Record<string, string>;
 // The app has ms, en and ta; Simplified Chinese visitors land on the English page.
 const appLocale = locale === 'ms' || locale === 'ta' ? locale : 'en';
 const go = (url: string) => url.replace('/en/business-help/', `/${appLocale}/business-help/`);
-const icons = { grant: 'landmark', financing: 'landmark', training: 'user', event: 'globe', tender: 'news', resource: 'news', announcement: 'news', programme: 'landmark' } as const;
-// Photo groups (public/opportunity-photos): topical groups chosen from the record's own words, then the type's group. Same rules as the app.
-const groups: Record<string, number> = { tech: 2, manufacturing: 2, food: 2, agriculture: 2, trade: 2, women: 2, youth: 2, energy: 2, financing: 4, training: 4, event: 1, tender: 1, resource: 4 };
-const topics: Array<[string, RegExp]> = [
-  ['women', /\b(women|woman|wanita|female|lady|puan)\b/i],
-  ['youth', /\b(youth|belia|graduate|graduan|school-leaver|young|tunas|undergraduate)\b/i],
-  ['energy', /(energy|solar|renewable|hydrogen|low-carbon|ccus|electric mobility)/i],
-  ['agriculture', /(agricultur|agropreneur|agro|farm|agri-?food|agritech|fisher|livestock|food security|bio-economy|tani\b)/i],
-  ['food', /(\bfood\b|halal|hawker|penjaja|restaurant|beverage|f&b|catering)/i],
-  ['tech', /(\bai\b|artificial intelligence|digital|technolog|software|semiconductor|chip design|cradle|mdec|mosti|pre-seed|pre-commerciali|startup|start-up|innovation)/i],
-  ['manufacturing', /(manufactur|industr|machinery|factory|automation|equipment)/i],
-  ['trade', /(export|matrade|logistic|transport|shipping|warehouse|market development|trade fair)/i],
-];
-const byType: Record<string, string[]> = { grant: ['youth', 'tech', 'trade'], programme: ['youth', 'tech', 'trade'], financing: ['financing'], training: ['training'], event: ['event'], tender: ['tender'], resource: ['resource'] };
-// One picture per card, stable for a record and never repeated within the strip: best unused candidate in list order, topical group first, then neighbouring groups.
-const hash = (str: string) => [...str].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-const keysOf = (g: string) => Array.from({ length: groups[g] ?? 0 }, (_, n) => `${g}-${n + 1}`);
-const rot = (a: string[], seed: string) => (a.length ? [...a.slice(hash(seed) % a.length), ...a.slice(0, hash(seed) % a.length)] : a);
-const used = new Set<string>();
-const chosen = new Map<string, string>();
-for (const i of opportunities) {
-  const words = `${i.title} ${i.summary ?? ''} ${i.provider ?? ''}`;
-  const fixed = i.type === 'event' || i.type === 'tender';
-  const topic = fixed ? undefined : topics.find(([, re]) => re.test(words))?.[0];
-  const own = (topic ? [topic] : byType[i.type] ?? []).flatMap(keysOf);
-  const near = fixed ? [] : topics.map(([g]) => g).filter((g) => g !== topic).flatMap(keysOf);
-  const c = [...rot(own, i.url), ...rot(near, i.url)];
-  const k = c.find((x) => !used.has(x)) ?? c[0];
-  if (k) { used.add(k); chosen.set(i.url, k); }
-}
+const icons: Record<string, IconName> = { grant: 'landmark', financing: 'landmark', training: 'user', event: 'globe', tender: 'news', resource: 'news', announcement: 'news', programme: 'landmark' } as const;
+import { assignPhotos } from '../../lib/opp-photos';
+const chosen = assignPhotos(opportunities);
 const pick = (i: { url: string }) => chosen.get(i.url) ?? null;
 import credits from '../../../public/opportunity-photos/credits.json';
 const altOf = (k: string) => credits.photos.find((x: { key: string }) => x.key === k)?.alt ?? '';
@@ -58,7 +33,7 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
       <p class="lead">{o.text}</p>
     </div>
 
-      <ul class="opps__list">
+      <ul class="opps__list" id="opps-list">
         {opportunities.map((i) => (
           <li class="opps__card">
             <span class="opps__photo">
@@ -72,7 +47,7 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
                 <span class="opps__fallback" aria-hidden="true"><Icon name={icons[i.type]} size={44} /></span>
               )}
             </span>
-            <p class="opps__type"><Icon name={icons[i.type]} size={18} />{o.types[i.type]}</p>
+            <p class="opps__type"><Icon name={icons[i.type]} size={18} />{typeLabels[i.type]}</p>
             <h3><a href={go(i.url)} rel="noopener">{i.title}</a></h3>
             {i.provider && <p class="opps__provider">{i.provider}</p>}
             {(i.fundingMax ?? i.fundingMin) !== null && (
@@ -89,6 +64,22 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
         ))}
       </ul>
 
+    <!-- Cards are rebuilt from the live feed in the browser (same markup, cloned from this template); the static cards above are the fallback. -->
+    <template id="opps-card">
+      <li class="opps__card">
+        <span class="opps__photo"><picture><source type="image/avif" /><source type="image/webp" /><img width="480" height="270" loading="lazy" decoding="async" alt="" /></picture><span class="opps__fallback" aria-hidden="true" hidden></span></span>
+        <p class="opps__type"><span data-i></span><span data-t></span></p>
+        <h3><a rel="noopener"></a></h3>
+        <p class="opps__provider"></p>
+        <p class="opps__funding"><span class="opps__fl">{o.funding}</span><span data-v></span></p>
+        <p class="opps__summary"></p>
+        <p class="opps__date"><span data-d></span>: <time></time></p>
+        <p class="opps__more" aria-hidden="true">{o.read}<Icon name="arrow" size={16} /></p>
+      </li>
+    </template>
+    <template id="opps-icons">{Object.values(icons).filter((v, n, a) => a.indexOf(v) === n).map((n) => <span data-icon={n}><Icon name={n} size={18} /></span>)}</template>
+    <script type="application/json" id="opps-cfg" set:html={JSON.stringify({ origin: site.app.origin, locale, appLocale, types: o.types, icons, upTo: o.upTo, closes: o.dates.closes, opens: o.dates.opens, starts: o.dates.starts, alts: Object.fromEntries(credits.photos.map((x: { key: string; alt: string }) => [x.key, x.alt])) })} />
+
     <div class="opps__foot">
       <a class="btn btn--dark" href={appUrlFor(o.browse.path, locale)} rel="noopener">{o.browse.label}<Icon name="arrow" /></a>
       <a class="btn opps__ghost" href={appUrlFor(o.join.path, locale)} rel="noopener">{o.join.label}</a>
@@ -96,6 +87,80 @@ const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
   </div>
 </section>
 )}
+
+<script>
+  // Runtime refresh: fetch the app's public feed (CORS-allowed for this site, 5-minute cache) and rebuild the cards only when it differs from the
+  // static ones, so the layout never shifts on an unchanged catalogue. Any failure leaves the build-time cards exactly as they are.
+  import { parseFeed, formatDay } from '../../lib/opp-parse';
+  import { assignPhotos } from '../../lib/opp-photos';
+
+  const list = document.getElementById('opps-list');
+  const cfgEl = document.getElementById('opps-cfg');
+  const card = document.getElementById('opps-card') as HTMLTemplateElement | null;
+  const icons = document.getElementById('opps-icons') as HTMLTemplateElement | null;
+  if (list && cfgEl?.textContent && card && icons) run().catch(() => {});
+
+  async function run() {
+    const cfg = JSON.parse(cfgEl!.textContent!);
+    const url = `${cfg.origin}/api/v1/public/opportunities?limit=6&funded=1`;
+    const KEY = 'inok-opps-v1';
+    let body: unknown = null;
+    try {
+      const c = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
+      if (c && Date.now() - c.at < 300_000) body = c.body;
+    } catch { /* storage unavailable */ }
+    if (!body) {
+      const res = await fetch(url, { headers: { accept: 'application/json' }, credentials: 'omit' });
+      if (!res.ok) return;
+      body = await res.json();
+      try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), body })); } catch { /* ignore */ }
+    }
+    const items = parseFeed(body, cfg.origin, Object.keys(cfg.types));
+    if (!items.length) return;
+    const go = (u: string) => u.replace('/en/business-help/', `/${cfg.appLocale}/business-help/`);
+    const photos = assignPhotos(items);
+    const rm = (n: number) => `RM\u00a0${n.toLocaleString('en-MY')}`;
+    const frag = document.createDocumentFragment();
+    for (const i of items) {
+      const li = (card!.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+      const key = photos.get(i.url);
+      const photo = li.querySelector('.opps__photo')!;
+      const iconName = cfg.icons[i.type] as string;
+      const icon = icons!.content.querySelector(`[data-icon="${iconName}"] svg`)?.cloneNode(true);
+      if (key) {
+        const [av, wp] = Array.from(photo.querySelectorAll('source'));
+        const set = (e: string) => `/opportunity-photos/${key}-480.${e} 480w, /opportunity-photos/${key}-960.${e} 960w`;
+        av!.setAttribute('srcset', set('avif')); av!.setAttribute('sizes', '(max-width: 759px) 100vw, 33vw');
+        wp!.setAttribute('srcset', set('webp')); wp!.setAttribute('sizes', '(max-width: 759px) 100vw, 33vw');
+        const img = photo.querySelector('img')!; img.src = `/opportunity-photos/${key}-480.webp`; img.alt = cfg.alts[key] ?? '';
+      } else {
+        photo.querySelector('picture')!.remove();
+        const fb = photo.querySelector<HTMLElement>('.opps__fallback')!; fb.hidden = false; if (icon) fb.append(icon.cloneNode(true));
+      }
+      if (icon) li.querySelector('[data-i]')!.replaceWith(icon);
+      li.querySelector('[data-t]')!.textContent = cfg.types[i.type] ?? i.type;
+      const a = li.querySelector('h3 a')!; a.setAttribute('href', go(i.url)); a.textContent = i.title;
+      const set = (sel: string, v: string | null) => { const e = li.querySelector(sel)!; if (v) e.textContent = v; else e.remove(); };
+      set('.opps__provider', i.provider);
+      set('.opps__summary', i.punchlines[cfg.locale] ?? i.punchline);
+      const f = i.fundingMax ?? i.fundingMin;
+      if (f === null) li.querySelector('.opps__funding')!.remove();
+      else li.querySelector('[data-v]')!.textContent = i.fundingMin !== null && i.fundingMax !== null && i.fundingMin !== i.fundingMax ? `${rm(i.fundingMin)} \u2013 ${rm(i.fundingMax)}` : i.fundingMax !== null ? `${cfg.upTo} ${rm(i.fundingMax)}` : `${rm(i.fundingMin!)}`;
+      const dateEl = li.querySelector('.opps__date')!;
+      const d = i.closesOn ?? i.startsOn;
+      if (!d) dateEl.remove();
+      else {
+        li.querySelector('[data-d]')!.textContent = i.closesOn ? cfg.closes : i.type === 'event' || i.type === 'announcement' ? cfg.starts : cfg.opens;
+        const t = li.querySelector('time')!; t.setAttribute('datetime', d); t.textContent = formatDay(d);
+      }
+      frag.append(li);
+    }
+    // Compare what is shown with what the feed says; replace only on a real difference.
+    const shown = Array.from(list!.children).map((c) => (c.textContent ?? '').replace(/\s+/g, ' ').trim()).join('~');
+    const next = Array.from(frag.children).map((c) => (c.textContent ?? '').replace(/\s+/g, ' ').trim()).join('~');
+    if (shown !== next) list!.replaceChildren(frag);
+  }
+</script>
 
 <style>
   .opps { padding-block: var(--section-y); background: var(--surface-2); scroll-margin-top: var(--nav-h); }

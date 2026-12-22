@@ -451,17 +451,5 @@
     "a": "请使用 INOK 的帮助中心、联系或问题报告功能获取指引并报告问题。我们鼓励创始会员分享反馈，帮助完善平台。"
    }
   ]
- },
- "directoryPreview": {
-  "label": "商业名录",
-  "heading": "认识 INOK 上的企业",
-  "text": "几家已发布的企业。无需登录即可浏览完整名录。",
-  "all": "全部",
-  "more": "更多类别",
-  "explore": "浏览所有企业",
-  "reviewed": "已由 INOK 审核",
-  "notReviewed": "尚未审核",
-  "filterLabel": "按类别筛选企业",
-  "reviewNote": "审核状态显示 INOK 是否已审核该企业提交的信息。这不是政府认证。"
  }
 }
