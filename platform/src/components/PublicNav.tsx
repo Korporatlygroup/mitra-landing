@@ -8,9 +8,9 @@ export default function PublicNav({ mainSiteUrl }: { mainSiteUrl: string }) {
   const t = useTranslations();
   const path = usePathname();
   const items = [
-    { href: '/directory', label: t('nav.find') },
-    { href: '/business-help', label: t('common.navOpportunities') },
-    { href: '/news', label: t('news.nav') },
+    { href: '/opportunities', label: t('nav.opportunities') },
+    { href: '/news', label: t('nav.insights') },
+    { href: '/directory', label: t('nav.explore') },
     { href: '/membership', label: t('membership.nav') },
   ];
   return (

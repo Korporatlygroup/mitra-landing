@@ -101,9 +101,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <span className="mut" style={{ fontSize: '0.8125rem' }}>
                   {t('home2.floatBizMeta')}
                 </span>
-                <span style={{ display: 'flex', gap: 6, marginTop: 4 }}>
-                  <Tag tone="green">{t('dir2.reviewedTag')}</Tag>
-                </span>
               </div>
             </div>
             <div className="float f2">

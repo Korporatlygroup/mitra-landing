@@ -28,7 +28,7 @@ test.describe('public site', () => {
   test('home search, category tile, directory filters and the language switch', async ({ page }) => {
     await page.goto('/en');
     await expect(page.getByRole('heading', { level: 1 })).toContainText(t('home2.heroA'));
-    await expect(page.getByRole('link', { name: t('nav.find'), exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: t('nav.explore'), exact: true })).toBeVisible();
     await page.getByRole('searchbox').first().fill('uniform').catch(() => undefined);
     await page.locator('input[name=q]').first().fill('uniform');
     await page.getByRole('button', { name: t('home2.search'), exact: true }).click();
