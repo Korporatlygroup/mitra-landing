@@ -73,3 +73,32 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.public_programme_funding(text[]) from public, anon, authenticated;
 grant execute on function public.public_programme_funding(text[]) to anon, authenticated;
+
+-- Security fix found while verifying 299: migration 295 returned the official APPLICATION link to anonymous callers through
+-- gov_public_programme / gov_list_public_programmes. Application guidance is members-only, so the public projection now returns null for it
+-- (column kept, so the signature and callers are unchanged). The public information link is unchanged.
+create or replace function private.gov_public_programme_rows()
+returns table (id uuid, slug text, name text, description text, agency_name text, agency_domain text,
+  category text, funding_type text, beneficiary_type text, sectors jsonb, states jsonb, benefits jsonb,
+  application_status text, opens_on date, closes_on date, official_info_url text,
+  official_application_url text, last_verified_at timestamptz, updated_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select p.id, p.slug, p.name, nullif(v.data ->> 'description', ''), a.name, a.domain,
+    nullif(v.data ->> 'category', ''), nullif(v.data ->> 'funding_type', ''),
+    nullif(v.data ->> 'beneficiary_type', ''),
+    case when jsonb_typeof(v.data -> 'sectors') = 'array' then v.data -> 'sectors' else '[]'::jsonb end,
+    case when jsonb_typeof(v.data -> 'states') = 'array' then v.data -> 'states' else '[]'::jsonb end,
+    '[]'::jsonb,
+    case when p.application_status in ('open', 'upcoming')
+      and (p.last_checked_at is null or p.last_checked_at < now() - make_interval(hours => s.freshness_hours))
+      then 'unknown' else p.application_status end,
+    p.opens_on, p.closes_on,
+    case when v.data ->> 'info_url' ~ '^https://[^[:space:]]+$' then v.data ->> 'info_url' end,
+    null::text,
+    p.last_verified_at, v.published_at
+  from public.gov_programmes p
+  join public.gov_programme_versions v on v.id = p.current_version_id and v.programme_id = p.id
+  join public.gov_agencies a on a.id = p.agency_id
+  join public.gov_sources s on s.id = p.source_id
+  where p.publication_state = 'published';
+$$;

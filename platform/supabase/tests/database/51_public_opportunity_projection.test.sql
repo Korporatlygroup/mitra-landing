@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(25);
+select plan(34);
 
 insert into public.opportunity_releases(id,source_sha256,record_count) values('r_pub_proj',repeat('a',64),9);
 insert into public.opportunity_research(release_id,kind,external_id,payload,payload_sha256,disposition,reason,reviewed_by,reviewed_at,review_until) values
@@ -60,5 +60,23 @@ select is((select currency from public.public_programme_funding(array['r-pub-fun
 select is((select count(*) from public.public_programme_funding(array['r-pub-fund-unverified'])),0::bigint,'unverified: no amount');
 select is((select count(*) from public.public_programme_funding(array['r-pub-fund-hidden'])),0::bigint,'unpublished: no amount');
 select throws_ok('select count(*) from public.gov_programmes','42501',null,'anon still cannot read the programme table');
+-- Restricted programme data must not reach anonymous callers through ANY projection (verification of migration 299, owner condition).
+reset role;
+insert into public.gov_programme_versions (id, programme_id, version_no, data, data_sha256, detection_method) values
+ ('00000000-0000-4000-8000-000000051401','00000000-0000-4000-8000-000000051301',1,
+  jsonb_build_object('description','Public description','info_url','https://example.test/info','application_url','https://example.test/PRIVATE-APPLY','requirements','PRIVATE REQUIREMENTS','documents',jsonb_build_array('PRIVATE DOCUMENT'),'eligibility','PRIVATE ELIGIBILITY','reviewer_notes','PRIVATE NOTE','evidence','PRIVATE EVIDENCE','rules',jsonb_build_array(jsonb_build_object('quote','PRIVATE RULE'))),
+  repeat('9',64),'manual');
+update public.gov_programmes set current_version_id='00000000-0000-4000-8000-000000051401' where id='00000000-0000-4000-8000-000000051301';
+insert into public.opportunity_actions(release_id,action_id,record_id,parent_kind,payload,approved) values('r_pub_proj','a51','r-pub-event','event','{"url":"https://example.test/PRIVATE-ACTION"}',true);
+set local role anon;
+select is((select count(*) from public.gov_public_programme('r-pub-fund-ok')),1::bigint,'the published programme still has a public preview');
+select is((select official_application_url from public.gov_public_programme('r-pub-fund-ok')),null,'anon never receives the official application link (members only)');
+select is((select count(*) from public.gov_public_programme('r-pub-fund-ok') g where to_jsonb(g)::text ilike '%PRIVATE%'),0::bigint,'no requirement, document, note, evidence or rule text in the public programme detail');
+select is((select count(*) from public.gov_list_public_programmes(100, 0) g where to_jsonb(g)::text ilike '%PRIVATE%'),0::bigint,'no restricted text in the public programme list');
+select is((select count(*) from public.public_programme_funding(array['r-pub-fund-ok']) f where to_jsonb(f)::text ilike '%PRIVATE%'),0::bigint,'funding rows carry amounts only');
+select throws_ok('select count(*) from public.gov_programme_versions','42501',null,'anon cannot read programme versions (requirements, documents, application data)');
+select throws_ok('select count(*) from public.opportunity_actions','42501',null,'anon cannot read approved action links');
+select is((select count(*) from public.public_programme_funding(array_cat(array(select 'zz' || g from generate_series(1,110) g), array['r-pub-fund-ok']))),0::bigint,'slugs beyond the first 100 are ignored');
+select is((select count(*) from public.public_list_opportunities($$x' or 1=1 --$$, 50)),0::bigint,'an injection-shaped kind matches nothing');
 select * from finish();
 rollback;
