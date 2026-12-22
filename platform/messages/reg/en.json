@@ -2,7 +2,6 @@
   "reg": {
     "primary": {
       "label": "Primary business type",
-      "choose": "Choose your primary business type",
       "help": "Choose the one type that best describes where most of your income comes from. Every business has one primary type."
     },
     "tags": {

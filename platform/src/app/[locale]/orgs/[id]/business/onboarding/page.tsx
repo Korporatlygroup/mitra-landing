@@ -173,7 +173,7 @@ export default async function OnboardingPage({
             groups={categoryGroups(locale, groups, categories)}
             initial={profileCats}
             label={t('reg.primary.label')}
-            chooseLabel={t('reg.primary.choose')}
+            chooseLabel={t('ob.s1.categoryChoose')}
             primaryHint={t('reg.primary.help')}
             tagsLabel={t('reg.tags.label', { n: MAX_BUSINESS_CATEGORIES - 1 })}
             tagsHelp={t('reg.tags.help')}

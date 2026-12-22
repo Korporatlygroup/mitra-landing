@@ -2,7 +2,6 @@
   "reg": {
     "primary": {
       "label": "Jenis perniagaan utama",
-      "choose": "Pilih jenis perniagaan utama anda",
       "help": "Pilih satu jenis yang paling menggambarkan sumber pendapatan utama anda. Setiap perniagaan mempunyai satu jenis utama."
     },
     "tags": {
