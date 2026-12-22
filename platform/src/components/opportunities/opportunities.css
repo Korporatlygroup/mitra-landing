@@ -101,3 +101,22 @@
 .xopp-latest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .xopp-latest-head h2 { margin: 0; }
 .xopp-fl { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+/* Motion: light, CSS only. Cards rise in with a short stagger (this also plays when a category or page changes, as the grid is re-rendered),
+   photographs ease in on hover, category chips fade between states. Switched off for people who ask for reduced motion. */
+@keyframes xopp-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.xopp-grid > li, .xopp-featured { animation: xopp-rise 0.45s ease-out both; }
+.xopp-grid > li:nth-child(2) { animation-delay: 60ms; }
+.xopp-grid > li:nth-child(3) { animation-delay: 120ms; }
+.xopp-grid > li:nth-child(4) { animation-delay: 180ms; }
+.xopp-grid > li:nth-child(5) { animation-delay: 240ms; }
+.xopp-grid > li:nth-child(n+6) { animation-delay: 300ms; }
+.xopp-media img { transition: transform 0.5s ease; }
+.opc:hover .xopp-media img, .xopp-featured:hover .xopp-media img { transform: scale(1.04); }
+.xopp-media { overflow: hidden; }
+.xopp-chip, .xopp-cats a { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .xopp-grid > li, .xopp-featured { animation: none; }
+  .xopp-media img { transition: none; }
+  .opc:hover .xopp-media img, .xopp-featured:hover .xopp-media img { transform: none; }
+}
