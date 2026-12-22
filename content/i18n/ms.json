@@ -30,6 +30,9 @@
   },
   {
    "label": "Hubungi"
+  },
+  {
+   "label": "Harga & Keahlian"
   }
  ],
  "navGroups": {
@@ -340,5 +343,113 @@
   "language": "Bahasa",
   "primary": "Utama",
   "backToTopAria": "kembali ke atas"
+ },
+ "pricing": {
+  "h1": "Mulakan perjalanan perniagaan anda.",
+  "h2": "Berkembang bersama INOK.",
+  "lead": "Bina profil perniagaan anda, berhubung dengan rakan kongsi dan temui peluang, semuanya dalam satu keahlian.",
+  "fName": "Keahlian Pengasas",
+  "fTag": "Akses beta",
+  "fPrice": "RM0",
+  "fPer": "semasa beta",
+  "fAfter": "RM99/tahun selepas beta",
+  "fBlurb": "Mulakan dengan akses ahli penuh dan bantu membentuk INOK.",
+  "fCta": "Cipta profil percuma anda",
+  "fNote": "Tiada kad kredit diperlukan semasa beta. Tiada caj automatik apabila beta tamat.",
+  "sName": "Keahlian Standard",
+  "sTag": "Selepas pelancaran",
+  "sPrice": "RM399",
+  "sPer": "/ tahun",
+  "sAfter": "Keahlian tahunan",
+  "sBlurb": "Akses komuniti dan alat perniagaan yang sama selepas beta.",
+  "sCta": "Daftar minat",
+  "sNote": "Keahlian berbayar belum tersedia. Daftarkan minat anda dan kami akan memaklumkan apabila dibuka.",
+  "b": [
+   "Cipta dan urus profil perniagaan",
+   "Temui perniagaan dan pembekal",
+   "Akses maklumat program kerajaan",
+   "Padanan peluang yang diperibadikan",
+   "Pesanan dan sebut harga perniagaan",
+   "Alat kesediaan perniagaan",
+   "Sumber ahli dan pandangan perniagaan"
+  ],
+  "foot": "Penyenaraian perniagaan awam kekal tertakluk kepada proses semakan sedia ada.",
+  "plans": "Pelan keahlian"
+ },
+ "faq": {
+  "title": "Soalan Lazim",
+  "groups": {
+   "about": "Tentang INOK",
+   "membership": "Keahlian dan harga",
+   "government": "Bantuan kerajaan",
+   "directory": "Direktori perniagaan dan sokongan"
+  },
+  "cta": {
+   "h": "Peluang perniagaan anda yang seterusnya bermula di sini.",
+   "p": "Temui hubungan baharu, bantuan kerajaan yang berkaitan dan peluang untuk mengembangkan perniagaan anda.",
+   "b": "Sertai INOK Hari Ini"
+  },
+  "items": [
+   {
+    "q": "Apakah INOK?",
+    "a": "INOK ialah platform perniagaan yang direka untuk membantu usahawan Malaysia menemui bantuan kerajaan, berhubung dengan perniagaan lain dan mengakses sumber untuk mengembangkan syarikat mereka."
+   },
+   {
+    "q": "Mengapakah saya perlu menyertai INOK?",
+    "a": "INOK menghimpunkan rangkaian perniagaan, peluang pembiayaan, padanan program yang diperibadikan dan sumber pembangunan perniagaan dalam satu platform yang mudah."
+   },
+   {
+    "q": "Siapakah yang boleh menyertai INOK?",
+    "a": "Usahawan, perusahaan mikro, kecil dan sederhana, pembekal, penyedia perkhidmatan dan perniagaan layak yang lain boleh mendaftar dan mencipta profil perniagaan, tertakluk kepada keperluan pendaftaran platform."
+   },
+   {
+    "q": "Apakah yang termasuk dalam keahlian saya?",
+    "a": "Keahlian memberikan akses kepada penemuan perniagaan, maklumat bantuan kerajaan, padanan peluang yang diperibadikan, pesanan perniagaan, sebut harga, alat kesediaan perniagaan dan sumber ahli."
+   },
+   {
+    "q": "Apakah program Ahli Pengasas?",
+    "a": "Kohort 1 Ahli Pengasas ialah komuniti beta awal INOK, yang ditujukan kepada kira-kira 20–30 penguji yang membantu menambah baik platform dengan memberikan maklum balas, melaporkan isu dan mencadangkan penambahbaikan."
+   },
+   {
+    "q": "Adakah INOK percuma untuk disertai?",
+    "a": "Ahli pengasas yang layak boleh menyertai dengan RM0 semasa tempoh beta, mencipta profil perniagaan mereka dan mengakses ciri ahli biasa tanpa perlu memberikan kad kredit."
+   },
+   {
+    "q": "Berapakah kos keahlian selepas beta?",
+    "a": "Keahlian pengasas berharga RM99 setahun selepas tempoh beta, berbanding harga keahlian standard RM399 setahun selepas pelancaran."
+   },
+   {
+    "q": "Adakah saya akan dicaj secara automatik selepas tempoh beta?",
+    "a": "Tidak. Keahlian berbayar memerlukan persetujuan nyata anda. Menyertai beta percuma tidak memberi kuasa secara automatik untuk pembayaran pada masa hadapan."
+   },
+   {
+    "q": "Bolehkah INOK membantu saya mencari geran dan pembiayaan kerajaan?",
+    "a": "Ya. INOK menghimpunkan program kerajaan yang telah disemak, peluang pembiayaan dan sumber berkaitan untuk membantu perniagaan menemui sokongan yang ada dan memahami syarat permohonan."
+   },
+   {
+    "q": "Adakah INOK menjamin permohonan geran saya akan diluluskan?",
+    "a": "Tidak. INOK menyediakan maklumat program dan padanan kelayakan secara petunjuk. Agensi kerajaan atau penyedia program yang berkaitan menentukan kelayakan, kelulusan dan pembiayaan."
+   },
+   {
+    "q": "Bagaimanakah saya menyenaraikan perniagaan saya di INOK?",
+    "a": "Cipta akaun, lengkapkan profil perniagaan anda dan serahkan maklumat yang diperlukan. Penyenaraian perniagaan awam tertakluk kepada proses semakan dan kelulusan sedia ada."
+   },
+   {
+    "q": "Bolehkah saya menghubungi perniagaan lain melalui INOK?",
+    "a": "Ya. Ahli berdaftar boleh menemui bakal pembekal, pembeli dan rakan kongsi perniagaan, berkomunikasi melalui platform dan meminta sebut harga menggunakan alat perniagaan yang disediakan."
+   },
+   {
+    "q": "Adakah perniagaan yang disenaraikan di INOK disahkan secara rasmi?",
+    "a": "INOK menyemak maklumat perniagaan yang dihantar dan memaparkan status semakan yang berkenaan. Disenaraikan di INOK tidak secara automatik bermaksud pensijilan kerajaan atau sokongan rasmi."
+   },
+   {
+    "q": "Apakah bahasa yang disokong oleh INOK?",
+    "a": "Bahasa Melayu ialah bahasa utama, dengan Bahasa Inggeris, Tamil dan Cina Ringkas tersedia melalui pemilih bahasa."
+   },
+   {
+    "q": "Bagaimanakah saya boleh mendapatkan bantuan atau memberikan maklum balas?",
+    "a": "Gunakan Pusat Bantuan INOK, ciri hubungi atau lapor masalah untuk mendapatkan panduan dan melaporkan isu. Ahli pengasas digalakkan berkongsi maklum balas untuk membantu menambah baik platform."
+   }
+  ]
  }
 }

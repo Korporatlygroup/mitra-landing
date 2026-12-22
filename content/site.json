@@ -1,6 +1,11 @@
 {
   "_readme": "All copy and figures for the page. Every number must be in docs/plan.md → Verified facts. Items with \"verify\": true stay hidden until the user confirms; items with \"pending\" are rendered as placeholders. Media fields reference ids in media.json.",
-  "ui": { "skip": "Skip to content", "language": "Language", "primary": "Primary", "backToTopAria": "back to top" },
+  "ui": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "primary": "Primary",
+    "backToTopAria": "back to top"
+  },
   "meta": {
     "title": "INOK | Business directory and Digital Marketing Strategist Programme",
     "description": "INOK is a business directory open to every business, and the home of a 26-day digital marketing certification programme delivered by GET Academy, with six days of hands-on training in Ipoh and 20 days of mentored implementation for Malaysian Indian entrepreneurs.",
@@ -56,6 +61,10 @@
     {
       "label": "Contact",
       "href": "#contact"
+    },
+    {
+      "label": "Pricing & Membership",
+      "href": "#pricing"
     }
   ],
   "navGroups": {
@@ -1149,11 +1158,51 @@
     "heading": "Five simple steps to get started",
     "text": "INOK is open to any business. Create an account, add your business, and start looking for the right partners.",
     "steps": [
-      { "icon": "user", "title": "Create an account", "text": "Sign up with your email address. It is free to join.", "cta": { "label": "Create an account", "path": "/en/signup" } },
-      { "icon": "store", "title": "Set up a business profile", "text": "Tell people what your business does, what you offer and how to reach you.", "cta": { "label": "Set up your profile", "path": "/en/signup" } },
-      { "icon": "check", "title": "Submit for review", "text": "Send your profile to the INOK team to be checked before it appears in the directory.", "cta": { "label": "Get started", "path": "/en/signup" } },
-      { "icon": "search", "title": "Discover business opportunities", "text": "Browse the directory by name, category or state to find businesses, products and services.", "cta": { "label": "Explore Businesses", "path": "/en/directory" } },
-      { "icon": "globe", "title": "Connect with buyers and suppliers", "text": "Contact the businesses you find and start a conversation about working together.", "cta": { "label": "Explore Businesses", "path": "/en/directory" } }
+      {
+        "icon": "user",
+        "title": "Create an account",
+        "text": "Sign up with your email address. It is free to join.",
+        "cta": {
+          "label": "Create an account",
+          "path": "/en/signup"
+        }
+      },
+      {
+        "icon": "store",
+        "title": "Set up a business profile",
+        "text": "Tell people what your business does, what you offer and how to reach you.",
+        "cta": {
+          "label": "Set up your profile",
+          "path": "/en/signup"
+        }
+      },
+      {
+        "icon": "check",
+        "title": "Submit for review",
+        "text": "Send your profile to the INOK team to be checked before it appears in the directory.",
+        "cta": {
+          "label": "Get started",
+          "path": "/en/signup"
+        }
+      },
+      {
+        "icon": "search",
+        "title": "Discover business opportunities",
+        "text": "Browse the directory by name, category or state to find businesses, products and services.",
+        "cta": {
+          "label": "Explore Businesses",
+          "path": "/en/directory"
+        }
+      },
+      {
+        "icon": "globe",
+        "title": "Connect with buyers and suppliers",
+        "text": "Contact the businesses you find and start a conversation about working together.",
+        "cta": {
+          "label": "Explore Businesses",
+          "path": "/en/directory"
+        }
+      }
     ],
     "note": "INOK is in early onboarding, and listings are still being added."
   },
@@ -1163,8 +1212,14 @@
     "heading": "See what is open for your business",
     "text": "A few of the grants, financing, training, trade events, tenders and business resources reviewed by the INOK team. The full list is on the opportunities page.",
     "read": "View opportunity",
-    "browse": { "label": "See all business opportunities", "path": "/en/opportunities" },
-    "join": { "label": "Create a free account", "path": "/en/signup?next=%2Fen%2Fbusiness-help" },
+    "browse": {
+      "label": "See all business opportunities",
+      "path": "/en/opportunities"
+    },
+    "join": {
+      "label": "Create a free account",
+      "path": "/en/signup?next=%2Fen%2Fbusiness-help"
+    },
     "empty": {
       "heading": "No opportunities to preview right now",
       "text": "Opportunities appear here after the INOK team has reviewed and published them. You can open Business opportunities in the app at any time."
@@ -1179,8 +1234,23 @@
       "announcement": "Announcement",
       "programme": "Support programme"
     },
-    "dates": { "closes": "Closes", "starts": "Date", "opens": "Opens" },
-    "photo": { "alts": { "grant": "Colourful shophouses on a street corner in Kuala Lumpur", "financing": "Glass and steel office tower seen from below", "training": "A trainer presenting to a small group seated at a table", "event": "A busy trade exhibition hall with many booths", "tender": "Aerial view of a coastal highway interchange beside a city", "resource": "Printed forms and a pen on a wooden desk", "announcement": "The Kuala Lumpur skyline with the Petronas Towers at night", "programme": "Colourful shophouses on a street corner in Kuala Lumpur" } },
+    "dates": {
+      "closes": "Closes",
+      "starts": "Date",
+      "opens": "Opens"
+    },
+    "photo": {
+      "alts": {
+        "grant": "Colourful shophouses on a street corner in Kuala Lumpur",
+        "financing": "Glass and steel office tower seen from below",
+        "training": "A trainer presenting to a small group seated at a table",
+        "event": "A busy trade exhibition hall with many booths",
+        "tender": "Aerial view of a coastal highway interchange beside a city",
+        "resource": "Printed forms and a pen on a wooden desk",
+        "announcement": "The Kuala Lumpur skyline with the Petronas Towers at night",
+        "programme": "Colourful shophouses on a street corner in Kuala Lumpur"
+      }
+    },
     "upTo": "Up to",
     "from": "From",
     "funding": "Funding"
@@ -1192,8 +1262,16 @@
     "text": "The link may be old or mistyped. These will get you back on your way.",
     "homeLabel": "Go to the INOK home page",
     "links": [
-      { "label": "Explore Businesses", "path": "/en/directory", "app": true },
-      { "label": "Business guides", "path": "/guides/", "app": false }
+      {
+        "label": "Explore Businesses",
+        "path": "/en/directory",
+        "app": true
+      },
+      {
+        "label": "Business guides",
+        "path": "/guides/",
+        "app": false
+      }
     ]
   },
   "directoryPromo": {
@@ -1260,5 +1338,143 @@
     },
     "menuLabel": "Menu",
     "appMenuHeading": "INOK marketplace"
+  },
+  "pricing": {
+    "h1": "Start your business journey.",
+    "h2": "Grow together with INOK.",
+    "lead": "Build your business profile, connect with partners and discover opportunities, all in one membership.",
+    "fName": "Founding Membership",
+    "fTag": "Beta access",
+    "fPrice": "RM0",
+    "fPer": "during beta",
+    "fAfter": "RM99/year after beta",
+    "fBlurb": "Get started with full member access and help shape INOK.",
+    "fCta": "Create your free profile",
+    "fNote": "No credit card required during beta. No automatic charge when beta ends.",
+    "sName": "Standard Membership",
+    "sTag": "After launch",
+    "sPrice": "RM399",
+    "sPer": "/ year",
+    "sAfter": "Annual membership",
+    "sBlurb": "Access the same business community and tools after beta.",
+    "sCta": "Register interest",
+    "sNote": "Paid membership is not available yet. Register your interest and we will tell you when it opens.",
+    "b": [
+      "Create and manage a business profile",
+      "Discover businesses and suppliers",
+      "Access government programme information",
+      "Personalised opportunity matching",
+      "Business messaging and quotations",
+      "Business readiness tools",
+      "Member resources and business insights"
+    ],
+    "foot": "Public business listings remain subject to the existing review process.",
+    "plans": "Membership plans"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "groups": {
+      "about": "About INOK",
+      "membership": "Membership and pricing",
+      "government": "Government assistance",
+      "directory": "Business directory and support"
+    },
+    "cta": {
+      "h": "Your next business opportunity starts here.",
+      "p": "Discover new connections, relevant government assistance and opportunities to grow your business.",
+      "b": "Join INOK Today"
+    },
+    "items": [
+      {
+        "group": "about",
+        "id": "q1",
+        "q": "What is INOK?",
+        "a": "INOK is a business platform designed to help Malaysian entrepreneurs discover government assistance, connect with other businesses and access resources to grow their companies."
+      },
+      {
+        "group": "about",
+        "id": "q2",
+        "q": "Why should I join INOK?",
+        "a": "INOK brings business networking, funding opportunities, personalised programme matching and business development resources together in one convenient platform."
+      },
+      {
+        "group": "about",
+        "id": "q3",
+        "q": "Who can join INOK?",
+        "a": "Entrepreneurs, micro, small and medium enterprises, suppliers, service providers and other eligible businesses can register and create a business profile, subject to the platform's registration requirements."
+      },
+      {
+        "group": "about",
+        "id": "q4",
+        "q": "What is included in my membership?",
+        "a": "Membership provides access to business discovery, government assistance information, personalised opportunity matching, business messaging, quotations, business readiness tools and member resources."
+      },
+      {
+        "group": "about",
+        "id": "q5",
+        "q": "What is the Founding Member programme?",
+        "a": "Founding Member Cohort 1 is INOK's initial beta community, intended for approximately 20–30 testers who help improve the platform by providing feedback, reporting issues and suggesting improvements."
+      },
+      {
+        "group": "membership",
+        "id": "q6",
+        "q": "Is INOK free to join?",
+        "a": "Eligible founding members can join for RM0 during the beta period, create their business profiles and access normal member features without providing a credit card."
+      },
+      {
+        "group": "membership",
+        "id": "q7",
+        "q": "How much does membership cost after beta?",
+        "a": "Founding membership costs RM99 per year following the beta period, compared with the standard membership price of RM399 per year after launch."
+      },
+      {
+        "group": "membership",
+        "id": "q8",
+        "q": "Will I be charged automatically after the beta period?",
+        "a": "No. Paid membership requires your explicit agreement. Joining the free beta does not automatically authorise future payments."
+      },
+      {
+        "group": "government",
+        "id": "q9",
+        "q": "Can INOK help me find government grants and financing?",
+        "a": "Yes. INOK brings together reviewed government programmes, financing opportunities and related resources to help businesses discover available support and understand application requirements."
+      },
+      {
+        "group": "government",
+        "id": "q10",
+        "q": "Does INOK guarantee that my grant application will be approved?",
+        "a": "No. INOK provides programme information and indicative eligibility matching. The relevant government agency or programme provider determines eligibility, approval and funding."
+      },
+      {
+        "group": "directory",
+        "id": "q11",
+        "q": "How do I list my business on INOK?",
+        "a": "Create an account, complete your business profile and submit the required information. Public business listings are subject to the existing review and approval process."
+      },
+      {
+        "group": "directory",
+        "id": "q12",
+        "q": "Can I contact other businesses through INOK?",
+        "a": "Yes. Registered members can discover potential suppliers, buyers and business partners, communicate through the platform and request quotations using the available business tools."
+      },
+      {
+        "group": "directory",
+        "id": "q13",
+        "q": "Are businesses listed on INOK officially verified?",
+        "a": "INOK reviews submitted business information and displays the applicable review status. Being listed on INOK does not automatically constitute government certification or official endorsement."
+      },
+      {
+        "group": "directory",
+        "id": "q14",
+        "q": "What languages does INOK support?",
+        "a": "Bahasa Melayu is the primary language, with English, Tamil and Simplified Chinese available through the language selector."
+      },
+      {
+        "group": "directory",
+        "id": "q15",
+        "q": "How can I get help or provide feedback?",
+        "a": "Use INOK's Help Centre, contact or report-a-problem features to receive guidance and report issues. Founding members are encouraged to share feedback to help improve the platform."
+      }
+    ]
   }
 }

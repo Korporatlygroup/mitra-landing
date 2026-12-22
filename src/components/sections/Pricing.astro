@@ -1,0 +1,92 @@
+---
+import { getSite } from '../../lib/site';
+import { appUrlFor } from '../../lib/content';
+import icons from '../../lib/benefit-icons.json';
+const iconOrder = ['building-2', 'search', 'landmark', 'target', 'message-square-text', 'clipboard-check', 'book-open'] as const;
+
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const p = getSite(locale).pricing;
+// Founding: registration with the plan and the return path preserved (the app validates both).
+const foundingHref = appUrlFor(`/en/signup?next=${encodeURIComponent(`/${locale}/settings/membership?plan=founding`)}`, locale);
+const standardHref = appUrlFor('/en/express-interest?plan=standard', locale);
+const plans = [
+  { key: 'founding', name: p.fName, tag: p.fTag, price: p.fPrice, per: p.fPer, after: p.fAfter, blurb: p.fBlurb, cta: p.fCta, note: p.fNote, href: foundingHref, primary: true },
+  { key: 'standard', name: p.sName, tag: p.sTag, price: p.sPrice, per: p.sPer, after: p.sAfter, blurb: p.sBlurb, cta: p.sCta, note: p.sNote, href: standardHref, primary: false },
+];
+---
+
+<section class="pricing section" id="pricing" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="pricing__panel">
+      <header class="pricing__head" data-reveal>
+        <h2 id="pricing-heading">{p.h1} <em>{p.h2}</em></h2>
+        <p>{p.lead}</p>
+      </header>
+      <ul class="pricing__cards" role="list" aria-label={p.plans}>
+        {plans.map((pl, i) => (
+          <li class:list={['plan', `plan--${pl.key}`]} data-reveal style={`--d:${i * 140}`}>
+            <div class="plan__top">
+              <div class="plan__row"><h3>{pl.name}</h3><span class="plan__tag">{pl.tag}</span></div>
+              <p class="plan__price"><strong>{pl.price}</strong> <span>{pl.per}</span></p>
+              <p class="plan__after">{pl.after}</p>
+              <p class="plan__blurb">{pl.blurb}</p>
+            </div>
+            <ul class="plan__list" role="list">
+              {p.b.map((b, bi) => <li><svg class="plan__ic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[iconOrder[bi]]} /><span>{b}</span></li>)}
+            </ul>
+            <a class:list={['plan__btn', pl.primary ? 'plan__btn--primary' : 'plan__btn--outline']} href={pl.href} rel="noopener">
+              {pl.cta} <span aria-hidden="true">→</span>
+            </a>
+            <p class="plan__note">{pl.note}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="pricing__foot">{p.foot}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing { background: transparent; }
+  .pricing__panel { background: #fbf6ec; border-radius: 24px; padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3.5vw, 2rem); color: #1c1917; }
+  .pricing__head { max-width: 42rem; margin: 0 auto 2.25rem; text-align: center; }
+  .pricing__head h2 { margin: 0 0 .6rem; font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.12; letter-spacing: -.02em; }
+  .pricing__head h2 em { display: block; font-style: normal; color: #981b40; }
+  .pricing__head p { margin: 0; color: #57534e; font-size: 1.08rem; }
+  .pricing__cards { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; max-width: 66rem; align-items: stretch; }
+  .plan { min-width: 0; position: relative; display: flex; flex-direction: column; padding: 1.5rem; background: #fff; border: 1px solid #e7dfd2; border-radius: 18px; box-shadow: 0 1px 2px rgb(60 40 20 / .05); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+  .plan:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgb(60 40 20 / .14); }
+  :global(.js) .plan.plan[data-reveal]:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgb(60 40 20 / .14); transition-delay: 0ms; }
+  .plan--founding { border: 1.5px solid #981b40; box-shadow: 0 0 0 4px rgb(245 166 35 / .12), 0 1px 2px rgb(60 40 20 / .05); }
+  .plan--founding::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1.5px; height: 3px; border-radius: 0 0 3px 3px; background: #f5a623; }
+  .plan__top { display: flex; flex-direction: column; background: #f8f3ea; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; min-height: 17rem; }
+  .plan--founding .plan__top { background: #fbefe9; }
+  .plan__row { flex-wrap: wrap; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+  .plan__row h3 { margin: 0; font-size: 1.2rem; }
+  .plan__tag { flex: none; padding: .25rem .75rem; border: 1px solid #d9cfbf; border-radius: 999px; background: #fff; font-size: .78rem; font-weight: 650; color: #44403c; }
+  .plan--founding .plan__tag { border-color: #f5a623; color: #7a4a00; }
+  .plan__price { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin: 1.1rem 0 .4rem; }
+  .plan__price strong { font: 800 clamp(3.25rem, 7vw, 4.5rem)/1 var(--font-display); letter-spacing: -.035em; }
+  .plan--founding .plan__price strong { color: #981b40; display: inline-block; }
+  .plan__price span { color: #57534e; }
+  .plan__after { margin: 0 0 .75rem; font-weight: 650; }
+  .plan--founding .plan__after { color: #981b40; }
+  .plan__blurb { margin: auto 0 0; padding-top: .75rem; color: #57534e; }
+  .plan__list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .75rem; flex: 1; }
+  .plan__list li { display: flex; gap: .75rem; align-items: center; }
+  .plan__ic { flex: none; padding: 5px; box-sizing: border-box; border-radius: 8px; background: #fbefe9; color: #981b40; }
+  .plan__btn { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; border-radius: 10px; font-weight: 650; text-decoration: none; transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .plan__btn--primary { background: #981b40; color: #fff; border: 1px solid #981b40; }
+  .plan__btn--primary:hover { background: #7b1534; box-shadow: 0 6px 16px rgb(152 27 64 / .28); }
+  .plan__btn--outline { background: #fff; color: #1c1917; border: 1px solid #c9bda9; }
+  .plan__btn--outline:hover { border-color: #981b40; color: #981b40; }
+  .plan__btn:active { transform: scale(.98); }
+  .plan__btn:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+  .plan__btn span { transition: transform .2s ease; }
+  .plan__btn:hover span { transform: translateX(4px); }
+  .plan__note { margin: .75rem 0 0; text-align: center; font-size: .85rem; color: #57534e; min-height: 2.4rem; }
+  .pricing__foot { margin: 1.75rem 0 0; font-size: .9rem; color: #57534e; text-align: center; }
+  @media (max-width: 760px) { .pricing__cards { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .plan:hover, :global(.js) .plan.plan[data-reveal]:hover { transform: none; } }
+  @media (max-width: 760px) { .plan__top { min-height: 0; } }
+</style>
