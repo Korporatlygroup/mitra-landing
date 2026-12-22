@@ -34,12 +34,15 @@ import msMatch from '../../messages/match/ms.json';
 import enWork from '../../messages/work/en.json';
 import taWork from '../../messages/work/ta.json';
 import msWork from '../../messages/work/ms.json';
-import enMembership from '../../messages/membership/en.json';
-import taMembership from '../../messages/membership/ta.json';
-import msMembership from '../../messages/membership/ms.json';
 import enGov from '../../messages/gov/en.json';
 import taGov from '../../messages/gov/ta.json';
 import msGov from '../../messages/gov/ms.json';
+import enMembership from '../../messages/membership/en.json';
+import taMembership from '../../messages/membership/ta.json';
+import msMembership from '../../messages/membership/ms.json';
+import enMember from '../../messages/member/en.json';
+import taMember from '../../messages/member/ta.json';
+import msMember from '../../messages/member/ms.json';
 
 // Phase 5 strings live in messages/p5/<area>.<locale>.json (top-level namespaces p5partner, p5buyer, p5admin, p5common) so that
 // several people can work on them at once. They are merged here, once, for the app, the unit tests and (by file read) the browser tests.
@@ -58,9 +61,9 @@ const merge = (...parts: Tree[]): Tree => {
 };
 
 export const MESSAGES = {
-  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMembership),
-  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMembership),
-  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMembership),
+  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMember, enMembership),
+  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMember, taMembership),
+  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMember, msMembership),
 } as const;
 
 export type Locale = keyof typeof MESSAGES;
