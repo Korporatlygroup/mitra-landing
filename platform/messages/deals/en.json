@@ -259,7 +259,10 @@
     "qhNone": "Nothing has happened to this quotation yet.",
     "youPrefix": "You: ",
     "qSearch": "Search quotations",
-    "qNoMatch": "No quotation matches your search."
+    "qNoMatch": "No quotation matches your search.",
+    "qtTitle": "Quotation progress",
+    "qtWaitBuyer": "Waiting for the customer's answer",
+    "qtWaitSeller": "Waiting for the business to revise"
   },
   "errors": {
     "order_not_open": "This agreement can no longer be changed.",

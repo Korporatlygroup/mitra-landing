@@ -259,7 +259,10 @@
     "qhNone": "此报价单尚无任何变动。",
     "youPrefix": "您：",
     "qSearch": "搜索报价单",
-    "qNoMatch": "没有符合搜索的报价单。"
+    "qNoMatch": "没有符合搜索的报价单。",
+    "qtTitle": "报价单进度",
+    "qtWaitBuyer": "等待客户答复",
+    "qtWaitSeller": "等待企业修订"
   },
   "errors": {
     "order_not_open": "此协议已无法再更改。",

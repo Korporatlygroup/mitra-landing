@@ -114,6 +114,23 @@ export default async function QuotationPage({ params, searchParams }: { params: 
       ) : null}
       {state.accepted ? <p className="message message-ok qview-note" role="note">{u('acceptedNote')}</p> : null}
 
+      {history.length > 0 ? (
+        <ol className="qtrack" aria-label={d('qtTitle')}>
+          {history.map((e) => (
+            <li key={e.id} className={`qtrack-step is-done tone-${tone(e.kind.slice(6))}`}>
+              <span className="qtrack-dot" aria-hidden="true" />
+              <span className="qtrack-label">{d(`ev_${e.kind.replace('.', '_')}`)}{numberOf(e.ref_id) ? <span className="mut"> · {u('version', { n: numberOf(e.ref_id)! })}</span> : null}</span>
+            </li>
+          ))}
+          {state.current && (state.key === 'sent' || state.key === 'revision_requested') ? (
+            <li className="qtrack-step is-current" aria-current="step">
+              <span className="qtrack-dot" aria-hidden="true" />
+              <span className="qtrack-label">{d(state.key === 'sent' ? 'qtWaitBuyer' : 'qtWaitSeller')}</span>
+            </li>
+          ) : null}
+        </ol>
+      ) : null}
+
         <div className="qband">
           <div className="qband-total"><span>{u('total')}</span><strong className="num">{money(v.currency, v.total)}</strong></div>
           <dl className="qband-facts">

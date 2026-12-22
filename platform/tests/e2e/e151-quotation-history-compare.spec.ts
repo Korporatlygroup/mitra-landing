@@ -70,6 +70,9 @@ test('E151 status history and version comparison; mobile list and thread are sep
   await page.goto(`/en/enquiries/quotation/${qid}`);
   await expect(page.getByRole('navigation', { name: dl('crumbLabel') })).toBeVisible();
   await expect(page.locator('.qhist-list li')).toHaveCount(3);
+  // the progress tracker: three things that happened, then who the offer waits for
+  await expect(page.locator('.qtrack li')).toHaveCount(4);
+  await expect(page.locator('.qtrack [aria-current=step]')).toHaveText(dl('qtWaitBuyer'));
   await expectNoHorizontalScroll(page);
   await shotBoth(page, 'quotation-detail');
 

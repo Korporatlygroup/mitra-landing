@@ -502,3 +502,29 @@
 .dw-head h1 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .chat-tags .chip-x::before { flex: none; }
 .chat-tags .chip-x { align-items: flex-start; }
+
+/* Quotation progress: what has happened, and who the offer is waiting for (existing statuses only). */
+.qtrack { list-style: none; margin: 0 0 14px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; counter-reset: qt; }
+.qtrack-step { position: relative; display: inline-flex; align-items: center; gap: 8px; padding-right: 28px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.qtrack-step:not(:last-child)::after { content: ''; position: absolute; right: 8px; top: 50%; width: 12px; height: 2px; background: var(--line-strong); border-radius: 2px; }
+.qtrack-dot { flex: none; width: 12px; height: 12px; border-radius: 999px; background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14); }
+.qtrack-step.tone-warning .qtrack-dot { background: var(--tag-gold); box-shadow: 0 0 0 3px var(--tag-gold-bg); }
+.qtrack-step.tone-danger .qtrack-dot { background: var(--error); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
+.qtrack-step.tone-neutral .qtrack-dot { background: var(--tag-gray); box-shadow: 0 0 0 3px var(--tag-gray-bg); }
+.qtrack-step.is-current { color: var(--brand); }
+.qtrack-step.is-current .qtrack-dot { background: #fff; border: 2px solid var(--brand); box-sizing: border-box; box-shadow: 0 0 0 3px var(--brand-tint); }
+.qtrack-step.is-done { animation: inok-rise 0.2s ease-out both; }
+@media (max-width: 640px) { .qtrack { flex-direction: column; } .qtrack-step { padding-right: 0; } .qtrack-step:not(:last-child)::after { display: none; } }
+
+/* Panel transitions: the conversation eases in after the list, the drawer and its scrim slide and fade. */
+@keyframes inok-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes inok-slide-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+.dw > .dw-thread:not(.dw-empty) { animation: inok-rise 0.2s ease-out both; }
+.dw > .dpanel.is-over { animation: inok-slide-in 0.2s ease-out both; }
+.scrim { animation: inok-fade 0.18s ease-out both; }
+.drawer { animation: inok-slide-in 0.22s ease-out both; }
+.qview-grid > *, .qview > .qband { animation: inok-rise 0.2s ease-out both; }
+.qrow, .chat { animation: inok-rise 0.18s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .dw > .dw-thread:not(.dw-empty), .dw > .dpanel.is-over, .scrim, .drawer, .qview-grid > *, .qview > .qband, .qrow, .chat, .qtrack-step.is-done { animation: none; }
+}

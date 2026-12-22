@@ -259,7 +259,10 @@
     "qhNone": "Belum ada apa-apa berlaku pada sebut harga ini.",
     "youPrefix": "Anda: ",
     "qSearch": "Cari sebut harga",
-    "qNoMatch": "Tiada sebut harga yang sepadan dengan carian anda."
+    "qNoMatch": "Tiada sebut harga yang sepadan dengan carian anda.",
+    "qtTitle": "Kemajuan sebut harga",
+    "qtWaitBuyer": "Menunggu jawapan pelanggan",
+    "qtWaitSeller": "Menunggu perniagaan menyemak semula"
   },
   "errors": {
     "order_not_open": "Perjanjian ini tidak boleh diubah lagi.",
