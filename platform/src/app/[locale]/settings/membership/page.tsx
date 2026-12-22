@@ -1,27 +1,46 @@
-import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import MembershipBilling from '@/components/membership/MembershipBilling';
+import PageHeader from '@/components/shared/PageHeader';
+import { loadMembershipBilling } from '@/lib/membership/load';
 import { parsePlan } from '@/lib/membership/redirect';
-import { getOptionalUser } from '@/server/session';
+import { PREVIEW_VIEWS } from '@/lib/membership/preview-fixtures';
+import type { BillingNotice } from '@/lib/membership/types';
+import { pageTitle } from '@/lib/metadata';
+import { requireSession } from '@/server/session';
 
-export async function generateMetadata() {
-  return { robots: { index: false, follow: false } };
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageTitle(locale, 'membershipBilling.title');
 }
 
-/** Placeholder: BILLING replaces this page with Membership & Billing. It only shows the plan chosen on the pricing page. */
-export default async function MembershipSettingsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ plan?: string }> }) {
+const NOTICES = new Set(['success', 'failed', 'cancelled']);
+
+/** Settings > Membership & Billing. Front end only: the billing backend supplies `loadMembershipBilling` and the typed `membershipActions`. */
+export default async function MembershipSettingsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ notice?: string; preview?: string; plan?: string }> }) {
   const { locale } = await params;
-  const plan = parsePlan((await searchParams).plan);
-  const { user } = await getOptionalUser();
-  if (!user) redirect(`/${locale}/login?next=${encodeURIComponent(`/${locale}/settings/membership${plan ? `?plan=${plan}` : ''}`)}`);
-  const t = await getTranslations({ locale, namespace: 'membership' });
+  const sp = await searchParams;
+  const session = await requireSession({ locale, path: '/settings/membership' });
+  const t = await getTranslations({ locale, namespace: 'membershipBilling' });
+  // The plan picked on the pricing page: shown as a note only. Nothing is started or charged here.
+  const chosen = parsePlan(sp.plan);
+  const tp = await getTranslations({ locale, namespace: 'membership' });
+
+  const mine = session.memberships.find((m) => m.org.type === 'business' && (m.role === 'owner' || m.role === 'manager')) ?? session.memberships.find((m) => m.org.type === 'business');
+  const canManage = !!mine && (mine.role === 'owner' || mine.role === 'manager');
+  // Synthetic previews exist for local screenshots only and are never reachable in production.
+  const preview = process.env.NODE_ENV !== 'production' && sp.preview ? PREVIEW_VIEWS[sp.preview] ?? null : null;
+  const view = preview ?? (mine ? await loadMembershipBilling(mine.org.id) : null);
+  const notice: BillingNotice = sp.notice && NOTICES.has(sp.notice) ? (sp.notice as BillingNotice) : null;
+
   return (
-    <div className="wide">
-      <h1>{t('settings.title')}</h1>
-      <p>{t('settings.intro')}</p>
-      {plan ? <p data-testid="plan-chosen">{t('settings.planChosen', { plan: t(`${plan}.name`) })}</p> : null}
-      {plan === 'founding' ? <p>{t('settings.pending')}</p> : null}
-      <Link href="/membership" className="btn btn-secondary">{t('settings.viewPlans')}</Link>
+    <div className="pad-page">
+      <PageHeader
+        title={t('title')}
+        sub={t('sub')}
+        breadcrumbs={{ label: t('crumbLabel'), items: [{ label: t('crumbHome'), href: '/account' }, { label: t('title') }] }}
+      />
+      {chosen ? <p data-testid="plan-chosen" className="sub">{tp('settings.planChosen', { plan: tp(`${chosen}.name`) })}</p> : null}
+      <MembershipBilling locale={locale} view={view} notice={notice} canManage={canManage} hasBusiness={!!mine} pricingHref="/membership" />
     </div>
   );
 }
