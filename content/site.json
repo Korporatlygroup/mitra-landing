@@ -1211,7 +1211,7 @@
     "label": "Latest Business Opportunities",
     "heading": "See what is open for your business",
     "text": "A few of the grants, financing, training, trade events, tenders and business resources reviewed by the INOK team. The full list is on the opportunities page.",
-    "read": "View opportunity",
+    "read": "Read more",
     "browse": {
       "label": "See all business opportunities",
       "path": "/en/opportunities"
@@ -1273,19 +1273,6 @@
         "app": false
       }
     ]
-  },
-  "directoryPreview": {
-    "_note": "Business directory preview: up to eight published businesses from the app's public feed, hidden when the feed is empty or unavailable.",
-    "label": "Business directory",
-    "heading": "Meet businesses on INOK",
-    "text": "A few published businesses. Browse the full directory without signing in.",
-    "all": "All",
-    "more": "More categories",
-    "explore": "Explore all businesses",
-    "reviewed": "Reviewed by INOK",
-    "notReviewed": "Not reviewed yet",
-    "filterLabel": "Filter businesses by category",
-    "reviewNote": "Review status shows whether INOK has reviewed the business's submitted information. It is not government certification."
   },
   "directoryPromo": {
     "_note": "Closing section before the footer. The platform is in early onboarding: no counts, no claims of active suppliers or activity.",
