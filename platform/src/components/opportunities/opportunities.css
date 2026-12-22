@@ -82,8 +82,6 @@
 .xopp-related h2 { font-size: 1.125rem; margin: 0 0 12px; }
 @media (prefers-reduced-motion: reduce) { .xopp-featured, .xopp-media img { transition: none; } .xopp-featured:hover, .xopp-featured:hover .xopp-media img { transform: none; } }
 
-.xopp-ill { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(23, 23, 23, 0.72); color: #fff; font-size: 0.6875rem; font-weight: 600; line-height: 1.3; }
-.xopp-credit { margin: 6px 0 0; font-size: 0.75rem; color: var(--muted); }
 .opc-media .xopp-media { border-radius: 0; }
 .opc-media img { transition: transform 0.4s ease; }
 .opc:hover .opc-media img { transform: scale(1.04); }
@@ -99,3 +97,7 @@
 .xopp-news li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .xopp-news li a { font-weight: 600; color: var(--ink); }
 .xopp-news time { color: var(--muted); font-size: 0.875rem; }
+.xopp-latest { display: grid; gap: 12px; margin: 0 0 24px; }
+.xopp-latest-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.xopp-latest-head h2 { margin: 0; }
+.xopp-fl { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }

@@ -2,13 +2,12 @@ import { CalendarClock, CalendarDays, Lock, MapPin } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import SharedCard, { type OpportunityKind } from '@/components/shared/opportunity/OpportunityCard';
-import { daysLeft, opportunityState, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
+import { daysLeft, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
 import './opportunities.css';
-import { AgencyMetadata, TypePhoto, ApplicationStatus, DeadlineIndicator, FundingSummary, LucideIcon, TYPE_ICON } from './parts';
+import { AgencyMetadata, TypePhoto, DeadlineIndicator, FundingSummary, LucideIcon, TYPE_ICON } from './parts';
 
 /** The shared card has seven kinds; articles are shown as announcements, labelled "News". */
 const KIND: Record<PublicOpportunityType, OpportunityKind> = { grant: 'grant', programme: 'grant', financing: 'financing', training: 'training', event: 'event', tender: 'tender', resource: 'resource', announcement: 'announcement', news: 'announcement' };
-const TONE = { active: 'success', upcoming: 'info', unconfirmed: 'neutral', published: 'neutral' } as const;
 
 /**
  * The public card is the shared opportunity card (platform/src/components/shared/opportunity) with a lock cue under the facts.
@@ -18,8 +17,9 @@ export default async function OpportunityCard({ item, locale }: { item: PublicOp
   const t = await getTranslations({ locale, namespace: 'pubopp' });
   const fmt = await getFormatter({ locale });
   const day = (d: string) => fmt.dateTime(new Date(d), { dateStyle: 'medium', timeZone: d.length === 10 ? 'UTC' : 'Asia/Kuala_Lumpur' });
-  const rm = (v: number) => fmt.number(v, { style: 'currency', currency: 'MYR', maximumFractionDigits: 0 });
-  const state = opportunityState(item);
+  const rm = (v: number) => `RM\u00a0${fmt.number(v, { maximumFractionDigits: 0 })}`;
+    const f = item.funding;
+  const money = f && (f.max ?? f.min) !== null ? (f.min !== null && f.max !== null && f.min !== f.max ? t('funding.range', { min: rm(f.min), max: rm(f.max) }) : f.max !== null ? t('funding.upTo', { max: rm(f.max) }) : t('funding.from', { min: rm(f.min!) })) : null;
   const left = item.closesOn ? daysLeft(item.closesOn) : null;
   const facts = [
     item.closesOn ? { icon: CalendarClock, label: t('card.closes'), value: <>{day(item.closesOn)}{left !== null && left >= 0 && left <= 30 ? <strong> ({t('deadline', { n: left })})</strong> : null}</> } : null,
@@ -34,8 +34,7 @@ export default async function OpportunityCard({ item, locale }: { item: PublicOp
       href={item.path}
       provider={item.provider}
       providerLabel={t('card.agency')}
-      status={item.type === 'news' ? undefined : { label: t(`state.${state}`), tone: TONE[state], prefix: `${t('card.status')}: `, code: state }}
-      headline={item.funding && (item.funding.max ?? item.funding.min) !== null ? (item.funding.min !== null && item.funding.max !== null && item.funding.min !== item.funding.max ? t('funding.range', { min: rm(item.funding.min), max: rm(item.funding.max) }) : item.funding.max !== null ? t('funding.upTo', { max: rm(item.funding.max) }) : t('funding.from', { min: rm(item.funding.min!) })) : null}
+      headline={money ? <><span className="xopp-fl">{t('funding.short')}</span> {money}</> : null}
       summary={item.summary}
       facts={facts}
       media={<TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} />}
@@ -54,7 +53,6 @@ export async function FeaturedOpportunity({ item, locale }: { item: PublicOpport
         <p className="xopp-top">
           <span className="xopp-cat">{t('hub.featured')}</span>
           <span className="xopp-cat"><LucideIcon name={TYPE_ICON[item.type]} size={16} />{t(`type.${item.type}`)}</span>
-          {item.type !== 'news' ? <ApplicationStatus item={item} locale={locale} /> : null}
         </p>
         <h2 className="xopp-title" id="xopp-featured-h"><Link href={item.path} locale={locale}>{item.title}</Link></h2>
         <AgencyMetadata provider={item.provider} label={t('card.agency')} />

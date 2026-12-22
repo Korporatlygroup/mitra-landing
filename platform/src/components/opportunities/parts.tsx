@@ -61,7 +61,6 @@ export async function TypePhoto({ type, seed, locale, cover, eager }: { type: Pu
         <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
         <img src={photoSrc(ph.key, 960, 'webp')} alt={ph.alt} width={960} height={540} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       </picture>
-      <span className="xopp-ill">{t('illustrative')}</span>
     </span>
   );
 }
@@ -109,7 +108,7 @@ export async function FundingSummary({ funding, locale }: { funding?: PublicOppo
   if (!funding || (funding.min === null && funding.max === null)) return null;
   const t = await getTranslations({ locale, namespace: 'pubopp.funding' });
   const fmt = await getFormatter({ locale });
-  const rm = (v: number) => fmt.number(v, { style: 'currency', currency: 'MYR', maximumFractionDigits: 0 });
+  const rm = (v: number) => `RM\u00a0${fmt.number(v, { maximumFractionDigits: 0 })}`;
   const text = funding.min !== null && funding.max !== null && funding.min !== funding.max ? t('range', { min: rm(funding.min), max: rm(funding.max) }) : funding.max !== null ? t('upTo', { max: rm(funding.max) }) : t('from', { min: rm(funding.min!) });
   return <p className="xopp-funding"><span className="sr">{t('label')}: </span>{text}</p>;
 }

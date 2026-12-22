@@ -1,5 +1,5 @@
 import { siteOrigin } from '@/lib/insights';
-import { listPublicOpportunities } from '@/server/public-opportunities';
+import { listFundedOpportunities, listPublicOpportunities } from '@/server/public-opportunities';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   const raw = Number(new URL(request.url).searchParams.get('limit'));
   const limit = Number.isInteger(raw) && raw >= 1 ? Math.min(raw, 12) : 6;
-  const res = await listPublicOpportunities(limit);
+  const res = new URL(request.url).searchParams.get('funded') === '1' ? await listFundedOpportunities(limit) : await listPublicOpportunities(limit);
   if (!res.ok) return Response.json({ error: 'unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   const origin = siteOrigin();
   const items = res.data.map((o) => ({

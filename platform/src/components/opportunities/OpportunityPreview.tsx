@@ -3,11 +3,10 @@ import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import JsonLd from '@/components/seo/JsonLd';
 import { Link } from '@/i18n/navigation';
 import { siteOrigin } from '@/lib/insights';
-import { photoFor } from '@/lib/opportunity-photos';
 import { related, type PublicOpportunity } from '@/lib/public-opportunity';
 import { listPublicHub } from '@/server/public-opportunities';
 import './opportunities.css';
-import { AgencyMetadata, TypePhoto, ApplicationStatus, FundingSummary, LucideIcon, MembershipGate, TYPE_ICON } from './parts';
+import { AgencyMetadata, TypePhoto, FundingSummary, LucideIcon, MembershipGate, TYPE_ICON } from './parts';
 import RelatedOpportunities from './RelatedOpportunities';
 
 /**
@@ -45,11 +44,10 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
       }} />
       <Breadcrumbs label={t('preview.breadcrumb')} items={[{ label: t('preview.home'), href: '/' }, { label: t('hub.title'), href: '/opportunities' }, { label: item.title }]} />
       <article className="xopp-detail" data-testid="public-opportunity" aria-labelledby="xopp-detail-h">
-        <div className="xopp-detail-media"><TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} eager />{!item.cover && photoFor(item.type, item.path) ? <p className="xopp-credit">{t('preview.photoCredit', { name: photoFor(item.type, item.path)!.photographer })}</p> : null}</div>
+        <div className="xopp-detail-media"><TypePhoto type={item.type} seed={item.path} locale={locale} cover={item.cover} eager /></div>
         <header>
           <p className="xopp-top">
             <span className="xopp-cat"><LucideIcon name={TYPE_ICON[item.type]} size={16} />{t(`type.${item.type}`)}</span>
-            {item.type !== 'news' ? <ApplicationStatus item={item} locale={locale} /> : null}
           </p>
           <h1 id="xopp-detail-h">{item.title}</h1>
           <AgencyMetadata provider={item.provider} label={t('card.agency')} />
@@ -65,10 +63,8 @@ export default async function OpportunityPreview({ locale, item, next, verifiedA
             ))}
           </dl>
         ) : null}
-        <h2>{t('overview')}</h2>
         <p>{item.summary ?? t('noSummary')}</p>
         <p className="muted">{t('datesNote')}</p>
-        <p className="muted">{t('preview.independent')}</p>
       </article>
       <MembershipGate locale={locale} next={next} />
       <RelatedOpportunities items={more} locale={locale} />

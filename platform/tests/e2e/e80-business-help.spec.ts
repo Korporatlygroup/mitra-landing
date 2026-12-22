@@ -66,7 +66,7 @@ const card = (page: import('@playwright/test').Page, s: string) => page.locator(
 test('E80 signed out: an introduction and the way to register; programme pages show a public summary; sign-in returns there', async ({ page }) => {
   await page.goto('/en/business-help');
   await expect(page.getByRole('heading', { level: 1, name: t('en', 'opps.title') })).toBeVisible();
-  await expect(page.getByTestId('gov-gate')).toContainText(t('en', 'gate.title'));
+  await expect(page.getByTestId('gov-gate')).toContainText(msg('en', 'pubopp.gate.title'));
   await expect(page.locator('[data-programme]')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(`SPUMI ${tag}`);
   await axeClean(page, 'en signed out');

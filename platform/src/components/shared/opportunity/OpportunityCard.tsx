@@ -33,7 +33,7 @@ export interface OpportunityCardProps {
   providerLabel?: string;
   status?: { label: string; tone: IndicatorTone; prefix?: string; code?: string };
   /** A headline figure, such as the funding amount. */
-  headline?: string | null;
+  headline?: ReactNode;
   summary?: string | null;
   summaryLang?: string;
   /** Only facts that are known. Unknown values are left out, never shown as "not confirmed" rows. */

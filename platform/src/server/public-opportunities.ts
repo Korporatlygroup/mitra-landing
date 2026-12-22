@@ -103,3 +103,14 @@ export async function getPublicOpportunityPreview(kind: string, id: string): Pro
   const item = fromOpportunity(row);
   return item ? { ...item, summary: snippet(row.summary, 400) } : null;
 }
+
+/**
+ * The strip on the landing page and Business help: up to `limit` published opportunities that carry a verified, published funding amount,
+ * mixed across types. Opportunities without an amount are skipped (never padded, never "to be confirmed"); fewer are returned when fewer qualify.
+ */
+export async function listFundedOpportunities(limit: number): Promise<Result<PublicOpportunity[]>> {
+  const res = await listPublicOpportunities(200);
+  if (!res.ok) return res;
+  const funded = res.data.filter((i) => i.funding && (i.funding.max ?? i.funding.min) !== null);
+  return ok(balance(funded, Math.max(1, Math.min(limit, 12))));
+}

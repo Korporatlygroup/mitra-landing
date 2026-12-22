@@ -50,8 +50,7 @@
       "published": "Published",
       "opens": "Opens",
       "agency": "Agency",
-      "status": "Status",
-      "illustrative": "Illustrative image"
+      "status": "Status"
     },
     "hub": {
       "title": "Business opportunities",
@@ -88,15 +87,18 @@
       "breadcrumb": "Breadcrumb",
       "related": "Related opportunities",
       "agency": "Agency",
-      "verifiedLabel": "Last checked by INOK",
-      "photoCredit": "Photo: {name} on Unsplash. Illustrative image, not the actual programme or event.",
-      "independent": "INOK is an independent platform, not a government agency. Check the official source before you act."
+      "verifiedLabel": "Last checked by INOK"
     },
     "funding": {
       "label": "Published funding",
       "upTo": "Up to {max}",
       "from": "From {min}",
-      "range": "{min} to {max}"
+      "range": "{min} – {max}",
+      "short": "Funding"
+    },
+    "latest": {
+      "title": "Latest business opportunities",
+      "all": "See all opportunities"
     }
   }
 }

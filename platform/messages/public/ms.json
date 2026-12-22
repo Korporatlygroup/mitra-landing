@@ -50,8 +50,7 @@
       "published": "Diterbitkan",
       "opens": "Tarikh buka",
       "agency": "Agensi",
-      "status": "Keadaan",
-      "illustrative": "Imej ilustrasi"
+      "status": "Keadaan"
     },
     "hub": {
       "title": "Peluang perniagaan",
@@ -88,15 +87,18 @@
       "breadcrumb": "Jejak navigasi",
       "related": "Peluang berkaitan",
       "agency": "Agensi",
-      "verifiedLabel": "Disemak kali terakhir oleh INOK",
-      "photoCredit": "Foto: {name} di Unsplash. Imej ilustrasi, bukan program atau acara sebenar.",
-      "independent": "INOK ialah platform bebas, bukan agensi kerajaan. Semak sumber rasmi sebelum bertindak."
+      "verifiedLabel": "Disemak kali terakhir oleh INOK"
     },
     "funding": {
       "label": "Pembiayaan diterbitkan",
       "upTo": "Sehingga {max}",
       "from": "Bermula {min}",
-      "range": "{min} hingga {max}"
+      "range": "{min} hingga {max}",
+      "short": "Pembiayaan"
+    },
+    "latest": {
+      "title": "Peluang perniagaan terkini",
+      "all": "Lihat semua peluang"
     }
   }
 }
