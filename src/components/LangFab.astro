@@ -1,0 +1,35 @@
+---
+// Floating language selector, bottom-right on every screen size. Plain links (work without JS for navigation); src/scripts/lang.ts adds the
+// open/close behaviour, keyboard support and remembers the choice in a cookie.
+import { LOCALES, LOCALE_NAMES, homePath, type Locale } from '../lib/site';
+interface Props { locale: string; altPath: string; label: string }
+const { locale, altPath, label } = Astro.props as Props;
+---
+
+<div class="langfab" data-langfab>
+  <ul class="langfab__menu" id="langfab-menu" role="menu" aria-label={label} data-state="closed" inert>
+    {LOCALES.map((l: Locale) => (
+      <li role="none">
+        <a role="menuitemradio" aria-checked={l === locale} href={`${homePath(l)}${altPath}`} lang={l} hreflang={l} data-lang={l} class="langfab__item">
+          <span>{LOCALE_NAMES[l]}</span>{l === locale && <span aria-hidden="true">✓</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <button type="button" class="langfab__btn" aria-label={`${label}: ${LOCALE_NAMES[locale as Locale]}`} aria-haspopup="menu" aria-expanded="false" aria-controls="langfab-menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" /></svg>
+  </button>
+</div>
+
+<style>
+  .langfab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .langfab__btn { width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.12); background: #fff; color: var(--accent, #981b40); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 24px rgba(23, 23, 23, 0.18); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .langfab__btn:hover { transform: translateY(-1px); }
+  .langfab__btn:focus-visible, .langfab__item:focus-visible { outline: 2px solid var(--accent, #981b40); outline-offset: 2px; }
+  .langfab__menu { list-style: none; margin: 0; padding: 6px; min-width: 180px; background: #fff; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 12px; box-shadow: 0 12px 32px rgba(23, 23, 23, 0.18); transform-origin: bottom right; transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s; }
+  .langfab__menu[data-state='closed'] { opacity: 0; transform: translateY(6px) scale(0.96); visibility: hidden; pointer-events: none; }
+  .langfab__item { min-height: 44px; padding: 0 12px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #171717; text-decoration: none; font-size: 0.9375rem; }
+  .langfab__item:hover, .langfab__item[aria-checked='true'] { background: #f9e8ee; color: #981b40; }
+  @media (max-width: 767px) { .langfab { bottom: calc(88px + env(safe-area-inset-bottom)); } }
+  @media (prefers-reduced-motion: reduce) { .langfab__btn, .langfab__menu { transition: none; } .langfab__btn:hover { transform: none; } }
+</style>

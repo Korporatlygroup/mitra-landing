@@ -1,5 +1,6 @@
 {
   "_readme": "All copy and figures for the page. Every number must be in docs/plan.md → Verified facts. Items with \"verify\": true stay hidden until the user confirms; items with \"pending\" are rendered as placeholders. Media fields reference ids in media.json.",
+  "ui": { "skip": "Skip to content", "language": "Language", "primary": "Primary", "backToTopAria": "back to top" },
   "meta": {
     "title": "INOK | Business directory and Digital Marketing Strategist Programme",
     "description": "INOK is a business directory open to every business, and the home of a 26-day digital marketing certification programme delivered by GET Academy, with six days of hands-on training in Ipoh and 20 days of mentored implementation for Malaysian Indian entrepreneurs.",

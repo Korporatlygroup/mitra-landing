@@ -1,9 +1,11 @@
 ---
 // Credentials strip. Rendered inside the Contact band, so the trust signals sit where the decision happens.
 // Each partner shows its official logo when the file exists (media.json → media/logos/…); otherwise a role icon + name.
-import site from '../../../content/site.json';
+import { getSite } from '../../lib/site';
 import Media from '../Media.astro';
 import { getMedia } from '../../lib/media';
+const locale = Astro.props.locale ?? Astro.currentLocale ?? 'ms';
+const site = getSite(locale);
 
 const { partners } = site;
 const d = partners.deliverer;
