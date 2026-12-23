@@ -6,8 +6,7 @@
 -- updated_at are untouched. A slug that does not exist (for example in a test database) is simply skipped.
 --
 -- ORDER: run `node scripts/upload-news-photos.mjs --apply` FIRST so the files exist, then apply this migration.
--- ROLLBACK (data only): update public.news_posts set cover_path = null, cover_alt = null, cover_caption = null, cover_credit = null
---   where cover_credit like '%via Wikimedia Commons'; then `node scripts/upload-news-photos.mjs --rollback` to delete the files.
+-- ROLLBACK (data only): supabase/rollback/000321_down.sql (clears only the covers this migration set; deletes no storage object).
 
 update public.news_posts n set cover_path = v.cover_path, cover_alt = v.alt, cover_caption = v.caption, cover_credit = v.credit
 from (values
