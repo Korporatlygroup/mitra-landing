@@ -5,7 +5,6 @@ import { MAX_IMAGE_BYTES, stripImage, validateImageUpload } from '@/lib/image-up
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadUserKey } from '@/lib/throttle';
 import * as priv from '@/server/privileged';
-import { scanForUpload, scannerConfigured } from '@/server/scanner';
 import { serveAvatar } from '@/server/avatar-response';
 import { jsonFail, jsonOk } from '@/server/services/p5-http';
 
@@ -33,7 +32,7 @@ export async function GET() {
 
 /**
  * POST multipart/form-data: `file` (png, jpeg or webp, at most 5 MiB). Same checks as every other upload: file type and size, metadata
- * stripped, malware scan. Nothing is stored unless the scan is clean.
+ * stripped, no virus scan (owner decision, 23 Dec 2026).
  */
 export async function POST(request: NextRequest) {
   try {
@@ -42,7 +41,6 @@ export async function POST(request: NextRequest) {
     const { data: auth } = await supabase.auth.getUser();
     const user = auth.user;
     if (!user) return jsonFail('unauthenticated');
-    if (!scannerConfigured()) return jsonFail('scanner_unavailable', 503);
     const verdict = contentLengthVerdict(request.headers, MAX_IMAGE_BYTES);
     if (verdict === 'missing') return jsonFail('file_empty', 411);
     if (verdict === 'too_large') return jsonFail('file_too_large');
@@ -62,10 +60,6 @@ export async function POST(request: NextRequest) {
     if (!v.ok) return jsonFail(v.errorKey);
     const stripped = stripImage(bytes, v.kind);
     if (!stripped.ok) return jsonFail('file_unsafe_content');
-    const scan = await scanForUpload(stripped.bytes);
-    if (scan.status === 'infected') return jsonFail('file_infected');
-    if (scan.status === 'unscannable') return jsonFail('file_unsafe_content');
-    if (scan.status !== 'clean') return jsonFail('scanner_unavailable', 503);
 
     const path = `avatars/${user.id}/${crypto.randomUUID()}.${v.storageExt}`;
     if (!(await priv.uploadToBucket(priv.LISTING_BUCKET, path, stripped.bytes, v.mime)).ok) return jsonFail('upload_failed');

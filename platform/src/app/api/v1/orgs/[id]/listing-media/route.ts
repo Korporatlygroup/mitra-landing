@@ -9,7 +9,6 @@ import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import * as priv from '@/server/privileged';
 import { isMediaKind } from '@/server/services/listing-media';
-import { scanForUpload, scannerConfigured } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import { jsonFail, jsonOk } from '@/server/services/p5-http';
@@ -37,13 +36,12 @@ async function editor(request: NextRequest, context: Context) {
 
 /**
  * POST multipart/form-data: `kind` (logo, banner or gallery_1 to gallery_6), `file` (png, jpeg or webp, at most 5 MiB). Metadata is stripped before hashing and
- * scanning. Nothing is stored unless the scan is clean. The image stays private until the listing is approved again.
+ * no virus scan (owner decision, 23 Dec 2026). The image stays private until the listing is approved again.
  */
 export async function POST(request: NextRequest, context: Context) {
   try {
     const who = await editor(request, context);
     if ('fail' in who) return who.fail;
-    if (!scannerConfigured()) return jsonFail('scanner_unavailable', 503);
     const verdict = contentLengthVerdict(request.headers, MAX_IMAGE_BYTES);
     if (verdict === 'missing') return jsonFail('file_empty', 411);
     if (verdict === 'too_large') return jsonFail('file_too_large');
@@ -67,10 +65,6 @@ export async function POST(request: NextRequest, context: Context) {
     if (!v.ok) return jsonFail(v.errorKey);
     const stripped = stripImage(bytes, v.kind);
     if (!stripped.ok) return jsonFail('file_unsafe_content');
-    const scan = await scanForUpload(stripped.bytes);
-    if (scan.status === 'infected') return jsonFail('file_infected');
-    if (scan.status === 'unscannable') return jsonFail('file_unsafe_content');
-    if (scan.status !== 'clean') return jsonFail('scanner_unavailable', 503);
 
     const path = `listings/${who.orgId}/${crypto.randomUUID()}.${v.storageExt}`;
     if (!(await priv.uploadToBucket(priv.LISTING_BUCKET, path, stripped.bytes, v.mime)).ok) return jsonFail('upload_failed');

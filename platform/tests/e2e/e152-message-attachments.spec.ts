@@ -5,12 +5,11 @@ import { crc32 } from '../../src/lib/upload';
 import { createOrgAs, createUser, sql, uniq, type TestUser } from './support/db';
 import { dl } from './support/deals-ui';
 import { BASE_URL, CRON_SECRET } from './support/env';
-import { EICAR, scanner } from './support/clamd-stub';
+import { scanner } from './support/clamd-stub';
 import { expectNoHorizontalScroll, freshContext, loginUi } from './support/ui';
 
 // E152 Messaging attachments (photo, document, camera): upload with progress, retry, remove, send, view, download; and the security rules:
 // only the two organisations of the conversation can read a file, nothing is served before it is scanned clean, infected files are refused.
-const NO_SCANNER = process.env.E2E_NO_SCANNER === '1';
 
 const be32 = (n: number) => { const b = Buffer.alloc(4); b.writeUInt32BE(n >>> 0); return b; };
 const chunk = (type: string, data: Buffer) => Buffer.concat([be32(data.length), Buffer.from(type), data, be32(crc32(Buffer.concat([Buffer.from(type), data])))]);
@@ -43,15 +42,6 @@ const attach = (page: Page, kind: 'photo' | 'document', files: { name: string; m
   page.getByTestId(kind === 'photo' ? 'pick-photo' : 'pick-document').setInputFiles(files);
 const send = (page: Page) => page.getByRole('button', { name: dl('send'), exact: true });
 const rescan = () => fetch(`${BASE_URL}/api/v1/jobs/rescan`, { method: 'POST', headers: { authorization: `Bearer ${CRON_SECRET}` } });
-async function sweepUntil(attachmentId: string, status: string): Promise<void> {
-  for (let i = 0; i < 12; i++) {
-    await rescan();
-    const r = await sql<{ scan_status: string }>('select scan_status from public.message_attachments where id = $1', [attachmentId]);
-    if (r[0]?.scan_status === status) return;
-    await new Promise((res) => setTimeout(res, 500));
-  }
-  throw new Error(`attachment ${attachmentId} did not become ${status}`);
-}
 const rowsOf = (enquiryId: string) => sql<{ id: string; display_name: string; scan_status: string; message_id: string | null; removed_at: string | null; storage_path: string }>(
   'select id, display_name, scan_status, message_id, removed_at, storage_path from public.message_attachments where enquiry_id = $1 order by created_at', [enquiryId]);
 async function as(browser: Browser, like: Page, user: TestUser) { const ctx = await freshContext(browser, like); const p = await ctx.newPage(); await loginUi(p, user, 'en'); return { ctx, p }; }
@@ -290,17 +280,12 @@ test('E152 security: only the two organisations can read a file; before it is se
   expect([403, 400]).toContain(cross.status());
   const before = (await rowsOf(c.id)).length;
 
-  if (!NO_SCANNER) {
-    const virus = await page.request.post(`/api/v1/enquiries/${c.id}/attachments`, { multipart: { file: { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from(EICAR, 'latin1') } }, headers: { origin: BASE_URL } });
-    expect(virus.status()).toBeGreaterThanOrEqual(400);
-    expect((await virus.json()).errorKey).toBe('file_infected');
-  }
   expect((await rowsOf(c.id)).length).toBe(before);
   await Promise.all([seller.ctx.close(), out.ctx.close(), anon.close()]);
 });
 
-test('E152 a file is never served before it is scanned clean: it shows Scanning, then becomes available after the sweep', async ({ page, browser }) => {
-  test.skip(NO_SCANNER, 'needs the stub scanner');
+// Owner decision, 23 Dec 2026: message files are not virus-scanned, so they are usable as soon as they are sent, with or without a scanner.
+test('E152 a message file can be opened by both sides as soon as it is sent, even with the scanner down', async ({ page, browser }) => {
   test.setTimeout(240_000);
   const c = await conversation();
   await loginUi(page, c.buyer, 'en');
@@ -309,24 +294,17 @@ test('E152 a file is never served before it is scanned clean: it shows Scanning,
   try {
     await attach(page, 'document', [pdfFile('contract-draft.pdf')]);
     await expect(tiles(page).first()).toHaveAttribute('data-phase', 'ready');
-    await expect(tiles(page).first()).toContainText('virus check finishes after you send');
     await send(page).click();
-    const row = page.locator('.bub.me [data-testid=att-doc]');
-    await expect(row).toHaveAttribute('data-status', 'scanning');
-    await expect(row).toContainText('Being checked for viruses');
-    await expect(row.locator('a')).toHaveCount(0);
-    const id = (await rowsOf(c.id))[0]!.id;
-    // Nobody can fetch it while it is unscanned, not the sender and not the other party.
-    expect((await page.request.get(`/api/v1/message-attachments/${id}?dl=1`, { maxRedirects: 0 })).status()).toBe(404);
-    const seller = await as(browser, page, c.seller);
-    expect((await seller.p.request.get(`/api/v1/message-attachments/${id}?dl=1`, { maxRedirects: 0 })).status()).toBe(404);
-
-    await scanner.up();
-    await sweepUntil(id, 'clean');
-    await page.reload();
     await expect(page.locator('.bub.me a[data-testid=att-doc]')).toHaveAttribute('data-status', 'clean');
+    const id = (await rowsOf(c.id))[0]!.id;
     expect((await page.request.get(`/api/v1/message-attachments/${id}?dl=1`, { maxRedirects: 0 })).status()).toBe(302);
+    const seller = await as(browser, page, c.seller);
+    expect((await seller.p.request.get(`/api/v1/message-attachments/${id}?dl=1`, { maxRedirects: 0 })).status()).toBe(302);
     await seller.ctx.close();
+    // Pictures too: the same outage must not block a profile picture.
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+    const picture = await page.request.post('/api/v1/me/avatar', { multipart: { file: { name: 'me.png', mimeType: 'image/png', buffer: png } }, headers: { origin: BASE_URL } });
+    expect(picture.status()).toBe(201);
   } finally {
     await scanner.up();
   }

@@ -124,6 +124,9 @@ export const scanBytes: Scanner = (bytes) =>
     }
   });
 
+/** Pictures are accepted without a virus scan (owner decision, 23 Dec 2026). Their type, size and content are still checked and metadata stripped. */
+export const notScanned: Scanner = () => Promise.resolve({ status: 'clean', engine: 'not_scanned' });
+
 /**
  * Scan used while an upload request is waiting. A local clamd answers at once; the container may be asleep, so the file is stored as
  * `pending` and scanned by the next sweep (see `server/scan-queue.ts`).
