@@ -177,10 +177,18 @@ test('E156 buyer: browse, filter, open a listing, zoom, save, request a quotatio
   await expect(page.locator('.mk-card', { hasText: `Stool ${tag}` }).locator('.mk-card-price')).toContainText('RM 90.00');
   await expect(page.locator('.mk-card', { hasText: `Stool ${tag}` }).locator('.mk-card-price')).toContainText(t('mkt.price.from', { amount: 'RM 90.00' }).replace(' / piece', '').slice(0, 4));
   await snap(page, 'buyer-browse');
+  // on a phone the filters open as a sheet from the Filters button
+  const openFilters = async () => {
+    const toggle = page.locator('.fp-toggle');
+    if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click();
+  };
+  await openFilters();
   await page.locator('#mk-price').selectOption('quote');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText(quote);
+  await openFilters();
   await page.locator('#mk-price').selectOption('');
+  await openFilters();
   await page.locator('#mk-avail').selectOption('made_to_order');
   await expect(cards).toHaveCount(1);
   await page.goto(`/en/marketplace?q=${tag}-nothing-here`);
@@ -203,10 +211,11 @@ test('E156 buyer: browse, filter, open a listing, zoom, save, request a quotatio
   await expect(page.getByText(name).first()).toBeVisible();
 
   // not signed in: asking for a quotation goes to sign-in and comes back to this listing with the dialog open
-  await expect(page.getByRole('link', { name: t('mkt.detail.quote') })).toHaveAttribute('href', new RegExp(`/login\\?next=${encodeURIComponent(`/en/marketplace/${chairId}?ask=1`)}$`));
+  await expect(page.getByRole('link', { name: t('mkt.detail.quote'), exact: true })).toHaveAttribute('href', new RegExp(`/login\\?next=${encodeURIComponent(`/en/marketplace/${chairId}?ask=1`)}$`));
 
   // signed-in buyer: save, find it under Saved, send the prefilled quotation request
   await loginUi(page, buyer, 'en', `/marketplace/${chairId}`);
+  await page.goto(`/en/marketplace/${chairId}`); // sign-in lands in the account's own language (Malay by default)
   await page.waitForLoadState('networkidle');
   await page.getByRole('button', { name: t('mkt.save.save', { name: chair }) }).first().click();
   await expect(page.getByRole('button', { name: t('mkt.save.remove', { name: chair }) }).first()).toBeVisible();
@@ -219,13 +228,14 @@ test('E156 buyer: browse, filter, open a listing, zoom, save, request a quotatio
   await expect(dlg.locator('#enq-details')).toHaveValue(new RegExp(chair));
   await dlg.locator('#enq-details').fill(`Hello, I would like a quotation for "${chair}". Please quote for 10 pieces.`);
   await dlg.locator('form button[type=submit]').click();
-  await expect.poll(async () => (await sql(`select 1 from public.enquiries where org_id = $1 and topic = $2`, [orgId, chair])).length, { timeout: 30_000 }).toBeGreaterThan(0);
+  await expect.poll(async () => (await sql(`select 1 from public.enquiries where seller_org_id = $1 and topic = $2`, [orgId, chair])).length, { timeout: 30_000 }).toBeGreaterThan(0);
 
-  // Message supplier opens the existing message page with the listing as the topic
+  // Message supplier goes straight to the conversation with this business (the open one about this listing), with no form first
   await page.goto(`/en/marketplace/${chairId}`);
+  await expect(page.getByRole('link', { name: t('mkt.detail.message') })).toHaveAttribute('href', new RegExp(`/directory/${slug}/message\\?product=${chairId}$`));
   await page.getByRole('link', { name: t('mkt.detail.message') }).click();
-  await expect(page).toHaveURL(new RegExp(`/directory/${slug}/message\\?product=${chairId}`));
-  await expect(page.locator('#topic, input[name=topic]').first()).toHaveValue(chair);
+  await expect(page).toHaveURL(/\/enquiries\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole('heading', { name: chair }).first()).toBeVisible();
 });
 
 async function loginSeller(page: Page, owner: { email: string; password: string }) {
