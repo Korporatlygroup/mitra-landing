@@ -5,7 +5,7 @@ import { createReviewer, orgPath } from './support/biz';
 import { createOrgAs, createUser, sql } from './support/db';
 import { approve, as, seedBusiness } from './support/profile-seed';
 import { msg } from './support/i18n';
-import { freshContext, loginUi, type Locale } from './support/ui';
+import { BASE_URL, freshContext, loginUi, type Locale } from './support/ui';
 
 // E155: the profile and directory seen with real photographs, as an owner and as a buyer. TEST DATA ONLY and never part of the product:
 // the pictures come from support/real-assets/build.py (licensed Unsplash photographs already in the repository plus generated
@@ -31,6 +31,7 @@ const VIEWS = [{ n: '1440', w: 1440, h: 900 }, { n: '390', w: 390, h: 844 }];
 
 /** Screenshots at 1440 and 390 (full page), then returns to the working size. */
 async function shoot(page: Page, name: string, full = true) {
+  if (process.env.ATLAS_VIDEO) return; // resizing the window mid-recording makes the film jump between sizes; screenshots come from a separate run
   for (const v of VIEWS) {
     await page.setViewportSize({ width: v.w, height: v.h });
     await page.waitForTimeout(450);
@@ -46,6 +47,9 @@ async function pickAndCrop(page: Page, button: string | RegExp, f: ReturnType<ty
   const dialog = page.getByRole('dialog');
   await expect(dialog.locator('.crop-frame img')).toBeVisible();
   await pause(page, 800);
+  // the confirm button is reachable without scrolling inside the dialog, whatever the picture's shape
+  const confirmBox = (await dialog.getByRole('button', { name: t('dirx.cropUse') }).boundingBox())!;
+  expect(confirmBox.y + confirmBox.height, 'Use this image is on screen').toBeLessThanOrEqual(page.viewportSize()!.height);
   if (opts.zoom) {
     await dialog.locator('input[type=range]').first().fill(String(opts.zoom));
     await pause(page, 500);
@@ -229,4 +233,57 @@ test('R2 buyer journey: directory, a business profile and its gallery, Message B
   await page.locator('#reply-body').fill('Hello, are you able to deliver to Cheras on Mondays?');
   await pause(page, 500);
   await shoot(page, 'buyer-06-message-business-en');
+});
+
+test.describe('owner on a phone', () => {
+  test('R3 phone: upload and crop the logo and a personal picture, with thumb-sized buttons', async ({ browser }) => {
+    test.setTimeout(240_000);
+    const ctx = await browser.newContext({ baseURL: BASE_URL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, ...(process.env.ATLAS_VIDEO ? { recordVideo: { dir: join(SHOTS!, '..', 'phone-video'), size: { width: 390, height: 844 } } } : {}) });
+    const page = await ctx.newPage();
+    try {
+      const e = manifest()[4]!;
+      const { owner, orgId } = await seedBusiness({ name: `${e.name} Mobile`, category: e.category, state: e.state, district: e.district, headline: e.headline, description: e.description, links: e.links, hours: e.hours, phone: e.phone, services: e.services, portfolio: e.portfolio, ownerName: e.ownerName });
+      await loginUi(page, owner, 'en');
+      await page.goto(orgPath('en', orgId, '/360'));
+      const brand = page.locator('#branding');
+      await brand.scrollIntoViewIfNeeded();
+      await pause(page, 900);
+      await page.screenshot({ path: `${SHOTS}/phone-01-branding-en.png` });
+      const tooSmall = async (scope: ReturnType<Page['locator']>, what: string) => {
+        const boxes = await scope.locator('button:visible, a.btn:visible').evaluateAll((els) => els.map((el) => ({ n: (el.textContent ?? '').trim().slice(0, 30), h: Math.round(el.getBoundingClientRect().height) })));
+        expect(boxes.filter((b) => b.h < 40), `${what}: buttons under 40px tall`).toEqual([]);
+      };
+      await tooSmall(brand, 'branding buttons');
+      const [chooser] = await Promise.all([page.waitForEvent('filechooser'), brand.getByRole('button', { name: t('dirx.addLogo') }).first().click()]);
+      await chooser.setFiles(file(e.logo));
+      const dialog = page.getByRole('dialog');
+      await expect(dialog.locator('.crop-frame img')).toBeVisible();
+      await pause(page, 900);
+      // the confirm button must be on screen without scrolling the dialog
+      const use = dialog.getByRole('button', { name: t('dirx.cropUse') });
+      const ub = (await use.boundingBox())!;
+      expect(ub.y + ub.height, 'Use this image is visible without scrolling').toBeLessThanOrEqual(844);
+      await tooSmall(dialog, 'crop dialog buttons');
+      await page.screenshot({ path: `${SHOTS}/phone-02-crop-logo-en.png` });
+      await use.click();
+      await expect(dialog).toBeHidden();
+      await pause(page, 1000);
+      await page.goto('/en/account');
+      const card = page.getByTestId('avatar-card');
+      await card.scrollIntoViewIfNeeded();
+      const [c2] = await Promise.all([page.waitForEvent('filechooser'), card.getByRole('button', { name: t('dirx.avatarAdd') }).click()]);
+      await c2.setFiles(file(e.avatar));
+      await expect(dialog.locator('.crop-frame img')).toBeVisible();
+      await pause(page, 900);
+      const ub2 = (await use.boundingBox())!;
+      expect(ub2.y + ub2.height, 'avatar: Use this image is visible without scrolling').toBeLessThanOrEqual(844);
+      await page.screenshot({ path: `${SHOTS}/phone-03-crop-avatar-en.png` });
+      await use.click();
+      await expect(card.locator('.avatar-pic img')).toBeVisible();
+      await pause(page, 900);
+      await page.screenshot({ path: `${SHOTS}/phone-04-account-avatar-en.png` });
+    } finally {
+      await ctx.close();
+    }
+  });
 });

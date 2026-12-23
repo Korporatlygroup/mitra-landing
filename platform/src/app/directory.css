@@ -26,7 +26,7 @@
 .combo-none { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 12px; background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; }
 
 .dirx-h { margin: 0; font-size: 1.25rem; }
-.dir-tiles { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.dir-tiles { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
 .dir-tiles li { display: flex; min-width: 0; margin: 0; }
 .dir-tile { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.3; text-decoration: none; transition: border-color 0.15s; }
 .dir-tile span { min-width: 0; overflow-wrap: break-word; }
@@ -262,7 +262,7 @@ img.brand-logo { object-fit: contain; background: #fff; }
 .crop-controls { display: flex; flex-direction: column; gap: 6px; }
 .crop-row { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); align-items: center; gap: 12px; font-size: 0.875rem; }
 .crop-row input[type='range'] { width: 100%; accent-color: var(--brand); min-height: 32px; }
-.crop-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.crop-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; bottom: -20px; margin: 0 -20px -20px; padding: 12px 20px; background: #fff; border-top: 1px solid var(--line); }
 .crop-spacer { flex: 1 1 0; }
 @media (max-width: 599px) {
   .brand-id { padding: 0 12px 14px; margin-top: -28px; }
@@ -290,8 +290,9 @@ img.brand-logo { object-fit: contain; background: #fff; }
 .gal-thumb { position: relative; }
 .gal-thumb .pf-pend { top: 8px; left: 8px; right: auto; }
 .pf-pend-logo { align-self: flex-start; }
-.pf-pending { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; padding: 12px 16px; border-color: var(--tag-gold, #e8c36a); background: var(--tag-gold-bg, #fdf4dc); }
+.pf-pending { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--tag-gold, #e8c36a); background: var(--tag-gold-bg, #fdf4dc); }
 .pf-pending p { margin: 0; }
+.pf-pending .pf-pending-line { font-weight: 400; }
 .pf-preview-note { margin: 0 0 12px; font-size: 0.875rem; }
 .pf-inert { opacity: 0.85; cursor: default; pointer-events: none; }
 

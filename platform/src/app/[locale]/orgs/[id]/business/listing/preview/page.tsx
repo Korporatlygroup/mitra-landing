@@ -56,15 +56,11 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
           {t('listing.back')}
         </Link>
       </p>
-      <p className="banner" role="note">
-        {t('listing.previewBanner')}
-      </p>
-      {pendingIds.length > 0 || removing.length > 0 ? (
-        <div className="card pf-pending" role="note">
-          {pendingIds.length > 0 ? <p>{t('dirx.previewPending', { n: pendingIds.length })}</p> : null}
-          {removing.length > 0 ? <p>{t('dirx.previewRemoving', { items: removing.join(', ') })}</p> : null}
-        </div>
-      ) : null}
+      <div className="banner pf-pending" role="note">
+        <p>{t('listing.previewBanner')}</p>
+        {pendingIds.length > 0 ? <p className="pf-pending-line">{t('dirx.previewPending', { n: pendingIds.length })}</p> : null}
+        {removing.length > 0 ? <p className="pf-pending-line">{t('dirx.previewRemoving', { items: removing.join(', ') })}</p> : null}
+      </div>
       <p className="mut pf-preview-note">{t('dirx.previewButtonsNote')}</p>
       <ListingView
         locale={locale}
