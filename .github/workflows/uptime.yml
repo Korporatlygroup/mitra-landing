@@ -1,0 +1,24 @@
+name: uptime
+
+# Checks the public site and the app every 15 minutes. A failed run emails the person who last changed this schedule.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Landing page, app and app health
+        run: |
+          fail=0
+          for url in https://inok.my/ https://app.inok.my/ms https://app.inok.my/api/v1/health; do
+            code=$(curl -s -o /dev/null -L --max-time 30 --retry 3 --retry-delay 20 --retry-all-errors -w '%{http_code}' "$url")
+            echo "$url $code"
+            [ "$code" = "200" ] || { echo "::error::$url answered $code"; fail=1; }
+          done
+          exit $fail
