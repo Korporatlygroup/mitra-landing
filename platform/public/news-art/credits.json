@@ -1,0 +1,120 @@
+{
+  "note": "Original editorial illustrations created for INOK (geometric drawings; no photographs, no real people, places or events). No third-party images are used here, so no licence or attribution is owed. Licensed stock photos, if added later, must be listed in \"photos\" with source URL, photographer and licence.",
+  "licence": "Copyright INOK. Original work.",
+  "generator": "scripts/build-news-art.mjs",
+  "illustrations": [
+    {
+      "file": "grants.svg",
+      "category": "grants",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "financing.svg",
+      "category": "financing",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "equipment.svg",
+      "category": "equipment",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "training.svg",
+      "category": "training",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "trade_fairs.svg",
+      "category": "trade_fairs",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "ai_digital.svg",
+      "category": "ai_digital",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "news.svg",
+      "category": "news",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "policy.svg",
+      "category": "policy",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "export.svg",
+      "category": "export",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "sourcing.svg",
+      "category": "sourcing",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "guides.svg",
+      "category": "guides",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "stories.svg",
+      "category": "stories",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "deadlines.svg",
+      "category": "deadlines",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    },
+    {
+      "file": "community.svg",
+      "category": "community",
+      "width": 1600,
+      "height": 900,
+      "alt": "",
+      "decorative": true
+    }
+  ],
+  "photos": []
+}

@@ -1,5 +1,6 @@
 import { todayMy } from './dates';
 import type { NewsCategory, NewsItem, NewsTag } from '@/server/services/news';
+import photoManifest from '../../content/news-photos/manifest.json';
 import { assess, type ConditionSet } from './conditions';
 import type { AssistanceProfile } from './gov-matching';
 
@@ -16,6 +17,18 @@ export function articlePath(a: { slug: string; language: string }): string {
 
 export function coverUrl(path: string | null | undefined, base = process.env.NEXT_PUBLIC_SUPABASE_URL): string | null {
   return path && base ? `${base.replace(/\/+$/, '')}/storage/v1/object/public/insight-covers/${path}` : null;
+}
+
+/** The original illustration for a category, used when an article has no picture of its own. */
+export function illustrationUrl(category: string): string {
+  return `/news-art/${/^[a-z_]+$/.test(category) ? category : 'news'}.svg`;
+}
+
+/** Where a licensed cover photograph came from (its Commons page and licence), for the credit line; null for any other picture. */
+export function photoSource(slug: string, credit: string | null | undefined): { source: string; licence: string; licenceName: string } | null {
+  if (!credit?.endsWith('via Wikimedia Commons')) return null;
+  const a = photoManifest.articles.find((x) => x.slug === slug);
+  return a ? { source: a.source_url, licence: a.licence_url, licenceName: a.licence } : null;
 }
 
 /** The small copy of a cover, when one was made (paths ending "-w" have a "-s" sibling). */
