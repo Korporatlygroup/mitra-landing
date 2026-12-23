@@ -197,7 +197,7 @@ export const MEDIA_BUCKET = 'catalogue-media';
 export const COVERS_BUCKET = 'insight-covers';
 export const FILES_BUCKET = 'insight-files';
 export const MESSAGE_BUCKET = 'message-attachments';
-export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET | 'listing-media' | typeof MESSAGE_BUCKET;
+export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET | 'listing-media' | 'post-media' | typeof MESSAGE_BUCKET;
 
 export async function uploadToBucket(bucket: StorageBucket, path: string, bytes: Uint8Array, contentType: string): Promise<{ ok: boolean }> {
   try {
@@ -636,4 +636,46 @@ export async function registerUserAvatar(i: { userId: string; mime: string; stor
   } catch {
     return { ok: false, error: {} };
   }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Business posts (migration 410): private bucket `post-media`, path posts/<org>/<id>.<ext>.
+// ---------------------------------------------------------------------------------------------------------------
+
+export const POST_BUCKET = 'post-media';
+
+export async function registerPostMedia(i: { orgId: string; userId: string; postId: string; kind: string; mime: string; size: number; sha256: string; storagePath: string; fileName: string }): Promise<
+  { ok: true; id: string } | { ok: false; error: { code?: string; message?: string } }
+> {
+  try {
+    const { data, error } = await serviceClient().rpc('service_register_post_media', {
+      p_org: i.orgId, p_user: i.userId, p_post: i.postId, p_kind: i.kind, p_mime: i.mime, p_size: i.size, p_sha256: i.sha256,
+      p_storage_path: i.storagePath, p_file_name: i.fileName,
+    });
+    if (error) return { ok: false, error: { code: error.code, message: error.message } };
+    return { ok: true, id: (data as { id: string }).id };
+  } catch {
+    return { ok: false, error: {} };
+  }
+}
+
+export async function claimPostScans(limit: number): Promise<{ id: string; storage_path: string; mime_type: string; sha256: string }[]> {
+  const { data, error } = await serviceClient().rpc('service_claim_post_scans', { p_limit: limit });
+  if (error) console.error('post scan claim failed', { code: error.code });
+  return (data ?? []) as { id: string; storage_path: string; mime_type: string; sha256: string }[];
+}
+
+export async function finishPostScan(id: string, result: 'clean' | 'infected' | 'failed', engine: string): Promise<void> {
+  const { error } = await serviceClient().rpc('service_finish_post_scan', { p_id: id, p_result: result, p_engine: engine });
+  if (error) console.error('post scan result not recorded', { code: error.code });
+}
+
+export async function listPostPurges(limit: number): Promise<string[]> {
+  const { data, error } = await serviceClient().rpc('service_list_post_purges', { p_limit: limit });
+  return error ? [] : ((data ?? []) as string[]);
+}
+
+export async function completePostPurge(path: string): Promise<void> {
+  const { error } = await serviceClient().rpc('service_complete_post_purge', { p_path: path });
+  if (error) console.error('post purge not recorded', { code: error.code });
 }

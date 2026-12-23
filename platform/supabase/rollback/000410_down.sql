@@ -1,0 +1,22 @@
+-- Switches business posts off. Tables, rows and stored files are kept, so nothing anyone wrote is lost; redeploy the previous app.
+begin;
+drop function if exists public.save_business_post(uuid, uuid, jsonb, integer);
+drop function if exists public.set_business_post_status(uuid, uuid, text);
+drop function if exists public.list_org_posts(uuid);
+drop function if exists public.get_public_posts(text, integer, integer);
+drop function if exists public.get_public_post(uuid);
+drop function if exists public.get_post_media_access(uuid);
+drop function if exists public.service_register_post_media(uuid, uuid, uuid, text, text, bigint, text, text, text);
+drop function if exists public.remove_post_media(uuid, uuid);
+drop function if exists public.report_business_post(uuid, public.report_reason, text);
+drop function if exists public.admin_list_posts(text);
+drop function if exists public.admin_moderate_post(uuid, text, text);
+drop function if exists public.service_claim_post_scans(integer);
+drop function if exists public.service_finish_post_scan(uuid, text, text);
+drop function if exists public.service_list_post_purges(integer);
+drop function if exists public.service_complete_post_purge(text);
+drop function if exists private.post_json(public.business_posts, boolean);
+drop function if exists private.post_business(uuid);
+drop function if exists private.post_public(public.business_posts);
+drop function if exists private.assert_post_editor(uuid, text);
+commit;
