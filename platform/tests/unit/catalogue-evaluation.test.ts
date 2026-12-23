@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { matchProgramme, type AssistanceProfile } from '@/lib/gov-matching';
 import { rankRelevant, relevance, toProgramme, type OpportunityAttrs } from '@/lib/gov-relevance';
-import { toCandidate } from '../../scripts/opportunity-candidates.mjs';
+import { providerAllowed, toCandidate } from '../../scripts/opportunity-candidates.mjs';
 
 /**
  * The ten business scenarios against the RESEARCHED records, treated as if an editor had approved them as written. This
@@ -11,7 +11,8 @@ import { toCandidate } from '../../scripts/opportunity-candidates.mjs';
  * Set CATALOGUE_REPORT=1 to rewrite docs/opportunity-matching/catalogue-evaluation.md.
  */
 const root = path.join(import.meta.dirname, '..', '..', 'docs');
-const records = JSON.parse(fs.readFileSync(path.join(root, 'opportunity-research', 'opportunities.json'), 'utf8')) as Record<string, unknown>[];
+// Only records a candidate may be made from (government agencies and government-backed banks).
+const records = (JSON.parse(fs.readFileSync(path.join(root, 'opportunity-research', 'opportunities.json'), 'utf8')) as Record<string, unknown>[]).filter(providerAllowed);
 const TODAY = new Date('2026-12-10T00:00:00Z');
 const MY: AssistanceProfile = { citizenship: 'malaysian', community: 'indian', registration: 'registered', business_size: 'micro', state: 'Selangor' };
 
