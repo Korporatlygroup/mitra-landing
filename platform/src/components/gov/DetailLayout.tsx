@@ -27,9 +27,9 @@ export function DetailSection({ id, title, source, children }: { id: string; tit
 }
 
 /** An external official link, marked as leaving INOK. */
-export function OfficialLink({ href, children, variant }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' }) {
+export function OfficialLink({ href, children, variant, cta }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary'; cta?: boolean }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={variant ? `btn btn-${variant} dtl-ext` : 'dtl-ext'}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`${variant ? `btn btn-${variant} dtl-ext` : 'dtl-ext'}${cta ? ' gdt-cta' : ''}`}>
       {children}
       <ExternalLink size={16} aria-hidden="true" />
     </a>

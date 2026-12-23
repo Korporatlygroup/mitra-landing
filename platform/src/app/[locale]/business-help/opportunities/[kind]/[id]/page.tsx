@@ -1,11 +1,14 @@
-import { Building2, CalendarClock, CalendarDays, Globe, Hash, Landmark, Layers, MapPin } from 'lucide-react';
+import { Building2, CalendarClock, CalendarDays, Globe, Hash, Landmark, Layers, ListChecks, MapPin, ScrollText } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import DetailLayout, { DetailSection, OfficialLink } from '@/components/gov/DetailLayout';
+import DetailHero, { GdtSection } from '@/components/gov/DetailHero';
+import { OfficialLink } from '@/components/gov/DetailLayout';
+import { KIND_ICONS } from '@/components/shared/opportunity/OpportunityCard';
+import { mediaType } from '@/components/gov/ProgrammeMedia';
 import OpportunityItem, { STATUS_TONE } from '@/components/gov/OpportunityItem';
 import { opportunityFormat } from '@/components/gov/format';
 import { InfoList, InfoRow } from '@/components/shared/InfoRow';
-import PageHeader from '@/components/shared/PageHeader';
 import StatusIndicator from '@/components/shared/StatusIndicator';
 import { fromReviewed, sortOpportunities, type ReviewedRow } from '@/lib/gov-opportunities';
 import { safeHttpsUrl, textLang } from '@/lib/gov-ui';
@@ -64,88 +67,68 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
   const source = safeHttpsUrl(item.source_url);
   const primary = actions.find((a) => safeHttpsUrl(a.href));
   const place = [item.venue, item.area, item.country ? fmt.country(item.country) : null].filter(Boolean).join(', ');
-  const research = { label: t('hub.prov.research'), tone: 'research' as const };
   const dates = item.starts_on ? fmt.range(item.starts_on, item.ends_on) : null;
   const closes = item.closes_at ? fmt.dateTime(item.closes_at) : null;
   const providerLabel = t(kind === 'event' ? 'hub.d.organiser' : kind === 'tender' ? 'hub.d.authority' : kind === 'announcement' ? 'hub.d.issuer' : 'hub.d.provider');
   const aboutTitle = t(kind === 'event' ? 'hub.d.about' : kind === 'tender' ? 'hub.d.scope' : kind === 'resource' ? 'hub.d.purpose' : 'hub.d.announcement');
 
-  const panel = (
-    <div className="dtl-card">
-      <p className="dtl-kind">{t(`hub.kind.${kind}`)}</p>
-      {o.status ? <StatusIndicator label={t(`pstatus.${o.status}`)} tone={STATUS_TONE[o.status]} hiddenPrefix={`${t('card.status')}: `} /> : null}
-      <InfoList>
-        {item.provider ? (
-          <InfoRow icon={Landmark} label={providerLabel}>
-            {item.provider}
-          </InfoRow>
-        ) : null}
-        {kind === 'event' && dates ? (
-          <InfoRow icon={CalendarDays} label={t('hub.card.dates')}>
-            {dates}
-          </InfoRow>
-        ) : null}
-        {kind === 'event' ? (
-          <InfoRow icon={MapPin} label={t('hub.d.venue')}>
-            {item.venue || t('hub.card.venueTba')}
-          </InfoRow>
-        ) : null}
-        {kind === 'tender' ? (
-          <InfoRow icon={Hash} label={t('hub.card.reference')}>
-            {item.external_id}
-          </InfoRow>
-        ) : null}
-        {closes ? (
-          <InfoRow icon={CalendarClock} label={t('hub.d.closes')}>
-            {closes}
-          </InfoRow>
-        ) : null}
-        {kind === 'announcement' && item.published_on ? (
-          <InfoRow icon={CalendarDays} label={t('hub.d.published')}>
-            {fmt.date(item.published_on)}
-          </InfoRow>
-        ) : null}
-      </InfoList>
-      <div className="dtl-actions">
-        {primary ? (
-          <OfficialLink href={primary.href} variant="primary">
-            {t('hub.d.visit')}
-          </OfficialLink>
-        ) : source ? (
-          <OfficialLink href={source} variant="primary">
-            {t('hub.d.visit')}
-          </OfficialLink>
-        ) : null}
-      </div>
-    </div>
-  );
+  const hrefPath = `/business-help/opportunities/${kind}/${encodeURIComponent(id)}`;
+  const heroFacts = [
+    ...(kind === 'event' && dates ? [{ icon: CalendarDays, label: t('hub.card.dates'), value: dates }] : []),
+    ...(kind === 'event' ? [{ icon: MapPin, label: t('hub.d.venue'), value: item.venue || t('hub.card.venueTba') }] : []),
+    ...(kind === 'tender' ? [{ icon: Hash, label: t('hub.card.reference'), value: item.external_id }] : []),
+    ...(closes ? [{ icon: CalendarClock, label: t('hub.d.closes'), value: closes }] : []),
+    ...(kind === 'announcement' && item.published_on ? [{ icon: CalendarDays, label: t('hub.d.published'), value: fmt.date(item.published_on) }] : []),
+  ];
+  const visit = primary ? primary.href : source;
+  let n = 0;
 
   return (
     <>
-      <PageHeader
-        breadcrumbs={{
-          label: t('hub.breadcrumb'),
-          items: [{ label: t('hub.crumbHome'), href: '/' }, { label: t('hub.crumb'), href: '/business-help' }, { label: t(`hub.cat.${kind}`), href: `/business-help?cat=${kind}` }, { label: item.title }],
-        }}
+      <DetailHero
+        locale={locale}
+        crumbs={[{ label: t('hub.crumbHome'), href: '/' }, { label: t('hub.crumb'), href: '/business-help' }, { label: t(`hub.cat.${kind}`), href: `/business-help?cat=${kind}` }, { label: item.title }]}
+        crumbsLabel={t('hub.breadcrumb')}
+        kindIcon={KIND_ICONS[kind]}
+        kindLabel={t(`hub.kind.${kind}`)}
+        status={o.status ? <StatusIndicator label={t(`pstatus.${o.status}`)} tone={STATUS_TONE[o.status]} hiddenPrefix={`${t('card.status')}: `} /> : null}
         title={item.title}
-        sub={item.provider ?? undefined}
+        provider={item.provider}
+        providerIcon={Landmark}
+        providerLabel={providerLabel}
+        facts={heroFacts}
+        photoType={mediaType(kind)}
+        photoPath={hrefPath}
+        photoText={[item.title, item.summary, item.provider].join(' ')}
       />
-      <DetailLayout panel={panel} panelLabel={t('hub.d.summaryPanel')}>
+      <div className={`gdt-body${visit ? '' : ' gdt-body-solo'}`}>
+        {visit ? (
+          <aside className="gdt-panel gdt-in" aria-label={t('hub.d.summaryPanel')} style={{ '--i': 1 } as CSSProperties}>
+            <div className="gdt-card">
+              <div className="gdt-actions">
+                <OfficialLink href={visit} variant="primary" cta>
+                  {t('hub.d.visit')}
+                </OfficialLink>
+              </div>
+            </div>
+          </aside>
+        ) : null}
+        <div className="gdt-main">
         {item.summary ? (
-          <DetailSection id="op-about-h" title={aboutTitle} source={research}>
+          <GdtSection id="op-about-h" icon={ScrollText} i={n++} title={aboutTitle}>
             <p lang={textLang(item.summary)}>{item.summary}</p>
-          </DetailSection>
+          </GdtSection>
         ) : null}
 
         {kind === 'tender' && item.requirements && item.requirements !== item.summary ? (
-          <DetailSection id="op-req-h" title={t('hub.d.requirements')} source={research}>
+          <GdtSection id="op-req-h" icon={ListChecks} i={n++} title={t('hub.d.requirements')}>
             <p lang={textLang(item.requirements)}>{item.requirements}</p>
-          </DetailSection>
+          </GdtSection>
         ) : null}
 
         {(kind === 'event' || kind === 'tender') && (dates || closes || place) ? (
-          <DetailSection id="op-when-h" title={t(kind === 'event' ? 'hub.d.when' : 'hub.d.dates')} source={research}>
-            <InfoList className="dtl-facts">
+          <GdtSection id="op-when-h" icon={CalendarDays} i={n++} title={t(kind === 'event' ? 'hub.d.when' : 'hub.d.dates')}>
+            <InfoList className="gdt-facts-list">
               {dates ? (
                 <InfoRow icon={CalendarDays} label={t('hub.card.dates')}>
                   {dates}
@@ -162,12 +145,12 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
                 </InfoRow>
               ) : null}
             </InfoList>
-          </DetailSection>
+          </GdtSection>
         ) : null}
 
         {item.sectors?.length || (kind !== 'event' && kind !== 'tender' && item.country) ? (
-          <DetailSection id="op-who-h" title={t('hub.d.who')} source={research}>
-            <InfoList className="dtl-facts">
+          <GdtSection id="op-who-h" icon={Layers} i={n++} title={t('hub.d.who')}>
+            <InfoList className="gdt-facts-list">
               {item.sectors?.length ? (
                 <InfoRow icon={Layers} label={t('hub.d.sectors')}>
                   {item.sectors.map((s) => s.replace(/[_-]+/g, ' ').replace(/^./, (c) => c.toUpperCase())).join(', ')}
@@ -179,19 +162,19 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
                 </InfoRow>
               ) : null}
             </InfoList>
-          </DetailSection>
+          </GdtSection>
         ) : null}
 
         {kind === 'tender' ? (
-          <p className="dtl-missing" role="note">
+          <p className="gdt-note" role="note">
             <Building2 size={18} aria-hidden="true" />
             <span>{t('hub.d.tenderNote')}</span>
           </p>
         ) : null}
 
-        <DetailSection id="op-actions-h" title={t('hub.d.actions')}>
+        <GdtSection id="op-actions-h" icon={ListChecks} i={n++} title={t('hub.d.actions')}>
           {actions.length ? (
-            <ul className="dtl-list">
+            <ul className="gdt-checks">
               {actions.map((a) => (
                 <li key={a.action_id}>
                   <OfficialLink href={a.href}>
@@ -210,11 +193,12 @@ export default async function OpportunityDetail({ params }: { params: Promise<{ 
               </OfficialLink>
             </p>
           ) : null}
-        </DetailSection>
-      </DetailLayout>
+        </GdtSection>
+              </div>
+      </div>
 
       {related.length ? (
-        <section aria-labelledby="op-rel-h">
+        <section aria-labelledby="op-rel-h" className="gdt-related">
           <h2 id="op-rel-h" className="opp-group">
             {t('hub.d.related')}
           </h2>

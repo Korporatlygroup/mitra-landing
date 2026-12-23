@@ -57,7 +57,7 @@ export interface OpportunityCardProps {
 export default function OpportunityCard({ kind, kindLabel, title, href, provider, providerLabel, status, headline, summary, summaryLang, facts, extra, action, viewLabel, layout = 'grid', media, data }: OpportunityCardProps) {
   const Icon = KIND_ICONS[kind];
   return (
-    <li className={`opc opc-${kind} opc-${layout}`} {...data}>
+    <li className={`opc opc-${kind} opc-${layout}${media ? ' opc-has-media' : ''}`} {...data}>
       {media ? <div className="opc-media">{media}</div> : null}
       <div className="opc-top">
         <span className="opc-ico" aria-hidden="true">

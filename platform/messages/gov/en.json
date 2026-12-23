@@ -127,14 +127,14 @@
         "visit": "Visit official website",
         "sections": "On this page",
         "overview": "Overview",
-        "support": "Financial support",
-        "for": "Intended for",
-        "eligibility": "Published eligibility",
+        "support": "Benefits and eligible activities",
+        "for": "Who can apply",
+        "eligibility": "Eligibility requirements",
         "documents": "Required documents",
         "dates": "Important dates",
-        "howto": "Application instructions",
-        "terms": "Terms",
-        "sourceTitle": "Official source",
+        "howto": "How to apply",
+        "terms": "Important conditions",
+        "sourceTitle": "Official sources",
         "related": "Related opportunities",
         "missingTitle": "Not published by the provider",
         "missingText": "{items}. Confirm with the provider before you plan.",
@@ -163,7 +163,14 @@
         "noAction": "No approved action link is available. Check the official provider for current instructions.",
         "back": "All opportunities",
         "sectors": "Sectors",
-        "published": "Published"
+        "published": "Published",
+        "photoCaption": "Illustrative image. Photo by {name} on {site}.",
+        "activities": "Eligible activities",
+        "steps": "Application steps",
+        "daysLeft": "Days left: {n}",
+        "limitedTo": "Limited to",
+        "docsProgress": "{done} of {total} documents ready",
+        "docsHint": "Tick each document as you prepare it. Your ticks stay on this device only."
       },
       "prov": {
         "agency": "Published by the agency",
@@ -238,7 +245,8 @@
         "browse": "Browse all programmes",
         "disclaimer": "This is an indication only. The agency decides eligibility and approval.",
         "yourAnswers": "Your answers"
-      }
+      },
+      "recent": "Recently viewed"
     }
   }
 }

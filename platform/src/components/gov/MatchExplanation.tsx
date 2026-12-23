@@ -1,4 +1,6 @@
+import { ListChecks } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
+import './detail.css';
 import StatusIndicator from '@/components/shared/StatusIndicator';
 import { Link } from '@/i18n/navigation';
 import { matchStatus } from '@/lib/gov-opportunities';
@@ -34,11 +36,14 @@ export default async function MatchExplanation({ match, locale, orgId, level = 2
         ? t('match.usedVoluntary')
         : t('match.usedValue', { field: t(`match.field.${r.field}`), value: String(r.usedValue) });
   return (
-    <section aria-labelledby="gov-match-h" className="dtl-sec" id="gov-match">
-      <div className="dtl-sechead">
-        <H id="gov-match-h">{t('card.check')}</H>
-        <span className="dtl-src dtl-src-inok">{t('hub.prov.inok')}</span>
-      </div>
+    <section aria-labelledby="gov-match-h" className="gdt-sec gdt-in" id="gov-match">
+      <H id="gov-match-h">
+        <span className="gdt-sec-ico" aria-hidden="true">
+          <ListChecks size={18} strokeWidth={1.9} />
+        </span>
+        {t('card.check')}
+        <span className="dtl-src dtl-src-inok gdt-src">{t('hub.prov.inok')}</span>
+      </H>
       {status ? <StatusIndicator label={t(`hub.w.s.${status}`)} tone={status === 'suitable' ? 'success' : status === 'unmet' ? 'danger' : 'warning'} /> : null}
       <p>
         <strong>{t(`match.${match.label}`)}</strong>
