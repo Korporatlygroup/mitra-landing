@@ -34,3 +34,5 @@ Key parity was computed from the message files (every English key has a Bahasa M
 | Phase 7 user / admin | 105 / 249 | 0 | 0 |
 
 **Human review status: none.** Every Bahasa Melayu and Tamil string was produced or adapted by machine assistance. The operator-name change from MITRA to INOK in these languages (this integration) swapped one word only; nobody who reads Tamil or Bahasa Melayu has approved the result. Areas that need a native reviewer before public launch, in priority order: legal pages (still placeholders), error messages, the Government Assistance Navigator (eligibility wording must not mislead), reviewer-facing admin text, the redesign strings. Do not describe the translations as reviewed.
+
+**Gated-article prompt (`gov.gate.readMoreTitle`, `gov.gate.readMore` in `messages/p7/user.*.json`): draft machine translations in Bahasa Melayu, Tamil and Simplified Chinese, not reviewed.** A native speaker of each language must check them before launch.
