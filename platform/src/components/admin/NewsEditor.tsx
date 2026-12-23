@@ -7,6 +7,7 @@ import ConditionBuilder from '@/components/admin/ConditionBuilder';
 import ImagePicker from '@/components/admin/ImagePicker';
 import type { ConditionSet } from '@/lib/conditions';
 import { FormMessage, useRestoringAction } from '@/components/ActionForm';
+import { coverUrl, illustrationUrl } from '@/lib/insights';
 import type { NewsCategory } from '@/server/services/news';
 
 export interface EditorPost {
@@ -115,6 +116,11 @@ export default function NewsEditor({ post, categories, states, sectorLabels, pro
         </div>
       </div>
       <ImagePicker id="np-cover" name="cover" label={hub('cover')} hint={hub('coverHint')} crop />
+      <figure style={{ margin: 0, maxWidth: '24rem' }} data-testid="np-cover-current">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={coverUrl(post.cover_path) ?? illustrationUrl(post.category)} alt={post.cover_path ? (post.cover_alt ?? '') : ''} width={1600} height={900} style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 12 }} />
+        <figcaption className="hint">{post.cover_path ? [hub('currentCover'), post.cover_credit].filter(Boolean).join(' · ') : hub('noCover')}</figcaption>
+      </figure>
       {post.cover_path ? (
         <label className="radio">
           <input type="checkbox" name="remove_cover" value="1" />

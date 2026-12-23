@@ -14,7 +14,7 @@ export function placedImages(text: string): Set<number> {
 export default function ArticleBody({ text, image }: { text: string; image?: (n: number) => ReactNode }) {
   const blocks = text.replace(/\r/g, '').split(/\n{2,}/).filter((b) => b.trim());
   return (
-    <div className="ia-body" style={{ lineHeight: 1.75, color: 'var(--text-2)' }}>
+    <div className="ia-body" style={{ color: 'var(--text-2)' }}>
       {blocks.map((b, i) => {
         const lines = b.split('\n');
         const picture = IMAGE.exec(b.trim());
@@ -22,8 +22,18 @@ export default function ArticleBody({ text, image }: { text: string; image?: (n:
         if (b.startsWith('## ')) {
           return (
             <div key={i}>
-              <h2 id={`s${i}`} style={{ fontSize: '1.3125rem' }}>{lines[0]!.slice(3)}</h2>
-              {lines.length > 1 ? <p style={{ whiteSpace: 'pre-line' }}>{lines.slice(1).join('\n')}</p> : null}
+              <h2 id={`s${i}`}>{lines[0]!.slice(3)}</h2>
+              {lines.length > 1 ? (
+                lines.slice(1).every((l) => l.startsWith('- ')) ? (
+                  <ul>
+                    {lines.slice(1).map((l, j) => (
+                      <li key={j}>{l.slice(2)}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p style={{ whiteSpace: 'pre-line' }}>{lines.slice(1).join('\n')}</p>
+                )
+              ) : null}
             </div>
           );
         }

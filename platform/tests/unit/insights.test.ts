@@ -58,3 +58,40 @@ describe('sharing and traffic sources', () => {
     expect(trafficSource('<script>', 'https://example.org/', 'app.inok.my')).toBe('other');
   });
 });
+
+describe('category illustrations', () => {
+  it('has one original illustration per category and a safe fallback', async () => {
+    const { illustrationUrl } = await import('@/lib/insights');
+    const { NEWS_CATEGORIES } = await import('@/server/services/news');
+    const { existsSync } = await import('node:fs');
+    for (const c of NEWS_CATEGORIES) {
+      expect(illustrationUrl(c)).toBe(`/news-art/${c}.svg`);
+      expect(existsSync(`public/news-art/${c}.svg`)).toBe(true);
+    }
+    expect(illustrationUrl('../etc')).toBe('/news-art/news.svg');
+  });
+});
+
+describe('licensed news photographs', () => {
+  it('records source, author and a commercial-use licence for every photograph, with files and alt text', async () => {
+    const { readFileSync, existsSync } = await import('node:fs');
+    const manifest = JSON.parse(readFileSync('content/news-photos/manifest.json', 'utf8')) as { articles: Record<string, string>[] };
+    const migration = readFileSync('supabase/migrations/20260701000321_news_photo_covers.sql', 'utf8');
+    expect(manifest.articles.length).toBeGreaterThanOrEqual(17);
+    for (const a of manifest.articles) {
+      expect(a.licence).toMatch(/^(CC0|CC BY( 2\.0| 3\.0| 4\.0)?|CC BY-SA \d\.\d|Public domain)$/);
+      expect(a.licence).not.toMatch(/NC|ND/);
+      expect(a.source_url).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(a.author.length).toBeGreaterThan(1);
+      expect(a.alt.length).toBeGreaterThanOrEqual(20);
+      expect(a.alt.length).toBeLessThanOrEqual(200);
+      expect(a.caption.length).toBeLessThanOrEqual(200);
+      expect(a.credit.length).toBeLessThanOrEqual(160);
+      expect(a.credit).toMatch(/via Wikimedia Commons$/);
+      expect(a.cover_path).toMatch(/^[a-f0-9-]{36}-w\.webp$/);
+      expect(existsSync(`content/news-photos/${a.slug}-w.webp`)).toBe(true);
+      expect(existsSync(`content/news-photos/${a.slug}-s.webp`)).toBe(true);
+      expect(migration).toContain(a.cover_path);
+    }
+  });
+});

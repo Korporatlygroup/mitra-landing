@@ -116,7 +116,7 @@ export default async function NewsPage({
   const featured = front && topic === 'all' ? recent.find((n) => n.featured && open(n)) : undefined;
   // A closed call never leads while there is something open to show.
   const lead = front ? (featured ?? data.items.find(open) ?? data.items[0]) : undefined;
-  const side = lead ? data.items.filter((n) => n.id !== lead.id).slice(0, 3) : [];
+  const side = lead ? data.items.filter((n) => n.id !== lead.id).slice(0, 4) : [];
   const shownAbove = new Set([lead?.id, ...side.map((n) => n.id)]);
   const rest = data.items.filter((n) => !shownAbove.has(n.id));
 
@@ -140,6 +140,14 @@ export default async function NewsPage({
     ...(user ? [{ key: 'saved', label: t('news2.chipSaved') }] : []),
     ...topics.map((k) => ({ key: k, label: topicLabel(k) })),
   ];
+  // The first topics are always visible; the rest sit behind "More topics" (opened when one of them is selected).
+  const FIRST = new Set(['for-you', 'all', 'calendar', 'saved', 'grants', 'financing', 'training', 'trade_fairs', 'export', 'policy', 'news', 'deadlines']);
+  const secondary = new Set(chips.map((c) => c.key).filter((k) => !FIRST.has(k)));
+  const chip = (c: { key: string; label: string }) => (
+    <Link key={c.key} href={href(c.key)} className="fchip" aria-current={!q && topic === c.key ? 'true' : undefined}>
+      {c.label}
+    </Link>
+  );
   const followKey = topics.includes(topic) ? FOLLOW_KEY[topic] : undefined;
   const following = Boolean(followKey && prefs?.ok && prefs.data[followKey]);
 
@@ -234,11 +242,11 @@ export default async function NewsPage({
       </header>
 
       <nav aria-label={t('news2.filters')} className="ih-topics">
-        {chips.map((c) => (
-          <Link key={c.key} href={href(c.key)} className="fchip" aria-current={!q && topic === c.key ? 'true' : undefined}>
-            {c.label}
-          </Link>
-        ))}
+        {chips.filter((c) => !secondary.has(c.key)).map(chip)}
+        <details className="ih-more" open={secondary.has(topic) && !q}>
+          <summary className="fchip">{t('news2.hub.moreTopics')}</summary>
+          <div className="ih-more-list">{chips.filter((c) => secondary.has(c.key)).map(chip)}</div>
+        </details>
       </nav>
       {sector ? (
         <p className="muted" data-testid="sector-filter">
@@ -274,19 +282,23 @@ export default async function NewsPage({
               </div>
             </article>
             {side.length ? (
-              <ul className="ih-side">
-                {side.map((n) => (
-                  <li key={n.id}>
-                    <Cover path={n.cover_path} category={n.category} sizes="7rem" />
-                    <article>
-                      <Link href={`/news/${n.slug}`} lang={n.language}>
-                        {n.title}
-                      </Link>
-                      <small>{[t(`news2.hub.cat.${n.category}`), ...(open(n) ? [] : [t('news2.hub.closed')]), ...why(n).map(whyLabel)].join(' · ')}</small>
-                    </article>
-                  </li>
-                ))}
-              </ul>
+              <div className="ih-latest">
+                {featured ? <h3 className="ih-latest-h">{t('news2.hub.latest')}</h3> : null}
+                <ul className="ih-side">
+                  {side.map((n) => (
+                    <li key={n.id}>
+                      <Cover path={n.cover_path} category={n.category} sizes="7rem" />
+                      <article>
+                        <small className="ih-side-meta">{[t(`news2.hub.cat.${n.category}`), ...(open(n) ? [] : [t('news2.hub.closed')]), ...why(n).map(whyLabel)].join(' · ')}</small>
+                        <Link href={`/news/${n.slug}`} lang={n.language}>
+                          {n.title}
+                        </Link>
+                        <small>{[n.publisher, day(n.published_at)].filter(Boolean).join(' · ')}</small>
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : null}
           </div>
         </section>

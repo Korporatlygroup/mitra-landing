@@ -9,7 +9,7 @@ import ProviderConditions from '@/components/insights/ProviderConditions';
 import { ArticleBeacon, ShareBar } from '@/components/insights/ShareBar';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { articlePath, coverUrl, fileUrl, siteOrigin, templateOf, todayMy } from '@/lib/insights';
+import { articlePath, coverUrl, photoSource, fileUrl, siteOrigin, templateOf, todayMy } from '@/lib/insights';
 import { listPublicProducts } from '@/server/services/biz-products';
 import { getListing } from '@/server/services/directory';
 import { getGovProgramme, getMatchProfile, listGovProgrammes, listMyGovSaved } from '@/server/services/gov';
@@ -123,7 +123,7 @@ export default async function ArticleView({ locale, found, preview = false }: { 
           </Link>
           <span>{t('news2.published', { date: date(n.published_at) })}</span>
           {n.updated_at.slice(0, 10) > n.published_at.slice(0, 10) ? <span>{t('news2.hub.updated', { date: date(n.updated_at) })}</span> : null}
-          <span>{t('news2.hub.byline')}</span>
+          <span>{n.publisher ? t('news2.hub.sourceBy', { publisher: n.publisher }) : t('news2.hub.byline')}</span>
           {gated ? null : <span>{t('news2.hub.minRead', { n: Math.max(1, Math.round(n.body.split(/\s+/).length / 200)) })}</span>}
         </div>
         <h1 lang={n.language}>{n.title}</h1>
@@ -142,9 +142,22 @@ export default async function ArticleView({ locale, found, preview = false }: { 
         </span>
       ) : null}
 
-      <figure>
-        <Cover path={n.cover_path} category={n.category} alt={x.cover_alt ?? ''} eager sizes="(max-width: 800px) 100vw, 48rem" />
-        {x.cover_caption || x.cover_credit ? <figcaption>{[x.cover_caption, x.cover_credit ? t('news2.hub.photoBy', { name: x.cover_credit }) : null].filter(Boolean).join(' · ')}</figcaption> : null}
+      <figure className="ia-cover">
+        <Cover path={n.cover_path} category={n.category} alt={x.cover_alt ?? ''} eager sizes="(max-width: 800px) 100vw, 64rem" />
+        {x.cover_caption || x.cover_credit ? (
+          <figcaption>
+            {[x.cover_caption, x.cover_credit ? t('news2.hub.photoBy', { name: x.cover_credit }) : null].filter(Boolean).join(' · ')}
+            {photoSource(n.slug, x.cover_credit) ? (
+              <>
+                {' · '}
+                <a href={photoSource(n.slug, x.cover_credit)!.source} rel="noopener noreferrer" target="_blank">{t('news2.hub.photoSource')}</a>
+                {' ('}
+                <a href={photoSource(n.slug, x.cover_credit)!.licence} rel="noopener noreferrer" target="_blank">{photoSource(n.slug, x.cover_credit)!.licenceName}</a>
+                {')'}
+              </>
+            ) : null}
+          </figcaption>
+        ) : null}
       </figure>
 
       {kind === 'event' && (x.event_starts_on || x.event_venue || x.event_url) ? (
@@ -276,13 +289,17 @@ export default async function ArticleView({ locale, found, preview = false }: { 
       ) : null}
 
       {n.source_url && n.publisher && https(n.source_url) ? (
-        <p className="muted" style={{ margin: 0, fontSize: '0.9375rem' }}>
-          {t('news2.sourceLine', { publisher: n.publisher, date: n.source_published_on ? date(n.source_published_on) : '-' })}{' '}
-          <a href={n.source_url} target="_blank" rel="noopener noreferrer nofollow" data-metric="official_click">
+        <aside className="ia-source" aria-labelledby="src-h">
+          <h2 id="src-h">{t('news2.hub.sourceTitle')}</h2>
+          <p>
+            <strong>{n.publisher}</strong>
+            {n.source_published_on ? ` · ${t('news2.published', { date: date(n.source_published_on) })}` : ''}
+            {n.retrieved_on ? ` · ${t('news2.retrieved', { date: date(n.retrieved_on) })}` : ''}
+          </p>
+          <a className="btn btn-secondary btn-sm" href={n.source_url} target="_blank" rel="noopener noreferrer nofollow" data-metric="official_click">
             {t('news2.sourceOpen')}
           </a>
-          {n.retrieved_on ? ` · ${t('news2.retrieved', { date: date(n.retrieved_on) })}` : ''}
-        </p>
+        </aside>
       ) : null}
 
       {business ? (
@@ -394,11 +411,16 @@ export default async function ArticleView({ locale, found, preview = false }: { 
           <div className="ih-h">
             <h2 id="related-h">{t('news2.hub.related')}</h2>
           </div>
-          <ul className="ih-side">
+          <ul className="ia-rel">
             {n.related.map((r) => (
-              <li key={r.slug}>
-                <Cover category={r.category} />
-                <Link href={`/news/${r.slug}`}>{r.title}</Link>
+              <li key={r.slug} className="ncard icard">
+                <Cover path={r.cover_path} category={r.category} sizes="(max-width: 639px) 100vw, 16rem" />
+                <div className="icard-body">
+                  <span className="chip-x brand">{t(`news2.hub.cat.${r.category}`)}</span>
+                  <h3>
+                    <Link href={`/news/${r.slug}`}>{r.title}</Link>
+                  </h3>
+                </div>
               </li>
             ))}
           </ul>
