@@ -105,12 +105,12 @@ export default function PostSocialBar({ postId, slug, name, initial, signedIn, a
   return (
     <footer className="post-social">
       <div className="post-bar">
-        <button type="button" className="post-act post-like" aria-pressed={s.liked} disabled={busy === 'liked'} onClick={() => toggle('liked', likePostAction)} aria-label={t('likeLabel', { n: s.likes })} data-testid="post-like">
+        <button type="button" className="post-act post-like" aria-pressed={s.liked} disabled={busy === 'liked'} onClick={() => toggle('liked', likePostAction)} data-testid="post-like">
           <Heart size={18} aria-hidden="true" />
           {t('like')}
           <span data-testid="post-like-count">{s.likes}</span>
         </button>
-        <button type="button" className="post-act" aria-expanded={open} onClick={() => setOpen((v) => !v)} aria-label={t('commentLabel', { n: s.comments })} data-testid="post-comment-toggle">
+        <button type="button" className="post-act" aria-expanded={open} onClick={() => setOpen((v) => !v)} data-testid="post-comment-toggle">
           <MessageCircle size={18} aria-hidden="true" />
           {t('comment')}
           <span data-testid="post-comment-count">{s.comments}</span>

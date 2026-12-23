@@ -46,3 +46,10 @@
 @media (max-width: 480px) {
   .feed-hints button { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 0.8125rem; text-align: center; }
 }
+/* Long Malay and Tamil labels wrap inside the narrow column instead of widening the page. */
+.home-side .btn { max-width: 100%; white-space: normal; text-align: center; }
+.home-side :is(.row, .acard, .dcard, .ncard) { flex-wrap: wrap; min-width: 0; }
+.home-side :is(.row, .acard, .dcard, .ncard) > * { min-width: 0; max-width: 100%; }
+.home-side .biz-setup li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.home-side .biz-setup .biz-step-text { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.home-side .biz-setup .btn { max-width: 100%; white-space: normal; height: auto; text-align: center; }
