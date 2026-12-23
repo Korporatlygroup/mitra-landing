@@ -922,6 +922,371 @@
   }
  },
  {
+  "provider": "MIDF (MBSB group)",
+  "provider_type": "government_backed_bank",
+  "domain": "growyourbusiness.com.my",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "Soft Financing Scheme for Automation & Modernisation (SFSAM)",
+   "info_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-automation-and-modernisation",
+   "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+   "description": "Soft financing helping manufacturing and manufacturing-related firms automate and modernise. It finances machinery, IT, premises, vehicles, working capital and export enhancement.",
+   "funding_type": "financing",
+   "opportunity_type": "bank_financing",
+   "application_status": "unknown",
+   "amount_min": "50000",
+   "amount_max": "20000000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "equipment",
+    "machinery",
+    "working_capital",
+    "export"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "financing_rate": "4% p.a. SMEs; 5% non-SMEs",
+   "rules": [
+    {
+     "field": "note",
+     "op": "note",
+     "quote": "turnover more than RM200,000"
+    },
+    {
+     "field": "citizenship",
+     "op": "eq",
+     "value": "malaysian",
+     "quote": "At least 51% equity held by Malaysians"
+    },
+    {
+     "field": "years_operating_min",
+     "op": "gte",
+     "value": 2,
+     "quote": "In operation for at least 2 years"
+    },
+    {
+     "field": "note",
+     "op": "note",
+     "quote": "Manufacturing and Manufacturing Related Services(MRS) sectors"
+    }
+   ],
+   "focus": [
+    "digitalisation"
+   ]
+  }
+ },
+ {
+  "provider": "MIDF (MBSB group)",
+  "provider_type": "government_backed_bank",
+  "domain": "growyourbusiness.com.my",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "Soft Financing Scheme for Digital & Technology (SFDT)",
+   "info_url": "https://www.growyourbusiness.com.my/financing/soft-financing-scheme-for-digital-technology",
+   "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+   "description": "Soft financing for SMEs in any sector adopting e-commerce and digital technology. Machinery, IT, vehicles and working capital can be financed up to 90%.",
+   "funding_type": "financing",
+   "opportunity_type": "bank_financing",
+   "application_status": "unknown",
+   "amount_min": "30000",
+   "amount_max": "1000000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "equipment",
+    "machinery",
+    "working_capital",
+    "digitalisation"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "financing_rate": "4% p.a. SMEs",
+   "rules": [
+    {
+     "field": "citizenship",
+     "op": "eq",
+     "value": "malaysian",
+     "quote": "At least 60% equity held by Malaysians"
+    },
+    {
+     "field": "note",
+     "op": "note",
+     "quote": "In operation for more than 6 months"
+    }
+   ],
+   "focus": [
+    "digitalisation"
+   ]
+  }
+ },
+ {
+  "provider": "MIDF (MBSB group)",
+  "provider_type": "government_backed_bank",
+  "domain": "growyourbusiness.com.my",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "Future Ready Financing (FRF)",
+   "info_url": "https://www.growyourbusiness.com.my/financing/future-ready-financing",
+   "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+   "description": "Financing with advisory support and access to technology solution providers for manufacturing SMEs. A quotation from a panel technology provider is required.",
+   "funding_type": "financing",
+   "opportunity_type": "bank_financing",
+   "application_status": "unknown",
+   "amount_min": "50000",
+   "amount_max": "20000000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "equipment",
+    "machinery",
+    "working_capital"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "financing_rate": "4% p.a. SMEs",
+   "rules": [
+    {
+     "field": "citizenship",
+     "op": "eq",
+     "value": "malaysian",
+     "quote": "At least 51% Malaysian ownership."
+    }
+   ]
+  }
+ },
+ {
+  "provider": "MIDF (MBSB group)",
+  "provider_type": "government_backed_bank",
+  "domain": "growyourbusiness.com.my",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "Halal Accreditation & Technology Improvement (HATI)",
+   "info_url": "https://www.growyourbusiness.com.my/financing/halal-business-financing",
+   "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+   "description": "Shariah financing for halal SMEs covering growth, certification, global expansion and technology adoption. Machinery, premises, working capital, IT and vehicles are eligible items.",
+   "funding_type": "financing",
+   "opportunity_type": "bank_financing",
+   "application_status": "unknown",
+   "amount_min": "100000",
+   "amount_max": "5000000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "equipment",
+    "machinery",
+    "working_capital",
+    "expansion"
+   ],
+   "sectors": [
+    "other"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "financing_rate": "4% - 6% p.a.",
+   "rules": []
+  }
+ },
+ {
+  "provider": "MIDF (MBSB group)",
+  "provider_type": "government_backed_bank",
+  "domain": "growyourbusiness.com.my",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "SME Transformation Financing (SMETF)",
+   "info_url": "https://www.growyourbusiness.com.my/financing/sme-transformation-financing",
+   "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+   "description": "Financing for SMEs transforming through automation, digitalisation and ESG practices. Rates differ for premises, machinery and working capital.",
+   "funding_type": "financing",
+   "opportunity_type": "bank_financing",
+   "application_status": "unknown",
+   "amount_min": "100000",
+   "amount_max": "5000000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "equipment",
+    "machinery",
+    "working_capital",
+    "digitalisation"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "financing_rate": "4% premises; 5% machinery; 6% working capital",
+   "rules": [
+    {
+     "field": "citizenship",
+     "op": "eq",
+     "value": "malaysian",
+     "quote": "At least 60% equity held by Malaysians"
+    }
+   ]
+  }
+ },
+ {
+  "provider": "MIDF (MBSB group)",
+  "provider_type": "government_backed_bank",
+  "domain": "growyourbusiness.com.my",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "M-WiSE Women SME Financing (MIDF/MBSB)",
+   "info_url": "https://www.growyourbusiness.com.my/financing/women-entrepreneurs-financing",
+   "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+   "description": "Financing for viable women-owned SMEs in manufacturing, related services and services. It covers working capital and machinery or equipment at a 3% rate.",
+   "funding_type": "financing",
+   "opportunity_type": "bank_financing",
+   "application_status": "unknown",
+   "amount_min": "50000",
+   "amount_max": "1000000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "equipment",
+    "machinery",
+    "working_capital"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "financing_rate": "3% p.a.",
+   "rules": [
+    {
+     "field": "citizenship",
+     "op": "eq",
+     "value": "malaysian",
+     "quote": "At least 51% equity held by a Malaysian woman/women"
+    },
+    {
+     "field": "years_operating_min",
+     "op": "gte",
+     "value": 2,
+     "quote": "In operation for at least 2 years"
+    },
+    {
+     "field": "note",
+     "op": "note",
+     "quote": "At least 51% equity held by a Malaysian woman/women"
+    }
+   ],
+   "restricted_to": [
+    "women"
+   ]
+  }
+ },
+ {
+  "provider": "MIDF (MBSB group)",
+  "provider_type": "government_backed_bank",
+  "domain": "growyourbusiness.com.my",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "Sustainable Green Biz Financing (SGBF)",
+   "info_url": "https://www.growyourbusiness.com.my/financing/green-financing",
+   "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+   "description": "Green financing for technology and energy efficiency projects in manufacturing and services. Machinery, IT, premises and working capital are financeable.",
+   "funding_type": "financing",
+   "opportunity_type": "bank_financing",
+   "application_status": "unknown",
+   "amount_min": "100000",
+   "amount_max": "10000000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "equipment",
+    "machinery",
+    "working_capital"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "financing_rate": "3% p.a. SMEs; 5% non-SMEs",
+   "rules": [
+    {
+     "field": "note",
+     "op": "note",
+     "quote": "turnover more than RM200,000"
+    }
+   ],
+   "focus": [
+    "green"
+   ]
+  }
+ },
+ {
+  "provider": "MIDF (MBSB group)",
+  "provider_type": "government_backed_bank",
+  "domain": "growyourbusiness.com.my",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "Services Biz Financing (SBF)",
+   "info_url": "https://www.growyourbusiness.com.my/financing/services-biz-financing",
+   "application_url": "https://www.growyourbusiness.com.my/apply-for-financing",
+   "description": "Financing to raise competitiveness of services firms through digitalisation, sustainability and value chain integration. It covers premises, machinery, IT and working capital.",
+   "funding_type": "financing",
+   "opportunity_type": "bank_financing",
+   "application_status": "unknown",
+   "amount_min": "50000",
+   "amount_max": "5000000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "equipment",
+    "machinery",
+    "working_capital",
+    "digitalisation"
+   ],
+   "sectors": [
+    "other"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "financing_rate": "4% p.a. SMEs; 5% non-SMEs",
+   "rules": [
+    {
+     "field": "citizenship",
+     "op": "eq",
+     "value": "malaysian",
+     "quote": "At least 51% equity held by Malaysians"
+    }
+   ]
+  }
+ },
+ {
+  "provider": "Yayasan Hijrah Selangor",
+  "provider_type": "government",
+  "domain": "hijrahselangor.com",
+  "checked_on": "2026-12-10",
+  "candidate": {
+   "name": "Hijrah Selangor NIAGA PLUS / SURI PLUS",
+   "info_url": "https://hijrahselangor.com/pages/soalan-lazim-pembiayaan-hijrah-selangor",
+   "application_url": "https://hijrahselangor.com/pages/cara-permohonan-pembiayaan",
+   "description": "State micro financing of up to RM50,000 for Selangor business owners, applied for in groups of five; SURI PLUS is for women. Funds may add working capital, buy assets or renovate premises.",
+   "funding_type": "financing",
+   "opportunity_type": "government_financing",
+   "application_status": "unknown",
+   "amount_max": "50000",
+   "currency": "MYR",
+   "funding_purposes": [
+    "working_capital",
+    "renovation"
+   ],
+   "states": [
+    "Selangor"
+   ],
+   "provider_country": "MY",
+   "repayment_required": true,
+   "rules": [
+    {
+     "field": "age_min",
+     "op": "gte",
+     "value": 18,
+     "quote": "Berumur 18 tahun sehingga 65 tahun."
+    },
+    {
+     "field": "age_max",
+     "op": "lte",
+     "value": 65,
+     "quote": "Berumur 18 tahun sehingga 65 tahun."
+    },
+    {
+     "field": "years_operating_min",
+     "op": "gte",
+     "value": 1,
+     "quote": "Perniagaan telah beroperasi minima satu (1) tahun"
+    }
+   ]
+  }
+ },
+ {
   "provider": "MIDA",
   "provider_type": "government",
   "domain": "mida.gov.my",

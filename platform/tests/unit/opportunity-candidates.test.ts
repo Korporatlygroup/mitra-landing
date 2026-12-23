@@ -30,9 +30,17 @@ describe('only government and government-backed bank providers become candidates
     ]);
   });
 
-  it('every researched record states a provider type, and the undecided ones are held back', () => {
-    for (const r of records) expect(['government', 'government_backed_bank', 'owner_decision_needed']).toContain(r.provider_type);
-    expect(records.filter((r) => r.provider_type === 'owner_decision_needed')).toHaveLength(11);
+  it('every researched record states an allowed provider type, with no undecided records left', () => {
+    for (const r of records) expect(['government', 'government_backed_bank']).toContain(r.provider_type);
+  });
+
+  it('the owner decisions are applied: MIDF as government-backed bank, Hijrah Selangor as government, Indusfood and Krishimela removed', () => {
+    const midf = records.filter((r) => String(r.provider).startsWith('MIDF'));
+    expect(midf).toHaveLength(8);
+    for (const r of midf) expect(r.provider_type).toBe('government_backed_bank');
+    expect(records.find((r) => r.provider === 'Yayasan Hijrah Selangor')?.provider_type).toBe('government');
+    const titles = records.map((r) => String(r.title));
+    expect(titles.some((t) => /Indusfood|Krishimela/.test(t))).toBe(false);
   });
 
   it('none of the 12 private-organiser records remains in the research file', () => {

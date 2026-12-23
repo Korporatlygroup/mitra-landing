@@ -1749,7 +1749,7 @@
   {
     "title": "Soft Financing Scheme for Automation & Modernisation (SFSAM)",
     "provider": "MIDF (MBSB group)",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government_backed_bank",
     "provider_domain": "growyourbusiness.com.my",
     "opportunity_type": "bank_financing",
     "description": "Soft financing helping manufacturing and manufacturing-related firms automate and modernise. It finances machinery, IT, premises, vehicles, working capital and export enhancement.",
@@ -1835,7 +1835,7 @@
   {
     "title": "Soft Financing Scheme for Digital & Technology (SFDT)",
     "provider": "MIDF (MBSB group)",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government_backed_bank",
     "provider_domain": "growyourbusiness.com.my",
     "opportunity_type": "bank_financing",
     "description": "Soft financing for SMEs in any sector adopting e-commerce and digital technology. Machinery, IT, vehicles and working capital can be financed up to 90%.",
@@ -1909,7 +1909,7 @@
   {
     "title": "Future Ready Financing (FRF)",
     "provider": "MIDF (MBSB group)",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government_backed_bank",
     "provider_domain": "growyourbusiness.com.my",
     "opportunity_type": "bank_financing",
     "description": "Financing with advisory support and access to technology solution providers for manufacturing SMEs. A quotation from a panel technology provider is required.",
@@ -1973,7 +1973,7 @@
   {
     "title": "Halal Accreditation & Technology Improvement (HATI)",
     "provider": "MIDF (MBSB group)",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government_backed_bank",
     "provider_domain": "growyourbusiness.com.my",
     "opportunity_type": "bank_financing",
     "description": "Shariah financing for halal SMEs covering growth, certification, global expansion and technology adoption. Machinery, premises, working capital, IT and vehicles are eligible items.",
@@ -2031,7 +2031,7 @@
   {
     "title": "SME Transformation Financing (SMETF)",
     "provider": "MIDF (MBSB group)",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government_backed_bank",
     "provider_domain": "growyourbusiness.com.my",
     "opportunity_type": "bank_financing",
     "description": "Financing for SMEs transforming through automation, digitalisation and ESG practices. Rates differ for premises, machinery and working capital.",
@@ -2096,7 +2096,7 @@
   {
     "title": "M-WiSE Women SME Financing (MIDF/MBSB)",
     "provider": "MIDF (MBSB group)",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government_backed_bank",
     "provider_domain": "growyourbusiness.com.my",
     "opportunity_type": "bank_financing",
     "description": "Financing for viable women-owned SMEs in manufacturing, related services and services. It covers working capital and machinery or equipment at a 3% rate.",
@@ -2169,7 +2169,7 @@
   {
     "title": "Sustainable Green Biz Financing (SGBF)",
     "provider": "MIDF (MBSB group)",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government_backed_bank",
     "provider_domain": "growyourbusiness.com.my",
     "opportunity_type": "bank_financing",
     "description": "Green financing for technology and energy efficiency projects in manufacturing and services. Machinery, IT, premises and working capital are financeable.",
@@ -2233,7 +2233,7 @@
   {
     "title": "Services Biz Financing (SBF)",
     "provider": "MIDF (MBSB group)",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government_backed_bank",
     "provider_domain": "growyourbusiness.com.my",
     "opportunity_type": "bank_financing",
     "description": "Financing to raise competitiveness of services firms through digitalisation, sustainability and value chain integration. It covers premises, machinery, IT and working capital.",
@@ -2301,7 +2301,7 @@
   {
     "title": "Hijrah Selangor NIAGA PLUS / SURI PLUS",
     "provider": "Yayasan Hijrah Selangor",
-    "provider_type": "owner_decision_needed",
+    "provider_type": "government",
     "provider_domain": "hijrahselangor.com",
     "opportunity_type": "government_financing",
     "description": "State micro financing of up to RM50,000 for Selangor business owners, applied for in groups of five; SURI PLUS is for women. Funds may add working capital, buy assets or renovate premises.",
@@ -3112,53 +3112,6 @@
     "fetch_ok": true
   },
   {
-    "title": "Krishimela 2026 (UAS Bangalore)",
-    "provider": "University of Agricultural Sciences, Bangalore",
-    "provider_type": "owner_decision_needed",
-    "provider_domain": "uasbangalore.edu.in",
-    "opportunity_type": "trade_fair",
-    "description": "Annual farm fair showing climate-smart farming, soilless cultivation and agri machinery. The 2026 edition has passed.",
-    "source_url": "https://www.uasbangalore.edu.in/krishimela-2026/",
-    "application_url": null,
-    "published_on": null,
-    "checked_on": "2026-12-10",
-    "opens_on": null,
-    "closes_on": null,
-    "application_status": "closed",
-    "provider_country": "IN",
-    "event_location": "UAS Bangalore, Bengaluru, India",
-    "eligible_countries": null,
-    "eligible_states": null,
-    "target_markets": null,
-    "industries": [
-      "agriculture"
-    ],
-    "funding_purposes": [],
-    "business_size": null,
-    "amount_min": null,
-    "amount_max": null,
-    "currency": null,
-    "repayment_required": null,
-    "financing_rate": null,
-    "fees": null,
-    "conditions": [
-      {
-        "field": "event_dates",
-        "operator": "between",
-        "value": [
-          "2026-11-16",
-          "2026-11-18"
-        ],
-        "quote": "Krishimela 2026 Date: November 16-18, 2026",
-        "source_url": "https://www.uasbangalore.edu.in/krishimela-2026/",
-        "verification": "verified_on_official_page",
-        "note": null
-      }
-    ],
-    "ambiguities": "No 2027 edition announced.",
-    "fetch_ok": true
-  },
-  {
     "title": "MATRADE Malaysia Pavilion - Gulfood 2027 (Dubai)",
     "provider": "MATRADE",
     "provider_type": "government",
@@ -3428,62 +3381,6 @@
       }
     ],
     "ambiguities": null,
-    "fetch_ok": true
-  },
-  {
-    "title": "Indusfood 2027",
-    "provider": "Trade Promotion Council of India (TPCI)",
-    "provider_type": "owner_decision_needed",
-    "provider_domain": "indusfood.co.in",
-    "opportunity_type": "trade_fair",
-    "description": "Food and beverage export trade show in Greater Noida with exhibitor stand booking and a buyer application. It is supported by India's Department of Commerce.",
-    "source_url": "https://www.indusfood.co.in/",
-    "application_url": "https://www.indusfood.co.in/",
-    "published_on": null,
-    "checked_on": "2026-12-10",
-    "opens_on": null,
-    "closes_on": null,
-    "application_status": "open",
-    "provider_country": "IN",
-    "event_location": "India Expo Center & Mart, Greater Noida, India",
-    "eligible_countries": null,
-    "eligible_states": null,
-    "target_markets": null,
-    "industries": [
-      "food and beverage"
-    ],
-    "funding_purposes": [],
-    "business_size": null,
-    "amount_min": null,
-    "amount_max": null,
-    "currency": null,
-    "repayment_required": null,
-    "financing_rate": null,
-    "fees": null,
-    "conditions": [
-      {
-        "field": "event_dates",
-        "operator": "between",
-        "value": [
-          "2027-01-08",
-          "2027-01-10"
-        ],
-        "quote": "January 8-10, 2027",
-        "source_url": "https://www.indusfood.co.in/",
-        "verification": "verified_on_official_page",
-        "note": null
-      },
-      {
-        "field": "buyer_registration",
-        "operator": "required",
-        "value": "buyer application",
-        "quote": "Apply to participate in Indusfood 2027",
-        "source_url": "https://www.indusfood.co.in/",
-        "verification": "verified_on_official_page",
-        "note": null
-      }
-    ],
-    "ambiguities": "Starts within a month of checking. No application deadline or buyer-support terms are stated.",
     "fetch_ok": true
   },
   {
