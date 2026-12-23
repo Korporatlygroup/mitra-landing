@@ -1,10 +1,10 @@
 # Scenario results against the researched catalogue (not published)
 
-68 records, evaluated as of 2026-12-10.
+54 records, evaluated as of 2026-12-10.
 
 ## Agropreneur, equipment, RM30,000
 
-Matches: 3 (0 stated open). Alternatives: 13.
+Matches: 3 (0 stated open). Alternatives: 10.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Matches: 3 (0 stated open). Alternatives: 13.
 
 ## Grocery store, working capital
 
-Matches: 9 (3 stated open). Alternatives: 13.
+Matches: 8 (2 stated open). Alternatives: 11.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
@@ -23,13 +23,13 @@ Matches: 9 (3 stated open). Alternatives: 13.
 | Future Ready Financing (FRF) | bank_financing | unknown | repayable | potential match | purpose, general, applications not confirmed | https://www.growyourbusiness.com.my/financing/future-ready-financing |
 | SME Transformation Financing (SMETF) | bank_financing | unknown | repayable | potential match | purpose, general, applications not confirmed | https://www.growyourbusiness.com.my/financing/sme-transformation-financing |
 | Hijrah Selangor NIAGA PLUS / SURI PLUS | government_financing | unknown | repayable | more information needed | purpose, state, applications not confirmed | https://hijrahselangor.com/pages/soalan-lazim-pembiayaan-hijrah-selangor |
-| Maybank SME Perkasa | bank_financing | open | repayable | requirements not documented | purpose, general, conditions undocumented | https://www.maybank.com/en/news/2026/05/12/maybank-rm1-billion-rapid-financing-sme-lifeline.page |
 | Bank Rakyat Term Financing-i | bank_financing | unknown | repayable | requirements not documented | purpose, general, applications not confirmed, conditions undocumented | https://www.bankrakyat.com.my/PDS/Corporate%20Banking/Business%20Financing-i/Term%20Financing-i/PDS%20-%20Term%20Financing-i%20-%20Eng.pdf |
 | Bank Rakyat Micro Financing-i MUsk | bank_financing | unknown | repayable | requirements not documented | purpose, general, applications not confirmed, conditions undocumented | https://www.bankrakyat.com.my/PDS/Corporate%20Banking/Micro%20Financing-i/Micro%20Financing-i%20MUsk/PDS%20Micro%20Financing-i%20MUsk%20-%20Eng.pdf |
+| BNM Micro Enterprises Facility (MEF) | bank_financing | unknown | repayable | requirements not documented | purpose, general, applications not confirmed, conditions undocumented | https://www.bnm.gov.my/media/ixbhgji4/mef_broc_en_v5.pdf |
 
 ## Restaurant, equipment and renovation
 
-Matches: 3 (0 stated open). Alternatives: 14.
+Matches: 3 (0 stated open). Alternatives: 9.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
@@ -39,7 +39,7 @@ Matches: 3 (0 stated open). Alternatives: 14.
 
 ## Manufacturer, machinery, RM200,000
 
-Matches: 2 (0 stated open). Alternatives: 14.
+Matches: 2 (0 stated open). Alternatives: 10.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
@@ -48,7 +48,7 @@ Matches: 2 (0 stated open). Alternatives: 14.
 
 ## Online retailer, digitalisation
 
-Matches: 4 (0 stated open). Alternatives: 6.
+Matches: 4 (0 stated open). Alternatives: 4.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
@@ -59,37 +59,32 @@ Matches: 4 (0 stated open). Alternatives: 6.
 
 ## Beauty business, training
 
-Matches: 2 (1 stated open). Alternatives: 25.
+Matches: 1 (0 stated open). Alternatives: 22.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
 | INSKEN BANGKIT coaching programme | training | unknown | not stated | potential match | purpose, type, general, applications not confirmed | https://www.insken.gov.my/insken-bangkit/ |
-| FMM ESG 101 one-day programme (Shah Alam) | seminar | open | not stated | requirements not documented | purpose, general, conditions undocumented | https://www.fmm.org.my/event/esg-101-understanding-environment-social-governance-for-business-success-e-2246 |
 
 ## Startup, non-repayable grants
 
-Matches: 0 (0 stated open). Alternatives: 24.
+Matches: 0 (0 stated open). Alternatives: 20.
 
 No record states it covers this need.
 
 ## Exporter, trade opportunities
 
-Matches: 9 (7 stated open). Alternatives: 5.
+Matches: 4 (3 stated open). Alternatives: 4.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
 | Market Development Grant (MDG) | export | unknown | not repayable | requirements not documented | purpose, general, applications not confirmed, conditions undocumented | https://www.matrade.gov.my/en/export-to-the-world/step-6-financial-assistance/market-development-grant-mdg |
 | MATRADE Malaysia Pavilion - Gulfood 2027 (Dubai) | trade_fair | open | not stated | requirements not documented | type, industry, conditions undocumented | https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList |
 | MATRADE Malaysia Pavilion - China Food and Drinks Fair, 116th (Chengdu 2027) | trade_fair | open | not stated | requirements not documented | type, industry, conditions undocumented | https://tpms.matrade.gov.my/matrade-tpms/publicityActivityList |
-| Indusfood 2027 | trade_fair | open | not stated | requirements not documented | type, industry, conditions undocumented | https://www.indusfood.co.in/ |
-| Malaysian International Food & Beverage Trade Fair (MIFB) 2027 | trade_fair | open | not stated | requirements not documented | type, industry, conditions undocumented | https://www.mifb.com.my/ |
 | MIHAS 2027 - Malaysia International Halal Showcase | trade_fair | open | not stated | requirements not documented | type, industry, conditions undocumented | https://www.mihas.com.my/ |
-| Food & Hotel Malaysia (FHM) 2027 | trade_fair | open | not stated | requirements not documented | type, industry, conditions undocumented | https://www.foodandhotel.com/ |
-| Global Food Pro 2027 | trade_fair | unknown | not stated | requirements not documented | type, industry, applications not confirmed, conditions undocumented | https://www.indembassybern.gov.in/content/Global-Food-Pro-2027-n-The-Premier-International-Food-Exhibition-Conference-scheduled-from-13-15-May-2027-at-BIEC-Bengaluru-India.pdf |
 
 ## Incomplete profile, equipment
 
-Matches: 9 (0 stated open). Alternatives: 8.
+Matches: 9 (0 stated open). Alternatives: 7.
 
 | Opportunity | Type | Status | Repayment | Eligibility check | Why | Source |
 |---|---|---|---|---|---|---|
@@ -104,6 +99,6 @@ Matches: 9 (0 stated open). Alternatives: 8.
 
 ## Not a Malaysian citizen, equipment
 
-Matches: 0 (0 stated open). Alternatives: 10.
+Matches: 0 (0 stated open). Alternatives: 5.
 
 No record states it covers this need.

@@ -57,6 +57,8 @@ export default async function ArticleView({ locale, found, preview = false }: { 
   // Programme facts are read from the catalogue every time, so a correction there shows here too.
   // Programme detail needs an account: a signed-out reader gets the article and the way to sign in.
   const locked = !user && n.programmes.length > 0;
+  // A gated article reached a signed-out reader as a preview only (the database cut it); the rest of the page waits for sign-in.
+  const gated = Boolean(n.gated) && !preview;
   const programmes = !locked && n.programmes.length ? await listGovProgrammes(supabase, { limit: 100 }) : null;
   const linked = programmes?.ok ? programmes.data.filter((p) => n.programmes.includes(p.slug)) : [];
   const details = await Promise.all(linked.map((p) => getGovProgramme(supabase, p.slug)));
@@ -122,7 +124,7 @@ export default async function ArticleView({ locale, found, preview = false }: { 
           <span>{t('news2.published', { date: date(n.published_at) })}</span>
           {n.updated_at.slice(0, 10) > n.published_at.slice(0, 10) ? <span>{t('news2.hub.updated', { date: date(n.updated_at) })}</span> : null}
           <span>{t('news2.hub.byline')}</span>
-          <span>{t('news2.hub.minRead', { n: Math.max(1, Math.round(n.body.split(/\s+/).length / 200)) })}</span>
+          {gated ? null : <span>{t('news2.hub.minRead', { n: Math.max(1, Math.round(n.body.split(/\s+/).length / 200)) })}</span>}
         </div>
         <h1 lang={n.language}>{n.title}</h1>
         <p className="ia-standfirst" lang={n.language}>
@@ -171,7 +173,7 @@ export default async function ArticleView({ locale, found, preview = false }: { 
           ])}
         </section>
       ) : null}
-      {contents.length > 1 ? (
+      {!gated && contents.length > 1 ? (
         <nav className="ia-facts" aria-labelledby="toc-h">
           <h2 id="toc-h">{t('news2.hub.contents')}</h2>
           <ol style={{ margin: 0 }}>
@@ -194,15 +196,17 @@ export default async function ArticleView({ locale, found, preview = false }: { 
         />
       </div>
 
-      {x.video_id ? <VideoEmbed id={x.video_id} title={n.title} /> : null}
+      {gated ? <SignInGate locale={locale} next={`/${locale}/news/${n.slug}`} body="readMore" title="readMoreTitle" /> : null}
 
-      {images.some((_, i) => !placed.has(i + 1)) ? (
+      {!gated && x.video_id ? <VideoEmbed id={x.video_id} title={n.title} /> : null}
+
+      {!gated && images.some((_, i) => !placed.has(i + 1)) ? (
         <div className="ia-gallery">
           {images.map((m, i) => (placed.has(i + 1) ? null : <div key={m.id}>{figure(m)}</div>))}
         </div>
       ) : null}
 
-      {locked ? (
+      {gated ? null : locked ? (
         <SignInGate locale={locale} next={`/${locale}/news/${n.slug}`} body="articleBody" />
       ) : linked.length ? (
         <section aria-labelledby="linked-h" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -254,7 +258,7 @@ export default async function ArticleView({ locale, found, preview = false }: { 
         </p>
       ) : null}
 
-      {files.length ? (
+      {!gated && files.length ? (
         <section aria-labelledby="files-h">
           <h2 id="files-h" style={{ fontSize: '1.125rem' }}>
             {t('news2.hub.downloads')}
