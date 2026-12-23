@@ -6,7 +6,7 @@ import { approve, as, seedBusiness } from './support/profile-seed';
 import { photoPng } from './support/synthetic-images';
 import { expectNoHorizontalScroll, loginUi, type Locale } from './support/ui';
 
-// E155: marketplace of products and services. A seller builds a listing with several photos (cover, order, specifications), sends it for
+// E156: marketplace of products and services. A seller builds a listing with several photos (cover, order, specifications), sends it for
 // review; a reviewer approves it; a buyer browses, filters, opens the listing, saves it, asks for a quotation (prefilled) and writes to the
 // supplier (prefilled). Photos of a draft stay private. With ATLAS_SHOTS=<folder> it also writes screenshots for the visual review.
 const t = (k: string, v?: Record<string, string>, l: Locale = 'en') => msg(l, k, v);
@@ -42,7 +42,7 @@ async function business(tag: string) {
   return { owner, orgId, name, reviewer, slug: l!.slug };
 }
 
-test('E155 seller: guided form, several photos, cover and order, draft, preview, send for review; photos stay private until approved', async ({ page, browser }) => {
+test('E156 seller: guided form, several photos, cover and order, draft, preview, send for review; photos stay private until approved', async ({ page, browser }) => {
   test.setTimeout(420_000);
   const tag = uniq('mk').replace(/-/g, '').slice(0, 8);
   const { owner, orgId, reviewer } = await business(tag);
@@ -135,7 +135,7 @@ test('E155 seller: guided form, several photos, cover and order, draft, preview,
   await stranger.close();
 });
 
-test('E155 buyer: browse, filter, open a listing, zoom, save, request a quotation and message the supplier (both prefilled)', async ({ page }) => {
+test('E156 buyer: browse, filter, open a listing, zoom, save, request a quotation and message the supplier (both prefilled)', async ({ page }) => {
   test.setTimeout(420_000);
   const tag = uniq('mkb').replace(/-/g, '').slice(0, 8);
   const { orgId, name, slug, owner } = await business(tag);
