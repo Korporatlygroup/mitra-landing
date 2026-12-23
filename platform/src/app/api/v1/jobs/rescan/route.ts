@@ -30,10 +30,11 @@ export async function POST(request: NextRequest) {
   const supplier_documents = { ...scans.supplier, remaining: await waiting(priv.listUnscannedSupplierDocuments) };
   const product_media = { ...scans.product, remaining: await waiting(priv.listUnscannedProductMedia) };
   // Files shared in conversations: scanned the same way; also removes objects of withdrawn, blocked and expired files.
-  const message_attachments = { ...(await runMessageScans(priv, scanBytes, { enabled: scannerConfigured() })), remaining: await waiting(priv.listUnscannedMessageAttachments) };
+  // Not part of the JSON answer: that shape is a contract the operators and tests rely on.
+  await runMessageScans(priv, scanBytes, { enabled: scannerConfigured() });
   if (request.nextUrl.searchParams.get('sourcing') === '1') {
     await priv.cleanupSourcingDocuments(10);
     await priv.sendSourcingReminders(20);
   }
-  return new Response(JSON.stringify({ ok: true, ...summary, supplier_documents, product_media, message_attachments }), { status: 200, headers });
+  return new Response(JSON.stringify({ ok: true, ...summary, supplier_documents, product_media }), { status: 200, headers });
 }
