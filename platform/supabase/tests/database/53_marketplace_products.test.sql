@@ -127,7 +127,7 @@ select tt.pg();
 insert into tt.ids values ('w1', (select id from public.biz_products where name = 'Wedding hall 2025'));
 select ok((select price_cents is null and not ask_for_quote and unit is null and min_order is null and availability is null and project_date = date '2025-06-01' from public.biz_products where id = tt.id('w1')), 'M5 finished work has no price, quantity or availability, only a date');
 select tt.act('own', 'aal1');
-select is((public.biz_product_submit(tt.oid('A'), tt.id('w1'), 1) ->> 'status'), 'in_review', 'M6 finished work can be sent for review without a price');
+select is((public.biz_product_submit(tt.oid('A'), tt.id('w1'), 1) ->> 'status'), 'live', 'M6 finished work publishes without a price');
 select throws_ok($$select public.biz_product_save((select id from tt.o where label = 'A'), null, '{"kind":"product","name":"Bad spec","price_cents":1,"specs":[{"label":"Only label","value":""}]}', null)$$, 'PT422', 'invalid_spec', 'M7 a half-filled specification is refused');
 select throws_ok($$select public.biz_product_save((select id from tt.o where label = 'A'), null, '{"kind":"product","name":"Bad avail","price_cents":1,"availability":"soon"}', null)$$, 'PT422', 'invalid_availability', 'M8 an unknown availability is refused');
 select throws_ok($$select public.biz_product_save((select id from tt.o where label = 'A'), null, '{"kind":"project","name":"Future work","project_date":"2999-01"}', null)$$, 'PT422', 'invalid_date', 'M9 a project date in the future is refused');
@@ -167,15 +167,10 @@ select throws_ok($$select public.biz_product_media_remove((select id from tt.o w
 
 -- ===== Public reads =====
 select tt.anon();
-select is((public.market_search() ->> 'total')::int, 0, 'M25 nothing is public before a reviewer approves');
+select is((public.market_search() ->> 'total')::int, 0, 'M25 nothing is public before it is published');
 select tt.act('own', 'aal1');
-select public.biz_product_submit(tt.oid('A'), tt.id('p1'), (select version from public.biz_products where id = tt.id('p1')));
-select tt.act('rev', 'aal2');
-select lives_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'approve', null, (select version from public.biz_products where id = (select id from tt.ids where label = 'p1')))$$, 'M26 the reviewer approves the product');
-select tt.act('own', 'aal1');
+select is((public.biz_product_submit(tt.oid('A'), tt.id('p1'), (select version from public.biz_products where id = tt.id('p1'))) ->> 'status'), 'live', 'M26 the business publishes the product itself');
 select public.biz_product_submit(tt.oid('A'), tt.id('s1'), (select version from public.biz_products where id = tt.id('s1')));
-select tt.act('rev', 'aal2');
-select public.admin_biz_product_decide(tt.id('s1'), 'approve', null, (select version from public.biz_products where id = tt.id('s1')));
 select tt.anon();
 select is((public.market_search() ->> 'total')::int, 2, 'M27 anyone sees the two approved items (not the finished work)');
 select is((public.market_search(null, null, null, 'service') ->> 'total')::int, 1, 'M28 the kind filter works');
@@ -227,6 +222,6 @@ select tt.act('own', 'aal1');
 select lives_ok($$select public.biz_products_reorder((select id from tt.o where label = 'A'), array[(select id from tt.ids where label = 's1'), (select id from tt.ids where label = 'p1')])$$, 'M51 the owner arranges their items');
 select throws_ok($$select public.biz_products_reorder((select id from tt.o where label = 'A'), array[(select id from tt.ids where label = 's1'), gen_random_uuid()])$$, 'PT422', 'invalid_data', 'M52 an item that is not theirs is refused');
 select tt.anon();
-select is((public.public_biz_products('biz-a-mkt') -> 0 ->> 'name'), 'Catering', 'M53 and the profile shows that order');
+select is((select e ->> 'name' from jsonb_array_elements(public.public_biz_products('biz-a-mkt')) with ordinality as t(e, n) where e ->> 'name' <> 'Wedding hall 2025' order by n limit 1), 'Catering', 'M53 and the profile shows that order');
 select * from finish();
 rollback;

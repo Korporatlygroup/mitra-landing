@@ -32,8 +32,8 @@
     "fullPage": "Open the full page",
     "noClaim": "This claim is not available.",
     "products": {
-      "title": "Products to review",
-      "sub": "Products and services businesses added to their listings. Nothing goes live without a decision.",
+      "title": "Products",
+      "sub": "Businesses publish items straight away. Check the live ones and take down anything that should not be there.",
       "colBusiness": "Business",
       "colItem": "Item",
       "colPrice": "Price",
@@ -48,7 +48,8 @@
       "saved": "Decision saved.",
       "filterAll": "Waiting for review",
       "filterLive": "Live",
-      "noAccess": "You do not have access to product review."
+      "noAccess": "You do not have access to product review.",
+      "takeDown": "Take down"
     }
   },
   "errors": {
@@ -172,7 +173,7 @@
     },
     "products": {
       "title": "Products & services",
-      "sub": "Shown on your public listing after a quick INOK check.",
+      "sub": "Shown on your public page as soon as you publish.",
       "add": "Add product",
       "addService": "Add service",
       "productsTab": "Products",
@@ -182,7 +183,7 @@
       "tabsLabel": "Type",
       "viewLabel": "Layout",
       "none": "Nothing here yet",
-      "noneBody": "Add your first item. It goes live after INOK has looked at it.",
+      "noneBody": "Add your first item and publish it.",
       "statusDraft": "Draft",
       "statusReview": "In review",
       "statusLive": "Live",
@@ -213,20 +214,21 @@
       "uDay": "day",
       "uJob": "job",
       "saveDraft": "Save draft",
-      "submit": "Send for review",
+      "submit": "Publish",
       "archive": "Remove",
       "confirmArchive": "Remove \"{name}\" from your list?",
       "yesRemove": "Yes, remove",
       "cancel": "Cancel",
-      "editWarn": "Saving a change takes a live item off your public page until INOK has looked at it again.",
+      "editWarn": "Saving a change takes a live item off your public page until you publish it again.",
       "reviewNote": "INOK note",
       "saved": "Saved as a draft.",
-      "submitted": "Sent for review.",
+      "submitted": "Published.",
       "removed": "Removed.",
       "noPhotos": "Photos are not supported yet.",
       "import": "Import spreadsheet",
       "noAccess": "You do not have access to this page.",
-      "unitHint": "Priced per {unit}"
+      "unitHint": "Priced per {unit}",
+      "held": "Sent to INOK. Because INOK stopped this item before, it shows publicly after their check."
     },
     "search": {
       "title": "Search",

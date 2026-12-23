@@ -32,8 +32,8 @@
     "fullPage": "Buka halaman penuh",
     "noClaim": "Tuntutan ini tidak tersedia.",
     "products": {
-      "title": "Produk untuk disemak",
-      "sub": "Produk dan perkhidmatan yang ditambah perniagaan pada senarai mereka. Tiada yang dipaparkan tanpa keputusan.",
+      "title": "Produk",
+      "sub": "Perniagaan menerbitkan item terus. Semak yang disiarkan dan turunkan apa yang tidak sepatutnya ada.",
       "colBusiness": "Perniagaan",
       "colItem": "Item",
       "colPrice": "Harga",
@@ -48,7 +48,8 @@
       "saved": "Keputusan disimpan.",
       "filterAll": "Menunggu semakan",
       "filterLive": "Dipaparkan",
-      "noAccess": "Anda tidak mempunyai akses ke semakan produk."
+      "noAccess": "Anda tidak mempunyai akses ke semakan produk.",
+      "takeDown": "Turunkan"
     }
   },
   "errors": {
@@ -172,7 +173,7 @@
     },
     "products": {
       "title": "Produk & perkhidmatan",
-      "sub": "Dipaparkan pada senarai awam anda selepas semakan ringkas INOK.",
+      "sub": "Dipaparkan pada halaman awam anda sebaik sahaja anda terbitkan.",
       "add": "Tambah produk",
       "addService": "Tambah perkhidmatan",
       "productsTab": "Produk",
@@ -182,7 +183,7 @@
       "tabsLabel": "Jenis",
       "viewLabel": "Susun atur",
       "none": "Belum ada apa-apa",
-      "noneBody": "Tambah item pertama anda. Ia dipaparkan selepas INOK menyemaknya.",
+      "noneBody": "Tambah item pertama anda dan terbitkannya.",
       "statusDraft": "Draf",
       "statusReview": "Dalam semakan",
       "statusLive": "Dipaparkan",
@@ -213,20 +214,21 @@
       "uDay": "hari",
       "uJob": "kerja",
       "saveDraft": "Simpan draf",
-      "submit": "Hantar untuk semakan",
+      "submit": "Terbitkan",
       "archive": "Buang",
       "confirmArchive": "Buang \"{name}\" daripada senarai anda?",
       "yesRemove": "Ya, buang",
       "cancel": "Batal",
-      "editWarn": "Menyimpan perubahan akan mengeluarkan item yang dipaparkan daripada halaman awam anda sehinggan INOK menyemaknya semula.",
+      "editWarn": "Menyimpan perubahan akan mengalih keluar item daripada halaman awam anda sehingga anda menerbitkannya semula.",
       "reviewNote": "Catatan INOK",
       "saved": "Disimpan sebagai draf.",
-      "submitted": "Dihantar untuk semakan.",
+      "submitted": "Diterbitkan.",
       "removed": "Dibuang.",
       "noPhotos": "Foto belum disokong.",
       "import": "Import hamparan",
       "noAccess": "Anda tidak mempunyai akses ke halaman ini.",
-      "unitHint": "Berharga setiap {unit}"
+      "unitHint": "Berharga setiap {unit}",
+      "held": "Dihantar kepada INOK. Oleh sebab INOK pernah menahan item ini, ia dipaparkan selepas semakan mereka."
     },
     "search": {
       "title": "Carian",

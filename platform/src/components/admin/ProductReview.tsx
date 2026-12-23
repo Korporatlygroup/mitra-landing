@@ -25,7 +25,7 @@ function Form({ p, onDone }: { p: AdminBizProduct; onDone: () => void }) {
       <input type="hidden" name="id" value={p.id} />
       <input type="hidden" name="version" value={p.version} />
       <div role="radiogroup" aria-label={t('save')} className="seg" style={{ width: '100%' }}>
-        {DECISIONS.map(([value, key]) => (
+        {DECISIONS.filter(([value]) => p.status !== 'live' || value !== 'approve').map(([value, key]) => (
           <label key={value} className="seg-btn" style={{ flex: 1, cursor: 'pointer' }} aria-pressed={decision === value}>
             <input type="radio" name="decision" value={value} className="sr" checked={decision === value} onChange={() => setDecision(value)} required />
             {t(key)}
@@ -83,9 +83,9 @@ export default function ProductReview({ items }: { items: (AdminBizProduct & { p
                   <span className={`tag t-${p.status === 'live' ? 'green' : p.status === 'in_review' ? 'gold' : 'gray'}`}>{p.statusLabel}</span>
                 </td>
                 <td>
-                  {p.status === 'in_review' ? (
-                    <button type="button" className="btn btn-secondary btn-sm" aria-label={`${ta('review')}: ${p.name}`} onClick={() => setOpenId(p.id)}>
-                      {ta('review')}
+                  {p.status === 'in_review' || p.status === 'live' ? (
+                    <button type="button" className="btn btn-secondary btn-sm" aria-label={`${p.status === 'live' ? t('takeDown') : ta('review')}: ${p.name}`} onClick={() => setOpenId(p.id)}>
+                      {p.status === 'live' ? t('takeDown') : ta('review')}
                     </button>
                   ) : null}
                 </td>
