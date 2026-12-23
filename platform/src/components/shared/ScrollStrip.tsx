@@ -17,7 +17,11 @@ export default function ScrollStrip({ className, label, children }: { className:
     if (!el) return;
     update();
     const current = el.querySelector<HTMLElement>('[aria-current="page"]');
-    if (current && el.scrollWidth > el.clientWidth) el.scrollLeft = Math.max(0, current.offsetLeft - (el.clientWidth - current.offsetWidth) / 2);
+    // Scroll only as far as needed to show the current item (never past the start), so the first items are not hidden for no reason.
+    if (current && el.scrollWidth > el.clientWidth) {
+      const end = current.offsetLeft + current.offsetWidth + 24;
+      el.scrollLeft = end > el.clientWidth ? Math.max(0, end - el.clientWidth) : 0;
+    }
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();

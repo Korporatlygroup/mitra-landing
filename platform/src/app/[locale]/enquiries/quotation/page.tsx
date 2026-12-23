@@ -1,8 +1,12 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import ConversationFilter from '@/components/messages/ConversationFilter';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusIndicator, { type IndicatorTone } from '@/components/shared/StatusIndicator';
+import Icon from '@/components/ui/Icon';
+import { initialsOf, paletteFor } from '@/components/ui/Tag';
 import { Link } from '@/i18n/navigation';
+import { quoteRef } from '@/lib/deal-view';
 import { money } from '@/lib/money';
 import { pageTitle } from '@/lib/metadata';
 import { listConversationNames } from '@/server/services/enquiries';
@@ -69,34 +73,34 @@ export default async function QuotationsPage({ params, searchParams }: { params:
           ))}
         </nav>
         {shown.length === 0 ? <p className="mut" role="status">{t('deals.qfNone')}</p> : null}
-        <ul className="stack-x" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        <ConversationFilter label={t('deals.qSearch')} noMatch={t('deals.qNoMatch')} inputId="quote-q">
+        <ul className="qlist">
           {shown.map(({ q, v, status }) => {
             const e = conversations.find((x) => x.id === q.enquiry_id);
             // A quotation never sent has nothing to show yet: the seller continues it inside the conversation.
             const href = v ? `/enquiries/quotation/${q.id}` : `/enquiries/${q.enquiry_id}?edit=1`;
+            const who = names.get(q.enquiry_id as string) ?? t('enq.customerHidden');
+            const pal = paletteFor(who);
+            const mine = myOrgIds.includes(q.seller_org_id as string);
+            const title = e?.topic ?? t('work.quotations.title');
             return (
-              <li key={q.id} className="rrow">
-                <div className="rrow-top">
-                  <h2 style={{ fontSize: '1.0625rem' }}>
-                    <Link href={href}>{e?.topic ?? t('work.quotations.title')}</Link>
-                  </h2>
+              <li key={q.id} className="rrow qrow" data-chat={`${title} ${who} ${quoteRef(q.id as string)} ${t(`deals.qs_${status}`)}`}>
+                <span className="av qrow-av" style={{ background: pal.tint, color: pal.c1 }} aria-hidden="true">{initialsOf(who)}</span>
+                <div className="qrow-main">
+                  <h2><Link href={href}>{title}</Link></h2>
+                  <p className="qrow-who"><span className="qrow-name">{who}</span> <span className="qrow-role">{mine ? t('work.quotations.sent') : t('work.quotations.received')}</span></p>
+                  <p className="qrow-ref num">{quoteRef(q.id as string)}{v ? ` · ${t('work.quotations.validUntil', { date: fmt.dateTime(new Date(v.valid_until), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }) })}` : ''}</p>
+                </div>
+                <div className="qrow-side">
+                  {v ? <strong className="qrow-amount num">{money(v.currency, v.total)}</strong> : null}
                   <StatusIndicator label={t(`deals.qs_${status}`)} tone={TONE[status] ?? 'neutral'} />
-                </div>
-                <div className="meta">
-                  <span>{names.get(q.enquiry_id as string) ?? t('enq.customerHidden')}</span>
-                  <span>{myOrgIds.includes(q.seller_org_id as string) ? t('work.quotations.sent') : t('work.quotations.received')}</span>
-                  {v ? <span>{money(v.currency, v.total)}</span> : null}
-                  {v ? <span>{t('work.quotations.validUntil', { date: fmt.dateTime(new Date(v.valid_until), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' }) })}</span> : null}
-                </div>
-                <div className="rrow-foot">
-                  <Link href={href} className="btn btn-secondary btn-sm">
-                    {v ? t('work.quotations.open') : t('work.quotations.continue')}
-                  </Link>
+                  <span className="qrow-cta" aria-hidden="true">{v ? t('work.quotations.open') : t('work.quotations.continue')} <Icon name="forward" size={16} /></span>
                 </div>
               </li>
             );
           })}
         </ul>
+        </ConversationFilter>
         </>
       )}
     </div>

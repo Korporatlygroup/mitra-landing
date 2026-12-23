@@ -1,12 +1,13 @@
 'use client';
 
+import { Search } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
 
 /**
  * Search box above the conversation list. It only hides rows already on the page (each row carries its text in data-chat), so it needs no
  * request and loses nothing; the full list is back as soon as the box is cleared.
  */
-export default function ConversationFilter({ label, noMatch, children }: { label: string; noMatch: string; children: ReactNode }) {
+export default function ConversationFilter({ label, noMatch, inputId = 'chat-q', children }: { label: string; noMatch: string; inputId?: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [none, setNone] = useState(false);
   const onInput = (value: string) => {
@@ -22,10 +23,11 @@ export default function ConversationFilter({ label, noMatch, children }: { label
   return (
     <div>
       <div className="search-x" style={{ margin: '4px 4px 8px', maxWidth: 'none' }}>
-        <label className="sr" htmlFor="chat-q">
+        <Search size={16} aria-hidden="true" className="mut" />
+        <label className="sr" htmlFor={inputId}>
           {label}
         </label>
-        <input id="chat-q" type="search" maxLength={80} placeholder={label} onInput={(e) => onInput(e.currentTarget.value)} />
+        <input id={inputId} type="search" maxLength={80} placeholder={label} onInput={(e) => onInput(e.currentTarget.value)} />
       </div>
       <div ref={ref}>{children}</div>
       {none ? (

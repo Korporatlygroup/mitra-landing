@@ -1,5 +1,6 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
+import type { MessageScanJob } from './message-scan';
 import type { ScanJob, ScanKind } from './scan-queue';
 
 /**
@@ -195,7 +196,8 @@ export async function recordRejectedUpload(
 export const MEDIA_BUCKET = 'catalogue-media';
 export const COVERS_BUCKET = 'insight-covers';
 export const FILES_BUCKET = 'insight-files';
-export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET | 'listing-media';
+export const MESSAGE_BUCKET = 'message-attachments';
+export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET | 'listing-media' | typeof MESSAGE_BUCKET;
 
 export async function uploadToBucket(bucket: StorageBucket, path: string, bytes: Uint8Array, contentType: string): Promise<{ ok: boolean }> {
   try {
@@ -408,6 +410,81 @@ export async function completeScanPurge(kind: ScanKind, id: string): Promise<voi
 export async function requeueScans(claimId: string | null): Promise<void> {
   const { error } = await serviceClient().rpc('service_requeue_scans', { p_claim: claimId });
   if (error) console.error('scan requeue failed', { code: error.code });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Message attachments (migration 370): private bucket `message-attachments`, path enq/<conversation>/<id>.<ext>. The route handler
+// authorises the person first (the database also re-checks membership in service_register_message_attachment); reads are short-lived
+// signed links minted only after get_message_attachment_access (user session) said yes.
+// ---------------------------------------------------------------------------------------------------------------
+
+export async function registerMessageAttachment(i: {
+  enquiry: string; user: string; name: string; mime: string; size: number; sha256: string; path: string;
+  width: number | null; height: number | null; scanStatus: 'clean' | 'pending'; scanEngine: string | null;
+}): Promise<RegisterResult> {
+  try {
+    const { data, error } = await serviceClient().rpc('service_register_message_attachment', {
+      p_enquiry: i.enquiry, p_user: i.user, p_name: i.name, p_mime: i.mime, p_size: i.size, p_sha256: i.sha256, p_path: i.path,
+      p_width: i.width, p_height: i.height, p_scan_status: i.scanStatus, p_scan_engine: i.scanEngine,
+    });
+    return error ? { ok: false, error: { code: error.code, message: error.message } } : { ok: true, id: String(data) };
+  } catch {
+    return { ok: false, error: {} };
+  }
+}
+
+export async function recordRejectedMessageUpload(enquiry: string, user: string, reason: string, sha256: string | null): Promise<void> {
+  try {
+    const { error } = await serviceClient().rpc('service_record_rejected_message_upload', { p_enquiry: enquiry, p_user: user, p_reason: reason, p_sha256: sha256 });
+    if (error) console.error('rejected attachment not recorded', { code: error.code });
+  } catch {
+    console.error('rejected attachment not recorded');
+  }
+}
+
+
+export async function claimMessageScans(limit: number): Promise<MessageScanJob[]> {
+  const { data, error } = await serviceClient().rpc('service_claim_message_scans', { p_limit: limit });
+  if (error) console.error('message scan claim failed', { code: error.code });
+  return (data ?? []) as MessageScanJob[];
+}
+
+export async function finishMessageScan(job: MessageScanJob, result: string, engine: string, sha256: string | null): Promise<boolean> {
+  const { data, error } = await serviceClient().rpc('service_finish_message_scan', {
+    p_id: job.id, p_lease: job.lease, p_result: result, p_engine: engine, p_sha256: sha256,
+  });
+  if (error) console.error('message scan result not recorded', { code: error.code });
+  return !error && data !== 'stale';
+}
+
+export async function listUnscannedMessageAttachments(limit: number): Promise<{ id: string; storage_path: string; mime_type: string }[]> {
+  const { data, error } = await serviceClient().rpc('service_list_unscanned_message_attachments', { p_limit: limit });
+  return error ? [] : ((data ?? []) as { id: string; storage_path: string; mime_type: string }[]);
+}
+
+export async function expireStagedMessageAttachments(): Promise<number> {
+  const { data, error } = await serviceClient().rpc('service_expire_staged_message_attachments');
+  return error ? 0 : Number(data ?? 0);
+}
+
+export async function listMessageAttachmentPurges(limit: number): Promise<string[]> {
+  const { data, error } = await serviceClient().rpc('service_list_message_attachment_purges', { p_limit: limit });
+  return error ? [] : ((data ?? []) as { storage_path: string }[]).map((r) => r.storage_path);
+}
+
+export async function completeMessageAttachmentPurge(path: string): Promise<void> {
+  const { error } = await serviceClient().rpc('service_complete_message_attachment_purge', { p_path: path });
+  if (error) console.error('attachment purge not recorded', { code: error.code });
+}
+
+/** A link that stops working after `seconds` (the caller has already checked that this person may open the file). `downloadAs` makes the browser save it under that name. */
+export async function signedObjectUrl(bucket: StorageBucket, path: string, seconds: number, downloadAs?: string): Promise<string | null> {
+  try {
+    const { data, error } = await serviceClient().storage.from(bucket).createSignedUrl(path, seconds, downloadAs ? { download: downloadAs } : undefined);
+    return error || !data?.signedUrl ? null : data.signedUrl;
+  } catch {
+    return null;
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------

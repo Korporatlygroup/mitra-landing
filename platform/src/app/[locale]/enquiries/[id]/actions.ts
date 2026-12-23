@@ -7,7 +7,7 @@ import { uuidSchema } from '@/lib/schemas';
 import { actionUser } from '@/server/action-user';
 import { CANCELLATION_OPTIONS } from '@/server/services/deals';
 import { calculateQuote } from '@/server/services/quote-calculation';
-import { postMessage, saveQuoteDraft, sendQuoteVersion, respondToQuote, withdrawQuote, recordLead, proposeReferral, respondToReferral, submitReview, respondToReview } from '@/server/services/enquiries';
+import { postMessage, postMessageWithAttachments, saveQuoteDraft, sendQuoteVersion, respondToQuote, withdrawQuote, recordLead, proposeReferral, respondToReferral, submitReview, respondToReview } from '@/server/services/enquiries';
 
 // Browsers submit textarea line breaks as CR LF; store and count them as one character, as the field limits do.
 const text = (f: FormData, key: string) => String(f.get(key) ?? '').replace(/\r\n?/g, '\n').trim();
@@ -17,10 +17,15 @@ const failResult = (r: { ok: false; errorKey: string } | { ok: true }, done = 'p
 const refresh = (id: string) => { revalidatePath(`/enquiries/${id}`); revalidatePath('/[locale]/enquiries/quotation/[quotationId]', 'page'); };
 
 export async function messageAction(_prev: FormState, f: FormData): Promise<FormState> {
-  const p = base.extend({ body: z.string().trim().min(1).max(4000), key: z.string().min(8).max(100) }).safeParse({ enquiryId: text(f, 'enquiryId'), body: text(f, 'body'), key: text(f, 'key') });
-  if (!p.success) return failure('invalid_input');
+  // Files were uploaded one by one beforehand (/api/v1/enquiries/<id>/attachments); this only names them. A message needs text or at least one file.
+  const attachments = f.getAll('attachment').map((v) => String(v));
+  const p = base.extend({ body: z.string().trim().max(4000), key: z.string().min(8).max(100), attachments: z.array(uuidSchema).max(5) })
+    .safeParse({ enquiryId: text(f, 'enquiryId'), body: text(f, 'body'), key: text(f, 'key'), attachments });
+  if (!p.success || (p.data.body === '' && p.data.attachments.length === 0)) return failure('invalid_input');
   const { supabase, user } = await actionUser(); if (!user) return failure('unauthenticated');
-  const r = await postMessage(supabase, p.data.enquiryId, p.data.body, p.data.key);
+  const r = p.data.attachments.length
+    ? await postMessageWithAttachments(supabase, p.data.enquiryId, p.data.body, p.data.key, p.data.attachments)
+    : await postMessage(supabase, p.data.enquiryId, p.data.body, p.data.key);
   if (r.ok) refresh(p.data.enquiryId);
   return failResult(r, 'p4.messageSent');
 }

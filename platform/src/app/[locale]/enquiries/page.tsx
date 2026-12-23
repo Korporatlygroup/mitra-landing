@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import ConversationList from '@/components/messages/ConversationList';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
+import Icon from '@/components/ui/Icon';
 import { pageTitle } from '@/lib/metadata';
 import { requireSession } from '@/server/session';
 
@@ -23,7 +24,10 @@ export default async function MessagesPage({ params }: { params: Promise<{ local
         <div className="dw">
           <div className="card dw-list">{list}</div>
           <div className="card dw-thread dw-empty">
-            <span className="mut">{t('biz2.messages.pick')}</span>
+            <div className="thread-empty">
+              <span className="thread-empty-ico" aria-hidden="true"><Icon name="message" size={22} /></span>
+              <span className="mut">{t('biz2.messages.pick')}</span>
+            </div>
           </div>
         </div>
       ) : (

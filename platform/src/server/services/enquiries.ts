@@ -1,3 +1,4 @@
+import { attachmentStatus, type AttachmentView } from '@/lib/attachments';
 import { getEnquiryParties } from './directory';
 import { failFrom, ok, type Db, type Result } from './result';
 
@@ -35,6 +36,27 @@ export interface ReferralRow {
 }
 
 export const MESSAGE_PAGE_SIZE = 50;
+
+interface AttachmentRow {
+  id: string; message_id: string | null; display_name: string; mime_type: string; size_bytes: number | string;
+  width: number | null; height: number | null; scan_status: string; scan_reason: string | null;
+}
+
+/**
+ * The files attached to a set of messages, by message id (row-level security returns only conversations the caller belongs to).
+ * Never selects a storage path or hash: a file is opened through /api/v1/message-attachments/<id>.
+ */
+export async function listMessageAttachments(db: Db, messageIds: string[]): Promise<Map<string, AttachmentView[]>> {
+  const out = new Map<string, AttachmentView[]>();
+  if (!messageIds.length) return out;
+  const { data } = await db.from('message_attachments').select('id,message_id,display_name,mime_type,size_bytes,width,height,scan_status,scan_reason').in('message_id', messageIds).order('position').order('created_at');
+  for (const r of (data ?? []) as AttachmentRow[]) {
+    if (!r.message_id) continue;
+    const view: AttachmentView = { id: r.id, name: r.display_name, mime: r.mime_type, size: Number(r.size_bytes), width: r.width, height: r.height, status: attachmentStatus(r.scan_status, r.scan_reason) };
+    out.set(r.message_id, [...(out.get(r.message_id) ?? []), view]);
+  }
+  return out;
+}
 
 /** `before` (an ISO time) loads the page of messages older than it. Older history is never dropped: the caller shows a link while `hasEarlier` is true. */
 export async function getEnquiryWorkspace(db: Db, enquiryId: string, before?: string | null) {
@@ -74,6 +96,9 @@ export async function getQuotationView(db: Db, quotationId: string) {
 
 export const postMessage =(db: Db, enquiryId: string, body: string, key: string) =>
   rpc<string>(db, 'post_enquiry_message', { p_enquiry: enquiryId, p_body: body, p_key: key });
+/** A message with up to five files already uploaded to this conversation by the sender (and an optional caption). */
+export const postMessageWithAttachments = (db: Db, enquiryId: string, body: string, key: string, attachmentIds: string[]) =>
+  rpc<string>(db, 'post_enquiry_message_with_attachments', { p_enquiry: enquiryId, p_body: body, p_key: key, p_attachments: attachmentIds });
 export const saveQuoteDraft = (db: Db, enquiryId: string, draft: Record<string, unknown>, expectedVersion: number) =>
   rpc<string>(db, 'save_quote_draft', { p_enquiry: enquiryId, p_draft: draft, p_expected_version: expectedVersion });
 export const sendQuoteVersion = (db: Db, quotationId: string, expectedVersion: number) =>

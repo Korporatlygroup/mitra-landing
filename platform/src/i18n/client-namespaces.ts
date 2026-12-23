@@ -132,6 +132,7 @@ export const AREA_PATHS: Record<string, string[]> = {
   ],
   "enquiries": [
     "@actions",
+    "deals",
     "orgs.create",
     "ws.collapse",
     "ws.notifications",
