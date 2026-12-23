@@ -1,6 +1,9 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
 import StatusChip from '@/components/StatusChip';
+import StatusBadge from '@/components/shared/StatusBadge';
+import Icon from '@/components/ui/Icon';
+import { humanizeCode } from '@/lib/admin-display';
 import { scanNowAction, startReviewAction } from '@/app/[locale]/admin/verification/actions';
 import type { Db } from '@/server/services/result';
 import { scannerConfigured } from '@/server/scanner';
@@ -29,9 +32,14 @@ export default async function ClaimReview({ claimId, locale, db, canDecide, head
     </>
   );
   const fields = t.raw('adminVer.fields') as Record<string, string>;
+  // Identifiers stay out of the reading view; an administrator can still open them under "Technical record".
+  const isId = (k: string) => k === 'id' || k.endsWith('_id');
+  const snapshot = Object.entries(claim.snapshot ?? {});
+  const readable = snapshot.filter(([k]) => !isId(k));
+  const technical = [['claim', claim.id], ['organisation', claim.org_id], ...snapshot.filter(([k]) => isId(k))] as [string, unknown][];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div className="adm-pane">
       <div>
         <H style={{ margin: 0, fontSize: '1.4rem' }}>
           {orgName} &middot; {t(`claimTypes.${claim.claim_type}`)}
@@ -44,13 +52,24 @@ export default async function ClaimReview({ claimId, locale, db, canDecide, head
       <section>
         <S style={{ margin: '0 0 8px' }}>{t('adminVer.snapshotTitle')}</S>
         <dl className="dl">
-          {Object.entries(claim.snapshot ?? {}).map(([k, v]) => (
+          {readable.map(([k, v]) => (
             <div key={k} style={{ display: 'contents' }}>
-              <dt>{k in fields ? t(`adminVer.fields.${k}`) : k}</dt>
-              <dd>{v === null ? '-' : String(v)}</dd>
+              <dt>{k in fields ? t(`adminVer.fields.${k}`) : humanizeCode(k)}</dt>
+              <dd>{v === null || v === '' ? '-' : typeof v === 'object' ? JSON.stringify(v) : String(v)}</dd>
             </div>
           ))}
         </dl>
+        <details className="adm-tech">
+          <summary>{t('adminUx.list.technical')}</summary>
+          <dl className="adm-kv">
+            {technical.map(([k, v]) => (
+              <div key={k}>
+                <dt>{humanizeCode(k)}</dt>
+                <dd>{String(v)}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </section>
 
       <section>
@@ -68,14 +87,22 @@ export default async function ClaimReview({ claimId, locale, db, canDecide, head
         {docs.length === 0 ? (
           <p>{t('adminVer.noDocs')}</p>
         ) : (
-          <ul className="card-list">
+          <ul className="adm-docs">
             {docs.map((d) => (
-              <li key={d.id} className="card" style={{ boxShadow: 'none' }}>
-                <strong>{d.display_name}</strong> &middot; {t(`docTypes.${d.doc_type}`)}
-                <br />
-                {t('adminVer.scan')}: {t(`documents.${scanLabelKey(d)}`)}
-                <br />
-                {d.scan_status === 'clean' ? <a href={`/api/v1/documents/${d.id}`}>{t('adminVer.download')}</a> : null}
+              <li key={d.id} className="adm-doc">
+                <span className="adm-doc-ic" aria-hidden="true">
+                  <Icon name="file" size={18} />
+                </span>
+                <span className="adm-doc-main">
+                  <strong>{d.display_name}</strong>
+                  <small>{t(`docTypes.${d.doc_type}`)}</small>
+                </span>
+                <StatusBadge label={`${t('adminVer.scan')}: ${t(`documents.${scanLabelKey(d)}`)}`} tone={d.scan_status === 'clean' ? 'green' : d.scan_status === 'infected' ? 'red' : 'gold'} />
+                {d.scan_status === 'clean' ? (
+                  <a className="btn btn-secondary btn-sm" href={`/api/v1/documents/${d.id}`}>
+                    {t('adminVer.download')}
+                  </a>
+                ) : null}
               </li>
             ))}
           </ul>

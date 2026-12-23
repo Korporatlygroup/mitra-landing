@@ -200,8 +200,9 @@ test('D a source change is detected, a person reviews the difference, a differen
   await expect(page.locator('main')).toContainText(newClose); // after
   await axeClean(page, 'review difference');
   const form = page.locator('form').filter({ has: page.locator('input[name=decision][value=approve]') });
-  await form.locator('input[name=reason]').fill('deadline confirmed on the official page');
-  await form.getByRole('button', { name: t('en', 'admin.approve') }).click();
+  await form.locator('input[name=decision][value=approve]').check();
+  await form.locator('textarea[name=reason]').fill('deadline confirmed on the official page');
+  await form.getByRole('button', { name: msg('en', 'adminUx.rv.submit') }).click();
   await expect(page.getByRole('status').filter({ hasText: 'deadline confirmed on the official page' })).toBeVisible();
   expect((await sql<{ closes_on: string }>(`select closes_on::text from public.gov_programmes where id = $1`, [ids.grant]))[0]!.closes_on).toBe(newClose);
   // The old version is kept, not overwritten.
@@ -223,8 +224,9 @@ test('D a source change is detected, a person reviews the difference, a differen
   expect(refused).toMatch(/second_person_required/);
   await actorGoto(page, adminA, `/en/admin/business-help/review/${proposal}`);
   const approve = page.locator('form').filter({ has: page.locator('input[name=decision][value=approve]') });
-  await approve.locator('input[name=reason]').fill('checked by a second administrator');
-  await approve.getByRole('button', { name: t('en', 'admin.approve') }).click();
+  await approve.locator('input[name=decision][value=approve]').check();
+  await approve.locator('textarea[name=reason]').fill('checked by a second administrator');
+  await approve.getByRole('button', { name: msg('en', 'adminUx.rv.submit') }).click();
   await expect(page.getByRole('status').filter({ hasText: 'checked by a second administrator' })).toBeVisible();
   expect((await sql<{ d: string }>(`select detection_method as d from public.gov_programme_versions where programme_id = $1 order by version_no desc limit 1`, [ids.nodate]))[0]!.d).toBe('manual');
 

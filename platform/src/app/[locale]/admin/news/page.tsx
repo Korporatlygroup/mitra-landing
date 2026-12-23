@@ -1,10 +1,12 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { AdminPager, AdminSearch } from '@/components/admin/AdminListControls';
 import DataTable from '@/components/shared/DataTable';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import TabsNav from '@/components/shared/TabsNav';
 import { Link } from '@/i18n/navigation';
+import { adminListState, adminSlice } from '@/lib/admin-list';
 import { pageTitle } from '@/lib/metadata';
 import { adminListNews } from '@/server/services/news';
 import { getRolePermissions } from '@/server/services/orgs';
@@ -20,7 +22,7 @@ const TONE: Record<Kind, BadgeTone> = { draft: 'gold', review: 'brand', schedule
 const LABEL: Record<Kind, string> = { draft: 'sDraft', review: 'sReview', scheduled: 'sScheduled', published: 'sPublished', archived: 'sArchived' };
 
 /** News administration: tabs per state with counts, a table, and the editor on the next page. Nothing publishes from this list. */
-export default async function AdminNewsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ status?: string }> }) {
+export default async function AdminNewsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale } = await params;
   const sp = await searchParams;
   const s = await requireSession({ locale, path: '/admin/news' });
@@ -45,8 +47,10 @@ export default async function AdminNewsPage({ params, searchParams }: { params: 
   const counts: Record<Kind, number> = { draft: 0, review: 0, scheduled: 0, published: 0, archived: 0 };
   for (const r of rows) counts[kindOf(r)] += 1;
   const tab = (KINDS as readonly string[]).includes(String(sp.status)) ? (sp.status as Kind) : null;
-  const shown = tab ? rows.filter((r) => kindOf(r) === tab) : rows;
   const catLabel = (c: string) => t(`news2.hub.cat.${c}`);
+  const list = adminListState(sp);
+  const page = adminSlice(tab ? rows.filter((r) => kindOf(r) === tab) : rows, list, (r) => `${r.title} ${catLabel(r.category)}`);
+  const shown = page.rows;
   return (
     <>
       <PageHeader
@@ -65,6 +69,7 @@ export default async function AdminNewsPage({ params, searchParams }: { params: 
           ...KINDS.map((k) => ({ href: `/admin/news?status=${k}`, label: t(`news2.admin.${LABEL[k]}`), count: counts[k], active: tab === k })),
         ]}
       />
+      <AdminSearch locale={locale} action="/admin/news" q={list.q} total={page.total} keep={tab ? { status: tab } : {}} />
       {shown.length === 0 ? (
         <EmptyState icon="news" title={t('news2.admin.none')} text={t('news2.admin.sub')} action={{ href: '/admin/news/new', label: t('news2.admin.newPost') }} />
       ) : (
@@ -93,6 +98,7 @@ export default async function AdminNewsPage({ params, searchParams }: { params: 
           }))}
         />
       )}
+      <AdminPager locale={locale} path="/admin/news" page={page.page} pages={page.pages} params={{ ...(tab ? { status: tab } : {}), q: list.q }} />
     </>
   );
 }

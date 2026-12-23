@@ -1,10 +1,12 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
+import { AdminPager, AdminSearch } from '@/components/admin/AdminListControls';
 import { Field } from '@/components/Field';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge from '@/components/shared/StatusBadge';
 import { Link } from '@/i18n/navigation';
+import { adminListState, adminSlice } from '@/lib/admin-list';
 import { pageTitle } from '@/lib/metadata';
 import { requireModerator } from '@/server/reviewer';
 import { listDuplicateFlags } from '@/server/services/directory';
@@ -15,8 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /** Possible duplicate businesses: both records side by side with the reason, and the two possible decisions (each with an optional note). */
-export default async function AdminDuplicatesPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AdminDuplicatesPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale } = await params;
+  const state = adminListState(await searchParams);
   const { session } = await requireModerator(locale, '/admin/duplicates');
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
@@ -36,14 +39,16 @@ export default async function AdminDuplicatesPage({ params }: { params: Promise<
       </>
     );
   }
+  const paged = adminSlice(r.data, state, (f) => `${f.org_name} ${f.other_org_name}`);
   return (
     <>
       <PageHeader title={t('dupAdmin.title')} sub={t('dupAdmin.intro')} actions={back} />
-      {r.data.length === 0 ? (
+      <AdminSearch locale={locale} action="/admin/duplicates" q={state.q} total={paged.total} />
+      {paged.rows.length === 0 ? (
         <EmptyState icon="users" title={t('dupAdmin.none')} text={t('dupAdmin.intro')} />
       ) : (
         <ul className="stack-x" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          {r.data.map((f) => (
+          {paged.rows.map((f) => (
             <li key={f.id} className="rrow">
               <div className="rrow-top">
                 <h2>
@@ -74,6 +79,7 @@ export default async function AdminDuplicatesPage({ params }: { params: Promise<
           ))}
         </ul>
       )}
+      <AdminPager locale={locale} path="/admin/duplicates" page={paged.page} pages={paged.pages} params={{ q: state.q }} />
     </>
   );
 }

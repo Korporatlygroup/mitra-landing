@@ -118,12 +118,13 @@ test('manual programme entry, publication by a different administrator, a closin
   // 2. The author sees the review page but cannot approve it.
   await page.goto(`/en/admin/business-help/review/${proposal}`);
   await expect(page.getByTestId('gov-own-entry')).toBeVisible();
-  await expect(page.getByRole('button', { name: t('admin.approve'), exact: true })).toHaveCount(0);
+  await expect(page.locator('input[name=decision][value=approve]')).toHaveCount(0);
 
   // 3. A different administrator approves; the programme is public.
   await as(page, b, `/en/admin/business-help/review/${proposal}`);
-  await page.locator('#rv-reason-approve').fill('Checked against the official page');
-  await page.getByRole('button', { name: t('admin.approve'), exact: true }).click();
+  await page.locator('input[name=decision][value=approve]').check();
+  await page.locator('#rv-reason').fill('Checked against the official page');
+  await page.getByRole('button', { name: msg('en', 'adminUx.rv.submit'), exact: true }).click();
   await expect.poll(async () => (await sql<{ publication_state: string }>(`select publication_state from public.gov_programmes where name = $1`, [name]))[0]?.publication_state).toBe('published');
   const prog = (await sql<{ id: string; slug: string }>(`select id, slug from public.gov_programmes where name = $1`, [name]))[0]!;
   await page.goto(`/en/business-help/${prog.slug}`);
@@ -137,8 +138,9 @@ test('manual programme entry, publication by a different administrator, a closin
   await notice(page, t('admin.manual.proposed'));
   const closing = (await sql<{ id: string }>(`select id from public.gov_change_proposals where programme_id = $1 and status = 'pending'`, [prog.id]))[0]!.id;
   await as(page, a, `/en/admin/business-help/review/${closing}`);
-  await page.locator('#rv-reason-approve').fill('Confirmed on the official page');
-  await page.getByRole('button', { name: t('admin.approve'), exact: true }).click();
+  await page.locator('input[name=decision][value=approve]').check();
+  await page.locator('#rv-reason').fill('Confirmed on the official page');
+  await page.getByRole('button', { name: msg('en', 'adminUx.rv.submit'), exact: true }).click();
   await expect.poll(async () => (await sql<{ application_status: string }>(`select application_status from public.gov_programmes where id = $1`, [prog.id]))[0]!.application_status).toBe('closed');
   expect((await sql<{ n: number }>(`select count(*)::int n from public.gov_programme_versions where programme_id = $1`, [prog.id]))[0]!.n).toBe(2);
 
