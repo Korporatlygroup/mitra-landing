@@ -21,11 +21,30 @@
     "next": "下一页",
     "pageOf": "第 {page} 页，共 {pages} 页",
     "msgAboutListing": "对话由信息“{name}”发起。",
-    "kindName": { "product": "产品", "service": "服务", "project": "近期作品" },
-    "avail": { "available": "现货", "made_to_order": "按订单制作", "limited": "库存有限" },
-    "price": { "from": "{amount} 起", "per": "{price} / {unit}", "quote": "索取报价" },
-    "card": { "moq": "最小订单量 {n}", "photos": "{n, plural, other {# 张照片}}" },
-    "switch": { "label": "浏览内容", "businesses": "企业", "products": "产品与服务" },
+    "kindName": {
+      "product": "产品",
+      "service": "服务",
+      "project": "近期作品"
+    },
+    "avail": {
+      "available": "现货",
+      "made_to_order": "按订单制作",
+      "limited": "库存有限"
+    },
+    "price": {
+      "from": "{amount} 起",
+      "per": "{price} / {unit}",
+      "quote": "索取报价"
+    },
+    "card": {
+      "moq": "最小订单量 {n}",
+      "photos": "{n} 张照片"
+    },
+    "switch": {
+      "label": "浏览内容",
+      "businesses": "企业",
+      "products": "产品与服务"
+    },
     "filters": {
       "label": "搜索产品与服务",
       "q": "搜索",
@@ -35,15 +54,31 @@
       "close": "关闭筛选",
       "kind": "类型",
       "kindAll": "产品与服务",
-      "kinds": { "product": "产品", "service": "服务" },
+      "kinds": {
+        "product": "产品",
+        "service": "服务"
+      },
       "price": "价格",
       "priceAll": "任意价格",
-      "prices": { "fixed": "固定价格", "from": "起价", "quote": "索取报价" },
+      "prices": {
+        "fixed": "固定价格",
+        "from": "起价",
+        "quote": "索取报价"
+      },
       "availability": "供货情况",
       "availabilityAll": "任意供货情况",
-      "avails": { "available": "现货", "made_to_order": "按订单制作", "limited": "库存有限" },
+      "avails": {
+        "available": "现货",
+        "made_to_order": "按订单制作",
+        "limited": "库存有限"
+      },
       "sort": "排序方式",
-      "sorts": { "new": "最新", "name": "名称（A 到 Z）", "price_asc": "价格：从低到高", "price_desc": "价格：从高到低" }
+      "sorts": {
+        "new": "最新",
+        "name": "名称（A 到 Z）",
+        "price_asc": "价格：从低到高",
+        "price_desc": "价格：从高到低"
+      }
     },
     "save": {
       "save": "收藏 {name}",
@@ -75,7 +110,10 @@
       "zoomOut": "缩小",
       "hint": "点击照片可放大。使用方向键切换照片。"
     },
-    "project": { "open": "查看 {name} 的照片（{n} 张）", "close": "关闭" },
+    "project": {
+      "open": "查看 {name} 的照片（{n} 张）",
+      "close": "关闭"
+    },
     "detail": {
       "crumbs": "当前位置",
       "noPhotos": "此信息暂无照片。",
@@ -162,7 +200,12 @@
     },
     "form": {
       "stepsLabel": "此表单的各个部分",
-      "sec": { "info": "基本信息", "media": "照片", "commercial": "商业详情", "review": "核对" },
+      "sec": {
+        "info": "基本信息",
+        "media": "照片",
+        "commercial": "商业详情",
+        "review": "核对"
+      },
       "sectionDone": "已完成",
       "kProject": "近期作品（已完成的项目）",
       "kindHint": {
