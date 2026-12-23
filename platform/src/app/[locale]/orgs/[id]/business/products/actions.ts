@@ -67,13 +67,15 @@ export async function saveProductAction(_prev: FormState, f: FormData): Promise<
   );
   if (!saved.ok) return failure(saved.errorKey);
   let sentVersion: number | null = null;
+  let held = false; // an item INOK took down waits for their check instead of publishing
   if (d.intent === 'submit') {
     const sent = await submitProduct(supabase, d.orgId, saved.data.id, saved.data.version);
     if (!sent.ok) return failure(sent.errorKey);
     sentVersion = sent.data.version;
+    held = sent.data.status !== 'live';
   }
   revalidatePath(`/${d.locale}/orgs/${d.orgId}/business`, 'layout');
-  return success(d.intent === 'submit' ? 'biz2.products.submitted' : 'biz2.products.saved', { id: saved.data.id, version: String(sentVersion ?? saved.data.version) });
+  return success(d.intent !== 'submit' ? 'biz2.products.saved' : held ? 'biz2.products.held' : 'biz2.products.submitted', { id: saved.data.id, version: String(sentVersion ?? saved.data.version) });
 }
 
 export async function archiveProductAction(_prev: FormState, f: FormData): Promise<FormState> {
@@ -89,7 +91,7 @@ export async function archiveProductAction(_prev: FormState, f: FormData): Promi
   return success('biz2.products.removed');
 }
 
-/** Sends a saved draft for INOK review (from Manage listings and the products table). */
+/** Publishes a saved draft (from Manage listings and the products table). An item INOK took down is sent to them for a check instead. */
 export async function submitProductAction(_prev: FormState, f: FormData): Promise<FormState> {
   const orgId = uuidSchema.safeParse(f.get('orgId'));
   const id = uuidSchema.safeParse(f.get('id'));
@@ -101,7 +103,7 @@ export async function submitProductAction(_prev: FormState, f: FormData): Promis
   const r = await submitProduct(supabase, orgId.data, id.data, version.data);
   if (!r.ok) return failure(r.errorKey);
   revalidatePath(`/${locale}/orgs/${orgId.data}/business`, 'layout');
-  return success('biz2.products.submitted');
+  return success(r.data.status === 'live' ? 'biz2.products.submitted' : 'biz2.products.held');
 }
 
 const arrangeSchema = z.object({

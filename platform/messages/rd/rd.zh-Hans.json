@@ -32,8 +32,8 @@
     "fullPage": "打开完整页面",
     "noClaim": "此认领不可用。",
     "products": {
-      "title": "待审核的产品",
-      "sub": "企业添加到商家信息中的产品和服务。未经决定不会上线。",
+      "title": "产品",
+      "sub": "商家发布后立即上线。请检查已上线项目，下架不应出现的内容。",
       "colBusiness": "企业",
       "colItem": "项目",
       "colPrice": "价格",
@@ -48,7 +48,8 @@
       "saved": "决定已保存。",
       "filterAll": "等待审核",
       "filterLive": "已上线",
-      "noAccess": "您无权访问产品审核。"
+      "noAccess": "您无权访问产品审核。",
+      "takeDown": "下架"
     }
   },
   "errors": {
@@ -172,7 +173,7 @@
     },
     "products": {
       "title": "产品与服务",
-      "sub": "经 INOK 快速核查后，将显示在您的公开商家信息中。",
+      "sub": "发布后立即显示在您的公开页面上。",
       "add": "添加产品",
       "addService": "添加服务",
       "productsTab": "产品",
@@ -182,7 +183,7 @@
       "tabsLabel": "类型",
       "viewLabel": "布局",
       "none": "这里暂无内容",
-      "noneBody": "添加您的第一个项目。INOK 审核后即会上线。",
+      "noneBody": "添加您的第一个项目并发布。",
       "statusDraft": "草稿",
       "statusReview": "审核中",
       "statusLive": "已上线",
@@ -213,20 +214,21 @@
       "uDay": "天",
       "uJob": "项",
       "saveDraft": "保存草稿",
-      "submit": "提交审核",
+      "submit": "发布",
       "archive": "移除",
       "confirmArchive": "从您的列表中移除“{name}”？",
       "yesRemove": "是，移除",
       "cancel": "取消",
-      "editWarn": "保存更改后，已上线的项目会从您的公开页面下架，待 INOK 重新审核后再上线。",
+      "editWarn": "保存更改后，该项目会从公开页面下线，直到您重新发布。",
       "reviewNote": "INOK 备注",
       "saved": "已保存为草稿。",
-      "submitted": "已提交审核。",
+      "submitted": "已发布。",
       "removed": "已移除。",
       "noPhotos": "暂不支持照片。",
       "import": "导入电子表格",
       "noAccess": "您无权访问此页面。",
-      "unitHint": "按每{unit}计价"
+      "unitHint": "按每{unit}计价",
+      "held": "已发送给 INOK。由于该项目曾被 INOK 下架，需经其审核后才会公开显示。"
     },
     "search": {
       "title": "搜索",

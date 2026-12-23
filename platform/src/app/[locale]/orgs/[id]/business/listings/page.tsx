@@ -144,7 +144,7 @@ export default async function ManageListingsPage({ params, searchParams }: { par
             <span className="sr">: {p.name}</span>
           </Link>
           {p.status === 'draft' || p.status === 'changes_requested' ? (
-            <ActionForm action={submitProductAction} submitLabel={u('submit')} variant="secondary" className="inline-form">
+            <ActionForm action={submitProductAction} submitLabel={t('biz2.products.submit')} variant="secondary" className="inline-form">
               {hidden({ id: p.id, version: String(p.version) })}
             </ActionForm>
           ) : null}
