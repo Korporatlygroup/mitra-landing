@@ -659,17 +659,6 @@ export async function registerPostMedia(i: { orgId: string; userId: string; post
   }
 }
 
-export async function claimPostScans(limit: number): Promise<{ id: string; storage_path: string; mime_type: string; sha256: string }[]> {
-  const { data, error } = await serviceClient().rpc('service_claim_post_scans', { p_limit: limit });
-  if (error) console.error('post scan claim failed', { code: error.code });
-  return (data ?? []) as { id: string; storage_path: string; mime_type: string; sha256: string }[];
-}
-
-export async function finishPostScan(id: string, result: 'clean' | 'infected' | 'failed', engine: string): Promise<void> {
-  const { error } = await serviceClient().rpc('service_finish_post_scan', { p_id: id, p_result: result, p_engine: engine });
-  if (error) console.error('post scan result not recorded', { code: error.code });
-}
-
 export async function listPostPurges(limit: number): Promise<string[]> {
   const { data, error } = await serviceClient().rpc('service_list_post_purges', { p_limit: limit });
   return error ? [] : ((data ?? []) as string[]);

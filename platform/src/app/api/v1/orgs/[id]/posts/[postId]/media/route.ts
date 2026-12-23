@@ -55,7 +55,7 @@ function prepare(file: File, bytes: Uint8Array): { ok: true; kind: PostMediaKind
 
 /**
  * POST multipart/form-data: `file`. JPEG, PNG or WebP up to 5 MB; MP4 or WebM up to 25 MB; PDF, Word, Excel or PowerPoint up to 10 MB.
- * The file waits for the malware sweep and is public only after it passes. Answers `{ ok: true, id }`.
+ * No virus scan (owner decision, 23 Dec 2026): the file is public as soon as its post is. Answers `{ ok: true, id }`.
  */
 export async function POST(request: NextRequest, context: Context) {
   try {

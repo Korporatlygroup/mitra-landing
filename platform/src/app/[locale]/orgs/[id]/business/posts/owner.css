@@ -1,0 +1,40 @@
+/* My Posts and the post composer. Cards, buttons and messages come from the shared styles. */
+.bp-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; max-width: 46rem; }
+.bp-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bp-date { color: var(--muted); font-size: 0.8125rem; margin-inline-start: auto; }
+.bp-text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.bp-link { margin: 0; font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; }
+.bp-files { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.bp-files li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.bp-thumb { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; }
+.bp-files:has(.bp-thumb) { display: flex; flex-wrap: wrap; gap: 8px; }
+[data-testid='post-create'] { justify-self: start; margin-block: 4px 12px; }
+.bp-files li > span:first-of-type { overflow-wrap: anywhere; min-width: 0; }
+.bp-list .btn-row { gap: 8px; }
+.chip-x.bp-bad { background: var(--tag-coral-bg); color: var(--tag-coral); }
+
+.bp-who { display: flex; align-items: center; gap: 12px; padding: 14px 0 6px; font-weight: 700; overflow-wrap: anywhere; }
+.bp-logo { width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--tag-gray-bg); display: inline-flex; align-items: center; justify-content: center; }
+.dialog .bp-area { width: 100%; box-sizing: border-box; min-height: 120px; resize: none; overflow: hidden; border: 0; padding: 8px 0; font: inherit; font-size: 1.0625rem; line-height: 1.5; background: transparent; }
+.bp-count { margin: 0 0 8px; text-align: end; font-size: 0.8125rem; color: var(--muted); }
+.bp-add { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.bp-items { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.bp-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; gap: 10px; align-items: start; padding: 8px; border: 1px solid var(--line); border-radius: 12px; }
+.bp-thumb { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; background: var(--tag-gray-bg); display: flex; align-items: center; justify-content: center; }
+.bp-info { display: grid; gap: 4px; font-size: 0.875rem; }
+.bp-info strong { overflow-wrap: anywhere; font-weight: 600; }
+.bp-info input { width: 100%; box-sizing: border-box; }
+.bp-info progress { height: 8px; }
+.bp-err { color: var(--tag-coral); }
+.bp-x { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; }
+.bp-x:hover { background: var(--bg-app); }
+.bp-linkrow { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; margin-bottom: 12px; }
+.bp-note { margin: 0 0 12px; font-size: 0.875rem; color: var(--muted); }
+.bp-foot { position: sticky; bottom: -26px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 0 -26px -26px; padding: 12px 26px; background: #fff; border-top: 1px solid var(--line); }
+.dialog:has(.bp-page-dialog) { width: min(640px, 100%); }
+@media (max-width: 639px) {
+  .modal:has(.bp-page-dialog) { padding: 0; }
+  .dialog:has(.bp-page-dialog) { width: 100%; height: 100dvh; border-radius: 0; padding: 16px; }
+  .bp-foot { bottom: -16px; margin: auto -16px -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .bp-foot .btn { flex: 1; padding: 0 12px; }
+}

@@ -14,6 +14,8 @@ export function buildCsp(opts: { nonce: string; isDev: boolean; supabaseOrigin: 
     // blob: is the preview of a photo the person just picked in the message box; it exists only in their own browser tab.
     ['img-src', "'self'", 'data:', 'blob:', opts.supabaseOrigin].filter(Boolean).join(' '),
     "font-src 'self'",
+    // Videos on business posts come from storage through a redirect; blob: is the composer's local preview.
+    ['media-src', "'self'", 'blob:', opts.supabaseOrigin].filter(Boolean).join(' '),
     // Videos load only after the reader presses play (components/insights/VideoEmbed).
     'frame-src https://www.youtube-nocookie.com',
     `connect-src ${connect.join(' ')}`,

@@ -16,7 +16,7 @@ describe('side menu grouping', () => {
   it('a business sees the five task groups in order', () => {
     expect(keys(biz())).toEqual({
       overview: ['home', 'work', 'notifications'],
-      business: ['b360', 'profile', 'listing', 'products', 'verification', 'team'],
+      business: ['b360', 'profile', 'listing', 'products', 'posts', 'verification', 'team'],
       support: ['matches', 'gov', 'saved', 'news'],
       account: ['settings', 'help', 'guides'],
     });

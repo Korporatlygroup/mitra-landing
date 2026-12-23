@@ -1,0 +1,29 @@
+/* Business posts. Cards, buttons, tags and the photo grid come from the shared styles. */
+.post-card { display: flex; flex-direction: column; gap: 12px; padding: 18px; min-width: 0; }
+.post-card figure { margin: 0; }
+.post-card figcaption { margin-top: 4px; font-size: 0.8125rem; overflow-wrap: anywhere; }
+.post-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.post-logo { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1px solid var(--line); background: var(--brand-tint-2); object-fit: cover; font-weight: 700; }
+.post-id { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.post-id time { font-size: 0.8125rem; }
+.post-name { display: flex; align-items: center; gap: 6px; font-weight: 700; overflow-wrap: anywhere; }
+.post-name a { color: var(--ink); text-decoration: none; }
+.post-pin { display: inline-flex; align-items: center; gap: 4px; }
+.post-body { margin: 0; white-space: pre-wrap; line-height: 1.6; overflow-wrap: anywhere; }
+.post-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+.post-tag { color: var(--brand); font-weight: 600; }
+.post-more { padding: 0; min-height: 44px; border: 0; background: none; color: var(--brand); font: inherit; font-weight: 700; cursor: pointer; }
+.post-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.post-link > span { display: flex; flex-direction: column; min-width: 0; }
+.post-link .mut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; }
+.gal-grid.post-single { grid-template-columns: minmax(0, 1fr); }
+.post-state { display: flex; align-items: center; justify-content: center; min-height: 96px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.post-video { display: block; width: 100%; max-height: 70vh; border-radius: 12px; background: #000; }
+.post-docs { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.post-docs li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.post-doc-name { display: flex; flex-direction: column; flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; }
+.post-doc-name .mut { font-size: 0.8125rem; }
+.post-doc-actions, .post-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.post-actions { border-top: 1px solid var(--line); padding-top: 12px; }
+.post-list { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.post-list > li { margin: 0; min-width: 0; }

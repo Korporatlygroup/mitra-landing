@@ -10,7 +10,6 @@ export const POST_LIMITS = {
 
 export type PostMediaKind = 'image' | 'video' | 'document';
 export type PostStatus = 'draft' | 'published' | 'unpublished' | 'removed';
-export type PostScanStatus = 'pending' | 'clean' | 'infected' | 'failed';
 
 export const POST_IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp';
 export const POST_VIDEO_ACCEPT = 'video/mp4,video/webm';
@@ -23,8 +22,6 @@ export interface PostMedia {
   size_bytes: number;
   file_name: string;
   caption: string | null;
-  /** Only in the owner's and administrator's views. */
-  scan_status?: PostScanStatus;
 }
 
 export interface Post {

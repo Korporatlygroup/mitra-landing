@@ -35,6 +35,8 @@ export function msg(locale: 'en' | 'ta' | 'ms' | 'zh-Hans', key: string, vars: R
     merge(cache[locale]!, read(`adminux/${locale}.json`));
     merge(cache[locale]!, read(`dirx/${locale}.json`));
     merge(cache[locale]!, read(`mkt/${locale}.json`));
+    merge(cache[locale]!, read(`posts/${locale}.json`));
+    merge(cache[locale]!, read(`postsview/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];
   for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;

@@ -2470,6 +2470,8 @@
       "skip": "Skip to main content"
     },
     "create": {
+      "post": "Create a post",
+      "postSub": "Share news, photos or files",
       "product": "Add a product or service",
       "productSub": "Shown on your public page",
       "partnerProductSub": "Added to your catalogue for review",

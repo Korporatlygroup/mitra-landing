@@ -79,7 +79,10 @@ export default async function ListingView({
   reviews,
   media,
   preview,
+  updates,
 }: {
+  /** "Business Updates" (the business's published posts); left out when there are none. */
+  updates?: ReactNode;
   data: ListingViewData;
   locale: string;
   headingLevel?: 1 | 2;
@@ -224,6 +227,8 @@ export default async function ListingView({
           <p className="pf-text">{data.description}</p>
         </section>
       ) : null}
+
+      {updates}
 
       {itemCount > 0 ? (
         <section className="card pf-card" aria-labelledby="pf-offer">

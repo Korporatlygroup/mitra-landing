@@ -2461,6 +2461,8 @@
    "skip": "跳到主要内容"
   },
   "create": {
+   "post": "创建帖子",
+   "postSub": "分享动态、照片或文件",
    "product": "添加产品或服务",
    "productSub": "显示在您的公开页面",
    "partnerProductSub": "添加到您的目录以待审核",

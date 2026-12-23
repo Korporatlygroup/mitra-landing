@@ -11,8 +11,6 @@ drop function if exists public.remove_post_media(uuid, uuid);
 drop function if exists public.report_business_post(uuid, public.report_reason, text);
 drop function if exists public.admin_list_posts(text);
 drop function if exists public.admin_moderate_post(uuid, text, text);
-drop function if exists public.service_claim_post_scans(integer);
-drop function if exists public.service_finish_post_scan(uuid, text, text);
 drop function if exists public.service_list_post_purges(integer);
 drop function if exists public.service_complete_post_purge(text);
 drop function if exists private.post_json(public.business_posts, boolean);

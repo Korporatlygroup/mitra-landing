@@ -3,7 +3,7 @@ import { bearerMatches } from '@/lib/http-safety';
 import * as priv from '@/server/privileged';
 import { scanBytes, scannerConfigured } from '@/server/scanner';
 import { runMessageScans } from '@/server/message-scan';
-import { runPostScans } from '@/server/post-scan';
+import { purgePostFiles } from '@/server/post-purge';
 import { runScanQueue } from '@/server/scan-queue';
 
 export const dynamic = 'force-dynamic';
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   // Files shared in conversations: scanned the same way; also removes objects of withdrawn, blocked and expired files.
   // Not part of the JSON answer: that shape is a contract the operators and tests rely on.
   await runMessageScans(priv, scanBytes, { enabled: scannerConfigured() });
-  await runPostScans(priv, scanBytes, { enabled: scannerConfigured() });
+  await purgePostFiles(priv);
   if (request.nextUrl.searchParams.get('sourcing') === '1') {
     await priv.cleanupSourcingDocuments(10);
     await priv.sendSourcingReminders(20);

@@ -1,3 +1,83 @@
 {
-  "posts": {}
+  "posts": {
+    "title": "Catatan Saya",
+    "create": "Buat catatan",
+    "close": "Tutup",
+    "cancel": "Batal",
+    "notPublic": "Halaman perniagaan anda belum dipaparkan kepada umum. Catatan anda akan muncul di situ selepas INOK meluluskan perniagaan anda.",
+    "draftOnly": "Anda boleh menulis dan menyimpan draf. Ahli pasukan yang mempunyai kebenaran menerbitkan boleh menerbitkannya.",
+    "emptyTitle": "Belum ada catatan",
+    "emptyText": "Kongsi berita, gambar, video atau dokumen dengan pelanggan anda.",
+    "hiddenNote": "INOK telah menyembunyikan catatan ini. Sebab:",
+    "removeTitle": "Buang catatan ini?",
+    "removeText": "Catatan dan failnya akan dibuang. Tindakan ini tidak boleh dibatalkan.",
+    "removeYes": "Ya, buang",
+    "status": {
+      "draft": "Draf",
+      "published": "Diterbitkan",
+      "unpublished": "Tidak diterbitkan",
+      "removed": "Dibuang",
+      "pinned": "Disemat",
+      "hidden": "Disembunyikan oleh INOK"
+    },
+    "actions": {
+      "edit": "Sunting",
+      "preview": "Pratonton",
+      "publish": "Terbitkan",
+      "unpublish": "Nyahterbit",
+      "pin": "Semat di atas",
+      "unpin": "Nyahsemat",
+      "remove": "Buang"
+    },
+    "done": {
+      "draft": "Draf disimpan.",
+      "changes": "Perubahan anda telah disimpan.",
+      "publish": "Catatan anda telah diterbitkan.",
+      "unpublish": "Catatan itu tidak lagi dipaparkan kepada umum.",
+      "remove": "Catatan dibuang.",
+      "pin": "Disemat di atas.",
+      "unpin": "Dinyahsemat."
+    },
+    "composer": {
+      "editTitle": "Sunting catatan",
+      "text": "Teks catatan",
+      "placeholder": "Apa yang anda ingin kongsi?",
+      "photo": "Gambar",
+      "video": "Klip video",
+      "document": "Dokumen",
+      "link": "Pautan",
+      "linkLabel": "Pautan laman web",
+      "removeLink": "Buang pautan",
+      "caption": "Kapsyen (pilihan)",
+      "captionFor": "Kapsyen untuk {name}",
+      "remove": "Buang {name}",
+      "preparing": "Sedang disediakan",
+      "waiting": "Belum dimuat naik",
+      "uploading": "Memuat naik {percent}%",
+      "uploaded": "Dimuat naik",
+      "retry": "Cuba lagi",
+      "limits": "Sehingga 10 gambar (5 MB setiap satu), 1 video (25 MB, 3 minit) dan 3 dokumen (PDF, Word, Excel atau PowerPoint, 10 MB setiap satu).",
+      "saveDraft": "Simpan draf",
+      "saveChanges": "Simpan perubahan",
+      "working": "Sila tunggu…",
+      "back": "Kembali menyunting",
+      "newFiles": "Fail baharu, ditambah apabila anda menyimpan:",
+      "discardText": "Tutup tanpa menyimpan perubahan?",
+      "discard": "Tutup tanpa simpan"
+    },
+    "err": {
+      "type": "Jenis fail ini tidak diterima.",
+      "big": "Fail ini terlalu besar.",
+      "network": "Sambungan gagal. Sila cuba lagi.",
+      "named": "Fail {name}: {reason}",
+      "size_image": "Gambar boleh sehingga {max} MB.",
+      "size_video": "Video boleh sehingga {max} MB.",
+      "size_document": "Dokumen boleh sehingga {max} MB.",
+      "long": "Video ini lebih panjang daripada {max} minit.",
+      "count_image": "Satu catatan boleh mempunyai sehingga {max} gambar.",
+      "count_video": "Satu catatan boleh mempunyai {max} video.",
+      "count_document": "Satu catatan boleh mempunyai sehingga {max} dokumen.",
+      "uploads": "Fail ini tidak berjaya dimuat naik: {files}. Draf anda disimpan. Cuba lagi, atau buang fail tersebut."
+    }
+  }
 }

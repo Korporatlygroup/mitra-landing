@@ -66,12 +66,12 @@ export const NAV_LABEL_KEYS = [
   'ws.menu.sMain', 'deals.nav.work', 'ws.menu.sBusiness', 'ws.menu.sSupport', 'ws.menu.sAccount', 'ws.menu.sAdmin',
   'ws.menu.home', 'ws.menu.notifications', 'uiNav.buyOnInok', 'ws.menu.sellOnInok', 'deals.nav.findCustomers',
   'work.tabsLabel', 'deals.tabOverview', 'work.tabs.wholesale', 'work.tabs.india', 'work.tabs.post', 'work.tabs.requests', 'work.tabs.messages', 'work.tabs.quotations', 'deals.tabOrders',
-  'deals.nav.businessDetails', 'ws.menu.profileEdit', 'ws.menu.listing', 'ws.menu.products', 'ws.menu.verification', 'ws.menu.team',
+  'deals.nav.businessDetails', 'ws.menu.profileEdit', 'ws.menu.listing', 'ws.menu.products', 'ws.menu.posts', 'ws.menu.verification', 'ws.menu.team',
   'ws.menu.matches', 'ws.menu.govHelp', 'ws.menu.savedAssistance', 'ws.menu.news', 'ws.menu.settings', 'ws.menu.helpComplaints', 'ws.menu.helpGuides',
   'p5partner.nav.requests', 'p5partner.nav.catalogue', 'p5partner.nav.suppliers', 'p5partner.nav.products', 'p5partner.nav.import',
   'ws.menu.adminConsole', 'ws.menu.adminReviews', 'ws.menu.adminListings', 'ws.menu.adminDuplicates', 'ws.menu.adminProgrammes', 'ws.menu.adminNews', 'ws.menu.adminUsers', 'ws.menu.adminAudit',
   'ws.tabHome', 'uiNav.tabBuy', 'uiNav.tabSell', 'ws.tabMessages', 'ws.tabProducts', 'p5partner.nav.requestsShort',
-  'uiNav.create.product', 'uiNav.create.productSub', 'uiNav.create.request', 'uiNav.create.requestSub', 'uiNav.create.quote', 'uiNav.create.quoteSub',
+  'uiNav.create.post', 'uiNav.create.postSub', 'uiNav.create.product', 'uiNav.create.productSub', 'uiNav.create.request', 'uiNav.create.requestSub', 'uiNav.create.quote', 'uiNav.create.quoteSub',
   'uiNav.create.supplier', 'uiNav.create.supplierSub', 'uiNav.create.partnerProductSub', 'uiNav.create.business', 'uiNav.create.businessSub',
 ] as const;
 
@@ -160,6 +160,7 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
         // Manage listings is the listings page from uiux/business (/listings, with its preview); it exists after that branch is merged.
         { key: 'listing', href: `${bb}/listings`, icon: 'eye', label: t('ws.menu.listing'), match: [`${bb}/listings`, `${bb}/preview`] },
         { key: 'products', href: `${bb}/products`, icon: 'box', label: t('ws.menu.products'), match: [`${bb}/products`] },
+        { key: 'posts', href: `${bb}/posts`, icon: 'news', label: t('ws.menu.posts'), match: [`${bb}/posts`] },
         ...(i.canReadVerification ? [{ key: 'verification', href: `${bb}/verification`, icon: 'shield' as const, label: t('ws.menu.verification'), match: [`${bb}/verification`] }] : []),
         ...(team ? [team] : []),
       ],
@@ -244,6 +245,7 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
   // Create: only flows that already exist.
   const create: CreateEntry[] = isBiz
     ? [
+        { key: 'post', href: `${bb}/posts?new=1`, icon: 'news', title: t('uiNav.create.post'), sub: t('uiNav.create.postSub') },
         { key: 'product', href: `${bb}/products?new=1`, icon: 'box', title: t('uiNav.create.product'), sub: t('uiNav.create.productSub') },
         { key: 'quote', href: `${bb}/requests`, icon: 'file', title: t('uiNav.create.quote'), sub: t('uiNav.create.quoteSub') },
         { key: 'request', href: '/requests/new', icon: 'board', title: t('uiNav.create.request'), sub: t('uiNav.create.requestSub') },

@@ -5,8 +5,8 @@
 FROM clamav/clamav:1.5
 
 ENV FRESHCLAM_CHECKS=4 \
-    CLAMD_CONF_StreamMaxLength=26M \
-    CLAMD_CONF_MaxFileSize=26M \
+    CLAMD_CONF_StreamMaxLength=12M \
+    CLAMD_CONF_MaxFileSize=25M \
     CLAMD_CONF_MaxScanSize=100M \
     CLAMD_CONF_MaxThreads=4 \
     CLAMD_CONF_ReadTimeout=60 \

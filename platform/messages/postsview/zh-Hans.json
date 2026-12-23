@@ -1,3 +1,62 @@
 {
-  "postsView": {}
+  "postsView": {
+    "pinned": "置顶",
+    "seeMore": "展开全文",
+    "seeLess": "收起",
+    "open": "打开",
+    "download": "下载",
+    "viewPhoto": "打开第 {n} 张照片（共 {total} 张）",
+    "photoAlt": "{name} 的照片 {n}",
+    "closePhoto": "关闭照片",
+    "prevPhoto": "上一张",
+    "nextPhoto": "下一张",
+    "close": "关闭",
+    "updates": "企业动态",
+    "showMore": "显示更多动态",
+    "loadFailed": "无法加载动态，请重试。",
+    "message": "联系企业",
+    "report": "举报",
+    "reportTitle": "举报这条帖子",
+    "reportReason": "这条帖子有什么问题？",
+    "reportNote": "补充说明（选填）",
+    "reportSend": "提交举报",
+    "reportSent": "谢谢，INOK 会查看您的举报。",
+    "postBy": "{name} 的动态",
+    "back": "返回 {name}",
+    "adminTitle": "帖子审核",
+    "adminIntro": "查看被举报的帖子，隐藏不应公开的内容。",
+    "tabsLabel": "帖子列表",
+    "reportsCount": "举报（{n}）",
+    "hiddenBecause": "已被 INOK 隐藏。原因：{reason}",
+    "hide": "隐藏帖子",
+    "hideReason": "隐藏原因（至少 5 个字符）",
+    "restore": "恢复帖子",
+    "dismiss": "驳回举报",
+    "doneHidden": "帖子已隐藏。",
+    "doneRestored": "帖子已恢复。",
+    "doneDismissed": "举报已驳回。",
+    "reasons": {
+      "misleading": "误导性信息",
+      "offensive": "冒犯性内容",
+      "spam": "垃圾信息",
+      "scam": "诈骗",
+      "other": "其他"
+    },
+    "tabs": {
+      "reported": "被举报",
+      "hidden": "已隐藏",
+      "recent": "最新"
+    },
+    "empty": {
+      "reported": "没有被举报的帖子",
+      "hidden": "没有隐藏的帖子",
+      "recent": "还没有已发布的帖子"
+    },
+    "status": {
+      "draft": "草稿",
+      "published": "已发布",
+      "unpublished": "未发布",
+      "removed": "已删除"
+    }
+  }
 }

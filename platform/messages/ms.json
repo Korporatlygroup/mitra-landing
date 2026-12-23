@@ -2470,6 +2470,8 @@
       "skip": "Langkau ke kandungan utama"
     },
     "create": {
+      "post": "Buat catatan",
+      "postSub": "Kongsi berita, gambar atau fail",
       "product": "Tambah produk atau perkhidmatan",
       "productSub": "Dipaparkan di halaman awam anda",
       "partnerProductSub": "Ditambah ke katalog anda untuk semakan",

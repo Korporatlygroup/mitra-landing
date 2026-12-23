@@ -1,7 +1,7 @@
 -- Business posts: free-form updates on a business page, with pictures, video, documents and a link.
 -- Additive. All access goes through the functions below; the tables have no direct grants.
 -- A post is public only when it is published, not hidden by INOK, and the business page itself is public. A file is public only
--- after the malware sweep has passed it. Rollback: supabase/rollback/000410_down.sql (keeps the tables and their rows).
+-- with its post. Files are not virus-scanned (owner decision, 23 Dec 2026); the upload route checks their real type and content. Rollback: supabase/rollback/000410_down.sql (keeps the tables and their rows).
 
 create table public.business_posts (
   id uuid primary key default gen_random_uuid(),
@@ -33,15 +33,10 @@ create table public.business_post_media (
   file_name text not null check (char_length(file_name) between 1 and 160),
   caption text check (char_length(caption) <= 200),
   position integer not null default 0,
-  scan_status text not null default 'pending' check (scan_status in ('pending', 'clean', 'infected', 'failed')),
-  scan_engine text,
-  scan_attempts integer not null default 0,
-  scan_due_at timestamptz not null default now(),
   created_by uuid references auth.users (id) on delete set null,
   created_at timestamptz not null default now()
 );
 create index business_post_media_post on public.business_post_media (post_id, position);
-create index business_post_media_scan on public.business_post_media (scan_due_at) where scan_status in ('pending', 'failed');
 
 create table public.business_post_reports (
   id uuid primary key default gen_random_uuid(),
@@ -56,7 +51,7 @@ create table public.business_post_reports (
 );
 create unique index business_post_reports_once on public.business_post_reports (post_id, reporter_user_id) where status = 'open';
 
--- Removed storage objects, deleted by the sweep.
+-- Removed storage objects, deleted by the scheduled sweep.
 create table public.business_post_purges (storage_path text primary key, queued_at timestamptz not null default now());
 
 alter table public.business_posts enable row level security;
@@ -94,7 +89,7 @@ create function private.post_public(p public.business_posts) returns boolean lan
     where l.org_id = p.org_id and l.live_status = 'published' and o.status = 'active')
 $$;
 
--- p_owner: the business's own team sees files still being checked; everyone else only files that passed.
+-- p_owner adds what only the business's own team and reviewers need.
 create function private.post_json(p public.business_posts, p_owner boolean) returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('id', p.id, 'body', p.body, 'link_url', p.link_url, 'pinned', p.pinned, 'published_at', p.published_at,
@@ -102,9 +97,8 @@ language sql stable security definer set search_path = '' as $$
       'media', coalesce((select jsonb_agg(
           jsonb_build_object('id', m.id, 'kind', m.kind, 'mime_type', m.mime_type, 'size_bytes', m.size_bytes, 'file_name', m.file_name,
             'caption', m.caption)
-          || case when p_owner then jsonb_build_object('scan_status', m.scan_status) else '{}'::jsonb end
           order by m.position, m.created_at)
-        from public.business_post_media m where m.post_id = p.id and (p_owner or m.scan_status = 'clean')), '[]'::jsonb))
+        from public.business_post_media m where m.post_id = p.id), '[]'::jsonb))
     || case when p_owner then jsonb_build_object('status', p.status, 'hidden', p.hidden, 'hidden_reason', p.hidden_reason,
          'version', p.version, 'created_at', p.created_at) else '{}'::jsonb end
 $$;
@@ -184,8 +178,7 @@ begin
   if p_action = 'publish' then
     if p.status = 'published' then return; end if;
     perform private.check_rate_limit('post_publish:' || p_org, 20, interval '1 day');
-    if p.body = '' and p.link_url is null and not exists (
-         select 1 from public.business_post_media m where m.post_id = p.id and m.scan_status <> 'infected') then
+    if p.body = '' and p.link_url is null and not exists (select 1 from public.business_post_media m where m.post_id = p.id) then
       perform private.raise_error('invalid', 'post_empty');
     end if;
     if p.body <> '' and exists (select 1 from public.business_posts q where q.org_id = p_org and q.id <> p.id and q.status = 'published'
@@ -259,9 +252,8 @@ begin
   select * into m from public.business_post_media where id = p_media;
   if m.id is null then perform private.raise_error('not_found'); end if;
   select * into p from public.business_posts where id = m.post_id;
-  if not (m.scan_status = 'clean' and private.post_public(p))
-     and not (m.scan_status <> 'infected' and auth.uid() is not null
-              and (private.is_member(m.org_id) or (private.has_platform_permission('listing:review') and m.scan_status = 'clean'))) then
+  if not private.post_public(p)
+     and not (auth.uid() is not null and (private.is_member(m.org_id) or private.has_platform_permission('listing:review'))) then
     perform private.raise_error('not_found');
   end if;
   return jsonb_build_object('storage_path', m.storage_path, 'mime_type', m.mime_type, 'file_name', m.file_name, 'kind', m.kind);
@@ -386,31 +378,7 @@ begin
 end;
 $$;
 
--- ---------------------------------------------------------------- sweep (service role only)
-create function public.service_claim_post_scans(p_limit integer)
-returns table (id uuid, storage_path text, mime_type text, sha256 text) language sql security definer set search_path = '' as $$
-  update public.business_post_media m set scan_due_at = now() + interval '10 minutes', scan_attempts = m.scan_attempts + 1
-  where m.id in (select x.id from public.business_post_media x
-                 where x.scan_status in ('pending', 'failed') and x.scan_attempts < 12 and x.scan_due_at <= now()
-                 order by x.scan_due_at limit least(greatest(p_limit, 1), 10) for update skip locked)
-  returning m.id, m.storage_path, m.mime_type, m.sha256
-$$;
-
-create function public.service_finish_post_scan(p_id uuid, p_result text, p_engine text)
-returns void language plpgsql security definer set search_path = '' as $$
-begin
-  if p_result = 'clean' then
-    update public.business_post_media set scan_status = 'clean', scan_engine = left(p_engine, 120) where id = p_id;
-  elsif p_result = 'infected' then
-    update public.business_post_media set scan_status = 'infected', scan_engine = left(p_engine, 120) where id = p_id;
-    insert into public.business_post_purges (storage_path) select storage_path from public.business_post_media where id = p_id
-      on conflict do nothing;
-  else
-    update public.business_post_media set scan_status = 'failed', scan_due_at = now() + interval '2 minutes' where id = p_id;
-  end if;
-end;
-$$;
-
+-- ---------------------------------------------------------------- storage cleanup (service role only)
 create function public.service_list_post_purges(p_limit integer)
 returns setof text language sql stable security definer set search_path = '' as $$
   select storage_path from public.business_post_purges order by queued_at limit least(greatest(p_limit, 1), 100)
@@ -428,7 +396,7 @@ revoke all on function public.save_business_post(uuid, uuid, jsonb, integer), pu
   public.list_org_posts(uuid), public.get_public_posts(text, integer, integer), public.get_public_post(uuid),
   public.get_post_media_access(uuid), public.service_register_post_media(uuid, uuid, uuid, text, text, bigint, text, text, text),
   public.remove_post_media(uuid, uuid), public.report_business_post(uuid, public.report_reason, text), public.admin_list_posts(text),
-  public.admin_moderate_post(uuid, text, text), public.service_claim_post_scans(integer), public.service_finish_post_scan(uuid, text, text),
+  public.admin_moderate_post(uuid, text, text),
   public.service_list_post_purges(integer), public.service_complete_post_purge(text)
   from public, anon, authenticated, service_role;
 grant execute on function public.get_public_posts(text, integer, integer), public.get_public_post(uuid), public.get_post_media_access(uuid)
@@ -437,5 +405,5 @@ grant execute on function public.save_business_post(uuid, uuid, jsonb, integer),
   public.list_org_posts(uuid), public.remove_post_media(uuid, uuid), public.report_business_post(uuid, public.report_reason, text),
   public.admin_list_posts(text), public.admin_moderate_post(uuid, text, text) to authenticated;
 grant execute on function public.service_register_post_media(uuid, uuid, uuid, text, text, bigint, text, text, text),
-  public.service_claim_post_scans(integer), public.service_finish_post_scan(uuid, text, text), public.service_list_post_purges(integer),
+  public.service_list_post_purges(integer),
   public.service_complete_post_purge(text) to service_role;
