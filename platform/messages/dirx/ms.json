@@ -114,7 +114,12 @@
     "sectionSave": "Simpan bahagian ini",
     "sectionEditing": "Setiap bahagian disimpan sendiri.",
     "completionTitle": "Kelengkapan profil",
-    "completionLeft": "{n} lagi perlu dilengkapkan"
+    "completionLeft": "{n} lagi perlu dilengkapkan",
+    "previewCoverWaiting": "Imej muka depan: menunggu kelulusan",
+    "previewLogoWaiting": "Logo: menunggu kelulusan",
+    "previewPending": "{n} imej bertanda “Menunggu kelulusan” adalah baharu atau diubah. Pelawat tidak melihatnya sehingga INOK meluluskan halaman anda.",
+    "previewRemoving": "Akan dialih keluar selepas diluluskan: {items}.",
+    "previewButtonsNote": "Butang dipaparkan seperti yang pelawat akan lihat, tetapi tidak berfungsi dalam pratonton ini."
   },
   "b360": {
     "check": {

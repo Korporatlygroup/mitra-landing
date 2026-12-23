@@ -339,6 +339,12 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
         <section aria-labelledby="send-h" className="acard">
           <h2 id="send-h">{t('listing.sendTitle')}</h2>
           <p>{t('listing.sendBody')}</p>
+          <p>
+            <Link href={`${base}/listing/preview`} locale={locale} className="btn btn-secondary">
+              <Icon name="eye" size={16} />
+              {t('listing.preview')}
+            </Link>
+          </p>
           <ActionForm action={submitListingAction} submitLabel={t('listing.send')}>
             {hidden}
             <input type="hidden" name="expectedVersion" value={version} />

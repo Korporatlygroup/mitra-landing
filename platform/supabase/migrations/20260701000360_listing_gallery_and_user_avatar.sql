@@ -137,3 +137,57 @@ revoke all on function public.service_register_user_avatar(uuid, text, text), pu
   from public, anon, authenticated, service_role;
 grant execute on function public.service_register_user_avatar(uuid, text, text) to service_role;
 grant execute on function public.remove_my_avatar(), public.get_my_avatar() to authenticated;
+
+-- Who may see a person's picture. A picture is personal: it is shown only to the person, to the active members of any organisation they belong to,
+-- and to the members of the other organisation in a conversation the person has written in. Never on a public page, never to a stranger.
+create function private.can_see_avatar(p_user uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select auth.uid() is not null and (
+    p_user = auth.uid()
+    or exists (select 1 from public.memberships a join public.memberships b on b.org_id = a.org_id and b.status = 'active'
+               where a.user_id = auth.uid() and a.status = 'active' and b.user_id = p_user)
+    or exists (select 1 from public.enquiry_messages em join public.enquiries e on e.id = em.enquiry_id
+               join public.memberships m on m.user_id = auth.uid() and m.status = 'active' and m.org_id in (e.buyer_org_id, e.seller_org_id)
+               where em.sender_user_id = p_user)
+  );
+$$;
+
+-- Of these people, the ones the caller may see a picture for (one round trip for a whole conversation or member list).
+create function public.visible_avatars(p_users uuid[])
+returns uuid[]
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(array_agg(p.id), '{}'::uuid[])
+  from public.profiles p
+  where p.id = any (coalesce(p_users, '{}'::uuid[])) and p.avatar_path is not null and private.can_see_avatar(p.id);
+$$;
+
+-- The storage details of one person's picture, when the caller may see it (used by the serving route).
+create function public.get_visible_avatar(p_user uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare p public.profiles;
+begin
+  if auth.uid() is null then perform private.raise_error('unauthenticated'); end if;
+  if not private.can_see_avatar(p_user) then return null; end if;
+  select * into p from public.profiles where id = p_user;
+  if p.avatar_path is null then return null; end if;
+  return jsonb_build_object('storage_path', p.avatar_path, 'mime_type', p.avatar_mime);
+end;
+$$;
+
+revoke all on function private.can_see_avatar(uuid), public.visible_avatars(uuid[]), public.get_visible_avatar(uuid) from public, anon, authenticated, service_role;
+grant execute on function public.visible_avatars(uuid[]), public.get_visible_avatar(uuid) to authenticated;
+

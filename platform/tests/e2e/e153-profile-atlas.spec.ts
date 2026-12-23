@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createReviewer, orgPath } from './support/biz';
-import { createOrgAs, createUser, sql, uniq, type TestUser } from './support/db';
+import { addMember, createUser, sql, uniq } from './support/db';
+import { approve, seedBusiness, type Seed } from './support/profile-seed';
 import { msg } from './support/i18n';
 import { coverPng, logoPng, photoPng } from './support/synthetic-images';
 import { expectNoHorizontalScroll, freshContext, loginUi, type Locale } from './support/ui';
@@ -8,9 +9,6 @@ import { expectNoHorizontalScroll, freshContext, loginUi, type Locale } from './
 // E153: storefront business profile, owner branding editor (logo, cover, gallery, personal picture), section saves and directory cards.
 // With ATLAS_SHOTS=<folder> it also writes screenshots at 1440, 768 and 390 pixels for the visual review.
 const t = (k: string, v?: Record<string, string>, l: Locale = 'en') => msg(l, k, v);
-const as = (userId: string, statements: string, aal = 'aal1') =>
-  sql(`do $do$ begin perform set_config('request.jwt.claims', json_build_object('sub','${userId}','role','authenticated','aal','${aal}')::text, true); set local role authenticated; ${statements} end $do$`);
-
 const SHOTS = process.env.ATLAS_SHOTS;
 const VIEWS = [
   { n: '1440', w: 1440, h: 900 },
@@ -35,46 +33,6 @@ async function shoot(page: Page, name: string, views = VIEWS) {
     expect(sw[0], JSON.stringify(sw)).toBeLessThanOrEqual(sw[1] as number);
     await page.screenshot({ path: `${SHOTS}/${name}-${v.n}.png`, fullPage: true });
   }
-}
-
-interface Seed {
-  name: string;
-  category: string;
-  state: string;
-  district: string;
-  headline: string;
-  description: string;
-  links?: Record<string, string>;
-  hours?: string;
-  phone?: string;
-  services?: { name: string; description: string }[];
-  portfolio?: { title: string; description: string; project_date?: string }[];
-}
-
-async function seedBusiness(seed: Seed) {
-  const s = { ...seed, description: seed.description.length >= 30 ? seed.description : `${seed.description} ${seed.headline}` };
-  const owner = await createUser('e153');
-  const orgId = await createOrgAs(owner, 'business', s.name);
-  const profile = { business_name: s.name, category_slugs: [s.category], state: s.state, district: s.district, country: 'MY', registration_status: 'registered', ssm_number: String(2026e8 + Math.floor(Math.random() * 1e8)).padStart(12, '0'), business_type: 'sdn_bhd', contact_phone: '+60 3 0000 0000', contact_email: 'sample@example.test', description: s.description };
-  const draft = {
-    headline: s.headline,
-    description: s.description,
-    services: (s.services ?? [{ name: 'Sample goods', description: 'Sample product for local testing.' }]).map((x) => ({ ...x, category_slug: s.category, nationwide: true, areas: [] })),
-    portfolio: (s.portfolio ?? []).map((p) => ({ ...p, category_slug: s.category })),
-    show_phone: Boolean(s.phone),
-    public_phone: s.phone ?? null,
-    show_email: false,
-    links: s.links ?? {},
-    hours: s.hours ?? null,
-  };
-  await as(owner.id, `perform public.save_business_profile('${orgId}', $j$${JSON.stringify(profile)}$j$::jsonb); perform public.save_listing_draft('${orgId}', $j$${JSON.stringify(draft)}$j$::jsonb, 0);`);
-  return { owner, orgId };
-}
-
-async function approve(owner: TestUser, orgId: string, reviewerId: string) {
-  const [l] = await sql<{ draft_version: number }>('select draft_version from public.business_listings where org_id = $1', [orgId]);
-  await as(owner.id, `perform public.submit_listing('${orgId}', ${l!.draft_version});`);
-  await as(reviewerId, `perform public.review_listing('${orgId}', 'approve', null, ${l!.draft_version});`, 'aal2');
 }
 
 /** Uploads through the real API route as the signed-in owner (the page must be signed in). */
@@ -180,6 +138,12 @@ test('E153 owner branding: logo, cover and gallery are cropped, scanned, private
   await page.goto(orgPath('en', orgId, '/listing/preview'));
   await expect(page.locator('.pf-head')).toBeVisible();
   await expect(page.locator('.gal-grid li')).toHaveCount(3);
+  // pending images are marked, the buttons are inert look-alikes, and nothing here is shareable
+  await expect(page.locator('.pf-pend')).toHaveCount(4); // cover + three photos (the logo is flagged beside the headline)
+  await expect(page.locator('.pf-pend-logo')).toBeVisible();
+  await expect(page.locator('.pf-pending')).toContainText(t('dirx.previewPending', { n: '5' }));
+  await expect(page.locator('.profile-actions .pf-inert')).toHaveCount(3);
+  await expect(page.getByRole('link', { name: t('dir2.messageBusiness') })).toHaveCount(0);
   await shoot(page, 'owner-preview');
   await page.setViewportSize({ width: 1280, height: 900 });
 
@@ -208,6 +172,18 @@ test('E153 owner branding: logo, cover and gallery are cropped, scanned, private
     await v.goto(`/${loc}/directory/${slug}`);
     await expect(v.locator('.pf-head')).toBeVisible();
     await shoot(v, `public-profile-${loc}`, VIEWS.filter((x) => x.n !== '768'));
+  }
+
+  // the owner screens in the other languages (long Tamil and Chinese strings)
+  for (const loc of ['ms', 'ta', 'zh-Hans'] as const) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(orgPath(loc, orgId, '/360'));
+    await expect(page.locator('#branding')).toBeVisible();
+    await shoot(page, `owner-details-${loc}`, VIEWS.filter((x) => x.n !== '768'));
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(orgPath(loc, orgId, '/listing/preview'));
+    await expect(page.locator('.pf-head')).toBeVisible();
+    await shoot(page, `owner-preview-${loc}`, VIEWS.filter((x) => x.n !== '768'));
   }
 
   // removal waits for approval too
@@ -315,4 +291,39 @@ test('E153c directory cards: real logos, one verification mark only where review
     await shoot(vp, `directory-${loc}`, VIEWS.filter((x) => x.n !== '768'));
   }
   await v.close();
+});
+
+test('E153d profile pictures are shown to colleagues and to the other side of a conversation, never to strangers or the public', async ({ page, browser }) => {
+  test.setTimeout(240_000);
+  const { owner, orgId } = await seedBusiness({ name: `Kedai Avatar ${uniq('av').replace(/-/g, '')}`, category: 'retail-shop', state: 'Selangor', district: 'Klang', headline: 'Sample shop for the avatar test', description: 'Sample business used to test who may see a personal profile picture.' });
+  const colleague = await createUser('e153col', { name: 'Colleague Test' });
+  await addMember(orgId, colleague.id, 'manager');
+  await loginUi(page, owner, 'en');
+  await page.goto('/en/account');
+  await pickAndCrop(page, t('dirx.avatarAdd'), { name: 'me.png', mimeType: 'image/png', buffer: logoPng([36, 90, 120], [245, 200, 120]) }, page.getByTestId('avatar-card'));
+  await expect(page.getByTestId('avatar-card').locator('.avatar-pic img')).toBeVisible();
+  // the top bar shows it too
+  await expect(page.locator('.acct-btn img.uav')).toBeVisible();
+  // the team list shows it to the owner
+  await page.goto(orgPath('en', orgId, '').replace('/business', '/members'));
+  await expect(page.locator('.member-who img.uav')).toHaveCount(1);
+
+  const url = `/api/v1/users/${owner.id}/avatar`;
+  const cc = await freshContext(browser, page);
+  const c = await cc.newPage();
+  await loginUi(c, colleague, 'en');
+  expect((await c.request.get(url)).status()).toBe(200);
+  await c.goto(orgPath('en', orgId, '').replace('/business', '/members'));
+  await expect(c.locator('.member-who img.uav')).toHaveCount(1);
+  await cc.close();
+
+  const stranger = await createUser('e153str');
+  const sc = await freshContext(browser, page);
+  const s = await sc.newPage();
+  await loginUi(s, stranger, 'en');
+  expect((await s.request.get(url)).status()).toBe(404);
+  await sc.close();
+  const anon = await freshContext(browser, page);
+  expect((await anon.request.get(url)).status()).toBe(404);
+  await anon.close();
 });

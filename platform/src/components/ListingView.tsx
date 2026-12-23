@@ -1,4 +1,4 @@
-import { BadgeCheck, Building2, CalendarDays, Clock, ExternalLink, Globe, Grid2x2, Leaf, Mail, MapPin, MessageCircle, Package, Phone, Truck, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, Building2, CalendarDays, Clock, ExternalLink, Share2, Globe, Grid2x2, Leaf, Mail, MapPin, MessageCircle, Package, Phone, Truck, type LucideIcon } from 'lucide-react';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import HalalDeclarationCard from '@/components/directory/HalalDeclarationCard';
@@ -68,6 +68,7 @@ export default async function ListingView({
   back,
   reviews,
   media,
+  preview,
 }: {
   data: ListingViewData;
   locale: string;
@@ -79,6 +80,8 @@ export default async function ListingView({
   reviews?: ReactNode;
   /** Ids of the logo, cover image and gallery photos to show (approved ones on the public page). */
   media?: MediaIds;
+  /** Owner preview: the buttons are shown but inert, and images still waiting for approval are marked. `pendingIds` are those images. */
+  preview?: { pendingIds: string[] };
 }) {
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
@@ -116,6 +119,7 @@ export default async function ListingView({
   const social = onlineLinks.filter((l) => l.kind !== 'website' && l.kind !== 'whatsapp');
   const whatsapp = onlineLinks.find((l) => l.kind === 'whatsapp');
   const gallery = media?.gallery ?? [];
+  const pending = new Set(preview?.pendingIds ?? []);
 
   const head = (
     <header className="card pf-head" style={palStyle}>
@@ -125,6 +129,7 @@ export default async function ListingView({
       ) : (
         <div className="pf-cover" aria-hidden="true" />
       )}
+      {media?.banner && pending.has(media.banner) ? <span className="tag t-gold pf-pend">{t('dirx.previewCoverWaiting')}</span> : null}
       <div className="pf-top">
         {media?.logo ? (
           // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
@@ -154,9 +159,21 @@ export default async function ListingView({
             ) : null}
           </span>
           {data.headline ? <span className="pf-headline">{data.headline}</span> : null}
+          {media?.logo && pending.has(media.logo) ? <span className="tag t-gold pf-pend-logo">{t('dirx.previewLogoWaiting')}</span> : null}
         </div>
-        {actions || data.slug ? (
+        {actions || data.slug || preview ? (
           <div className="profile-actions">
+            {preview ? (
+              <>
+                <span className="btn btn-primary pf-inert" aria-disabled="true">
+                  <Icon name="message" size={18} />
+                  {t('dir2.messageBusiness')}
+                </span>
+                <span className="btn btn-secondary pf-inert" aria-disabled="true">
+                  {t('dir2.send')}
+                </span>
+              </>
+            ) : null}
             {actions}
             {website ? (
               <a className="btn btn-secondary" href={website.href} target="_blank" rel="noopener noreferrer nofollow ugc">
@@ -165,6 +182,12 @@ export default async function ListingView({
               </a>
             ) : null}
             {actions ? <ShareButton title={data.name} /> : null}
+            {preview ? (
+              <span className="btn btn-secondary pf-inert" aria-disabled="true">
+                <Share2 size={16} aria-hidden="true" />
+                {t('dirx.share')}
+              </span>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -237,7 +260,7 @@ export default async function ListingView({
             <h2 id="pf-gallery">{t('dirx.gallerySection')}</h2>
             <span className="mut">{t('dirx.items', { n: gallery.length })}</span>
           </div>
-          <GalleryGrid ids={gallery} name={data.name} />
+          <GalleryGrid ids={gallery} name={data.name} pendingIds={[...pending]} />
         </section>
       ) : null}
 

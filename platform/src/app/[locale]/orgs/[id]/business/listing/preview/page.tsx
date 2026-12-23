@@ -9,6 +9,7 @@ import { getOwnerListing } from '@/server/services/directory';
 import { getBusinessProfile, getVerificationSummary, listCategories, listProfileCategories } from '@/server/services/verification';
 import PageHeader from '@/components/shared/PageHeader';
 import { draftMedia, ownerMedia } from '@/server/services/listing-media';
+import { GALLERY_KINDS } from '@/lib/media-kinds';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'listing.previewTitle');
@@ -40,6 +41,9 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
       </>
     );
   }
+  const pendingIds = media.filter((m) => m.state === 'draft' && !m.removal).map((m) => m.id);
+  const kindName = (k: string) => (k === 'banner' ? t('dirx.banner') : k === 'logo' ? t('dirx.logo') : t('dirx.photoN', { n: Number(k.slice(8)) }));
+  const removing = media.filter((m) => m.state === 'draft' && m.removal && (m.kind === 'logo' || m.kind === 'banner' || (GALLERY_KINDS as readonly string[]).includes(m.kind))).map((m) => kindName(m.kind));
   const cat = categories.find((c) => c.id === profile.category_id) ?? null;
   const reviewed = claims.filter((c) => c.status === 'approved' && c.decided_at).map((c) => ({ claim_type: c.claim_type, decided_at: c.decided_at }));
   return (
@@ -52,9 +56,17 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
       <p className="banner" role="note">
         {t('listing.previewBanner')}
       </p>
+      {pendingIds.length > 0 || removing.length > 0 ? (
+        <div className="card pf-pending" role="note">
+          {pendingIds.length > 0 ? <p>{t('dirx.previewPending', { n: pendingIds.length })}</p> : null}
+          {removing.length > 0 ? <p>{t('dirx.previewRemoving', { items: removing.join(', ') })}</p> : null}
+        </div>
+      ) : null}
+      <p className="mut pf-preview-note">{t('dirx.previewButtonsNote')}</p>
       <ListingView
         locale={locale}
         media={draftMedia(media)}
+        preview={{ pendingIds }}
         data={{
           name: profile.business_name,
           category: cat,

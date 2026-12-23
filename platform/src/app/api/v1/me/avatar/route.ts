@@ -1,24 +1,17 @@
-import { createHash } from 'node:crypto';
 import type { NextRequest } from 'next/server';
 import { mapRpcError } from '@/lib/errors';
-import { ALLOWED_IMAGE_MIME, contentLengthVerdict, isSameOriginRequest } from '@/lib/http-safety';
+import { contentLengthVerdict, isSameOriginRequest } from '@/lib/http-safety';
 import { MAX_IMAGE_BYTES, stripImage, validateImageUpload } from '@/lib/image-upload';
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadUserKey } from '@/lib/throttle';
 import * as priv from '@/server/privileged';
 import { scanForUpload, scannerConfigured } from '@/server/scanner';
+import { serveAvatar } from '@/server/avatar-response';
 import { jsonFail, jsonOk } from '@/server/services/p5-http';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-const HEADERS = {
-  'Cache-Control': 'private, no-store',
-  Vary: 'Cookie',
-  'X-Content-Type-Options': 'nosniff',
-  'Content-Security-Policy': "default-src 'none'",
-  'Cross-Origin-Resource-Policy': 'same-origin',
-};
 const notFound = () => new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Type': 'text/plain; charset=utf-8' } });
 
 /**
@@ -32,11 +25,7 @@ export async function GET() {
     if (!auth.user) return notFound();
     const { data, error } = await supabase.rpc('get_my_avatar');
     if (error || !data) return notFound();
-    const { storage_path: path, mime_type: mime } = data as { storage_path: string; mime_type: string };
-    if (!path?.startsWith(`avatars/${auth.user.id}/`) || !ALLOWED_IMAGE_MIME.has(mime)) return notFound();
-    const blob = await priv.downloadFromBucket(priv.LISTING_BUCKET, path);
-    if (!blob) return notFound();
-    return new Response(blob.stream(), { status: 200, headers: { ...HEADERS, 'Content-Type': mime, 'Content-Length': String(blob.size), 'Content-Disposition': 'inline', ETag: `"${createHash('sha256').update(path).digest('hex').slice(0, 32)}"` } });
+    return await serveAvatar(auth.user.id, data, (path) => priv.downloadFromBucket(priv.LISTING_BUCKET, path), 'private, no-store');
   } catch {
     return notFound();
   }

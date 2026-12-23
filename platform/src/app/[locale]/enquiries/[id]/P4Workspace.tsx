@@ -17,6 +17,8 @@ import { formatAmount, money } from '@/lib/money';
 import { draftFromVersion } from '@/lib/quote-draft';
 import { formatMyt } from '@/lib/time';
 import { CANCELLATION_OPTIONS, listDealEvents } from '@/server/services/deals';
+import UserAvatar from '@/components/ui/UserAvatar';
+import { visibleAvatars } from '@/server/services/avatars';
 import { getEnquiryWorkspace, type QuoteVersionRow } from '@/server/services/enquiries';
 import { calculateQuote } from '@/server/services/quote-calculation';
 import { canDraftQuote, type QuoteStatus } from '@/server/services/quote-state';
@@ -26,7 +28,7 @@ import { messageAction, saveQuoteAction, sendQuoteAction } from './actions';
 const field = (value: unknown) => (typeof value === 'string' ? value : '');
 
 type Item =
-  | { at: string; kind: 'msg'; id: string; body: string; fromBuyer: boolean }
+  | { at: string; kind: 'msg'; id: string; body: string; fromBuyer: boolean; senderId: string | null }
   | { at: string; kind: 'quote'; id: string; version: QuoteVersionRow }
   | { at: string; kind: 'event'; id: string; event: string; orderId: string | null; note: string | null };
 
@@ -60,9 +62,10 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
     } catch { /* an invalid saved draft stays editable; the server rejects sending it */ }
   }
 
+  const pictures = await visibleAvatars(db, w.messages.map((m) => m.sender_user_id));
   const firstShown = w.messages[0]?.created_at ?? null;
   const items: Item[] = [
-    ...w.messages.map((m): Item => ({ at: m.created_at, kind: 'msg', id: m.id, body: m.body, fromBuyer: m.sender_org_id === buyerOrgId })),
+    ...w.messages.map((m): Item => ({ at: m.created_at, kind: 'msg', id: m.id, body: m.body, fromBuyer: m.sender_org_id === buyerOrgId, senderId: m.sender_user_id })),
     // The latest page always keeps the current quotation card, however many messages came after it.
     ...events.filter((e) => !(w.hasEarlier || before) || !firstShown || e.created_at >= firstShown
       || (!before && e.kind === 'quote.sent' && e.ref_id === w.quote?.current_version_id)).flatMap((e): Item[] => {
@@ -204,7 +207,7 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
             const mine = it.fromBuyer === (side === 'buyer');
             const sameRun = !newDay && prev?.kind === 'msg' && prev.fromBuyer === it.fromBuyer;
             node = <div key={it.id} className={`${mine ? 'bub me' : 'bub them'}${sameRun ? ' bub-cont' : ''}`}>
-              {sameRun ? null : <span className="bub-who">{it.fromBuyer ? buyerName : sellerName} <span className="bub-role">· {it.fromBuyer ? tc('buyer') : tc('seller')}</span></span>}
+              {sameRun ? null : <span className="bub-who">{it.senderId && pictures.has(it.senderId) ? <UserAvatar userId={it.senderId} name={it.fromBuyer ? buyerName : sellerName} has size={22} /> : null}{it.fromBuyer ? buyerName : sellerName} <span className="bub-role">· {it.fromBuyer ? tc('buyer') : tc('seller')}</span></span>}
               {it.body}
               <time className="bub-meta" dateTime={it.at}>{formatMyt(it.at, locale)}</time>
             </div>;

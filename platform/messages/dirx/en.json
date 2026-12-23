@@ -114,7 +114,12 @@
     "sectionSave": "Save this section",
     "sectionEditing": "Each section saves on its own.",
     "completionTitle": "Profile completion",
-    "completionLeft": "{n} left to do"
+    "completionLeft": "{n} left to do",
+    "previewCoverWaiting": "Cover image: waiting for approval",
+    "previewLogoWaiting": "Logo: waiting for approval",
+    "previewPending": "{n} image(s) marked “Waiting for approval” are new or changed. Visitors do not see them until INOK approves your page.",
+    "previewRemoving": "Will be removed once approved: {items}.",
+    "previewButtonsNote": "The buttons are shown as visitors will see them, but they do not work in this preview."
   },
   "b360": {
     "check": {

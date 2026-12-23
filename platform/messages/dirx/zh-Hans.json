@@ -114,7 +114,12 @@
     "sectionSave": "保存此部分",
     "sectionEditing": "每个部分单独保存。",
     "completionTitle": "资料完整度",
-    "completionLeft": "还有 {n} 项待完成"
+    "completionLeft": "还有 {n} 项待完成",
+    "previewCoverWaiting": "封面图片：等待批准",
+    "previewLogoWaiting": "标志：等待批准",
+    "previewPending": "标有“等待批准”的 {n} 张图片为新增或已更改。在 INOK 批准您的页面之前，访客看不到这些图片。",
+    "previewRemoving": "批准后将移除：{items}。",
+    "previewButtonsNote": "按钮的显示效果与访客所见一致，但在此预览中无法使用。"
   },
   "b360": {
     "check": {

@@ -12,10 +12,13 @@ import { invitationState } from '@/lib/business-ui';
 import { ADMIN_ROLES, ORG_ROLES, roleRank, type MemberRole } from '@/lib/permissions';
 import type { MemberRow, OrgSummary, PendingInvitation } from '@/server/services/orgs';
 import ActionForm from './ActionForm';
+import UserAvatar from './ui/UserAvatar';
 import { Field } from './Field';
 
 interface Props {
   locale: string;
+  /** People in this list whose picture the viewer may see. */
+  avatars?: Set<string>;
   org: OrgSummary;
   meId: string;
   myRole: MemberRole;
@@ -29,7 +32,7 @@ interface Props {
  * Members, invitations and role management. Controls are hidden when the user lacks the permission,
  * but this is only a convenience: every mutation is re-checked by the database RPCs.
  */
-export default async function MembersManager({ locale, org, meId, myRole, perms, members, invitations }: Props) {
+export default async function MembersManager({ locale, avatars, org, meId, myRole, perms, members, invitations }: Props) {
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
   const isMitra = org.type === 'mitra';
@@ -79,7 +82,12 @@ export default async function MembersManager({ locale, org, meId, myRole, perms,
               return (
                 <tr key={m.userId}>
                   <td data-label={t('members.name')}>
-                    {m.displayName || t('members.noName')} {isMe ? <span className="muted">{t('members.you')}</span> : null}
+                    <span className="member-who">
+                      <UserAvatar userId={m.userId} name={m.displayName || '?'} has={avatars?.has(m.userId)} size={32} />
+                      <span>
+                        {m.displayName || t('members.noName')} {isMe ? <span className="muted">{t('members.you')}</span> : null}
+                      </span>
+                    </span>
                   </td>
                   <td data-label={t('members.role')}>{t(`roles.${m.role}`)}</td>
                   <td data-label={t('biz2.products.colStatus')}>

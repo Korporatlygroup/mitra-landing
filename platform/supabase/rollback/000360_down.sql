@@ -40,6 +40,7 @@ begin
   return jsonb_build_object('replaced_path', v_old);
 end; $$;
 -- 2. Personal profile pictures (files: select avatar_path from public.profiles where avatar_path is not null).
+drop function if exists public.visible_avatars(uuid[]), public.get_visible_avatar(uuid), private.can_see_avatar(uuid);
 drop function if exists public.service_register_user_avatar(uuid, text, text), public.remove_my_avatar(), public.get_my_avatar();
 alter table public.profiles drop constraint if exists profiles_avatar_pair;
 alter table public.profiles drop column if exists avatar_path, drop column if exists avatar_mime;

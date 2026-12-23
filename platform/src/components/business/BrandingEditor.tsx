@@ -103,7 +103,7 @@ export default function BrandingEditor({
   const logoSrc = srcOf(logo);
 
   const control = (kind: 'logo' | 'banner', s: MediaSlotState, label: string, hint: string, addLabel: string, changeLabel: string, removeLabel: string) => (
-    <div className="brand-row" data-kind={kind}>
+    <div className="brand-row" data-kind={kind} data-busy={busy === kind}>
       <div className="brand-row-text">
         <strong>{label}</strong>
         <span className="mut">{hint}</span>
@@ -178,7 +178,7 @@ export default function BrandingEditor({
             const kind = GALLERY_KINDS[i]!;
             const src = srcOf(g);
             return (
-              <li key={kind} className="brand-tile" data-kind={kind}>
+              <li key={kind} className="brand-tile" data-kind={kind} data-busy={busy === kind}>
                 {src ? (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route */}

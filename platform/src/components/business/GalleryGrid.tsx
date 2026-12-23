@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Dialog } from '@/components/ui/Overlay';
 
 /** Photo gallery of a public business page: a grid of thumbnails, each opening a larger view with previous and next. Approved photos only. */
-export default function GalleryGrid({ ids, name }: { ids: string[]; name: string }) {
+export default function GalleryGrid({ ids, name, pendingIds = [] }: { ids: string[]; name: string; pendingIds?: string[] }) {
   const t = useTranslations('dirx');
   const [at, setAt] = useState<number | null>(null);
   const go = (d: number) => setAt((i) => (i === null ? i : (i + d + ids.length) % ids.length));
@@ -18,6 +18,7 @@ export default function GalleryGrid({ ids, name }: { ids: string[]; name: string
             <button type="button" className="gal-thumb" onClick={() => setAt(i)} aria-label={t('galleryView', { n: i + 1, total: ids.length })}>
               {/* eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route */}
               <img src={`/api/v1/listing-media/${id}`} alt={t('galleryAlt', { name, n: i + 1 })} width={400} height={300} loading="lazy" />
+              {pendingIds.includes(id) ? <span className="tag t-gold pf-pend">{t('statusWaiting')}</span> : null}
             </button>
           </li>
         ))}

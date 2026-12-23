@@ -159,7 +159,7 @@ select is(
         'create_org(p_type org_type, p_name text)', 'decide_claim(p_claim uuid, p_decision text, p_reason text, p_expected_version integer)',
         'end_request(p_request uuid, p_status text, p_reason text)', 'enquiry_parties(p_enquiry uuid)', 'find_candidates(p_request uuid, p_broaden boolean)',
         'get_document_access(p_doc uuid)', 'get_listing(p_slug text)', 'get_listing_media(p_slugs text[])', 'get_listing_media_object(p_id uuid)', 'get_my_avatar()', 'get_request_for_seller(p_request uuid, p_seller_org uuid)',
-        'get_verification_summary(p_org uuid)', 'grant_consent(p_purpose text, p_version text)',
+        'get_verification_summary(p_org uuid)', 'get_visible_avatar(p_user uuid)', 'visible_avatars(p_users uuid[])', 'grant_consent(p_purpose text, p_version text)',
         'handle_report(p_report uuid, p_action text, p_note text)', 'invite_seller(p_request uuid, p_seller_org uuid)',
         'list_board_requests(p_seller_org uuid, p_category text, p_state text, p_offset integer, p_country text, p_currency text, p_amount_min numeric, p_amount_max numeric)',
         'delete_request_draft(p_request uuid)',
@@ -269,7 +269,7 @@ select is(
         'review_opportunity_rule(p_release text, p_rule_id text, p_rule jsonb, p_reason text)',
         'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
         'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 236 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
+  'S7.6 authenticated can execute exactly the 238 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)
