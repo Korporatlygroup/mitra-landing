@@ -66,16 +66,16 @@ test('E156 seller: guided form, several photos, cover and order, draft, preview,
   await drawer.locator('#pf-kind').selectOption('product');
   await expect(drawer.locator('#pf-min')).toBeVisible();
 
-  // photos: three at once, then make the second the cover and move the third to the front
+  // photos: three at once, then make the third the cover and move it to the front
   await drawer.locator('#pf-photos').setInputFiles([png(0), png(1), png(2)]);
   const tiles = drawer.locator('.mk-tile');
   await expect(tiles).toHaveCount(3);
   await expect(tiles.nth(0)).toHaveClass(/is-cover/);
-  await drawer.getByRole('button', { name: t('mkt.photos.makeCover', { n: '2' }) }).click();
-  await expect(tiles.nth(1)).toHaveClass(/is-cover/);
+  await drawer.getByRole('button', { name: t('mkt.photos.makeCover', { n: '3' }) }).click();
+  await expect(tiles.nth(2)).toHaveClass(/is-cover/);
   await drawer.getByRole('button', { name: t('mkt.photos.moveEarlier', { n: '3' }) }).click();
   await drawer.getByRole('button', { name: t('mkt.photos.moveEarlier', { n: '2' }) }).click();
-  await expect(tiles.nth(0)).toHaveClass(/is-cover/); // the cover moved with its photo, and is now first? (3 -> 2 -> 1)
+  await expect(tiles.nth(0)).toHaveClass(/is-cover/); // the cover moved with its photo (3 -> 2 -> 1)
   await snap(page, 'seller-form-photos');
 
   // commercial details
