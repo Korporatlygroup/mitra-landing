@@ -96,8 +96,12 @@ test('seller: five-step business onboarding, document upload without a scanner, 
     await s.page.locator('#public_phone').fill('+60 3 5550 0100');
     await s.page.locator('#svc_name_0').fill('Custom uniforms (agent test)');
     await s.page.locator('#svc_cat_0').selectOption('tailoring-apparel');
-    await s.page.getByRole('button', { name: t('listing.save'), exact: true }).click();
-    await expect(s.page.getByText(t('listing.saved'))).toBeVisible();
+    for (const key of ['about', 'contact', 'offer']) {
+      // each section saves on its own
+      const sec = s.page.locator(`#sec-${key}`);
+      await sec.getByRole('button', { name: t('dirx.sectionSave'), exact: true }).click();
+      await expect(sec.getByText(t('dirx.sectionSaved'))).toBeVisible();
+    }
   });
   await s.check('seller-listing', 'preview never shows the private street address', async () => {
     await s.goto(bizPath(orgId, '/preview'));

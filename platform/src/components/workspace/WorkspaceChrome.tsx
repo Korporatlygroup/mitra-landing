@@ -42,6 +42,8 @@ export interface ChromeProps {
   homeHref: string;
   mainSiteUrl: string;
   initials: string;
+  /** Set when the person has a profile picture. */
+  userId?: string | null;
   userName: string;
   userEmail: string;
   orgName: string | null;
@@ -355,7 +357,7 @@ export default function WorkspaceChrome(p: ChromeProps) {
                 </>
               )}
             </Disclosure>
-            <AccountMenu initials={p.initials} name={p.userName} email={p.userEmail} variant="workspace" mainSiteUrl={p.mainSiteUrl} />
+            <AccountMenu initials={p.initials} avatarUserId={p.userId} name={p.userName} email={p.userEmail} variant="workspace" mainSiteUrl={p.mainSiteUrl} />
           </div>
         </div>
       </header>

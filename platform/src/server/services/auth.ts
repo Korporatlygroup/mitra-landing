@@ -4,6 +4,8 @@ import { fail, failFrom, ok, type Db, type Result } from './result';
 export interface Profile {
   display_name: string;
   language: AppLocale;
+  /** The person has a profile picture (shown only to them and the people they share an organisation or conversation with). */
+  has_avatar?: boolean;
 }
 
 interface SignUpArgs {
@@ -62,9 +64,9 @@ export async function signOut(supabase: Db): Promise<void> {
 }
 
 export async function getProfile(supabase: Db, userId: string): Promise<Profile> {
-  const { data } = await supabase.from('profiles').select('display_name, language').eq('id', userId).maybeSingle();
-  const row = data as Profile | null;
-  return { display_name: row?.display_name ?? '', language: isAppLocale(row?.language) ? row.language : DEFAULT_LOCALE };
+  const { data } = await supabase.from('profiles').select('display_name, language, avatar_path').eq('id', userId).maybeSingle();
+  const row = data as (Profile & { avatar_path?: string | null }) | null;
+  return { display_name: row?.display_name ?? '', language: isAppLocale(row?.language) ? row.language : DEFAULT_LOCALE, has_avatar: Boolean(row?.avatar_path) };
 }
 
 export async function updateProfile(

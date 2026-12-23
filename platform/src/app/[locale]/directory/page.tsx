@@ -1,14 +1,17 @@
 import { getTranslations } from 'next-intl/server';
 import { hreflangLanguages } from '@/lib/alternates';
 import DirectorySearch from '@/components/directory/DirectorySearch';
+import ActiveFilterChips from '@/components/shared/ActiveFilterChips';
+import Pagination from '@/components/shared/Pagination';
 import BusinessCard from '@/components/public/BusinessCard';
 import PageHeader from '@/components/shared/PageHeader';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { categoryGroups, COMMON_CATEGORIES } from '@/lib/category-ui';
+import { categoryGroups } from '@/lib/category-ui';
 import { countryName, countryOptions } from '@/lib/countries';
 import { directoryQuery, parseDirectoryFilters, type DirectoryFilters } from '@/lib/directory-filters';
 import { pageTitle } from '@/lib/metadata';
+import { publicMedia } from '@/server/services/listing-media';
 import { searchListings, PAGE_SIZE, type ListingCard, type SearchResult } from '@/server/services/directory';
 import { getOptionalUser } from '@/server/session';
 import JsonLd from '@/components/seo/JsonLd';
@@ -61,10 +64,14 @@ export default async function DirectoryPage({
     data = await load(supabase, { ...search, halal: undefined }, f.reviewed);
   }
 
+  const media = supabase && data ? await publicMedia(supabase, data.items.map((b) => b.slug)) : null;
+
   const groups = data ? categoryGroups(locale, data.groups, data.categories) : [];
   const all = groups.flatMap((g) => g.items);
   const nameOf = (slug: string) => all.find((c) => c.slug === slug)?.name ?? slug;
-  const tiles = COMMON_CATEGORIES.map((s) => all.find((c) => c.slug === s)).filter((c) => c !== undefined);
+  // Only industries that have a published business, busiest first: no empty tiles.
+  const counts = new Map((data?.categories ?? []).map((c) => [c.slug, c.n ?? 0]));
+  const tiles = all.filter((c) => (counts.get(c.slug) ?? 0) > 0).sort((a, b) => counts.get(b.slug)! - counts.get(a.slug)!).slice(0, 10);
   const pages = data ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : 1;
   const link = (change: Partial<DirectoryFilters>) => `/directory${directoryQuery({ ...f, page: 1, ...change })}`;
   const without = (slug: string): Partial<DirectoryFilters> => {
@@ -84,12 +91,13 @@ export default async function DirectoryPage({
     <div className="wide dir">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Malaysian business directory', description: 'Find verified Malaysian businesses, suppliers and services.', url: `${siteOrigin()}/${locale}/directory`, isPartOf: { '@type': 'WebSite', name: 'INOK', url: siteOrigin() } }} />
       <PageHeader title={t('dir.title')} help="country-halal-filters" locale={locale} />
-      <DirectorySearch key={directoryQuery(f)} filters={f} groups={groups} countries={countryOptions(locale)} />
+      <p className="dirx-lead">{t('dirx.lead')}</p>
+      <DirectorySearch filters={f} groups={groups} countries={countryOptions(locale)} total={data?.total ?? 0} />
 
       {tiles.length > 0 ? (
         <nav aria-labelledby="dir-browse">
           <h2 id="dir-browse" className="dirx-h">
-            {t('uiDir.browse')}
+            {t('dirx.browse')}
           </h2>
           <ul className="dir-tiles">
             {tiles.map((c) => {
@@ -98,7 +106,11 @@ export default async function DirectoryPage({
                 <li key={c.slug}>
                   <Link href={link(on ? without(c.slug) : { categories: [...f.categories, c.slug] })} aria-current={on ? 'true' : undefined} className="dir-tile" scroll={false}>
                     <Icon name={c.icon} size={20} stroke={1.8} />
-                    <span>{c.name}</span>
+                    <span className="dir-tile-name">{c.name}</span>
+                    <span className="dir-tile-n">
+                      <span aria-hidden="true">{counts.get(c.slug)}</span>
+                      <span className="sr">{t('dirx.listed', { n: counts.get(c.slug)! })}</span>
+                    </span>
                   </Link>
                 </li>
               );
@@ -112,24 +124,15 @@ export default async function DirectoryPage({
           <h2 id="dir-results" className="dirx-h" aria-live="polite">
             {data ? t('dir2.results', { n: data.total }) : t('uiDir.results')}
           </h2>
-          {active.length > 0 ? (
-            <ul className="pill-list" aria-label={t('uiDir.activeFilters')}>
-              {active.map((a) => (
-                <li key={a.name}>
-                  <Link href={a.href} className="pill-x" aria-label={t('uiDir.remove', { name: a.name })} scroll={false}>
-                    {a.name}
-                    <Icon name="x" size={14} stroke={2.4} />
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href="/directory" className="pill-clear" scroll={false}>
-                  {t('uiDir.clearAll')}
-                </Link>
-              </li>
-            </ul>
-          ) : null}
+          <div className="sft-view dirx-view" role="group" aria-label={t('dirx.layout')}>
+            {(['grid', 'list'] as const).map((v) => (
+              <Link key={v} href={link({ view: v === 'list' ? 'list' : undefined, page: f.page })} scroll={false} aria-current={(f.view ?? 'grid') === v ? 'true' : undefined} aria-label={t(`dirx.${v}`)} title={t(`dirx.${v}`)}>
+                <Icon name={v} size={18} />
+              </Link>
+            ))}
+          </div>
         </div>
+        <ActiveFilterChips chips={active.map((a) => ({ key: a.name, label: a.name, href: a.href }))} label={t('uiDir.activeFilters')} removeLabel={(name) => t('uiDir.remove', { name })} clear={{ href: '/directory', label: t('uiDir.clearAll') }} />
         <p className="review-explain">{t('dir.reviewLimit')}</p>
 
         {!data ? (
@@ -162,28 +165,14 @@ export default async function DirectoryPage({
           </div>
         ) : (
           <>
-            <ul className="biz-grid">
+            <ul className={f.view ? 'biz-grid biz-list' : 'biz-grid'}>
               {data.items.map((b) => (
                 <li key={b.slug}>
-                  <BusinessCard b={b} locale={locale} withDesc />
+                  <BusinessCard b={b} locale={locale} withDesc logoId={media?.get(b.slug)?.logo} />
                 </li>
               ))}
             </ul>
-            {pages > 1 ? (
-              <nav aria-label={t('dir.pages')} className="dir-pages">
-                {f.page > 1 ? (
-                  <Link href={link({ page: f.page - 1 })} className="btn btn-secondary">
-                    {t('dir.prev')}
-                  </Link>
-                ) : null}
-                <span>{t('dir.pageOf', { page: f.page, pages })}</span>
-                {f.page < pages ? (
-                  <Link href={link({ page: f.page + 1 })} className="btn btn-secondary">
-                    {t('dir.next')}
-                  </Link>
-                ) : null}
-              </nav>
-            ) : null}
+            <Pagination page={f.page} pages={pages} hrefFor={(page) => link({ page })} label={t('dir.pages')} prev={t('dir.prev')} next={t('dir.next')} pageLabel={(page) => t('dir.pageOf', { page, pages })} />
           </>
         )}
       </section>

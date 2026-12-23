@@ -68,6 +68,10 @@ describe('privileged (service-role) boundary', () => {
       'opportunityRpc',
       'newsRemindersRpc',
       'interestRpc',
+      // Business logo and cover image (one whitelisted RPC, service role only)
+      'LISTING_BUCKET',
+      'registerListingMedia',
+      'registerUserAvatar',
     ]);
   });
 

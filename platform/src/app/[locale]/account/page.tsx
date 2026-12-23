@@ -6,7 +6,10 @@ import { CheckField, Field, SelectField } from '@/components/Field';
 import Icon, { type IconName } from '@/components/ui/Icon';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge from '@/components/shared/StatusBadge';
+import AvatarEditor from '@/components/settings/AvatarEditor';
 import PasswordInput from '@/components/settings/PasswordInput';
+import { initialsOf } from '@/components/ui/Tag';
+import { myAvatarExists } from '@/server/services/listing-media';
 import SwitchSettingForm from '@/components/settings/SwitchSettingForm';
 import { Link } from '@/i18n/navigation';
 import { pageTitle } from '@/lib/metadata';
@@ -135,6 +138,10 @@ export default async function AccountPage({
             <p role="status" className="message message-ok">
               {t('saved')}
             </p>
+          ) : null}
+
+          {section === 'account' ? (
+            <AvatarEditor initials={initialsOf(s.profile.display_name || s.user.email)} hasAvatar={await myAvatarExists(s.supabase)} />
           ) : null}
 
           {section === 'account' ? (

@@ -15,6 +15,8 @@ export interface DirectoryFilters {
   halal?: HalalFilter;
   reviewed: boolean;
   page: number;
+  /** Result layout; the grid is the default. */
+  view?: 'list';
 }
 
 export const MAX_FILTER_CATEGORIES = 20;
@@ -38,6 +40,7 @@ export function parseDirectoryFilters(sp: Record<string, string | string[] | und
     halal: halal === 'non_halal' ? 'non_halal' : halal === 'halal' || halal === 'suitable' || halal === 'certified' ? 'halal' : undefined,
     reviewed: one('reviewed') === '1',
     page: Number.isInteger(page) && page >= 1 && page <= 80 ? page : 1,
+    ...(one('view') === 'list' ? { view: 'list' as const } : {}),
   };
 }
 
@@ -51,6 +54,7 @@ export function directoryQuery(f: Partial<DirectoryFilters>): string {
   if (f.state && country === 'MY') sp.set('state', f.state);
   if (f.halal) sp.set('halal', f.halal);
   if (f.reviewed) sp.set('reviewed', '1');
+  if (f.view) sp.set('view', f.view);
   if (f.page && f.page > 1) sp.set('page', String(f.page));
   const s = sp.toString();
   return s ? `?${s}` : '';

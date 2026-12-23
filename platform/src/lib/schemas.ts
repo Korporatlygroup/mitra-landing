@@ -312,6 +312,8 @@ export const listingSaveSchema = z.object({
   link_google_maps: shortText(300),
   hours: shortText(300),
 });
+/** One section of the profile editor: the same fields, saved on their own (the version is read on the server). */
+export const listingSectionSchema = listingSaveSchema.omit({ expectedVersion: true });
 export const listingVersionSchema = z.object({ ...formBase, expectedVersion: intField });
 export const listingOrgSchema = z.object(formBase);
 export const acceptingSchema = z.object({ ...formBase, value: z.enum(['true', 'false'], 'invalid_input') });

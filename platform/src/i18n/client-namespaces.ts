@@ -22,6 +22,8 @@ export const BASE_PATHS: string[] = [
 export const AREA_PATHS: Record<string, string[]> = {
   "account": [
     "@actions",
+    "dirx",
+    "errors",
     "orgs.create",
     "uiNav.settings",
     "ws.collapse",
@@ -36,6 +38,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "@actions",
     "adm2",
     "adminVer",
+    "dirx",
     "gov",
     "news2",
     "uiDir",
@@ -106,14 +109,11 @@ export const AREA_PATHS: Record<string, string[]> = {
     "dir2.dialogQty",
     "dir2.dialogTitle",
     "dir2.messageBusiness",
-    "dir2.messageSend",
-    "dir2.messageSentTitle",
-    "dir2.messageText",
-    "dir2.messageTitle",
     "dir2.reviewedOnly",
     "dir2.send",
     "dir2.sentSub",
     "dir2.sentTitle",
+    "dirx",
     "orgs.create",
     "uiDir",
     "ws.close",
@@ -161,6 +161,7 @@ export const AREA_PATHS: Record<string, string[]> = {
   ],
   "news": [
     "@actions",
+    "dirx",
     "news2",
     "orgs.create",
     "ws.collapse",
@@ -197,6 +198,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "@actions",
     "biz2.board",
     "biz2.products",
+    "dirx",
     "errors",
     "onb2",
     "orgs.create",
@@ -211,6 +213,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "ws"
   ],
   "page": [
+    "dirx",
     "orgs.create",
     "ws.collapse",
     "ws.notifications",
@@ -236,6 +239,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "@actions"
   ],
   "search": [
+    "dirx",
     "orgs.create",
     "ws.collapse",
     "ws.notifications",
@@ -300,6 +304,7 @@ export const ACTION_PATHS: string[] = [
   "dir.enquirySent",
   "dir2.dialogBy",
   "dir2.dialogQty",
+  "dirx.sectionSaved",
   "documents.pendingScan",
   "documents.received",
   "documents.removed",
@@ -316,7 +321,6 @@ export const ACTION_PATHS: string[] = [
   "listing.acceptingOff",
   "listing.acceptingOn",
   "listing.republished",
-  "listing.saved",
   "listing.submitted",
   "listing.unpublished",
   "listing.withdrawn",

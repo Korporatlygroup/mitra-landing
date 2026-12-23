@@ -1,7 +1,7 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
-import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
+import StatusIndicator, { type IndicatorTone } from '@/components/shared/StatusIndicator';
 import { Link } from '@/i18n/navigation';
 import { money } from '@/lib/money';
 import { pageTitle } from '@/lib/metadata';
@@ -13,14 +13,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageTitle((await params).locale, 'work.quotations.title');
 }
 
-const TONE: Record<string, BadgeTone> = { draft: 'gold', sent: 'brand', revision_requested: 'gold', accepted: 'green', declined: 'neutral', withdrawn: 'neutral', expired: 'gold' };
+/** The list's filter tabs, by the status a person sees (an unanswered quotation past its validity date counts as expired, so as closed). */
+const FILTERS: Record<string, string[]> = { sent: ['sent'], revision_requested: ['revision_requested'], draft: ['draft'], accepted: ['accepted'], closed: ['declined', 'withdrawn', 'expired'] };
+
+const TONE: Record<string, IndicatorTone> = { draft: 'neutral', sent: 'info', revision_requested: 'warning', accepted: 'success', declined: 'danger', withdrawn: 'neutral', expired: 'warning' };
 
 /**
  * Every quotation the signed-in person may see, newest change first. Row-level security limits the rows to their own
  * conversations. Each row opens the existing quotation page, or the conversation for the seller's unsent draft.
  */
-export default async function QuotationsPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function QuotationsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ status?: string }> }) {
   const { locale } = await params;
+  const { status: wanted } = await searchParams;
   const s = await requireSession({ locale, requireOrg: true, path: '/enquiries/quotation', requireMfaIfNeeded: false });
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
@@ -38,18 +42,36 @@ export default async function QuotationsPage({ params }: { params: Promise<{ loc
   const conversations = enquiries.data ?? [];
   const names = await listConversationNames(db, conversations, myOrgIds);
   const now = new Date();
+  const listed = rows.map((q) => {
+    const v = (versions.data ?? []).find((x) => x.id === q.current_version_id);
+    return { q, v, status: v ? effectiveStatus(q.status as QuoteStatus, v.valid_until, now) : (q.status as QuoteStatus) };
+  });
+  const filter = wanted && Object.hasOwn(FILTERS, wanted) ? wanted : null;
+  const shown = filter ? listed.filter((x) => FILTERS[filter]!.includes(x.status)) : listed;
+  const tabs = [null, ...Object.keys(FILTERS)].map((key) => ({
+    key,
+    label: key === null ? t('deals.qfAll') : key === 'closed' ? t('deals.qfClosed') : t(`deals.qs_${key}`),
+    n: key === null ? listed.length : listed.filter((x) => FILTERS[key]!.includes(x.status)).length,
+  }));
 
   return (
     <div className="wide">
-      <PageHeader title={t('work.quotations.title')} sub={t('work.quotations.sub')} />
+      <PageHeader title={t('work.quotations.title')} sub={t('work.quotations.sub')} breadcrumbs={{ label: t('deals.crumbLabel'), items: [{ label: t('work.tabs.messages'), href: '/enquiries' }, { label: t('work.quotations.title') }] }} />
       {rows.length === 0 ? (
         <EmptyState icon="file" title={t('work.quotations.empty')} text={t('work.quotations.emptyBody')} action={{ href: '/enquiries', label: t('work.tabs.messages') }} />
       ) : (
+        <>
+        <nav className="tabs-x" aria-label={t('deals.qfLabel')}>
+          {tabs.map((tab) => (
+            <Link key={tab.key ?? 'all'} href={tab.key ? `/enquiries/quotation?status=${tab.key}` : '/enquiries/quotation'} className="tab-x" aria-current={tab.key === filter ? 'page' : undefined}>
+              {tab.label} <span className="tab-x-n">{tab.n}</span>
+            </Link>
+          ))}
+        </nav>
+        {shown.length === 0 ? <p className="mut" role="status">{t('deals.qfNone')}</p> : null}
         <ul className="stack-x" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          {rows.map((q) => {
-            const v = (versions.data ?? []).find((x) => x.id === q.current_version_id);
+          {shown.map(({ q, v, status }) => {
             const e = conversations.find((x) => x.id === q.enquiry_id);
-            const status = v ? effectiveStatus(q.status as QuoteStatus, v.valid_until, now) : (q.status as QuoteStatus);
             // A quotation never sent has nothing to show yet: the seller continues it inside the conversation.
             const href = v ? `/enquiries/quotation/${q.id}` : `/enquiries/${q.enquiry_id}?edit=1`;
             return (
@@ -58,7 +80,7 @@ export default async function QuotationsPage({ params }: { params: Promise<{ loc
                   <h2 style={{ fontSize: '1.0625rem' }}>
                     <Link href={href}>{e?.topic ?? t('work.quotations.title')}</Link>
                   </h2>
-                  <StatusBadge label={t(`deals.qs_${status}`)} tone={TONE[status] ?? 'neutral'} />
+                  <StatusIndicator label={t(`deals.qs_${status}`)} tone={TONE[status] ?? 'neutral'} />
                 </div>
                 <div className="meta">
                   <span>{names.get(q.enquiry_id as string) ?? t('enq.customerHidden')}</span>
@@ -75,6 +97,7 @@ export default async function QuotationsPage({ params }: { params: Promise<{ loc
             );
           })}
         </ul>
+        </>
       )}
     </div>
   );
