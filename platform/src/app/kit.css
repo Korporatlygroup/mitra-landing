@@ -529,3 +529,6 @@ input[type='file']::file-selector-button:hover { border-color: var(--brand); col
 .pcard-why { margin: 0; padding-left: 18px; font-size: 0.8125rem; }
 .pcard-deadline { margin: 0; font-size: 0.875rem; border-left: 3px solid var(--gold); padding-left: 8px; }
 .pcard .ocard-foot { margin-top: auto; }
+
+/* A live-region .sr placed after wide flex content kept its static position at the right edge and widened the page by 15px at 390px. */
+.ws-main > .sr { left: 0; top: 0; }

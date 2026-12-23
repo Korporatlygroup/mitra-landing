@@ -132,7 +132,7 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
       <div>
         <h1>{t('home.titleSignedIn', { name: userName })}</h1>
         <p>
-          {profile?.business_name ?? org.name} · {approved > 0 ? t('apphome.reviewed') : t('apphome.notReviewed')}
+          {profile?.business_name ?? org.name} · {approved > 0 ? t('apphome.reviewed') : facts.listingPublished ? u('profileLiveUnverified') : t('apphome.notReviewed')}
         </p>
       </div>
       <div className="pagehead-actions">
