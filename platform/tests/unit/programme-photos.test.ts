@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import map from '@/content/programme-photos.json';
+import records from '@/content/record-photos.json';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PHOTOS, assignPhotos, photoAlt, photoByKey } from '@/lib/opportunity-photos';
@@ -83,6 +84,21 @@ describe('programme photograph map', () => {
       const shuffled = [...items].sort(() => rnd() - 0.5);
       check(shuffled.slice(0, 12), `shuffle ${n} (12 shown)`);
       check(shuffled, `shuffle ${n} (all)`);
+    }
+  });
+});
+
+describe('one photograph per opportunity', () => {
+  const others = (records as { records: Record<string, string> }).records;
+  const all = [...entries.map(([, v]) => v.photo), ...Object.values(others)];
+  it('never uses a photograph for two records, across programmes, events, tenders, resources and announcements', () => {
+    expect(all.length).toBeGreaterThanOrEqual(232);
+    expect(new Set(all).size).toBe(all.length);
+  });
+  it('shows the same photograph on every surface that asks by address', () => {
+    for (const [id, key] of Object.entries(others)) {
+      expect(programmePhotoKey(`/en/business-help/opportunities/${id}`), id).toBe(key);
+      expect(photoByKey(key), id).not.toBeNull();
     }
   });
 });

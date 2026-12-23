@@ -1,6 +1,7 @@
 import type { PublicOpportunityType } from './public-opportunity';
 import { programmePhotoKey } from './programme-photo-map';
 import PHOTO_ALT from '@/content/photo-alt.json';
+import RECORD_PHOTOS from '@/content/record-photos.json';
 
 /**
  * Illustrative photographs for the public opportunity pages: several per type, chosen deterministically per record (the same record
@@ -19,6 +20,8 @@ export interface OpportunityPhoto {
 export const PHOTO_LICENCE = { name: 'Unsplash License', url: 'https://unsplash.com/license' } as const;
 
 export const PHOTOS: Record<string, OpportunityPhoto[]> = {
+  // Photographs that belong to exactly one record (content/record-photos.json); never drawn for any other record.
+  record: (RECORD_PHOTOS as { photos: OpportunityPhoto[] }).photos,
   financing: [
     { key: 'financing-1', alt: 'Glass and steel office tower seen from below', photographer: 'Ruslan Valeev', source: 'https://unsplash.com/photos/nt_LpPGKOWU' },
     { key: 'financing-2', alt: 'A calculator, coins and banknotes on a desk', photographer: 'Sasun Bughdaryan', source: 'https://unsplash.com/photos/X4VwfPzy_2o' },
