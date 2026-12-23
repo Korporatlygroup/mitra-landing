@@ -129,35 +129,38 @@ select throws_ok($$select public.biz_product_save((select id from tt.o where lab
 
 -- ===== Submit and review =====
 select throws_ok($$select public.biz_product_submit((select id from tt.o where label = 'A'), (select id from public.biz_products where name = 'Polo shirt'), 99)$$, 'PT409', 'stale_version', 'R11 submit with a stale version is refused');
-select is((public.biz_product_submit(tt.oid('A'), tt.id('p1'), 1) ->> 'status'), 'in_review', 'R12 owner sends it for review');
-select throws_ok($$select public.biz_product_submit((select id from tt.o where label = 'A'), (select id from tt.ids where label = 'p1'), 2)$$, 'PT409', 'state', 'R13 it cannot be sent twice');
+select is((public.biz_product_submit(tt.oid('A'), tt.id('p1'), 1) ->> 'status'), 'live', 'R12 publishing needs no review');
+select throws_ok($$select public.biz_product_submit((select id from tt.o where label = 'A'), (select id from tt.ids where label = 'p1'), 2)$$, 'PT409', 'state', 'R13 it cannot be published twice');
 select is(public.public_biz_products('no-such-slug'), '[]'::jsonb, 'R14 an unknown profile has no public products');
 select tt.pg();
 insert into public.business_profiles (org_id, business_name, category_id) values (tt.oid('A'), 'Biz A', (select id from public.business_categories where slug = 'food-beverage'));
 insert into public.business_listings (org_id, slug, live_status, live_name) values (tt.oid('A'), 'biz-a-test', 'published', 'Biz A')
   on conflict (org_id) do update set slug = 'biz-a-test', live_status = 'published', live_name = 'Biz A';
 select tt.anon();
-select is(public.public_biz_products('biz-a-test'), '[]'::jsonb, 'R15 an item in review is not shown to the public');
+select is((select jsonb_array_length(public.public_biz_products('biz-a-test'))), 1, 'R15 the published item is public at once');
 select tt.act('own', 'aal1');
 select throws_ok($$select public.admin_biz_products('in_review')$$, 'PT404', null, 'R16 a business owner cannot list the review queue');
 select tt.act('rev', 'aal2');
-select is((select jsonb_array_length(public.admin_biz_products('in_review'))), 1, 'R17 a reviewer sees the item waiting');
-select throws_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'request_changes', '', 2)$$, 'PT422', 'reason', 'R18 asking for changes needs a written note');
+select is((select jsonb_array_length(public.admin_biz_products('in_review'))), 0, 'R17 nothing waits for review');
+select throws_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'request_changes', '', 2)$$, 'PT422', 'reason', 'R18 taking an item down needs a written note');
 select throws_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'maybe', 'xxxxxx', 2)$$, 'PT422', 'decision', 'R19 an unknown decision is refused');
-select throws_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'approve', null, 1)$$, 'PT409', 'stale_version', 'R20 a decision on an old version is refused');
-select lives_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'approve', null, 2)$$, 'R21 the reviewer approves it');
+select throws_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'reject', 'Not a real product', 1)$$, 'PT409', 'stale_version', 'R20 a decision on an old version is refused');
+select lives_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'reject', 'Not a real product', 2)$$, 'R21 the reviewer takes it down');
 select tt.anon();
-select is((select jsonb_array_length(public.public_biz_products('biz-a-test'))), 1, 'R22 an approved item is now public');
-select is((public.public_biz_products('biz-a-test') -> 0 ->> 'name'), 'Polo shirt', 'R23 with its name');
-select ok(not (public.public_biz_products('biz-a-test') -> 0) ? 'org_id', 'R24 and without internal ids');
+select is(public.public_biz_products('biz-a-test'), '[]'::jsonb, 'R22 it leaves the public page at once');
+select tt.act('own', 'aal1');
+select public.biz_product_save(tt.oid('A'), tt.id('p1'), '{"kind":"product","name":"Polo shirt","price_cents":2800}', 3);
+select is((public.biz_product_submit(tt.oid('A'), tt.id('p1'), 4) ->> 'status'), 'in_review', 'R23 an item INOK took down waits for approval');
 select tt.act('rev', 'aal2');
-select throws_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'approve', null, 3)$$, 'PT409', 'already_decided', 'R25 it cannot be decided again');
-select tt.act('own', 'aal1');
-select is((public.biz_product_save(tt.oid('A'), tt.id('p1'), '{"kind":"product","name":"Polo shirt","price_cents":2800}', 3) ->> 'status'), 'draft', 'R26 editing a live item takes it back to draft');
+select lives_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'approve', null, 5)$$, 'R24 the reviewer approves it again');
 select tt.anon();
-select is(public.public_biz_products('biz-a-test'), '[]'::jsonb, 'R27 and it leaves the public page until reviewed again');
+select is((public.public_biz_products('biz-a-test') -> 0 ->> 'name'), 'Polo shirt', 'R25 it is public again with its name');
+select ok(not (public.public_biz_products('biz-a-test') -> 0) ? 'org_id', 'R26 and without internal ids');
+select tt.act('rev', 'aal2');
+select throws_ok($$select public.admin_biz_product_decide((select id from tt.ids where label = 'p1'), 'approve', null, 6)$$, 'PT409', 'already_decided', 'R27 a published item cannot be approved again');
 select tt.act('own', 'aal1');
-select is((public.biz_product_submit(tt.oid('A'), tt.id('p1'), 4) ->> 'status'), 'in_review', 'R28 the edited item can be sent for review again');
+select public.biz_product_save(tt.oid('A'), tt.id('p1'), '{"kind":"product","name":"Polo shirt","price_cents":2900}', 6);
+select is((public.biz_product_submit(tt.oid('A'), tt.id('p1'), 7) ->> 'status'), 'live', 'R28 once approved again, edits publish directly');
 
 -- ===== Archive =====
 select lives_ok($$select public.biz_product_archive((select id from tt.o where label = 'A'), (select id from tt.ids where label = 'p1'))$$, 'R29 owner removes an item');

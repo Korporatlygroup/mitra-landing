@@ -76,7 +76,8 @@ test('product form keeps the typed values; product review keeps the note and the
   await expect(edit.getByLabel(t('biz2.products.fName'))).toHaveValue(`${product} renamed`);
   await expect(edit.getByLabel(t('biz2.products.fPrice'))).toHaveValue('13.75');
 
-  // Send it for review (after reopening so the version is current), then the reviewer's save is refused the same way.
+  // An item INOK once took down goes to them again (reopened so the version is current), then the reviewer's save is refused the same way.
+  await sql(`update public.biz_products set held = true where org_id = $1`, [orgId]);
   await page.reload();
   await page.getByRole('button', { name: new RegExp(product) }).click();
   await page.getByRole('dialog', { name: t('biz2.products.drawerEdit') }).getByRole('button', { name: t('biz2.products.submit') }).click();

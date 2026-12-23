@@ -154,8 +154,8 @@ test.describe.serial('business workspace journey', () => {
     await edit.getByRole('switch', { name: t('biz2.products.fHide') }).click();
     await edit.getByRole('button', { name: t('biz2.products.submit') }).click();
     await expect(edit).toHaveCount(0);
-    await expect(page.getByText(t('biz2.products.statusReview'), { exact: true }).first()).toBeVisible();
-    expect((await sql<{ status: string }>(`select status from public.biz_products where org_id = $1`, [orgId]))[0]!.status).toBe('in_review');
+    await expect(page.getByText(t('biz2.products.statusLive'), { exact: true }).first()).toBeVisible();
+    expect((await sql<{ status: string }>(`select status from public.biz_products where org_id = $1`, [orgId]))[0]!.status).toBe('live');
 
     // The menu collapses to an icon rail and the choice is remembered.
     await page.getByRole('button', { name: t('ws.collapse') }).click();
@@ -167,23 +167,7 @@ test.describe.serial('business workspace journey', () => {
     await page.screenshot({ path: 'test-results/redesign/products.png', fullPage: true });
   });
 
-  test('admin reviews the product in the drawer; it appears on the public profile', async ({ page, browser }) => {
-    const admin = await createAdmin('admin_review', 'r90rev');
-    await actorGoto(page, admin, '/en/admin/products');
-    await expect(page.getByRole('heading', { level: 1, name: t('adm2.products.title') })).toBeVisible();
-    await expect(page.getByRole('link', { name: new RegExp(`^${t('adm.products')}`) }).first()).toBeVisible();
-    await page.getByRole('button', { name: `${t('adm2.review')}: ${product}` }).click();
-    const drawer = page.getByRole('dialog', { name: product });
-    await expect(drawer.getByRole('button', { name: t('adm2.products.save') })).toBeDisabled();
-    // Asking for changes needs a note.
-    await drawer.getByText(t('adm2.products.changes'), { exact: true }).click();
-    await drawer.getByRole('button', { name: t('adm2.products.save') }).click();
-    await expect(drawer.getByRole('alert')).toBeVisible();
-    await drawer.getByText(t('adm2.products.approve'), { exact: true }).click();
-    await drawer.getByRole('button', { name: t('adm2.products.save') }).click();
-    await expect(drawer).toHaveCount(0);
-    expect((await sql<{ status: string }>(`select status from public.biz_products where org_id = $1`, [orgId]))[0]!.status).toBe('live');
-
+  test('a published product is on the public profile without review, and an admin can take it down', async ({ page, browser }) => {
     const visitor = await freshContext(browser, page);
     const v = await visitor.newPage();
     await v.goto(`/en/directory/${slug}`);
@@ -198,6 +182,22 @@ test.describe.serial('business workspace journey', () => {
     await axe(v, 'public profile');
     await v.screenshot({ path: 'test-results/redesign/profile.png', fullPage: true });
     await visitor.close();
+
+    // The admin finds it under the live items; taking it down needs a note and offers no "approve".
+    const admin = await createAdmin('admin_review', 'r90rev');
+    await actorGoto(page, admin, '/en/admin/products');
+    await expect(page.getByRole('heading', { level: 1, name: t('adm2.products.title') })).toBeVisible();
+    await page.getByRole('button', { name: `${t('adm2.products.takeDown')}: ${product}` }).click();
+    const drawer = page.getByRole('dialog', { name: product });
+    await expect(drawer.getByRole('button', { name: t('adm2.products.save') })).toBeDisabled();
+    await expect(drawer.getByText(t('adm2.products.approve'), { exact: true })).toHaveCount(0);
+    await drawer.getByText(t('adm2.products.reject'), { exact: true }).click();
+    await drawer.getByRole('button', { name: t('adm2.products.save') }).click();
+    await expect(drawer.getByRole('alert')).toBeVisible();
+    await drawer.locator('#pr-note').fill('The photo does not show this item.');
+    await drawer.getByRole('button', { name: t('adm2.products.save') }).click();
+    await expect(drawer).toHaveCount(0);
+    expect((await sql<{ status: string }>(`select status from public.biz_products where org_id = $1`, [orgId]))[0]!.status).toBe('rejected');
   });
 
   test('buyer sends an enquiry from the dialog; the business sees it on the board and in Messages', async ({ page, browser }) => {

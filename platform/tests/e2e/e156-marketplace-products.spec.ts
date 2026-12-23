@@ -42,7 +42,7 @@ async function business(tag: string) {
   return { owner, orgId, name, reviewer, slug: l!.slug };
 }
 
-test('E156 seller: guided form, several photos, cover and order, draft, preview, send for review; photos stay private until approved', async ({ page, browser }) => {
+test('E156 seller: guided form, several photos, cover and order, draft, preview, publish; drafts stay private, and INOK can take an item down', async ({ page, browser }) => {
   test.setTimeout(420_000);
   const tag = uniq('mk').replace(/-/g, '').slice(0, 8);
   const { owner, orgId, reviewer } = await business(tag);
@@ -114,7 +114,7 @@ test('E156 seller: guided form, several photos, cover and order, draft, preview,
   await expect(page.getByText(t('mkt.preview.banner')).first()).toBeVisible();
   await snap(page, 'seller-preview');
 
-  // reopen, send for review
+  // reopen and publish: no review step
   await page.goto(`/en/orgs/${orgId}/business/products`);
   await page.locator('button.prod').first().click();
   const edit = page.getByRole('dialog', { name: t('biz2.products.drawerEdit') });
@@ -123,15 +123,22 @@ test('E156 seller: guided form, several photos, cover and order, draft, preview,
   await edit.getByRole('button', { name: t('biz2.products.submit') }).click();
   await expect(edit).toHaveCount(0, { timeout: 60_000 });
   const [after] = await sql<{ status: string }>('select status from public.biz_products where id = $1', [prod!.id]);
-  expect(after!.status).toBe('in_review');
-  // still not public
-  expect((await sp.request.get(`/en/marketplace/${prod!.id}`)).status()).toBe(404);
-
-  // reviewer approves; now public
-  const [v] = await sql<{ version: number }>('select version from public.biz_products where id = $1', [prod!.id]);
-  await as(reviewer.id, `perform public.admin_biz_product_decide('${prod!.id}', 'approve', null, ${v!.version});`, 'aal2');
+  expect(after!.status).toBe('live');
   expect((await sp.request.get(`/en/marketplace/${prod!.id}`)).status()).toBe(200);
   expect((await sp.request.get(`/api/v1/market-media/${media[0]!.id}`)).status()).toBe(200);
+
+  // INOK takes it down: hidden at once, and publishing it again now waits for their approval
+  const version = async () => (await sql<{ version: number }>('select version from public.biz_products where id = $1', [prod!.id]))[0]!.version;
+  await as(reviewer.id, `perform public.admin_biz_product_decide('${prod!.id}', 'reject', 'Photo does not show the item', ${await version()});`, 'aal2');
+  expect((await sp.request.get(`/en/marketplace/${prod!.id}`)).status()).toBe(404);
+  await page.goto(`/en/orgs/${orgId}/business/products`);
+  await page.locator('button.prod').first().click();
+  await edit.getByRole('button', { name: t('biz2.products.submit') }).click();
+  await expect(edit).toHaveCount(0, { timeout: 60_000 });
+  expect((await sql<{ status: string }>('select status from public.biz_products where id = $1', [prod!.id]))[0]!.status).toBe('in_review');
+  expect((await sp.request.get(`/en/marketplace/${prod!.id}`)).status()).toBe(404);
+  await as(reviewer.id, `perform public.admin_biz_product_decide('${prod!.id}', 'approve', null, ${await version()});`, 'aal2');
+  expect((await sp.request.get(`/en/marketplace/${prod!.id}`)).status()).toBe(200);
   await stranger.close();
 });
 

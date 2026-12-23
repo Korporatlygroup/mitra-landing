@@ -360,6 +360,7 @@ export const ACTION_PATHS: string[] = [
   "biz2.board.done",
   "biz2.board.notGiven",
   "biz2.board.reason",
+  "biz2.products.held",
   "biz2.products.removed",
   "biz2.products.saved",
   "biz2.products.submitted",

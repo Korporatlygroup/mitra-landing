@@ -622,7 +622,7 @@
       "howTitle": "How publishing works",
       "how1": "You write or change something. It is saved as a draft that only your team can see.",
       "how2": "You send it for review.",
-      "how3": "INOK checks it, then approves it or tells you what to change.",
+      "how3": "INOK checks your business page, then approves it or tells you what to change. Products publish straight away.",
       "how4": "Once approved it is public. You can hide or remove it at any time.",
       "noPageTitle": "Your business has no public page yet",
       "noPageText": "Write a headline, a short description and at least one service. INOK reviews it before customers can see it.",
@@ -2685,7 +2685,7 @@
       },
       "product": {
         "title": "Add a product or service",
-        "text": "Show what you sell, with a price or \"Ask for quote\". INOK reviews each one.",
+        "text": "Show what you sell, with a price or \"Ask for quote\". It publishes straight away.",
         "action": "Add a product"
       },
       "registration": {

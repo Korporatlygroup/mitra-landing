@@ -237,7 +237,9 @@ export default function ProductForm({
     let version = Number(st.data?.version);
     if (!id || !Number.isFinite(version)) return;
     setCurrent({ id, version });
-    const done = () => onDone(success(wanted.current === 'submit' ? 'biz2.products.submitted' : 'biz2.products.saved'));
+    // The server says whether it published or (after an INOK takedown) went to them for a check.
+    let publishedKey = st.messageKey ?? 'biz2.products.submitted';
+    const done = () => onDone(success(wanted.current === 'submit' ? publishedKey : 'biz2.products.saved'));
     if (!mediaWork()) return done();
     setProblem(null);
     try {
@@ -292,6 +294,7 @@ export default function ProductForm({
         fd.set('version', String(version));
         const sent = await submitProductAction(idle, fd);
         if (sent.status !== 'success') throw new Error((sent.messageKey ?? 'errors.internal').replace(/^errors\./, ''));
+        publishedKey = sent.messageKey ?? publishedKey;
       }
       setBusy(null);
       done();

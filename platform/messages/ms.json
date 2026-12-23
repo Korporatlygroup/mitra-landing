@@ -622,7 +622,7 @@
       "howTitle": "Cara penyiaran berfungsi",
       "how1": "Anda menulis atau mengubah sesuatu. Ia disimpan sebagai draf yang hanya boleh dilihat oleh pasukan anda.",
       "how2": "Anda menghantarnya untuk semakan.",
-      "how3": "INOK menyemaknya, kemudian meluluskannya atau memberitahu apa yang perlu diubah.",
+      "how3": "INOK menyemak halaman perniagaan anda, kemudian meluluskannya atau memberitahu apa yang perlu diubah. Produk diterbitkan terus.",
       "how4": "Setelah diluluskan, ia dipaparkan kepada umum. Anda boleh menyembunyikan atau membuangnya bila-bila masa.",
       "noPageTitle": "Perniagaan anda belum mempunyai halaman awam",
       "noPageText": "Tulis tajuk ringkas, penerangan pendek dan sekurang-kurangnya satu perkhidmatan. INOK menyemaknya sebelum pelanggan boleh melihatnya.",
@@ -2685,7 +2685,7 @@
       },
       "product": {
         "title": "Tambah produk atau perkhidmatan",
-        "text": "Tunjukkan apa yang anda jual, dengan harga atau \"Minta sebut harga\". INOK menyemak setiap satu.",
+        "text": "Tunjukkan apa yang anda jual, dengan harga atau \"Minta sebut harga\". Ia diterbitkan terus.",
         "action": "Tambah produk"
       },
       "registration": {
