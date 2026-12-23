@@ -237,8 +237,8 @@ select tt.pg();
 select tt.act('tt_a_owner');
 select lives_ok($$ select public.submit_listing(tt.oid('A'), 2) $$, 'L8 owner submits the listing for review');
 select lives_ok($$ select public.submit_listing(tt.oid('A'), 2) $$, 'L9 submitting again is a harmless retry');
-select throws_ok($$ select public.save_listing_draft(tt.oid('A'), '{"headline":"Edit while pending"}'::jsonb, 2) $$, 'PT409', 'listing_under_review',
-  'L10 the draft cannot be edited while under review');
+-- Owner decision, 23 Dec 2026: only the first submission is reviewed, and the owner is never locked out while it waits.
+select lives_ok($$ select public.save_listing_draft(tt.oid('A'), '{"headline":"Edit while pending"}'::jsonb, 2) $$, 'L10 the owner can keep editing while the first review waits');
 select tt.anon();
 select is((public.search_listings('Qx3', null, null))->>'total', '0', 'L11 nothing is public before approval');
 select throws_ok($$ select count(*) from public.business_listings $$, '42501', null, 'L12 anon has no direct table access');
@@ -251,8 +251,8 @@ select throws_ok($$ select public.review_listing(tt.oid('A'), 'approve', null, 2
   'L15 a reviewer who is a member of the organisation cannot decide on it');
 select tt.act('tt_rev', 'aal2');
 select throws_ok($$ select public.review_listing(tt.oid('A'), 'approve', null, 1) $$, 'PT409', 'stale_version', 'L16 review of an old draft version is rejected');
-select throws_ok($$ select public.review_listing(tt.oid('A'), 'reject', 'no', 2) $$, 'PT422', 'reason_required', 'L17 a rejection needs a reason');
-select lives_ok($$ select public.review_listing(tt.oid('A'), 'request_changes', 'Please add your opening hours.', 2) $$, 'L18 reviewer requests changes with a reason');
+select throws_ok($$ select public.review_listing(tt.oid('A'), 'reject', 'no', 3) $$, 'PT422', 'reason_required', 'L17 a rejection needs a reason');
+select lives_ok($$ select public.review_listing(tt.oid('A'), 'request_changes', 'Please add your opening hours.', 3) $$, 'L18 reviewer requests changes with a reason');
 select tt.act('tt_a_owner');
 select is((select review_status::text from public.business_listings where org_id = tt.oid('A')), 'changes_requested', 'L19 the owner sees changes_requested');
 select is((select review_reason from public.business_listings where org_id = tt.oid('A')), 'Please add your opening hours.', 'L20 and the reviewer''s reason');
@@ -287,16 +287,18 @@ select is((select public.get_listing((public.search_listings('Alpha Uniforms Qx3
   'P11 with no approved verification claim, no "reviewed by MITRA" statement is made');
 select throws_ok($$ select public.get_listing('no-such-business-xx') $$, 'PT404', 'not_found', 'P12 an unknown slug is 404');
 
--- profile edits do not leak into the public listing
+-- after the first approval, the owner's changes are public as soon as they are saved
 select tt.act('tt_a_owner');
 select lives_ok($$ select public.save_business_profile(tt.oid('A'), '{"business_name":"Renamed Without Review"}'::jsonb) $$, 'P13a owner renames the profile');
 select tt.anon();
-select is((public.search_listings('Alpha Uniforms Qx3', null, null))->>'total', '1', 'P13 the public listing keeps the approved name');
+select is((public.search_listings('Renamed Without Review', null, null))->>'total', '1', 'P13 the public listing shows the new name at once');
 select tt.act('tt_a_owner');
-select is((public.save_listing_draft(tt.oid('A'), '{"headline":"A brand new headline, not reviewed yet"}'::jsonb, 3)) ->> 'version', '4', 'P14a owner edits the draft after publication');
+select lives_ok($$ select public.save_business_profile(tt.oid('A'), '{"business_name":"Alpha Uniforms Qx3"}'::jsonb) $$, 'P14a owner renames it back');
+select public.save_listing_draft(tt.oid('A'), '{"headline":"A brand new headline, published at once"}'::jsonb,
+  (select draft_version from public.business_listings where org_id = tt.oid('A')));
 select tt.anon();
-select is((select public.get_listing((public.search_listings('Alpha Uniforms Qx3', null, null))->'items'->0->>'slug')) ->> 'headline', 'Custom uniforms for restaurants and shops (updated)',
-  'P14 unapproved draft edits are not public');
+select is((select public.get_listing((public.search_listings('Alpha Uniforms Qx3', null, null))->'items'->0->>'slug')) ->> 'headline', 'A brand new headline, published at once',
+  'P14 edits to an approved page are public at once');
 
 -- RLS on the listing tables
 select tt.act('tt_b_owner');
@@ -770,9 +772,9 @@ select throws_ok($$ select public.save_listing_draft(tt.oid('D'), '{"portfolio":
   (select draft_version from public.business_listings where org_id = tt.oid('D'))) $$, 'PT422', 'invalid_category', 'F5 an unknown type of work is refused');
 select tt.act('tt_a_owner');
 select lives_ok($$ select public.save_listing_draft(tt.oid('A'), '{"portfolio":[{"title":"Cafe uniforms","description":"40 aprons","category_slug":"tailoring-apparel","project_date":"2026-01-15"}]}'::jsonb,
-  (select draft_version from public.business_listings where org_id = tt.oid('A'))) $$, 'F6 the owner of a live page edits the examples as a draft');
+  (select draft_version from public.business_listings where org_id = tt.oid('A'))) $$, 'F6 the owner of a live page changes the examples');
 select tt.anon();
-select is((public.get_listing((public.search_listings('Alpha Uniforms Qx3', null, null))->'items'->0->>'slug')) -> 'portfolio' -> 0 ->> 'title', 'Wedding order', 'F7 the public page still shows the approved examples, not the draft');
+select is((public.get_listing((public.search_listings('Alpha Uniforms Qx3', null, null))->'items'->0->>'slug')) -> 'portfolio' -> 0 ->> 'title', 'Cafe uniforms', 'F7 the public page shows the changed examples at once');
 -- ============================ REVIEW FIXES (board) ============================
 select tt.pg();
 update public.buyer_requests set status = 'closed' where buyer_org_id = tt.oid('Q') and status = 'open';

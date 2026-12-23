@@ -289,12 +289,11 @@ test('E41 moderation: changes requested, resubmitted, approved, then suspended a
   await pp.goto(`/en/directory?q=${encodeURIComponent(bizName)}`);
   await expect(pp.locator('a.lcard-link').filter({ hasText: bizName })).toBeVisible();
 
-  // Editing the live page keeps the approved version public until re-approved.
+  // After the first approval an edit is public as soon as it is saved, with no second review.
   const v2 = Number((await sql(`select draft_version from public.business_listings where org_id = $1`, [seller.orgId]))[0]!.draft_version);
-  expect((await sc.client.rpc('save_listing_draft', { p_org: seller.orgId, p_data: { headline: 'A brand new headline that is not reviewed' }, p_expected_version: v2 })).error).toBeNull();
+  expect((await sc.client.rpc('save_listing_draft', { p_org: seller.orgId, p_data: { headline: 'A brand new headline, published at once' }, p_expected_version: v2 })).error).toBeNull();
   await pp.reload();
-  await expect(pp.locator('a.lcard-link').filter({ hasText: bizName })).toContainText('Catering for small events');
-  await expect(pp.locator('a.lcard-link').filter({ hasText: bizName })).not.toContainText('A brand new headline');
+  await expect(pp.locator('a.lcard-link').filter({ hasText: bizName })).toContainText('A brand new headline, published at once');
 
   // Suspend from the admin page; the public listing disappears and the seller is told.
   await page.goto(`/en/admin/listings/${seller.orgId}`);

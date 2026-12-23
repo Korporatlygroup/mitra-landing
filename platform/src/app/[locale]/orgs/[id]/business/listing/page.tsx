@@ -162,7 +162,6 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
 
       <div className="biz-ed-grid">
         <div className="biz-ed-main">
-      {!pending ? (
         <nav aria-label={u('tabsLabel')} className="biz-tabs">
           {TABS.map((k) => (
             <a key={k} href={`#sec-${k}`} className="biz-tab">
@@ -171,7 +170,6 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
             </a>
           ))}
         </nav>
-      ) : null}
 
       {pending ? (
         <section aria-labelledby="pend-h" className="acard">
@@ -183,7 +181,7 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
             </ActionForm>
           ) : null}
         </section>
-      ) : (
+      ) : null}
         <div className="biz-ed-form">
           <p className="mut biz-sections-note">{t('dirx.sectionEditing')}</p>
           <section id="sec-about" className="acard biz-section" aria-labelledby="sec-about-h">
@@ -333,7 +331,6 @@ export default async function ListingEditorPage({ params }: { params: Promise<{ 
           </ActionForm>
           </section>
         </div>
-      )}
 
       {!pending && listing && canPublish && review !== 'approved' ? (
         <section aria-labelledby="send-h" className="acard">
