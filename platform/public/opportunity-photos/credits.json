@@ -994,23 +994,6 @@
       ]
     },
     {
-      "key": "health-2",
-      "alt": "Smiling healthcare professional in uniform",
-      "photographer": "Sulaiman Ibrahim",
-      "source": "https://www.pexels.com/photo/33836787/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "health-2-480.avif",
-        "health-2-480.webp",
-        "health-2-960.avif",
-        "health-2-960.webp",
-        "health-2-1440.avif",
-        "health-2-1440.webp"
-      ]
-    },
-    {
       "key": "health-3",
       "alt": "A nurse talking with a patient",
       "photographer": "Tima Miroshnichenko",
@@ -1096,23 +1079,6 @@
       ]
     },
     {
-      "key": "women-3",
-      "alt": "Portrait of a female entrepreneur",
-      "photographer": "Daniel & Hannah Snipes",
-      "source": "https://www.pexels.com/photo/33867528/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "women-3-480.avif",
-        "women-3-480.webp",
-        "women-3-960.avif",
-        "women-3-960.webp",
-        "women-3-1440.avif",
-        "women-3-1440.webp"
-      ]
-    },
-    {
       "key": "women-4",
       "alt": "Woman running an online store among boxes",
       "photographer": "Kampus Production",
@@ -1127,23 +1093,6 @@
         "women-4-960.webp",
         "women-4-1440.avif",
         "women-4-1440.webp"
-      ]
-    },
-    {
-      "key": "women-5",
-      "alt": "A woman doing online business",
-      "photographer": "RDNE Stock project",
-      "source": "https://www.pexels.com/photo/7310142/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "women-5-480.avif",
-        "women-5-480.webp",
-        "women-5-960.avif",
-        "women-5-960.webp",
-        "women-5-1440.avif",
-        "women-5-1440.webp"
       ]
     },
     {
@@ -1368,23 +1317,6 @@
       ]
     },
     {
-      "key": "youth-5",
-      "alt": "Young student with a marker and notebook",
-      "photographer": "Zen Chung",
-      "source": "https://www.pexels.com/photo/5538319/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "youth-5-480.avif",
-        "youth-5-480.webp",
-        "youth-5-960.avif",
-        "youth-5-960.webp",
-        "youth-5-1440.avif",
-        "youth-5-1440.webp"
-      ]
-    },
-    {
       "key": "creative-1",
       "alt": "Camera crew in a studio",
       "photographer": "Ron Lach",
@@ -1504,57 +1436,6 @@
       ]
     },
     {
-      "key": "tech-6",
-      "alt": "Two colleagues working on computers",
-      "photographer": "Mikhail Nilov",
-      "source": "https://www.pexels.com/photo/7988116/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "tech-6-480.avif",
-        "tech-6-480.webp",
-        "tech-6-960.avif",
-        "tech-6-960.webp",
-        "tech-6-1440.avif",
-        "tech-6-1440.webp"
-      ]
-    },
-    {
-      "key": "trade-3",
-      "alt": "Woman photographing packages ready for shipping",
-      "photographer": "Kampus Production",
-      "source": "https://www.pexels.com/photo/7289734/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "trade-3-480.avif",
-        "trade-3-480.webp",
-        "trade-3-960.avif",
-        "trade-3-960.webp",
-        "trade-3-1440.avif",
-        "trade-3-1440.webp"
-      ]
-    },
-    {
-      "key": "trade-4",
-      "alt": "A woman packaging crockery for shipping",
-      "photographer": "MART PRODUCTION",
-      "source": "https://www.pexels.com/photo/7667443/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "trade-4-480.avif",
-        "trade-4-480.webp",
-        "trade-4-960.avif",
-        "trade-4-960.webp",
-        "trade-4-1440.avif",
-        "trade-4-1440.webp"
-      ]
-    },
-    {
       "key": "trade-5",
       "alt": "Woman using a tablet for warehouse inventory",
       "photographer": "Tima Miroshnichenko",
@@ -1654,23 +1535,6 @@
         "tourism-9-960.webp",
         "tourism-9-1440.avif",
         "tourism-9-1440.webp"
-      ]
-    },
-    {
-      "key": "women-6",
-      "alt": "Woman in a hijab carrying binders in an office",
-      "photographer": "Ron Lach",
-      "source": "https://www.pexels.com/photo/10347517/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "women-6-480.avif",
-        "women-6-480.webp",
-        "women-6-960.avif",
-        "women-6-960.webp",
-        "women-6-1440.avif",
-        "women-6-1440.webp"
       ]
     },
     {

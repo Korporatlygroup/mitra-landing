@@ -1,5 +1,6 @@
 import type { PublicOpportunityType } from './public-opportunity';
 import { programmePhotoKey } from './programme-photo-map';
+import PHOTO_ALT from '@/content/photo-alt.json';
 
 /**
  * Illustrative photographs for the public opportunity pages: several per type, chosen deterministically per record (the same record
@@ -51,7 +52,6 @@ export const PHOTOS: Record<string, OpportunityPhoto[]> = {
     { key: 'tech-3', alt: 'Colleagues at desks using computers', photographer: 'cottonbro studio', source: 'https://www.pexels.com/photo/6804068/' },
     { key: 'tech-4', alt: 'Two developers working at computers', photographer: 'Mikhail Nilov', source: 'https://www.pexels.com/photo/7988079/' },
     { key: 'tech-5', alt: 'A man and a woman talking about programming', photographer: 'Mizuno K', source: 'https://www.pexels.com/photo/12899168/' },
-    { key: 'tech-6', alt: 'Two colleagues working on computers', photographer: 'Mikhail Nilov', source: 'https://www.pexels.com/photo/7988116/' },
   ],
   manufacturing: [
     { key: 'manufacturing-1', alt: "A worker in a factory handling equipment", photographer: "Alireza Hatami", source: 'https://unsplash.com/photos/zekShM5_K64' },
@@ -82,17 +82,12 @@ export const PHOTOS: Record<string, OpportunityPhoto[]> = {
   trade: [
     { key: 'trade-1', alt: "A container ship guided by tugboats in port", photographer: "william william", source: 'https://unsplash.com/photos/NndKt2kF1L4' },
     { key: 'trade-2', alt: "A woman working at a computer in a warehouse", photographer: "EqualStock", source: 'https://unsplash.com/photos/F4jr9DQMyqc' },
-    { key: 'trade-3', alt: 'Woman photographing packages ready for shipping', photographer: 'Kampus Production', source: 'https://www.pexels.com/photo/7289734/' },
-    { key: 'trade-4', alt: 'A woman packaging crockery for shipping', photographer: 'MART PRODUCTION', source: 'https://www.pexels.com/photo/7667443/' },
     { key: 'trade-5', alt: 'Woman using a tablet for warehouse inventory', photographer: 'Tima Miroshnichenko', source: 'https://www.pexels.com/photo/6169023/' },
   ],
   women: [
     { key: 'women-1', alt: "Four women meeting at a cafe table", photographer: "LinkedIn Sales Solutions", source: 'https://unsplash.com/photos/IjkIOe-2fF4' },
     { key: 'women-2', alt: "Two women collaborating in an office", photographer: "LinkedIn Sales Solutions", source: 'https://unsplash.com/photos/46bom4lObsA' },
-    { key: 'women-3', alt: 'Portrait of a female entrepreneur', photographer: 'Daniel & Hannah Snipes', source: 'https://www.pexels.com/photo/33867528/' },
     { key: 'women-4', alt: 'Woman running an online store among boxes', photographer: 'Kampus Production', source: 'https://www.pexels.com/photo/7857589/' },
-    { key: 'women-5', alt: 'A woman doing online business', photographer: 'RDNE Stock project', source: 'https://www.pexels.com/photo/7310142/' },
-    { key: 'women-6', alt: 'Woman in a hijab carrying binders in an office', photographer: 'Ron Lach', source: 'https://www.pexels.com/photo/10347517/' },
     { key: 'women-7', alt: 'Woman using a laptop in a cafe', photographer: 'Beyzanur K.', source: 'https://www.pexels.com/photo/17609710/' },
     { key: 'women-8', alt: 'Professional woman in a hijab using a tablet at her desk', photographer: 'Jaya Santoso', source: 'https://www.pexels.com/photo/35528546/' },
   ],
@@ -101,7 +96,6 @@ export const PHOTOS: Record<string, OpportunityPhoto[]> = {
     { key: 'youth-2', alt: "Colleagues laughing together at a laptop", photographer: "Cherrydeck", source: 'https://unsplash.com/photos/rMILC1PIwM0' },
     { key: 'youth-3', alt: 'Students studying on computers in a classroom', photographer: 'Thanh Do', source: 'https://www.pexels.com/photo/5530515/' },
     { key: 'youth-4', alt: 'People looking at a laptop', photographer: 'cottonbro studio', source: 'https://www.pexels.com/photo/7437489/' },
-    { key: 'youth-5', alt: 'Young student with a marker and notebook', photographer: 'Zen Chung', source: 'https://www.pexels.com/photo/5538319/' },
   ],
   energy: [
     { key: 'energy-1', alt: "A technician installing a solar panel", photographer: "Markus Spiske", source: 'https://unsplash.com/photos/rNn_TU8dvoY' },
@@ -151,7 +145,6 @@ export const PHOTOS: Record<string, OpportunityPhoto[]> = {
   ],
   health: [
     { key: 'health-1', alt: 'Health worker checking an elderly woman in a clinic', photographer: 'Lagos Food Bank Initiative', source: 'https://www.pexels.com/photo/8248433/' },
-    { key: 'health-2', alt: 'Smiling healthcare professional in uniform', photographer: 'Sulaiman Ibrahim', source: 'https://www.pexels.com/photo/33836787/' },
     { key: 'health-3', alt: 'A nurse talking with a patient', photographer: 'Tima Miroshnichenko', source: 'https://www.pexels.com/photo/6010859/' },
     { key: 'health-4', alt: 'Two healthcare workers in conversation', photographer: 'Thirdman', source: 'https://www.pexels.com/photo/5327868/' },
   ],
@@ -229,6 +222,9 @@ export function assignPhotos(items: Array<{ path: string; type: PublicOpportunit
   }
   return out;
 }
+
+/** The description of a photograph in the reader's language (en, ms, ta, zh-Hans); every photograph has all four. */
+export const photoAlt = (key: string, locale: string): string | undefined => (PHOTO_ALT as Record<string, Record<string, string>>)[key]?.[locale];
 
 /** The subject group of a photograph (its key without the number), used for its translated description. */
 export const photoGroup = (key: string): string => key.replace(/-\d+$/, '');

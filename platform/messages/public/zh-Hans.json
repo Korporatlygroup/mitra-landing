@@ -100,28 +100,6 @@
     "latest": {
       "title": "最新商业机会",
       "all": "查看全部机会"
-    },
-    "photoAlt": {
-      "financing": "示意图片：资金与财务",
-      "training": "示意图片：培训与学习",
-      "event": "示意图片：贸易展览",
-      "tender": "示意图片：招标",
-      "resource": "示意图片：商业资源",
-      "tech": "示意图片：科技工作",
-      "manufacturing": "示意图片：制造业",
-      "food": "示意图片：食品业务",
-      "agriculture": "示意图片：农业",
-      "trade": "示意图片：贸易与出口",
-      "women": "示意图片：女性创业者",
-      "youth": "示意图片：青年",
-      "energy": "示意图片：可再生能源",
-      "tourism": "示意图片：马来西亚旅游",
-      "arts": "示意图片：艺术与手工艺",
-      "community": "示意图片：社区与合作社",
-      "construction": "示意图片：建筑施工",
-      "health": "示意图片：医疗保健",
-      "creative": "示意图片：创意与媒体工作",
-      "logistics": "示意图片：物流与运输"
     }
   }
 }

@@ -1,0 +1,572 @@
+{
+ "financing-1": {
+  "en": "Glass and steel office tower seen from below",
+  "ms": "Menara pejabat kaca dan keluli dilihat dari bawah",
+  "ta": "கீழிருந்து பார்க்கும் கண்ணாடி மற்றும் எஃகு அலுவலகக் கோபுரம்",
+  "zh-Hans": "从下方仰望的玻璃钢结构办公大楼"
+ },
+ "financing-2": {
+  "en": "A calculator, coins and banknotes on a desk",
+  "ms": "Kalkulator, syiling dan wang kertas di atas meja",
+  "ta": "மேசையில் கணிப்பான், நாணயங்கள் மற்றும் ரூபாய் தாள்கள்",
+  "zh-Hans": "桌上的计算器、硬币和钞票"
+ },
+ "financing-3": {
+  "en": "A calculator on papers with a pen",
+  "ms": "Kalkulator di atas kertas bersama sebatang pen",
+  "ta": "காகிதங்கள் மீது கணிப்பானும் பேனாவும்",
+  "zh-Hans": "纸张上的计算器和一支笔"
+ },
+ "financing-4": {
+  "en": "A teal calculator and a white pen",
+  "ms": "Kalkulator hijau kebiruan dan pen putih",
+  "ta": "நீலப்பச்சை நிறக் கணிப்பானும் வெள்ளைப் பேனாவும்",
+  "zh-Hans": "青绿色计算器和一支白色的笔"
+ },
+ "training-1": {
+  "en": "A trainer presenting to a small group seated at a table",
+  "ms": "Jurulatih membuat pembentangan kepada kumpulan kecil di meja",
+  "ta": "மேசையில் அமர்ந்த சிறு குழுவுக்கு பயிற்சியாளர் விளக்கமளிக்கிறார்",
+  "zh-Hans": "培训师向围桌而坐的小组做演示"
+ },
+ "training-2": {
+  "en": "A presenter and a group around a table with laptops",
+  "ms": "Pembentang dan sekumpulan orang di sekeliling meja dengan komputer riba",
+  "ta": "மடிக்கணினிகளுடன் மேசையைச் சுற்றி விளக்குபவரும் குழுவும்",
+  "zh-Hans": "主讲人与围坐在放有笔记本电脑的桌旁的小组"
+ },
+ "training-3": {
+  "en": "A group in a room with a projector screen",
+  "ms": "Sekumpulan orang di dalam bilik dengan skrin projektor",
+  "ta": "புரொஜெக்டர் திரையுடைய அறையில் ஒரு குழு",
+  "zh-Hans": "房间里有投影屏幕和一群人"
+ },
+ "training-4": {
+  "en": "A presenter in a modern office meeting room",
+  "ms": "Pembentang di bilik mesyuarat pejabat moden",
+  "ta": "நவீன அலுவலகக் கூட்ட அறையில் விளக்கமளிப்பவர்",
+  "zh-Hans": "在现代办公室会议室做演示的人"
+ },
+ "event-1": {
+  "en": "A busy trade exhibition hall with many booths",
+  "ms": "Dewan pameran perdagangan yang sibuk dengan banyak gerai",
+  "ta": "பல அரங்குகளுடன் கூட்டம் நிறைந்த வர்த்தகக் கண்காட்சி மண்டபம்",
+  "zh-Hans": "熙熙攘攘、展位众多的贸易展览大厅"
+ },
+ "tender-1": {
+  "en": "Aerial view of a coastal highway interchange beside a city",
+  "ms": "Pandangan udara persimpangan lebuh raya pantai di sebelah bandar",
+  "ta": "நகரை ஒட்டிய கடற்கரை நெடுஞ்சாலைச் சந்திப்பின் வான்வழிக் காட்சி",
+  "zh-Hans": "城市旁沿海高速公路立交的鸟瞰图"
+ },
+ "resource-1": {
+  "en": "Printed forms and a pen on a wooden desk",
+  "ms": "Borang bercetak dan pen di atas meja kayu",
+  "ta": "மரமேசையில் அச்சிட்ட படிவங்களும் பேனாவும்",
+  "zh-Hans": "木桌上的打印表格和笔"
+ },
+ "resource-2": {
+  "en": "Forms, a pen and a plant on a wooden desk",
+  "ms": "Borang, pen dan pokok hiasan di atas meja kayu",
+  "ta": "மரமேசையில் படிவங்கள், பேனா மற்றும் செடி",
+  "zh-Hans": "木桌上的表格、笔和一盆植物"
+ },
+ "resource-3": {
+  "en": "A laptop, notes and forms on a wooden desk",
+  "ms": "Komputer riba, nota dan borang di atas meja kayu",
+  "ta": "மரமேசையில் மடிக்கணினி, குறிப்புகள் மற்றும் படிவங்கள்",
+  "zh-Hans": "木桌上的笔记本电脑、笔记和表格"
+ },
+ "resource-4": {
+  "en": "A notebook and laptop on a work desk",
+  "ms": "Buku nota dan komputer riba di atas meja kerja",
+  "ta": "பணிமேசையில் குறிப்பேடும் மடிக்கணினியும்",
+  "zh-Hans": "办公桌上的笔记本和笔记本电脑"
+ },
+ "tech-1": {
+  "en": "People coding at monitors in a workspace",
+  "ms": "Orang menulis kod di monitor di ruang kerja",
+  "ta": "பணியிடத்தில் திரைகளில் நிரல் எழுதும் மக்கள்",
+  "zh-Hans": "人们在工作区对着显示器编写代码"
+ },
+ "tech-2": {
+  "en": "People working on laptops at a table",
+  "ms": "Orang bekerja dengan komputer riba di meja",
+  "ta": "மேசையில் மடிக்கணினிகளில் வேலை செய்யும் மக்கள்",
+  "zh-Hans": "人们在桌旁使用笔记本电脑工作"
+ },
+ "manufacturing-1": {
+  "en": "A worker in a factory handling equipment",
+  "ms": "Pekerja di kilang mengendalikan peralatan",
+  "ta": "தொழிற்சாலையில் உபகரணத்தைக் கையாளும் தொழிலாளி",
+  "zh-Hans": "工厂里操作设备的工人"
+ },
+ "manufacturing-2": {
+  "en": "Workers sewing textiles in a large factory",
+  "ms": "Pekerja menjahit tekstil di kilang besar",
+  "ta": "பெரிய தொழிற்சாலையில் துணி தைக்கும் தொழிலாளர்கள்",
+  "zh-Hans": "大型工厂里缝制纺织品的工人"
+ },
+ "food-1": {
+  "en": "People grilling satay at an outdoor food stall",
+  "ms": "Orang membakar sate di gerai makanan luar",
+  "ta": "வெளிப்புற உணவுக் கடையில் சாத்தே சுடும் மக்கள்",
+  "zh-Hans": "人们在户外小吃摊烤沙爹"
+ },
+ "food-2": {
+  "en": "A cook at a street food stall",
+  "ms": "Tukang masak di gerai makanan jalanan",
+  "ta": "தெருவோர உணவுக் கடையில் சமையல்காரர்",
+  "zh-Hans": "街头小吃摊上的厨师"
+ },
+ "agriculture-1": {
+  "en": "Two people working with a laptop outside a greenhouse",
+  "ms": "Dua orang bekerja dengan komputer riba di luar rumah hijau",
+  "ta": "பசுமைக்குடிலுக்கு வெளியே மடிக்கணினியுடன் வேலை செய்யும் இருவர்",
+  "zh-Hans": "两个人在温室外使用笔记本电脑工作"
+ },
+ "agriculture-2": {
+  "en": "Two people tending plants in a greenhouse",
+  "ms": "Dua orang menjaga tumbuhan di dalam rumah hijau",
+  "ta": "பசுமைக்குடிலில் செடிகளைப் பராமரிக்கும் இருவர்",
+  "zh-Hans": "两个人在温室里照料植物"
+ },
+ "trade-1": {
+  "en": "A container ship guided by tugboats in port",
+  "ms": "Kapal kontena dipandu bot tunda di pelabuhan",
+  "ta": "துறைமுகத்தில் இழுவைப் படகுகள் வழிநடத்தும் கொள்கலன் கப்பல்",
+  "zh-Hans": "港口里由拖船引导的集装箱船"
+ },
+ "trade-2": {
+  "en": "A woman working at a computer in a warehouse",
+  "ms": "Seorang wanita bekerja di komputer di dalam gudang",
+  "ta": "கிடங்கில் கணினியில் வேலை செய்யும் பெண்",
+  "zh-Hans": "女子在仓库里使用电脑工作"
+ },
+ "women-1": {
+  "en": "Four women meeting at a cafe table",
+  "ms": "Empat wanita bermesyuarat di meja kafe",
+  "ta": "கஃபே மேசையில் சந்திக்கும் நான்கு பெண்கள்",
+  "zh-Hans": "四位女士在咖啡馆的桌旁开会"
+ },
+ "women-2": {
+  "en": "Two women collaborating in an office",
+  "ms": "Dua wanita bekerjasama di pejabat",
+  "ta": "அலுவலகத்தில் இணைந்து பணியாற்றும் இரு பெண்கள்",
+  "zh-Hans": "两位女士在办公室合作"
+ },
+ "youth-1": {
+  "en": "Young people working on laptops in an office",
+  "ms": "Anak muda bekerja dengan komputer riba di pejabat",
+  "ta": "அலுவலகத்தில் மடிக்கணினிகளில் வேலை செய்யும் இளையோர்",
+  "zh-Hans": "年轻人在办公室使用笔记本电脑工作"
+ },
+ "youth-2": {
+  "en": "Colleagues laughing together at a laptop",
+  "ms": "Rakan sekerja ketawa bersama di hadapan komputer riba",
+  "ta": "மடிக்கணினி முன் சேர்ந்து சிரிக்கும் சக ஊழியர்கள்",
+  "zh-Hans": "同事们围着笔记本电脑开怀大笑"
+ },
+ "energy-1": {
+  "en": "A technician installing a solar panel",
+  "ms": "Juruteknik memasang panel solar",
+  "ta": "சூரிய மின்தகட்டைப் பொருத்தும் தொழில்நுட்பவியலாளர்",
+  "zh-Hans": "技术人员安装太阳能板"
+ },
+ "energy-2": {
+  "en": "A worker in a safety vest and hard hat at a solar site",
+  "ms": "Pekerja berpakaian keselamatan dan topi keledar di tapak solar",
+  "ta": "பாதுகாப்பு உடையும் தலைக்கவசமும் அணிந்த தொழிலாளி சூரிய மின்தளத்தில்",
+  "zh-Hans": "穿安全背心、戴安全帽的工人在太阳能电站"
+ },
+ "tourism-1": {
+  "en": "Langkawi Sky Bridge above misty rainforest",
+  "ms": "Titian Langit Langkawi di atas hutan hujan berkabus",
+  "ta": "பனிமூட்டமான மழைக்காடுகளுக்கு மேல் லங்காவி வான்பாலம்",
+  "zh-Hans": "云雾缭绕的雨林上方的兰卡威天空之桥"
+ },
+ "tourism-2": {
+  "en": "Beach umbrellas and palm trees, Langkawi",
+  "ms": "Payung pantai dan pokok kelapa di Langkawi",
+  "ta": "லங்காவியில் கடற்கரைக் குடைகளும் தென்னை மரங்களும்",
+  "zh-Hans": "兰卡威的沙滩伞和棕榈树"
+ },
+ "tourism-3": {
+  "en": "People on a beach under a wide sky",
+  "ms": "Orang ramai di pantai di bawah langit luas",
+  "ta": "விரிந்த வானத்தின் கீழ் கடற்கரையில் மக்கள்",
+  "zh-Hans": "人们在广阔天空下的海滩上"
+ },
+ "tourism-4": {
+  "en": "Petronas Twin Towers at blue hour, Kuala Lumpur",
+  "ms": "Menara Berkembar Petronas pada waktu senja, Kuala Lumpur",
+  "ta": "மாலை நீல வேளையில் பெட்ரோனாஸ் இரட்டைக் கோபுரங்கள், கோலாலம்பூர்",
+  "zh-Hans": "黄昏蓝调时分的吉隆坡双子塔"
+ },
+ "community-1": {
+  "en": "People around a fruit stand at a farmers market",
+  "ms": "Orang ramai di sekeliling gerai buah di pasar tani",
+  "ta": "உழவர் சந்தையில் பழக்கடையைச் சுற்றி மக்கள்",
+  "zh-Hans": "人们围在农夫市集的水果摊旁"
+ },
+ "community-2": {
+  "en": "Shoppers buying produce at a farmers market",
+  "ms": "Pembeli membeli hasil tani di pasar tani",
+  "ta": "உழவர் சந்தையில் விளைபொருள் வாங்கும் மக்கள்",
+  "zh-Hans": "顾客在农夫市集购买农产品"
+ },
+ "arts-1": {
+  "en": "A woman doing pottery",
+  "ms": "Seorang wanita membuat tembikar",
+  "ta": "மண்பாண்டம் செய்யும் பெண்",
+  "zh-Hans": "女子在制作陶器"
+ },
+ "arts-2": {
+  "en": "Hands crafting pottery in a studio",
+  "ms": "Tangan membuat tembikar di studio",
+  "ta": "ஸ்டுடியோவில் மண்பாண்டம் வனையும் கைகள்",
+  "zh-Hans": "工作室里制作陶器的双手"
+ },
+ "arts-3": {
+  "en": "Artisan hands shaping pottery on a wheel",
+  "ms": "Tangan tukang membentuk tembikar di atas roda",
+  "ta": "சக்கரத்தில் மண்பாண்டம் வனையும் கைவினைஞரின் கைகள்",
+  "zh-Hans": "工匠的双手在转盘上塑造陶器"
+ },
+ "arts-4": {
+  "en": "Artisan in a traditional pottery workshop",
+  "ms": "Tukang di bengkel tembikar tradisional",
+  "ta": "பாரம்பரிய மண்பாண்டப் பட்டறையில் கைவினைஞர்",
+  "zh-Hans": "传统陶器作坊里的工匠"
+ },
+ "arts-5": {
+  "en": "Women making crafts at a table",
+  "ms": "Wanita membuat kraf di atas meja",
+  "ta": "மேசையில் கைவினைப் பொருட்கள் செய்யும் பெண்கள்",
+  "zh-Hans": "女士们在桌旁制作手工艺品"
+ },
+ "arts-6": {
+  "en": "Traditional batik printing in a workshop",
+  "ms": "Percetakan batik tradisional di bengkel",
+  "ta": "பட்டறையில் பாரம்பரியப் பாத்திக் அச்சிடுதல்",
+  "zh-Hans": "作坊里的传统蜡染印制"
+ },
+ "arts-7": {
+  "en": "Person making a clay pot",
+  "ms": "Seseorang membuat pasu tanah liat",
+  "ta": "களிமண் பானை செய்யும் ஒருவர்",
+  "zh-Hans": "有人在制作陶土罐"
+ },
+ "construction-1": {
+  "en": "Construction workers in helmets and reflective vests",
+  "ms": "Pekerja binaan berhelmet dan berpakaian reflektif",
+  "ta": "தலைக்கவசமும் பிரதிபலிப்பு உடையும் அணிந்த கட்டுமானத் தொழிலாளர்கள்",
+  "zh-Hans": "戴安全帽、穿反光背心的建筑工人"
+ },
+ "construction-2": {
+  "en": "Men working on a construction site",
+  "ms": "Lelaki bekerja di tapak pembinaan",
+  "ta": "கட்டுமானத் தளத்தில் வேலை செய்யும் ஆண்கள்",
+  "zh-Hans": "男工人在建筑工地干活"
+ },
+ "construction-3": {
+  "en": "Two people in helmets walking on a construction site",
+  "ms": "Dua orang berhelmet berjalan di tapak pembinaan",
+  "ta": "கட்டுமானத் தளத்தில் நடந்து செல்லும் தலைக்கவசம் அணிந்த இருவர்",
+  "zh-Hans": "两人戴着安全帽走在建筑工地上"
+ },
+ "construction-4": {
+  "en": "Workers in helmets on scaffolding",
+  "ms": "Pekerja berhelmet di atas perancah",
+  "ta": "சாரத்தில் தலைக்கவசம் அணிந்த தொழிலாளர்கள்",
+  "zh-Hans": "戴安全帽的工人在脚手架上"
+ },
+ "construction-5": {
+  "en": "Worker at a construction site",
+  "ms": "Pekerja di tapak pembinaan",
+  "ta": "கட்டுமானத் தளத்தில் ஒரு தொழிலாளி",
+  "zh-Hans": "建筑工地上的工人"
+ },
+ "logistics-1": {
+  "en": "Container handling at a port",
+  "ms": "Pengendalian kontena di pelabuhan",
+  "ta": "துறைமுகத்தில் கொள்கலன் கையாளுதல்",
+  "zh-Hans": "港口的集装箱装卸"
+ },
+ "logistics-2": {
+  "en": "Crane lifting shipping containers at a port",
+  "ms": "Kren mengangkat kontena kapal di pelabuhan",
+  "ta": "துறைமுகத்தில் கொள்கலன்களைத் தூக்கும் கிரேன்",
+  "zh-Hans": "起重机在港口吊装集装箱"
+ },
+ "logistics-3": {
+  "en": "Stacks of boxes ready for delivery",
+  "ms": "Timbunan kotak sedia untuk penghantaran",
+  "ta": "விநியோகத்துக்குத் தயாராக அடுக்கப்பட்ட பெட்டிகள்",
+  "zh-Hans": "堆叠好待配送的纸箱"
+ },
+ "logistics-4": {
+  "en": "Parcels inside a delivery van",
+  "ms": "Bungkusan di dalam van penghantaran",
+  "ta": "விநியோக வாகனத்தினுள் பொதிகள்",
+  "zh-Hans": "送货车内的包裹"
+ },
+ "energy-3": {
+  "en": "Technician inspecting a solar panel",
+  "ms": "Juruteknik memeriksa panel solar",
+  "ta": "சூரிய மின்தகட்டைப் பரிசோதிக்கும் தொழில்நுட்பவியலாளர்",
+  "zh-Hans": "技术人员检查太阳能板"
+ },
+ "energy-4": {
+  "en": "Technician inspecting solar panels",
+  "ms": "Juruteknik memeriksa deretan panel solar",
+  "ta": "சூரிய மின்தகடுகளை ஆய்வு செய்யும் தொழில்நுட்பவியலாளர்",
+  "zh-Hans": "技术人员检查成排的太阳能板"
+ },
+ "community-3": {
+  "en": "Overhead view of a group meeting",
+  "ms": "Pandangan dari atas sekumpulan orang bermesyuarat",
+  "ta": "கூட்டத்தில் உள்ள குழுவின் மேலிருந்து பார்த்த காட்சி",
+  "zh-Hans": "小组会议的俯拍画面"
+ },
+ "community-4": {
+  "en": "People having a meeting",
+  "ms": "Orang ramai sedang bermesyuarat",
+  "ta": "கூட்டத்தில் ஈடுபட்டுள்ள மக்கள்",
+  "zh-Hans": "人们正在开会"
+ },
+ "community-5": {
+  "en": "A group meeting in an office",
+  "ms": "Mesyuarat kumpulan di pejabat",
+  "ta": "அலுவலகத்தில் ஒரு குழுக் கூட்டம்",
+  "zh-Hans": "办公室里的小组会议"
+ },
+ "health-1": {
+  "en": "Health worker checking an elderly woman in a clinic",
+  "ms": "Pekerja kesihatan memeriksa seorang wanita tua di klinik",
+  "ta": "மருத்துவமனையில் மூதாட்டியைப் பரிசோதிக்கும் சுகாதாரப் பணியாளர்",
+  "zh-Hans": "医护人员在诊所为老年妇女检查"
+ },
+ "health-3": {
+  "en": "A nurse talking with a patient",
+  "ms": "Seorang jururawat berbual dengan pesakit",
+  "ta": "நோயாளியுடன் பேசும் செவிலியர்",
+  "zh-Hans": "护士与病人交谈"
+ },
+ "health-4": {
+  "en": "Two healthcare workers in conversation",
+  "ms": "Dua pekerja penjagaan kesihatan sedang berbual",
+  "ta": "உரையாடும் இரு சுகாதாரப் பணியாளர்கள்",
+  "zh-Hans": "两名医护人员正在交谈"
+ },
+ "food-3": {
+  "en": "Malaysian street food vendor at a market",
+  "ms": "Penjaja makanan jalanan Malaysia di pasar",
+  "ta": "சந்தையில் மலேசிய தெருவோர உணவு வியாபாரி",
+  "zh-Hans": "市场里的马来西亚街头小吃摊贩"
+ },
+ "food-4": {
+  "en": "Street food vendor grilling skewers",
+  "ms": "Penjual makanan jalanan membakar cucuk",
+  "ta": "சூலில் கோர்த்த உணவைச் சுடும் தெருவோர வியாபாரி",
+  "zh-Hans": "街头小吃摊贩在烤串"
+ },
+ "food-5": {
+  "en": "Person grilling food",
+  "ms": "Seseorang membakar makanan",
+  "ta": "உணவைச் சுடும் ஒருவர்",
+  "zh-Hans": "有人在烧烤食物"
+ },
+ "women-4": {
+  "en": "Woman running an online store among boxes",
+  "ms": "Wanita menjalankan kedai dalam talian di celah kotak",
+  "ta": "பெட்டிகளுக்கு நடுவே இணையக் கடையை நடத்தும் பெண்",
+  "zh-Hans": "女子在成堆纸箱中经营网店"
+ },
+ "agriculture-3": {
+  "en": "Farmer in a plantation giving a thumbs up",
+  "ms": "Petani di ladang menunjukkan isyarat bagus",
+  "ta": "தோட்டத்தில் கட்டைவிரலை உயர்த்திக் காட்டும் விவசாயி",
+  "zh-Hans": "农民在种植园里竖起大拇指"
+ },
+ "agriculture-4": {
+  "en": "Farmers harvesting crops in a palm grove",
+  "ms": "Petani menuai hasil di kebun palma",
+  "ta": "பனைத் தோப்பில் அறுவடை செய்யும் விவசாயிகள்",
+  "zh-Hans": "农民在棕榈林里收获作物"
+ },
+ "agriculture-5": {
+  "en": "Lettuce fields on a hillside",
+  "ms": "Ladang salad di lereng bukit",
+  "ta": "மலைச்சரிவில் கீரைத் தோட்டங்கள்",
+  "zh-Hans": "山坡上的生菜田"
+ },
+ "agriculture-6": {
+  "en": "Farmers harvesting green vegetables",
+  "ms": "Petani menuai sayur hijau",
+  "ta": "பச்சைக் காய்கறிகளை அறுவடை செய்யும் விவசாயிகள்",
+  "zh-Hans": "农民在收割绿叶蔬菜"
+ },
+ "agriculture-7": {
+  "en": "Rows of plants on a farm",
+  "ms": "Barisan tanaman di sebuah ladang",
+  "ta": "பண்ணையில் வரிசையாக உள்ள செடிகள்",
+  "zh-Hans": "农场里成行的作物"
+ },
+ "agriculture-8": {
+  "en": "Rows of cabbages on a plantation",
+  "ms": "Barisan kubis di ladang",
+  "ta": "தோட்டத்தில் வரிசையாக முட்டைகோஸ்",
+  "zh-Hans": "种植园里成行的卷心菜"
+ },
+ "manufacturing-3": {
+  "en": "People working in a factory",
+  "ms": "Orang bekerja di dalam kilang",
+  "ta": "தொழிற்சாலையில் வேலை செய்யும் மக்கள்",
+  "zh-Hans": "人们在工厂里工作"
+ },
+ "manufacturing-4": {
+  "en": "Worker operating industrial machinery",
+  "ms": "Pekerja mengendalikan jentera industri",
+  "ta": "தொழில்துறை இயந்திரத்தை இயக்கும் தொழிலாளி",
+  "zh-Hans": "工人在操作工业机械"
+ },
+ "manufacturing-5": {
+  "en": "Machinery in a factory",
+  "ms": "Jentera di dalam kilang",
+  "ta": "தொழிற்சாலையில் இயந்திரங்கள்",
+  "zh-Hans": "工厂里的机器设备"
+ },
+ "manufacturing-6": {
+  "en": "Worker operating factory machinery",
+  "ms": "Pekerja mengendalikan mesin kilang",
+  "ta": "தொழிற்சாலை இயந்திரத்தை இயக்கும் தொழிலாளி",
+  "zh-Hans": "工人在操作工厂机器"
+ },
+ "manufacturing-7": {
+  "en": "Worker in a factory",
+  "ms": "Pekerja di dalam kilang",
+  "ta": "தொழிற்சாலையில் ஒரு தொழிலாளி",
+  "zh-Hans": "工厂里的工人"
+ },
+ "youth-3": {
+  "en": "Students studying on computers in a classroom",
+  "ms": "Pelajar belajar menggunakan komputer di dalam kelas",
+  "ta": "வகுப்பறையில் கணினிகளில் படிக்கும் மாணவர்கள்",
+  "zh-Hans": "学生们在教室里用电脑学习"
+ },
+ "youth-4": {
+  "en": "People looking at a laptop",
+  "ms": "Sekumpulan orang melihat skrin komputer riba",
+  "ta": "மடிக்கணினித் திரையைப் பார்க்கும் ஒரு குழு",
+  "zh-Hans": "一群人看着笔记本电脑屏幕"
+ },
+ "creative-1": {
+  "en": "Camera crew in a studio",
+  "ms": "Krew kamera di studio",
+  "ta": "ஸ்டுடியோவில் கேமரா குழு",
+  "zh-Hans": "摄影棚里的摄制组"
+ },
+ "creative-2": {
+  "en": "Director viewing a video",
+  "ms": "Pengarah menonton video",
+  "ta": "காணொளியைப் பார்க்கும் இயக்குநர்",
+  "zh-Hans": "导演在查看视频"
+ },
+ "creative-3": {
+  "en": "A cameraman recording a scene",
+  "ms": "Jurukamera merakam sebuah adegan",
+  "ta": "காட்சியைப் படம்பிடிக்கும் ஒளிப்பதிவாளர்",
+  "zh-Hans": "摄影师在拍摄场景"
+ },
+ "creative-4": {
+  "en": "Camera crew standing near camera equipment",
+  "ms": "Krew kamera berdiri berhampiran peralatan kamera",
+  "ta": "கேமரா உபகரணங்கள் அருகே நிற்கும் குழு",
+  "zh-Hans": "摄制组站在摄像设备旁"
+ },
+ "tech-3": {
+  "en": "Colleagues at desks using computers",
+  "ms": "Rakan sekerja di meja menggunakan komputer",
+  "ta": "மேசைகளில் கணினி பயன்படுத்தும் சக ஊழியர்கள்",
+  "zh-Hans": "同事们坐在办公桌前使用电脑"
+ },
+ "tech-4": {
+  "en": "Two developers working at computers",
+  "ms": "Dua pembangun perisian bekerja di komputer",
+  "ta": "கணினிகளில் வேலை செய்யும் இரு மென்பொருள் உருவாக்குநர்கள்",
+  "zh-Hans": "两名开发人员在电脑前工作"
+ },
+ "tech-5": {
+  "en": "A man and a woman talking about programming",
+  "ms": "Seorang lelaki dan wanita berbincang tentang pengaturcaraan",
+  "ta": "நிரலாக்கம் பற்றிப் பேசும் ஆணும் பெண்ணும்",
+  "zh-Hans": "一男一女在讨论编程"
+ },
+ "trade-5": {
+  "en": "Woman using a tablet for warehouse inventory",
+  "ms": "Wanita menggunakan tablet untuk inventori gudang",
+  "ta": "கிடங்குப் பொருள் இருப்புக்கு டேப்லெட் பயன்படுத்தும் பெண்",
+  "zh-Hans": "女子用平板电脑盘点仓库库存"
+ },
+ "tourism-5": {
+  "en": "Petronas Towers illuminated at night",
+  "ms": "Menara Berkembar Petronas diterangi pada waktu malam",
+  "ta": "இரவில் ஒளிரும் பெட்ரோனாஸ் கோபுரங்கள்",
+  "zh-Hans": "夜间灯光璀璨的双子塔"
+ },
+ "tourism-6": {
+  "en": "Aerial view of Kuala Lumpur on a clear day",
+  "ms": "Pemandangan udara Kuala Lumpur pada hari cerah",
+  "ta": "தெளிவான நாளில் கோலாலம்பூரின் வான்வழிக் காட்சி",
+  "zh-Hans": "晴天的吉隆坡鸟瞰图"
+ },
+ "tourism-7": {
+  "en": "Monorail in Kuala Lumpur seen from below",
+  "ms": "Monorel di Kuala Lumpur dilihat dari bawah",
+  "ta": "கீழிருந்து பார்க்கும் கோலாலம்பூர் ஒற்றைத் தண்டவாள ரயில்",
+  "zh-Hans": "从下方看到的吉隆坡单轨列车"
+ },
+ "tourism-8": {
+  "en": "Terengganu drawbridge",
+  "ms": "Jambatan angkat Terengganu",
+  "ta": "திரங்கானு தூக்குப்பாலம்",
+  "zh-Hans": "登嘉楼吊桥"
+ },
+ "tourism-9": {
+  "en": "Busy street scene in Kuala Lumpur",
+  "ms": "Suasana jalan yang sibuk di Kuala Lumpur",
+  "ta": "கோலாலம்பூரின் பரபரப்பான தெருக் காட்சி",
+  "zh-Hans": "吉隆坡繁忙的街景"
+ },
+ "women-7": {
+  "en": "Woman using a laptop in a cafe",
+  "ms": "Wanita menggunakan komputer riba di sebuah kafe",
+  "ta": "கஃபேயில் மடிக்கணினி பயன்படுத்தும் பெண்",
+  "zh-Hans": "女子在咖啡馆使用笔记本电脑"
+ },
+ "women-8": {
+  "en": "Professional woman in a hijab using a tablet at her desk",
+  "ms": "Wanita profesional berhijab menggunakan tablet di mejanya",
+  "ta": "மேசையில் டேப்லெட் பயன்படுத்தும் ஹிஜாப் அணிந்த தொழில்முறைப் பெண்",
+  "zh-Hans": "戴头巾的职业女性在办公桌前使用平板电脑"
+ },
+ "training-5": {
+  "en": "Team of workers in a meeting",
+  "ms": "Pasukan pekerja dalam mesyuarat",
+  "ta": "கூட்டத்தில் ஒரு தொழிலாளர் குழு",
+  "zh-Hans": "正在开会的工作团队"
+ },
+ "training-6": {
+  "en": "People learning about technology in a class",
+  "ms": "Orang belajar tentang teknologi dalam kelas",
+  "ta": "வகுப்பில் தொழில்நுட்பம் கற்கும் மக்கள்",
+  "zh-Hans": "人们在课堂上学习科技"
+ },
+ "training-7": {
+  "en": "Colleagues listening to a presentation",
+  "ms": "Rakan sekerja mendengar pembentangan",
+  "ta": "விளக்கவுரையைக் கேட்கும் சக ஊழியர்கள்",
+  "zh-Hans": "同事们在听演示"
+ }
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import map from '@/content/programme-photos.json';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PHOTOS, photoByKey, photoGroup } from '@/lib/opportunity-photos';
+import { PHOTOS, photoAlt, photoByKey } from '@/lib/opportunity-photos';
 import { programmePhotoKey, programmeSlug } from '@/lib/programme-photo-map';
 
 const entries = Object.entries((map as { programmes: Record<string, { photo: string; topical: boolean }> }).programmes);
@@ -25,11 +25,11 @@ describe('programme photograph map', () => {
   it('matches most programmes to their subject, not only to a type', () => {
     expect(entries.filter(([, v]) => v.topical).length).toBeGreaterThanOrEqual(120);
   });
-  it('keeps a licence register entry, every file size and a translated description for each photograph', () => {
+  it('keeps a licence register entry, every file size and a four-language description for each photograph', () => {
     const dir = path.join(import.meta.dirname, '..', '..', 'public', 'opportunity-photos');
     const credits = JSON.parse(fs.readFileSync(path.join(dir, 'credits.json'), 'utf8')) as { photos: Array<{ key: string; photographer: string; source: string; licence: string; licence_url: string }> };
     const all = Object.values(PHOTOS).flat();
-    expect(all.length).toBeGreaterThanOrEqual(100);
+    expect(all.length).toBeGreaterThanOrEqual(90);
     expect(credits.photos.map((p) => p.key).sort()).toEqual(all.map((p) => p.key).sort());
     const csv = fs.readFileSync(path.join(dir, 'credits.csv'), 'utf8').trim().split('\n');
     expect(csv.length - 1).toBe(all.length);
@@ -40,10 +40,21 @@ describe('programme photograph map', () => {
       for (const w of [480, 960, 1440]) for (const ext of ['avif', 'webp']) expect(fs.existsSync(path.join(dir, `${c.key}-${w}.${ext}`)), `${c.key}-${w}.${ext}`).toBe(true);
       expect(fs.statSync(path.join(dir, `${c.key}-480.webp`)).size, c.key).toBeLessThanOrEqual(120_000);
     }
-    const groups = new Set(all.map((p) => photoGroup(p.key)));
-    for (const l of ['en', 'ms', 'ta', 'zh-Hans']) {
-      const alt = (JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'messages', 'public', `${l}.json`), 'utf8')) as { pubopp: { photoAlt: Record<string, string> } }).pubopp.photoAlt;
-      for (const g of groups) expect(alt[g], `${l} ${g}`).toBeTruthy();
+    for (const p of all) {
+      for (const l of ['en', 'ms', 'ta', 'zh-Hans']) {
+        const text = photoAlt(p.key, l);
+        expect(text, `${l} ${p.key}`).toBeTruthy();
+        expect(text!.length, `${l} ${p.key}`).toBeGreaterThan(4);
+      }
+      expect(photoAlt(p.key, 'ms'), p.key).not.toBe(photoAlt(p.key, 'en'));
     }
+  });
+
+  it('uses no single-person portrait close-ups for programmes or fallbacks', () => {
+    const removed = ['women-3', 'women-5', 'women-6', 'youth-5', 'trade-3', 'trade-4', 'health-2', 'tech-6'];
+    const all = new Set(Object.values(PHOTOS).flat().map((p) => p.key));
+    for (const k of removed) expect(all.has(k), k).toBe(false);
+    const map = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'src', 'content', 'programme-photos.json'), 'utf8')) as { programmes: Record<string, { photo: string }> };
+    for (const [slug, v] of Object.entries(map.programmes)) expect(all.has(v.photo), slug).toBe(true);
   });
 });
