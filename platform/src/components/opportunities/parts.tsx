@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import StatusIndicator, { type IndicatorTone } from '@/components/shared/StatusIndicator';
 import { Link } from '@/i18n/navigation';
 import { coverSrcSet, coverUrl } from '@/lib/insights';
-import { photoByKey, photoFor, photoSrc } from '@/lib/opportunity-photos';
+import { photoAlt, photoByKey, photoFor, photoSrc } from '@/lib/opportunity-photos';
 import { daysLeft, opportunityState, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
 
 /* Icons: Lucide (ISC licence), inlined so no icon package is added. Decorative unless a label is given. */
@@ -59,7 +59,7 @@ export async function TypePhoto({ type, seed, text, photoKey, locale, cover, eag
       <picture>
         <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
         <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
-        <img src={photoSrc(ph.key, 960, 'webp')} alt="" width={960} height={540} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={photoSrc(ph.key, 960, 'webp')} alt={photoAlt(ph.key, locale) ?? ph.alt} width={960} height={540} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       </picture>
     </span>
   );

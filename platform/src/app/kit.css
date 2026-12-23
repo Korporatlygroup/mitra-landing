@@ -115,6 +115,8 @@
 @media (max-width: 639px) { .pagehead-actions { width: 100%; } .pagehead-actions .btn { flex: 1 1 auto; justify-content: center; } }
 .tabs-x { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); margin: 0 0 16px; scrollbar-width: none; }
 .tabs-x::-webkit-scrollbar { display: none; }
+/* Wide screens have room to show every tab: a long row wraps instead of hiding its first tabs behind a scroll. */
+@media (min-width: 900px) { .tabs-x { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; } }
 .tab-x { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; font-size: 0.875rem; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
 .tab-x:hover { color: var(--ink); }
 .tab-x[aria-current='page'] { color: var(--brand); border-bottom-color: var(--brand); }
@@ -532,3 +534,7 @@ input[type='file']::file-selector-button:hover { border-color: var(--brand); col
 
 /* A live-region .sr placed after wide flex content kept its static position at the right edge and widened the page by 15px at 390px. */
 .ws-main > .sr { left: 0; top: 0; }
+/* A programme picture across the top of a card (illustrative licensed photograph; see components/gov/ProgrammeMedia). */
+.pcard-media, .ocard-media { margin: -20px -20px 4px; border-radius: 12px 12px 0 0; overflow: hidden; }
+.pcard-media .xopp-media, .ocard-media .xopp-media { aspect-ratio: 16 / 7; }
+@media (max-width: 639px) { .pcard-media, .ocard-media { margin: -16px -16px 4px; } }

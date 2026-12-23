@@ -127,13 +127,13 @@
         "visit": "访问官方网站",
         "sections": "本页内容",
         "overview": "概述",
-        "support": "财务支持",
-        "for": "适用对象",
-        "eligibility": "已公布的资格条件",
+        "support": "福利与可资助用途",
+        "for": "谁可以申请",
+        "eligibility": "资格要求",
         "documents": "所需文件",
         "dates": "重要日期",
-        "howto": "申请说明",
-        "terms": "条款",
+        "howto": "如何申请",
+        "terms": "重要条件",
         "sourceTitle": "官方来源",
         "related": "相关机遇",
         "missingTitle": "提供机构未公布",
@@ -163,7 +163,14 @@
         "noAction": "暂无获批的操作链接。请向官方提供机构查询最新说明。",
         "back": "所有机遇",
         "sectors": "行业",
-        "published": "发布日期"
+        "published": "发布日期",
+        "photoCaption": "示意图片。摄影：{name}，来自 {site}。",
+        "activities": "符合条件的用途",
+        "steps": "申请步骤",
+        "daysLeft": "还剩 {n} 天",
+        "limitedTo": "仅限",
+        "docsProgress": "{total} 份文件中已备好 {done} 份",
+        "docsHint": "备好一份文件就勾选一份。勾选记录只保存在此设备上。"
       },
       "prov": {
         "agency": "由机构发布",
@@ -238,7 +245,8 @@
         "browse": "浏览所有计划",
         "disclaimer": "此结果仅供参考。资格与批准由相关机构决定。",
         "yourAnswers": "您的答案"
-      }
+      },
+      "recent": "最近浏览"
     }
   }
 }

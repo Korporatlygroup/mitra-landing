@@ -7,6 +7,7 @@ import type { MatchResult } from '@/lib/gov-matching';
 import type { Reason } from '@/lib/gov-relevance';
 import { categoryOf, publicStatus, type Category } from '@/lib/gov-status';
 import { formatRm, textLang } from '@/lib/gov-ui';
+import ProgrammeMedia, { mediaType } from './ProgrammeMedia';
 import StatusBadge from './StatusBadge';
 import type { GovProgrammeRow } from '@/server/services/gov';
 
@@ -58,6 +59,9 @@ export default async function ProgrammeCard({
   const to = `/business-help/${p.slug}${orgId ? `?org=${orgId}` : ''}`;
   return (
     <li className="ocard pcard" data-programme={p.slug}>
+      <div className="pcard-media">
+        <ProgrammeMedia type={mediaType('grant', p.funding_type)} path={`/business-help/${p.slug}`} title={p.name} summary={p.summary} provider={p.agency_name} locale={locale} />
+      </div>
       <div className="pcard-head">
         <span className="pcard-ico" aria-hidden="true">
           <Icon name={ICONS[category]} size={20} />

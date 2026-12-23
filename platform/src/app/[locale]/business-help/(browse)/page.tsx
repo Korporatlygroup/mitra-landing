@@ -7,6 +7,7 @@ import { MembershipGate } from '@/components/opportunities/parts';
 import ActiveFilterChips, { type Chip } from '@/components/shared/ActiveFilterChips';
 import EmptyState from '@/components/shared/EmptyState';
 import ErrorState from '@/components/shared/ErrorState';
+import { RecentList } from '@/components/gov/RecentlyViewed';
 import PageHeader from '@/components/shared/PageHeader';
 import Pagination from '@/components/shared/Pagination';
 import SearchFilterToolbar, { FilterSelect } from '@/components/shared/SearchFilterToolbar';
@@ -234,6 +235,8 @@ export default async function BusinessHelpHome({
           </>
         }
       />
+
+      <RecentList locale={locale} title={t('hub.recent')} />
 
       <LatestOpportunities locale={locale} />
 

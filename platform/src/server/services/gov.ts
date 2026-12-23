@@ -45,6 +45,11 @@ export interface GovProgrammeDetail {
   is_stale: boolean;
   last_checked_at: string | null;
   last_verified_at: string | null;
+  /**
+   * Reviewed plain-language content the agency data does not carry (what the programme gives, the application steps, extra conditions).
+   * Absent until the additive `gov_programme_content` table is applied; the page shows these sections only when they exist.
+   */
+  content?: { benefits?: string[]; steps?: string[]; conditions?: string[] } | null;
   data: {
     name: string;
     description?: string;
