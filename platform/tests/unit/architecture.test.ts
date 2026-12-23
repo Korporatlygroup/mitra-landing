@@ -84,6 +84,8 @@ describe('privileged (service-role) boundary', () => {
       'registerListingMedia',
       'registerBizProductMedia',
       'registerUserAvatar',
+      // Billplz payments (three whitelisted RPCs, service role only)
+      'paymentRpc',
     ]);
   });
 

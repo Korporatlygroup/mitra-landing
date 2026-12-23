@@ -984,7 +984,11 @@
     "category_other_required": "Anda memilih \"Lain-lain\". Sila nyatakan apa ia (sekurang-kurangnya 2 aksara).",
     "invalid_category_other": "Terangkan \"Lain-lain\" dalam 2 hingga 80 aksara pada satu baris.",
     "pending_change": "Satu perubahan bagi program ini sedang menunggu semakan. Putuskan perkara itu dahulu.",
-    "page_not_opened": "Buka laman rasmi dan tandakan kotak sebelum mengesahkan."
+    "page_not_opened": "Buka laman rasmi dan tandakan kotak sebelum mengesahkan.",
+    "invalid_plan": "Pelan ini tidak boleh dibayar.",
+    "payment_not_pending": "Pembayaran ini telah dimulakan.",
+    "payment_not_found": "Kami tidak menemui pembayaran ini.",
+    "amount_mismatch": "Jumlah yang dibayar tidak sepadan dengan pembayaran ini."
   },
   "consent": {
     "title": "Semak dan terima terma serta privasi",

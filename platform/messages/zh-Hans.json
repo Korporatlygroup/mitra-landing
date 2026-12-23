@@ -976,7 +976,11 @@
   "category_other_required": "您选择了“其他”。请说明具体内容（至少 2 个字符）。",
   "invalid_category_other": "请用 2 至 80 个字符、单行描述“其他”。",
   "pending_change": "此计划有一项更改正在等待审核，请先处理。",
-  "page_not_opened": "请先打开官方页面并勾选复选框，再确认。"
+  "page_not_opened": "请先打开官方页面并勾选复选框，再确认。",
+  "invalid_plan": "此方案无法付款。",
+  "payment_not_pending": "此付款已经发起。",
+  "payment_not_found": "找不到此付款。",
+  "amount_mismatch": "支付金额与此付款不符。"
  },
  "consent": {
   "title": "查看并接受条款与隐私声明",

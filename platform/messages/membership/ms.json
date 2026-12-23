@@ -77,5 +77,19 @@
   "noOrgAction": "Ke perniagaan",
   "viewOnly": "Hanya pemilik dan pengurus perniagaan boleh mengubah pengebilan. Anda boleh melihatnya di sini.",
   "stub": "Tindakan pengebilan belum disambungkan."
+ },
+ "membershipPay": {
+  "title": "Bayar keahlian anda",
+  "body": "Bayar RM{price} untuk satu tahun Keahlian Pengasas. Anda akan melengkapkan pembayaran di halaman Billplz.",
+  "button": "Bayar RM{price}",
+  "unavailable": "Pembayaran tidak tersedia sekarang. Tiada caj dikenakan. Sila cuba lagi kemudian.",
+  "notAllowed": "Hanya pemilik perniagaan atau pengurus boleh membayar keahlian.",
+  "statusTitle": "Status pembayaran",
+  "status_pending": "Kami sedang menunggu pengesahan daripada Billplz. Halaman ini akan menunjukkan keputusan setelah pembayaran disahkan. Muat semula sebentar lagi.",
+  "status_paid": "Pembayaran diterima. Keahlian anda aktif.",
+  "status_failed": "Pembayaran tidak dapat dimulakan. Tiada caj dikenakan.",
+  "status_expired": "Bil ini telah dibatalkan atau tamat tempoh. Tiada caj dikenakan.",
+  "notFound": "Kami tidak menemui pembayaran ini.",
+  "back": "Kembali ke Keahlian & Bil"
  }
 }

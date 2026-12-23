@@ -312,6 +312,7 @@ export const AREA_PATHS: Record<string, string[]> = {
     "ws.workspace"
   ],
   "settings": [
+    "@actions",
     "orgs.create",
     "ws.collapse",
     "ws.notifications",
