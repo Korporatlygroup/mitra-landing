@@ -201,7 +201,9 @@
       "verificationNote": "Daripada semakan dokumen. Berasingan daripada kelengkapan profil dan penerbitan.",
       "previousDecisions": "Keputusan terdahulu",
       "reviewPending": "Menunggu semakan",
-      "reviewFlagged": "Ditandakan"
+      "reviewFlagged": "Ditandakan",
+      "noMatch": "Tiada padanan untuk “{q}” di sini. Ia mungkin berada di tab lain, jadi semak tab tersebut atau kosongkan carian.",
+      "lastDecision": "Keputusan terkini: {what}"
     }
   }
 }

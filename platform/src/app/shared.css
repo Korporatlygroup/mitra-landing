@@ -307,6 +307,8 @@
 .adm-find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 4px 0 14px; }
 .adm-find .sft { flex: 1 1 22rem; max-width: 34rem; }
 .adm-find .adm-count { margin: 0; }
+.adm-find .adm-nomatch { flex: 1 1 100%; margin: 0; font-size: 0.875rem; color: var(--warn-text, #4a3608); background: var(--warn-bg, #fffbeb); border: 1px solid var(--warn-line, #fde68a); border-radius: 8px; padding: 0.5rem 0.75rem; }
+.adm-lastdecision { margin: 0.5rem 0 0; font-weight: 600; }
 .adm-tabs-gap { margin-bottom: 12px; }
 /* Review panes: sections as cards (information, evidence, decision, previous decisions) */
 .adm-pane { display: flex; flex-direction: column; gap: 14px; }

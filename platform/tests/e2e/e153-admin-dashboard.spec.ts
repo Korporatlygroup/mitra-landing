@@ -44,6 +44,8 @@ test('E153 admin dashboard links to real queues, lists can be searched, and the 
   await expect(page.getByRole('status').filter({ hasText: /\b1\b/ })).toBeVisible();
   await page.goto(`/en/admin/listings?q=${tag}zzzz`);
   await expect(page.locator('tbody tr')).toHaveCount(0);
+  // An empty search says what was searched and where else to look, instead of a bare empty table.
+  await expect(page.locator('.adm-nomatch')).toContainText(`${tag}zzzz`);
 
   // Review page: completeness, verification and publication are three separate statuses.
   await page.goto(`/en/admin/listings/${seller.orgId}`);

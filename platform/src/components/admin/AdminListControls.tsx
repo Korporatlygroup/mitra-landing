@@ -21,6 +21,11 @@ export async function AdminSearch({ locale, action, q, total, keep = {} }: { loc
           </>
         ) : null}
       </p>
+      {q && total === 0 ? (
+        <p className="adm-nomatch" role="status">
+          {t('noMatch', { q })}
+        </p>
+      ) : null}
     </div>
   );
 }

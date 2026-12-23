@@ -201,7 +201,9 @@
       "verificationNote": "来自文件审核，与资料完整度和发布状态相互独立。",
       "previousDecisions": "过往决定",
       "reviewPending": "等待审核",
-      "reviewFlagged": "已标记"
+      "reviewFlagged": "已标记",
+      "noMatch": "此处没有与“{q}”匹配的内容。它可能在其他标签页中，请查看或清除搜索。",
+      "lastDecision": "最新决定：{what}"
     }
   }
 }

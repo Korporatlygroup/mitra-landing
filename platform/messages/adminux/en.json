@@ -201,7 +201,9 @@
       "verificationNote": "From the document review. Separate from profile completeness and publication.",
       "previousDecisions": "Previous decisions",
       "reviewPending": "Waiting for review",
-      "reviewFlagged": "Flagged"
+      "reviewFlagged": "Flagged",
+      "noMatch": "No match for “{q}” here. It may be in another tab, so check those or clear the search.",
+      "lastDecision": "Latest decision: {what}"
     }
   }
 }

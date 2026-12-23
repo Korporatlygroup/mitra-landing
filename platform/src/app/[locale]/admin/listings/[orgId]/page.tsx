@@ -147,6 +147,11 @@ export default async function AdminListingReviewPage({ params }: { params: Promi
           ) : (
             <section>
               <p style={{ margin: 0 }}>{t('adminList.nothingPending')}</p>
+              {events[0] ? (
+                <p className="adm-lastdecision" data-testid="last-decision">
+                  {ta('lastDecision', { what: `${t(`listing.events.${events[0].event}`)}${events[0].details?.reason ? `: ${events[0].details.reason}` : ''}` })}
+                </p>
+              ) : null}
             </section>
           )}
 
