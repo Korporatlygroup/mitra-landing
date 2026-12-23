@@ -347,12 +347,6 @@
   "ta": "மருத்துவமனையில் மூதாட்டியைப் பரிசோதிக்கும் சுகாதாரப் பணியாளர்",
   "zh-Hans": "医护人员在诊所为老年妇女检查"
  },
- "health-3": {
-  "en": "A nurse talking with a patient",
-  "ms": "Seorang jururawat berbual dengan pesakit",
-  "ta": "நோயாளியுடன் பேசும் செவிலியர்",
-  "zh-Hans": "护士与病人交谈"
- },
  "health-4": {
   "en": "Two healthcare workers in conversation",
   "ms": "Dua pekerja penjagaan kesihatan sedang berbual",
@@ -538,18 +532,6 @@
   "ms": "Suasana jalan yang sibuk di Kuala Lumpur",
   "ta": "கோலாலம்பூரின் பரபரப்பான தெருக் காட்சி",
   "zh-Hans": "吉隆坡繁忙的街景"
- },
- "women-7": {
-  "en": "Woman using a laptop in a cafe",
-  "ms": "Wanita menggunakan komputer riba di sebuah kafe",
-  "ta": "கஃபேயில் மடிக்கணினி பயன்படுத்தும் பெண்",
-  "zh-Hans": "女子在咖啡馆使用笔记本电脑"
- },
- "women-8": {
-  "en": "Professional woman in a hijab using a tablet at her desk",
-  "ms": "Wanita profesional berhijab menggunakan tablet di mejanya",
-  "ta": "மேசையில் டேப்லெட் பயன்படுத்தும் ஹிஜாப் அணிந்த தொழில்முறைப் பெண்",
-  "zh-Hans": "戴头巾的职业女性在办公桌前使用平板电脑"
  },
  "training-5": {
   "en": "Team of workers in a meeting",

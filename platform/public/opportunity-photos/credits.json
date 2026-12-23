@@ -994,23 +994,6 @@
       ]
     },
     {
-      "key": "health-3",
-      "alt": "A nurse talking with a patient",
-      "photographer": "Tima Miroshnichenko",
-      "source": "https://www.pexels.com/photo/6010859/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "health-3-480.avif",
-        "health-3-480.webp",
-        "health-3-960.avif",
-        "health-3-960.webp",
-        "health-3-1440.avif",
-        "health-3-1440.webp"
-      ]
-    },
-    {
       "key": "health-4",
       "alt": "Two healthcare workers in conversation",
       "photographer": "Thirdman",
@@ -1535,40 +1518,6 @@
         "tourism-9-960.webp",
         "tourism-9-1440.avif",
         "tourism-9-1440.webp"
-      ]
-    },
-    {
-      "key": "women-7",
-      "alt": "Woman using a laptop in a cafe",
-      "photographer": "Beyzanur K.",
-      "source": "https://www.pexels.com/photo/17609710/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "women-7-480.avif",
-        "women-7-480.webp",
-        "women-7-960.avif",
-        "women-7-960.webp",
-        "women-7-1440.avif",
-        "women-7-1440.webp"
-      ]
-    },
-    {
-      "key": "women-8",
-      "alt": "Professional woman in a hijab using a tablet at her desk",
-      "photographer": "Jaya Santoso",
-      "source": "https://www.pexels.com/photo/35528546/",
-      "site": "pexels",
-      "licence": "Pexels License",
-      "licence_url": "https://www.pexels.com/license/",
-      "files": [
-        "women-8-480.avif",
-        "women-8-480.webp",
-        "women-8-960.avif",
-        "women-8-960.webp",
-        "women-8-1440.avif",
-        "women-8-1440.webp"
       ]
     },
     {

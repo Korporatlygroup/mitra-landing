@@ -27,7 +27,7 @@
    "topical": true
   },
   "automation-capital-allowance-682a1039": {
-   "photo": "manufacturing-2",
+   "photo": "manufacturing-3",
    "topic": "manufacturing",
    "topical": true
   },
@@ -37,12 +37,12 @@
    "topical": true
   },
   "bantuan-peralatan-perniagaan-54afdf20": {
-   "photo": "manufacturing-3",
+   "photo": "manufacturing-4",
    "topic": "manufacturing",
    "topical": true
   },
   "bantuan-sme-up-2026-488ec34e": {
-   "photo": "manufacturing-4",
+   "photo": "manufacturing-5",
    "topic": "manufacturing",
    "topical": true
   },
@@ -97,7 +97,7 @@
    "topical": true
   },
   "bumiputera-expansion-and-catalyst-fund-5b773112": {
-   "photo": "community-3",
+   "photo": "resource-1",
    "topic": "funding-general",
    "topical": false
   },
@@ -107,12 +107,12 @@
    "topical": true
   },
   "bumiputera-sabah-sarawak-scale-up-fund-3f7ddac7": {
-   "photo": "community-4",
+   "photo": "resource-3",
    "topic": "funding-general",
    "topical": false
   },
   "bumiputera-strategic-acquisition-fund-8bf97c9b": {
-   "photo": "community-5",
+   "photo": "resource-2",
    "topic": "funding-general",
    "topical": false
   },
@@ -142,7 +142,7 @@
    "topical": true
   },
   "dana-khas-pemerkasaan-wanita-india-c7704449": {
-   "photo": "women-7",
+   "photo": "women-2",
    "topic": "women",
    "topical": true
   },
@@ -157,24 +157,24 @@
    "topical": true
   },
   "digital-content-grant-2026-marketing-commercialisation-grant-520dc7c5": {
-   "photo": "creative-1",
-   "topic": "creative",
+   "photo": "tech-1",
+   "topic": "tech",
    "topical": true
   },
   "digital-content-grant-2026-mega-grant-b8d97075": {
-   "photo": "creative-2",
-   "topic": "creative",
+   "photo": "tech-2",
+   "topic": "tech",
    "topical": true
   },
   "digital-infrastructure-high-impact-sectors-programme-3eb7b17c": {
-   "photo": "construction-1",
-   "topic": "construction",
+   "photo": "tech-3",
+   "topic": "tech",
    "topical": true
   },
   "e-rehal-ab548ac9": {
-   "photo": "resource-1",
-   "topic": "general",
-   "topical": false
+   "photo": "food-2",
+   "topic": "food",
+   "topical": true
   },
   "export-leap-scheme-4a246d62": {
    "photo": "trade-5",
@@ -197,62 +197,62 @@
    "topical": true
   },
   "geran-sejahtera-madani-67642a34": {
-   "photo": "training-5",
+   "photo": "resource-4",
    "topic": "financing",
    "topical": true
   },
   "geran-sejahtera-madani-announced-in-budget-2027--dffffc": {
-   "photo": "training-7",
+   "photo": "community-3",
    "topic": "financing",
    "topical": true
   },
   "geran-sokongan-sektor-kebudayaan-2026-4dce76fa": {
+   "photo": "arts-1",
+   "topic": "arts",
+   "topical": true
+  },
+  "geran-sokongan-sektor-pelancongan-2026-7f64b132": {
    "photo": "tourism-1",
    "topic": "tourism",
    "topical": true
   },
-  "geran-sokongan-sektor-pelancongan-2026-7f64b132": {
-   "photo": "tourism-2",
-   "topic": "tourism",
-   "topical": true
-  },
   "geran-usahawan-bangsa-johor-2023-c5aebe02": {
-   "photo": "financing-1",
+   "photo": "community-4",
    "topic": "funding-general",
    "topical": false
   },
   "geran-usahawan-perak-sejahtera-2026-gerak--9995ae63": {
-   "photo": "financing-2",
+   "photo": "community-5",
    "topic": "funding-general",
    "topical": false
   },
   "geran-usahawan-perak-sejahtera-2026-gerak-9694afba": {
-   "photo": "financing-3",
+   "photo": "financing-2",
    "topic": "funding-general",
    "topical": false
   },
   "gita-project-for-business-purposes-budget-2027-revision--84aa234c": {
-   "photo": "resource-2",
+   "photo": "resource-1",
    "topic": "general",
    "topical": false
   },
   "global-accelerator-programme-2025-1b773d1f": {
-   "photo": "tech-1",
+   "photo": "tech-4",
    "topic": "tech",
    "topical": true
   },
   "global-services-hub-incentive-2027-enhancement-a082f28b": {
-   "photo": "financing-4",
+   "photo": "financing-1",
    "topic": "funding-general",
    "topical": false
   },
   "go-digital-sarawak-aae6aa1d": {
-   "photo": "tech-2",
+   "photo": "tech-5",
    "topic": "tech",
    "topical": true
   },
   "government-guarantee-scheme-madani-2026-ec4af5f0": {
-   "photo": "community-3",
+   "photo": "financing-3",
    "topic": "financing",
    "topical": true
   },
@@ -272,8 +272,8 @@
    "topical": true
   },
   "halal-green-lane-5a379acc": {
-   "photo": "energy-1",
-   "topic": "energy",
+   "photo": "food-3",
+   "topic": "food",
    "topical": true
   },
   "hrd-corp-claimable-courses-bff4d829": {
@@ -282,7 +282,7 @@
    "topical": true
   },
   "i-mesra-2956c402": {
-   "photo": "community-4",
+   "photo": "financing-4",
    "topic": "financing",
    "topical": true
   },
@@ -292,22 +292,22 @@
    "topical": true
   },
   "industrial-training-scheme-2c4ccd65": {
-   "photo": "manufacturing-5",
-   "topic": "manufacturing",
+   "photo": "training-4",
+   "topic": "training",
    "topical": true
   },
   "insentif-khemah-usahawan-mikro-fb42baee": {
-   "photo": "community-5",
+   "photo": "resource-3",
    "topic": "financing",
    "topical": true
   },
   "invest-malaysia-facilitation-centre-9920aa8d": {
-   "photo": "training-5",
+   "photo": "resource-2",
    "topic": "funding-general",
    "topical": false
   },
   "islamic-working-capital-project-financing-b2bae708": {
-   "photo": "training-7",
+   "photo": "resource-4",
    "topic": "financing",
    "topical": true
   },
@@ -317,12 +317,12 @@
    "topical": true
   },
   "js-sez-global-services-hub-2a6912da": {
-   "photo": "resource-3",
+   "photo": "training-6",
    "topic": "general",
    "topical": false
   },
   "js-sez-nimp-cosif-scheme-1f7011ce": {
-   "photo": "financing-1",
+   "photo": "community-3",
    "topic": "funding-general",
    "topical": false
   },
@@ -332,47 +332,47 @@
    "topical": true
   },
   "kasihnita-single-mothers-programme-2026-ae5c17": {
-   "photo": "women-8",
-   "topic": "women",
-   "topical": true
-  },
-  "kirana-income-generation-skills-programme-2026-f441e1": {
    "photo": "women-1",
    "topic": "women",
    "topical": true
   },
+  "kirana-income-generation-skills-programme-2026-f441e1": {
+   "photo": "training-5",
+   "topic": "training",
+   "topical": true
+  },
   "local-acceleration-and-growth-programme-1040d154": {
-   "photo": "tech-3",
+   "photo": "tech-1",
    "topic": "tech",
    "topical": true
   },
   "madani-development-programme-2-0-4730d694": {
-   "photo": "financing-2",
+   "photo": "community-4",
    "topic": "financing",
    "topical": true
   },
   "madani-infrastructure-programme-3edb988c": {
-   "photo": "construction-2",
+   "photo": "construction-1",
    "topic": "construction",
    "topical": true
   },
   "maju-usahawan-madani-3-0-9061ffd9": {
-   "photo": "training-4",
+   "photo": "training-7",
    "topic": "training",
    "topical": true
   },
   "malaysia-digital-acceleration-grant-artificial-intelligence-3ce650ba": {
-   "photo": "tech-4",
+   "photo": "tech-3",
    "topic": "tech",
    "topical": true
   },
   "malaysia-digital-tax-incentive-expansion-44d2d985": {
-   "photo": "tech-5",
+   "photo": "tech-4",
    "topic": "tech",
    "topical": true
   },
   "malaysia-digital-tax-incentive-new-investment-79df4dd5": {
-   "photo": "tech-1",
+   "photo": "tech-2",
    "topic": "tech",
    "topical": true
   },
@@ -392,22 +392,22 @@
    "topical": true
   },
   "mempersijilkan-halal-500-usahawan-muslim-23a16abf": {
-   "photo": "food-2",
+   "photo": "food-4",
    "topic": "food",
    "topical": true
   },
   "micro-brief-i-22f911c2": {
-   "photo": "financing-3",
+   "photo": "community-5",
    "topic": "financing",
    "topical": true
   },
   "myabe-nimp-cosif-scheme-50decf36": {
-   "photo": "financing-4",
+   "photo": "financing-1",
    "topic": "funding-general",
    "topical": false
   },
   "mycif-environmental-social-impact-scheme-f6ff7ca1": {
-   "photo": "community-3",
+   "photo": "financing-2",
    "topic": "funding-general",
    "topical": false
   },
@@ -417,7 +417,7 @@
    "topical": true
   },
   "mycif-general-msme-scheme-2e2ab164": {
-   "photo": "community-4",
+   "photo": "financing-3",
    "topic": "funding-general",
    "topical": false
   },
@@ -427,22 +427,22 @@
    "topical": true
   },
   "myfuturejobs-employer-services-813f5858": {
-   "photo": "training-6",
+   "photo": "training-1",
    "topic": "training",
    "topical": true
   },
   "mysmelady-3-0-announced-in-budget-2027--044e7a": {
-   "photo": "women-2",
-   "topic": "women",
-   "topical": true
-  },
-  "mysmelady-3-0-d4f74277": {
    "photo": "women-4",
    "topic": "women",
    "topical": true
   },
+  "mysmelady-3-0-d4f74277": {
+   "photo": "women-1",
+   "topic": "women",
+   "topical": true
+  },
   "national-energy-transition-facility-ee1f442b": {
-   "photo": "energy-2",
+   "photo": "energy-1",
    "topic": "energy",
    "topical": true
   },
@@ -457,37 +457,37 @@
    "topical": true
   },
   "nimp-strategic-co-investment-fund-fd77b214": {
-   "photo": "community-5",
+   "photo": "financing-4",
    "topic": "funding-general",
    "topical": false
   },
   "pembiayaan-prosper-41a05404": {
-   "photo": "training-5",
+   "photo": "resource-1",
    "topic": "financing",
    "topical": true
   },
   "pembiayaan-tabung-modal-pusingan-tmpskm--8cb9e88e": {
-   "photo": "community-2",
-   "topic": "community",
+   "photo": "resource-3",
+   "topic": "financing",
    "topical": true
   },
   "penandaan-logo-buatan-malaysia-1fcdf17d": {
-   "photo": "resource-4",
+   "photo": "resource-2",
    "topic": "general",
    "topical": false
   },
   "productivity-for-shared-prosperity-program-1d129bde": {
-   "photo": "training-1",
+   "photo": "training-2",
    "topic": "training",
    "topical": true
   },
   "program-bantuan-geran-startup-accelerator-untuk-usahawan-masyarakat-india-b40-m40-uyarvu-madani-6c9a8742": {
-   "photo": "tech-2",
+   "photo": "training-4",
    "topic": "tech",
    "topical": true
   },
   "program-didik-usahawan-bangsa-johor-2df70bc7": {
-   "photo": "training-2",
+   "photo": "training-3",
    "topic": "training",
    "topical": true
   },
@@ -497,22 +497,22 @@
    "topical": true
   },
   "program-insentif-kepada-usahawan-kantin-sekolah-agama-kerajaan-johor-sakj--de893a75": {
-   "photo": "training-7",
+   "photo": "resource-4",
    "topic": "funding-general",
    "topical": false
   },
   "program-itekad-jayadiri-lznk-8931367b": {
-   "photo": "community-1",
-   "topic": "community",
-   "topical": true
-  },
-  "program-komuniti-koperasi-india-bakti-madani--8e6db576": {
    "photo": "community-2",
    "topic": "community",
    "topical": true
   },
+  "program-komuniti-koperasi-india-bakti-madani--8e6db576": {
+   "photo": "community-1",
+   "topic": "community",
+   "topical": true
+  },
   "program-mamacare-844d9887": {
-   "photo": "health-3",
+   "photo": "health-4",
    "topic": "health",
    "topical": true
   },
@@ -522,12 +522,12 @@
    "topical": true
   },
   "program-pembiayaan-usahawan-mikro-64509813": {
-   "photo": "agriculture-3",
-   "topic": "agriculture",
+   "photo": "community-3",
+   "topic": "financing",
    "topical": true
   },
   "program-pengembangan-produk-meh-sapot-lokal-1bbcdf6f": {
-   "photo": "financing-1",
+   "photo": "community-4",
    "topic": "funding-general",
    "topical": false
   },
@@ -537,7 +537,7 @@
    "topical": true
   },
   "program-usahawan-teknikal-dan-vokasional-58a1d120": {
-   "photo": "training-3",
+   "photo": "training-5",
    "topic": "training",
    "topical": true
   },
@@ -547,22 +547,22 @@
    "topical": true
   },
   "renewable-energy-transition-programme-0cee5652": {
-   "photo": "energy-3",
+   "photo": "energy-2",
    "topic": "energy",
    "topical": true
   },
   "rizq-desa-2026-aeec2d0c": {
-   "photo": "community-1",
+   "photo": "community-2",
    "topic": "community",
    "topical": true
   },
   "sarawak-micro-credit-scheme-type-1-68a97bed": {
-   "photo": "financing-2",
+   "photo": "community-5",
    "topic": "financing",
    "topical": true
   },
   "sarawak-micro-credit-scheme-type-2-0e9a7582": {
-   "photo": "financing-3",
+   "photo": "financing-1",
    "topic": "financing",
    "topical": true
   },
@@ -572,7 +572,7 @@
    "topical": true
   },
   "semiconductor-scheme-13c1d742": {
-   "photo": "manufacturing-2",
+   "photo": "manufacturing-3",
    "topic": "manufacturing",
    "topical": true
   },
@@ -582,67 +582,67 @@
    "topical": true
   },
   "sistem-maklumat-usahawan-pahang-db4a2e85": {
-   "photo": "resource-1",
+   "photo": "training-6",
    "topic": "general",
    "topical": false
   },
   "skim-agihan-program-peningkatan-ekonomi-asnaf-85bafbdd": {
-   "photo": "financing-4",
+   "photo": "financing-2",
    "topic": "funding-general",
    "topical": false
   },
   "skim-bantuan-latihan-6d013ee9": {
-   "photo": "training-4",
+   "photo": "training-7",
    "topic": "training",
    "topical": true
   },
   "skim-pembangunan-usahawan-masyarakat-india-436b2293": {
-   "photo": "community-3",
+   "photo": "financing-4",
    "topic": "financing",
    "topical": true
   },
   "skim-pembangunan-usahawan-masyarakat-india-spumi--b6fb97": {
-   "photo": "community-4",
+   "photo": "resource-1",
    "topic": "financing",
    "topical": true
   },
   "skim-pembiayaan-kewangan-usahawan-mikro-negeri-kelantan-b943aa20": {
-   "photo": "community-5",
+   "photo": "financing-3",
    "topic": "financing",
    "topical": true
   },
   "skim-pembiayaan-kewangan-usahawan-mikro-negeri-pahang-fd209ef2": {
-   "photo": "training-5",
+   "photo": "resource-3",
    "topic": "financing",
    "topical": true
   },
   "skim-pembiayaan-peningkatan-perniagaan-terengganu-84f62d5c": {
-   "photo": "community-2",
-   "topic": "community",
+   "photo": "resource-2",
+   "topic": "financing",
    "topical": true
   },
   "skim-pembiayaan-perniagaan-khas-wanita-ab317192": {
-   "photo": "women-7",
+   "photo": "women-2",
    "topic": "women",
    "topical": true
   },
   "skim-pembiayaan-tekun-niaga-0d0650d7": {
-   "photo": "training-7",
+   "photo": "resource-4",
    "topic": "financing",
    "topical": true
   },
   "skim-pembiayaan-vanigham-a757626c": {
-   "photo": "financing-1",
+   "photo": "community-3",
    "topic": "financing",
    "topical": true
   },
   "skim-pinjaman-harapan-fe238a35": {
-   "photo": "financing-2",
+   "photo": "community-4",
    "topic": "financing",
    "topical": true
   },
   "skim-pinjaman-industri-kecil-dan-sederhana-6a9c75cc": {
-   "photo": "manufacturing-3",
+   "photo": "manufacturing-4",
    "topic": "manufacturing",
    "topical": true
   },
@@ -657,27 +657,27 @@
    "topical": true
   },
   "smart-manufacturing-scheme-3650a4a5": {
-   "photo": "manufacturing-4",
+   "photo": "manufacturing-5",
    "topic": "manufacturing",
    "topical": true
   },
   "sme-bank-vanigham-financing-scheme-b6c977": {
-   "photo": "financing-3",
+   "photo": "community-5",
    "topic": "financing",
    "topical": true
   },
   "sme-stabilisation-relief-facility-dc58b233": {
-   "photo": "financing-4",
+   "photo": "financing-2",
    "topic": "financing",
    "topical": true
   },
   "solar-accelerated-transition-action-programme-80cd19b0": {
-   "photo": "energy-4",
+   "photo": "energy-3",
    "topic": "energy",
    "topical": true
   },
   "special-fund-for-tourism-bc92fc01": {
-   "photo": "tourism-3",
+   "photo": "tourism-2",
    "topic": "tourism",
    "topical": true
   },
@@ -687,52 +687,52 @@
    "topical": true
   },
   "sustainable-development-transition-programme-0eae7da4": {
-   "photo": "energy-1",
+   "photo": "energy-4",
    "topic": "energy",
    "topical": true
   },
   "tabung-usahawan-negeri-sembilan-53d65563": {
-   "photo": "community-3",
+   "photo": "financing-1",
    "topic": "funding-general",
    "topical": false
   },
   "tabung-usahawan-tani-negeri-pulau-pinang-ee359201": {
-   "photo": "agriculture-4",
+   "photo": "agriculture-3",
    "topic": "agriculture",
    "topical": true
   },
   "tawaran-penyewaan-premis-niaga-medan-selera-tanjung-purun-2e40247b": {
-   "photo": "community-4",
-   "topic": "funding-general",
-   "topical": false
+   "photo": "food-5",
+   "topic": "food",
+   "topical": true
   },
   "technology-adoption-fund-6afdbf42": {
-   "photo": "tech-3",
+   "photo": "tech-5",
    "topic": "tech",
    "topical": true
   },
   "tekun-niaga-financing-bumiputera--966dc6": {
-   "photo": "community-5",
+   "photo": "financing-3",
    "topic": "financing",
    "topical": true
   },
   "tekun-spumi-financing-20bbe6": {
-   "photo": "training-5",
+   "photo": "financing-4",
    "topic": "financing",
    "topical": true
   },
   "tekun-women-entrepreneur-financing-scheme-skim-pembiayaan-usahawan-wanita--d9f8a2": {
-   "photo": "women-8",
+   "photo": "women-4",
    "topic": "women",
    "topical": true
   },
   "tourism-infrastructure-programme-8a48954a": {
-   "photo": "tourism-4",
+   "photo": "tourism-3",
    "topic": "tourism",
    "topical": true
   },
   "tourism-programme-0bacb151": {
-   "photo": "tourism-5",
+   "photo": "tourism-4",
    "topic": "tourism",
    "topical": true
   },
@@ -742,13 +742,13 @@
    "topical": true
   },
   "umbrella-ecosystem-2b59ee36": {
-   "photo": "training-7",
+   "photo": "resource-1",
    "topic": "funding-general",
    "topical": false
   },
   "uyarvu-madani-2026-startup-accelerator-grant-for-indian-entrepreneurs-8729f0": {
-   "photo": "community-1",
-   "topic": "community",
+   "photo": "tech-1",
+   "topic": "tech",
    "topical": true
   },
   "women-exporters-development-programme-92656147": {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import map from '@/content/programme-photos.json';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PHOTOS, photoAlt, photoByKey } from '@/lib/opportunity-photos';
+import { PHOTOS, assignPhotos, photoAlt, photoByKey } from '@/lib/opportunity-photos';
 import { programmePhotoKey, programmeSlug } from '@/lib/programme-photo-map';
 
 const entries = Object.entries((map as { programmes: Record<string, { photo: string; topical: boolean }> }).programmes);
@@ -51,10 +51,38 @@ describe('programme photograph map', () => {
   });
 
   it('uses no single-person portrait close-ups for programmes or fallbacks', () => {
-    const removed = ['women-3', 'women-5', 'women-6', 'youth-5', 'trade-3', 'trade-4', 'health-2', 'tech-6'];
+    const removed = ['women-3', 'women-5', 'women-6', 'youth-5', 'trade-3', 'trade-4', 'health-2', 'tech-6', 'women-7', 'women-8', 'health-3'];
     const all = new Set(Object.values(PHOTOS).flat().map((p) => p.key));
     for (const k of removed) expect(all.has(k), k).toBe(false);
     const map = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'src', 'content', 'programme-photos.json'), 'utf8')) as { programmes: Record<string, { photo: string }> };
     for (const [slug, v] of Object.entries(map.programmes)) expect(all.has(v.photo), slug).toBe(true);
+  });
+
+  it('gives every published programme a mapped photograph with files, a credit and four-language alt text', () => {
+    const dir = path.join(import.meta.dirname, '..', '..', 'public', 'opportunity-photos');
+    const credits = new Set((JSON.parse(fs.readFileSync(path.join(dir, 'credits.json'), 'utf8')) as { photos: Array<{ key: string }> }).photos.map((p) => p.key));
+    for (const [slug, v] of entries) {
+      expect(v.photo, `${slug} has no photograph`).toBeTruthy();
+      expect(credits.has(v.photo), `${slug}: no credit row for ${v.photo}`).toBe(true);
+      for (const w of [480, 960, 1440]) for (const ext of ['avif', 'webp']) expect(fs.existsSync(path.join(dir, `${v.photo}-${w}.${ext}`)), `${slug}: ${v.photo}-${w}.${ext}`).toBe(true);
+      for (const l of ['en', 'ms', 'ta', 'zh-Hans']) expect(photoAlt(v.photo, l), `${slug}: ${l} alt`).toBeTruthy();
+    }
+  });
+  it('shows no photograph next to itself in any list order (featured strip, related, saved, catalogue sorts)', () => {
+    const items = entries.map(([slug]) => ({ path: `/business-help/${slug}`, type: 'grant' as const, title: slug, summary: null, provider: null }));
+    const check = (list: typeof items, label: string) => {
+      const out = assignPhotos(list);
+      for (let i = 1; i < list.length; i++) expect(out[list[i]!.path], `${label} #${i}`).not.toBe(out[list[i - 1]!.path]);
+    };
+    check(items, 'slug order');
+    check([...items].reverse(), 'reverse');
+    check([...items].sort((a, b) => a.path.length - b.path.length || a.path.localeCompare(b.path)), 'length order');
+    let seed = 7;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let n = 0; n < 40; n++) {
+      const shuffled = [...items].sort(() => rnd() - 0.5);
+      check(shuffled.slice(0, 12), `shuffle ${n} (12 shown)`);
+      check(shuffled, `shuffle ${n} (all)`);
+    }
   });
 });

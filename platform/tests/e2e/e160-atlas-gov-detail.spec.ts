@@ -221,12 +221,13 @@ async function record(browser: Browser, name: string, size: { width: number; hei
 test('E160 recordings of the key interactions', async ({ browser }) => {
   test.skip(!process.env.UI_RECORD, 'set UI_RECORD to a folder to record');
   test.setTimeout(240_000);
-  const flow = (mobile: boolean) => async (page: Page) => {
+  const flow = async (page: Page) => {
+    // The first-sign-in welcome dialog is not part of this flow.
+    await page.getByRole('button', { name: /Explore on my own/ }).click({ timeout: 4000 }).catch(() => undefined);
     await page.goto(`/en/business-help?org=${orgId}`);
     await expect(page.locator('.opc-media img').first()).toBeVisible();
     await page.waitForTimeout(700);
-    const first = page.locator('[data-programme]').first();
-    await first.hover();
+    await page.locator('[data-programme]').first().hover();
     await page.waitForTimeout(500);
     await page.goto(`/en/business-help/${slug.grant}?org=${orgId}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -241,13 +242,36 @@ test('E160 recordings of the key interactions', async ({ browser }) => {
     }
     const acc = page.locator('.gdt-acc summary').first();
     if (await acc.count()) { await acc.scrollIntoViewIfNeeded(); await acc.click(); await page.waitForTimeout(700); }
-    await page.locator('.gdt-panel').getByRole('button', { name: new RegExp(`^${t('card.save')}`) }).click().catch(() => undefined);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
     await page.waitForTimeout(900);
-    if (!mobile) {
-      await page.getByRole('link', { name: t('hub.d.check'), exact: true }).click();
-      await page.waitForTimeout(900);
+    // start from "not saved" so the recording shows the save, the confirmation and the reminder
+    const panel = page.locator('.gdt-panel:visible').first();
+    const remove = panel.getByRole('button', { name: new RegExp(`^${t('card.remove')}`) });
+    if (await remove.count()) { await remove.click(); await page.waitForTimeout(1200); }
+    await panel.getByRole('button', { name: new RegExp(`^${t('card.save')}`) }).click();
+    await page.waitForTimeout(1500);
+    // eligibility: the checker (or the assessment on this page) stays one tap away
+    await page.getByRole('link', { name: t('hub.d.check'), exact: true }).first().click();
+    await page.waitForTimeout(600);
+    if (/\/business-help\/find/.test(page.url())) {
+      await expect(page.locator('.opc-media img').first()).toBeVisible({ timeout: 30_000 });
+      await page.waitForTimeout(1200);
+      await page.mouse.wheel(0, 500);
     }
+    await page.waitForTimeout(1500);
+    // recently viewed and saved are visible from the browse page
+    await page.goto(`/en/business-help?org=${orgId}`);
+    await expect(page.locator('.opc-media img').first()).toBeVisible();
+    await page.waitForTimeout(900);
+    await page.getByRole('link', { name: /^Saved/ }).first().click().catch(() => undefined);
+    await page.waitForTimeout(1500);
   };
-  await record(browser, 'programme-detail-desktop', { width: 1280, height: 720 }, flow(false));
-  await record(browser, 'programme-detail-mobile', { width: 390, height: 844 }, flow(true));
+  // compile and cache every page first, so the recordings show the real interaction, not first-visit build time
+  const warm = await browser.newContext({ viewport: { width: 1280, height: 720 }, baseURL: process.env.E2E_BASE_URL ?? 'http://127.0.0.1:3471' });
+  const wp = await warm.newPage();
+  await loginUi(wp, owner, 'en');
+  for (const u of [`/en/business-help?org=${orgId}`, `/en/business-help/${slug.grant}?org=${orgId}`, `/en/business-help/find?org=${orgId}`, `/en/business-help/saved?org=${orgId}`]) await wp.goto(u, { waitUntil: 'networkidle' });
+  await warm.close();
+  await record(browser, 'programme-detail-desktop', { width: 1280, height: 720 }, flow);
+  await record(browser, 'programme-detail-mobile', { width: 390, height: 844 }, flow);
 });

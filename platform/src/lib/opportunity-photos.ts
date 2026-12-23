@@ -88,8 +88,6 @@ export const PHOTOS: Record<string, OpportunityPhoto[]> = {
     { key: 'women-1', alt: "Four women meeting at a cafe table", photographer: "LinkedIn Sales Solutions", source: 'https://unsplash.com/photos/IjkIOe-2fF4' },
     { key: 'women-2', alt: "Two women collaborating in an office", photographer: "LinkedIn Sales Solutions", source: 'https://unsplash.com/photos/46bom4lObsA' },
     { key: 'women-4', alt: 'Woman running an online store among boxes', photographer: 'Kampus Production', source: 'https://www.pexels.com/photo/7857589/' },
-    { key: 'women-7', alt: 'Woman using a laptop in a cafe', photographer: 'Beyzanur K.', source: 'https://www.pexels.com/photo/17609710/' },
-    { key: 'women-8', alt: 'Professional woman in a hijab using a tablet at her desk', photographer: 'Jaya Santoso', source: 'https://www.pexels.com/photo/35528546/' },
   ],
   youth: [
     { key: 'youth-1', alt: "Young people working on laptops in an office", photographer: "Annie Spratt", source: 'https://unsplash.com/photos/sggw4-qDD54' },
@@ -145,7 +143,6 @@ export const PHOTOS: Record<string, OpportunityPhoto[]> = {
   ],
   health: [
     { key: 'health-1', alt: 'Health worker checking an elderly woman in a clinic', photographer: 'Lagos Food Bank Initiative', source: 'https://www.pexels.com/photo/8248433/' },
-    { key: 'health-3', alt: 'A nurse talking with a patient', photographer: 'Tima Miroshnichenko', source: 'https://www.pexels.com/photo/6010859/' },
     { key: 'health-4', alt: 'Two healthcare workers in conversation', photographer: 'Thirdman', source: 'https://www.pexels.com/photo/5327868/' },
   ],
   creative: [
