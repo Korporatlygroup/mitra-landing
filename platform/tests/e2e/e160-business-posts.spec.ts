@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createReviewer, orgPath, reviewerGoto } from './support/biz';
-import { createUser, uniq } from './support/db';
+import { createUser, sql, uniq } from './support/db';
 import { approve, seedBusiness } from './support/profile-seed';
 import { msg } from './support/i18n';
 import { logoPng, photoPng } from './support/synthetic-images';
@@ -105,6 +105,9 @@ test('E160 an owner posts text, photos, a document and a video; visitors see the
   await page.getByTestId('composer-text').fill('Our price list is attached.');
   await page.getByTestId('composer-file-document').setInputFiles({ name: 'price-list.pdf', mimeType: 'application/pdf', buffer: PDF });
   await publish();
+  // A document is public only once the virus scan has passed it; the local stack has no scanner, so record that pass here.
+  await expect.poll(async () => (await sql(`select 1 from public.business_post_media where org_id = $1 and kind = 'document'`, [orgId])).length).toBe(1);
+  await sql(`update public.business_post_media set scan_status = 'clean' where org_id = $1 and kind = 'document'`, [orgId]);
 
   // 4. a video, with no text at all
   await open();
@@ -122,7 +125,6 @@ test('E160 an owner posts text, photos, a document and a video; visitors see the
   const v = await visitorCtx.newPage();
   const [slug] = (await page.evaluate(() => Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href*="/directory/"]')).map((a) => a.href.split('/directory/')[1]!))).filter(Boolean);
   const publicUrl = slug ? `/en/directory/${slug}` : null;
-  const { sql } = await import('./support/db');
   const [listing] = await sql<{ slug: string }>('select slug from public.business_listings where org_id = $1', [orgId]);
   await v.goto(publicUrl ?? `/en/directory/${listing!.slug}`);
   const cards = v.getByTestId('post-card');

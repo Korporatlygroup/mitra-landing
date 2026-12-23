@@ -85,7 +85,7 @@ describe('privileged (service-role) boundary', () => {
       'registerBizProductMedia',
       'registerUserAvatar',
       // Business posts (migration 410): file registration and storage cleanup.
-      'POST_BUCKET', 'registerPostMedia', 'listPostPurges', 'completePostPurge',
+      'POST_BUCKET', 'registerPostMedia', 'claimPostScans', 'finishPostScan', 'listPostPurges', 'completePostPurge',
     ]);
   });
 

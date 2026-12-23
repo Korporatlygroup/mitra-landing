@@ -1,0 +1,48 @@
+/* The community feed on the signed-in Home, with the dashboard beside it (wide) or after it (narrow). */
+.home-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.home-main, .home-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; width: 100%; max-width: 44rem; margin-inline: auto; }
+.home-side { gap: 20px; scroll-margin-top: 80px; }
+@media (min-width: 1100px) {
+  .home-cols { grid-template-columns: minmax(0, 44rem) minmax(0, 24rem); justify-content: center; }
+  .feed-jump { display: none; }
+}
+.home-main > .form-message-slot:empty { display: none; }
+.home-main > .form-message-slot { margin: 0; }
+.feed-jump { align-self: flex-end; display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; font-weight: 600; }
+
+.feed-composer .feed-composer-row { display: flex; align-items: center; gap: 12px; }
+.feed-prompt { flex: 1; min-width: 0; min-height: 44px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-app); color: var(--muted); font: inherit; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+.feed-prompt:hover, .feed-prompt:focus-visible { border-color: var(--brand); }
+.feed-hints { display: flex; gap: 4px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 8px; }
+.feed-hints button { display: inline-flex; flex: 1 1 6rem; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.feed-hints button:hover { background: var(--bg-app); }
+.feed-hints svg { color: var(--brand); flex: none; }
+.acard.feed-create { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.feed-create p { margin: 0; flex: 1 1 14rem; }
+
+.feed { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.feed-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.feed-tabs [role='tab'] { flex: 1; min-width: 0; min-height: 44px; padding: 8px 6px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 700; overflow-wrap: anywhere; cursor: pointer; }
+.feed-tabs [role='tab'][aria-selected='true'] { color: var(--brand); border-bottom-color: var(--brand); }
+.feed-note { margin: 14px 0 0; text-align: center; }
+.feed-more { display: flex; margin: 14px auto 0; }
+.empty-x h3 { margin: 0; font-size: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .feed-item { animation: feed-in 260ms ease-out both; }
+  .feed-prompt, .feed-hints button, .feed-tabs [role='tab'] { transition: border-color 0.15s, background-color 0.15s, color 0.15s; }
+}
+@keyframes feed-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* The dashboard in its narrow column: one column, tighter cards, nothing removed. */
+.home-side .biz-dash-split { grid-template-columns: minmax(0, 1fr); }
+.home-side .acard, .home-side .dcard, .home-side .ocard, .home-side .ncard, .home-side .lcard { padding: 14px; min-width: 0; }
+.home-side .xgrid { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.home-side .home-search { flex-wrap: wrap; padding: 8px 10px; }
+.home-side .home-search input { flex: 1 1 calc(100% - 44px); }
+.home-side .home-search .btn { flex: 1 1 40%; }
+.home-side .sechead { flex-wrap: wrap; }
+
+@media (max-width: 480px) {
+  .feed-hints button { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 0.8125rem; text-align: center; }
+}

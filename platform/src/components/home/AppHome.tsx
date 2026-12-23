@@ -1,4 +1,6 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import FeedSection from './FeedSection';
+import './feed.css';
 import BusinessDashboard from './BusinessDashboard';
 import TourButton from '@/components/guide/TourButton';
 import PurposeCards from './PurposeCards';
@@ -29,13 +31,14 @@ export default async function AppHome({ locale }: { locale: string }) {
   const { supabase, user } = await getOptionalUser();
   const ws = await getWorkspace();
   if (!supabase || !ws) return null;
+  const feed = <FeedSection db={supabase} ws={ws} />;
   const hasOrg = ws.orgs.length > 0;
   const biz = ws.kind === 'business' && ws.org ? ws.org : null;
   // Business owner Home: a short setup path for a new business, the work waiting for an established one (BusinessDashboard).
   if (biz) {
     const q = ws.isStaff ? await queueCounts(supabase).catch(() => ({}) as Record<string, number>) : ({} as Record<string, number>);
     return (
-      <BusinessDashboard locale={locale} db={supabase} userId={ws.user.id} userName={ws.user.name} org={{ id: biz.id, name: biz.name }} isStaff={ws.isStaff} adminWaiting={(q.submitted ?? 0) + (q.in_review ?? 0)} />
+      <BusinessDashboard feed={feed} locale={locale} db={supabase} userId={ws.user.id} userName={ws.user.name} org={{ id: biz.id, name: biz.name }} isStaff={ws.isStaff} adminWaiting={(q.submitted ?? 0) + (q.in_review ?? 0)} />
     );
   }
 
@@ -80,144 +83,149 @@ export default async function AppHome({ locale }: { locale: string }) {
         ) : null}
       </div>
 
-      {!hasOrg ? <PurposeCards locale={locale} sell={user?.user_metadata?.intent === 'sell'} /> : null}
+      <div className="home-cols">
+        <div className="home-main">{feed}</div>
+        <aside className="home-side" id="home-side" data-testid="home-side" aria-label={t('feed.side')}>
+          {!hasOrg ? <PurposeCards locale={locale} sell={user?.user_metadata?.intent === 'sell'} /> : null}
 
-      <form role="search" action={`/${locale}/directory`} method="get" className="home-search" data-tour="home-search">
-        <label htmlFor="home-q" className="sr">
-          {t('apphome.searchLabel')}
-        </label>
-        <Icon name="search" size={20} />
-        <input id="home-q" name="q" type="search" maxLength={80} placeholder={t('apphome.searchPlaceholder')} />
-        <button type="submit" className="btn btn-primary btn-sm">
-          {t('apphome.searchBusinesses')}
-        </button>
-        <button type="submit" formAction={`/${locale}/catalogue`} className="btn btn-secondary btn-sm">
-          {t('apphome.searchProducts')}
-        </button>
-      </form>
+          <form role="search" action={`/${locale}/directory`} method="get" className="home-search" data-tour="home-search">
+            <label htmlFor="home-q" className="sr">
+              {t('apphome.searchLabel')}
+            </label>
+            <Icon name="search" size={20} />
+            <input id="home-q" name="q" type="search" maxLength={80} placeholder={t('apphome.searchPlaceholder')} />
+            <button type="submit" className="btn btn-primary btn-sm">
+              {t('apphome.searchBusinesses')}
+            </button>
+            <button type="submit" formAction={`/${locale}/catalogue`} className="btn btn-secondary btn-sm">
+              {t('apphome.searchProducts')}
+            </button>
+          </form>
 
-      <section aria-label={t('apphome.discoverTitle')} className="xgrid xgrid-4">
-        <DiscoveryCard href="/directory" icon="search" title={t('apphome.dBusinessT')} text={t('apphome.dBusinessD')} action={t('apphome.dBusinessA')} />
-        <DiscoveryCard href="/business-help" icon="money" title={t('apphome.dGovT')} text={t('apphome.dGovD')} action={t('apphome.dGovA')} />
-        <DiscoveryCard href="/catalogue" icon="box" title={t('apphome.dProductsT')} text={t('apphome.dProductsD')} action={t('apphome.dProductsA')} />
-        <DiscoveryCard href="/news" icon="news" title={t('apphome.dNewsT')} text={t('apphome.dNewsD')} action={t('apphome.dNewsA')} />
-      </section>
+          <section aria-label={t('apphome.discoverTitle')} className="xgrid xgrid-4">
+            <DiscoveryCard href="/directory" icon="search" title={t('apphome.dBusinessT')} text={t('apphome.dBusinessD')} action={t('apphome.dBusinessA')} />
+            <DiscoveryCard href="/business-help" icon="money" title={t('apphome.dGovT')} text={t('apphome.dGovD')} action={t('apphome.dGovA')} />
+            <DiscoveryCard href="/catalogue" icon="box" title={t('apphome.dProductsT')} text={t('apphome.dProductsD')} action={t('apphome.dProductsA')} />
+            <DiscoveryCard href="/news" icon="news" title={t('apphome.dNewsT')} text={t('apphome.dNewsD')} action={t('apphome.dNewsA')} />
+          </section>
 
-      <section aria-labelledby="home-orgs">
-        <SectionHeader id="home-orgs" title={t('home.yourOrgs')} more={{ href: '/orgs', label: t('apphome.switchOrAdd') }} />
-        {ws.orgs.length === 0 ? (
-          <p className="muted" style={{ margin: 0 }}>
-            {t('home.noOrgs')}
-          </p>
-        ) : (
-          <div className="xgrid xgrid-3">
-            {ws.orgs.map((o) => (
-              <Link key={o.id} href={o.home} className="lcard" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <span className="lcard-top">
-                  <span className="lcard-mono" aria-hidden="true">
-                    {initialsOf(o.name)}
-                  </span>
-                  <span>
-                    <strong>{o.name}</strong>
-                    <br />
-                    <span className="muted" style={{ fontSize: '0.8125rem' }}>
-                      {t(`orgTypes.${o.type}`)}
+          <section aria-labelledby="home-orgs">
+            <SectionHeader id="home-orgs" title={t('home.yourOrgs')} more={{ href: '/orgs', label: t('apphome.switchOrAdd') }} />
+            {ws.orgs.length === 0 ? (
+              <p className="muted" style={{ margin: 0 }}>
+                {t('home.noOrgs')}
+              </p>
+            ) : (
+              <div className="xgrid xgrid-3">
+                {ws.orgs.map((o) => (
+                  <Link key={o.id} href={o.home} className="lcard" style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <span className="lcard-top">
+                      <span className="lcard-mono" aria-hidden="true">
+                        {initialsOf(o.name)}
+                      </span>
+                      <span>
+                        <strong>{o.name}</strong>
+                        <br />
+                        <span className="muted" style={{ fontSize: '0.8125rem' }}>
+                          {t(`orgTypes.${o.type}`)}
+                        </span>
+                      </span>
                     </span>
-                  </span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
 
 
-      <div className="xgrid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 26rem), 1fr))', alignItems: 'start' }}>
-        <section aria-labelledby="home-opps">
-          <SectionHeader id="home-opps" title={t('apphome.govTitle')} more={{ href: '/business-help', label: t('apphome.seeAll') }} />
-          {programmes.length === 0 ? (
-            <EmptyState icon="money" title={t('apphome.govEmptyT')} text={t('apphome.govEmptyD')} action={{ href: '/business-help', label: t('apphome.govEmptyA') }} />
-          ) : (
-            <div className="xgrid">
-              {programmes.map((p) => {
-                const st = publicStatus({ publication_state: 'published', verification_status: p.verification_status, application_status: p.application_status, closes_on: p.closes_on, is_stale: p.is_stale });
-                return (
-                  <OpportunityCard
-                    key={p.id}
-                    slug={p.slug}
-                    name={p.name}
-                    agency={p.agency_name}
-                    type={p.funding_type ? t(`gov.type.${p.funding_type}`) : t('apphome.typeOther')}
-                    status={t(`gov.pstatus.${st}`)}
-                    amount={p.amount_max ? (p.amount_min && p.amount_min !== p.amount_max ? `${formatRm(p.amount_min)} – ${formatRm(p.amount_max)}` : money(null, p.amount_max)) : t('apphome.amountNone')}
-                    deadline={p.closes_on ? date(`${p.closes_on}T00:00:00Z`) : null}
-                    detailsLabel={t('apphome.viewDetails')}
-                    fundingType={p.funding_type}
-                    locale={locale}
-                  />
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        <section aria-labelledby="home-actions" className="acard">
-          <h2 id="home-actions" style={{ margin: 0 }}>
-            {t('apphome.actionsTitle')}
-          </h2>
-          <ul className="card-list" style={{ margin: 0 }}>
-            {actions.slice(0, 5).map((a) => (
-              <li key={a.key}>
-                <Link href={a.href} className="dcard-go">
-                  {a.text}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      <section aria-labelledby="home-news">
-        <SectionHeader id="home-news" title={t('apphome.newsTitle')} more={{ href: '/news', label: t('apphome.seeAll') }} />
-        {newsItems.length === 0 ? (
-          <EmptyState icon="news" title={t('apphome.newsEmptyT')} text={t('apphome.newsEmptyD')} action={{ href: '/news', label: t('apphome.newsEmptyA') }} />
-        ) : (
-          <div className="xgrid xgrid-3">
-            {newsItems.map((n) => (
-              <NewsCard key={n.id} id={n.id} title={n.title} summary={n.summary} category={catLabel(n.category)} categoryKey={n.category} coverPath={n.cover_path} publisher={n.publisher} date={date(n.published_at)} readLabel={t('apphome.readArticle')} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section aria-labelledby="home-market">
-        <SectionHeader id="home-market" title={t('apphome.marketTitle')} more={{ href: '/directory', label: t('apphome.seeAll') }} />
-        {listings.length === 0 ? (
-          <EmptyState icon="store" title={t('apphome.marketEmptyT')} text={t('apphome.marketEmptyD')} action={{ href: '/directory', label: t('apphome.marketEmptyA') }} />
-        ) : (
-          <div className="xgrid xgrid-3">
-            {listings.map((l) => (
-              <article key={l.slug} className="lcard">
-                <div className="lcard-top">
-                  <span className="lcard-mono" aria-hidden="true">
-                    {initialsOf(l.name)}
-                  </span>
-                  <div>
-                    <h3>
-                      <Link href={`/directory/${l.slug}`}>{l.name}</Link>
-                    </h3>
-                    <p>{[l.district, l.state].filter(Boolean).join(', ')}</p>
-                  </div>
+          <div className="xgrid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 26rem), 1fr))', alignItems: 'start' }}>
+            <section aria-labelledby="home-opps">
+              <SectionHeader id="home-opps" title={t('apphome.govTitle')} more={{ href: '/business-help', label: t('apphome.seeAll') }} />
+              {programmes.length === 0 ? (
+                <EmptyState icon="money" title={t('apphome.govEmptyT')} text={t('apphome.govEmptyD')} action={{ href: '/business-help', label: t('apphome.govEmptyA') }} />
+              ) : (
+                <div className="xgrid">
+                  {programmes.map((p) => {
+                    const st = publicStatus({ publication_state: 'published', verification_status: p.verification_status, application_status: p.application_status, closes_on: p.closes_on, is_stale: p.is_stale });
+                    return (
+                      <OpportunityCard
+                        key={p.id}
+                        slug={p.slug}
+                        name={p.name}
+                        agency={p.agency_name}
+                        type={p.funding_type ? t(`gov.type.${p.funding_type}`) : t('apphome.typeOther')}
+                        status={t(`gov.pstatus.${st}`)}
+                        amount={p.amount_max ? (p.amount_min && p.amount_min !== p.amount_max ? `${formatRm(p.amount_min)} – ${formatRm(p.amount_max)}` : money(null, p.amount_max)) : t('apphome.amountNone')}
+                        deadline={p.closes_on ? date(`${p.closes_on}T00:00:00Z`) : null}
+                        detailsLabel={t('apphome.viewDetails')}
+                        fundingType={p.funding_type}
+                        locale={locale}
+                      />
+                    );
+                  })}
                 </div>
-                {l.headline ? <p>{l.headline}</p> : null}
-                <Link href={`/directory/${l.slug}`} className="dcard-go">
-                  {t('apphome.viewBusiness')}
-                </Link>
-              </article>
-            ))}
+              )}
+            </section>
+
+            <section aria-labelledby="home-actions" className="acard">
+              <h2 id="home-actions" style={{ margin: 0 }}>
+                {t('apphome.actionsTitle')}
+              </h2>
+              <ul className="card-list" style={{ margin: 0 }}>
+                {actions.slice(0, 5).map((a) => (
+                  <li key={a.key}>
+                    <Link href={a.href} className="dcard-go">
+                      {a.text}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
-        )}
-      </section>
+
+          <section aria-labelledby="home-news">
+            <SectionHeader id="home-news" title={t('apphome.newsTitle')} more={{ href: '/news', label: t('apphome.seeAll') }} />
+            {newsItems.length === 0 ? (
+              <EmptyState icon="news" title={t('apphome.newsEmptyT')} text={t('apphome.newsEmptyD')} action={{ href: '/news', label: t('apphome.newsEmptyA') }} />
+            ) : (
+              <div className="xgrid xgrid-3">
+                {newsItems.map((n) => (
+                  <NewsCard key={n.id} id={n.id} title={n.title} summary={n.summary} category={catLabel(n.category)} categoryKey={n.category} coverPath={n.cover_path} publisher={n.publisher} date={date(n.published_at)} readLabel={t('apphome.readArticle')} />
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section aria-labelledby="home-market">
+            <SectionHeader id="home-market" title={t('apphome.marketTitle')} more={{ href: '/directory', label: t('apphome.seeAll') }} />
+            {listings.length === 0 ? (
+              <EmptyState icon="store" title={t('apphome.marketEmptyT')} text={t('apphome.marketEmptyD')} action={{ href: '/directory', label: t('apphome.marketEmptyA') }} />
+            ) : (
+              <div className="xgrid xgrid-3">
+                {listings.map((l) => (
+                  <article key={l.slug} className="lcard">
+                    <div className="lcard-top">
+                      <span className="lcard-mono" aria-hidden="true">
+                        {initialsOf(l.name)}
+                      </span>
+                      <div>
+                        <h3>
+                          <Link href={`/directory/${l.slug}`}>{l.name}</Link>
+                        </h3>
+                        <p>{[l.district, l.state].filter(Boolean).join(', ')}</p>
+                      </div>
+                    </div>
+                    {l.headline ? <p>{l.headline}</p> : null}
+                    <Link href={`/directory/${l.slug}`} className="dcard-go">
+                      {t('apphome.viewBusiness')}
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

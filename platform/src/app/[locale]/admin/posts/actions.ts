@@ -6,7 +6,7 @@ import { parseForm } from '@/lib/form';
 import { failure, success, type FormState } from '@/lib/form-state';
 import { uuidSchema } from '@/lib/schemas';
 import { actionUser } from '@/server/action-user';
-import { adminModeratePost } from '@/server/services/posts';
+import { adminModeratePost, adminModeratePostComment } from '@/server/services/posts';
 
 const moderatePostSchema = z.object({
   postId: uuidSchema,
@@ -26,4 +26,20 @@ export async function moderatePostAction(_prev: FormState, formData: FormData): 
   if (!r.ok) return failure(r.errorKey, { reason: reason ?? '' });
   revalidatePath('/', 'layout');
   return success(d.action === 'hide' ? 'postsView.doneHidden' : d.action === 'restore' ? 'postsView.doneRestored' : 'postsView.doneDismissed');
+}
+
+const moderateCommentSchema = moderatePostSchema.omit({ postId: true }).extend({ commentId: uuidSchema });
+
+export async function moderateCommentAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const p = parseForm(moderateCommentSchema, formData);
+  if (!p.ok) return failure(p.errorKey, p.values);
+  const { supabase, user } = await actionUser();
+  if (!user) return failure('unauthenticated');
+  const d = p.data;
+  const reason = d.reason || null;
+  if (d.action === 'hide' && (reason?.length ?? 0) < 5) return failure('reason_required', { reason: reason ?? '' });
+  const r = await adminModeratePostComment(supabase, d.commentId, d.action, reason);
+  if (!r.ok) return failure(r.errorKey, { reason: reason ?? '' });
+  revalidatePath('/', 'layout');
+  return success(d.action === 'hide' ? 'social.doneHidden' : d.action === 'restore' ? 'social.doneRestored' : 'postsView.doneDismissed');
 }

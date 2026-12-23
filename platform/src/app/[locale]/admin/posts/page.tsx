@@ -5,11 +5,12 @@ import PostCard from '@/components/posts/PostCard';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import TabsNav from '@/components/shared/TabsNav';
+import { Link } from '@/i18n/navigation';
 import { adminListState, adminSlice } from '@/lib/admin-list';
 import { pageTitle } from '@/lib/metadata';
 import { requireModerator } from '@/server/reviewer';
-import { adminListPosts } from '@/server/services/posts';
-import { moderatePostAction } from './actions';
+import { adminListPostComments, adminListPosts } from '@/server/services/posts';
+import { moderateCommentAction, moderatePostAction } from './actions';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'postsView.adminTitle');
@@ -40,6 +41,10 @@ export default async function AdminPostsPage({ params, searchParams }: { params:
   if (!r.ok) throw new Error(`database read failed: ${r.errorKey}`);
   const list = adminListState(sp);
   const shown = adminSlice(r.data, list, (p) => `${p.business.name ?? ''} ${p.body}`);
+  const cr = tab === 'recent' ? null : await adminListPostComments(session.supabase, tab);
+  if (cr && !cr.ok) throw new Error(`database read failed: ${cr.errorKey}`);
+  const q = list.q.trim().toLowerCase();
+  const comments = (cr?.ok ? cr.data : []).filter((c) => !q || `${c.business.name ?? ''} ${c.author ?? ''} ${c.body}`.toLowerCase().includes(q));
 
   return (
     <>
@@ -101,6 +106,63 @@ export default async function AdminPostsPage({ params, searchParams }: { params:
         </ul>
       )}
       <AdminPager locale={locale} path="/admin/posts" page={shown.page} pages={shown.pages} params={{ tab, q: list.q }} />
+      {comments.length > 0 ? (
+        <section aria-labelledby="admin-comments" style={{ maxWidth: 760 }}>
+          <h2 id="admin-comments">{t('social.adminComments', { n: comments.length })}</h2>
+          <ul className="stack-x" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {comments.map((c) => (
+              <li key={c.id} className="rrow" data-testid="admin-comment">
+                {c.hidden ? (
+                  <p className="message message-error" style={{ margin: 0 }}>
+                    {t('postsView.hiddenBecause', { reason: c.hidden_reason ?? '-' })}
+                  </p>
+                ) : null}
+                <p style={{ margin: 0 }}>
+                  <strong>{c.author ?? t('social.member')}</strong> ·{' '}
+                  <Link href={`/posts/${c.post_id}`} prefetch={false}>
+                    {t('social.onPostBy', { name: c.business.name ?? '' })}
+                  </Link>{' '}
+                  · {fmt.dateTime(new Date(c.created_at), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' })}
+                </p>
+                <p style={{ margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{c.body}</p>
+                {c.reports.length > 0 ? (
+                  <ul>
+                    {c.reports.map((x, i) => (
+                      <li key={`${x.created_at}-${i}`}>
+                        <strong>{t(`postsView.reasons.${x.reason}`)}</strong> · {fmt.dateTime(new Date(x.created_at), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' })}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {c.hidden ? (
+                  <ActionForm action={moderateCommentAction} submitLabel={t('social.restoreComment')}>
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="commentId" value={c.id} />
+                    <input type="hidden" name="action" value="restore" />
+                  </ActionForm>
+                ) : (
+                  <ActionForm action={moderateCommentAction} submitLabel={t('social.hideComment')} variant="danger" restore>
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="commentId" value={c.id} />
+                    <input type="hidden" name="action" value="hide" />
+                    <div className="field">
+                      <label htmlFor={`creason-${c.id}`}>{t('postsView.hideReason')}</label>
+                      <textarea id={`creason-${c.id}`} name="reason" rows={2} required minLength={5} maxLength={1000} />
+                    </div>
+                  </ActionForm>
+                )}
+                {c.reports.length > 0 ? (
+                  <ActionForm action={moderateCommentAction} submitLabel={t('postsView.dismiss')} variant="secondary">
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="commentId" value={c.id} />
+                    <input type="hidden" name="action" value="dismiss" />
+                  </ActionForm>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </>
   );
 }

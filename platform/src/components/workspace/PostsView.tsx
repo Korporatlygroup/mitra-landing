@@ -26,6 +26,7 @@ interface Props {
 
 function PostRow({ orgId, post, canEdit, canPublish, onEdit, onPreview }: { orgId: string; post: Post; canEdit: boolean; canPublish: boolean; onEdit: () => void; onPreview: () => void }) {
   const t = useTranslations('posts');
+  const ts = useTranslations('social');
   const locale = useLocale();
   const fmt = useFormatter();
   const [state, action, pending] = useActionState(postStatusAction, idle);
@@ -77,6 +78,16 @@ function PostRow({ orgId, post, canEdit, canPublish, onEdit, onPreview }: { orgI
             </li>
           ))}
         </ul>
+      ) : null}
+      {post.media.some((m) => m.scan_status === 'pending' || m.scan_status === 'failed') ? (
+        <p className="bp-note" data-testid="post-scan-pending">
+          {ts('scanChecking')}
+        </p>
+      ) : null}
+      {post.media.some((m) => m.scan_status === 'infected') ? (
+        <p className="message message-error" data-testid="post-scan-blocked">
+          {ts('scanBlocked')}
+        </p>
       ) : null}
       <FormMessage state={state} />
       <div className="btn-row">

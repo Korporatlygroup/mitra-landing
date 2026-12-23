@@ -2,16 +2,16 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
-import { loadPostsAction } from '@/app/[locale]/posts/actions';
-import type { Post, PostBusiness } from '@/lib/posts';
+import { loadPostsAction, loadSocialAction } from '@/app/[locale]/posts/actions';
+import { EMPTY_SOCIAL, type Post, type PostBusiness, type PostSocialMap } from '@/lib/posts';
 import PostCard from './PostCard';
-import PublicPostActions from './PublicPostActions';
 
 /** "Business Updates" on the public profile: pinned first, then newest, ten at a time. */
-export default function BusinessUpdates({ slug, business, initial, total, accepting, signedIn }: { slug: string; business: PostBusiness; initial: Post[]; total: number; accepting: boolean; signedIn: boolean }) {
+export default function BusinessUpdates({ slug, business, initial, total, accepting, signedIn, social }: { slug: string; business: PostBusiness; initial: Post[]; total: number; accepting: boolean; signedIn: boolean; social: PostSocialMap }) {
   const t = useTranslations('postsView');
   const locale = useLocale();
   const [more, setMore] = useState<Post[]>([]);
+  const [moreSocial, setMoreSocial] = useState<PostSocialMap>({});
   const [done, setDone] = useState(false);
   const [failed, setFailed] = useState(false);
   const [pending, start] = useTransition();
@@ -23,6 +23,8 @@ export default function BusinessUpdates({ slug, business, initial, total, accept
       const next = await loadPostsAction(slug, initial.length + more.length).catch(() => null);
       if (!next) return setFailed(true);
       if (next.length === 0) setDone(true);
+      const counts = await loadSocialAction(next.map((p) => p.id)).catch(() => ({}));
+      setMoreSocial((s) => ({ ...s, ...counts }));
       setMore((m) => [...m, ...next]);
     });
 
@@ -36,7 +38,9 @@ export default function BusinessUpdates({ slug, business, initial, total, accept
               post={p}
               business={business}
               locale={locale}
-              actions={<PublicPostActions postId={p.id} slug={slug} name={business.name ?? ''} accepting={accepting} signedIn={signedIn} next={`/${locale}/directory/${slug}`} />}
+              social={social[p.id] ?? moreSocial[p.id] ?? EMPTY_SOCIAL}
+              signedIn={signedIn}
+              accepting={accepting}
             />
           </li>
         ))}

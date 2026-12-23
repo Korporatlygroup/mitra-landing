@@ -4,7 +4,7 @@
 .post-card figcaption { margin-top: 4px; font-size: 0.8125rem; overflow-wrap: anywhere; }
 .post-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .post-logo { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: none; border-radius: 10px; border: 1px solid var(--line); background: var(--brand-tint-2); object-fit: cover; font-weight: 700; }
-.post-id { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.post-id { display: flex; flex-direction: column; flex: 1 1 10rem; min-width: 0; }
 .post-id time { font-size: 0.8125rem; }
 .post-name { display: flex; align-items: center; gap: 6px; font-weight: 700; overflow-wrap: anywhere; }
 .post-name a { color: var(--ink); text-decoration: none; }
@@ -27,3 +27,59 @@
 .post-actions { border-top: 1px solid var(--line); padding-top: 12px; }
 .post-list { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .post-list > li { margin: 0; min-width: 0; }
+
+/* Likes, comments, saves and follows. */
+.post-logo-link { display: flex; flex: none; border-radius: 10px; text-decoration: none; color: inherit; }
+.post-social { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.post-bar { display: flex; flex-wrap: wrap; gap: 4px; border-top: 1px solid var(--line); padding-top: 8px; }
+.post-act { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--text-2); font: inherit; font-size: 0.875rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.post-act:hover { background: var(--brand-tint-2); color: var(--brand); }
+.post-act:disabled { cursor: default; }
+.post-act[aria-pressed='true'] { color: var(--brand); background: var(--brand-tint); }
+.post-act svg { transition: transform 0.2s ease, fill 0.2s; }
+.post-like[aria-pressed='true'] svg, .post-keep[aria-pressed='true'] svg { fill: currentColor; animation: post-pop 0.3s ease; }
+@keyframes post-pop { 50% { transform: scale(1.3); } }
+.post-share { position: relative; display: flex; align-items: center; flex-wrap: wrap; }
+.post-share-menu { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: stretch; width: max-content; max-width: 220px; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / 0.12); }
+.post-share-menu .post-act { justify-content: flex-start; }
+.post-share-note { font-size: 0.8125rem; }
+.post-share-note:empty { display: none; }
+.post-actions-plain { border-top: 0; padding-top: 0; }
+.post-social .btn-sm, .cmt-thread .btn-sm, .follow .btn-sm { min-height: 44px; }
+.post-error { margin: 0; color: var(--brand); font-size: 0.875rem; font-weight: 600; }
+.cmt-thread { display: flex; flex-direction: column; gap: 10px; min-width: 0; animation: post-in 0.2s ease; }
+@keyframes post-in { from { opacity: 0; transform: translateY(-4px); } }
+.cmt-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cmt-list > li { display: flex; flex-direction: column; gap: 8px; margin: 0; min-width: 0; }
+.cmt-empty { margin: 0; }
+.cmt { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.cmt-logo { display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--brand-tint-2); color: inherit; font-size: 0.75rem; font-weight: 700; }
+.cmt-logo img { width: 100%; height: 100%; object-fit: cover; }
+.cmt-main { flex: 1; min-width: 0; }
+.cmt-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; font-size: 0.8125rem; }
+.cmt-name { font-size: 0.9rem; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.cmt-body { margin: 2px 0 0; white-space: pre-wrap; line-height: 1.5; overflow-wrap: anywhere; }
+.cmt-gone { margin: 6px 0; font-style: italic; }
+.cmt-actions { display: flex; flex-wrap: wrap; margin-left: -10px; }
+.cmt-actions .post-act { font-size: 0.8125rem; }
+.cmt-danger { color: var(--brand); }
+.cmt-replies { display: flex; flex-direction: column; gap: 10px; margin-left: 20px; padding-left: 12px; border-left: 2px solid var(--line); }
+.cmt-form { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cmt-form textarea { width: 100%; min-height: 64px; box-sizing: border-box; resize: vertical; }
+.cmt-form-actions { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+.cmt-signin { align-self: flex-start; }
+.cmt-report { display: flex; flex-direction: column; gap: 12px; }
+.follow { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.follow-btn { gap: 6px; }
+.follow-count { font-size: 0.875rem; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .post-act, .post-act svg { transition: none; }
+  .post-act svg, .cmt-thread { animation: none !important; }
+}
+
+.post-head-action { margin-inline-start: auto; }
+@media (max-width: 480px) {
+  /* Two by two, so long Tamil and Malay labels never break mid-word. */
+  .post-bar { display: grid; grid-template-columns: 1fr 1fr; }
+  .post-bar .post-share { display: grid; }
+}

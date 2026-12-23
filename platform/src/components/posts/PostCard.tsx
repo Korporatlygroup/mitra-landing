@@ -7,7 +7,8 @@ import { initialsOf } from '@/components/ui/Tag';
 import { Dialog } from '@/components/ui/Overlay';
 import VerifiedMark from '@/components/ui/VerifiedMark';
 import { Link } from '@/i18n/navigation';
-import { logoUrl, postMediaUrl, postTextParts, type Post, type PostBusiness, type PostMedia } from '@/lib/posts';
+import { logoUrl, postMediaUrl, postTextParts, type Post, type PostBusiness, type PostMedia, type PostSocial } from '@/lib/posts';
+import PostSocialBar from './PostSocialBar';
 import './posts.css';
 
 const sizeLabel = (bytes: number) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
@@ -22,7 +23,28 @@ function hostOf(url: string): string | null {
 }
 
 /** One business post: used on the public profile, the single-post page, the owner's preview and moderation. Text is never rendered as HTML. */
-export default function PostCard({ post, business, locale, actions }: { post: Post; business: PostBusiness; locale: string; actions?: ReactNode }) {
+export default function PostCard({
+  post,
+  business,
+  locale,
+  actions,
+  headerAction,
+  social,
+  signedIn = false,
+  accepting = true,
+}: {
+  post: Post;
+  business: PostBusiness;
+  locale: string;
+  actions?: ReactNode
+  /** Shown at the top right of the card (the feed's Follow button). */
+  headerAction?: ReactNode;
+  /** Counts and the viewer's own state; when given, the card shows likes, comments, save, share, report and message. */
+  social?: PostSocial;
+  signedIn?: boolean;
+  /** False hides "Message business" (the business is not taking enquiries). */
+  accepting?: boolean;
+}) {
   const t = useTranslations('postsView');
   const td = useTranslations('dir2');
   const fmt = useFormatter();
@@ -45,16 +67,24 @@ export default function PostCard({ post, business, locale, actions }: { post: Po
   const failed = (id: string) => setBroken((b) => (b.includes(id) ? b : [...b, id]));
   const alt = (m: PostMedia, n: number) => m.caption ?? t('photoAlt', { n, name });
 
+  const logo = business.logo_id ? (
+    // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
+    <img className="post-logo" src={logoUrl(business.logo_id)} alt="" width={44} height={44} loading="lazy" />
+  ) : (
+    <span className="post-logo" aria-hidden="true">
+      {initialsOf(name)}
+    </span>
+  );
+
   return (
     <article className="card post-card" data-testid="post-card" data-post-id={post.id}>
       <header className="post-head">
-        {business.logo_id ? (
-          // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
-          <img className="post-logo" src={logoUrl(business.logo_id)} alt="" width={44} height={44} loading="lazy" />
+        {business.slug ? (
+          <Link href={`/directory/${business.slug}`} locale={locale} prefetch={false} className="post-logo-link" tabIndex={-1} aria-hidden="true">
+            {logo}
+          </Link>
         ) : (
-          <span className="post-logo" aria-hidden="true">
-            {initialsOf(name)}
-          </span>
+          logo
         )}
         <div className="post-id">
           <span className="post-name">
@@ -77,6 +107,7 @@ export default function PostCard({ post, business, locale, actions }: { post: Po
             {t('pinned')}
           </span>
         ) : null}
+        {headerAction ? <div className="post-head-action">{headerAction}</div> : null}
       </header>
 
       {post.body ? (
@@ -178,6 +209,8 @@ export default function PostCard({ post, business, locale, actions }: { post: Po
       ) : null}
 
       {actions ? <footer className="post-actions">{actions}</footer> : null}
+
+      {social ? <PostSocialBar postId={post.id} slug={business.slug} name={name} initial={social} signedIn={signedIn} accepting={accepting} /> : null}
 
       <Dialog open={current !== null && current !== undefined} onClose={() => setAt(null)} title={name} closeLabel={t('closePhoto')}>
         {current && at !== null ? (

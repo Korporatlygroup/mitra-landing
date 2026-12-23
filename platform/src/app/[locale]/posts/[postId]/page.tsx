@@ -1,14 +1,14 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import PostCard from '@/components/posts/PostCard';
-import PublicPostActions from '@/components/posts/PublicPostActions';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
 import { hreflangLanguages } from '@/lib/alternates';
 import { siteOrigin } from '@/lib/insights';
+import { EMPTY_SOCIAL } from '@/lib/posts';
 import { uuidSchema } from '@/lib/schemas';
 import { getListing } from '@/server/services/directory';
-import { getPublicPost } from '@/server/services/posts';
+import { getPostSocial, getPublicPost } from '@/server/services/posts';
 import { getOptionalUser } from '@/server/session';
 
 type Params = Promise<{ locale: string; postId: string }>;
@@ -41,6 +41,7 @@ export default async function PostPage({ params }: { params: Params }) {
   const t = await getTranslations({ locale, namespace: 'postsView' });
   const listing = business.slug ? await getListing(supabase, business.slug) : null;
   const name = business.name ?? '';
+  const social = await getPostSocial(supabase, [post.id]);
 
   return (
     <div className="wide" style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 720 }}>
@@ -55,7 +56,9 @@ export default async function PostPage({ params }: { params: Params }) {
         post={post}
         business={business}
         locale={locale}
-        actions={<PublicPostActions postId={post.id} slug={business.slug} name={name} accepting={Boolean(listing?.ok && listing.data.accepting_requests)} signedIn={Boolean(user)} next={`/${locale}/posts/${post.id}`} />}
+        social={(social.ok ? social.data[post.id] : undefined) ?? EMPTY_SOCIAL}
+        signedIn={Boolean(user)}
+        accepting={Boolean(listing?.ok && listing.data.accepting_requests)}
       />
     </div>
   );

@@ -1,1 +1,35 @@
-{}
+{
+  "feed": {
+    "title": "社区动态",
+    "composerLabel": "分享动态",
+    "prompt": "{name} 有什么新消息？",
+    "noBusiness": "想与客户分享动态吗？请先建立您的企业资料。",
+    "createBusiness": "建立我的企业",
+    "jump": "前往您的工作台",
+    "side": "您的工作台",
+    "tabsLabel": "选择要查看的帖子",
+    "loading": "正在加载帖子…",
+    "loadFailed": "无法加载帖子，请重试。",
+    "retry": "重试",
+    "showMore": "显示更多",
+    "browse": "浏览企业",
+    "hint": {
+      "photo": "照片",
+      "video": "视频",
+      "document": "文件"
+    },
+    "tabs": {
+      "latest": "最新",
+      "following": "已关注",
+      "saved": "已收藏"
+    },
+    "empty": {
+      "latestTitle": "暂无帖子",
+      "latestText": "INOK 上各企业的动态会显示在这里。",
+      "followingTitle": "您关注的企业暂无动态",
+      "followingText": "关注一家企业，即可在这里查看它的动态。",
+      "savedTitle": "暂无收藏的帖子",
+      "savedText": "收藏帖子后可在这里再次找到。"
+    }
+  }
+}
