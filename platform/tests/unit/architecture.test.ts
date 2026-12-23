@@ -82,6 +82,7 @@ describe('privileged (service-role) boundary', () => {
       // Business logo and cover image (one whitelisted RPC, service role only)
       'LISTING_BUCKET',
       'registerListingMedia',
+      'registerBizProductMedia',
       'registerUserAvatar',
     ]);
   });
