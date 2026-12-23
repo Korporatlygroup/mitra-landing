@@ -5,7 +5,7 @@ import { claimOf, createBusinessOwner, createReviewer, onboardUi, reviewerGoto, 
 import { createUser, sql, uniq, type TestUser } from './support/db';
 import { msg } from './support/i18n';
 import { dl, openPanelSection, openQuoteEditor } from './support/deals-ui';
-import { expectNoHorizontalScroll, freshContext, loginUi, switchLanguageUi } from './support/ui';
+import { closeDirectoryFilters, expectNoHorizontalScroll, freshContext, loginUi, openDirectoryFilters, switchLanguageUi } from './support/ui';
 
 // E90: the redesign. Every new control is used for real: the public home and directory, the owner dashboard, products and services
 // (draft, review, public page), the enquiry dialog, the requests board and its drawer, Messages, the top-bar search, news and the
@@ -36,16 +36,19 @@ test.describe('public site', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('dir.title'));
 
     // "Reviewed only" is a real switch and changes the address without a full reload.
+    await openDirectoryFilters(page);
     const sw = page.getByRole('switch', { name: t('dir2.reviewedOnly') });
     await expect(sw).toHaveAttribute('aria-checked', 'false');
     await sw.click();
     await expect(page).toHaveURL(/reviewed=1/);
     await expect(page.getByRole('switch', { name: t('dir2.reviewedOnly') })).toHaveAttribute('aria-checked', 'true');
 
-    // A category chip filters; the active chip is marked.
-    await page.getByRole('link', { name: t('categories.retail-shop'), exact: true }).first().click();
-    await expect(page).toHaveURL(/category=retail-shop/);
-    await expect(page.getByRole('link', { name: t('categories.retail-shop'), exact: true }).first()).toHaveAttribute('aria-current', 'true');
+    // An industry tile (only industries with a published business are shown) filters and is marked.
+    await closeDirectoryFilters(page);
+    await page.goto('/en/directory');
+    await page.locator('.dir-tiles a').first().click();
+    await expect(page).toHaveURL(/category=/);
+    await expect(page.locator('.dir-tiles a').first()).toHaveAttribute('aria-current', 'true');
     await expect(page.getByRole('link', { name: t('dir2.postRequest'), exact: true })).toBeVisible();
 
     // Language switch keeps the page.
@@ -185,13 +188,13 @@ test.describe.serial('business workspace journey', () => {
     const v = await visitor.newPage();
     await v.goto(`/en/directory/${slug}`);
     await expect(v.getByRole('heading', { level: 1 })).toHaveText(orgName);
-    await v.getByRole('tab', { name: t('dir2.tabServices') }).click();
+    await expect(v.getByRole('heading', { name: t('dirx.offer') })).toBeVisible();
     await expect(v.getByText(product)).toBeVisible();
     await expect(v.getByText('RM 25.50 / piece')).toBeVisible();
     // The private street address is never on the page.
     await expect(v.locator('body')).not.toContainText('Jalan Contoh Rahsia');
-    await v.getByRole('tab', { name: t('dir2.tabReviews') }).click();
-    await expect(v.getByText(t('dir2.noReviews'))).toBeVisible();
+    // No published review, so no review section at all.
+    await expect(v.getByRole('heading', { name: t('p4.publishedReviews') })).toHaveCount(0);
     await axe(v, 'public profile');
     await v.screenshot({ path: 'test-results/redesign/profile.png', fullPage: true });
     await visitor.close();

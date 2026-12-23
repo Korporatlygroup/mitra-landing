@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { createBusinessOwner, createReviewer, orgPath, reviewerGoto } from './support/biz';
 import { createUser, sql } from './support/db';
 import { msg } from './support/i18n';
-import { createOrgUi, expectNoHorizontalScroll, loginUi } from './support/ui';
+import { createOrgUi, expectNoHorizontalScroll, loginUi, closeDirectoryFilters, openDirectoryFilters } from './support/ui';
 
 // E44: Bahasa Melayu (ms) works across the app: switching, persistence, forms, errors, directory, requests, board, admin.
 
@@ -59,7 +59,11 @@ test('E44b directory, request wizard, seller pages and admin queue in Bahasa Mel
   // public directory
   await page.goto('/ms/directory');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(m('dir.title'));
-  await expect(page.locator('.dir-tiles')).toContainText(m('categories.food-beverage'));
+  await openDirectoryFilters(page, 'ms');
+  await page.locator('#dir-cats').click();
+  await expect(page.getByRole('dialog', { name: m('uiDir.dialogTitle') })).toContainText(m('categories.food-beverage'));
+  await page.keyboard.press('Escape');
+  await closeDirectoryFilters(page);
   await axe(page, 'directory in ms');
   await page.locator('#q').fill('zzzz-no-such-business');
   await page.getByRole('button', { name: m('dir.search'), exact: true }).click();

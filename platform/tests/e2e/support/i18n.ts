@@ -33,6 +33,7 @@ export function msg(locale: 'en' | 'ta' | 'ms' | 'zh-Hans', key: string, vars: R
     merge(cache[locale]!, read(`reg/${locale}.json`));
     // administration screens (adminUx.*): src/i18n/messages.ts merges messages/adminux/<locale>.json
     merge(cache[locale]!, read(`adminux/${locale}.json`));
+    merge(cache[locale]!, read(`dirx/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];
   for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;

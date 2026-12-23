@@ -21,8 +21,9 @@ function Send({ label }: { label: string }) {
 }
 
 /**
- * "Message business" and "Ask for a quote" buttons and their dialog. Both start the same in-app conversation; a quote request
- * also asks how many and by when. Signed-out visitors are sent to sign in.
+ * "Message business" and "Ask for a quote". Message business goes straight to the conversation (/directory/<slug>/message opens or
+ * creates it, no form first). Ask for a quote opens a dialog that asks what is needed, how many and by when, then starts the same
+ * in-app conversation. Signed-out visitors are sent to sign in and come back to the same place.
  */
 export default function EnquiryDialog({
   slug,
@@ -30,7 +31,6 @@ export default function EnquiryDialog({
   accepting,
   signedIn,
   orgs,
-  next,
   autoOpen = false,
 }: {
   slug: string;
@@ -38,20 +38,12 @@ export default function EnquiryDialog({
   accepting: boolean;
   signedIn: boolean;
   orgs: { id: string; name: string }[];
-  next: string;
   /** Opened straight from "Ask for a quote" on a directory card. */
   autoOpen?: boolean;
 }) {
   const t = useTranslations();
   const locale = useLocale();
   const [open, setOpen] = useState(autoOpen);
-  // A card's "Ask for a quote" link opens the dialog as a quote request.
-  const [mode, setMode] = useState<'message' | 'quote'>('quote');
-  const message = mode === 'message';
-  const show = (m: 'message' | 'quote') => {
-    setMode(m);
-    setOpen(true);
-  };
   const [state, action] = useActionState(sendEnquiryAction, idle);
   const formRef = useRef<HTMLFormElement>(null);
   const sent = state.status === 'success';
@@ -69,25 +61,25 @@ export default function EnquiryDialog({
   if (!signedIn) {
     return (
       <>
-        <Link className="btn btn-primary" href={`/login?next=${next}`}>
+        <Link className="btn btn-primary" href={`/login?next=${encodeURIComponent(`/${locale}/directory/${slug}/message`)}`}>
+          <Icon name="message" size={18} />
           {t('dir2.messageBusiness')}
         </Link>
-        <Link className="btn btn-secondary" href={`/login?next=${next}`}>
+        <Link className="btn btn-secondary" href={`/login?next=${encodeURIComponent(`/${locale}/directory/${slug}?ask=1`)}`}>
           {t('dir2.send')}
         </Link>
       </>
     );
   }
   // Each key is written out so the client message list (scripts/client-namespaces.mjs) can find it.
-  const title = message
-    ? sent ? t('dir2.messageSentTitle', { name }) : t('dir2.messageTitle', { name })
-    : sent ? t('dir2.sentTitle', { name }) : t('dir2.dialogTitle', { name });
+  const title = sent ? t('dir2.sentTitle', { name }) : t('dir2.dialogTitle', { name });
   return (
     <>
-      <button type="button" className="btn btn-primary" onClick={() => show('message')}>
+      <Link className="btn btn-primary" href={`/directory/${slug}/message`} prefetch={false}>
+        <Icon name="message" size={18} />
         {t('dir2.messageBusiness')}
-      </button>
-      <button type="button" className="btn btn-secondary" onClick={() => show('quote')}>
+      </Link>
+      <button type="button" className="btn btn-secondary" onClick={() => setOpen(true)}>
         {t('dir2.send')}
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title={title} closeLabel={t('ws.close')}>
@@ -127,8 +119,7 @@ export default function EnquiryDialog({
               <label htmlFor="enq-topic">{t('dir2.dialogNeed')}</label>
               <input id="enq-topic" name="topic" type="text" required minLength={3} maxLength={200} placeholder={t('dir2.dialogNeedPh')} data-autofocus />
             </div>
-            {message ? null : (
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <div className="field" style={{ flex: '1 1 140px' }}>
                   <label htmlFor="enq-qty">{t('dir2.dialogQty')}</label>
                   <input id="enq-qty" name="quantity" type="text" maxLength={60} />
@@ -137,17 +128,16 @@ export default function EnquiryDialog({
                   <label htmlFor="enq-by">{t('dir2.dialogBy')}</label>
                   <input id="enq-by" name="neededBy" type="date" min={todayMy()} />
                 </div>
-              </div>
-            )}
+            </div>
             <div className="field">
-              <label htmlFor="enq-details">{message ? t('dir2.messageText') : t('dir2.dialogDetails')}</label>
-              <textarea id="enq-details" name="details" rows={4} maxLength={800} required placeholder={message ? undefined : t('dir2.dialogDetailsPh')} />
+              <label htmlFor="enq-details">{t('dir2.dialogDetails')}</label>
+              <textarea id="enq-details" name="details" rows={4} maxLength={800} required placeholder={t('dir2.dialogDetailsPh')} />
             </div>
             <span className="mut" style={{ fontSize: '0.8125rem' }}>
               {t('dir2.dialogPrivacy')}
             </span>
             <FormMessage state={state} />
-            <Send label={message ? t('dir2.messageSend') : t('dir2.send')} />
+            <Send label={t('dir2.send')} />
           </form>
         )}
       </Dialog>

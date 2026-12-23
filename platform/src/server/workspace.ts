@@ -17,7 +17,7 @@ export interface WorkspaceOrg {
 }
 
 export interface Workspace {
-  user: { id: string; email: string; name: string };
+  user: { id: string; email: string; name: string; hasAvatar: boolean };
   kind: WorkspaceKind;
   org: OrgSummary | null;
   orgs: WorkspaceOrg[];
@@ -55,7 +55,7 @@ export const getWorkspace = cache(async (orgId?: string): Promise<Workspace | nu
   const unread = notes.filter((n) => !n.read_at);
   const canReadVerification = chosen && kind === 'business' ? (await getRolePermissions(supabase, chosen.role)).has('verification:read') : false;
   return {
-    user: { id: user.id, email: user.email ?? '', name: profile.display_name || user.email || '' },
+    user: { id: user.id, email: user.email ?? '', name: profile.display_name || user.email || '', hasAvatar: Boolean(profile.has_avatar) },
     kind,
     org: chosen?.org ?? null,
     orgs: usable.map((m) => ({ id: m.org.id, name: m.org.name, type: m.org.type as WorkspaceOrg['type'], home: homeFor(m.org) })),

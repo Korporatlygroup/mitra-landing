@@ -8,6 +8,7 @@ import { listJoinRequests } from '@/server/services/directory';
 import { resolveJoinRequestAction } from '../../join-actions';
 import { getOrg, getRolePermissions, listMembers, listPendingInvitations } from '@/server/services/orgs';
 import { requireSession } from '@/server/session';
+import { visibleAvatars } from '@/server/services/avatars';
 import { pageTitle } from '@/lib/metadata';
 import PageHeader from '@/components/shared/PageHeader';
 
@@ -33,6 +34,7 @@ export default async function MembersPage({ params }: { params: Promise<{ locale
     canSeeInvites && org.type !== 'mitra' ? listJoinRequests(s.supabase, id) : Promise.resolve(null),
   ]);
   const joinRequests = joinReq && joinReq.ok ? joinReq.data : [];
+  const avatars = await visibleAvatars(s.supabase, members.map((m) => m.userId));
 
   return (
     <>
@@ -60,7 +62,7 @@ export default async function MembersPage({ params }: { params: Promise<{ locale
           ) : undefined
         }
       />
-      <MembersManager locale={locale} org={org} meId={s.user.id} myRole={mine.role} perms={perms} members={members} invitations={invitations} />
+      <MembersManager locale={locale} avatars={avatars} org={org} meId={s.user.id} myRole={mine.role} perms={perms} members={members} invitations={invitations} />
       {canSeeInvites && org.type !== 'mitra' ? (
         <section aria-labelledby="join-h" className="card" style={{ marginTop: 24 }}>
           <h2 id="join-h" style={{ marginTop: 0 }}>

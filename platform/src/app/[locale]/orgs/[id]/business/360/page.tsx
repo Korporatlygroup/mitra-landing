@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { getFormatter, getTranslations } from 'next-intl/server';
+import BrandingEditor from '@/components/business/BrandingEditor';
+import AvatarEditor from '@/components/settings/AvatarEditor';
 import StatusBadge from '@/components/shared/StatusBadge';
 import Icon from '@/components/ui/Icon';
 import { initialsOf } from '@/components/ui/Tag';
@@ -9,6 +11,7 @@ import { catLabel } from '@/lib/category';
 import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { listOrgProducts } from '@/server/services/biz-products';
+import { GALLERY_KINDS, myAvatarExists, ownerMedia, slotState } from '@/server/services/listing-media';
 import { getOwnerListing } from '@/server/services/directory';
 import { helpUi } from '@/content/help/ui';
 import { getGovProfile, type GovProfile } from '@/server/services/gov';
@@ -43,7 +46,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
   const base = `/orgs/${id}/business`;
   const canAssist = ctx.perms.has('assist:manage');
 
-  const [claims, listing, products, profile, categories, priv, rep, gov] = await Promise.all([
+  const [claims, listing, products, profile, categories, priv, rep, gov, media, hasAvatar] = await Promise.all([
     getVerificationSummary(db, id),
     getOwnerListing(db, id),
     ctx.canEdit ? listOrgProducts(db, id) : Promise.resolve([]),
@@ -52,6 +55,8 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
     ctx.canEdit ? getBusinessPrivate(db, id) : Promise.resolve(null),
     getRepresentative(db, id),
     canAssist ? getGovProfile(db, id) : Promise.resolve(null),
+    ctx.canEdit ? ownerMedia(db, id) : Promise.resolve([]),
+    ctx.canEdit ? myAvatarExists(db) : Promise.resolve(false),
   ]);
   const g: GovProfile | null = gov?.ok && gov.data.version >= 1 ? gov.data : null;
   const draft = listing?.draft ?? {};
@@ -64,6 +69,10 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
   const links = Object.entries(draft.links ?? {}).filter(([, v]) => Boolean(v)) as [string, string][];
   const businessName = profile?.business_name ?? ctx.org.name;
 
+  const logoSlot = slotState(media, 'logo');
+  const bannerSlot = slotState(media, 'banner');
+  const gallerySlots = GALLERY_KINDS.map((k) => slotState(media, k as (typeof GALLERY_KINDS)[number]));
+  const pending = listing?.review_status === 'pending_review';
   const checks = [
     { key: 'profile', ok: Boolean(profile) },
     { key: 'registration', ok: Boolean(profile && (profile.registration_status === 'unregistered' || profile.ssm_number)) },
@@ -71,6 +80,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
     { key: 'address', ok: Boolean(priv?.address_line && priv?.postcode) },
     { key: 'representative', ok: Boolean(rep?.full_name) },
     { key: 'description', ok: (draft.description?.length ?? 0) >= 30 && (draft.headline?.length ?? 0) >= 10 },
+    { key: 'branding', ok: Boolean(logoSlot.waiting || (logoSlot.live && !logoSlot.removing)) },
     { key: 'links', ok: links.length > 0 },
     { key: 'products', ok: liveProducts > 0 || services.length > 0 },
     { key: 'verified', ok: approved.length > 0 },
@@ -80,7 +90,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
   const missing = checks.filter((c) => !c.ok).slice(0, 3);
   const missingHref: Record<string, string> = {
     profile: `${base}/onboarding?step=1`, registration: `${base}/onboarding?step=2`, location: `${base}/onboarding?step=3`, address: `${base}/onboarding?step=3`,
-    representative: `${base}/onboarding?step=4`, description: `${base}/listing#sec-about`, links: `${base}/listing#sec-online`, products: `${base}/products?new=1`,
+    branding: '#branding', representative: `${base}/onboarding?step=4`, description: `${base}/listing#sec-about`, links: `${base}/listing#sec-online`, products: `${base}/products?new=1`,
     verified: `${base}/verification`, published: `${base}/listings`,
   };
 
@@ -234,9 +244,14 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
   return (
     <div className="wide biz-details">
       <header className="bizhead">
-        <span className="bizhead-mono" aria-hidden="true">
-          {initialsOf(businessName)}
-        </span>
+        {logoSlot.waiting || (logoSlot.live && !logoSlot.removing) ? (
+          // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
+          <img className="bizhead-mono" src={`/api/v1/listing-media/${logoSlot.waiting ?? logoSlot.live}`} alt="" width={56} height={56} />
+        ) : (
+          <span className="bizhead-mono" aria-hidden="true">
+            {initialsOf(businessName)}
+          </span>
+        )}
         <div className="bizhead-text">
           <h1>{t('deals.nav.businessDetails')}</h1>
           <p className="bizhead-name">{businessName}</p>
@@ -250,6 +265,10 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
         </div>
         {ctx.canEdit ? (
           <div className="pagehead-actions">
+            <Link href={`${base}/listing/preview`} className="btn btn-secondary">
+              <Icon name="eye" size={18} />
+              {t('dirx.previewPublic')}
+            </Link>
             <Link href={`${base}/onboarding?step=1`} className="btn btn-primary">
               <Icon name="edit" size={18} />
               {u('edit')}
@@ -288,6 +307,13 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
           </p>
         </section>
       </div>
+
+      {ctx.canEdit ? (
+        <>
+          <BrandingEditor orgId={id} name={businessName} initials={initialsOf(businessName)} logo={logoSlot} banner={bannerSlot} gallery={gallerySlots} locked={pending} />
+          <AvatarEditor initials={initialsOf(ctx.session.profile.display_name || ctx.session.user.email)} hasAvatar={hasAvatar} />
+        </>
+      ) : null}
 
       <section className="acard biz-tasks" aria-labelledby="tasks-h">
         <div className="sechead" style={{ margin: 0 }}>

@@ -22,7 +22,7 @@ export async function listPublicBusinesses(origin: string, category?: string, li
   const media = new Map<string, { logo?: string; banner?: string }>();
   if (rows.length) {
     const { data } = await db.rpc('get_listing_media', { p_slugs: rows.map((r) => r.slug) });
-    if (Array.isArray(data)) for (const m of data as { slug: string; kind: 'logo' | 'banner'; id: string }[]) media.set(m.slug, { ...media.get(m.slug), [m.kind]: m.id });
+    if (Array.isArray(data)) for (const m of (data as { slug: string; kind: string; id: string }[]).filter((x): x is { slug: string; kind: 'logo' | 'banner'; id: string } => x.kind === 'logo' || x.kind === 'banner')) media.set(m.slug, { ...media.get(m.slug), [m.kind]: m.id });
   }
   return {
     items: rows.flatMap((r) => toPublicBusiness(r as unknown as RawListing, origin, media.get(r.slug), locale) ?? []),

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { createBusinessOwner, orgPath } from './support/biz';
+import { createBusinessOwner, orgPath, saveListingSection } from './support/biz';
 import { addMember, createUser, roleOf, sql, uniq } from './support/db';
 import { msg } from './support/i18n';
 import { expectNoHorizontalScroll, loginUi } from './support/ui';
@@ -42,8 +42,7 @@ test('E113 owner: new Home, profile editor save, details, manage listings, then 
   await page.locator('#headline').fill(`Fresh lunch boxes ${tag}`);
   await page.locator('#description').fill('We cook fresh lunch boxes and cater for small events across Selangor, every working day.');
   await page.locator('#svc_name_0').fill('Lunch boxes');
-  await page.getByRole('button', { name: t('listing.save'), exact: true }).click();
-  await expect(page.getByText(t('listing.saved'))).toBeVisible();
+  await saveListingSection(page, ['about', 'offer']);
   await page.reload();
   await expect(page.locator('#headline')).toHaveValue(`Fresh lunch boxes ${tag}`);
   await expectNoHorizontalScroll(page);

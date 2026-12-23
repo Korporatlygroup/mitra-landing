@@ -3,9 +3,10 @@
 import { revalidatePath } from 'next/cache';
 import { formToObject, nonSecretValues, parseForm } from '@/lib/form';
 import { failure, success, type FormState } from '@/lib/form-state';
-import { acceptingSchema, listingOrgSchema, listingSaveSchema, listingVersionSchema } from '@/lib/schemas';
+import { acceptingSchema, listingOrgSchema, listingSectionSchema, listingVersionSchema } from '@/lib/schemas';
 import { actionUser } from '@/server/action-user';
 import {
+  getOwnerListing,
   republishListing,
   saveListingDraft,
   setAcceptingRequests,
@@ -61,42 +62,49 @@ function readRows(formData: FormData) {
   return { services, portfolio };
 }
 
-export async function saveListingAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  const p = parseForm(listingSaveSchema, formData);
+const SECTIONS = ['about', 'contact', 'online', 'offer', 'work'] as const;
+
+/**
+ * Saves ONE section of the public profile (about, contact, online, offer, work). The other sections are left exactly as they are, so
+ * each section card has its own Save button and a half-finished section never blocks another. The database merges the keys it is given
+ * into the saved draft and checks the version itself, so the version used here is the one read just now.
+ */
+export async function saveListingSectionAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const section = text(formData.get('section'));
+  if (!(SECTIONS as readonly string[]).includes(section)) return failure('invalid_input');
+  const p = parseForm(listingSectionSchema, formData);
   if (!p.ok) return failure(p.errorKey, p.values);
   const { supabase, user } = await actionUser();
   if (!user) return failure('unauthenticated');
   const d = p.data;
+  const current = await getOwnerListing(supabase, d.orgId);
   const { services, portfolio } = readRows(formData);
-  const r = await saveListingDraft(
-    supabase,
-    d.orgId,
-    {
-      headline: d.headline ?? null,
-      description: d.description ?? null,
-      show_phone: d.show_phone,
-      show_email: d.show_email,
-      public_phone: d.public_phone ?? null,
-      public_email: d.public_email ?? null,
-      links: {
-        whatsapp: d.link_whatsapp ?? null,
-        website: d.link_website ?? null,
-        facebook: d.link_facebook ?? null,
-        instagram: d.link_instagram ?? null,
-        tiktok: d.link_tiktok ?? null,
-        linkedin: d.link_linkedin ?? null,
-        youtube: d.link_youtube ?? null,
-        google_maps: d.link_google_maps ?? null,
-      },
-      hours: d.hours ?? null,
-      services,
-      portfolio,
-    },
-    d.expectedVersion,
-  );
+  const patch: Record<string, unknown> =
+    section === 'about'
+      ? { headline: d.headline ?? null, description: d.description ?? null }
+      : section === 'contact'
+        ? { show_phone: d.show_phone, show_email: d.show_email, public_phone: d.public_phone ?? null, public_email: d.public_email ?? null }
+        : section === 'online'
+          ? {
+              links: {
+                whatsapp: d.link_whatsapp ?? null,
+                website: d.link_website ?? null,
+                facebook: d.link_facebook ?? null,
+                instagram: d.link_instagram ?? null,
+                tiktok: d.link_tiktok ?? null,
+                linkedin: d.link_linkedin ?? null,
+                youtube: d.link_youtube ?? null,
+                google_maps: d.link_google_maps ?? null,
+              },
+              hours: d.hours ?? null,
+            }
+          : section === 'offer'
+            ? { services }
+            : { portfolio };
+  const r = await saveListingDraft(supabase, d.orgId, patch, current?.draft_version ?? 0);
   if (!r.ok) return failure(r.errorKey, nonSecretValues(formToObject(formData)));
   revalidatePath('/', 'layout');
-  return success('listing.saved');
+  return success('dirx.sectionSaved');
 }
 
 export async function submitListingAction(_prev: FormState, formData: FormData): Promise<FormState> {

@@ -6,9 +6,12 @@ import { signOutAction } from '@/app/[locale]/account/actions';
 import { Link } from '@/i18n/navigation';
 import Icon, { type IconName } from './ui/Icon';
 import { usePopover } from './ui/Overlay';
+import UserAvatar from './ui/UserAvatar';
 
 interface Props {
   initials: string;
+  /** The person's own id when they have a profile picture. */
+  avatarUserId?: string | null;
   name?: string;
   email?: string;
   language?: ReactNode;
@@ -19,7 +22,7 @@ interface Props {
 }
 
 /** Avatar button that opens the account menu (arrow keys, Home and End move between entries; Esc closes and returns to the button). */
-export default function AccountMenu({ initials, name, email, language, variant = 'public', mainSiteUrl }: Props) {
+export default function AccountMenu({ initials, avatarUserId, name, email, language, variant = 'public', mainSiteUrl }: Props) {
   const t = useTranslations();
   const locale = useLocale();
   const [open, setOpen] = useState(false);
@@ -46,7 +49,7 @@ export default function AccountMenu({ initials, name, email, language, variant =
   return (
     <div className="pop-anchor" ref={ref}>
       <button type="button" className="ib acct-btn" aria-label={t('ws.accountMenu')} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((v) => !v)}>
-        <span className="av" data-i={initials} aria-hidden="true" />
+        {avatarUserId ? <UserAvatar userId={avatarUserId} name={name || initials} has size={38} /> : <span className="av" data-i={initials} aria-hidden="true" />}
       </button>
       {open ? (
         <div className="pop pop-account">

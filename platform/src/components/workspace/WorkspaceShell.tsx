@@ -67,6 +67,7 @@ export default async function WorkspaceShell({ locale, orgId, children }: { loca
       mainSiteUrl={getMainSiteUrl()}
       initials={initialsOf(ws.user.name)}
       userName={ws.user.name}
+      userId={ws.user.hasAvatar ? ws.user.id : null}
       userEmail={ws.user.email}
       orgName={ws.org?.name ?? null}
       orgInitials={ws.org ? initialsOf(ws.org.name) : ''}

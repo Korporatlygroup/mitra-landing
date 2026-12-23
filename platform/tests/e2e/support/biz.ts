@@ -348,3 +348,14 @@ export function pngWithMetadata(opts: { badCrc?: boolean; name?: string } = {}):
   ]);
   return { name: opts.name ?? 'scan.png', mimeType: 'image/png', buffer: buf };
 }
+
+export type ListingSection = 'about' | 'contact' | 'online' | 'offer' | 'work';
+
+/** Each section of the public-page editor saves on its own: click that section's Save button and wait for its own confirmation. */
+export async function saveListingSection(page: Page, section: ListingSection | ListingSection[], locale: Locale = 'en'): Promise<void> {
+  for (const key of Array.isArray(section) ? section : [section]) {
+    const sec = page.locator(`#sec-${key}`);
+    await sec.getByRole('button', { name: msg(locale, 'dirx.sectionSave'), exact: true }).click();
+    await expect(sec.getByText(msg(locale, 'dirx.sectionSaved'))).toBeVisible();
+  }
+}
