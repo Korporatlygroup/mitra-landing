@@ -2,6 +2,11 @@ import { randomUUID } from 'node:crypto';
 import { Fragment, type ReactNode } from 'react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import ActionForm from '@/components/ActionForm';
+import AttachmentList from '@/components/messages/AttachmentList';
+import AttachmentViewer from '@/components/messages/AttachmentViewer';
+import MessageComposer from '@/components/messages/MessageComposer';
+import ScanWatcher from '@/components/messages/ScanWatcher';
+import type { AttachmentView } from '@/lib/attachments';
 import BookingTerms from '@/components/deals/BookingTerms';
 import QuotePreviewCard from '@/components/deals/QuotePreviewCard';
 import ScrollToLatest from '@/components/messages/ScrollToLatest';
@@ -18,7 +23,7 @@ import { formatAmount, money } from '@/lib/money';
 import { draftFromVersion } from '@/lib/quote-draft';
 import { formatMyt } from '@/lib/time';
 import { CANCELLATION_OPTIONS, listDealEvents } from '@/server/services/deals';
-import { getEnquiryWorkspace, type QuoteVersionRow } from '@/server/services/enquiries';
+import { getEnquiryWorkspace, listMessageAttachments, type QuoteVersionRow } from '@/server/services/enquiries';
 import { calculateQuote } from '@/server/services/quote-calculation';
 import { canDraftQuote, type QuoteStatus } from '@/server/services/quote-state';
 import type { Db } from '@/server/services/result';
@@ -27,7 +32,7 @@ import { messageAction, saveQuoteAction, sendQuoteAction } from './actions';
 const field = (value: unknown) => (typeof value === 'string' ? value : '');
 
 type Item =
-  | { at: string; kind: 'msg'; id: string; body: string; fromBuyer: boolean }
+  | { at: string; kind: 'msg'; id: string; body: string; fromBuyer: boolean; attachments: AttachmentView[] }
   | { at: string; kind: 'quote'; id: string; version: QuoteVersionRow }
   | { at: string; kind: 'event'; id: string; event: string; orderId: string | null; note: string | null };
 
@@ -47,6 +52,8 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
   const shortTime = (at: string) => `${fmt.dateTime(new Date(at), { timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' })} MYT`;
   const noteText = (n: string) => { const x = decodeIssueNote(n); return x.reason ? `${d(`ir_${x.reason}`)}: ${x.details}` : n; };
   const [w, events] = await Promise.all([getEnquiryWorkspace(db, enquiryId, before), listDealEvents(db, enquiryId)]);
+  const attachmentsOf = await listMessageAttachments(db, w.messages.map((m) => m.id));
+  const anyScanning = Array.from(attachmentsOf.values()).some((l) => l.some((a) => a.status === 'scanning'));
   const draft = w.draft;
   const linesOf = (data: Record<string, unknown> | null) => (Array.isArray(data?.lines) ? (data.lines as Record<string, unknown>[]) : []);
   const savedLines = linesOf(draft);
@@ -65,7 +72,7 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
 
   const firstShown = w.messages[0]?.created_at ?? null;
   const items: Item[] = [
-    ...w.messages.map((m): Item => ({ at: m.created_at, kind: 'msg', id: m.id, body: m.body, fromBuyer: m.sender_org_id === buyerOrgId })),
+    ...w.messages.map((m): Item => ({ at: m.created_at, kind: 'msg', id: m.id, body: m.body, fromBuyer: m.sender_org_id === buyerOrgId, attachments: attachmentsOf.get(m.id) ?? [] })),
     // The latest page always keeps the current quotation card, however many messages came after it.
     ...events.filter((e) => !(w.hasEarlier || before) || !firstShown || e.created_at >= firstShown
       || (!before && e.kind === 'quote.sent' && e.ref_id === w.quote?.current_version_id)).flatMap((e): Item[] => {
@@ -77,6 +84,14 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
     }),
   ].sort((a, b) => a.at.localeCompare(b.at));
 
+  const attLabels = {
+    scanning: d('attScanning'), blocked: d('attBlocked'), replace: d('attReplace'), download: d('attDownload'),
+    downloadName: (name: string) => d('attDownloadName', { name }), openPhoto: (name: string) => d('attOpenPhoto', { name }),
+  };
+  const viewerLabels = {
+    title: d('attViewer'), close: d('close'), prev: d('attPrev'), next: d('attNext'), zoomIn: d('attZoomIn'), zoomOut: d('attZoomOut'), fit: d('attZoomFit'),
+    download: d('attDownload'), counter: d('attCounter', { n: '{n}', total: '{total}' }), failed: d('attErr_unreadable'),
+  };
   const quoteCard = (v: QuoteVersionRow, id: string) => {
     if (!w.quote) return null;
     const st = versionState(w.quote, v, w.versions, now);
@@ -208,7 +223,8 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
             const sameRun = !newDay && prev?.kind === 'msg' && prev.fromBuyer === it.fromBuyer;
             node = <div key={it.id} className={`${mine ? 'bub me' : 'bub them'}${sameRun ? ' bub-cont' : ''}`}>
               {sameRun ? null : mine ? <span className="sr">{d('youPrefix')}</span> : <span className="bub-who">{it.fromBuyer ? buyerName : sellerName} <span className="bub-role">· {it.fromBuyer ? tc('buyer') : tc('seller')}</span></span>}
-              {it.body}
+              {it.attachments.length ? <AttachmentList items={it.attachments} locale={locale} labels={attLabels} /> : null}
+              {it.body ? <span className="bub-text">{it.body}</span> : null}
               <time className="bub-meta" dateTime={it.at} title={formatMyt(it.at, locale)}>{shortTime(it.at)}</time>
             </div>;
           } else if (it.kind === 'quote') {
@@ -228,12 +244,11 @@ export default async function P4Workspace({ db, enquiryId, side, buyerOrgId, sel
           return <Fragment key={it.id}>{sep}{node}</Fragment>;
         })}
         <ScrollToLatest skip={Boolean(before)} />
+        <AttachmentViewer labels={viewerLabels} />
+        {anyScanning ? <ScanWatcher /> : null}
       </div>
       <div className="msg-composer">
-        <ActionForm action={messageAction} submitLabel={d('send')} restore>
-          <input type="hidden" name="enquiryId" value={enquiryId} /><input type="hidden" name="key" value={randomUUID()} />
-          <label htmlFor="reply-body">{d('composerLabel')}</label><textarea id="reply-body" name="body" maxLength={4000} required rows={1} placeholder={d('composerLabel')} />
-        </ActionForm>
+        <MessageComposer action={messageAction} enquiryId={enquiryId} sendKey={randomUUID()} labels={{ composer: d('composerLabel'), send: d('send') }} />
         {canEditQuote ? (
           <p className="msg-tools">
             <QuoteDialog defaultOpen={editOpen} buttonLabel={initial ? d('editQuote') : d('createQuote')} title={d('quoteEditorTitle')} hint={d('quoteEditorHint')} closeLabel={d('close')}>

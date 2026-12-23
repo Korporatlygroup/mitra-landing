@@ -30,6 +30,10 @@ const STATUS: Record<string, number> = {
   product_under_review: 409,
   supplier_under_review: 409,
   length_required: 411,
+  attachment_limit_reached: 409,
+  attachment_conversation_limit: 409,
+  attachment_unavailable: 409,
+  scanner_unavailable: 503,
 };
 
 /** HTTP status for a message key (errors.*). Unknown keys are 422 (the input was understood but refused). */

@@ -66,7 +66,7 @@ export default async function ConversationList({ db, locale, activeId, myOrgIds 
         const pal = paletteFor(name);
         const role = myOrgIds.length ? (myOrgIds.includes(r.buyer_org_id) ? u('youBuyer') : u('youSeller')) : null;
         return (
-          <Link key={r.id} href={`/enquiries/${r.id}`} className={`chat${n ? ' has-new' : ''}`} data-chat={`${name} ${r.topic} ${l?.body ?? r.opening_note ?? ''}`} aria-current={r.id === activeId ? 'page' : undefined}>
+          <Link key={r.id} href={`/enquiries/${r.id}`} className={`chat${n ? ' has-new' : ''}`} data-chat={`${name} ${r.topic} ${l ? (l.body || d('attPreview')) : r.opening_note ?? ''}`} aria-current={r.id === activeId ? 'page' : undefined}>
             <span className="av chat-av" style={{ background: pal.tint, color: pal.c1 }} aria-hidden="true">
               {initialsOf(name)}
               {n ? <i className="chat-dot" /> : null}
@@ -78,7 +78,7 @@ export default async function ConversationList({ db, locale, activeId, myOrgIds 
               </span>
               <span className="chat-topic">{r.topic}</span>
               <span className="chat-last">
-                <span className="ellipsis">{l && myOrgIds.includes(l.org) ? d('youPrefix') : ''}{l?.body ?? r.opening_note ?? t(`enq.statuses.${r.status}`)}</span>
+                <span className="ellipsis">{l && myOrgIds.includes(l.org) ? d('youPrefix') : ''}{l ? (l.body || d('attPreview')) : r.opening_note ?? t(`enq.statuses.${r.status}`)}</span>
                 {n ? <span className="chat-new" aria-label={u('newSr', { n })}>{n}</span> : null}
               </span>
               <span className="chat-tags">
