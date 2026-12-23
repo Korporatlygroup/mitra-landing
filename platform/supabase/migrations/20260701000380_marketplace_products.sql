@@ -11,7 +11,7 @@
 -- 4. Read functions for the public marketplace: market_search, market_product, market_product_media_object. Public reads only ever see
 --    live items of published listings of active organisations.
 --
--- Nothing existing is dropped or narrowed. Rollback: supabase/rollback/000370_down.sql (not a migration, never applied automatically).
+-- Nothing existing is dropped or narrowed. Rollback: supabase/rollback/000380_down.sql (not a migration, never applied automatically).
 
 ------------------------------------------------------------------------------------------------
 -- 1. Product fields

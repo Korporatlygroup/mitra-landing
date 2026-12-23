@@ -1,8 +1,15 @@
--- ROLLBACK for 20260701000370_marketplace_products.sql. NOT a migration (never applied automatically).
--- Removes product photos, saved listings, the marketplace read functions and the new product fields. Finished-work items (kind 'project') are deleted.
--- Run the storage clean-up first or the photos stay in the private listing-media bucket:
---   select storage_path from public.biz_product_media;
+-- ROLLBACK for 20260701000380_marketplace_products.sql. NOT a migration (never applied automatically).
+-- NON-DESTRUCTIVE: photo records, saved listings and a full copy of biz_products (with the new fields and finished-work items) are first
+-- copied to private.rollback_archive_000380_*. Storage objects are never touched. Finished-work items (kind 'project') then leave the live
+-- table because the older rules cannot hold them. Running this twice fails on purpose rather than overwrite the archive.
+-- Re-apply later: apply 20260701000380, then run the restore statements at the bottom of this file.
 begin;
+create table private.rollback_archive_000380_products as select * from public.biz_products;
+create table private.rollback_archive_000380_media as select * from public.biz_product_media;
+create table private.rollback_archive_000380_saves as select * from public.biz_product_saves;
+alter table private.rollback_archive_000380_products enable row level security;
+alter table private.rollback_archive_000380_media enable row level security;
+alter table private.rollback_archive_000380_saves enable row level security;
 drop function if exists public.market_save(uuid, boolean), public.market_my_saves();
 drop function if exists public.market_search(text, text[], text, text, text, text, text, integer, integer), public.market_product(uuid), public.market_product_media_object(uuid);
 drop function if exists public.service_register_biz_product_media(uuid, uuid, uuid, text, bigint, text, text, text);
@@ -153,3 +160,11 @@ alter table public.biz_products add constraint biz_products_kind_check check (ki
 grant execute on function public.biz_product_save(uuid, uuid, jsonb, integer), public.biz_product_submit(uuid, uuid, integer), public.admin_biz_products(text) to authenticated;
 grant execute on function public.public_biz_products(text) to anon, authenticated;
 commit;
+
+-- RESTORE (after re-applying 20260701000380):
+--   insert into public.biz_products select * from private.rollback_archive_000380_products where kind = 'project';
+--   update public.biz_products p set price_from = a.price_from, availability = a.availability, lead_time_days = a.lead_time_days,
+--     delivery_note = a.delivery_note, specs = a.specs, project_date = a.project_date, sort = a.sort
+--     from private.rollback_archive_000380_products a where a.id = p.id;
+--   insert into public.biz_product_media select * from private.rollback_archive_000380_media;
+--   insert into public.biz_product_saves select * from private.rollback_archive_000380_saves;

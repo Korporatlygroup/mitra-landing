@@ -11,9 +11,9 @@ export const MARKET = {
   steel: {
     banner: 'steel mill workshop', gallery: ['steel pipes stacked', 'metal cutting workshop'],
     items: {
-      'Mild steel flat bar, 50 x 6 mm': { q: ['steel flat bar', 'steel bars stacked'], set: { availability: 'available', lead: 3, delivery: 'Delivered within Klang Valley by our own lorry', specs: [['Size', '50 x 6 mm'], ['Length', '6 m'], ['Process', 'Hot-rolled'], ['Sold by', 'Weight (kg)']] } },
-      'Galvanised pipe, 2 inch, 6 m': { q: ['galvanized steel pipes', 'steel pipes stack'], set: { availability: 'available', lead: 2, specs: [['Nominal size', '2 inch'], ['Length', '6 m'], ['Finish', 'Hot-dip galvanised'], ['Use', 'Fencing, frames, scaffolding']] } },
-      'Cut-to-length service': { q: ['metal saw cutting steel'], set: { availability: 'available', lead: 2, specs: [['Capacity', 'Up to 20 tonnes a week'], ['Send us', 'A cutting list with sizes and quantities']] } },
+      'Mild steel flat bar, 50 x 6 mm': { q: ['steel bars', 'steel profiles', 'steel flat bar'], set: { availability: 'available', lead: 3, delivery: 'Delivered within Klang Valley by our own lorry', specs: [['Size', '50 x 6 mm'], ['Length', '6 m'], ['Process', 'Hot-rolled'], ['Sold by', 'Weight (kg)']] } },
+      'Galvanised pipe, 2 inch, 6 m': { q: ['galvanized pipe', 'steel pipes', 'pipes stacked'], set: { availability: 'available', lead: 2, specs: [['Nominal size', '2 inch'], ['Length', '6 m'], ['Finish', 'Hot-dip galvanised'], ['Use', 'Fencing, frames, scaffolding']] } },
+      'Cut-to-length service': { q: ['band saw metal', 'steel cutting', 'sawing steel'], set: { availability: 'available', lead: 2, specs: [['Capacity', 'Up to 20 tonnes a week'], ['Send us', 'A cutting list with sizes and quantities']] } },
     },
   },
   machinery: {
@@ -28,7 +28,7 @@ export const MARKET = {
     // Photos kept aside (never published by this script) for the recorded seller walkthrough, which uploads them through the real form.
     spare: ['corrugated cardboard box', 'cardboard storage boxes stacked', 'packing boxes warehouse shelves', 'carton box packaging'],
     items: {
-      'Mailer box, 30 x 20 x 10 cm, kraft': { q: ['kraft paper box', 'cardboard mailer box'], set: { availability: 'made_to_order', lead: 10, delivery: 'Delivered to Singapore and Peninsular Malaysia', specs: [['Size', '30 x 20 x 10 cm'], ['Board', 'Three-ply E-flute kraft'], ['Closure', 'Tuck-in lid'], ['Supplied', 'Flat-packed']] } },
+      'Mailer box, 30 x 20 x 10 cm, kraft': { q: ['cardboard box', 'shipping box', 'kraft paper packaging'], set: { availability: 'made_to_order', lead: 10, delivery: 'Delivered to Singapore and Peninsular Malaysia', specs: [['Size', '30 x 20 x 10 cm'], ['Board', 'Three-ply E-flute kraft'], ['Closure', 'Tuck-in lid'], ['Supplied', 'Flat-packed']] } },
       'Shipping carton, 5-ply, large': { q: ['corrugated cardboard cartons', 'shipping boxes stacked'], set: { availability: 'available', lead: 5, specs: [['Board', 'Five-ply, double wall'], ['Use', 'Heavy goods']] } },
       'One-colour logo printing': { q: ['flexographic printing', 'printing on cardboard'], set: { availability: 'made_to_order', lead: 7, specs: [['Print', 'One colour, flexo'], ['Artwork', 'Send PDF or AI file']] } },
     },
@@ -39,7 +39,7 @@ export const MARKET = {
       'Office lunch buffet': { q: ['buffet lunch food', 'catering buffet table'], set: { availability: 'available', lead: 3, specs: [['Price is', 'Per guest'], ['Menu', 'Rice, two mains, vegetables, dessert, drink'], ['Minimum', '30 guests']] } },
       'Wedding banquet package': { q: ['wedding banquet', 'wedding reception food'], set: { availability: 'limited', lead: 21, specs: [['Includes', 'Menu tasting, set-up and service staff'], ['Capacity', 'Up to 800 guests a day']] } },
     },
-    projects: [{ name: 'Corporate dinner for 300 guests', desc: 'Buffet service for a company anniversary dinner in Ipoh: set-up, service staff and clearing.', date: '2026-09', q: ['corporate dinner buffet', 'banquet hall dinner'] }],
+    projects: [{ name: 'Corporate dinner for 300 guests', desc: 'Buffet service for a company anniversary dinner in Ipoh: set-up, service staff and clearing.', date: '2026-09', q: ['gala dinner', 'banquet hall', 'conference dinner'] }],
   },
   agro: {
     banner: 'paddy field Kedah', gallery: ['fertilizer farm', 'paddy field'],
@@ -51,7 +51,7 @@ export const MARKET = {
   electrical: {
     banner: 'electrical wiring electrician', gallery: ['led panel light', 'electrical distribution board'],
     items: {
-      'LED panel light, 600 x 600 mm, 40 W': { q: ['led panel light ceiling', 'led ceiling panel'], set: { availability: 'available', lead: 3, specs: [['Size', '600 x 600 mm'], ['Power', '40 W'], ['Mounting', 'Recessed ceiling']] } },
+      'LED panel light, 600 x 600 mm, 40 W': { q: ['led lighting', 'ceiling light', 'led lamp'], set: { availability: 'available', lead: 3, specs: [['Size', '600 x 600 mm'], ['Power', '40 W'], ['Mounting', 'Recessed ceiling']] } },
       'Distribution board inspection': { q: ['electrical distribution board', 'electrician inspection'], set: { availability: 'available', lead: 7, specs: [['Report', 'Written, with recommendations']] } },
     },
   },
@@ -61,7 +61,7 @@ export const MARKET = {
       'A5 flyer, 128 gsm, full colour': { q: ['printed flyers leaflets', 'brochures printed'], set: { availability: 'made_to_order', lead: 4, specs: [['Size', 'A5'], ['Paper', '128 gsm art paper'], ['Print', 'Full colour, double-sided']] } },
       'Product label roll, 50 mm round': { q: ['adhesive label roll', 'sticker labels roll'], set: { availability: 'made_to_order', lead: 6, specs: [['Shape', '50 mm round'], ['Finish', 'Gloss or matte']] } },
     },
-    projects: [{ name: 'Festival banners and signage', desc: 'Large-format banners and directional signs for a three-day community festival.', date: '2026-10', q: ['vinyl banner printing', 'festival banners street'] }],
+    projects: [{ name: 'Festival banners and signage', desc: 'Large-format banners and directional signs for a three-day community festival.', date: '2026-10', q: ['banner street festival', 'outdoor banner', 'festival decorations street'] }],
   },
   textiles: {
     banner: 'batik fabric market', gallery: ['batik cloth', 'songket', 'weaving loom'], featured: true,
@@ -94,7 +94,7 @@ export const MARKET = {
       'Rattan cafe chair': { q: ['rattan chair', 'rattan cafe chair'], set: { availability: 'made_to_order', lead: 21, delivery: 'Delivered and assembled in Peninsular Malaysia', specs: [['Material', 'Natural rattan, steel frame'], ['Seat height', '45 cm'], ['Finish', 'Clear lacquer']] } },
       'Solid timber dining table, 6-seater': { q: ['wooden dining table', 'solid wood dining table'], set: { availability: 'made_to_order', lead: 28, delivery: 'Delivered and assembled in Peninsular Malaysia', specs: [['Seats', 'Six'], ['Material', 'Solid timber'], ['Size', '180 x 90 cm']] } },
     },
-    projects: [{ name: 'Rattan chairs and tables for a Penang cafe', desc: 'Forty chairs and twelve tables made to match the cafe interior, delivered in one trip.', date: '2026-06', q: ['rattan furniture cafe', 'cafe interior rattan chairs'] }],
+    projects: [{ name: 'Rattan chairs and tables for a Penang cafe', desc: 'Forty chairs and twelve tables made to match the cafe interior, delivered in one trip.', date: '2026-06', q: ['rattan furniture', 'rattan chairs', 'cafe chairs terrace'] }],
   },
   construction: {
     banner: 'construction site building materials', gallery: ['cement bags', 'red bricks'],
@@ -113,7 +113,7 @@ export const MARKET = {
   beauty: {
     banner: 'beauty salon', gallery: ['salon towels', 'hair salon'],
     items: {
-      'Salon towel set, 12 pieces': { q: ['folded towels', 'white towels stack spa'], set: { availability: 'available', lead: 2, specs: [['Set', '12 pieces'], ['Fabric', '100% cotton']] } },
+      'Salon towel set, 12 pieces': { q: ['towels', 'folded towels', 'spa towels'], set: { availability: 'available', lead: 2, specs: [['Set', '12 pieces'], ['Fabric', '100% cotton']] } },
       'Product training session': { q: ['salon training', 'beauty training class'], set: { availability: 'available', lead: 7, specs: [['Length', 'Two hours'], ['Where', 'Your salon or ours']] } },
     },
   },
@@ -121,7 +121,7 @@ export const MARKET = {
     banner: 'cnc machining workshop', gallery: ['spur gear', 'cnc machined parts'],
     items: {
       'Spur gear, module 2, to drawing': { q: ['spur gear', 'steel gears'], set: { availability: 'made_to_order', lead: 10, specs: [['Module', '2'], ['Made', 'To your drawing']] } },
-      'CNC prototype part': { q: ['cnc machined part', 'cnc milling aluminium'], set: { availability: 'made_to_order', lead: 7, specs: [['Process', 'CNC milling and turning'], ['Send us', 'A drawing or 3D file']] } },
+      'CNC prototype part': { q: ['cnc machining', 'cnc milling machine', 'machined aluminium part'], set: { availability: 'made_to_order', lead: 7, specs: [['Process', 'CNC milling and turning'], ['Send us', 'A drawing or 3D file']] } },
     },
   },
   millet: {
@@ -134,7 +134,7 @@ export const MARKET = {
   castings: {
     banner: 'foundry casting', gallery: ['iron casting', 'foundry molten metal'],
     items: {
-      'Pump body casting, to drawing': { q: ['iron casting pump', 'cast iron pump housing'], set: { availability: 'made_to_order', lead: 21, specs: [['Material', 'Grey cast iron'], ['Made', 'To your drawing']] } },
+      'Pump body casting, to drawing': { q: ['casting foundry', 'cast iron', 'pump housing'], set: { availability: 'made_to_order', lead: 21, specs: [['Material', 'Grey cast iron'], ['Made', 'To your drawing']] } },
     },
   },
   grill: {
