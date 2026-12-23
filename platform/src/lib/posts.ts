@@ -22,6 +22,8 @@ export interface PostMedia {
   size_bytes: number;
   file_name: string;
   caption: string | null;
+  /** Owner view only: a document is public only once 'clean'. Pictures and video are 'not_required'. */
+  scan_status?: 'not_required' | 'pending' | 'clean' | 'infected' | 'failed';
 }
 
 export interface Post {
@@ -40,6 +42,40 @@ export interface Post {
 }
 
 export interface PostBusiness { slug: string | null; name: string | null; logo_id: string | null; verified: boolean }
+
+export interface PostSocial { likes: number; comments: number; liked: boolean; saved: boolean; own: boolean }
+export type PostSocialMap = Record<string, PostSocial>;
+export const EMPTY_SOCIAL: PostSocial = { likes: 0, comments: 0, liked: false, saved: false, own: false };
+export interface FeedItem { business: PostBusiness; post: Post }
+export type FeedFilter = 'latest' | 'following' | 'saved';
+export const COMMENT_MAX = 1000;
+
+export interface PostComment {
+  id: string;
+  parent_id: string | null;
+  body: string;
+  deleted: boolean;
+  created_at: string;
+  edited: boolean;
+  /** The commenter's public business, or null when they have none. Never a personal name. */
+  author: { name: string; slug: string; logo_id: string | null } | null;
+  mine: boolean;
+  can_delete: boolean;
+}
+
+export interface FollowState { followers: number; following: boolean; own: boolean }
+
+export interface AdminPostComment {
+  id: string;
+  post_id: string;
+  body: string;
+  created_at: string;
+  hidden: boolean;
+  hidden_reason: string | null;
+  business: PostBusiness;
+  author: string | null;
+  reports: { reason: string; created_at: string }[];
+}
 
 export interface AdminPost extends Post {
   org_id: string;
