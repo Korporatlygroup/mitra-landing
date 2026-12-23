@@ -171,7 +171,7 @@ export default function ImageCropDialog({ file, spec, title, onCancel, onDone }:
           <div
             ref={frame}
             className={`crop-frame${spec.round ? ' crop-round' : ''}`}
-            style={{ aspectRatio: String(spec.aspect), maxWidth: spec.aspect >= 1 ? '100%' : `${Math.round(spec.aspect * 340)}px` }}
+            style={{ aspectRatio: String(spec.aspect), width: `min(100%, calc(min(44dvh, 360px) * ${spec.aspect}))` }}
             role="group"
             aria-label={t('cropPreview')}
             tabIndex={0}
