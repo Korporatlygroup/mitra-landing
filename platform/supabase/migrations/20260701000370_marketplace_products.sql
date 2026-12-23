@@ -75,19 +75,19 @@ declare
   v_value text;
 begin
   if p_specs is null or jsonb_typeof(p_specs) = 'null' then return '[]'::jsonb; end if;
-  if jsonb_typeof(p_specs) <> 'array' then perform private.raise_error('invalid', 'invalid_specs'); end if;
+  if jsonb_typeof(p_specs) <> 'array' then perform private.raise_error('invalid', 'invalid_spec'); end if;
   for v_item in select * from jsonb_array_elements(p_specs) loop
-    if jsonb_typeof(v_item) <> 'object' then perform private.raise_error('invalid', 'invalid_specs'); end if;
+    if jsonb_typeof(v_item) <> 'object' then perform private.raise_error('invalid', 'invalid_spec'); end if;
     v_label := btrim(regexp_replace(coalesce(v_item ->> 'label', ''), '[[:cntrl:]]', ' ', 'g'));
     v_value := btrim(regexp_replace(coalesce(v_item ->> 'value', ''), '[[:cntrl:]]', ' ', 'g'));
     -- A completely empty row is simply dropped; a half-filled row is an error the person can fix.
     if v_label = '' and v_value = '' then continue; end if;
     if char_length(v_label) not between 1 and 40 or char_length(v_value) not between 1 and 120 then
-      perform private.raise_error('invalid', 'invalid_specs');
+      perform private.raise_error('invalid', 'invalid_spec');
     end if;
     v_out := v_out || jsonb_build_array(jsonb_build_object('label', v_label, 'value', v_value));
   end loop;
-  if jsonb_array_length(v_out) > 12 then perform private.raise_error('invalid', 'invalid_specs'); end if;
+  if jsonb_array_length(v_out) > 12 then perform private.raise_error('invalid', 'invalid_spec'); end if;
   return v_out;
 end;
 $$;
@@ -162,7 +162,7 @@ begin
   v_delivery := case when p_data ? 'delivery_note'
                      then nullif(btrim(regexp_replace(coalesce(p_data ->> 'delivery_note', ''), '[[:cntrl:]]', ' ', 'g')), '')
                      else r.delivery_note end;
-  if char_length(coalesce(v_delivery, '')) > 200 then perform private.raise_error('invalid', 'invalid_delivery'); end if;
+  if char_length(coalesce(v_delivery, '')) > 200 then perform private.raise_error('invalid', 'invalid_data'); end if;
   v_specs := case when p_data ? 'specs' then private.clean_specs(p_data -> 'specs') else coalesce(r.specs, '[]'::jsonb) end;
   if p_data ? 'project_date' then
     v_date_text := nullif(btrim(coalesce(p_data ->> 'project_date', '')), '');
@@ -258,7 +258,7 @@ begin
   select * into r from public.biz_products where id = p_product and org_id = p_org for update;
   if r.id is null or r.status = 'archived' then perform private.raise_error('not_found'); end if;
   select count(*) into v_count from public.biz_product_media where product_id = p_product;
-  if v_count >= 8 then perform private.raise_error('conflict', 'media_limit'); end if;
+  if v_count >= 8 then perform private.raise_error('conflict', 'media_limit_reached'); end if;
   insert into public.biz_product_media (org_id, product_id, storage_path, mime_type, size_bytes, sha256, alt_text, sort, is_cover, created_by)
   values (p_org, p_product, p_storage_path, p_mime, p_size, p_sha256, v_alt, v_count + 1, v_count = 0, p_user)
   returning id into v_id;

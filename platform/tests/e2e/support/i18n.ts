@@ -32,6 +32,7 @@ export function msg(locale: 'en' | 'ta' | 'ms' | 'zh-Hans', key: string, vars: R
     // registration improvements (reg.*)
     merge(cache[locale]!, read(`reg/${locale}.json`));
     merge(cache[locale]!, read(`dirx/${locale}.json`));
+    merge(cache[locale]!, read(`mkt/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];
   for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;

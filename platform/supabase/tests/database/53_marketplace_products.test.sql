@@ -128,7 +128,7 @@ insert into tt.ids values ('w1', (select id from public.biz_products where name 
 select ok((select price_cents is null and not ask_for_quote and unit is null and min_order is null and availability is null and project_date = date '2025-06-01' from public.biz_products where id = tt.id('w1')), 'M5 finished work has no price, quantity or availability, only a date');
 select tt.act('own', 'aal1');
 select is((public.biz_product_submit(tt.oid('A'), tt.id('w1'), 1) ->> 'status'), 'in_review', 'M6 finished work can be sent for review without a price');
-select throws_ok($$select public.biz_product_save((select id from tt.o where label = 'A'), null, '{"kind":"product","name":"Bad spec","price_cents":1,"specs":[{"label":"Only label","value":""}]}', null)$$, 'PT422', 'invalid_specs', 'M7 a half-filled specification is refused');
+select throws_ok($$select public.biz_product_save((select id from tt.o where label = 'A'), null, '{"kind":"product","name":"Bad spec","price_cents":1,"specs":[{"label":"Only label","value":""}]}', null)$$, 'PT422', 'invalid_spec', 'M7 a half-filled specification is refused');
 select throws_ok($$select public.biz_product_save((select id from tt.o where label = 'A'), null, '{"kind":"product","name":"Bad avail","price_cents":1,"availability":"soon"}', null)$$, 'PT422', 'invalid_availability', 'M8 an unknown availability is refused');
 select throws_ok($$select public.biz_product_save((select id from tt.o where label = 'A'), null, '{"kind":"project","name":"Future work","project_date":"2999-01"}', null)$$, 'PT422', 'invalid_date', 'M9 a project date in the future is refused');
 select throws_ok($$select public.biz_product_save((select id from tt.o where label = 'A'), null, '{"kind":"gadget","name":"Odd kind"}', null)$$, 'PT422', 'invalid_data', 'M10 an unknown kind is refused');
@@ -150,7 +150,7 @@ select tt.act('own', 'aal1');
 select throws_ok($$select public.service_register_biz_product_media((select id from tt.o where label = 'A'), tt.uid('own'), (select id from tt.ids where label = 'p1'), 'image/jpeg', 1000, repeat('c', 64), 'listings/x/y.jpg', null)$$, '42501', null, 'M17 a signed-in user cannot call the register function (only the server)');
 select tt.svc();
 do $$ begin for i in 3..8 loop perform public.service_register_biz_product_media((select id from tt.o where label = 'A'), tt.uid('own'), (select id from tt.ids where label = 'p1'), 'image/jpeg', 1000, repeat(i::text, 64), 'listings/' || (select id from tt.o where label = 'A') || '/photo-' || i || '-xx.jpg', null); end loop; end $$;
-select throws_ok($$select public.service_register_biz_product_media((select id from tt.o where label = 'A'), tt.uid('own'), (select id from tt.ids where label = 'p1'), 'image/jpeg', 1000, repeat('f', 64), 'listings/' || (select id from tt.o where label = 'A') || '/photo-9-xx.jpg', null)$$, 'PT409', 'media_limit', 'M18 a ninth photo is refused');
+select throws_ok($$select public.service_register_biz_product_media((select id from tt.o where label = 'A'), tt.uid('own'), (select id from tt.ids where label = 'p1'), 'image/jpeg', 1000, repeat('f', 64), 'listings/' || (select id from tt.o where label = 'A') || '/photo-9-xx.jpg', null)$$, 'PT409', 'media_limit_reached', 'M18 a ninth photo is refused');
 
 -- ===== Arrange, remove =====
 select tt.act('own', 'aal1');

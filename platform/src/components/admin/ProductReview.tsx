@@ -46,8 +46,9 @@ function Form({ p, onDone }: { p: AdminBizProduct; onDone: () => void }) {
 }
 
 /** Queue of business products waiting for MITRA, with a right-hand review drawer. */
-export default function ProductReview({ items }: { items: (AdminBizProduct & { priceText: string; statusLabel: string; categoryText: string })[] }) {
+export default function ProductReview({ items }: { items: (AdminBizProduct & { priceText: string; statusLabel: string; categoryText: string; kindText: string; availText: string })[] }) {
   const t = useTranslations('adm2.products');
+  const tm = useTranslations('mkt.admin');
   const ta = useTranslations('adm2');
   const td = useTranslations('uiDir');
   const tw = useTranslations('ws');
@@ -99,8 +100,34 @@ export default function ProductReview({ items }: { items: (AdminBizProduct & { p
             <dl className="dl" style={{ margin: 0 }}>
               <dt>{t('colBusiness')}</dt>
               <dd>{open.org_name}</dd>
+              <dt>{tm('kind')}</dt>
+              <dd>{open.kindText}</dd>
               <dt>{t('colPrice')}</dt>
               <dd>{open.priceText}</dd>
+              {open.availText ? (
+                <>
+                  <dt>{tm('availability')}</dt>
+                  <dd>{open.availText}</dd>
+                </>
+              ) : null}
+              {open.lead_time_days !== null && open.lead_time_days !== undefined ? (
+                <>
+                  <dt>{tm('lead')}</dt>
+                  <dd>{tm('days', { n: open.lead_time_days })}</dd>
+                </>
+              ) : null}
+              {open.delivery_note ? (
+                <>
+                  <dt>{tm('delivery')}</dt>
+                  <dd>{open.delivery_note}</dd>
+                </>
+              ) : null}
+              {(open.specs ?? []).map((s, i) => (
+                <div key={`${s.label}-${i}`} style={{ display: 'contents' }}>
+                  <dt>{s.label}</dt>
+                  <dd>{s.value}</dd>
+                </div>
+              ))}
               {open.categoryText ? (
                 <>
                   <dt>{td('productCategory')}</dt>
@@ -114,6 +141,24 @@ export default function ProductReview({ items }: { items: (AdminBizProduct & { p
                 </>
               ) : null}
             </dl>
+            {open.media.length > 0 ? (
+              <section aria-label={tm('photos', { n: open.media.length })}>
+                <h3 className="biz-form-h">{tm('photos', { n: open.media.length })}</h3>
+                <ul className="mk-admin-photos">
+                  {open.media.map((m, i) => (
+                    <li key={m.id}>
+                      <a href={`/api/v1/market-media/${m.id}`} target="_blank" rel="noreferrer" aria-label={tm('openPhoto', { n: i + 1 })}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route */}
+                        <img src={`/api/v1/market-media/${m.id}`} alt={m.alt ?? tm('photoN', { n: i + 1 })} width={240} height={180} loading="lazy" />
+                      </a>
+                      {m.cover ? <span className="tag t-gold">{tm('cover')}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : (
+              <p className="hint">{tm('noPhotos')}</p>
+            )}
             <Form p={open} onDone={() => setOpenId(null)} />
           </>
         ) : null}

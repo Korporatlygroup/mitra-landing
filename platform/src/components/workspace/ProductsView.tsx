@@ -2,170 +2,23 @@
 
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import { useActionState, useEffect, useState } from 'react';
-import { useFormStatus } from 'react-dom';
-import { archiveProductAction, saveProductAction, submitProductAction } from '@/app/[locale]/orgs/[id]/business/products/actions';
-import ActionForm, { FormMessage, useRestoringAction } from '@/components/ActionForm';
-import { OtherSpecifyField } from '@/components/directory/OtherSpecify';
+import { useActionState, useState, useTransition } from 'react';
+import { archiveProductAction, reorderProductsAction, submitProductAction } from '@/app/[locale]/orgs/[id]/business/products/actions';
+import ActionForm, { FormMessage } from '@/components/ActionForm';
 import Icon from '@/components/ui/Icon';
-import { Dialog, Drawer, Switch } from '@/components/ui/Overlay';
+import { Dialog, Drawer } from '@/components/ui/Overlay';
 import { Link } from '@/i18n/navigation';
 import { OTHER_CATEGORY } from '@/lib/category';
 import type { CategoryGroup } from '@/lib/category-ui';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { matchesFilter, productPublication, PUBLICATION_FILTERS, type PublicationFilter } from '@/lib/business-ui';
 import { idle, type FormState } from '@/lib/form-state';
-import { PRODUCT_HALAL, PRODUCT_UNITS, type BizProduct, type ProductStatus } from '@/server/services/biz-products-types';
+import { priceLabel } from '@/lib/market';
+import type { BizProduct, ProductKind, ProductStatus } from '@/server/services/biz-products-types';
+import ProductForm from './ProductForm';
 
 const STATUS_TONE: Record<ProductStatus, string> = { draft: 'gray', in_review: 'gold', live: 'green', changes_requested: 'coral', rejected: 'coral', archived: 'gray' };
 const STATUS_KEY: Record<ProductStatus, string> = { draft: 'statusDraft', in_review: 'statusReview', live: 'statusLive', changes_requested: 'statusChanges', rejected: 'statusRejected', archived: 'statusDraft' };
-
-function Submit({ intent, children, kind }: { intent: 'draft' | 'submit'; children: string; kind: 'primary' | 'secondary' }) {
-  const { pending } = useFormStatus();
-  return (
-    <button type="submit" name="intent" value={intent} className={`btn btn-${kind}`} disabled={pending} aria-busy={pending}>
-      {children}
-    </button>
-  );
-}
-
-/** Category (the group) then subcategory, "please specify" for Other, and a self-declared halal status for food. */
-function CategoryFields({ groups, product }: { groups: CategoryGroup[]; product: BizProduct | null }) {
-  const t = useTranslations('uiDir');
-  const all = groups.flatMap((g) => g.items);
-  const saved = all.find((c) => c.slug === product?.business_categories?.slug);
-  const [group, setGroup] = useState(saved?.group ?? '');
-  const [slug, setSlug] = useState(saved?.slug ?? '');
-  const items = groups.find((g) => g.slug === group)?.items ?? [];
-  const food = Boolean(all.find((c) => c.slug === slug)?.halal);
-  const chooseGroup = (g: string) => {
-    setGroup(g);
-    const next = groups.find((x) => x.slug === g)?.items ?? [];
-    setSlug(next.length === 1 ? next[0]!.slug : '');
-  };
-  return (
-    <>
-      <div className="field">
-        <label htmlFor="pf-group">{t('productCategory')}</label>
-        <select id="pf-group" name="categoryGroup" required={!product} value={group} onChange={(e) => chooseGroup(e.target.value)}>
-          <option value="">{t('productCategoryChoose')}</option>
-          {groups.map((g) => (
-            <option key={g.slug} value={g.slug}>
-              {g.name}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div className="field">
-        <label htmlFor="pf-cat">{t('productSubcategory')}</label>
-        <select id="pf-cat" name="categorySlug" required={Boolean(group)} value={slug} onChange={(e) => setSlug(e.target.value)}>
-          <option value="">{t('productSubcategoryChoose')}</option>
-          {items.map((c) => (
-            <option key={c.slug} value={c.slug}>
-              {c.name}
-            </option>
-          ))}
-        </select>
-      </div>
-      {slug === OTHER_CATEGORY ? <OtherSpecifyField id="pf-other" name="categoryOther" defaultValue={product?.category_other} /> : null}
-      {food ? (
-        <div className="field">
-          <label htmlFor="pf-halal">{t('halal')}</label>
-          <p className="hint" id="pf-halal-hint">
-            {t('productHalalHelp')}
-          </p>
-          <select id="pf-halal" name="halalStatus" defaultValue={product?.halal_status ?? 'not_specified'} aria-describedby="pf-halal-hint">
-            {PRODUCT_HALAL.map((h) => (
-              <option key={h} value={h}>
-                {t(`productHalal.${h}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-      ) : null}
-    </>
-  );
-}
-
-function ProductForm({ orgId, product, kind, groups, onDone }: { orgId: string; product: BizProduct | null; kind: 'product' | 'service'; groups: CategoryGroup[]; onDone: (result: FormState) => void }) {
-  const t = useTranslations('biz2.products');
-  const tu = useTranslations('uiBiz.products');
-  const locale = useLocale();
-  const [state, action, formRef] = useRestoringAction(saveProductAction);
-  const [ask, setAsk] = useState(product?.ask_for_quote ?? false);
-  useEffect(() => {
-    if (state.status === 'success') onDone(state);
-  }, [state, onDone]);
-  const price = product && product.price_cents !== null ? (product.price_cents / 100).toFixed(2) : '';
-  return (
-    <form ref={formRef} action={action} className="form" style={{ maxWidth: 'none' }}>
-      <input type="hidden" name="locale" value={locale} />
-      <input type="hidden" name="orgId" value={orgId} />
-      <input type="hidden" name="id" value={product?.id ?? ''} />
-      <input type="hidden" name="version" value={product?.version ?? ''} />
-      {product && product.status !== 'draft' ? <p className="message message-warn">{t('editWarn')}</p> : null}
-      {product?.review_note ? (
-        <p className="message">
-          <strong>{t('reviewNote')}: </strong>
-          {product.review_note}
-        </p>
-      ) : null}
-      <p className="mut biz-note">{tu('formIntro')}</p>
-      <h3 className="biz-form-h">{tu('secWhat')}</h3>
-      <div className="field">
-        <label htmlFor="pf-kind">{t('fKind')}</label>
-        <select id="pf-kind" name="kind" defaultValue={product?.kind ?? kind}>
-          <option value="product">{t('kProduct')}</option>
-          <option value="service">{t('kService')}</option>
-        </select>
-      </div>
-      <div className="field">
-        <label htmlFor="pf-name">{t('fName')}</label>
-        <input id="pf-name" name="name" type="text" required minLength={2} maxLength={120} defaultValue={product?.name ?? ''} data-autofocus />
-      </div>
-      <div className="field">
-        <label htmlFor="pf-desc">{t('fDesc')}</label>
-        <textarea id="pf-desc" name="description" rows={3} maxLength={1000} defaultValue={product?.description ?? ''} />
-      </div>
-      <CategoryFields groups={groups} product={product} />
-      <h3 className="biz-form-h">{tu('secPrice')}</h3>
-      <p className="mut biz-note">{tu('currencyNote')}</p>
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-        <div className="field" style={{ flex: '1 1 140px' }}>
-          <label htmlFor="pf-price">{t('fPrice')}</label>
-          <input id="pf-price" name="price" type="text" inputMode="decimal" maxLength={12} defaultValue={price} disabled={ask} />
-        </div>
-        <div className="field" style={{ flex: '1 1 120px' }}>
-          <label htmlFor="pf-unit">{t('fPer')}</label>
-          <select id="pf-unit" name="unit" defaultValue={product?.unit ?? ''}>
-            <option value="" />
-            {PRODUCT_UNITS.map((u) => (
-              <option key={u} value={u}>
-                {t(`u${u[0]!.toUpperCase()}${u.slice(1)}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field" style={{ flex: '1 1 120px' }}>
-          <label htmlFor="pf-min">{t('fMin')}</label>
-          <input id="pf-min" name="minOrder" type="number" min={1} max={1000000} defaultValue={product?.min_order ?? ''} />
-        </div>
-      </div>
-      <div className="sw-row">
-        <span id="pf-hide">{t('fHide')}</span>
-        <Switch checked={ask} onChange={setAsk} label={t('fHide')} name="askQuote" />
-      </div>
-      <FormMessage state={state} />
-      <div className="btn-row">
-        <Submit intent="draft" kind="secondary">
-          {t('saveDraft')}
-        </Submit>
-        <Submit intent="submit" kind="primary">
-          {t('submit')}
-        </Submit>
-      </div>
-    </form>
-  );
-}
 
 function Remove({ orgId, product, onDone }: { orgId: string; product: BizProduct; onDone: () => void }) {
   const t = useTranslations('biz2.products');
@@ -216,7 +69,17 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
   // ?edit=<id> (from Manage listings) opens that item, on the right tab.
   const linked = canEdit ? (products.find((p) => p.id === sp.get('edit')) ?? null) : null;
   const onlyServices = products.length > 0 && products.every((p) => p.kind === 'service');
-  const [tab, setTab] = useState<'product' | 'service'>(linked?.kind ?? (onlyServices ? 'service' : 'product'));
+  const [tab, setTab] = useState<ProductKind>(linked?.kind ?? (onlyServices ? 'service' : 'product'));
+  const tm = useTranslations('mkt');
+  const [, startReorder] = useTransition();
+  // The order as just changed by the person, until the saved order comes back with the page.
+  const [order, setOrder] = useState<string[] | null>(null);
+  const [seenList, setSeenList] = useState(products);
+  if (seenList !== products) {
+    setSeenList(products);
+    setOrder(null);
+  }
+  const [orderNote, setOrderNote] = useState('');
   const [filter, setFilter] = useState<PublicationFilter>('all');
   const [view, setView] = useState<'grid' | 'table'>('grid');
   const wantsNew = sp.get('new') === '1' && canEdit;
@@ -231,10 +94,11 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
     if (wantsNew) setEditing('new');
   }
 
-  const ofKind = products.filter((p) => p.kind === tab);
+  const ofKindRaw = products.filter((p) => p.kind === tab);
+  const ofKind = order ? [...ofKindRaw].sort((a, b) => (order.indexOf(a.id) + 1 || 9999) - (order.indexOf(b.id) + 1 || 9999)) : ofKindRaw;
   const items = ofKind.filter((p) => matchesFilter(productPublication(p.status), filter));
   const filters = PUBLICATION_FILTERS.filter((f) => f === 'all' || ofKind.some((p) => matchesFilter(productPublication(p.status), f)));
-  const switchTab = (k: 'product' | 'service') => {
+  const switchTab = (k: ProductKind) => {
     setTab(k);
     setFilter('all');
   };
@@ -248,9 +112,28 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
         <input type="hidden" name="version" value={p.version} />
       </ActionForm>
     ) : null;
-  const counts = { product: products.filter((p) => p.kind === 'product').length, service: products.filter((p) => p.kind === 'service').length };
-  const money = (c: number) => `RM ${(c / 100).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  const priceText = (p: BizProduct) => (p.ask_for_quote || p.price_cents === null ? t('askQuote') : `${money(p.price_cents)}${p.unit ? ` / ${t(`u${p.unit[0]!.toUpperCase()}${p.unit.slice(1)}`)}` : ''}`);
+  const counts = { product: products.filter((p) => p.kind === 'product').length, service: products.filter((p) => p.kind === 'service').length, project: products.filter((p) => p.kind === 'project').length };
+  const priceText = (p: BizProduct) => priceLabel(p, locale, tm, t).text;
+  const coverOf = (p: BizProduct) => {
+    const m = [...(p.biz_product_media ?? [])].sort((a, b) => a.sort - b.sort);
+    return m.find((x) => x.is_cover) ?? m[0] ?? null;
+  };
+  const move = (id: string, by: -1 | 1) => {
+    const ids = ofKind.map((p) => p.id);
+    const i = ids.indexOf(id);
+    const j = i + by;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j]!, ids[i]!];
+    setOrder(ids);
+    setOrderNote(tm('owner.moved', { name: products.find((p) => p.id === id)?.name ?? '', n: j + 1, total: ids.length }));
+    startReorder(async () => {
+      const r = await reorderProductsAction({ locale: locale as 'en' | 'ms' | 'ta' | 'zh-Hans', orgId, ids });
+      if (!r.ok) {
+        setOrder(null);
+        setOrderNote(tm('owner.moveFailed'));
+      }
+    });
+  };
   const categoryText = (p: BizProduct) => {
     const c = groups.flatMap((g) => g.items).find((x) => x.slug === p.business_categories?.slug);
     if (!c) return null;
@@ -279,7 +162,7 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
             ) : null}
             <button type="button" className="btn btn-primary" onClick={() => { setNotice(idle); setEditing('new'); }}>
               <Icon name="plus" size={18} stroke={2.2} />
-              {tab === 'service' ? t('addService') : t('add')}
+              {tab === 'service' ? t('addService') : tab === 'project' ? tm('owner.addProject') : t('add')}
             </button>
           </div>
         ) : null}
@@ -294,6 +177,9 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
           </button>
           <button type="button" className="seg-btn" aria-pressed={tab === 'service'} onClick={() => switchTab('service')}>
             {t('servicesTab')} · {counts.service}
+          </button>
+          <button type="button" className="seg-btn" aria-pressed={tab === 'project'} onClick={() => switchTab('project')}>
+            {tm('owner.projectsTab')} · {counts.project}
           </button>
         </div>
         <div className="seg" role="group" aria-label={t('viewLabel')}>
@@ -316,18 +202,24 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
         </div>
       ) : null}
 
+      <p className="sr" role="status" aria-live="polite">{orderNote}</p>
       {items.length === 0 ? (
         <div className="empty">
-          <strong>{t('none')}</strong>
-          <span className="mut">{t('noneBody')}</span>
+          <strong>{tab === 'project' ? tm('owner.noneProjects') : t('none')}</strong>
+          <span className="mut">{tab === 'project' ? tm('owner.noneProjectsBody') : t('noneBody')}</span>
         </div>
       ) : view === 'grid' ? (
         <ul className="prod-grid" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-          {items.map((p) => (
-            <li key={p.id}>
+          {items.map((p, i) => (
+            <li key={p.id} className="mk-own">
               <button type="button" className="prod" onClick={() => canEdit && setEditing(p)}>
                 <span className="pimg">
-                  <Icon name={p.kind === 'service' ? 'settings' : 'box'} size={34} />
+                  {coverOf(p) ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route
+                    <img className="mk-own-img" src={`/api/v1/market-media/${coverOf(p)!.id}`} alt={coverOf(p)!.alt_text ?? ''} width={320} height={240} loading="lazy" />
+                  ) : (
+                    <Icon name={p.kind === 'service' ? 'settings' : p.kind === 'project' ? 'image' : 'box'} size={34} />
+                  )}
                   <span className={`tag t-${STATUS_TONE[p.status]}`} style={{ position: 'absolute', left: 10, top: 10 }}>
                     {t(STATUS_KEY[p.status])}
                   </span>
@@ -338,13 +230,23 @@ export default function ProductsView({ orgId, products, groups, importHref, canE
                   {categoryText(p) || halalText(p) ? (
                     <span className="mut" style={{ fontSize: '0.8125rem' }}>{[categoryText(p), halalText(p)].filter(Boolean).join(' · ')}</span>
                   ) : null}
-                  <span className="num" style={{ fontWeight: 800 }}>{priceText(p)}</span>
-                  <span className="mut" style={{ fontSize: '0.8125rem' }}>{[p.kind === 'service' ? t('kService') : t('kProduct'), p.min_order ? t('minOrder', { n: p.min_order }) : null].filter(Boolean).join(' · ')}</span>
+                  {p.kind === 'project' ? null : <span className="num" style={{ fontWeight: 800 }}>{priceText(p)}</span>}
+                  <span className="mut" style={{ fontSize: '0.8125rem' }}>{[tm(`kindName.${p.kind}`), p.min_order ? t('minOrder', { n: p.min_order }) : null, (p.biz_product_media?.length ?? 0) > 0 ? tm('owner.photos', { n: p.biz_product_media!.length }) : tm('owner.noPhotos')].filter(Boolean).join(' · ')}</span>
                   <span className="biz-prod-edit">
                     <Icon name="edit" size={14} /> {tl('edit')}
                   </span>
                 </span>
               </button>
+              {canEdit && filter === 'all' && items.length > 1 ? (
+                <span className="mk-own-move" role="group" aria-label={tm('owner.orderLabel', { name: p.name })}>
+                  <button type="button" className="mk-ic" disabled={i === 0} onClick={() => move(p.id, -1)} aria-label={tm('owner.moveEarlier', { name: p.name })} title={tm('owner.moveEarlier', { name: p.name })}>
+                    <ArrowLeft size={16} aria-hidden="true" />
+                  </button>
+                  <button type="button" className="mk-ic" disabled={i === items.length - 1} onClick={() => move(p.id, 1)} aria-label={tm('owner.moveLater', { name: p.name })} title={tm('owner.moveLater', { name: p.name })}>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>

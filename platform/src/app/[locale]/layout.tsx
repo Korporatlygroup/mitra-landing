@@ -18,6 +18,7 @@ import '../pages.css';
 import '../kit.css';
 import '../directory.css';
 import '../business.css';
+import '../market.css';
 import '../deals.css';
 import '../nav.css';
 import '../shared.css';

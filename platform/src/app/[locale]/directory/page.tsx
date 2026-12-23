@@ -3,6 +3,7 @@ import { hreflangLanguages } from '@/lib/alternates';
 import DirectorySearch from '@/components/directory/DirectorySearch';
 import ActiveFilterChips from '@/components/shared/ActiveFilterChips';
 import Pagination from '@/components/shared/Pagination';
+import BrowseSwitch from '@/components/market/BrowseSwitch';
 import BusinessCard from '@/components/public/BusinessCard';
 import PageHeader from '@/components/shared/PageHeader';
 import Icon from '@/components/ui/Icon';
@@ -92,6 +93,7 @@ export default async function DirectoryPage({
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Malaysian business directory', description: 'Find verified Malaysian businesses, suppliers and services.', url: `${siteOrigin()}/${locale}/directory`, isPartOf: { '@type': 'WebSite', name: 'INOK', url: siteOrigin() } }} />
       <PageHeader title={t('dir.title')} help="country-halal-filters" locale={locale} />
       <p className="dirx-lead">{t('dirx.lead')}</p>
+      <BrowseSwitch current="directory" />
       <DirectorySearch filters={f} groups={groups} countries={countryOptions(locale)} total={data?.total ?? 0} />
 
       {tiles.length > 0 ? (
