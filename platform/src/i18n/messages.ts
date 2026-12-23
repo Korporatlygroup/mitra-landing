@@ -71,6 +71,10 @@ import enDirx from '../../messages/dirx/en.json';
 import taDirx from '../../messages/dirx/ta.json';
 import msDirx from '../../messages/dirx/ms.json';
 import zhDirx from '../../messages/dirx/zh-Hans.json';
+import enMkt from '../../messages/mkt/en.json';
+import taMkt from '../../messages/mkt/ta.json';
+import msMkt from '../../messages/mkt/ms.json';
+import zhMkt from '../../messages/mkt/zh-Hans.json';
 
 // Phase 5 strings live in messages/p5/<area>.<locale>.json (top-level namespaces p5partner, p5buyer, p5admin, p5common) so that
 // several people can work on them at once. They are merged here, once, for the app, the unit tests and (by file read) the browser tests.
@@ -89,14 +93,14 @@ const merge = (...parts: Tree[]): Tree => {
 };
 
 const BASE_MESSAGES = {
-  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMember, enPublic, enMembership, enReg, enAdminUx, enDirx),
-  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMember, taPublic, taMembership, taReg, taAdminUx, taDirx),
-  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMember, msPublic, msMembership, msReg, msAdminUx, msDirx),
+  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMember, enPublic, enMembership, enReg, enAdminUx, enDirx, enMkt),
+  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMember, taPublic, taMembership, taReg, taAdminUx, taDirx, taMkt),
+  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMember, msPublic, msMembership, msReg, msAdminUx, msDirx, msMkt),
 } as const;
 
 // Simplified Chinese: translated user-facing namespaces over the English tree, so any key not yet translated (admin screens) falls back to English.
 const ENGLISH = BASE_MESSAGES.en as Tree;
-const ZH_HANS_ONLY = merge(zhHans, zhPartner, zhBuyer, zhCommon, zhSourcing, zhRd, zhP7User, zhDeals, zhMatch, zhWork, zhGov, zhMembership, zhGaps, zhPublic, zhAdminUx, zhDirx);
+const ZH_HANS_ONLY = merge(zhHans, zhPartner, zhBuyer, zhCommon, zhSourcing, zhRd, zhP7User, zhDeals, zhMatch, zhWork, zhGov, zhMembership, zhGaps, zhPublic, zhAdminUx, zhDirx, zhMkt);
 const ZH_HANS = merge(ENGLISH, ZH_HANS_ONLY);
 export const MESSAGES = { ...BASE_MESSAGES, 'zh-Hans': ZH_HANS } as { en: Tree; ta: Tree; ms: Tree; 'zh-Hans': Tree };
 

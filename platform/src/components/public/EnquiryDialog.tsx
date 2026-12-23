@@ -32,6 +32,11 @@ export default function EnquiryDialog({
   signedIn,
   orgs,
   autoOpen = false,
+  prefill,
+  messageHref,
+  messageNext,
+  quoteNext,
+  labels,
 }: {
   slug: string;
   name: string;
@@ -40,6 +45,15 @@ export default function EnquiryDialog({
   orgs: { id: string; name: string }[];
   /** Opened straight from "Ask for a quote" on a directory card. */
   autoOpen?: boolean;
+  /** From a listing page: what the quotation request starts with (the person can change all of it). */
+  prefill?: { topic: string; details: string; quantity?: string };
+  /** Where "Message" goes (a listing page adds ?product=<id> so the conversation is about that item). Default: the business message page. */
+  messageHref?: string;
+  /** Where a signed-out person returns to after signing in (locale-prefixed paths). */
+  messageNext?: string;
+  quoteNext?: string;
+  /** Button texts on a listing page ("Message supplier", "Request quotation"). */
+  labels?: { message: string; quote: string };
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -61,12 +75,12 @@ export default function EnquiryDialog({
   if (!signedIn) {
     return (
       <>
-        <Link className="btn btn-primary" href={`/login?next=${encodeURIComponent(`/${locale}/directory/${slug}/message`)}`}>
+        <Link className="btn btn-primary" href={`/login?next=${encodeURIComponent(messageNext ?? `/${locale}/directory/${slug}/message`)}`}>
           <Icon name="message" size={18} />
-          {t('dir2.messageBusiness')}
+          {labels?.message ?? t('dir2.messageBusiness')}
         </Link>
-        <Link className="btn btn-secondary" href={`/login?next=${encodeURIComponent(`/${locale}/directory/${slug}?ask=1`)}`}>
-          {t('dir2.send')}
+        <Link className="btn btn-secondary" href={`/login?next=${encodeURIComponent(quoteNext ?? `/${locale}/directory/${slug}?ask=1`)}`}>
+          {labels?.quote ?? t('dir2.send')}
         </Link>
       </>
     );
@@ -75,12 +89,12 @@ export default function EnquiryDialog({
   const title = sent ? t('dir2.sentTitle', { name }) : t('dir2.dialogTitle', { name });
   return (
     <>
-      <Link className="btn btn-primary" href={`/directory/${slug}/message`} prefetch={false}>
+      <Link className="btn btn-primary" href={messageHref ?? `/directory/${slug}/message`} prefetch={false}>
         <Icon name="message" size={18} />
-        {t('dir2.messageBusiness')}
+        {labels?.message ?? t('dir2.messageBusiness')}
       </Link>
       <button type="button" className="btn btn-secondary" onClick={() => setOpen(true)}>
-        {t('dir2.send')}
+        {labels?.quote ?? t('dir2.send')}
       </button>
       <Dialog open={open} onClose={() => setOpen(false)} title={title} closeLabel={t('ws.close')}>
         {sent ? (
@@ -117,12 +131,12 @@ export default function EnquiryDialog({
             ) : null}
             <div className="field">
               <label htmlFor="enq-topic">{t('dir2.dialogNeed')}</label>
-              <input id="enq-topic" name="topic" type="text" required minLength={3} maxLength={200} placeholder={t('dir2.dialogNeedPh')} data-autofocus />
+              <input id="enq-topic" name="topic" type="text" required minLength={3} maxLength={200} placeholder={t('dir2.dialogNeedPh')} defaultValue={prefill?.topic} data-autofocus />
             </div>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <div className="field" style={{ flex: '1 1 140px' }}>
                   <label htmlFor="enq-qty">{t('dir2.dialogQty')}</label>
-                  <input id="enq-qty" name="quantity" type="text" maxLength={60} />
+                  <input id="enq-qty" name="quantity" type="text" maxLength={60} defaultValue={prefill?.quantity} />
                 </div>
                 <div className="field" style={{ flex: '1 1 140px' }}>
                   <label htmlFor="enq-by">{t('dir2.dialogBy')}</label>
@@ -131,7 +145,7 @@ export default function EnquiryDialog({
             </div>
             <div className="field">
               <label htmlFor="enq-details">{t('dir2.dialogDetails')}</label>
-              <textarea id="enq-details" name="details" rows={4} maxLength={800} required placeholder={t('dir2.dialogDetailsPh')} />
+              <textarea id="enq-details" name="details" rows={4} maxLength={800} required placeholder={t('dir2.dialogDetailsPh')} defaultValue={prefill?.details} />
             </div>
             <span className="mut" style={{ fontSize: '0.8125rem' }}>
               {t('dir2.dialogPrivacy')}

@@ -532,6 +532,22 @@ export async function registerListingMedia(i: { orgId: string; userId: string; k
   }
 }
 
+/** Registers a validated, scanned photo of a business product, service or recent work (the database checks the person's permission again). */
+export async function registerBizProductMedia(i: { orgId: string; userId: string; productId: string; mime: string; size: number; sha256: string; storagePath: string; alt: string | null }): Promise<
+  { ok: true; id: string; version: number; status: string } | { ok: false; error: { code?: string; message?: string } }
+> {
+  try {
+    const { data, error } = await serviceClient().rpc('service_register_biz_product_media', {
+      p_org: i.orgId, p_user: i.userId, p_product: i.productId, p_mime: i.mime, p_size: i.size, p_sha256: i.sha256, p_storage_path: i.storagePath, p_alt: i.alt,
+    });
+    if (error) return { ok: false, error: { code: error.code, message: error.message } };
+    const r = data as { id: string; version: number; status: string };
+    return { ok: true, id: r.id, version: r.version, status: r.status };
+  } catch {
+    return { ok: false, error: {} };
+  }
+}
+
 /** Registers a validated, scanned personal profile picture (private to its owner). Returns the replaced file so it can be deleted. */
 export async function registerUserAvatar(i: { userId: string; mime: string; storagePath: string }): Promise<
   { ok: true; replacedPath: string | null } | { ok: false; error: { code?: string; message?: string } }

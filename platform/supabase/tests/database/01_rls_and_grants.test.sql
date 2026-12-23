@@ -138,7 +138,7 @@ select is_empty(
 select is(
   (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'EXECUTE')),
-  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_listing_media', 'get_listing_media_object', 'get_product_media_access', 'gov_list_public_programmes', 'gov_public_programme', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'public_get_opportunity', 'public_list_opportunities', 'public_programme_funding', 'search_catalogue', 'search_listings'],
+  array['compare_items', 'get_catalogue_item', 'get_listing', 'get_listing_media', 'get_listing_media_object', 'get_product_media_access', 'gov_list_public_programmes', 'gov_public_programme', 'insight_extra', 'insight_get', 'insights_card_meta', 'insights_search', 'insights_trending', 'insights_upcoming', 'list_published_business_reviews', 'market_product', 'market_product_media_object', 'market_search', 'news_conditions', 'news_deadlines', 'news_get', 'news_list', 'public_biz_products', 'public_get_opportunity', 'public_list_opportunities', 'public_programme_funding', 'search_catalogue', 'search_listings'],
   'S7.3 anon can execute only approved public read RPCs, including the restricted government projection, nothing else in public or private');
 
 select is_empty(
@@ -250,6 +250,9 @@ select is(
         'gov_unsave_programme(p_org uuid, p_programme uuid)', 'gov_update_tracking(p_org uuid, p_programme uuid, p_data jsonb, p_expected_version integer)',
         'gov_list_saved(p_org uuid)', 'gov_get_programme(p_slug text)', 'gov_get_prefs()', 'gov_set_prefs(p_data jsonb)',
         'biz_product_save(p_org uuid, p_id uuid, p_data jsonb, p_expected_version integer)', 'biz_product_submit(p_org uuid, p_id uuid, p_expected_version integer)', 'biz_product_archive(p_org uuid, p_id uuid)',
+        'biz_product_media_remove(p_org uuid, p_product uuid, p_media uuid)', 'biz_product_media_arrange(p_org uuid, p_product uuid, p_items jsonb)', 'biz_products_reorder(p_org uuid, p_ids uuid[])',
+        'market_save(p_product uuid, p_saved boolean)', 'market_my_saves()', 'market_product(p_id uuid)', 'market_product_media_object(p_id uuid)',
+        'market_search(p_q text, p_categories text[], p_state text, p_kind text, p_price text, p_availability text, p_sort text, p_limit integer, p_offset integer)',
         'admin_biz_products(p_status text)', 'admin_biz_product_decide(p_id uuid, p_decision text, p_note text, p_expected_version integer)', 'public_biz_products(p_slug text)',
         'news_list(p_category text, p_language text, p_sector text, p_state text, p_saved_only boolean, p_limit integer, p_offset integer)', 'news_get(p_id uuid)', 'news_deadlines(p_limit integer)',
         'news_save(p_id uuid)', 'news_unsave(p_id uuid)', 'news_get_prefs()', 'news_set_prefs(p_data jsonb)', 'admin_news_list()', 'admin_news_get(p_id uuid)',
@@ -269,7 +272,7 @@ select is(
         'review_opportunity_rule(p_release text, p_rule_id text, p_rule jsonb, p_reason text)',
         'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
         'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 238 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
+  'S7.6 authenticated can execute exactly the 246 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)
@@ -283,8 +286,8 @@ select is(
   (select array_agg(p.proname::text order by p.proname)
    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and has_function_privilege('service_role', p.oid, 'EXECUTE')),
-  array['bootstrap_first_admin', 'claim_notification_emails', 'email_recipient', 'email_suppress', 'email_unsubscribe', 'gov_claim_jobs', 'gov_complete_job', 'gov_dispatch_outbox', 'gov_enqueue_due_jobs', 'gov_enqueue_reminders', 'gov_fail_job', 'gov_job_source', 'gov_last_validators', 'gov_mark_email', 'gov_mark_missing', 'gov_mark_unchanged', 'gov_record_page', 'gov_submit_candidate', 'mark_notification_email', 'news_digest_candidates', 'news_digest_claim', 'news_digest_items', 'news_digest_posts', 'news_digest_release', 'news_send_reminders', 'opportunity_audience', 'opportunity_pending', 'opportunity_record', 'service_auth_attempt', 'service_claim_scans', 'service_complete_scan_purge', 'service_complete_sourcing_cleanup', 'service_finish_scan', 'service_list_scan_purges', 'service_list_sourcing_cleanup', 'service_list_unscanned_documents', 'service_list_unscanned_product_media', 'service_list_unscanned_supplier_documents', 'service_org_recipient_emails', 'service_queue_sourcing_cleanup', 'service_record_auth_event', 'service_record_rejected_upload', 'service_register_document', 'service_register_listing_media', 'service_register_product_media', 'service_register_sourcing_document', 'service_register_supplier_document', 'service_register_user_avatar', 'service_requeue_scans', 'service_send_sourcing_reminders', 'service_set_product_media_scan', 'service_set_scan_result', 'service_set_supplier_document_scan', 'service_submit_interest', 'stats_record'],
-  'S7.8 service_role executes exactly the 54 allow-listed service_* / bootstrap / worker functions from public (3 opportunity announcement RPCs, 8 up to Phase 4, 6 from Phase 5, 9 from Phase 6, 10 Phase 7 worker RPCs, 4 weekly digest RPCs, 2 notification email RPCs, 1 express interest, 5 scan queue)');
+  array['bootstrap_first_admin', 'claim_notification_emails', 'email_recipient', 'email_suppress', 'email_unsubscribe', 'gov_claim_jobs', 'gov_complete_job', 'gov_dispatch_outbox', 'gov_enqueue_due_jobs', 'gov_enqueue_reminders', 'gov_fail_job', 'gov_job_source', 'gov_last_validators', 'gov_mark_email', 'gov_mark_missing', 'gov_mark_unchanged', 'gov_record_page', 'gov_submit_candidate', 'mark_notification_email', 'news_digest_candidates', 'news_digest_claim', 'news_digest_items', 'news_digest_posts', 'news_digest_release', 'news_send_reminders', 'opportunity_audience', 'opportunity_pending', 'opportunity_record', 'service_auth_attempt', 'service_claim_scans', 'service_complete_scan_purge', 'service_complete_sourcing_cleanup', 'service_finish_scan', 'service_list_scan_purges', 'service_list_sourcing_cleanup', 'service_list_unscanned_documents', 'service_list_unscanned_product_media', 'service_list_unscanned_supplier_documents', 'service_org_recipient_emails', 'service_queue_sourcing_cleanup', 'service_record_auth_event', 'service_record_rejected_upload', 'service_register_biz_product_media', 'service_register_document', 'service_register_listing_media', 'service_register_product_media', 'service_register_sourcing_document', 'service_register_supplier_document', 'service_register_user_avatar', 'service_requeue_scans', 'service_send_sourcing_reminders', 'service_set_product_media_scan', 'service_set_scan_result', 'service_set_supplier_document_scan', 'service_submit_interest', 'stats_record'],
+  'S7.8 service_role executes exactly the 55 allow-listed service_* / bootstrap / worker functions from public (3 opportunity announcement RPCs, 8 up to Phase 4, 6 from Phase 5, 9 from Phase 6, 10 Phase 7 worker RPCs, 4 weekly digest RPCs, 2 notification email RPCs, 1 express interest, 5 scan queue)');
 
 select is_empty(
   $$ select p.oid::regprocedure::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
@@ -363,7 +366,7 @@ select throws_ok($$ select token_hash from public.invitations $$, '42501', null,
 select tt.pg();
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
-  112, 'S6.6 inventory: exactly 112 expected public tables exist (105 on release branch, six opportunity research tables and listing media; new tables must come with RLS tests)');
+  114, 'S6.6 inventory: exactly 114 expected public tables exist (105 on release branch, six opportunity research tables, listing media, product photos and saved listings; new tables must come with RLS tests)');
 
 select * from finish();
 rollback;
