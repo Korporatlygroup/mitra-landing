@@ -2,7 +2,7 @@
 -- Message attachments (migration 370): RLS, conversation isolation, sending, scanning states, removal and expiry.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(58);
+select plan(59);
 
 create schema tt;
 grant usage on schema tt to public;
@@ -136,6 +136,7 @@ select throws_ok($$ select public.post_enquiry_message_with_attachments(tt.id('E
 select tt.act('ma_buyer');
 select tt.reg('M1', public.post_enquiry_message_with_attachments(tt.id('E'), 'Here is the drawing', 'ma-key-1001', array[tt.id('photo1'), tt.id('doc1')]));
 select is((select count(*)::integer from public.message_attachments where message_id = tt.id('M1')), 2, 'both files are attached to the message');
+select is((select array_agg(id order by position) from public.message_attachments where message_id = tt.id('M1')), array[tt.id('photo1'), tt.id('doc1')], 'the files keep the order the sender chose');
 select is(public.post_enquiry_message_with_attachments(tt.id('E'), 'Here is the drawing', 'ma-key-1001', array[tt.id('photo1'), tt.id('doc1')]), tt.id('M1'), 'sending again with the same key returns the same message');
 select is((select count(*)::integer from public.enquiry_messages where enquiry_id = tt.id('E') and client_key = 'ma-key-1001'), 1, 'and no second message');
 select tt.reg('M2', public.post_enquiry_message_with_attachments(tt.id('E'), '', 'ma-key-1002', array[tt.id('clean1')]));

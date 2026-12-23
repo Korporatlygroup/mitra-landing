@@ -519,7 +519,8 @@
 /* Panel transitions: the conversation eases in after the list, the drawer and its scrim slide and fade. */
 @keyframes inok-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes inok-slide-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
-.dw > .dw-thread:not(.dw-empty) { animation: inok-rise 0.2s ease-out both; }
+/* `backwards`, not `both`: a finished animation that keeps its end state (transform) becomes the containing block of the phone composer, which is position: fixed, and strands it mid-page. */
+.dw > .dw-thread:not(.dw-empty) { animation: inok-rise 0.2s ease-out backwards; }
 .dw > .dpanel.is-over { animation: inok-slide-in 0.2s ease-out both; }
 .scrim { animation: inok-fade 0.18s ease-out both; }
 .drawer { animation: inok-slide-in 0.22s ease-out both; }
@@ -534,8 +535,9 @@
    Motion is short (120-250ms) and switched off for people who ask for less motion.
    ========================================================================== */
 .dw-thread .msg-composer form.comp { display: flex; flex-direction: column; gap: 8px; }
-.comp-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: end; }
-.dw-thread .msg-composer .comp-row > textarea { grid-column: 2; min-height: 46px; }
+.comp-row { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.dw-thread .msg-composer .comp-row > textarea { grid-column: 2; width: 100%; min-width: 0; box-sizing: border-box; min-height: 46px; }
+.dw-thread .msg-composer form.comp > * { grid-column: auto; }
 .comp-send { min-height: 46px; padding-inline: 20px; margin: 0; width: auto; }
 .comp-attach { position: relative; }
 .comp-clip { display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line-strong); border-radius: 14px; background: #fff; color: var(--text-2); cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s; }
@@ -585,7 +587,6 @@
 .comp-drop-card { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 26rem; padding: 28px 24px; border: 2px dashed var(--brand); border-radius: 18px; background: var(--brand-tint-2); text-align: center; color: var(--text-2); font-size: 0.875rem; }
 .comp-drop-card strong { color: var(--brand); font-size: 1.0625rem; }
 .comp-drop-ico { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--brand-tint); color: var(--brand); }
-@keyframes inok-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Files inside a message bubble */
 .bub:has(.att) { width: min(22rem, 82%); }
@@ -618,7 +619,7 @@ a.att-doc:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; 
 @keyframes att-turn { to { transform: rotate(360deg); } }
 
 /* Photo viewer */
-.vw { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(10, 14, 22, 0.94); color: #fff; }
+.vw { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: #0b0f17; color: #fff; }
 .vw::backdrop { background: rgba(10, 14, 22, 0.6); }
 .vw[open] { display: block; animation: inok-fade 0.16s ease-out both; }
 .vw-box { position: relative; display: flex; flex-direction: column; height: 100%; }
@@ -648,7 +649,7 @@ a.att-doc:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; 
   .comp-row { gap: 6px; }
   .comp-clip { width: 44px; height: 44px; }
   .comp-send { min-height: 44px; padding-inline: 16px; }
-  .comp-tray { max-height: 24vh; }
+  .comp-tray { max-height: 32vh; }
   .comp-menu { position: fixed; left: 8px; right: 8px; bottom: calc(60px + env(safe-area-inset-bottom) + 72px); width: auto; }
   .comp-menu button { min-height: 56px; }
   .bub:has(.att) { width: min(22rem, 90%); }

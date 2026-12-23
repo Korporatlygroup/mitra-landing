@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ClipboardEvent, type KeyboardEvent } from 'react';
 import { createPortal, useFormStatus } from 'react-dom';
 import { FormMessage, useRestoringAction } from '@/components/ActionForm';
 import Icon from '@/components/ui/Icon';
@@ -62,7 +62,6 @@ export default function MessageComposer({ action, enquiryId, sendKey, labels }: 
   const camRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
-  const textId = useId();
 
   const update = useCallback((fn: (prev: Item[]) => Item[]) => {
     itemsRef.current = fn(itemsRef.current);
@@ -302,7 +301,7 @@ export default function MessageComposer({ action, enquiryId, sendKey, labels }: 
       <span className="sr" role="status" aria-live="polite">{announce}</span>
       <span ref={markZone} hidden />
 
-      <label htmlFor={textId}>{labels.composer}</label>
+      <label htmlFor="reply-body">{labels.composer}</label>
       <div className="comp-row">
         <div className="comp-attach">
           <button ref={menuBtnRef} type="button" className="comp-clip" aria-label={t('attAttach')} title={t('attAttach')} aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}>
@@ -331,7 +330,7 @@ export default function MessageComposer({ action, enquiryId, sendKey, labels }: 
           <input ref={docRef} type="file" accept={DOCUMENT_ACCEPT} multiple hidden tabIndex={-1} data-testid="pick-document" onChange={(e) => onPicked(e.currentTarget)} />
           <input ref={camRef} type="file" accept="image/*" capture="environment" hidden tabIndex={-1} data-testid="pick-camera" onChange={(e) => onPicked(e.currentTarget)} />
         </div>
-        <textarea id={textId} name="body" maxLength={4000} required={sendable.length === 0} rows={1} placeholder={sendable.length ? t('attCaptionPlaceholder') : labels.composer} onPaste={onPaste} onKeyDown={onKey} />
+        <textarea id="reply-body" name="body" maxLength={4000} required={sendable.length === 0} rows={1} placeholder={sendable.length ? t('attCaptionPlaceholder') : labels.composer} onPaste={onPaste} onKeyDown={onKey} />
         <SendButton label={labels.send} blocked={working || failed} />
       </div>
       <FormMessage state={state} />

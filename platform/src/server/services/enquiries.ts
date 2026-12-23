@@ -49,7 +49,7 @@ interface AttachmentRow {
 export async function listMessageAttachments(db: Db, messageIds: string[]): Promise<Map<string, AttachmentView[]>> {
   const out = new Map<string, AttachmentView[]>();
   if (!messageIds.length) return out;
-  const { data } = await db.from('message_attachments').select('id,message_id,display_name,mime_type,size_bytes,width,height,scan_status,scan_reason').in('message_id', messageIds).order('created_at');
+  const { data } = await db.from('message_attachments').select('id,message_id,display_name,mime_type,size_bytes,width,height,scan_status,scan_reason').in('message_id', messageIds).order('position').order('created_at');
   for (const r of (data ?? []) as AttachmentRow[]) {
     if (!r.message_id) continue;
     const view: AttachmentView = { id: r.id, name: r.display_name, mime: r.mime_type, size: Number(r.size_bytes), width: r.width, height: r.height, status: attachmentStatus(r.scan_status, r.scan_reason) };

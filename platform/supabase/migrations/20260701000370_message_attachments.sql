@@ -57,6 +57,8 @@ create table public.message_attachments (
   scan_purge boolean not null default false,
   created_at timestamptz not null default now(),
   removed_at timestamptz,
+  -- The order the sender chose (files upload side by side, so upload time is not that order).
+  position smallint not null default 0,
   -- A file lives in its own conversation's folder: the path and the row can never disagree about which conversation owns it.
   check (starts_with(storage_path, 'enq/' || enquiry_id::text || '/'))
 );
@@ -68,7 +70,7 @@ create index message_attachments_scan_due on public.message_attachments (scan_ne
 alter table public.message_attachments enable row level security;
 revoke all on public.message_attachments from anon, authenticated;
 -- Never the storage path, the hash or the lease: the browser asks for a file by id and the server decides.
-grant select (id, enquiry_id, message_id, uploader_org_id, display_name, mime_type, size_bytes, width, height, scan_status, scan_reason, created_at)
+grant select (id, enquiry_id, message_id, uploader_org_id, display_name, mime_type, size_bytes, width, height, scan_status, scan_reason, created_at, position)
   on public.message_attachments to authenticated;
 create policy message_attachments_read on public.message_attachments for select to authenticated
   using (removed_at is null and private.is_enquiry_member(enquiry_id)
@@ -263,8 +265,9 @@ begin
   end if;
   if cardinality(v_ids) > 0 then
     -- Only the sender's own, unsent files of this conversation, and never one that was blocked or has to be replaced.
-    update public.message_attachments a set message_id = v_id
-     where a.id = any (v_ids) and a.enquiry_id = p_enquiry and a.uploader_user_id = auth.uid() and a.message_id is null and a.removed_at is null
+    update public.message_attachments a set message_id = v_id, position = (u.n - 1)::smallint
+      from unnest(v_ids) with ordinality as u(id, n)
+     where a.id = u.id and a.enquiry_id = p_enquiry and a.uploader_user_id = auth.uid() and a.message_id is null and a.removed_at is null
        and a.scan_status <> 'infected' and not (a.scan_status = 'failed' and coalesce(a.scan_reason, 'unavailable') <> 'unavailable');
     get diagnostics v_linked = row_count;
     if v_linked <> cardinality(v_ids) then perform private.raise_error('conflict', 'attachment_unavailable'); end if;
