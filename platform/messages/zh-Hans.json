@@ -508,6 +508,7 @@
    "website": "网站"
   },
   "details": {
+   "sizeDiffers": "您选择的企业规模与根据年销售额得出的规模不一致，请核对两项内容。",
    "edit": "编辑企业资料",
    "summary": "简介",
    "summaryNone": "暂无描述。请在企业资料中填写，让客户了解您的业务。",
@@ -536,6 +537,7 @@
     "matching": "不会公开显示，仅用于推荐援助和机会。"
    },
    "editIn": {
+    "sales": "填写销售额",
     "details": "编辑",
     "profile": "在企业资料中编辑",
     "products": "管理产品",
@@ -554,6 +556,8 @@
     "certifications": "认证与会员资格"
    },
    "f": {
+    "sales": "年销售额",
+    "smeClass": "按年销售额划分的中小企业规模",
     "name": "企业名称",
     "category": "主要类别",
     "headline": "标题",

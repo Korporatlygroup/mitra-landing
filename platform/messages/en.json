@@ -509,6 +509,7 @@
       "website": "Website"
     },
     "details": {
+      "sizeDiffers": "The business size you chose is different from the size worked out from your yearly sales. Please check both.",
       "edit": "Edit business details",
       "summary": "Summary",
       "summaryNone": "No description yet. Write one in your business profile so customers know what you do.",
@@ -537,6 +538,7 @@
         "matching": "Never shown publicly; used only to recommend assistance and opportunities."
       },
       "editIn": {
+        "sales": "Enter sales",
         "details": "Edit",
         "profile": "Edit in business profile",
         "products": "Manage products",
@@ -555,6 +557,8 @@
         "certifications": "Certifications and memberships"
       },
       "f": {
+        "sales": "Yearly sales",
+        "smeClass": "SME size from yearly sales",
         "name": "Business name",
         "category": "Main category",
         "headline": "Headline",
