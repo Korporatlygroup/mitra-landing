@@ -202,14 +202,8 @@ test('E156 buyer: browse, filter, open a listing, zoom, save, request a quotatio
   await snap(page, 'buyer-detail');
   await expect(page.getByText(name).first()).toBeVisible();
 
-  // not signed in: saving asks to sign in; the request-quotation dialog still opens, prefilled
-  await page.getByRole('button', { name: t('mkt.detail.quote') }).click();
-  const dialog = page.getByRole('dialog');
-  await expect(dialog).toBeVisible();
-  await page.waitForLoadState('networkidle');
-  await expect(dialog.locator('#enq-topic')).toHaveValue(chair);
-  await expect(dialog.locator('#enq-details')).toHaveValue(new RegExp(chair));
-  await page.keyboard.press('Escape');
+  // not signed in: asking for a quotation goes to sign-in and comes back to this listing with the dialog open
+  await expect(page.getByRole('link', { name: t('mkt.detail.quote') })).toHaveAttribute('href', new RegExp(`/login\\?next=${encodeURIComponent(`/en/marketplace/${chairId}?ask=1`)}$`));
 
   // signed-in buyer: save, find it under Saved, send the prefilled quotation request
   await loginUi(page, buyer, 'en', `/marketplace/${chairId}`);
@@ -222,6 +216,7 @@ test('E156 buyer: browse, filter, open a listing, zoom, save, request a quotatio
   await page.getByRole('button', { name: t('mkt.detail.quote') }).click();
   const dlg = page.getByRole('dialog');
   await expect(dlg.locator('#enq-topic')).toHaveValue(chair);
+  await expect(dlg.locator('#enq-details')).toHaveValue(new RegExp(chair));
   await dlg.locator('#enq-details').fill(`Hello, I would like a quotation for "${chair}". Please quote for 10 pieces.`);
   await dlg.locator('form button[type=submit]').click();
   await expect.poll(async () => (await sql(`select 1 from public.enquiries where org_id = $1 and topic = $2`, [orgId, chair])).length, { timeout: 30_000 }).toBeGreaterThan(0);
