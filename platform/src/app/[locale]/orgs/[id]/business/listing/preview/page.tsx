@@ -7,7 +7,9 @@ import { pageTitle } from '@/lib/metadata';
 import { requireBusinessContext } from '@/server/business-context';
 import { getOwnerListing } from '@/server/services/directory';
 import { getBusinessProfile, getVerificationSummary, listCategories, listProfileCategories } from '@/server/services/verification';
+import ActionForm from '@/components/ActionForm';
 import PageHeader from '@/components/shared/PageHeader';
+import { submitListingAction } from '../actions';
 import { draftMedia, ownerMedia } from '@/server/services/listing-media';
 import { GALLERY_KINDS } from '@/lib/media-kinds';
 
@@ -44,6 +46,7 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
   const pendingIds = media.filter((m) => m.state === 'draft' && !m.removal).map((m) => m.id);
   const kindName = (k: string) => (k === 'banner' ? t('dirx.banner') : k === 'logo' ? t('dirx.logo') : t('dirx.photoN', { n: Number(k.slice(8)) }));
   const removing = media.filter((m) => m.state === 'draft' && m.removal && (m.kind === 'logo' || m.kind === 'banner' || (GALLERY_KINDS as readonly string[]).includes(m.kind))).map((m) => kindName(m.kind));
+  const canSend = ctx.perms.has('listing:publish') && listing.review_status !== 'approved' && listing.review_status !== 'pending_review';
   const cat = categories.find((c) => c.id === profile.category_id) ?? null;
   const reviewed = claims.filter((c) => c.status === 'approved' && c.decided_at).map((c) => ({ claim_type: c.claim_type, decided_at: c.decided_at }));
   return (
@@ -89,6 +92,22 @@ export default async function ListingPreviewPage({ params }: { params: Promise<{
           portfolio: draft.portfolio ?? [],
         }}
       />
+      {listing.review_status === 'pending_review' ? (
+        <section id="pv-send" aria-labelledby="pv-send-h" className="acard">
+          <h2 id="pv-send-h">{t('listing.submitted')}</h2>
+          <p role="status">{t('listing.sendBody')}</p>
+        </section>
+      ) : canSend ? (
+        <section id="pv-send" aria-labelledby="pv-send-h" className="acard">
+          <h2 id="pv-send-h">{t('listing.sendTitle')}</h2>
+          <p>{t('listing.sendBody')}</p>
+          <ActionForm action={submitListingAction} submitLabel={t('listing.send')}>
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="orgId" value={id} />
+            <input type="hidden" name="expectedVersion" value={listing.draft_version} />
+          </ActionForm>
+        </section>
+      ) : null}
     </>
   );
 }

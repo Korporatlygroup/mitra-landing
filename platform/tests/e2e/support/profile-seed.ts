@@ -16,11 +16,12 @@ export interface Seed {
   phone?: string;
   services?: { name: string; description: string }[];
   portfolio?: { title: string; description: string; project_date?: string }[];
+  ownerName?: string;
 }
 
 export async function seedBusiness(seed: Seed) {
   const s = { ...seed, description: seed.description.length >= 30 ? seed.description : `${seed.description} ${seed.headline}` };
-  const owner = await createUser('e153');
+  const owner = await createUser('e153', { name: s.ownerName });
   const orgId = await createOrgAs(owner, 'business', s.name);
   const profile = { business_name: s.name, category_slugs: [s.category], state: s.state, district: s.district, country: 'MY', registration_status: 'registered', ssm_number: String(2026e8 + Math.floor(Math.random() * 1e8)).padStart(12, '0'), business_type: 'sdn_bhd', contact_phone: '+60 3 0000 0000', contact_email: 'sample@example.test', description: s.description };
   const draft = {
