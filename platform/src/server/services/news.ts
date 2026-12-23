@@ -45,6 +45,8 @@ export interface Insight extends Omit<NewsDetail, 'programmes'> {
   business_slug: string | null;
   programmes: string[];
   related: { slug: string; title: string; category: NewsCategory }[];
+  /** True when the database sent only a preview of the body (signed-out reader, gated category). Absent on staff reads. */
+  gated?: boolean;
 }
 export interface InsightDetail {
   programme_ids: string[];

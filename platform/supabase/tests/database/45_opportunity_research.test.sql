@@ -39,7 +39,7 @@ select throws_ok($$select public.stage_opportunity_announcement('test_research',
 reset role;
 
 insert into public.opportunity_research(release_id,kind,external_id,payload,payload_sha256)
-values('test_research','event','second-event','{"title":"Second synthetic event","start_date":"2027-01-01","end_date":"2027-01-02"}',repeat('c',64));
+values('test_research','event','second-event','{"title":"Second synthetic event","provider_type":"government","start_date":"2027-01-01","end_date":"2027-01-02"}',repeat('c',64));
 insert into public.opportunity_research(release_id,kind,external_id,payload,payload_sha256)
 values('test_research','event','hold-event','{"title":"Held synthetic event","calendar_state":"hold","start_date":"2027-01-01","end_date":"2027-01-02"}',repeat('d',64));
 insert into public.opportunity_research(release_id,kind,external_id,payload,payload_sha256)

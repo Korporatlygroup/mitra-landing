@@ -91,22 +91,29 @@ test('an editor builds an event article with pictures, video and a document, and
   await expect(page.getByText('Sample Hall, Kuala Lumpur')).toBeVisible();
   await expect(page.getByRole('link', { name: t('news2.hub.eventRegister') })).toHaveAttribute('href', 'https://fixture.example.test/register');
   await expect(page.getByRole('img', { name: 'Stalls at a sample trade fair' })).toHaveAttribute('srcset', /-s\.webp 640w/);
-  await expect(page.getByRole('img', { name: 'A packaging stall' })).toBeVisible();
-  // No third-party frame until the reader asks for it.
+  // Trade fairs is a gated category: a signed-out visitor gets the preview (cover, facts, first text) and the sign-in prompt,
+  // and nothing else of the article: no later text, inline or gallery pictures, video, or documents.
+  await expect(page.getByTestId('gov-gate')).toBeVisible();
+  await expect(page.getByRole('heading', { name: t('gov.gate.readMoreTitle') })).toBeVisible();
+  await expect(page.getByTestId('gov-gate').getByRole('link', { name: t('gov.gate.signIn') })).toHaveAttribute('href', /\/en\/login\?next=/);
+  await expect(page.getByText('Sample text, not a real event.')).toBeVisible();
+  await expect(page.getByText('Plan your visit early.')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: 'A packaging stall' })).toHaveCount(0);
+  await expect(page.locator('[data-media]')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: new RegExp(t('news2.hub.playVideo')) })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Visitor checklist/ })).toHaveCount(0);
   await expect(page.locator('iframe')).toHaveCount(0);
-  await capture(page, '04-event-article', 'Event article');
+  // The raw page the server sends carries none of it either (not merely hidden by the browser).
+  const anonHtml = await (await request.get(`/en/news/${row!.slug}`)).text();
+  for (const hidden of ['A packaging stall', 'Plan your visit early.', 'Visitor checklist', 'aaaaaaaaaaa']) expect(anonHtml).not.toContain(hidden);
+  await capture(page, '04-event-article', 'Event article (signed out: preview and sign-in prompt)');
   await expectNoHorizontalScroll(page);
   await axeClean(page);
-  await page.getByRole('button', { name: new RegExp(t('news2.hub.playVideo')) }).click();
-  await expect(page.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/aaaaaaaaaaa/);
 
   const ics = await request.get(`/api/v1/insights/calendar/${row!.slug}`);
   expect(ics.status()).toBe(200);
   expect(await ics.text()).toContain(`DTSTART;VALUE=DATE:${day(2).replace(/-/g, '')}`);
   await expect(page.getByRole('link', { name: t('news2.hub.addCalendar') })).toHaveAttribute('href', `/api/v1/insights/calendar/${row!.slug}`);
-  const doc = await request.get((await page.getByRole('link', { name: /Visitor checklist/ }).getAttribute('href'))!);
-  expect(doc.status()).toBe(200);
-  expect(doc.headers()['content-type']).toContain('application/pdf');
   for (const [name, host] of [['LinkedIn', 'linkedin.com'], ['Facebook', 'facebook.com'], ['WhatsApp', 'wa.me']] as const) {
     await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', new RegExp(`${host}.*${row!.slug}`));
   }
@@ -127,6 +134,18 @@ test('an editor builds an event article with pictures, video and a document, and
   await createOrgAs(reader, 'business', `Sample Reader ${tag}`);
   await loginUi(page, reader, 'en', `/en/news/${row!.slug}`);
   await page.goto(`/en/news/${row!.slug}`);
+  // Signed in, the whole article opens: the sign-in prompt is gone and every picture, the video and the document are there.
+  await expect(page.getByTestId('gov-gate')).toHaveCount(0);
+  await expect(page.getByText('Plan your visit early.')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'A packaging stall' })).toBeVisible();
+  // No third-party frame until the reader asks for it.
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await capture(page, '04b-event-article-signed-in', 'Event article (signed in: full article)', 'owner');
+  await page.getByRole('button', { name: new RegExp(t('news2.hub.playVideo')) }).click();
+  await expect(page.locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/aaaaaaaaaaa/);
+  const doc = await page.request.get((await page.getByRole('link', { name: /Visitor checklist/ }).getAttribute('href'))!);
+  expect(doc.status()).toBe(200);
+  expect(doc.headers()['content-type']).toContain('application/pdf');
   await page.getByRole('button', { name: t('news2.save'), exact: true }).click();
   await expect(page.getByRole('button', { name: t('news2.unsave'), exact: true })).toBeVisible();
   await page.getByRole('button', { name: t('news2.hub.remind'), exact: true }).click();
@@ -230,10 +249,24 @@ test('each kind of article has its own layout, and programme records drive the f
     await page.context().clearCookies();
 
     const guide = await article({ title: `Sample guide: pricing your product ${tag}`, category: 'guides', body: 'Sample guide.\n\n## Know your costs\n\nList every cost.\n\n## Compare the market\n\nLook at similar products.' });
+    // Guides are a gated category: signed out, the reader gets the preview and the sign-in prompt, with no contents list and none of the later sections.
     await page.goto(`/en/news/${guide.slug}`);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(tag);
+    await expect(page.getByTestId('gov-gate')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: t('news2.hub.contents') })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Compare the market' })).toHaveCount(0);
+    await expect(page.getByText('Look at similar products.')).toHaveCount(0);
+    const anonGuide = await (await page.request.get(`/en/news/${guide.slug}`)).text();
+    expect(anonGuide).not.toContain('Compare the market');
+    await capture(page, '07a-guide-article-signed-out', 'Guide, signed out: preview and sign-in prompt');
+    // Signed in, the full guide opens with its contents list.
+    await loginUi(page, reader, 'en', `/en/news/${guide.slug}`);
+    await page.goto(`/en/news/${guide.slug}`);
+    await expect(page.getByTestId('gov-gate')).toHaveCount(0);
     await expect(page.getByRole('navigation', { name: t('news2.hub.contents') }).getByRole('link', { name: 'Compare the market' })).toBeVisible();
     await expect(page.getByRole('heading', { name: t('news2.hub.documents') })).toHaveCount(0);
     await capture(page, '07-guide-article', 'Guide with contents list');
+    await page.context().clearCookies();
 
     for (const [category, step, name] of [['news', '08-news-article', 'Industry news'], ['policy', '09-announcement-article', 'Government announcement'], ['training', '10-training-article', 'Training and workshops']] as const) {
       const row = await article({ title: `Sample ${name.toLowerCase()} ${tag}`, category });
