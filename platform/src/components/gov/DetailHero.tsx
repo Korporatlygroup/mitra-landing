@@ -5,7 +5,7 @@ import '@/components/opportunities/opportunities.css';
 import './detail.css';
 import { TypePhoto } from '@/components/opportunities/parts';
 import Breadcrumbs, { type Crumb } from '@/components/shared/Breadcrumbs';
-import { photoByKey, photoFor } from '@/lib/opportunity-photos';
+import { photoByKey, photoFor, photoSite } from '@/lib/opportunity-photos';
 import { programmePhotoKey } from '@/lib/programme-photo-map';
 import type { PublicOpportunityType } from '@/lib/public-opportunity';
 
@@ -59,7 +59,7 @@ export default async function DetailHero({
       <header className="gdt-hero gdt-in" data-testid="gdt-hero">
         <figure className="gdt-photo">
           <TypePhoto type={photoType} seed={photoPath} photoKey={photoKey} text={photoText} locale={locale} eager />
-          {photo ? <figcaption>{t('photoCaption', { name: photo.photographer })}</figcaption> : null}
+          {photo ? <figcaption>{t('photoCaption', { name: photo.photographer, site: photoSite(photo) })}</figcaption> : null}
         </figure>
         <div className="gdt-head">
           <p className="gdt-meta">

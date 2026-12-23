@@ -164,7 +164,7 @@
         "back": "All opportunities",
         "sectors": "Sectors",
         "published": "Published",
-        "photoCaption": "Illustrative image. Photo by {name} on Unsplash.",
+        "photoCaption": "Illustrative image. Photo by {name} on {site}.",
         "activities": "Eligible activities",
         "steps": "Application steps",
         "daysLeft": "Days left: {n}",

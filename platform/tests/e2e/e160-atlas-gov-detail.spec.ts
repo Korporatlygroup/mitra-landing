@@ -129,7 +129,7 @@ test('E160 detail: editorial page keeps every eligibility entry point and every 
   await page.goto(`/en/business-help/${slug.grant}?org=${orgId}`);
   await expect(page.getByRole('heading', { level: 1, name: `Sample Equipment Modernisation Grant ${tag}` })).toBeVisible();
   await expect(page.locator('[data-testid="gdt-hero"] .xopp-media img')).toHaveCount(1);
-  await expect(page.locator('[data-testid="gdt-hero"] figcaption')).toContainText(/Unsplash/);
+  await expect(page.locator('[data-testid="gdt-hero"] figcaption')).toContainText(/Unsplash|Pexels/);
   await expect(page.locator('[data-testid="gdt-hero"]')).toContainText('RM 10,000');
   for (const k of ['hub.d.overview', 'hub.d.support', 'hub.d.for', 'hub.d.eligibility', 'hub.d.documents', 'hub.d.dates', 'hub.d.howto', 'hub.d.terms', 'hub.d.sourceTitle']) {
     await expect(page.getByRole('heading', { level: 2, name: t(k) })).toBeVisible();

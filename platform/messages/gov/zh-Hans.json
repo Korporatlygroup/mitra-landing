@@ -164,7 +164,7 @@
         "back": "所有机遇",
         "sectors": "行业",
         "published": "发布日期",
-        "photoCaption": "示意图片。摄影：{name}，来自 Unsplash。",
+        "photoCaption": "示意图片。摄影：{name}，来自 {site}。",
         "activities": "符合条件的用途",
         "steps": "申请步骤",
         "daysLeft": "还剩 {n} 天",

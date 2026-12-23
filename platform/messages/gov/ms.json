@@ -164,7 +164,7 @@
         "back": "Semua peluang",
         "sectors": "Sektor",
         "published": "Diterbitkan",
-        "photoCaption": "Imej ilustrasi. Foto oleh {name} di Unsplash.",
+        "photoCaption": "Imej ilustrasi. Foto oleh {name} di {site}.",
         "activities": "Aktiviti yang layak",
         "steps": "Langkah permohonan",
         "daysLeft": "{n} hari lagi",

@@ -100,6 +100,28 @@
     "latest": {
       "title": "Latest business opportunities",
       "all": "See all opportunities"
+    },
+    "photoAlt": {
+      "financing": "Illustrative photo: money and finance",
+      "training": "Illustrative photo: training and learning",
+      "event": "Illustrative photo: a trade fair",
+      "tender": "Illustrative photo: a tender",
+      "resource": "Illustrative photo: business resources",
+      "tech": "Illustrative photo: technology work",
+      "manufacturing": "Illustrative photo: manufacturing",
+      "food": "Illustrative photo: food business",
+      "agriculture": "Illustrative photo: farming",
+      "trade": "Illustrative photo: trade and export",
+      "women": "Illustrative photo: women entrepreneurs",
+      "youth": "Illustrative photo: young people",
+      "energy": "Illustrative photo: renewable energy",
+      "tourism": "Illustrative photo: tourism in Malaysia",
+      "arts": "Illustrative photo: arts and crafts",
+      "community": "Illustrative photo: community and cooperatives",
+      "construction": "Illustrative photo: construction",
+      "health": "Illustrative photo: health care",
+      "creative": "Illustrative photo: creative and media work",
+      "logistics": "Illustrative photo: logistics and shipping"
     }
   }
 }

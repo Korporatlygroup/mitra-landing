@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import StatusIndicator, { type IndicatorTone } from '@/components/shared/StatusIndicator';
 import { Link } from '@/i18n/navigation';
 import { coverSrcSet, coverUrl } from '@/lib/insights';
-import { photoByKey, photoFor, photoSrc } from '@/lib/opportunity-photos';
+import { photoByKey, photoFor, photoGroup, photoSrc } from '@/lib/opportunity-photos';
 import { daysLeft, opportunityState, type PublicOpportunity, type PublicOpportunityType } from '@/lib/public-opportunity';
 
 /* Icons: Lucide (ISC licence), inlined so no icon package is added. Decorative unless a label is given. */
@@ -43,6 +43,7 @@ export async function TypePhoto({ type, seed, text, photoKey, locale, cover, eag
     return <span className="xopp-media"><img src={src} srcSet={srcSet} sizes={srcSet ? '(max-width: 899px) 100vw, 40rem' : undefined} alt={cover!.alt} width={1600} height={900} loading={eager ? 'eager' : 'lazy'} decoding="async" /></span>;
   }
   const ph = (photoKey ? photoByKey(photoKey) : null) ?? photoFor(type, seed, text);
+  const tAlt = ph && locale !== 'en' ? await getTranslations({ locale, namespace: 'pubopp.photoAlt' }) : null;
   if (!ph) {
     // No relevant photograph for this type: a clean designed panel (brand colours, the type's icon), not an unrelated picture.
     return (
@@ -59,7 +60,7 @@ export async function TypePhoto({ type, seed, text, photoKey, locale, cover, eag
       <picture>
         <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
         <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
-        <img src={photoSrc(ph.key, 960, 'webp')} alt="" width={960} height={540} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={photoSrc(ph.key, 960, 'webp')} alt={ph ? (tAlt ? tAlt(photoGroup(ph.key)) : ph.alt) : ''} width={960} height={540} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       </picture>
     </span>
   );
