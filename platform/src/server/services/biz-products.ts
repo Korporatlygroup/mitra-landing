@@ -15,9 +15,10 @@ async function rpc<T>(db: Db, fn: string, args: Record<string, unknown>): Promis
 export async function listOrgProducts(db: Db, orgId: string): Promise<BizProduct[]> {
   const { data } = await db
     .from('biz_products')
-    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at, category_id, category_other, halal_status, business_categories(slug)')
+    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at, category_id, category_other, halal_status, price_from, availability, lead_time_days, delivery_note, specs, project_date, sort, business_categories(slug), biz_product_media(id, alt_text, sort, is_cover)')
     .eq('org_id', orgId)
     .neq('status', 'archived')
+    .order('sort', { ascending: true })
     .order('created_at', { ascending: false })
     .limit(200);
   return (data ?? []) as unknown as BizProduct[];
@@ -26,7 +27,7 @@ export async function listOrgProducts(db: Db, orgId: string): Promise<BizProduct
 export async function getOrgProduct(db: Db, orgId: string, id: string): Promise<BizProduct | null> {
   const { data } = await db
     .from('biz_products')
-    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at, category_id, category_other, halal_status, business_categories(slug)')
+    .select('id, org_id, kind, name, description, price_cents, unit, min_order, ask_for_quote, status, review_note, submitted_at, version, created_at, updated_at, category_id, category_other, halal_status, price_from, availability, lead_time_days, delivery_note, specs, project_date, sort, business_categories(slug), biz_product_media(id, alt_text, sort, is_cover)')
     .eq('org_id', orgId)
     .eq('id', id)
     .neq('status', 'archived')

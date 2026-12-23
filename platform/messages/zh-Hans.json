@@ -967,6 +967,8 @@
   "too_many_categories": "最多可选择三个类别。",
   "invalid_country": "请从列表中选择国家。",
   "invalid_region": "请输入州属、省份或地区（最多 80 个字符）。",
+  "invalid_spec": "请检查规格列表：每项需填写名称和内容，最多 12 项。",
+  "invalid_availability": "请选择一个供货状态选项。",
   "invalid_halal": "请选择其中一个清真选项。",
   "invalid_halal_issuer": "请输入颁发机构（2 至 120 个字符）。",
   "invalid_halal_ref": "请输入证书编号（最多 60 个字符）。",

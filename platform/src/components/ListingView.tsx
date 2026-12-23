@@ -4,19 +4,29 @@ import type { ReactNode } from 'react';
 import HalalDeclarationCard from '@/components/directory/HalalDeclarationCard';
 import GalleryGrid from '@/components/business/GalleryGrid';
 import ShareButton from '@/components/business/ShareButton';
+import ProjectCard from '@/components/market/ProjectCard';
 import Icon from '@/components/ui/Icon';
 import { initialsOf, paletteFor } from '@/components/ui/Tag';
 import VerifiedMark from '@/components/ui/VerifiedMark';
 import { catLabel } from '@/lib/category';
 import { halalChips } from '@/lib/halal';
 import { iconOf, type CategoryRow } from '@/lib/category-ui';
+import { priceLabel, type MarketMedia } from '@/lib/market';
 import { placeText } from '@/lib/place';
+import { Link } from '@/i18n/navigation';
 import { LINK_KINDS, safeLinkHref, whatsappHref, type ListingLinks } from '@/lib/links';
 import type { HalalDeclaration, ReviewedClaim, ServiceDetail } from '@/server/services/directory';
 import type { MediaIds } from '@/server/services/listing-media';
 
 export interface PublicProduct {
   id: string;
+  /** product, service, or project (a piece of recent work with photos). */
+  kind?: 'product' | 'service' | 'project';
+  price_from?: boolean;
+  availability?: 'available' | 'made_to_order' | 'limited' | null;
+  project_date?: string | null;
+  /** Photos, cover first. */
+  media?: { id: string; alt: string | null }[];
   name: string;
   description: string | null;
   unit: string | null;
@@ -84,6 +94,8 @@ export default async function ListingView({
   preview?: { pendingIds: string[] };
 }) {
   const t = await getTranslations({ locale });
+  const tm = await getTranslations({ locale, namespace: 'mkt' });
+  const tu = await getTranslations({ locale, namespace: 'biz2.products' });
   const fmt = await getFormatter({ locale });
   const msgCategory = (slug: string) => (t.has(`categories.${slug}`) ? t(`categories.${slug}`) : slug);
   const H = headingLevel === 1 ? 'h1' : 'h2';
@@ -94,7 +106,6 @@ export default async function ListingView({
   const cat = data.category ? catLabel(locale, data.category, data.category_other) : '';
   const cats = (data.categories ?? []).map((c) => catLabel(locale, c, data.category_other));
   const halalShown = halalChips(data);
-  const money = (cents: number) => `RM ${fmt.number(cents / 100, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const serves = data.serves_nationwide ? t('dir2.allMalaysia') : (data.serves_states ?? []).join(', ');
   const minOrders = data.service_details.filter((s) => s.min_order_qty).map((s) => `${s.min_order_qty} ${s.min_order_unit ?? ''}`.trim());
   const leadTimes = data.service_details.map((s) => s.lead_time_days).filter((n): n is number => n !== null && n !== undefined);
@@ -194,8 +205,11 @@ export default async function ListingView({
     </header>
   );
 
-  const products = data.products ?? [];
+  const all = data.products ?? [];
+  const products = all.filter((p) => p.kind !== 'project');
+  const projects = all.filter((p) => p.kind === 'project');
   const itemCount = products.length + data.service_details.length;
+  const monthOf = (d: string) => fmt.dateTime(new Date(`${d.slice(0, 10)}T00:00:00Z`), { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   const main = (
     <div className="pf-main">
@@ -219,15 +233,22 @@ export default async function ListingView({
           </div>
           <ul className="pf-grid">
             {products.map((p) => (
-              <li key={p.id} className="ocard svc-card">
-                <h3>{p.name}</h3>
+              <li key={p.id} className="ocard svc-card mk-offer">
+                {p.media && p.media.length > 0 ? (
+                  <Link href={`/marketplace/${p.id}`} className="mk-offer-img" tabIndex={-1} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- private bucket behind an authorising route */}
+                    <img src={`/api/v1/market-media/${p.media[0]!.id}`} alt="" width={480} height={360} loading="lazy" decoding="async" />
+                  </Link>
+                ) : null}
+                <h3>
+                  <Link href={`/marketplace/${p.id}`}>{p.name}</Link>
+                </h3>
                 {p.category ? <p className="mut svc-meta">{catLabel(locale, p.category, p.category_other)}</p> : null}
                 {p.description ? <p className="mut svc-desc">{p.description}</p> : null}
                 <div className="svc-foot">
                   {p.halal_status ? <span className="chip-x">{t(`uiDir.halalChip.${p.halal_status}`)}</span> : null}
-                  <span className="chip-x brand">
-                    {p.ask_for_quote || p.price_cents === null ? t('biz2.products.askQuote') : `${t('biz2.products.from')} ${money(p.price_cents)}${p.unit ? ` / ${p.unit}` : ''}`}
-                  </span>
+                  <span className="chip-x brand">{priceLabel({ price_cents: p.price_cents, price_from: p.price_from, ask_for_quote: p.ask_for_quote, unit: p.unit }, locale, tm, tu).text}</span>
+                  {p.availability ? <span className="chip-x">{tm(`avail.${p.availability}`)}</span> : null}
                   {p.min_order ? <span className="chip-x">{t('biz2.products.minOrder', { n: p.min_order })}</span> : null}
                 </div>
               </li>
@@ -264,10 +285,20 @@ export default async function ListingView({
         </section>
       ) : null}
 
-      {data.portfolio.length > 0 ? (
-        <section className="card pf-card" aria-labelledby="pf-work">
+      {data.portfolio.length > 0 || projects.length > 0 ? (
+        <section className="card pf-card" aria-labelledby="pf-work" id="work">
           <h2 id="pf-work">{t('dirx.work')}</h2>
           <ul className="pf-grid">
+            {projects.map((p) => (
+              <li key={p.id} className="ocard svc-card mk-offer">
+                <ProjectCard
+                  title={p.name}
+                  meta={[p.category ? catLabel(locale, p.category, p.category_other) : null, p.project_date ? monthOf(p.project_date) : null].filter(Boolean).join(' · ')}
+                  description={p.description}
+                  media={(p.media ?? []).map((m, i): MarketMedia => ({ id: m.id, alt: m.alt, cover: i === 0 }))}
+                />
+              </li>
+            ))}
             {data.portfolio.map((p, i) => (
               <li key={`${p.title}-${i}`} className="ocard svc-card">
                 <h3>{p.title}</h3>

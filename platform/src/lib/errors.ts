@@ -60,6 +60,8 @@ export const KNOWN_MESSAGE_KEYS = [
   'invalid_halal_issuer',
   'invalid_halal_ref',
   'invalid_halal_expiry',
+  'invalid_spec',
+  'invalid_availability',
   'org_not_business',
   'profile_required',
   'details_incomplete',

@@ -975,6 +975,8 @@
     "too_many_categories": "Pilih sehingga tiga kategori.",
     "invalid_country": "Pilih negara daripada senarai.",
     "invalid_region": "Masukkan negeri, wilayah atau kawasan (sehingga 80 aksara).",
+    "invalid_spec": "Semak senarai butiran: setiap satu perlukan nama dan nilai, maksimum 12.",
+    "invalid_availability": "Pilih satu daripada pilihan ketersediaan.",
     "invalid_halal": "Pilih satu daripada pilihan halal.",
     "invalid_halal_issuer": "Masukkan organisasi pengeluar dalam 2 hingga 120 aksara.",
     "invalid_halal_ref": "Masukkan rujukan sijil sehingga 60 aksara.",

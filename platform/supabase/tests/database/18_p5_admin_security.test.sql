@@ -834,8 +834,8 @@ select is_empty($$ select p.proname from pg_proc p join pg_namespace n on n.oid 
    and has_function_privilege('authenticated', p.oid, 'EXECUTE') and p.proname ~ '(supplier|product)' $$, 'DB5 Phase 5 service_* functions are not callable by browser sessions');
 select is((select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and has_function_privilege('service_role', p.oid, 'EXECUTE') and (p.proname like '%supplier_document%' or p.proname like '%product_media%')),
-  array['service_list_unscanned_product_media','service_list_unscanned_supplier_documents','service_register_product_media','service_register_supplier_document','service_set_product_media_scan','service_set_supplier_document_scan'],
-  'DB6 the service role runs exactly the six upload/scan functions of Phase 5');
+  array['service_list_unscanned_product_media','service_list_unscanned_supplier_documents','service_register_biz_product_media','service_register_product_media','service_register_supplier_document','service_set_product_media_scan','service_set_supplier_document_scan'],
+  'DB6 the service role runs exactly the six upload/scan functions of Phase 5 and the business product photo register');
 
 -- ===================== DEL: organisation and account erasure is never blocked =====================
 select tt.pg();
