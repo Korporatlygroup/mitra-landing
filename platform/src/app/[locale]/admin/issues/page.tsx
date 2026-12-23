@@ -1,7 +1,9 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { AdminPager, AdminSearch } from '@/components/admin/AdminListControls';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import { decodeIssueNote } from '@/lib/issue-note';
+import { adminListState, adminSlice } from '@/lib/admin-list';
 import { money } from '@/lib/money';
 import { pageTitle } from '@/lib/metadata';
 import { listOrderIssues } from '@/server/services/deals';
@@ -15,8 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * Agreements on which a buyer or seller reported an issue. Read only: it decides nothing and touches no money.
  * The database answers not_found to anyone without the staff permission, so the page only shows what it is given.
  */
-export default async function AdminIssuesPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AdminIssuesPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale } = await params;
+  const sp = await searchParams;
   const s = await requireSession({ locale, path: '/admin/issues' });
   const d = await getTranslations({ locale, namespace: 'deals' });
   const fmt = await getFormatter({ locale });
@@ -29,14 +32,17 @@ export default async function AdminIssuesPage({ params }: { params: Promise<{ lo
       </>
     );
   }
+  const list = adminListState(sp);
+  const shown = adminSlice(r.data, list, (i) => `${i.reference} ${i.buyer_name} ${i.seller_name}`);
   return (
     <>
       <PageHeader title={d('issuesTitle')} sub={d('issuesIntro')} />
+      <AdminSearch locale={locale} action="/admin/issues" q={list.q} total={shown.total} />
       {r.data.length === 0 ? (
         <EmptyState icon="flag" title={d('issuesEmpty')} text={d('issuesIntro')} />
       ) : (
         <ul className="stack-x" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          {r.data.map((i) => {
+          {shown.rows.map((i) => {
             const n = decodeIssueNote(i.note);
             return (
               <li key={i.id} className="rrow" data-testid="issue-card">
@@ -51,6 +57,7 @@ export default async function AdminIssuesPage({ params }: { params: Promise<{ lo
           })}
         </ul>
       )}
+      <AdminPager locale={locale} path="/admin/issues" page={shown.page} pages={shown.pages} params={{ q: list.q }} />
     </>
   );
 }

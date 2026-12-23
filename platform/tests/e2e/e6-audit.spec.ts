@@ -25,7 +25,7 @@ test('E6 audit page lists login, org, membership, invitation, mfa and bootstrap 
 
   await adminLogin(page, '/en/admin/audit');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('admin.auditTitle'));
-  const rowFor = (action: string) => page.locator('tbody tr').filter({ has: page.locator('td:nth-child(2)', { hasText: new RegExp(`^${action.replace('.', '\\.')}$`) }) });
+  const rowFor = (action: string) => page.locator(`tbody tr[data-action="${action}"]`);
 
   // Fresh actions by the ordinary user are on the first page (newest first).
   for (const action of ['auth.login', 'org.created', 'membership.added', 'invitation.created']) {
@@ -40,7 +40,7 @@ test('E6 audit page lists login, org, membership, invitation, mfa and bootstrap 
   };
   for (const action of ['bootstrap.first_admin', 'auth.mfa_enrolled', 'invitation.created', 'membership.added']) {
     await filterTo(action);
-    const actions = await page.locator('tbody tr td:nth-child(2)').allInnerTexts();
+    const actions = await page.locator('tbody tr').evaluateAll((trs) => trs.map((x) => x.getAttribute('data-action') ?? ''));
     expect(actions.length, `rows for ${action}`).toBeGreaterThan(0);
     expect(new Set(actions.map((a) => a.trim()))).toEqual(new Set([action]));
   }
@@ -50,11 +50,11 @@ test('E6 audit page lists login, org, membership, invitation, mfa and bootstrap 
   // "All entries" restores the mixed list; an action with no rows shows the empty message.
   await page.locator('#action').selectOption('');
   await page.getByRole('button', { name: t('admin.filterApply'), exact: true }).click();
-  expect(new Set((await page.locator('tbody tr td:nth-child(2)').allInnerTexts()).map((s) => s.trim())).size).toBeGreaterThan(1);
+  expect(new Set((await page.locator('tbody tr').evaluateAll((trs) => trs.map((x) => x.getAttribute('data-action') ?? ''))).map((s) => s.trim())).size).toBeGreaterThan(1);
   // Other specs and the integration tests legitimately withdraw consent (marketing opt-out, migration 225), so this action is not
   // guaranteed to have no rows in a shared database. Assert the filter either way: all rows match it, or the empty message shows.
   await page.goto('/en/admin/audit?action=consent.withdrawn');
-  const withdrawn = (await page.locator('tbody tr td:nth-child(2)').allInnerTexts()).map((x) => x.trim());
+  const withdrawn = (await page.locator('tbody tr').evaluateAll((trs) => trs.map((x) => x.getAttribute('data-action') ?? ''))).map((x) => x.trim());
   if (withdrawn.length === 0) await expect(page.locator('main')).toContainText(t('admin.empty'));
   else expect(new Set(withdrawn)).toEqual(new Set(['consent.withdrawn']));
 });

@@ -3,10 +3,12 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { confirmProgrammeAction, setProgrammeStateAction, setSettingAction } from './actions';
 import AdminHelpNav from './AdminHelpNav';
 import ActionForm from '@/components/ActionForm';
+import { AdminPager, AdminSearch } from '@/components/admin/AdminListControls';
 import EmptyState from '@/components/shared/EmptyState';
 import PageHeader from '@/components/shared/PageHeader';
 import StatusBadge, { type BadgeTone } from '@/components/shared/StatusBadge';
 import { Link } from '@/i18n/navigation';
+import { adminListState, adminSlice } from '@/lib/admin-list';
 import { safeHttpsUrl } from '@/lib/gov-ui';
 import { pageTitle } from '@/lib/metadata';
 import { requireGovAdmin } from '@/server/gov-admin-context';
@@ -25,8 +27,9 @@ interface ProposalRow { id: string; kind: string; external_key: string; flags: s
 interface ProgRow { id: string; source_id: string; name: string | null; publication_state: string; application_status: string; verification_status: string; current_version_id: string | null; last_checked_at: string | null; closes_on: string | null }
 
 /** Operations overview: switches, source health, review queue, programmes. All numbers come from real rows (RLS limits them to staff). */
-export default async function GovAdminHome({ params }: { params: Promise<{ locale: string }> }) {
+export default async function GovAdminHome({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { locale } = await params;
+  const list = adminListState(await searchParams);
   const ctx = await requireGovAdmin(locale, '/admin/business-help');
   const t = await getTranslations({ locale, namespace: 'gov' });
   const fmt = await getFormatter({ locale });
@@ -49,6 +52,7 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
   const queue = (proposals.data ?? []) as ProposalRow[];
   const sourceRows = (sources.data ?? []) as SourceRow[];
   const progRows = (progs.data ?? []) as ProgRow[];
+  const progPage = adminSlice(progRows, list, (p) => p.name ?? '', 20);
   const freshness = new Map(sourceRows.map((s) => [s.id, s.freshness_hours]));
   // Exactly the rule the public catalogue applies: not verified, or not checked within the source's window.
   const recheck = progRows.filter(
@@ -283,8 +287,9 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
         <div className="sechead">
           <h2 id="gv-prog-h">{t('admin.programmes')}</h2>
         </div>
+        <AdminSearch locale={locale} action="/admin/business-help" q={list.q} total={progPage.total} />
         <ul className="stack-x" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-          {progRows.map((p) => (
+          {progPage.rows.map((p) => (
             <li key={p.id} className="rrow" data-programme-id={p.id}>
               <div className="rrow-top">
                 <h3>{p.name ?? '—'}</h3>
@@ -337,6 +342,7 @@ export default async function GovAdminHome({ params }: { params: Promise<{ local
             </li>
           ))}
         </ul>
+        <AdminPager locale={locale} path="/admin/business-help" page={progPage.page} pages={progPage.pages} params={{ q: list.q }} />
       </section>
     </>
   );

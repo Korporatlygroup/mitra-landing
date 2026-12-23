@@ -221,12 +221,13 @@ test('E80 admin: review queue, evidence, reason required, approval publishes', a
   await axeClean(page, 'admin review');
   // Reason is required (browser and database).
   const form = page.locator('form').filter({ has: page.locator('input[name=decision][value=approve]') });
-  await form.locator('input[name=reason]').evaluate((el: HTMLInputElement) => (el.required = false));
-  await form.getByRole('button', { name: t('en', 'admin.approve') }).click();
+  await form.locator('input[name=decision][value=approve]').check();
+  await form.locator('textarea[name=reason]').evaluate((el: HTMLTextAreaElement) => (el.required = false));
+  await form.getByRole('button', { name: msg('en', 'adminUx.rv.submit') }).click();
   await expect(page.locator('.form-message-slot').first()).toContainText(/reason/i);
-  await form.locator('input[name=reason]').fill('checked against the official page');
-  await form.getByRole('button', { name: t('en', 'admin.approve') }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'approved: checked against the official page' })).toBeVisible();
+  await form.locator('textarea[name=reason]').fill('checked against the official page');
+  await form.getByRole('button', { name: msg('en', 'adminUx.rv.submit') }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'checked against the official page' })).toBeVisible();
   const published = await sql<{ slug: string }>(`select slug from public.gov_programmes where source_id = $1 and external_key = $2 and publication_state = 'published'`, [sourceId, key]);
   expect(published).toHaveLength(1);
   // Switching publishing off stops further approvals and is visible on the page.
