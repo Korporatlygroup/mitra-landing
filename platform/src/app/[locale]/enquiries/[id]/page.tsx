@@ -5,7 +5,6 @@ import ConversationList from '@/components/messages/ConversationList';
 import { KeyValues } from '@/components/deals/DealParts';
 import DetailsPanel, { DealWorkspace, DetailsToggle } from '@/components/deals/DetailsPanel';
 import { versionLabel, versionTone } from '@/components/deals/QuotePreviewCard';
-import Breadcrumbs from '@/components/shared/Breadcrumbs';
 import { Skeleton } from '@/components/shared/Skeleton';
 import StatusBadge from '@/components/shared/StatusBadge';
 import Icon from '@/components/ui/Icon';
@@ -108,9 +107,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
           <KeyValues headingLevel={3} title={u('enquiry')} rows={[
             [t('enq.buyer'), buyerName],
             [t('enq.seller'), p.seller_slug ? <Link href={`/directory/${p.seller_slug}`} locale={locale}>{p.seller_name}</Link> : p.seller_name],
-            [d('product'), e.topic],
-            [t('enq.started'), `${fmt.dateTime(new Date(e.created_at), { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kuala_Lumpur' })} MYT`],
-            [t('enq.status'), t(`enq.statuses.${e.status}`)],
+            [t('enq.started'), fmt.dateTime(new Date(e.created_at), { dateStyle: 'medium', timeZone: 'Asia/Kuala_Lumpur' })],
           ]} />
           {e.opening_note ? <p className="mut dpanel-note">{e.opening_note}</p> : null}
           {e.buyer_request_id && p.you_are === 'buyer' ? <p><Link href={`/requests/${e.buyer_request_id}`} className="btn btn-secondary btn-sm">{t('biz2.messages.viewRequest')}</Link></p> : null}

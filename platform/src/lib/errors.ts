@@ -149,6 +149,8 @@ export const KNOWN_MESSAGE_KEYS = [
   'order_not_open', 'invalid_order_action', 'note_required',
   // Booking terms inside the quotation
   'terms_required', 'invalid_terms', 'terms_locked',
+  // Message attachments (migration 370)
+  'attachment_limit', 'attachment_limit_reached', 'attachment_conversation_limit', 'attachment_unavailable',
 ] as const;
 
 /**

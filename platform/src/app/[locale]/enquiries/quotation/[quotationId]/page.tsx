@@ -114,6 +114,31 @@ export default async function QuotationPage({ params, searchParams }: { params: 
       ) : null}
       {state.accepted ? <p className="message message-ok qview-note" role="note">{u('acceptedNote')}</p> : null}
 
+      {history.length > 0 ? (
+        <ol className="qtrack" aria-label={d('qtTitle')}>
+          {history.map((e) => (
+            <li key={e.id} className={`qtrack-step is-done tone-${tone(e.kind.slice(6))}`}>
+              <span className="qtrack-dot" aria-hidden="true" />
+              <span className="qtrack-label">{d(`ev_${e.kind.replace('.', '_')}`)}{numberOf(e.ref_id) ? <span className="mut"> · {u('version', { n: numberOf(e.ref_id)! })}</span> : null}</span>
+            </li>
+          ))}
+          {state.current && (state.key === 'sent' || state.key === 'revision_requested') ? (
+            <li className="qtrack-step is-current" aria-current="step">
+              <span className="qtrack-dot" aria-hidden="true" />
+              <span className="qtrack-label">{d(state.key === 'sent' ? 'qtWaitBuyer' : 'qtWaitSeller')}</span>
+            </li>
+          ) : null}
+        </ol>
+      ) : null}
+
+        <div className="qband">
+          <div className="qband-total"><span>{u('total')}</span><strong className="num">{money(v.currency, v.total)}</strong></div>
+          <dl className="qband-facts">
+            <div><dt>{u('validUntil')}</dt><dd>{fmt.dateTime(new Date(v.valid_until), { dateStyle: 'long', timeZone: 'Asia/Kuala_Lumpur' })}</dd></div>
+            {v.booking_date ? <div><dt>{u('serviceDate')}</dt><dd>{day(v.booking_date)}</dd></div> : null}
+          </dl>
+        </div>
+
       <div className="qview-grid">
         <article className="card qdoc" data-quote-status={state.key === 'superseded' ? 'outdated' : state.key} aria-labelledby="qdoc-h">
           <h2 id="qdoc-h" className="sr">{u('docTitle', { ref })}</h2>
@@ -122,8 +147,6 @@ export default async function QuotationPage({ params, searchParams }: { params: 
             [u('roleBuyer'), parties.data.buyer_name ?? '-'],
             [u('reference'), `${ref} · ${u('version', { n: v.version_number })}`],
             [u('issued'), when(v.sent_at)],
-            [u('validUntil'), fmt.dateTime(new Date(v.valid_until), { dateStyle: 'long', timeZone: 'Asia/Kuala_Lumpur' })],
-            [u('serviceDate'), v.booking_date ? day(v.booking_date) : null],
           ]} />
           <section className="qdoc-sec">
             <h3>{u('description')}</h3>

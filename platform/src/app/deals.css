@@ -333,3 +333,337 @@
 .chat-name { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .chat-list .chat { gap: 10px; }
 #chat-q { font-size: 0.875rem; }
+
+/* ==========================================================================
+   Atlas pass (messaging): quiet bubbles, a thread pane that scrolls inside itself, compact composer and list.
+   Patterns from the reference atlas pages 7-8 (conversation inbox, main thread, composer), in INOK tokens.
+   ========================================================================== */
+/* Desktop: list, thread and details are panes of one height. Messages scroll inside the thread; the composer stays at its foot. */
+@media (min-width: 900px) {
+  .dw { --dw-h: max(520px, calc(100dvh - 108px)); }
+  .dw > .dw-list, .dw > .dpanel { max-height: var(--dw-h); }
+  .dw > .dw-thread { height: var(--dw-h); min-height: 0; overflow: hidden; }
+  .dw-thread > .conv { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .dw-thread .msg-body { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: auto; }
+  /* Messages scrolled under the header fade out instead of being cut mid-line (the first message sits below the fade: it is inside the 18px padding). */
+  .dw-thread .msg-body { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px); mask-image: linear-gradient(to bottom, transparent 0, #000 18px); }
+  .dw-thread .msg-composer { position: static; }
+  .dw-empty { height: var(--dw-h); }
+}
+
+/* List rows: one-line name with a short time, topic, preview, then status and unread. */
+.chat { padding: 10px; gap: 10px; transition: background-color 0.15s; }
+.chat-name { display: block; -webkit-line-clamp: unset; line-clamp: unset; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; flex: 1 1 auto; min-width: 0; }
+.chat-row { min-width: 0; }
+.chat-row time { font-weight: 500; }
+.chat.has-new .chat-row time { color: var(--brand); font-weight: 700; }
+.chat-topic { font-weight: 600; font-size: 0.8125rem; color: var(--ink); }
+.chat-last { color: var(--muted); }
+.chat.has-new .chat-last { color: var(--ink); font-weight: 600; }
+.chat-last { flex-direction: row; align-items: center; gap: 8px; }
+.chat-last .ellipsis { flex: 1 1 auto; min-width: 0; }
+.chat-new { flex: none; min-width: 20px; text-align: center; padding: 1px 7px; line-height: 1.4; }
+.chat[aria-current='page'] { background: var(--brand-tint); box-shadow: inset 3px 0 0 var(--brand); }
+
+#chat-q { padding: 0; }
+.dw-list .search-x { flex: 0 0 auto; }
+.dw-list .search-x svg { flex: none; color: var(--muted); }
+
+/* Thread header */
+.dw-head { gap: 10px 12px; }
+.dw-head .av { width: 40px; height: 40px; }
+.dw-head h1 { font-size: 1rem; }
+.dw-status { white-space: nowrap; }
+
+/* Bubbles: received = white with a hairline, sent = soft INOK rose. Time sits quietly under the text, sender only where it changes. */
+.dw-thread .msg-body { background: var(--bg-app); gap: 8px; }
+.bub { max-width: min(34rem, 82%); padding: 9px 13px 7px; font-size: 0.9375rem; line-height: 1.5; box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04); }
+.bub.them { background: #fff; border: 1px solid var(--line); border-top-left-radius: 6px; }
+.bub.me { background: var(--brand-tint); color: var(--ink); border: 1px solid #f3d3dc; border-top-right-radius: 6px; }
+.bub.me .bub-who { color: var(--ink); }
+.bub-meta { font-size: 0.6875rem; opacity: 1; color: var(--muted); margin-top: 2px; text-align: right; }
+.bub-cont { margin-top: -4px; }
+.bub-who { color: var(--brand); }
+.bub.them .bub-who { color: var(--brand); }
+.bub-role { color: var(--muted); font-weight: 500; opacity: 1; }
+.dsep { margin: 10px 0 4px; justify-content: center; }
+.dsep::before, .dsep::after { display: none; }
+.dsep span { padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+@keyframes inok-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.dw-thread .msg-body > .bub, .dw-thread .msg-body > .qprev { animation: inok-rise 0.18s ease-out both; }
+
+/* Quotation cards inside the thread: the current offer stands out, earlier versions shrink to one quiet line. */
+.qprev { background: #fff; border-left-width: 4px; border-left-color: var(--brand); border-radius: 12px; box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04); align-self: flex-start; width: min(34rem, 100%); box-sizing: border-box; }
+.qprev:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+.qprev { transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.qprev.is-old { padding: 8px 12px; gap: 10px; background: transparent; box-shadow: none; border-left-color: var(--line-strong); }
+.qprev.is-old:hover { transform: none; box-shadow: none; }
+.qprev.is-old .qprev-icon { width: 28px; height: 28px; border-radius: 8px; }
+.qprev.is-old .qprev-icon svg { width: 16px; height: 16px; }
+.qprev.is-old .qprev-desc, .qprev.is-old .qprev-cta, .qprev.is-old .qprev-meta { display: none; }
+.qprev.is-old .qprev-main { gap: 2px; }
+.qprev.is-old .qprev-foot { font-size: 0.8125rem; }
+.qprev.is-old .qprev-foot strong { font-size: 0.9375rem; }
+.qprev-top strong { font-size: 0.9375rem; }
+
+/* Composer: one quiet row, the quotation action under it */
+.dw-thread .msg-composer { padding: 10px 14px 12px; }
+.dw-thread .msg-composer label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dw-thread .msg-composer textarea { min-height: 46px; max-height: 30vh; padding: 12px 14px; resize: none; field-sizing: content; line-height: 1.4; }
+.dw-thread .msg-composer form > .btn { min-height: 46px; padding-inline: 20px; }
+.dw-thread .msg-composer form > .form-message-slot:empty { display: none; }
+.msg-tools { margin: 8px 0 0; }
+.msg-tools .btn { min-height: 40px; padding: 6px 14px; font-size: 0.875rem; }
+
+/* Details panel: compact and scannable */
+.dpanel { padding: 12px 14px; }
+.dpanel .dkv-row { padding: 5px 0; }
+.dpanel .dkv-row dd { font-size: 0.9375rem; }
+.dpanel-top h2 { font-size: 0.9375rem; text-transform: none; }
+
+/* Phones: back link is a slim text link, not a big button; composer stays compact above the tab bar */
+@media (max-width: 899px) {
+  .dw > .dw-back { min-height: 40px; border: 0; background: none; box-shadow: none; padding: 0 4px; color: var(--brand); font-weight: 700; }
+  .dw-thread .msg-body { padding: 12px 10px 104px; }
+  /* Fixed above the tab bar so it is in reach at any scroll position; the end of the thread leaves room for it. */
+  .dw-thread .msg-composer { position: fixed; left: 0; right: 0; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 40; border-radius: 0; background: #fff; }
+  .dw-head { padding: 10px 12px; }
+  .dw-thread .msg-composer textarea { min-height: 44px; }
+  .dw-thread .msg-composer form > .btn { min-height: 44px; }
+  .bub { max-width: 90%; }
+  .dw.has-active { gap: 4px; }
+}
+.dw-thread .msg-body, .qprev { scroll-margin-bottom: 80px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chat, .qprev { transition: none; }
+  .qprev:hover { transform: none; }
+  .dw-thread .msg-body > .bub, .dw-thread .msg-body > .qprev { animation: none; }
+}
+
+/* ==========================================================================
+   Atlas pass (quotations): a clear offer rather than an accounting screen (atlas pages 9-11).
+   ========================================================================== */
+.chat[hidden], .rrow[hidden] { display: none; }
+
+/* List: one row per quotation. Who and what on the left; the amount, status and next step on the right. The whole row opens it. */
+.qlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.qrow { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 14px 18px; transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.qrow:hover { border-color: var(--brand); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07); transform: translateY(-1px); }
+.qrow:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.qrow-av { width: 44px; height: 44px; border-radius: 999px; }
+.qrow-main { min-width: 0; display: grid; gap: 2px; }
+.qrow-main h2 { font-size: 1rem; }
+.qrow h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.qrow h2 a:focus-visible { outline: none; }
+.qrow-who, .qrow-ref { margin: 0; font-size: 0.8125rem; color: var(--muted); overflow-wrap: anywhere; }
+.qrow-name { color: var(--text-2); font-weight: 600; }
+.qrow-role::before { content: '\00B7\00A0'; }
+.qrow-side { display: grid; justify-items: end; gap: 4px; text-align: right; }
+.qrow-amount { font-size: 1.125rem; white-space: nowrap; }
+.qrow-cta { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 700; color: var(--brand); }
+.qrow:hover .qrow-cta svg { transform: translateX(3px); }
+.qrow-cta svg { transition: transform 0.15s; }
+@media (max-width: 640px) {
+  .qrow { grid-template-columns: 40px minmax(0, 1fr); padding: 12px 14px; }
+  .qrow-av { width: 40px; height: 40px; }
+  .qrow-side { grid-column: 1 / -1; grid-auto-flow: column; justify-content: space-between; align-items: center; justify-items: start; text-align: left; padding-top: 6px; border-top: 1px solid var(--line); }
+  .qrow-cta { display: none; }
+  .qrow-amount { order: 2; }
+}
+
+/* Detail: the offer first (total, validity, service date, delivery), the parties and the reference after it. */
+.qband { display: grid; gap: 12px 24px; grid-template-columns: auto minmax(0, 1fr); align-items: center; padding: 16px 18px; margin: 0 0 14px; border: 1px solid var(--brand-tint); border-radius: 12px; background: var(--brand-tint-2); }
+.qband-total { display: grid; gap: 2px; }
+.qband-total span { font-size: 0.8125rem; color: var(--muted); font-weight: 600; }
+.qband-total strong { font-size: 1.75rem; line-height: 1.1; color: var(--brand); white-space: nowrap; }
+.qband-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 8px 18px; }
+.qband-facts dt { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.qband-facts dd { margin: 1px 0 0; overflow-wrap: anywhere; font-weight: 600; }
+@media (max-width: 640px) { .qband { grid-template-columns: minmax(0, 1fr); } .qband-total strong { font-size: 1.5rem; } }
+.qview .qhist-list li { border-left-color: var(--brand-tint); }
+.qview .qact .btn { transition: background-color 0.15s, border-color 0.15s, transform 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .qrow, .qrow-cta svg, .qview .qact .btn { transition: none; }
+  .qrow:hover { transform: none; }
+  .qrow:hover .qrow-cta svg { transform: none; }
+}
+
+/* Phones: the answer comes straight after the offer summary, before the long document. */
+@media (max-width: 1023px) {
+  .qview-grid { display: flex; flex-direction: column; align-items: stretch; }
+  .qview-side { display: contents; }
+  .qview-side > .qact { order: 0; }
+  .qview-grid > .qdoc { order: 1; }
+  .qview-side > .qvers { order: 2; }
+  .qview-side > p { order: 3; }
+}
+.qview > .qband { margin-bottom: 16px; }
+
+.dw-head h1 { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.chat-tags .chip-x::before { flex: none; }
+.chat-tags .chip-x { align-items: flex-start; }
+
+/* Quotation progress: what has happened, and who the offer is waiting for (existing statuses only). */
+.qtrack { list-style: none; margin: 0 0 14px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; counter-reset: qt; }
+.qtrack-step { position: relative; display: inline-flex; align-items: center; gap: 8px; padding-right: 28px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+.qtrack-step:not(:last-child)::after { content: ''; position: absolute; right: 8px; top: 50%; width: 12px; height: 2px; background: var(--line-strong); border-radius: 2px; }
+.qtrack-dot { flex: none; width: 12px; height: 12px; border-radius: 999px; background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14); }
+.qtrack-step.tone-warning .qtrack-dot { background: var(--tag-gold); box-shadow: 0 0 0 3px var(--tag-gold-bg); }
+.qtrack-step.tone-danger .qtrack-dot { background: var(--error); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
+.qtrack-step.tone-neutral .qtrack-dot { background: var(--tag-gray); box-shadow: 0 0 0 3px var(--tag-gray-bg); }
+.qtrack-step.is-current { color: var(--brand); }
+.qtrack-step.is-current .qtrack-dot { background: #fff; border: 2px solid var(--brand); box-sizing: border-box; box-shadow: 0 0 0 3px var(--brand-tint); }
+.qtrack-step.is-done { animation: inok-rise 0.2s ease-out both; }
+@media (max-width: 640px) { .qtrack { flex-direction: column; } .qtrack-step { padding-right: 0; } .qtrack-step:not(:last-child)::after { display: none; } }
+
+/* Panel transitions: the conversation eases in after the list, the drawer and its scrim slide and fade. */
+@keyframes inok-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes inok-slide-in { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* `backwards`, not `both`: a finished animation that keeps its end state (transform) becomes the containing block of the phone composer, which is position: fixed, and strands it mid-page. */
+.dw > .dw-thread:not(.dw-empty) { animation: inok-rise 0.2s ease-out backwards; }
+.dw > .dpanel.is-over { animation: inok-slide-in 0.2s ease-out both; }
+.scrim { animation: inok-fade 0.18s ease-out both; }
+.drawer { animation: inok-slide-in 0.22s ease-out both; }
+.qview-grid > *, .qview > .qband { animation: inok-rise 0.2s ease-out both; }
+.qrow, .chat { animation: inok-rise 0.18s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .dw > .dw-thread:not(.dw-empty), .dw > .dpanel.is-over, .scrim, .drawer, .qview-grid > *, .qview > .qband, .qrow, .chat, .qtrack-step.is-done { animation: none; }
+}
+
+/* ==========================================================================
+   Messaging attachments (atlas page 6): attach, preview, progress, retry, thread files and the photo viewer.
+   Motion is short (120-250ms) and switched off for people who ask for less motion.
+   ========================================================================== */
+.dw-thread .msg-composer form.comp { display: flex; flex-direction: column; gap: 8px; }
+.comp-row { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.dw-thread .msg-composer .comp-row > textarea { grid-column: 2; width: 100%; min-width: 0; box-sizing: border-box; min-height: 46px; }
+.dw-thread .msg-composer form.comp > * { grid-column: auto; }
+.comp-send { min-height: 46px; padding-inline: 20px; margin: 0; width: auto; }
+.comp-attach { position: relative; }
+.comp-clip { display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line-strong); border-radius: 14px; background: #fff; color: var(--text-2); cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s; }
+.comp-clip:hover { background: var(--brand-tint-2); color: var(--brand); border-color: var(--brand); }
+.comp-clip:active { transform: scale(0.96); }
+.comp-clip[aria-expanded='true'] { background: var(--brand-tint); color: var(--brand); border-color: var(--brand); }
+.comp-clip:focus-visible, .comp-act:focus-visible, .comp-x:focus-visible, .comp-menu button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Attach menu: a small popover above the paperclip on wide screens, a full-width sheet above the composer on phones. */
+.comp-menu { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 30; width: min(320px, 82vw); padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); animation: comp-pop 0.16s ease-out both; transform-origin: bottom left; }
+.comp-menu button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; text-align: left; font: inherit; color: var(--ink); cursor: pointer; transition: background-color 0.12s; }
+.comp-menu button:hover, .comp-menu button:focus-visible { background: var(--brand-tint-2); }
+.comp-menu strong { display: block; font-size: 0.9375rem; }
+.comp-menu small { display: block; color: var(--muted); font-size: 0.8125rem; line-height: 1.3; }
+.comp-menu-ico { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-tint); color: var(--brand); }
+.comp-menu-note { display: flex; gap: 6px; align-items: flex-start; margin: 4px 6px 4px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+.comp-menu-note .ic { flex: none; margin-top: 1px; }
+@keyframes comp-pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* Files waiting to be sent */
+.comp-tray-wrap { display: flex; flex-direction: column; gap: 4px; }
+.comp-tray { display: flex; flex-direction: column; gap: 6px; max-height: 30vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.comp-file { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-app); animation: inok-rise 0.18s ease-out both; transition: border-color 0.2s, background-color 0.2s; }
+.comp-file.is-error { border-color: #e7b9a5; background: var(--error-bg); }
+.comp-file.is-ready { border-color: #b7e0c7; background: var(--ok-bg); }
+.comp-thumb { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--muted); }
+.comp-thumb.has-img { border: 0; }
+.comp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.comp-info { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.comp-name { overflow: hidden; font-size: 0.875rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.comp-meta { display: flex; flex-wrap: wrap; gap: 0 8px; color: var(--muted); font-size: 0.75rem; line-height: 1.35; }
+.comp-meta.is-error { color: var(--error); font-weight: 600; }
+.comp-bar { display: block; height: 4px; overflow: hidden; border-radius: 99px; background: var(--line); }
+.comp-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--brand); transition: width 0.2s ease-out; }
+.comp-bar.is-wait > span { width: 40% !important; animation: comp-slide 1.1s ease-in-out infinite; }
+@keyframes comp-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+.comp-act { display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 36px; padding: 0 10px; border: 1px solid var(--brand); border-radius: 10px; background: #fff; color: var(--brand); font: inherit; font-size: 0.8125rem; font-weight: 700; cursor: pointer; transition: background-color 0.15s; }
+.comp-act:hover { background: var(--brand-tint); }
+.comp-x { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.comp-x:hover { background: rgba(15, 23, 42, 0.07); color: var(--ink); }
+.comp-hint { margin: 0; font-size: 0.8125rem; }
+.comp-notice { color: var(--error); font-weight: 600; }
+
+/* Drop zone: covers the conversation while a file is dragged over it */
+.dw-thread { position: relative; }
+.comp-drop { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; border-radius: inherit; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(2px); animation: inok-fade 0.14s ease-out both; pointer-events: none; }
+.comp-drop-card { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 26rem; padding: 28px 24px; border: 2px dashed var(--brand); border-radius: 18px; background: var(--brand-tint-2); text-align: center; color: var(--text-2); font-size: 0.875rem; }
+.comp-drop-card strong { color: var(--brand); font-size: 1.0625rem; }
+.comp-drop-ico { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--brand-tint); color: var(--brand); }
+
+/* Files inside a message bubble */
+.bub:has(.att) { width: min(22rem, 82%); }
+.bub-text { display: block; overflow-wrap: anywhere; white-space: pre-wrap; }
+.att { display: flex; flex-direction: column; gap: 6px; margin: 0 0 6px; }
+.att:last-child { margin-bottom: 0; }
+.att-grid { display: grid; gap: 4px; overflow: hidden; border-radius: 10px; }
+.att-n2, .att-n4 { grid-template-columns: 1fr 1fr; }
+.att-n3 { grid-template-columns: 1fr 1fr; }
+.att-n3 .att-photo:first-child { grid-column: 1 / -1; }
+.att-photo { position: relative; display: block; min-height: 96px; aspect-ratio: 1; overflow: hidden; background: var(--line); }
+.att-grid.att-n1 .att-photo { aspect-ratio: 4 / 3; max-height: 22rem; }
+.att-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease-out, opacity 0.2s; }
+.att-photo:hover img { transform: scale(1.03); }
+.att-photo:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.att-doc { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s; }
+.bub.me .att-doc { background: rgba(255, 255, 255, 0.7); border-color: #f0c5d1; }
+a.att-doc:hover { border-color: var(--brand); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+a.att-doc:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.att-doc.is-blocked, .att-doc.is-replace { background: var(--error-bg); border-color: #e7b9a5; }
+.att-ico { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--brand-tint); color: var(--brand); }
+.att-info { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.att-name { overflow: hidden; font-size: 0.875rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.att-sub { display: flex; flex-wrap: wrap; gap: 0 8px; color: var(--muted); font-size: 0.75rem; line-height: 1.35; }
+.att-state { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.att-state.is-scan { color: var(--text-2); }
+.att-state.is-blocked { color: var(--error); }
+.att-dl { flex: none; color: var(--brand); }
+.att-spin, .vw-spin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line-strong); border-top-color: var(--brand); border-radius: 50%; animation: att-turn 0.8s linear infinite; }
+@keyframes att-turn { to { transform: rotate(360deg); } }
+
+/* Photo viewer */
+.vw { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: #0b0f17; color: #fff; }
+.vw::backdrop { background: rgba(10, 14, 22, 0.6); }
+.vw[open] { display: block; animation: inok-fade 0.16s ease-out both; }
+.vw-box { position: relative; display: flex; flex-direction: column; height: 100%; }
+.vw-bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 12px; padding-top: max(10px, env(safe-area-inset-top)); }
+.vw-title { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.vw-title strong { overflow: hidden; font-size: 0.9375rem; text-overflow: ellipsis; white-space: nowrap; }
+.vw-title span { color: rgba(255, 255, 255, 0.72); font-size: 0.8125rem; }
+.vw-tools { display: flex; flex: none; gap: 2px; align-items: center; }
+.vw-tools button, .vw-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: none; color: #fff; font: inherit; font-size: 0.8125rem; font-weight: 700; cursor: pointer; transition: background-color 0.15s, opacity 0.15s; }
+.vw-tools button:hover:not(:disabled), .vw-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.vw-tools button:disabled { opacity: 0.35; cursor: default; }
+.vw-tools button:focus-visible, .vw-btn:focus-visible, .vw-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.vw-zoom { min-width: 56px; }
+.vw-stage { position: relative; display: flex; flex: 1; min-height: 0; overflow: auto; padding: 0 56px 12px; touch-action: pan-y pinch-zoom; }
+.vw-stage > img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.2s ease-out; user-select: none; -webkit-user-drag: none; }
+.vw-stage > img.is-ready { opacity: 1; }
+.vw-stage.is-zoomed { cursor: grab; }
+.vw-stage > .vw-spin { position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-color: rgba(255, 255, 255, 0.3); border-top-color: #fff; }
+.vw-fail { margin: auto; color: #fff; }
+.vw-nav { position: absolute; top: 50%; z-index: 2; display: inline-grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; cursor: pointer; transition: background-color 0.15s; }
+.vw-nav:hover { background: rgba(255, 255, 255, 0.28); }
+.vw-nav.is-prev { left: 8px; }
+.vw-nav.is-next { right: 8px; }
+
+@media (max-width: 899px) {
+  .dw-thread .msg-composer form.comp { gap: 6px; }
+  .comp-row { gap: 6px; }
+  .comp-clip { width: 44px; height: 44px; }
+  .comp-send { min-height: 44px; padding-inline: 16px; }
+  .comp-tray { max-height: 32vh; }
+  .comp-menu { position: fixed; left: 8px; right: 8px; bottom: calc(60px + env(safe-area-inset-bottom) + 72px); width: auto; }
+  .comp-menu button { min-height: 56px; }
+  .bub:has(.att) { width: min(22rem, 90%); }
+  .vw-stage { padding: 0 8px 8px; }
+  .vw-nav { width: 44px; height: 44px; margin-top: -22px; background: rgba(0, 0, 0, 0.45); }
+  .vw-nav.is-prev { left: 4px; }
+  .vw-nav.is-next { right: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comp-menu, .comp-file, .comp-drop, .vw[open] { animation: none; }
+  .comp-bar > span, .comp-clip, .att-photo img, .vw-stage > img { transition: none; }
+  .comp-bar.is-wait > span { animation: none; width: 100% !important; opacity: 0.5; }
+  .att-spin, .vw-spin { animation-duration: 2.4s; }
+  .att-photo:hover img { transform: none; }
+}
