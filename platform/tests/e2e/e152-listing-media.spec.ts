@@ -66,13 +66,10 @@ test('E152 owner uploads a logo; visitors see it only after approval; a stranger
   await expect(v.getByRole('link', { name: `${t('dirx.message')}: ${name}` })).toHaveAttribute('href', `/en/directory/${listing!.slug}/message`);
   await expectNoHorizontalScroll(v);
 
-  // removal: still public until approved again
+  // After the first approval no second review: removing the logo takes it off the public page at once.
   await page.reload();
   await logo.getByRole('button', { name: t('dirx.removeItem', { item: t('dirx.logo') }) }).click();
-  await expect(logo).toContainText(t('dirx.statusRemoving'));
-  expect((await v.request.get(url)).status()).toBe(200);
-  await approve();
-  expect((await v.request.get(url)).status()).toBe(404);
+  await expect.poll(async () => (await v.request.get(url)).status()).toBe(404);
   await visitor.close();
   await sql(`update public.business_listings set live_status = 'unpublished' where org_id = $1`, [orgId]);
 });

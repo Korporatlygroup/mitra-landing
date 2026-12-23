@@ -1433,7 +1433,7 @@
   "preview": "查看显示效果",
   "viewPublic": "打开公开页面",
   "pendingTitle": "等待审核",
-  "pendingBody": "INOK 审核期间,您无法修改页面。如需修改,请先撤回。",
+  "pendingBody": "INOK 正在审核您的新企业页面，通过后即公开。等待期间您仍可继续编辑。",
   "withdraw": "撤回审核",
   "withdrawn": "已撤回。您可以再次编辑页面。",
   "headline": "标题",

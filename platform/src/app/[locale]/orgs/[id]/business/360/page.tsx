@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import ActionForm from '@/components/ActionForm';
-import { withdrawListingAction } from '../listing/actions';
 import { classifyByTurnover, smeSectorOf } from '@/lib/sme-class';
 import BrandingEditor from '@/components/business/BrandingEditor';
 import AvatarEditor from '@/components/settings/AvatarEditor';
@@ -75,7 +73,6 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
   const logoSlot = slotState(media, 'logo');
   const bannerSlot = slotState(media, 'banner');
   const gallerySlots = GALLERY_KINDS.map((k) => slotState(media, k as (typeof GALLERY_KINDS)[number]));
-  const pending = listing?.review_status === 'pending_review';
   const checks = [
     { key: 'profile', ok: Boolean(profile) },
     { key: 'registration', ok: Boolean(profile && (profile.registration_status === 'unregistered' || profile.ssm_number)) },
@@ -320,20 +317,9 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
         </section>
       </div>
 
-      {ctx.canEdit && pending ? (
-        <section className="acard" aria-labelledby="pend-h" data-testid="review-lock">
-          <h2 id="pend-h" className="biz-h2">{t('listing.pendingTitle')}</h2>
-          <p style={{ margin: 0 }}>{t('listing.pendingBody')}</p>
-          <ActionForm action={withdrawListingAction} submitLabel={t('listing.withdraw')} variant="secondary">
-            <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="orgId" value={id} />
-          </ActionForm>
-        </section>
-      ) : null}
-
       {ctx.canEdit ? (
         <>
-          <BrandingEditor orgId={id} name={businessName} initials={initialsOf(businessName)} logo={logoSlot} banner={bannerSlot} gallery={gallerySlots} locked={pending} />
+          <BrandingEditor orgId={id} name={businessName} initials={initialsOf(businessName)} logo={logoSlot} banner={bannerSlot} gallery={gallerySlots} locked={false} />
           <AvatarEditor initials={initialsOf(ctx.session.profile.display_name || ctx.session.user.email)} hasAvatar={hasAvatar} />
         </>
       ) : null}
