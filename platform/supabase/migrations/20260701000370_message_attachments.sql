@@ -1,4 +1,7 @@
 -- Message attachments: photos and documents in a conversation (PR 81 follow-up). ADDITIVE. Rollback: supabase/rollback/000370_down.sql.
+-- The rollback is non-destructive: a message that was only files stays, with the text '[Attachment removed by system rollback: <names>]';
+-- the files' metadata is copied into public.message_attachments_rolled_back (no app access); file objects in the bucket are never deleted
+-- by it. Proven by tests/integration/message-attachments-rollback.test.ts (up, send a file-only message, down, check, up again, down again).
 -- NOT applied to production by the author: listed for owner review.
 --
 -- What it adds
