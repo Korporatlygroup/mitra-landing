@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { getFormatter, getTranslations } from 'next-intl/server';
+import ActionForm from '@/components/ActionForm';
+import { withdrawListingAction } from '../listing/actions';
 import { classifyByTurnover, smeSectorOf } from '@/lib/sme-class';
 import BrandingEditor from '@/components/business/BrandingEditor';
 import AvatarEditor from '@/components/settings/AvatarEditor';
@@ -317,6 +319,17 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
           </p>
         </section>
       </div>
+
+      {ctx.canEdit && pending ? (
+        <section className="acard" aria-labelledby="pend-h" data-testid="review-lock">
+          <h2 id="pend-h" className="biz-h2">{t('listing.pendingTitle')}</h2>
+          <p style={{ margin: 0 }}>{t('listing.pendingBody')}</p>
+          <ActionForm action={withdrawListingAction} submitLabel={t('listing.withdraw')} variant="secondary">
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="orgId" value={id} />
+          </ActionForm>
+        </section>
+      ) : null}
 
       {ctx.canEdit ? (
         <>
