@@ -3,13 +3,16 @@
 import { FileText, Image as ImageIcon, Video } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRef, useState, type KeyboardEvent } from 'react';
+import { loadPostAction, postStatusAction } from '@/app/[locale]/orgs/[id]/business/posts/actions';
 import { loadFeedAction } from '@/app/[locale]/posts/actions';
+import ConfirmAction from '@/components/business/ConfirmAction';
 import FollowButton from '@/components/posts/FollowButton';
 import PostCard from '@/components/posts/PostCard';
 import { initialsOf } from '@/components/ui/Tag';
 import PostComposer from '@/components/workspace/PostComposer';
 import { Link } from '@/i18n/navigation';
-import { logoUrl, type FeedFilter, type FeedItem, type FollowState, type PostBusiness, type PostSocialMap } from '@/lib/posts';
+import type { FormState } from '@/lib/form-state';
+import { logoUrl, type FeedFilter, type FeedItem, type FollowState, type Post, type PostBusiness, type PostSocialMap } from '@/lib/posts';
 import { loadFollowsAction } from './feed-actions';
 import '@/app/[locale]/orgs/[id]/business/posts/owner.css';
 import './feed.css';
@@ -29,13 +32,17 @@ async function readPage(filter: FeedFilter, offset: number): Promise<FeedData | 
 
 export default function HomeFeed({ author, hasBusiness, initial }: { author: HomeAuthor | null; hasBusiness: boolean; initial: FeedData | null }) {
   const t = useTranslations('feed');
+  const tp = useTranslations('posts');
   const locale = useLocale();
   const [filter, setFilter] = useState<FeedFilter>('latest');
   const [data, setData] = useState<FeedData>(initial ?? { items: [], social: {}, follows: {} });
   const [more, setMore] = useState((initial?.items.length ?? 0) === PAGE);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(initial === null);
-  const [composing, setComposing] = useState(false);
+  const [composing, setComposing] = useState<Post | 'new' | null>(null);
+  // The post whose editor is being opened, and whether that failed.
+  const [opening, setOpening] = useState<string | null>(null);
+  const [openFailed, setOpenFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   // Goes up with every full reload, so that cards start again from the new counts.
   const [round, setRound] = useState(0);
@@ -86,8 +93,48 @@ export default function HomeFeed({ author, hasBusiness, initial }: { author: Hom
 
   const open = () => {
     setNotice(null);
-    setComposing(true);
+    setOpenFailed(false);
+    setComposing('new');
   };
+
+  /** The feed carries the public version of a post; editing needs the owner's own (with its version and files still being checked). */
+  async function openEdit(postId: string) {
+    if (!author || opening) return;
+    setNotice(null);
+    setOpenFailed(false);
+    setOpening(postId);
+    const own = await loadPostAction(author.orgId, postId).catch(() => null);
+    setOpening(null);
+    if (own) setComposing(own);
+    else setOpenFailed(true);
+  }
+
+  async function remove(prev: FormState, fd: FormData): Promise<FormState> {
+    const result = await postStatusAction(prev, fd);
+    if (result.status === 'success') {
+      const gone = fd.get('postId');
+      read.current = Math.max(0, read.current - 1);
+      setData((d) => ({ ...d, items: d.items.filter((i) => i.post.id !== gone) }));
+      setOpenFailed(false);
+      setNotice(tp('done.remove'));
+    }
+    return result;
+  }
+
+  const ownActions = (postId: string) =>
+    author?.canPublish ? (
+      <div className="feed-own" data-testid="feed-own">
+        <button type="button" className="btn btn-sm btn-secondary" onClick={() => void openEdit(postId)} disabled={opening !== null} aria-busy={opening === postId} data-testid="feed-edit">
+          {tp('actions.edit')}
+        </button>
+        <ConfirmAction action={remove} label={tp('actions.remove')} title={tp('removeTitle')} text={tp('removeText')} confirmLabel={tp('removeYes')} cancelLabel={tp('cancel')}>
+          <input type="hidden" name="locale" value={locale} />
+          <input type="hidden" name="orgId" value={author.orgId} />
+          <input type="hidden" name="postId" value={postId} />
+          <input type="hidden" name="action" value="remove" />
+        </ConfirmAction>
+      </div>
+    ) : undefined;
   const business = author?.business;
 
   return (
@@ -128,6 +175,11 @@ export default function HomeFeed({ author, hasBusiness, initial }: { author: Hom
       <div role="status" className="form-message-slot">
         {notice ? <p className="message message-ok">{notice}</p> : null}
       </div>
+      {openFailed ? (
+        <p className="message message-error" role="alert">
+          {tp('err.network')}
+        </p>
+      ) : null}
 
       <a href="#home-side" className="feed-jump">
         {t('jump')}
@@ -174,7 +226,7 @@ export default function HomeFeed({ author, hasBusiness, initial }: { author: Hom
                       locale={locale}
                       social={data.social[i.post.id]}
                       signedIn
-                      headerAction={slug && follow && !follow.own ? <FollowButton slug={slug} initial={follow.following} followers={follow.followers} signedIn small /> : undefined}
+                      headerAction={slug && slug === business?.slug ? ownActions(i.post.id) : slug && follow && !follow.own ? <FollowButton slug={slug} initial={follow.following} followers={follow.followers} signedIn small /> : undefined}
                     />
                   </li>
                 );
@@ -213,16 +265,20 @@ export default function HomeFeed({ author, hasBusiness, initial }: { author: Hom
 
       {composing && author ? (
         <PostComposer
+          key={composing === 'new' ? 'new' : composing.id}
           orgId={author.orgId}
-          post={null}
+          post={composing === 'new' ? null : composing}
           business={author.business}
           canPublish={author.canPublish}
           onClose={(message) => {
-            setComposing(false);
+            const wasNew = composing === 'new';
+            setComposing(null);
             setNotice(message);
             if (!message) return;
-            setFilter('latest');
-            void load('latest', false);
+            // A new post is at the top of Latest; after an edit the reader stays in the list they were in.
+            const next = wasNew ? 'latest' : filter;
+            setFilter(next);
+            void load(next, false);
           }}
         />
       ) : null}
