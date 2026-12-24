@@ -8,7 +8,6 @@ import { uuidSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import * as priv from '@/server/privileged';
-import { scanForUpload, scannerConfigured } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import { jsonFail, jsonOk } from '@/server/services/p5-http';
@@ -36,14 +35,13 @@ async function editor(request: NextRequest, context: Context) {
 
 /**
  * POST multipart/form-data: `productId`, `file` (png, jpeg or webp, at most 5 MiB), `alt` (optional, up to 160 characters). Metadata is stripped before
- * hashing and scanning. Nothing is stored unless the scan is clean. The photo is private until INOK approves the item; adding one sends the item back to draft.
+ * hashing and no virus scan (owner decision, 23 Dec 2026). The photo is private until INOK approves the item; adding one sends the item back to draft.
  * Answers `{ ok: true, id, version }`.
  */
 export async function POST(request: NextRequest, context: Context) {
   try {
     const who = await editor(request, context);
     if ('fail' in who) return who.fail;
-    if (!scannerConfigured()) return jsonFail('scanner_unavailable', 503);
     const verdict = contentLengthVerdict(request.headers, MAX_IMAGE_BYTES);
     if (verdict === 'missing') return jsonFail('file_empty', 411);
     if (verdict === 'too_large') return jsonFail('file_too_large');
@@ -69,10 +67,6 @@ export async function POST(request: NextRequest, context: Context) {
     if (!v.ok) return jsonFail(v.errorKey);
     const stripped = stripImage(bytes, v.kind);
     if (!stripped.ok) return jsonFail('file_unsafe_content');
-    const scan = await scanForUpload(stripped.bytes);
-    if (scan.status === 'infected') return jsonFail('file_infected');
-    if (scan.status === 'unscannable') return jsonFail('file_unsafe_content');
-    if (scan.status !== 'clean') return jsonFail('scanner_unavailable', 503);
 
     const path = `listings/${who.orgId}/${crypto.randomUUID()}.${v.storageExt}`;
     if (!(await priv.uploadToBucket(priv.LISTING_BUCKET, path, stripped.bytes, v.mime)).ok) return jsonFail('upload_failed');

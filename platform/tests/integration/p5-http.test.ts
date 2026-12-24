@@ -174,17 +174,14 @@ d('POST /api/v1/products/[id]/media and GET /api/v1/catalogue-media/[id]', () =>
     expect((await post(url(), big, cookieA)).status).toBe(413);
   });
 
-  let pendingId: string;
-  it('with no scanner the image is registered pending and is NOT served to anyone, including its owner', async () => {
+  // Owner decision, 23 Dec 2026: pictures are not virus-scanned, so no scanner is needed to accept one. Publication rules are unchanged.
+  it('accepts an image without a scanner; only its owner sees it while the product is unpublished', async () => {
     const r = await post(url(), img(), cookieA);
     expect(r.status).toBe(201);
     const body = (await r.json()) as { id: string; scanStatus: string };
-    expect(body.scanStatus).toBe('pending');
-    pendingId = body.id;
-    for (const c of [cookieA, undefined]) {
-      const g = await fetch(`${BASE}/api/v1/catalogue-media/${pendingId}`, { headers: c ? { cookie: c } : {} });
-      expect(g.status).toBe(404);
-    }
+    expect(body.scanStatus).toBe('clean');
+    expect((await fetch(`${BASE}/api/v1/catalogue-media/${body.id}`, { headers: { cookie: cookieA } })).status).toBe(200);
+    expect((await fetch(`${BASE}/api/v1/catalogue-media/${body.id}`)).status).toBe(404);
   });
 
   it('serves a clean image to its owner but not to the public while the product is unpublished; unknown ids are 404', async () => {
@@ -241,9 +238,6 @@ d('POST /api/v1/products/[id]/media and GET /api/v1/catalogue-media/[id]', () =>
     expect(pub.headers.get('content-type')).toBe('image/png');
     expect(pub.headers.get('cache-control')).toBe('private, no-cache'); // never a shared-cache entry that could outlive publication
     expect(Buffer.from(await pub.arrayBuffer()).subarray(0, 4).toString('hex')).toBe('89504e47');
-    // the image that was pending stays unavailable; an anonymous client of the database agrees
-    expect((await fetch(`${BASE}/api/v1/catalogue-media/${pendingId}`)).status).toBe(404);
-    expect((await anonClient().rpc('get_product_media_access', { p_media: pendingId })).error).not.toBeNull();
 
     expect((await ownerA.client.rpc('unpublish_product', { p_org: orgA, p_product: productA })).error).toBeNull();
     expect((await fetch(`${BASE}/api/v1/catalogue-media/${id}`)).status).toBe(404);

@@ -147,6 +147,16 @@ export default async function OnboardingPage({
               </Link>
             </div>
           </li>
+          {ctx.perms.has('assist:manage') ? (
+            <li className="rrow" data-testid="review-sales">
+              <h2 style={{ margin: 0, fontSize: '1rem' }}>{t('uiBiz.details.f.smeClass')}</h2>
+              <div className="rrow-foot">
+                <Link href={`/business-help/find?org=${id}`} locale={locale} className="btn btn-secondary btn-sm">
+                  {t('uiBiz.details.editIn.sales')}
+                </Link>
+              </div>
+            </li>
+          ) : null}
         </ul>
         <section className="acard" aria-labelledby="ob-next-h">
           <h2 id="ob-next-h" style={{ margin: 0, fontSize: '1.0625rem' }}>

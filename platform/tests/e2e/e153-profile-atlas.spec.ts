@@ -52,7 +52,7 @@ async function pickAndCrop(page: Page, buttonName: string | RegExp, file: { name
   await expect(dialog).toBeHidden();
 }
 
-test('E153 owner branding: logo, cover and gallery are cropped, scanned, private until approval, then shown on a storefront page', async ({ page, browser }) => {
+test('E153 owner branding: logo, cover and gallery are cropped, scanned, private until the first approval, then shown on a storefront page', async ({ page, browser }) => {
   test.setTimeout(420_000);
   const tag = uniq('atlas').replace(/-/g, '').slice(0, 8);
   const name = `Kedai Kopi Mawar ${tag}`;
@@ -186,16 +186,14 @@ test('E153 owner branding: logo, cover and gallery are cropped, scanned, private
     await shoot(page, `owner-preview-${loc}`, VIEWS.filter((x) => x.n !== '768'));
   }
 
-  // removal waits for approval too
+  // after the first approval a removal is public at once, with no second review
   await page.goto(orgPath('en', orgId, '/360'));
   await page.locator('.brand-tile[data-kind=gallery_3]').getByRole('button', { name: t('dirx.removeItem', { item: t('dirx.photoN', { n: '3' }) }) }).click();
-  await expect(page.locator('.brand-tile[data-kind=gallery_3]')).toContainText(t('dirx.statusRemoving'));
   await v.setViewportSize({ width: 1280, height: 900 });
-  await v.goto(`/en/directory/${slug}`);
-  await expect(v.locator('.gal-thumb')).toHaveCount(3);
-  await approve(owner, orgId, reviewer.id);
-  await v.goto(`/en/directory/${slug}`);
-  await expect(v.locator('.gal-thumb')).toHaveCount(2);
+  await expect(async () => {
+    await v.goto(`/en/directory/${slug}`);
+    await expect(v.locator('.gal-thumb')).toHaveCount(2, { timeout: 2_000 });
+  }).toPass();
   await visitorCtx.close();
 
   // a stranger cannot upload a gallery photo for this business

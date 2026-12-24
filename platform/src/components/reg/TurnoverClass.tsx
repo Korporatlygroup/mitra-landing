@@ -36,7 +36,7 @@ export default function TurnoverClass({ label, value, industries }: { label: str
       </div>
       <p className="hint">{t('ranges', { micro: rm(SME_MICRO_MAX), small: rm(th.smallMax), medium: rm(th.mediumMax) })}</p>
       <p className="hint">
-        {t('note')}{' '}
+        {t('matching')} {t('note')}{' '}
         <a href={SME_URL} target="_blank" rel="noopener noreferrer">
           {t('source')}
         </a>

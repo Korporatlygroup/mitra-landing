@@ -250,7 +250,7 @@ select is((select live_halal_status || '|' || coalesce(live_halal_issuer, '-') f
 select tt.prof(tt.oid('F'), 'tt_f_owner', '{"halal_status":"not_provided"}');
 select is((select live_halal_status from public.business_listings where org_id = tt.oid('F')), 'not_provided', 'W2 withdrawing removes it');
 select tt.prof(tt.oid('F'), 'tt_f_owner', '{"halal_status":"self_declared_suitable"}');
-select is((select live_halal_status from public.business_listings where org_id = tt.oid('F')), 'not_provided', 'W3 a new claim waits for review');
+select is((select live_halal_status from public.business_listings where org_id = tt.oid('F')), 'self_declared_suitable', 'W3 a new declaration on an approved page is public at once');
 -- A business outside Malaysia serving "nationwide" is not matched to a Malaysian state.
 update public.business_services set nationwide = true, areas = '{}', category_id = (select id from public.business_categories where slug = 'catering') where org_id = tt.oid('S');
 insert into public.buyer_requests (id, buyer_org_id, created_by, category_id, title, description, target_state)

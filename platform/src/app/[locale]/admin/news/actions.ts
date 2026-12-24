@@ -61,9 +61,6 @@ async function readImage(file: FormDataEntryValue | null, max: number): Promise<
   if (!checked.ok) return { error: 'invalid_input' as const };
   const clean = stripImage(bytes, checked.kind);
   if (!clean.ok) return { error: 'invalid_input' as const };
-  // Public pictures are only stored after a clean virus scan, like the public PDFs; with no scanner the upload is refused.
-  const scan = await scanBytes(clean.bytes);
-  if (scan.status !== 'clean') return { error: scan.status === 'infected' ? 'file_infected' : 'scanner_unavailable' };
   return { bytes: clean.bytes, ext: checked.storageExt as 'jpg' | 'png' | 'webp', mime: checked.mime };
 }
 

@@ -6,7 +6,7 @@ import { uuidSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { LIMITS, uploadOrgKey, uploadUserKey } from '@/lib/throttle';
 import * as priv from '@/server/privileged';
-import { scanForUpload, scannerConfigured } from '@/server/scanner';
+import { notScanned } from '@/server/scanner';
 import { getMfaStatus } from '@/server/services/mfa';
 import { getRolePermissions, listMyMemberships } from '@/server/services/orgs';
 import { ingestProductImage } from '@/server/services/p5-files';
@@ -19,13 +19,11 @@ export const maxDuration = 60;
  * POST /api/v1/products/[id]/media   multipart/form-data: `file` (png, jpeg or webp, at most 5 MiB), `alt` (optional, up to 200 chars)
  * Same order of checks as the supplier document route (same-origin, getUser, Content-Length bound, product read with the USER's
  * session, partner membership with catalogue:manage + MFA for owners, throttle) and the same pure pipeline. Image metadata is stripped
- * before hashing and scanning. If the scanner is unavailable the image is stored privately and registered as `pending`: it is never
- * served and never published until a later scan marks it clean. Responses: `{ ok: true, id, scanStatus }` or `{ ok: false, errorKey }`.
+ * before hashing. Photos are not virus-scanned (owner decision, 23 Dec 2026). Responses: `{ ok: true, id, scanStatus }` or `{ ok: false, errorKey }`.
  */
 export async function POST(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
     if (!isSameOriginRequest(request.headers, request.url)) return jsonFail('forbidden');
-    if (!scannerConfigured()) return jsonFail('scanner_unavailable', 503);
     const { id: productId } = await context.params;
     if (!uuidSchema.safeParse(productId).success) return jsonFail('not_found');
 
@@ -65,7 +63,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
 
     const result = await ingestProductImage(
       {
-        scan: scanForUpload,
+        scan: notScanned,
         upload: async (path, b, mime) => (await priv.uploadToBucket(priv.MEDIA_BUCKET, path, b, mime)).ok,
         remove: (path) => priv.deleteFromBucket(priv.MEDIA_BUCKET, path),
         register: (i) =>

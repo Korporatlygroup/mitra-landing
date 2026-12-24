@@ -93,11 +93,11 @@ describe('public links and hours', () => {
     expect(JSON.stringify(g.data)).not.toContain('Jalan Satu'); // private address never public
   });
 
-  it('editing the draft after publication does not change what the public sees', async () => {
+  it('after the first approval, an edit is public as soon as it is saved', async () => {
     const r = await saveDraft({ ...DRAFT, links: { website: 'changed.example.com.my' } });
     expect(r.error).toBeNull();
     const g = await anonClient().rpc('get_listing', { p_slug: slug });
-    expect(g.data.links.website).toBe('https://kedai-katering.com.my');
+    expect(g.data.links.website).toBe('https://changed.example.com.my');
   });
 });
 

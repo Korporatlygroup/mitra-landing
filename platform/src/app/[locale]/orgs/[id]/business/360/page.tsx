@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { classifyByTurnover, smeSectorOf } from '@/lib/sme-class';
 import BrandingEditor from '@/components/business/BrandingEditor';
 import AvatarEditor from '@/components/settings/AvatarEditor';
 import StatusBadge from '@/components/shared/StatusBadge';
@@ -72,7 +73,6 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
   const logoSlot = slotState(media, 'logo');
   const bannerSlot = slotState(media, 'banner');
   const gallerySlots = GALLERY_KINDS.map((k) => slotState(media, k as (typeof GALLERY_KINDS)[number]));
-  const pending = listing?.review_status === 'pending_review';
   const checks = [
     { key: 'profile', ok: Boolean(profile) },
     { key: 'registration', ok: Boolean(profile && (profile.registration_status === 'unregistered' || profile.ssm_number)) },
@@ -104,14 +104,23 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
   const areas = [...new Set(services.flatMap((s) => (s.nationwide ? [t('dir.allMalaysia')] : s.areas)))];
   const govHref = `/business-help/find?org=${id}`;
 
+  const sales = typeof g?.annual_turnover === 'number' ? g.annual_turnover : null;
+  const smeClass = classifyByTurnover(sales, smeSectorOf(g?.industries?.length ? g.industries : g?.sector ? [g.sector] : []));
+  // "above" has no matching size option, so only the three SME sizes can disagree with the owner's own answer.
+  const sizeDiffers = Boolean(smeClass && g?.business_size && smeClass !== g.business_size);
+
   const sections: { key: string; edit?: { href: string; label: string }; rows: Row[]; note?: string }[] = [
     {
       key: 'identity',
+      edit: ctx.canEdit && canAssist ? { href: govHref, label: u('editIn.sales') } : undefined,
+      note: sizeDiffers ? u('sizeDiffers') : undefined,
       rows: [
         { label: u('f.name'), value: businessName, vis: 'public' },
         { label: u('f.headline'), value: draft.headline || none, vis: 'public' },
         { label: u('f.size'), value: g?.business_size ? t(`gov.f.${g.business_size}`) : none, vis: 'matching' },
         { label: u('f.employees'), value: typeof g?.employees === 'number' ? fmt.number(g.employees) : none, vis: 'matching' },
+        { label: u('f.sales'), value: sales === null ? none : `RM${fmt.number(sales)}`, vis: 'matching' },
+        { label: u('f.smeClass'), value: smeClass ? t(`reg.sme.${smeClass}`) : none, vis: 'matching' },
       ],
     },
     {
@@ -310,7 +319,7 @@ export default async function BusinessDetailsPage({ params }: { params: Promise<
 
       {ctx.canEdit ? (
         <>
-          <BrandingEditor orgId={id} name={businessName} initials={initialsOf(businessName)} logo={logoSlot} banner={bannerSlot} gallery={gallerySlots} locked={pending} />
+          <BrandingEditor orgId={id} name={businessName} initials={initialsOf(businessName)} logo={logoSlot} banner={bannerSlot} gallery={gallerySlots} locked={false} />
           <AvatarEditor initials={initialsOf(ctx.session.profile.display_name || ctx.session.user.email)} hasAvatar={hasAvatar} />
         </>
       ) : null}

@@ -18,6 +18,7 @@
       "req": "required"
     },
     "sme": {
+      "matching": "The size group is for information only and does not change which programmes match you. A few programmes check the sales figure itself.",
       "title": "Turnover-based SME classification",
       "sector": "Main activity for this check",
       "manufacturing": "Manufacturing",

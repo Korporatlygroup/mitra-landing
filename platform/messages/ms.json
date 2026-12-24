@@ -509,6 +509,7 @@
       "website": "Laman web"
     },
     "details": {
+      "sizeDiffers": "Saiz perniagaan yang anda pilih berbeza daripada saiz yang dikira daripada jualan tahunan. Sila semak kedua-duanya.",
       "edit": "Sunting butiran perniagaan",
       "summary": "Ringkasan",
       "summaryNone": "Belum ada penerangan. Tulis dalam profil perniagaan anda supaya pelanggan tahu kerja anda.",
@@ -537,6 +538,7 @@
         "matching": "Tidak sekali-kali dipaparkan kepada umum; digunakan hanya untuk mencadangkan bantuan dan peluang."
       },
       "editIn": {
+        "sales": "Isi jualan",
         "details": "Sunting",
         "profile": "Sunting dalam profil perniagaan",
         "products": "Urus produk",
@@ -555,6 +557,8 @@
         "certifications": "Pensijilan dan keahlian"
       },
       "f": {
+        "sales": "Jualan tahunan",
+        "smeClass": "Saiz PKS berdasarkan jualan tahunan",
         "name": "Nama perniagaan",
         "category": "Kategori utama",
         "headline": "Tajuk ringkas",
@@ -1442,7 +1446,7 @@
     "preview": "Lihat bagaimana rupanya",
     "viewPublic": "Buka halaman awam",
     "pendingTitle": "Menunggu semakan",
-    "pendingBody": "Anda tidak boleh mengubah halaman semasan INOK menyemaknya. Tarik balik jika anda perlu membuat perubahan.",
+    "pendingBody": "INOK sedang menyemak halaman perniagaan baharu anda sebelum dipaparkan kepada umum. Anda boleh terus menyunting sementara menunggu.",
     "withdraw": "Tarik balik daripada semakan",
     "withdrawn": "Ditarik balik. Anda boleh menyunting halaman semula.",
     "headline": "Tajuk utama",
