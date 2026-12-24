@@ -273,8 +273,9 @@ select is(
         'decide_opportunity_rule(p_release text, p_rule_id text, p_approve boolean, p_reason text)',
         'stage_opportunity_announcement(p_release text, p_id text, p_data jsonb)',
         'authorize_message_attachment_upload(p_enquiry uuid)', 'get_message_attachment_access(p_id uuid)', 'remove_staged_message_attachment(p_id uuid)',
-        'post_enquiry_message_with_attachments(p_enquiry uuid, p_body text, p_key text, p_attachments uuid[])']) AS x ORDER BY x),
-  'S7.6 authenticated can execute exactly the 250 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
+        'post_enquiry_message_with_attachments(p_enquiry uuid, p_body text, p_key text, p_attachments uuid[])',
+        'payment_create(p_org uuid, p_plan text)']) AS x ORDER BY x),
+  'S7.6 authenticated can execute exactly the 251 allow-listed public RPCs (including the restricted government and reviewed-opportunity projection reads)');
 
 select is(
   (select array_agg(p.proname::text order by p.proname)
