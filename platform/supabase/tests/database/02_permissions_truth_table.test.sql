@@ -127,7 +127,8 @@ insert into tt.spec values
   ('admin_editor','content:edit'),('admin_content','content:edit'),('admin_super','content:edit'),
   ('owner','assist:manage'),('manager','assist:manage'),('staff','assist:manage'),
   ('admin_super','privacy:handle'),
-  ('admin_super','interest:manage'),('admin_support','interest:manage');
+  ('admin_super','interest:manage'),('admin_support','interest:manage'),
+  ('admin_super','support:manage'),('admin_support','support:manage');
 grant select on tt.spec to public;
 
 select tt.fresh_mitra();
@@ -202,7 +203,7 @@ begin
   perform set_config('tt.s1_n', v_n::text, true);
 end $$;
 select is(current_setting('tt.s1_bad'), '', 'S1.2 has_permission truth table: every role x aal x permission x own/other org matches seed + government content exception');
-select is(current_setting('tt.s1_n')::int, 11 * 2 * 40 * 5, 'S1.3 truth table actually evaluated all 4400 combinations (11 users x 2 aal x 40 permissions x 5 target orgs)');
+select is(current_setting('tt.s1_n')::int, 11 * 2 * 41 * 5, 'S1.3 truth table actually evaluated all 4510 combinations (11 users x 2 aal x 41 permissions x 5 target orgs)');
 
 -- S1.4 explicit spot checks of the MFA rule
 select tt.act('tt_p_owner', 'aal1');

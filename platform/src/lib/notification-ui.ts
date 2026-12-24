@@ -58,6 +58,10 @@ export const KNOWN_KINDS = new Set([
   'post_replied',
   'post_liked',
   'business_followed',
+  'support_new',
+  'support_user_reply',
+  'support_reply',
+  'support_status',
 ]);
 
 export const GOV_CATEGORIES = new Set(['new_match', 'opens', 'deadline', 'rule_change', 'unavailable', 'reminder', 'recheck']);
@@ -66,6 +70,7 @@ export const GOV_CATEGORIES = new Set(['new_match', 'opens', 'deadline', 'rule_c
 export function notificationTarget(n: NotificationRow): string | null {
   if (n.entity_type === 'business_post' && n.entity_id) return `/posts/${n.entity_id}`;
   if (n.entity_type === 'business_follow' && n.org_id) return `/orgs/${n.org_id}/business/posts`;
+  if (n.entity_type === 'support_ticket' && n.entity_id) return `${n.kind === 'support.new' || n.kind === 'support.user_reply' ? '/admin/support' : '/support/tickets'}/${n.entity_id}`;
   if (n.entity_type === 'gov_programme') return '/business-help/saved';
   if (n.entity_type === 'news_post' && n.entity_id) return `/news/${n.entity_id}`;
   if (n.entity_type === 'verification_claim' && n.org_id) return `/orgs/${n.org_id}/business/verification`;
@@ -106,7 +111,7 @@ export type NotificationTone = 'quote' | 'message' | 'request' | 'order' | 'oppo
 /** Broad kind of a notification, for its icon and colour on the notifications page. */
 export function notificationTone(kind: string): NotificationTone {
   const k = kind.replace(/\./g, '_');
-  if (k.startsWith('post_')) return 'message';
+  if (k.startsWith('post_') || k.startsWith('support_')) return 'message';
   if (k.startsWith('business_')) return 'team';
   if (k.startsWith('quote_')) return 'quote';
   if (k.startsWith('enquiry_') || k.startsWith('referral_')) return 'message';

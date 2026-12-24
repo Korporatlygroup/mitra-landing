@@ -342,6 +342,18 @@ export const AREA_PATHS: Record<string, string[]> = {
     "ws.tabMore",
     "ws.tabs",
     "ws.workspace"
+  ],
+  "support": [
+    "errors",
+    "orgs.create",
+    "support",
+    "ws.collapse",
+    "ws.notifications",
+    "ws.openMenu",
+    "ws.search",
+    "ws.tabMore",
+    "ws.tabs",
+    "ws.workspace"
   ]
 };
 
@@ -433,5 +445,9 @@ export const ACTION_PATHS: string[] = [
   "req.foundSome",
   "req.invited",
   "req.withdrawn",
+  "supportAdmin.noteSaved",
+  "supportAdmin.replySent",
+  "supportAdmin.retried",
+  "supportAdmin.saved",
   "ver.withdrawnDone"
 ];

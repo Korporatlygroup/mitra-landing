@@ -1,0 +1,247 @@
+{
+  "support": {
+    "title": "帮助与反馈",
+    "intro": "告诉我们哪里有问题，或怎样能让 INOK 更好。",
+    "actions": {
+      "problem": "报告问题",
+      "problemSub": "某项功能出错或无法正常使用。",
+      "suggestion": "提出改进建议",
+      "suggestionSub": "您希望有的功能或想法。",
+      "question": "联系客服",
+      "questionSub": "提问或投诉。"
+    },
+    "more": "更多帮助",
+    "guides": "帮助与指南",
+    "standards": "社区准则",
+    "signIn": "登录后即可提交并查看回复。",
+    "cantSignIn": "无法登录？请发邮件至 <mail>{email}</mail>。",
+    "my": "我的工单",
+    "seeAll": "查看全部",
+    "none": "暂无工单",
+    "noneText": "您提交的内容会显示在这里，包括状态和我们的回复。",
+    "pager": "工单页码",
+    "prev": "上一页",
+    "next": "下一页",
+    "page": "第 {n} 页",
+    "updated": "更新于 {when}",
+    "kinds": {
+      "problem": "问题",
+      "suggestion": "建议",
+      "question": "咨询",
+      "complaint": "投诉"
+    },
+    "areas": {
+      "login": "注册与登录",
+      "profile": "企业资料",
+      "directory": "企业名录",
+      "marketplace": "市场",
+      "posts": "帖子与社区动态",
+      "messaging": "消息",
+      "quotations": "报价与协议",
+      "programmes": "政府计划",
+      "news": "新闻与公告",
+      "membership": "会员",
+      "other": "其他"
+    },
+    "statuses": {
+      "submitted": "已提交",
+      "under_review": "审核中",
+      "in_progress": "处理中",
+      "awaiting_user": "等待您的回复",
+      "resolved": "已解决",
+      "closed": "已关闭"
+    },
+    "form": {
+      "type": "关于什么？",
+      "area": "相关板块",
+      "areaPick": "请选择板块",
+      "subject": "主题",
+      "description": {
+        "problem": "发生了什么？",
+        "suggestion": "您希望有什么改进？",
+        "question": "您的问题",
+        "complaint": "您要投诉什么？"
+      },
+      "noPasswords": "请勿填写密码或银行卡号。",
+      "steps": "如何重现？（选填）",
+      "stepsHint": "例如：1. 打开市场。2. 点按一件产品。3. 页面空白。",
+      "diag": "附上技术信息",
+      "diagHint": "有助于我们查找原因。您会看到具体发送的内容。",
+      "send": "提交",
+      "sending": "正在提交…",
+      "waitFiles": "正在等待文件上传完成…",
+      "fixFiles": "请重试或移除上传失败的文件，然后提交。"
+    },
+    "diag": {
+      "page": "页面",
+      "browser": "浏览器",
+      "os": "系统",
+      "device": "设备",
+      "screen": "屏幕",
+      "language": "语言",
+      "time": "时间",
+      "release": "应用版本",
+      "error": "错误编号",
+      "phone": "手机或平板",
+      "computer": "电脑"
+    },
+    "files": {
+      "label": "附件（选填）",
+      "media": "照片或视频",
+      "document": "文档",
+      "camera": "拍照",
+      "hint": "可拖放文件或粘贴截图。最多 {n} 个：照片和文档 10 MB，视频 25 MB。",
+      "drop": "松开即可添加",
+      "remove": "移除 {name}",
+      "retry": "重试",
+      "uploading": "上传中 {n}%",
+      "uploaded": "已上传",
+      "tooMany": "最多可添加 {n} 个文件。",
+      "badType": "{name}：请使用照片、视频、PDF、Word、Excel、PowerPoint、文本或 CSV 文件。",
+      "tooBig": "{name} 太大，上限为 {max} MB。",
+      "network": "上传中断，请检查网络连接。",
+      "checking": "正在进行病毒检查",
+      "blocked": "已移除：此文件不安全",
+      "open": "打开 {name}"
+    },
+    "ticket": {
+      "sent": "已提交。编号为 {ref}，我们会在此回复。",
+      "you": "您",
+      "team": "INOK 客服",
+      "steps": "步骤",
+      "details": "您发送的技术信息",
+      "reply": "写回复",
+      "send": "发送回复",
+      "finished": "此工单{status}。如问题仍存在，请告诉我们，工单将重新打开。",
+      "reopenLabel": "还有什么问题？",
+      "reopen": "重新打开工单",
+      "replied": "回复已发送。"
+    },
+    "standardsReport": "需要举报？"
+  },
+  "supportAdmin": {
+    "title": "支持与反馈",
+    "intro": "用户的问题报告、建议和咨询。",
+    "tabsLabel": "工单类型",
+    "tabs": {
+      "all": "全部",
+      "problem": "故障与问题",
+      "suggestion": "建议",
+      "support": "咨询与投诉"
+    },
+    "search": "搜索工单",
+    "searchHint": "编号、主题、姓名或邮箱",
+    "searchGo": "搜索",
+    "filters": "筛选",
+    "apply": "显示结果",
+    "clear": "清除筛选",
+    "close": "关闭",
+    "status": "状态",
+    "open": "未完成工单",
+    "anyStatus": "所有状态",
+    "area": "板块",
+    "anyArea": "所有板块",
+    "priority": "优先级",
+    "anyPriority": "所有优先级",
+    "priorities": {
+      "urgent": "紧急",
+      "high": "高",
+      "normal": "普通",
+      "low": "低"
+    },
+    "assigned": "负责人",
+    "anyone": "任何人",
+    "me": "我",
+    "unassigned": "未分配",
+    "count": "{n} 个工单",
+    "empty": "这里没有工单",
+    "emptyText": "来自“帮助与反馈”的新内容会显示在这里。",
+    "emailFailed": "邮件未送达",
+    "back": "所有工单",
+    "handle": "处理此工单",
+    "save": "保存",
+    "saved": "工单已更新。",
+    "reply": "回复用户",
+    "replyHint": "用户会看到此内容并收到通知。",
+    "thenStatus": "然后将状态设为",
+    "keepStatus": "保持当前状态",
+    "sendReply": "发送回复",
+    "replySent": "回复已发送，已通知用户。",
+    "note": "添加内部备注",
+    "noteHint": "只有客服人员能看到备注。",
+    "saveNote": "保存备注",
+    "noteSaved": "备注已保存。",
+    "internal": "内部备注",
+    "reporter": "提交人",
+    "business": "企业",
+    "sentAt": "提交时间",
+    "technical": "技术信息",
+    "noTechnical": "用户选择不附上。",
+    "emails": "邮件",
+    "emailKind": {
+      "tech_new": "新工单通知（客服邮箱）",
+      "tech_update": "用户回复通知（客服邮箱）",
+      "user_confirm": "给用户的确认邮件"
+    },
+    "emailStatus": {
+      "pending": "等待发送",
+      "sending": "发送中",
+      "sent": "已发送",
+      "failed": "失败",
+      "skipped": "未发送：无可用地址"
+    },
+    "delivery": {
+      "delivered": "已送达",
+      "delayed": "延迟",
+      "bounced": "被退回",
+      "complained": "被标记为垃圾邮件"
+    },
+    "attempts": "尝试 {n} 次",
+    "retry": "重新发送",
+    "retried": "已加入队列，两分钟内发送。",
+    "history": "历史记录",
+    "events": {
+      "submitted": "工单已提交",
+      "status": "状态：{from} 改为 {to}",
+      "priority": "优先级：{from} 改为 {to}",
+      "assigned": "已分配给 {to}",
+      "reopened": "用户重新打开"
+    },
+    "system": "系统",
+    "waitingUser": "等待用户回复"
+  },
+  "errors": {
+    "support_area_required": "请选择相关板块。",
+    "support_subject": "请填写 3 至 150 个字符的主题。",
+    "support_description": "请用 5 至 5,000 个字符描述。",
+    "support_message": "请填写不超过 5,000 个字符的内容。",
+    "support_too_many_files": "最多可添加 6 个文件。",
+    "support_file_missing": "有一个文件已失效，请移除后重新添加。",
+    "support_reopen_first": "此工单已结束，请重新打开后回复。",
+    "support_storage_full": "您已达到文件上限，请不要再添加文件。"
+  },
+  "common": {
+    "errorReport": "报告此问题"
+  },
+  "adm": {
+    "support": "支持与反馈"
+  },
+  "notifications": {
+    "kinds": {
+      "support_new": "新工单",
+      "support_user_reply": "用户回复了工单",
+      "support_reply": "INOK 客服已回复您",
+      "support_status": "您的工单已更新"
+    }
+  },
+  "uiNav": {
+    "notif": {
+      "do": {
+        "support_new": "打开工单",
+        "support_user_reply": "查看回复",
+        "support_reply": "查看回复",
+        "support_status": "查看您的工单"
+      }
+    }
+  }
+}

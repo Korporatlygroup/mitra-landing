@@ -1,0 +1,247 @@
+{
+  "support": {
+    "title": "Bantuan & Maklum Balas",
+    "intro": "Beritahu kami apa yang tidak kena atau apa yang boleh menjadikan INOK lebih baik.",
+    "actions": {
+      "problem": "Laporkan masalah",
+      "problemSub": "Ada yang rosak atau tidak berfungsi dengan betul.",
+      "suggestion": "Cadangkan penambahbaikan",
+      "suggestionSub": "Idea atau ciri yang anda mahukan.",
+      "question": "Hubungi sokongan",
+      "questionSub": "Tanya soalan atau buat aduan."
+    },
+    "more": "Bantuan lain",
+    "guides": "Bantuan & Panduan",
+    "standards": "Piawaian Komuniti",
+    "signIn": "Log masuk untuk menghantar laporan dan mengikuti balasan.",
+    "cantSignIn": "Tidak dapat log masuk? Tulis kepada <mail>{email}</mail>.",
+    "my": "Tiket bantuan saya",
+    "seeAll": "Lihat semua",
+    "none": "Belum ada tiket",
+    "noneText": "Laporan yang anda hantar akan muncul di sini bersama status dan balasan kami.",
+    "pager": "Halaman tiket",
+    "prev": "Sebelumnya",
+    "next": "Seterusnya",
+    "page": "Halaman {n}",
+    "updated": "Dikemas kini {when}",
+    "kinds": {
+      "problem": "Masalah",
+      "suggestion": "Cadangan",
+      "question": "Soalan",
+      "complaint": "Aduan"
+    },
+    "areas": {
+      "login": "Pendaftaran dan log masuk",
+      "profile": "Profil perniagaan",
+      "directory": "Direktori perniagaan",
+      "marketplace": "Pasaran",
+      "posts": "Catatan dan suapan komuniti",
+      "messaging": "Mesej",
+      "quotations": "Sebut harga dan perjanjian",
+      "programmes": "Program kerajaan",
+      "news": "Berita dan buletin",
+      "membership": "Keahlian",
+      "other": "Lain-lain"
+    },
+    "statuses": {
+      "submitted": "Dihantar",
+      "under_review": "Sedang disemak",
+      "in_progress": "Sedang diusahakan",
+      "awaiting_user": "Menunggu jawapan anda",
+      "resolved": "Selesai",
+      "closed": "Ditutup"
+    },
+    "form": {
+      "type": "Tentang apa?",
+      "area": "Bahagian yang terlibat",
+      "areaPick": "Pilih bahagian",
+      "subject": "Perkara",
+      "description": {
+        "problem": "Apa yang berlaku?",
+        "suggestion": "Apa yang anda mahukan?",
+        "question": "Soalan anda",
+        "complaint": "Apakah aduan anda?"
+      },
+      "noPasswords": "Jangan sertakan kata laluan atau nombor kad.",
+      "steps": "Bagaimana kami boleh melihatnya sendiri? (pilihan)",
+      "stepsHint": "Contohnya: 1. Buka Pasaran. 2. Ketik satu produk. 3. Halaman kosong.",
+      "diag": "Sertakan butiran teknikal",
+      "diagHint": "Ini membantu kami mencari puncanya. Anda akan melihat tepat apa yang dihantar.",
+      "send": "Hantar",
+      "sending": "Menghantar…",
+      "waitFiles": "Menunggu fail selesai dimuat naik…",
+      "fixFiles": "Cuba semula fail yang gagal atau buang, kemudian hantar."
+    },
+    "diag": {
+      "page": "Halaman",
+      "browser": "Pelayar",
+      "os": "Sistem",
+      "device": "Peranti",
+      "screen": "Skrin",
+      "language": "Bahasa",
+      "time": "Masa",
+      "release": "Versi aplikasi",
+      "error": "Rujukan ralat",
+      "phone": "Telefon atau tablet",
+      "computer": "Komputer"
+    },
+    "files": {
+      "label": "Lampiran (pilihan)",
+      "media": "Foto atau video",
+      "document": "Dokumen",
+      "camera": "Ambil foto",
+      "hint": "Lepaskan fail di sini atau tampal tangkapan skrin. Sehingga {n} fail: foto dan dokumen 10 MB, video 25 MB.",
+      "drop": "Lepaskan untuk melampirkan",
+      "remove": "Buang {name}",
+      "retry": "Cuba lagi",
+      "uploading": "Memuat naik {n}%",
+      "uploaded": "Telah dimuat naik",
+      "tooMany": "Anda boleh melampirkan sehingga {n} fail.",
+      "badType": "{name}: gunakan fail foto, video, PDF, Word, Excel, PowerPoint, teks atau CSV.",
+      "tooBig": "{name} terlalu besar. Hadnya {max} MB.",
+      "network": "Muat naik terhenti. Semak sambungan anda.",
+      "checking": "Sedang diperiksa untuk virus",
+      "blocked": "Dibuang: fail ini tidak selamat",
+      "open": "Buka {name}"
+    },
+    "ticket": {
+      "sent": "Dihantar. Rujukan anda ialah {ref}. Kami akan membalas di sini.",
+      "you": "Anda",
+      "team": "Sokongan INOK",
+      "steps": "Langkah",
+      "details": "Butiran teknikal yang anda hantar",
+      "reply": "Tulis balasan",
+      "send": "Hantar balasan",
+      "finished": "Tiket ini {status}. Jika masalah masih ada, beritahu kami dan ia akan dibuka semula.",
+      "reopenLabel": "Apa yang masih tidak kena?",
+      "reopen": "Buka semula tiket",
+      "replied": "Balasan dihantar."
+    },
+    "standardsReport": "Perlu melaporkan sesuatu?"
+  },
+  "supportAdmin": {
+    "title": "Sokongan & Maklum Balas",
+    "intro": "Laporan, cadangan dan soalan daripada pengguna.",
+    "tabsLabel": "Jenis tiket",
+    "tabs": {
+      "all": "Semua",
+      "problem": "Pepijat dan masalah",
+      "suggestion": "Cadangan",
+      "support": "Soalan dan aduan"
+    },
+    "search": "Cari tiket",
+    "searchHint": "Rujukan, perkara, nama atau e-mel",
+    "searchGo": "Cari",
+    "filters": "Penapis",
+    "apply": "Papar keputusan",
+    "clear": "Kosongkan penapis",
+    "close": "Tutup",
+    "status": "Status tiket",
+    "open": "Tiket terbuka",
+    "anyStatus": "Semua status",
+    "area": "Bahagian",
+    "anyArea": "Semua bahagian",
+    "priority": "Keutamaan",
+    "anyPriority": "Semua keutamaan",
+    "priorities": {
+      "urgent": "Segera",
+      "high": "Tinggi",
+      "normal": "Biasa",
+      "low": "Rendah"
+    },
+    "assigned": "Ditugaskan kepada",
+    "anyone": "Sesiapa",
+    "me": "Saya",
+    "unassigned": "Belum ada",
+    "count": "{n} tiket",
+    "empty": "Tiada tiket di sini",
+    "emptyText": "Laporan baharu daripada Bantuan & Maklum Balas akan muncul di sini.",
+    "emailFailed": "E-mel tidak dihantar",
+    "back": "Semua tiket",
+    "handle": "Urus tiket ini",
+    "save": "Simpan",
+    "saved": "Tiket dikemas kini.",
+    "reply": "Balas kepada pengguna",
+    "replyHint": "Pengguna akan melihatnya dan menerima pemberitahuan.",
+    "thenStatus": "Kemudian tetapkan status kepada",
+    "keepStatus": "Kekalkan status semasa",
+    "sendReply": "Hantar balasan",
+    "replySent": "Balasan dihantar. Pengguna telah dimaklumkan.",
+    "note": "Tambah nota dalaman",
+    "noteHint": "Hanya kakitangan sokongan boleh melihat nota.",
+    "saveNote": "Simpan nota",
+    "noteSaved": "Nota disimpan.",
+    "internal": "Nota dalaman",
+    "reporter": "Pelapor",
+    "business": "Perniagaan",
+    "sentAt": "Dihantar",
+    "technical": "Butiran teknikal",
+    "noTechnical": "Pengguna memilih untuk tidak menyertakannya.",
+    "emails": "E-mel",
+    "emailKind": {
+      "tech_new": "Tiket baharu ke peti sokongan",
+      "tech_update": "Balasan pengguna ke peti sokongan",
+      "user_confirm": "Pengesahan kepada pengguna"
+    },
+    "emailStatus": {
+      "pending": "Menunggu dihantar",
+      "sending": "Sedang dihantar",
+      "sent": "Dihantar",
+      "failed": "Gagal",
+      "skipped": "Tidak dihantar: tiada alamat yang sah"
+    },
+    "delivery": {
+      "delivered": "Diterima",
+      "delayed": "Tertangguh",
+      "bounced": "Dipulangkan",
+      "complained": "Ditanda sebagai spam"
+    },
+    "attempts": "{n} percubaan",
+    "retry": "Hantar semula",
+    "retried": "Dalam giliran. Akan dihantar dalam masa dua minit.",
+    "history": "Sejarah",
+    "events": {
+      "submitted": "Tiket dihantar",
+      "status": "Status: {from} kepada {to}",
+      "priority": "Keutamaan: {from} kepada {to}",
+      "assigned": "Ditugaskan kepada {to}",
+      "reopened": "Dibuka semula oleh pengguna"
+    },
+    "system": "Sistem",
+    "waitingUser": "Menunggu pengguna"
+  },
+  "errors": {
+    "support_area_required": "Pilih bahagian yang berkaitan.",
+    "support_subject": "Tulis perkara antara 3 hingga 150 aksara.",
+    "support_description": "Terangkan dalam 5 hingga 5,000 aksara.",
+    "support_message": "Tulis mesej sehingga 5,000 aksara.",
+    "support_too_many_files": "Anda boleh melampirkan sehingga 6 fail.",
+    "support_file_missing": "Salah satu fail tidak lagi tersedia. Buang dan tambah semula.",
+    "support_reopen_first": "Tiket ini telah selesai. Buka semula untuk membalas.",
+    "support_storage_full": "Anda telah mencapai had fail. Hantar laporan ini tanpa fail tambahan."
+  },
+  "common": {
+    "errorReport": "Laporkan masalah ini"
+  },
+  "adm": {
+    "support": "Sokongan & Maklum Balas"
+  },
+  "notifications": {
+    "kinds": {
+      "support_new": "Tiket bantuan baharu",
+      "support_user_reply": "Pengguna membalas tiket bantuan",
+      "support_reply": "Sokongan INOK membalas anda",
+      "support_status": "Tiket bantuan anda dikemas kini"
+    }
+  },
+  "uiNav": {
+    "notif": {
+      "do": {
+        "support_new": "Buka tiket",
+        "support_user_reply": "Baca balasan",
+        "support_reply": "Baca balasan",
+        "support_status": "Lihat tiket anda"
+      }
+    }
+  }
+}

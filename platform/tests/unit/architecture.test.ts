@@ -73,6 +73,8 @@ describe('privileged (service-role) boundary', () => {
       // Phase 7: monitoring worker (whitelisted RPCs only)
       'notifyEmailRpc',
       'govWorkerRpc',
+      // Help & Feedback (migration 430): files, scans and the support email queue (three whitelisted RPCs only)
+      'SUPPORT_BUCKET', 'registerSupportFile', 'claimSupportScans', 'finishSupportScan', 'listSupportPurges', 'completeSupportPurge', 'supportEmailRpc',
       // Unsubscribe link and provider bounce reports (two whitelisted RPCs only)
       'emailRpc',
       'statsRpc',

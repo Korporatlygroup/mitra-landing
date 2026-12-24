@@ -200,7 +200,7 @@ export function buildNav(i: NavInput, t: Lookup): { groups: NavGroup[]; tabs: Na
     label: t('ws.menu.sAccount'),
     items: [
       { key: 'settings', href: '/account', icon: 'settings', label: t('ws.menu.settings'), match: ['/account', '/business-help/settings', '/mfa'] },
-      { key: 'help', href: '/complaints', icon: 'help', label: t('ws.menu.helpComplaints'), match: ['/complaints'] },
+      { key: 'help', href: '/support', icon: 'message', label: t('ws.menu.helpComplaints'), match: ['/support', '/complaints'] },
       { key: 'guides', href: '/help', icon: 'help', label: t('ws.menu.helpGuides'), match: ['/help'] },
     ],
   };

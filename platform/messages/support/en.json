@@ -1,0 +1,247 @@
+{
+  "support": {
+    "title": "Help & Feedback",
+    "intro": "Tell us what is wrong or what would make INOK better.",
+    "actions": {
+      "problem": "Report a problem",
+      "problemSub": "Something is broken or not working as it should.",
+      "suggestion": "Suggest an improvement",
+      "suggestionSub": "An idea or a feature you would like.",
+      "question": "Contact support",
+      "questionSub": "Ask a question or make a complaint."
+    },
+    "more": "More help",
+    "guides": "Help & Guides",
+    "standards": "Community Standards",
+    "signIn": "Sign in to send a report and follow the reply.",
+    "cantSignIn": "Can't sign in? Write to <mail>{email}</mail>.",
+    "my": "My support tickets",
+    "seeAll": "See all",
+    "none": "No tickets yet",
+    "noneText": "Reports you send appear here with their status and our replies.",
+    "pager": "Ticket pages",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {n}",
+    "updated": "Updated {when}",
+    "kinds": {
+      "problem": "Problem",
+      "suggestion": "Suggestion",
+      "question": "Question",
+      "complaint": "Complaint"
+    },
+    "areas": {
+      "login": "Registration and login",
+      "profile": "Business profiles",
+      "directory": "Business directory",
+      "marketplace": "Marketplace",
+      "posts": "Posts and community feed",
+      "messaging": "Messaging",
+      "quotations": "Quotations and agreements",
+      "programmes": "Government programmes",
+      "news": "News and bulletins",
+      "membership": "Membership",
+      "other": "Other"
+    },
+    "statuses": {
+      "submitted": "Submitted",
+      "under_review": "Under review",
+      "in_progress": "In progress",
+      "awaiting_user": "Awaiting your response",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "form": {
+      "type": "What is it about?",
+      "area": "Affected section",
+      "areaPick": "Choose a section",
+      "subject": "Subject",
+      "description": {
+        "problem": "What happened?",
+        "suggestion": "What would you like to see?",
+        "question": "Your question",
+        "complaint": "What is your complaint?"
+      },
+      "noPasswords": "Do not include passwords or card numbers.",
+      "steps": "How can we see it ourselves? (optional)",
+      "stepsHint": "For example: 1. Open Marketplace. 2. Tap a product. 3. The page is blank.",
+      "diag": "Include technical details",
+      "diagHint": "This helps us find the cause. You will see exactly what is sent.",
+      "send": "Send",
+      "sending": "Sending…",
+      "waitFiles": "Waiting for files to finish uploading…",
+      "fixFiles": "Try the failed file again or remove it, then send."
+    },
+    "diag": {
+      "page": "Page",
+      "browser": "Browser",
+      "os": "System",
+      "device": "Device",
+      "screen": "Screen",
+      "language": "Language",
+      "time": "Time",
+      "release": "App version",
+      "error": "Error reference",
+      "phone": "Phone or tablet",
+      "computer": "Computer"
+    },
+    "files": {
+      "label": "Attachments (optional)",
+      "media": "Photo or video",
+      "document": "Document",
+      "camera": "Take a photo",
+      "hint": "Drop files here or paste a screenshot. Up to {n} files: photos and documents 10 MB, video 25 MB.",
+      "drop": "Drop to attach",
+      "remove": "Remove {name}",
+      "retry": "Try again",
+      "uploading": "Uploading {n}%",
+      "uploaded": "Uploaded",
+      "tooMany": "You can attach up to {n} files.",
+      "badType": "{name}: use a photo, video, PDF, Word, Excel, PowerPoint, text or CSV file.",
+      "tooBig": "{name} is too large. The limit is {max} MB.",
+      "network": "The upload stopped. Check your connection.",
+      "checking": "Being checked for viruses",
+      "blocked": "Removed: this file is not safe",
+      "open": "Open {name}"
+    },
+    "ticket": {
+      "sent": "Sent. Your reference is {ref}. We will reply here.",
+      "you": "You",
+      "team": "INOK support",
+      "steps": "Steps",
+      "details": "Technical details you sent",
+      "reply": "Write a reply",
+      "send": "Send reply",
+      "finished": "This ticket is {status}. If the problem is still there, tell us and it will be reopened.",
+      "reopenLabel": "What is still wrong?",
+      "reopen": "Reopen ticket",
+      "replied": "Reply sent."
+    },
+    "standardsReport": "Need to report something?"
+  },
+  "supportAdmin": {
+    "title": "Support & Feedback",
+    "intro": "Reports, suggestions and questions from users.",
+    "tabsLabel": "Ticket types",
+    "tabs": {
+      "all": "All",
+      "problem": "Bugs and problems",
+      "suggestion": "Suggestions",
+      "support": "Questions and complaints"
+    },
+    "search": "Search tickets",
+    "searchHint": "Reference, subject, name or email",
+    "searchGo": "Search",
+    "filters": "Filters",
+    "apply": "Show results",
+    "clear": "Clear filters",
+    "close": "Close",
+    "status": "Status",
+    "open": "Open tickets",
+    "anyStatus": "All statuses",
+    "area": "Section",
+    "anyArea": "All sections",
+    "priority": "Priority",
+    "anyPriority": "All priorities",
+    "priorities": {
+      "urgent": "Urgent",
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "assigned": "Assigned to",
+    "anyone": "Anyone",
+    "me": "Me",
+    "unassigned": "Nobody yet",
+    "count": "Tickets: {n}",
+    "empty": "No tickets here",
+    "emptyText": "New reports from Help & Feedback appear here.",
+    "emailFailed": "Email not delivered",
+    "back": "All tickets",
+    "handle": "Handle this ticket",
+    "save": "Save",
+    "saved": "Ticket updated.",
+    "reply": "Reply to the user",
+    "replyHint": "The user sees this and gets a notification.",
+    "thenStatus": "Then set the status to",
+    "keepStatus": "Keep the current status",
+    "sendReply": "Send reply",
+    "replySent": "Reply sent. The user has been notified.",
+    "note": "Add an internal note",
+    "noteHint": "Only support staff can see notes.",
+    "saveNote": "Save note",
+    "noteSaved": "Note saved.",
+    "internal": "Internal note",
+    "reporter": "Reporter",
+    "business": "Business",
+    "sentAt": "Sent",
+    "technical": "Technical details",
+    "noTechnical": "The user chose not to include them.",
+    "emails": "Emails",
+    "emailKind": {
+      "tech_new": "New ticket to the support inbox",
+      "tech_update": "User reply to the support inbox",
+      "user_confirm": "Confirmation to the user"
+    },
+    "emailStatus": {
+      "pending": "Waiting to send",
+      "sending": "Sending",
+      "sent": "Sent",
+      "failed": "Failed",
+      "skipped": "Not sent: no usable address"
+    },
+    "delivery": {
+      "delivered": "Delivered",
+      "delayed": "Delayed",
+      "bounced": "Bounced",
+      "complained": "Marked as spam"
+    },
+    "attempts": "tries: {n}",
+    "retry": "Send again",
+    "retried": "Queued. It is sent within two minutes.",
+    "history": "History",
+    "events": {
+      "submitted": "Ticket sent",
+      "status": "Status: {from} to {to}",
+      "priority": "Priority: {from} to {to}",
+      "assigned": "Assigned to {to}",
+      "reopened": "Reopened by the user"
+    },
+    "system": "System",
+    "waitingUser": "Waiting for the user"
+  },
+  "errors": {
+    "support_area_required": "Choose the section it is about.",
+    "support_subject": "Write a subject of 3 to 150 characters.",
+    "support_description": "Describe it in 5 to 5,000 characters.",
+    "support_message": "Write a message of up to 5,000 characters.",
+    "support_too_many_files": "You can attach up to 6 files.",
+    "support_file_missing": "One of the files is no longer available. Remove it and add it again.",
+    "support_reopen_first": "This ticket is finished. Reopen it to reply.",
+    "support_storage_full": "You have reached the file limit. Send this report without more files."
+  },
+  "common": {
+    "errorReport": "Report this problem"
+  },
+  "adm": {
+    "support": "Support & Feedback"
+  },
+  "notifications": {
+    "kinds": {
+      "support_new": "New support ticket",
+      "support_user_reply": "A user replied to a support ticket",
+      "support_reply": "INOK support replied to you",
+      "support_status": "Your support ticket was updated"
+    }
+  },
+  "uiNav": {
+    "notif": {
+      "do": {
+        "support_new": "Open the ticket",
+        "support_user_reply": "Read the reply",
+        "support_reply": "Read the reply",
+        "support_status": "See your ticket"
+      }
+    }
+  }
+}

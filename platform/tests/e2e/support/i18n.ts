@@ -38,6 +38,7 @@ export function msg(locale: 'en' | 'ta' | 'ms' | 'zh-Hans', key: string, vars: R
     merge(cache[locale]!, read(`posts/${locale}.json`));
     merge(cache[locale]!, read(`postsview/${locale}.json`));
     merge(cache[locale]!, read(`social/${locale}.json`));
+    merge(cache[locale]!, read(`support/${locale}.json`));
     merge(cache[locale]!, read(`feed/${locale}.json`));
   }
   let cur: string | Tree | undefined = cache[locale];

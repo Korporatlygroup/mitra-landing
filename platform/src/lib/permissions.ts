@@ -62,12 +62,13 @@ export const ROLE_PERMISSIONS: Record<MemberRole, readonly string[]> = {
     'gov:view',
     'privacy:handle',
     'interest:manage',
+    'support:manage',
     'content:edit',
   ],
   admin_ops: ['audit:read', 'report:view', 'gov:source_admin', 'gov:view'],
   admin_review: ['verification:review', 'verification:decide', 'listing:review', 'review:moderate', 'supplier:review', 'catalogue:review', 'partner:manage', 'gov:review', 'gov:view'],
   admin_content: ['programme:publish', 'gov:publish', 'gov:view', 'content:edit'],
-  admin_support: ['case:reply', 'request:moderate', 'catalogue:moderate', 'interest:manage'],
+  admin_support: ['case:reply', 'request:moderate', 'catalogue:moderate', 'interest:manage', 'support:manage'],
   admin_editor: ['content:edit'],
 };
 

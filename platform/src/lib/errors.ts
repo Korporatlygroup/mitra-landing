@@ -152,6 +152,9 @@ export const KNOWN_MESSAGE_KEYS = [
   // Booking terms inside the quotation
   'terms_required', 'invalid_terms', 'terms_locked',
   // Message attachments (migration 370)
+  // Help & Feedback (migration 430)
+  'support_area_required', 'support_subject', 'support_description', 'support_message', 'support_too_many_files', 'support_file_missing',
+  'support_reopen_first', 'support_storage_full',
   'attachment_limit', 'attachment_limit_reached', 'attachment_conversation_limit', 'attachment_unavailable',
 ] as const;
 

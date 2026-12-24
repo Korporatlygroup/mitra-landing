@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import SiteFooter from '@/components/SiteFooter';
 import LanguageFab from '@/components/LanguageFab';
+import LastPage from '@/components/support/LastPage';
 import SiteHeader from '@/components/SiteHeader';
 import { BASE_PATHS } from '@/i18n/client-namespaces';
 import { pickMessages } from '@/i18n/pick-messages';
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <div className="pub-chrome">
             <SiteFooter locale={locale} />
           </div>
+          <LastPage />
           <LanguageFab label={t('common.languageLabel')} signedIn={Boolean(user)} />
         </NextIntlClientProvider>
       </body>
