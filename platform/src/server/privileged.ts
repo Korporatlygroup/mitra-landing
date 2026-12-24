@@ -197,7 +197,7 @@ export const MEDIA_BUCKET = 'catalogue-media';
 export const COVERS_BUCKET = 'insight-covers';
 export const FILES_BUCKET = 'insight-files';
 export const MESSAGE_BUCKET = 'message-attachments';
-export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET | 'listing-media' | 'post-media' | typeof MESSAGE_BUCKET;
+export type StorageBucket = typeof DOCS_BUCKET | typeof MEDIA_BUCKET | typeof COVERS_BUCKET | typeof FILES_BUCKET | 'listing-media' | 'post-media' | 'support-files' | typeof MESSAGE_BUCKET;
 
 export async function uploadToBucket(bucket: StorageBucket, path: string, bytes: Uint8Array, contentType: string): Promise<{ ok: boolean }> {
   try {
@@ -526,6 +526,57 @@ export async function govWorkerRpc(
     return { data, error: error ? { code: error.code, message: error.message } : null };
   } catch {
     return { data: null, error: { message: 'worker_unavailable' } };
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Help & Feedback (migration 430): private bucket `support-files`, path support/<user>/<id>.<ext>, and the email queue.
+// ---------------------------------------------------------------------------------------------------------------
+
+export const SUPPORT_BUCKET = 'support-files';
+
+export async function registerSupportFile(i: { userId: string; kind: string; mime: string; size: number; sha256: string; storagePath: string; fileName: string }): Promise<
+  { ok: true; id: string } | { ok: false; error: { code?: string; message?: string } }
+> {
+  try {
+    const { data, error } = await serviceClient().rpc('service_register_support_file', {
+      p_user: i.userId, p_kind: i.kind, p_mime: i.mime, p_size: i.size, p_sha256: i.sha256, p_storage_path: i.storagePath, p_file_name: i.fileName,
+    });
+    return error ? { ok: false, error: { code: error.code, message: error.message } } : { ok: true, id: data as string };
+  } catch {
+    return { ok: false, error: {} };
+  }
+}
+
+export async function claimSupportScans(limit: number): Promise<{ id: string; storage_path: string; sha256: string }[]> {
+  const { data, error } = await serviceClient().rpc('service_claim_support_scans', { p_limit: limit });
+  return error ? [] : ((data ?? []) as { id: string; storage_path: string; sha256: string }[]);
+}
+
+export async function finishSupportScan(id: string, result: 'clean' | 'infected' | 'failed', engine: string): Promise<void> {
+  const { error } = await serviceClient().rpc('service_finish_support_scan', { p_id: id, p_result: result, p_engine: engine });
+  if (error) console.error('support scan not recorded', { code: error.code });
+}
+
+export async function listSupportPurges(limit: number): Promise<string[]> {
+  const { data, error } = await serviceClient().rpc('service_list_support_purges', { p_limit: limit });
+  return error ? [] : ((data ?? []) as string[]);
+}
+
+export async function completeSupportPurge(path: string): Promise<void> {
+  const { error } = await serviceClient().rpc('service_complete_support_purge', { p_path: path });
+  if (error) console.error('support purge not recorded', { code: error.code });
+}
+
+const SUPPORT_EMAIL_RPCS = ['service_claim_support_emails', 'service_mark_support_email', 'service_support_email_event'] as const;
+/** The support email job and the provider's delivery reports: only these three queue functions can be called through this. */
+export async function supportEmailRpc(name: (typeof SUPPORT_EMAIL_RPCS)[number], args: Record<string, unknown> = {}): Promise<{ data: unknown; error: { message: string } | null }> {
+  if (!SUPPORT_EMAIL_RPCS.includes(name)) return { data: null, error: { message: 'rpc_not_allowed' } };
+  try {
+    const { data, error } = await serviceClient().rpc(name, args);
+    return { data, error: error ? { message: error.message } : null };
+  } catch {
+    return { data: null, error: { message: 'unavailable' } };
   }
 }
 

@@ -10,7 +10,7 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  "vars": { "SITE_URL": "https://app.inok.my", "ACCESS_GATE": "off" },
+  "vars": { "SITE_URL": "https://app.inok.my", "ACCESS_GATE": "off", "SUPPORT_EMAIL": "tech@korporatlygroup.com" },
   "routes": [{ "pattern": "app.inok.my", "custom_domain": true }],
   "limits": { "cpu_ms": 30000 },
   "triggers": { "crons": ["*/2 * * * *"] },

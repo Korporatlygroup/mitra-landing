@@ -1,7 +1,7 @@
 import type { GuideDef } from '../types';
 
 export const guide: GuideDef = {
-  slug: 'troubleshooting', category: 'start', order: 3, tour: false, goTo: '/complaints', related: ['getting-started', 'verification', 'approval'],
+  slug: 'troubleshooting', category: 'start', order: 3, tour: false, goTo: '/support', related: ['getting-started', 'verification', 'approval'],
   shots: [
     { id: 'help-search', alt: 'The Help & Guides page with a search for the word upload.', caption: '1. Type a word to find the guide that mentions it.' },
   ],
@@ -16,7 +16,7 @@ export const guide: GuideDef = {
         'Your business is not in the directory: only pages that INOK staff have approved and that are published appear. Check the status under Manage listings.',
         'A menu item is missing: menus depend on your role. A viewer or staff member sees fewer items than an owner or manager.',
         'A document says it is waiting for a scan: see the guide on documents and verification. You can send for review while it waits.',
-        'For anything else, use Help & support (complaints) to contact INOK.',
+        'For anything else, use Help & Feedback to contact INOK.',
       ],
       outcome: 'You know what to try next, or how to reach INOK.',
       faq: [
@@ -34,7 +34,7 @@ export const guide: GuideDef = {
         'Perniagaan anda tiada dalam direktori: hanya halaman yang diluluskan kakitangan INOK dan diterbitkan akan muncul. Semak status di bawah Penyenaraian.',
         'Item menu tiada: menu bergantung pada peranan anda. Pemerhati atau kakitangan melihat lebih sedikit item berbanding pemilik atau pengurus.',
         'Dokumen menyatakan menunggu imbasan: lihat panduan dokumen dan pengesahan. Anda boleh menghantar untuk semakan sementara menunggu.',
-        'Untuk perkara lain, gunakan Bantuan & sokongan (aduan) untuk menghubungi INOK.',
+        'Untuk perkara lain, gunakan Bantuan & Maklum Balas untuk menghubungi INOK.',
       ],
       outcome: 'Anda tahu apa yang boleh dicuba seterusnya, atau cara menghubungi INOK.',
       faq: [
@@ -52,7 +52,7 @@ export const guide: GuideDef = {
         'உங்கள் வணிகம் அடைவில் இல்லை: INOK ஊழியர்கள் அங்கீகரித்து வெளியிடப்பட்ட பக்கங்கள் மட்டுமே தோன்றும். பட்டியல் பகுதியில் நிலையைப் பாருங்கள்.',
         'மெனு உருப்படி இல்லை: மெனு உங்கள் பங்கைப் பொறுத்தது. பார்வையாளர் அல்லது ஊழியர் உரிமையாளரை விடக் குறைவாகவே காண்பார்.',
         'ஆவணம் ஸ்கேனுக்குக் காத்திருக்கிறது: ஆவணங்கள் மற்றும் சரிபார்ப்பு வழிகாட்டியைப் பாருங்கள். காத்திருக்கும்போதே மதிப்பாய்வுக்கு அனுப்பலாம்.',
-        'மற்றவற்றுக்கு, INOK ஐத் தொடர்பு கொள்ள உதவி & ஆதரவு (புகார்கள்) பகுதியைப் பயன்படுத்துங்கள்.',
+        'மற்றவற்றுக்கு, INOK ஐத் தொடர்பு கொள்ள உதவி & கருத்து பகுதியைப் பயன்படுத்துங்கள்.',
       ],
       outcome: 'அடுத்து என்ன முயல வேண்டும், அல்லது INOK ஐ எப்படித் தொடர்பு கொள்வது என்று தெரியும்.',
       faq: [

@@ -4,6 +4,7 @@ import { getMailer, MailConfigError } from '@/server/mailer';
 import type { MailerLike } from '@/server/gov/notify';
 import { announceOpportunities } from '@/server/opportunity-distribution';
 import * as priv from '@/server/privileged';
+import { runSupportEmailsOnce } from '@/server/support-email';
 import { runNotificationEmailsOnce } from '@/server/transactional-email';
 
 export const dynamic = 'force-dynamic';
@@ -28,9 +29,15 @@ export async function POST(request: NextRequest) {
   // Due article reminders become in-app notices (never email). A failure here must not stop the email run.
   const reminders = await priv.newsRemindersRpc().catch(() => 0);
   const opportunities = await announceOpportunities(priv.opportunityRpc);
+  const siteUrl = process.env.SITE_URL ?? 'http://127.0.0.1:3000';
+  // Help & Feedback emails. Their own queue: a failure here must not stop the notification emails.
+  const support = await runSupportEmailsOnce({ rpc: priv.supportEmailRpc, mailer, siteUrl, supportEmail: process.env.SUPPORT_EMAIL }).catch((err: Error) => {
+    console.error('support email run failed', { name: err.name });
+    return null;
+  });
   try {
-    const summary = await runNotificationEmailsOnce({ rpc: priv.notifyEmailRpc, mailer, siteUrl: process.env.SITE_URL ?? 'http://127.0.0.1:3000' });
-    return new Response(JSON.stringify({ ok: true, reminders, opportunities, ...summary }), { status: 200, headers });
+    const summary = await runNotificationEmailsOnce({ rpc: priv.notifyEmailRpc, mailer, siteUrl });
+    return new Response(JSON.stringify({ ok: true, reminders, opportunities, support, ...summary }), { status: 200, headers });
   } catch (err) {
     console.error('notification email run failed', { name: (err as Error).name });
     return new Response(JSON.stringify({ ok: false }), { status: 500, headers });

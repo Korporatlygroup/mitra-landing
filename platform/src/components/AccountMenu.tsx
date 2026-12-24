@@ -71,7 +71,7 @@ export default function AccountMenu({ initials, avatarUserId, name, email, langu
               </>
             ) : null}
             {item('/orgs', 'store', t('nav.organisations'))}
-            {variant === 'public' ? item('/notifications', 'bell', t('nav.notifications')) : item('/complaints', 'help', t('ws.menu.helpComplaints'))}
+            {variant === 'public' ? item('/notifications', 'bell', t('nav.notifications')) : item('/support', 'help', t('ws.menu.helpComplaints'))}
             <a role="menuitem" className="pi" href={mainSiteUrl}>
               <Icon name="globe" size={18} />
               <span>{t('common.mainSite')}</span>
