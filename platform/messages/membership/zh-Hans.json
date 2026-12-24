@@ -77,5 +77,19 @@
   "noOrgAction": "前往企业",
   "viewOnly": "只有企业所有者和经理可以更改账单，您可以在此查看。",
   "stub": "账单操作尚未连接。"
+ },
+ "membershipPay": {
+  "title": "支付会员费",
+  "body": "支付 RM{price}，获得一年创始会员资格。您将在 Billplz 页面完成付款。",
+  "button": "支付 RM{price}",
+  "unavailable": "目前无法付款。未产生任何费用。请稍后再试。",
+  "notAllowed": "只有企业所有者或经理可以支付会员费。",
+  "statusTitle": "付款状态",
+  "status_pending": "我们正在等待 Billplz 的确认。付款确认后，本页将显示结果。请稍后刷新。",
+  "status_paid": "已收到付款。您的会员资格已生效。",
+  "status_failed": "无法发起付款。未产生任何费用。",
+  "status_expired": "此账单已取消或过期。未产生任何费用。",
+  "notFound": "找不到此付款。",
+  "back": "返回会员与账单"
  }
 }

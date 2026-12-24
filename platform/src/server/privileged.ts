@@ -729,3 +729,18 @@ export async function completePostPurge(path: string): Promise<void> {
   const { error } = await serviceClient().rpc('service_complete_post_purge', { p_path: path });
   if (error) console.error('post purge not recorded', { code: error.code });
 }
+
+const PAYMENT_RPCS = ['service_payment_callback', 'service_payment_set_bill', 'service_payment_fail'] as const;
+/**
+ * Billplz payments (three whitelisted RPCs, service role only). service_payment_callback is called ONLY by the callback route
+ * after the X Signature was verified; it is the single place a paid membership is written.
+ */
+export async function paymentRpc(name: (typeof PAYMENT_RPCS)[number], args: Record<string, unknown>): Promise<{ data: unknown; error: { message: string } | null }> {
+  if (!PAYMENT_RPCS.includes(name)) return { data: null, error: { message: 'rpc_not_allowed' } };
+  try {
+    const { data, error } = await serviceClient().rpc(name, args);
+    return { data, error: error ? { message: error.message } : null };
+  } catch {
+    return { data: null, error: { message: 'unavailable' } };
+  }
+}

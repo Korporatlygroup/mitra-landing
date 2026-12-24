@@ -88,6 +88,8 @@ describe('privileged (service-role) boundary', () => {
       'registerUserAvatar',
       // Business posts (migration 410): file registration and storage cleanup.
       'POST_BUCKET', 'registerPostMedia', 'claimPostScans', 'finishPostScan', 'listPostPurges', 'completePostPurge',
+      // Billplz payments (three whitelisted RPCs, service role only)
+      'paymentRpc',
     ]);
   });
 

@@ -66,6 +66,7 @@ Prepared on 2026-12-23. Base branch: `release/inok-final`. Nothing here has been
 - **Malware scanning:** `MALWARE_SCANNING`, `CLAMD_HOST`, `CLAMD_PORT`, `CLAMD_TIMEOUT_MS`
 - **Search:** `INDEXNOW_KEY`, `INDEXNOW_HOST`, `INDEXNOW_KEY_LOCATION`
 - **Optional CI secret for scheduled backups:** `SUPABASE_ACCESS_TOKEN`
+- **Payments (Billplz, off by default):** `BILLPLZ_ENABLED`, `BILLPLZ_BASE_URL`, `BILLPLZ_API_KEY`, `BILLPLZ_X_SIGNATURE_KEY`, `BILLPLZ_COLLECTION_ID`
 
 ## 4. Still to set up
 
@@ -84,7 +85,38 @@ Prepared on 2026-12-23. Base branch: `release/inok-final`. Nothing here has been
 - The research file now holds 54 records: 39 `government` and 15 `government_backed_bank`. All 54 are candidates.
 - Separately, 5 published private-organiser events were rejected in the admin research queue on 2026-12-23: MIFF, METALTECH & AUTOMEX, Food & Hospitality Malaysia, MIFB and Cosmobeauté.
 
-## 6. Notes
+## 6. Payments (Billplz)
+
+Branch `feat/billplz-payments`. **Off by default:** nothing changes for free users until `BILLPLZ_ENABLED=true` *and* the four other values are set. While it is off, the Pay section is hidden and the callback route answers 404.
+
+**What to set (Worker secrets or `.env.local`; names only here):**
+
+| Name | Value |
+|---|---|
+| `BILLPLZ_ENABLED` | `false` until launch of paid plans, then `true` |
+| `BILLPLZ_BASE_URL` | `https://www.billplz.com/api/` (production) |
+| `BILLPLZ_API_KEY` | API Secret Key from the Billplz account settings |
+| `BILLPLZ_X_SIGNATURE_KEY` | X Signature Key from the Billplz account settings (X Signature must be enabled there) |
+| `BILLPLZ_COLLECTION_ID` | The collection the membership bills go into |
+
+**Callback URL to make reachable over HTTPS (port 443, public, no access gate):**
+`<SITE_URL>/api/v1/payments/billplz/callback`, for example `https://app.inok.my/api/v1/payments/billplz/callback`.
+- Billplz refuses `http://` or any port other than 443 (422 when creating the bill).
+- The app's proxy (and so `ACCESS_GATE`) skips `/api/*`, so the app doesn't block it. Make sure no Cloudflare rule (WAF, Access, bot protection) blocks Billplz's POSTs to this path, or every payment stays pending.
+- The return page is `<SITE_URL>/<locale>/settings/membership/payment`. It only shows status from our database.
+
+**How it works:**
+- "Pay" (owner or manager only) creates a pending payment. The amount comes from the database: founding RM99 = 9900 sen, standard RM399 = 39900 sen. Then it creates the bill and sends the user to the Billplz page.
+- Only the signature-checked callback marks a payment paid and sets the yearly membership (`org_plan_memberships`). Repeats are no-ops.
+- Billplz v3 has no subscriptions, so renewal is a new yearly bill.
+- The membership record isn't read by any feature yet. Nothing is restricted for unpaid users.
+
+**Migration and rollback:**
+- Migration: `20260701000440_payments.sql`. Rollback: `supabase/rollback/000440_down.sql`. Test: `55_payments.test.sql`.
+- **Roll back 440 first**, then the earlier ones in reverse order (430, 420, 410, 400, 390, 380, 370, 360, 334, 333, 332, 331).
+- The rollback drops all payment rows: export them first if any real payment exists.
+
+## 7. Notes
 
 - **Mandarin (zh-Hans):** the gate prompt strings are draft machine translations, marked "native-speaker check pending" in `docs/i18n-coverage.md`. This isn't a blocker.
 - **Typecheck and build** couldn't be checked locally because `lucide-react` isn't installed. Run `npm ci` in `platform/` first; CI does this.

@@ -10,6 +10,11 @@ export interface RpcErrorLike {
 
 /** Machine keys raised by the migrations (private.raise_error second argument). */
 export const KNOWN_MESSAGE_KEYS = [
+  // Billplz payments (migration 440)
+  'invalid_plan',
+  'payment_not_pending',
+  'payment_not_found',
+  'amount_mismatch',
   'last_owner',
   'invalid_invitation',
   'already_member',

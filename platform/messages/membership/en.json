@@ -77,5 +77,19 @@
   "noOrgAction": "Go to businesses",
   "viewOnly": "Only business owners and managers can change billing. You can view it here.",
   "stub": "Billing actions are not connected yet."
+ },
+ "membershipPay": {
+  "title": "Pay for your membership",
+  "body": "Pay RM{price} for one year of Founding Membership. You will finish the payment on the Billplz page.",
+  "button": "Pay RM{price}",
+  "unavailable": "Payment is not available right now. Nothing was charged. Please try again later.",
+  "notAllowed": "Only the business owner or a manager can pay for the membership.",
+  "statusTitle": "Payment status",
+  "status_pending": "We are waiting for confirmation from Billplz. This page will show the result once the payment is confirmed. Refresh in a moment.",
+  "status_paid": "Payment received. Your membership is active.",
+  "status_failed": "The payment could not be started. Nothing was charged.",
+  "status_expired": "This bill was cancelled or expired. Nothing was charged.",
+  "notFound": "We could not find this payment.",
+  "back": "Back to Membership & Billing"
  }
 }

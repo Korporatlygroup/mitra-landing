@@ -998,7 +998,11 @@
     "category_other_required": "You chose \"Other\". Please specify what it is (at least 2 characters).",
     "invalid_category_other": "Describe \"Other\" in 2 to 80 characters on one line.",
     "pending_change": "A change for this programme is waiting for review. Decide that first.",
-    "page_not_opened": "Open the official page and tick the box before confirming."
+    "page_not_opened": "Open the official page and tick the box before confirming.",
+    "invalid_plan": "This plan cannot be paid for.",
+    "payment_not_pending": "This payment has already been started.",
+    "payment_not_found": "We could not find this payment.",
+    "amount_mismatch": "The amount paid does not match this payment."
   },
   "consent": {
     "title": "Review and accept terms and privacy",
