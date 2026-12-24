@@ -58,6 +58,7 @@ export default async function AdminShell({ locale, children }: { locale: string;
       key: 'content',
       label: a('gContent'),
       items: [
+        { key: 'posts', href: '/admin/posts', label: a('posts'), icon: 'message', match: ['/admin/posts'] },
         { key: 'programmes', href: '/admin/business-help', label: a('programmes'), icon: 'target', match: ['/admin/business-help'] },
         { key: 'news', href: '/admin/news', label: a('news'), icon: 'news', match: ['/admin/news'] },
       ],

@@ -1,0 +1,35 @@
+{
+  "feed": {
+    "title": "Community feed",
+    "composerLabel": "Share an update",
+    "prompt": "What's new at {name}?",
+    "noBusiness": "Want to share updates with customers? Set up your business first.",
+    "createBusiness": "Set up my business",
+    "jump": "Go to your dashboard",
+    "side": "Your dashboard",
+    "tabsLabel": "Choose which posts to see",
+    "loading": "Loading posts…",
+    "loadFailed": "The posts could not be loaded. Please try again.",
+    "retry": "Try again",
+    "showMore": "Show more",
+    "browse": "Browse businesses",
+    "hint": {
+      "photo": "Photo",
+      "video": "Video",
+      "document": "Document"
+    },
+    "tabs": {
+      "latest": "Latest",
+      "following": "Following",
+      "saved": "Saved"
+    },
+    "empty": {
+      "latestTitle": "No posts yet",
+      "latestText": "Updates from businesses on INOK will appear here.",
+      "followingTitle": "Nothing from businesses you follow",
+      "followingText": "Follow a business to see its updates here.",
+      "savedTitle": "No saved posts",
+      "savedText": "Save a post to find it again here."
+    }
+  }
+}

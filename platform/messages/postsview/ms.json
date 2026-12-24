@@ -1,0 +1,62 @@
+{
+  "postsView": {
+    "pinned": "Disematkan",
+    "seeMore": "Lihat lagi",
+    "seeLess": "Tutup semula",
+    "open": "Buka",
+    "download": "Muat turun",
+    "viewPhoto": "Buka foto {n} daripada {total}",
+    "photoAlt": "Foto {n} daripada {name}",
+    "closePhoto": "Tutup foto",
+    "prevPhoto": "Foto sebelumnya",
+    "nextPhoto": "Foto seterusnya",
+    "close": "Tutup",
+    "updates": "Kemas Kini Perniagaan",
+    "showMore": "Tunjuk lebih banyak",
+    "loadFailed": "Kemas kini tidak dapat dimuatkan. Sila cuba lagi.",
+    "message": "Hantar mesej kepada perniagaan",
+    "report": "Lapor",
+    "reportTitle": "Laporkan siaran ini",
+    "reportReason": "Apakah masalahnya?",
+    "reportNote": "Butiran lanjut (pilihan)",
+    "reportSend": "Hantar laporan",
+    "reportSent": "Terima kasih. INOK akan menyemak laporan anda.",
+    "postBy": "Kemas kini daripada {name}",
+    "back": "Kembali ke {name}",
+    "adminTitle": "Penyederhanaan siaran",
+    "adminIntro": "Semak siaran yang dilaporkan dan sembunyikan yang tidak patut dipaparkan.",
+    "tabsLabel": "Senarai siaran",
+    "reportsCount": "Laporan ({n})",
+    "hiddenBecause": "Disembunyikan oleh INOK. Sebab: {reason}",
+    "hide": "Sembunyikan siaran",
+    "hideReason": "Sebab disembunyikan (sekurang-kurangnya 5 aksara)",
+    "restore": "Pulihkan siaran",
+    "dismiss": "Tolak laporan",
+    "doneHidden": "Siaran kini disembunyikan.",
+    "doneRestored": "Siaran telah dipulihkan.",
+    "doneDismissed": "Laporan telah ditolak.",
+    "reasons": {
+      "misleading": "Maklumat mengelirukan",
+      "offensive": "Kandungan menyinggung",
+      "spam": "Mesej sampah",
+      "scam": "Penipuan",
+      "other": "Lain-lain"
+    },
+    "tabs": {
+      "reported": "Dilaporkan",
+      "hidden": "Disembunyikan",
+      "recent": "Terkini"
+    },
+    "empty": {
+      "reported": "Tiada siaran dilaporkan",
+      "hidden": "Tiada siaran disembunyikan",
+      "recent": "Belum ada siaran diterbitkan"
+    },
+    "status": {
+      "draft": "Draf",
+      "published": "Diterbitkan",
+      "unpublished": "Tidak diterbitkan",
+      "removed": "Dibuang"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "postsView": {
+    "pinned": "Pinned",
+    "seeMore": "See more",
+    "seeLess": "See less",
+    "open": "Open",
+    "download": "Download",
+    "viewPhoto": "Open photo {n} of {total}",
+    "photoAlt": "Photo {n} from {name}",
+    "closePhoto": "Close photo",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "close": "Close",
+    "updates": "Business Updates",
+    "showMore": "Show more updates",
+    "loadFailed": "The updates could not be loaded. Please try again.",
+    "message": "Message business",
+    "report": "Report",
+    "reportTitle": "Report this post",
+    "reportReason": "What is wrong with it?",
+    "reportNote": "More details (optional)",
+    "reportSend": "Send report",
+    "reportSent": "Thank you. INOK will look at your report.",
+    "postBy": "Update from {name}",
+    "back": "Back to {name}",
+    "adminTitle": "Post moderation",
+    "adminIntro": "Check reported posts and hide those that should not be public.",
+    "tabsLabel": "Post lists",
+    "reportsCount": "Reports ({n})",
+    "hiddenBecause": "Hidden by INOK. Reason: {reason}",
+    "hide": "Hide post",
+    "hideReason": "Reason for hiding (at least 5 characters)",
+    "restore": "Restore post",
+    "dismiss": "Dismiss reports",
+    "doneHidden": "The post is now hidden.",
+    "doneRestored": "The post has been restored.",
+    "doneDismissed": "The reports have been dismissed.",
+    "reasons": {
+      "misleading": "Misleading information",
+      "offensive": "Offensive content",
+      "spam": "Spam",
+      "scam": "Scam",
+      "other": "Something else"
+    },
+    "tabs": {
+      "reported": "Reported",
+      "hidden": "Hidden",
+      "recent": "Recent"
+    },
+    "empty": {
+      "reported": "No reported posts",
+      "hidden": "No hidden posts",
+      "recent": "No published posts yet"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "unpublished": "Unpublished",
+      "removed": "Removed"
+    }
+  }
+}

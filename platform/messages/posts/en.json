@@ -1,0 +1,83 @@
+{
+  "posts": {
+    "title": "My Posts",
+    "create": "Create a post",
+    "close": "Close",
+    "cancel": "Cancel",
+    "notPublic": "Your business page is not public yet. Your posts will appear there once INOK approves your business.",
+    "draftOnly": "You can write and save drafts. A team member with publishing permission can publish them.",
+    "emptyTitle": "No posts yet",
+    "emptyText": "Share news, photos, a video or a document with your customers.",
+    "hiddenNote": "INOK has hidden this post. Reason:",
+    "removeTitle": "Remove this post?",
+    "removeText": "The post and its files will be removed. You cannot undo this.",
+    "removeYes": "Yes, remove",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "unpublished": "Unpublished",
+      "removed": "Removed",
+      "pinned": "Pinned",
+      "hidden": "Hidden by INOK"
+    },
+    "actions": {
+      "edit": "Edit",
+      "preview": "Preview",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "pin": "Pin to top",
+      "unpin": "Unpin",
+      "remove": "Remove"
+    },
+    "done": {
+      "draft": "Draft saved.",
+      "changes": "Your changes are saved.",
+      "publish": "Your post is published.",
+      "unpublish": "The post is no longer public.",
+      "remove": "Post removed.",
+      "pin": "Pinned to the top.",
+      "unpin": "Unpinned."
+    },
+    "composer": {
+      "editTitle": "Edit post",
+      "text": "Post text",
+      "placeholder": "What would you like to share?",
+      "photo": "Photo",
+      "video": "Video",
+      "document": "Document",
+      "link": "Link",
+      "linkLabel": "Website link",
+      "removeLink": "Remove link",
+      "caption": "Caption (optional)",
+      "captionFor": "Caption for {name}",
+      "remove": "Remove {name}",
+      "preparing": "Getting ready",
+      "waiting": "Not uploaded yet",
+      "uploading": "Uploading {percent}%",
+      "uploaded": "Uploaded",
+      "retry": "Try again",
+      "limits": "Up to 10 photos (5 MB each), 1 video (25 MB, 3 minutes) and 3 documents (PDF, Word, Excel or PowerPoint, 10 MB each).",
+      "saveDraft": "Save draft",
+      "saveChanges": "Save changes",
+      "working": "Please wait…",
+      "back": "Back to editing",
+      "newFiles": "New files, added when you save:",
+      "discardText": "Close without saving your changes?",
+      "discard": "Close without saving"
+    },
+    "err": {
+      "type": "This type of file is not accepted.",
+      "big": "The file is too large.",
+      "network": "The connection failed. Please try again.",
+      "named": "{name}: {reason}",
+      "size_image": "A photo can be up to {max} MB.",
+      "size_video": "A video can be up to {max} MB.",
+      "size_document": "A document can be up to {max} MB.",
+      "long": "The video is longer than {max} minutes.",
+      "count_image": "A post can have up to {max} photos.",
+      "count_video": "A post can have {max} video.",
+      "count_document": "A post can have up to {max} documents.",
+      "uploads": "These files did not upload: {files}. Your draft is saved. Try again, or remove them."
+    }
+  }
+}

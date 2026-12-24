@@ -8,8 +8,8 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), 'utf8');
 
 const calls: string[] = [];
 vi.mock('@/server/privileged', () => {
-  const answers: Record<string, unknown> = { claimScans: [], listScanPurges: [], listUnscanned: [], listUnscannedSupplierDocuments: [], listUnscannedProductMedia: [], claimMessageScans: [], listUnscannedMessageAttachments: [], listMessageAttachmentPurges: [], expireStagedMessageAttachments: 0 };
-  const names = [...Object.keys(answers), 'finishScan', 'completeScanPurge', 'finishMessageScan', 'completeMessageAttachmentPurge', 'downloadFromBucket', 'deleteFromBucket', 'cleanupSourcingDocuments', 'sendSourcingReminders'];
+  const answers: Record<string, unknown> = { claimScans: [], claimPostScans: [], listScanPurges: [], listUnscanned: [], listUnscannedSupplierDocuments: [], listUnscannedProductMedia: [], claimMessageScans: [], listUnscannedMessageAttachments: [], listMessageAttachmentPurges: [], expireStagedMessageAttachments: 0, listPostPurges: [] };
+  const names = [...Object.keys(answers), 'finishScan', 'completeScanPurge', 'finishMessageScan', 'completeMessageAttachmentPurge', 'completePostPurge', 'finishPostScan', 'downloadFromBucket', 'deleteFromBucket', 'cleanupSourcingDocuments', 'sendSourcingReminders'];
   return Object.fromEntries(names.map((n) => [n, async () => (calls.push(n), answers[n])]));
 });
 

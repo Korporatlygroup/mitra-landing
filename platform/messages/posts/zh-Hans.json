@@ -1,0 +1,83 @@
+{
+  "posts": {
+    "title": "我的帖子",
+    "create": "创建帖子",
+    "close": "关闭",
+    "cancel": "取消",
+    "notPublic": "您的企业页面尚未公开。INOK 批准您的企业后，帖子才会显示在页面上。",
+    "draftOnly": "您可以撰写并保存草稿。拥有发布权限的团队成员可以发布。",
+    "emptyTitle": "还没有帖子",
+    "emptyText": "与客户分享动态、照片、视频或文件。",
+    "hiddenNote": "INOK 已隐藏此帖子。原因：",
+    "removeTitle": "要删除此帖子吗？",
+    "removeText": "帖子及其文件将被删除，且无法恢复。",
+    "removeYes": "确认删除",
+    "status": {
+      "draft": "草稿",
+      "published": "已发布",
+      "unpublished": "已下架",
+      "removed": "已删除",
+      "pinned": "已置顶",
+      "hidden": "已被 INOK 隐藏"
+    },
+    "actions": {
+      "edit": "编辑",
+      "preview": "预览",
+      "publish": "发布",
+      "unpublish": "下架",
+      "pin": "置顶",
+      "unpin": "取消置顶",
+      "remove": "删除"
+    },
+    "done": {
+      "draft": "草稿已保存。",
+      "changes": "更改已保存。",
+      "publish": "帖子已发布。",
+      "unpublish": "帖子已不再公开。",
+      "remove": "帖子已删除。",
+      "pin": "已置顶。",
+      "unpin": "已取消置顶。"
+    },
+    "composer": {
+      "editTitle": "编辑帖子",
+      "text": "帖子内容",
+      "placeholder": "想分享什么？",
+      "photo": "照片",
+      "video": "视频",
+      "document": "文件",
+      "link": "链接",
+      "linkLabel": "网站链接",
+      "removeLink": "移除链接",
+      "caption": "图片说明（选填）",
+      "captionFor": "{name} 的说明",
+      "remove": "移除 {name}",
+      "preparing": "准备中",
+      "waiting": "尚未上传",
+      "uploading": "上传中 {percent}%",
+      "uploaded": "已上传",
+      "retry": "重试",
+      "limits": "最多 10 张照片（每张 5 MB）、1 个视频（25 MB，3 分钟）和 3 个文件（PDF、Word、Excel 或 PowerPoint，每个 10 MB）。",
+      "saveDraft": "保存草稿",
+      "saveChanges": "保存更改",
+      "working": "请稍候…",
+      "back": "返回编辑",
+      "newFiles": "保存时添加的新文件：",
+      "discardText": "不保存更改就关闭吗？",
+      "discard": "不保存并关闭"
+    },
+    "err": {
+      "type": "不支持此类型的文件。",
+      "big": "文件过大。",
+      "network": "连接失败，请重试。",
+      "named": "{name}：{reason}",
+      "size_image": "照片最大 {max} MB。",
+      "size_video": "视频最大 {max} MB。",
+      "size_document": "文件最大 {max} MB。",
+      "long": "视频超过 {max} 分钟。",
+      "count_image": "每个帖子最多 {max} 张照片。",
+      "count_video": "每个帖子最多 {max} 个视频。",
+      "count_document": "每个帖子最多 {max} 个文件。",
+      "uploads": "以下文件上传失败：{files}。草稿已保存，请重试或移除这些文件。"
+    }
+  }
+}
