@@ -15,7 +15,8 @@ import {
 } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { buildInviteEmail } from '@/server/invite-email';
-import { getMailer } from '@/server/mailer';
+import { recordEmail } from '@/server/privileged';
+import { getMailer } from '@/server/tracked-mailer';
 import {
   createInvitation,
   getOrg,
@@ -53,7 +54,7 @@ export async function inviteAction(_prev: FormState, formData: FormData): Promis
   const org = await getOrg(supabase, orgId);
   try {
     const link = `${getSiteUrl()}/${locale}/invite/${created.data.token}`;
-    await getMailer().send(buildInviteEmail({ to: email, orgName: org?.name ?? 'INOK', role, link }));
+    await getMailer(recordEmail).send(buildInviteEmail({ to: email, orgName: org?.name ?? 'INOK', role, link }));
   } catch (e) {
     // Never log the message: it could echo the link. The invitation stays pending and can be cancelled.
     console.error('invitation email failed', e instanceof Error ? e.name : 'error');

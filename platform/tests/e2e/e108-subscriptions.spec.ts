@@ -40,6 +40,7 @@ test('a person subscribes, receives only followed topics once, and unsubscribes 
 
   await post(followed, ['equipment']);
   await post(other, ['trade_fairs']);
+  await sql(`delete from private.email_usage`); // other tests share the daily email budget
   const run = async () => {
     const r = await request.post('/api/v1/jobs/gov', { headers: { authorization: `Bearer ${WORKER}` } });
     expect(r.status()).toBe(200);

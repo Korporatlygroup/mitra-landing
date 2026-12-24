@@ -500,9 +500,25 @@ const GOV_WORKER_RPCS = [
   'news_digest_candidates', 'news_digest_posts', 'news_digest_claim', 'news_digest_release',
 ] as const;
 
-const NOTIFY_EMAIL_RPCS = ['claim_notification_emails', 'mark_notification_email'] as const;
+const NOTIFY_EMAIL_RPCS = ['claim_activity_summaries', 'mark_activity_summary'] as const;
 
-/** Delivery job for transactional notification email: only the two service-role queue functions can be called through this. */
+/** How many optional emails may still go out today (0 when that cannot be read: account and support email come first). */
+export async function emailRoom(): Promise<number> {
+  try {
+    const { data, error } = await serviceClient().rpc('service_email_room');
+    return error ? 0 : Number(data ?? 0);
+  } catch {
+    return 0;
+  }
+}
+
+/** Counts a send for the daily budget; a quota refusal pauses the queues until the provider's day ends. */
+export async function recordEmail(e: { optional: boolean; ok: boolean; used: number | null; quota: boolean }): Promise<void> {
+  const { error } = await serviceClient().rpc('service_record_email', { p_optional: e.optional, p_ok: e.ok, p_used: e.used, p_quota: e.quota });
+  if (error) console.error('email usage not recorded', { code: error.code });
+}
+
+/** Delivery job for the activity summary: only the two service-role queue functions can be called through this. */
 export async function notifyEmailRpc(
   name: (typeof NOTIFY_EMAIL_RPCS)[number],
   args: Record<string, unknown> = {},

@@ -91,6 +91,10 @@ import enSupport from '../../messages/support/en.json';
 import taSupport from '../../messages/support/ta.json';
 import msSupport from '../../messages/support/ms.json';
 import zhSupport from '../../messages/support/zh-Hans.json';
+import enMail from '../../messages/mail/en.json';
+import taMail from '../../messages/mail/ta.json';
+import msMail from '../../messages/mail/ms.json';
+import zhMail from '../../messages/mail/zh-Hans.json';
 import enMkt from '../../messages/mkt/en.json';
 import taMkt from '../../messages/mkt/ta.json';
 import msMkt from '../../messages/mkt/ms.json';
@@ -113,14 +117,14 @@ const merge = (...parts: Tree[]): Tree => {
 };
 
 const BASE_MESSAGES = {
-  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMember, enPublic, enMembership, enReg, enAdminUx, enDirx, enMkt, enPosts, enPostsView, enFeed, enSocial, enSupport),
-  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMember, taPublic, taMembership, taReg, taAdminUx, taDirx, taMkt, taPosts, taPostsView, taFeed, taSocial, taSupport),
-  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMember, msPublic, msMembership, msReg, msAdminUx, msDirx, msMkt, msPosts, msPostsView, msFeed, msSocial, msSupport),
+  en: merge(en, enPartner, enBuyer, enAdmin, enCommon, enSourcing, enRd, enP7User, enP7Admin, enDeals, enMatch, enWork, enGov, enMember, enPublic, enMembership, enReg, enAdminUx, enDirx, enMkt, enPosts, enPostsView, enFeed, enSocial, enSupport, enMail),
+  ta: merge(ta, taPartner, taBuyer, taAdmin, taCommon, taSourcing, taRd, taP7User, taP7Admin, taDeals, taMatch, taWork, taGov, taMember, taPublic, taMembership, taReg, taAdminUx, taDirx, taMkt, taPosts, taPostsView, taFeed, taSocial, taSupport, taMail),
+  ms: merge(ms, msPartner, msBuyer, msAdmin, msCommon, msSourcing, msRd, msP7User, msP7Admin, msDeals, msMatch, msWork, msGov, msMember, msPublic, msMembership, msReg, msAdminUx, msDirx, msMkt, msPosts, msPostsView, msFeed, msSocial, msSupport, msMail),
 } as const;
 
 // Simplified Chinese: translated user-facing namespaces over the English tree, so any key not yet translated (admin screens) falls back to English.
 const ENGLISH = BASE_MESSAGES.en as Tree;
-const ZH_HANS_ONLY = merge(zhHans, zhPartner, zhBuyer, zhCommon, zhSourcing, zhRd, zhP7User, zhDeals, zhMatch, zhWork, zhGov, zhMembership, zhGaps, zhPublic, zhAdminUx, zhDirx, zhMkt, zhPosts, zhPostsView, zhFeed, zhSocial, zhSupport);
+const ZH_HANS_ONLY = merge(zhHans, zhPartner, zhBuyer, zhCommon, zhSourcing, zhRd, zhP7User, zhDeals, zhMatch, zhWork, zhGov, zhMembership, zhGaps, zhPublic, zhAdminUx, zhDirx, zhMkt, zhPosts, zhPostsView, zhFeed, zhSocial, zhSupport, zhMail);
 const ZH_HANS = merge(ENGLISH, ZH_HANS_ONLY);
 export const MESSAGES = { ...BASE_MESSAGES, 'zh-Hans': ZH_HANS } as { en: Tree; ta: Tree; ms: Tree; 'zh-Hans': Tree };
 

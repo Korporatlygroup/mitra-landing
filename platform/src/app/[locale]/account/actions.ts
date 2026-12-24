@@ -5,12 +5,12 @@ import { redirect } from 'next/navigation';
 import { failure, success, type FormState } from '@/lib/form-state';
 import { nonSecretValues, parseForm } from '@/lib/form';
 import { safeRedirectPath } from '@/lib/safe-redirect';
-import { changePasswordSchema, consentSchema, emailNotificationsSchema, localeSchema, marketingSchema, privacyRequestSchema, profileSchema } from '@/lib/schemas';
+import { changePasswordSchema, consentSchema, emailPreferencesSchema, localeSchema, marketingSchema, privacyRequestSchema, profileSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
 import { recordAuthEvent } from '@/server/privileged';
 import { changePassword, signOut, updateProfile } from '@/server/services/auth';
 import { grantConsents } from '@/server/services/consent';
-import { setEmailNotifications, setMarketingConsent, submitPrivacyRequest } from '@/server/services/privacy';
+import { setEmailPreferences, setMarketingConsent, submitPrivacyRequest } from '@/server/services/privacy';
 
 export async function signOutAction(formData: FormData): Promise<void> {
   const locale = localeSchema.catch('en').parse(formData.get('locale'));
@@ -67,16 +67,17 @@ export async function grantConsentAction(_prev: FormState, formData: FormData): 
 }
 
 /** Turns transactional email notifications (enquiries, quotations, requests, sourcing, decisions) on or off. Security emails are not affected. */
-export async function setEmailNotificationsAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  const parsed = parseForm(emailNotificationsSchema, formData);
+export async function setEmailPreferencesAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = parseForm(emailPreferencesSchema, formData);
   if (!parsed.ok) return failure(parsed.errorKey);
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) return failure('unauthenticated');
-  const r = await setEmailNotifications(supabase, parsed.data.notify);
+  const { activity, messages, programmes, frequency } = parsed.data;
+  const r = await setEmailPreferences(supabase, { activity, messages, programmes, frequency });
   if (!r.ok) return failure(r.errorKey);
   revalidatePath(`/${parsed.data.locale}/account`);
-  return success('account.emailNotifSaved');
+  return success('emailPrefs.saved');
 }
 
 /** Turns the optional marketing consent on or off. Never affects access to any feature. */

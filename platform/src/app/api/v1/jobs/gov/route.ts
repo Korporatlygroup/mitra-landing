@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { bearerMatches } from '@/lib/http-safety';
-import { getMailer, MailConfigError } from '@/server/mailer';
+import { MailConfigError } from '@/server/mailer';
+import { getMailer } from '@/server/tracked-mailer';
 import { runNotificationsOnce, type MailerLike } from '@/server/gov/notify';
 import { runNewsDigestOnce } from '@/server/news-digest';
 import { loadAudience } from '@/server/opportunity-distribution';
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
     // Notifications run after monitoring in the same bounded call. Without a configured mailer, in-app delivery still happens.
     let mailer: MailerLike | null = null;
     try {
-      mailer = getMailer();
+      mailer = getMailer(priv.recordEmail, 'optional');
     } catch (err) {
       if (!(err instanceof MailConfigError)) throw err;
     }
@@ -52,7 +53,7 @@ export async function POST(request: NextRequest) {
     // The weekly news digest rides on the same bounded call (at most one email per person per ISO week).
     let audience: ReturnType<typeof loadAudience> | null = null;
     const profilesFor = async (userId: string) => (await (audience ??= loadAudience(priv.opportunityRpc))).filter((b) => b.users.includes(userId)).map((b) => b.profile);
-    const digest = await runNewsDigestOnce({ rpc: priv.govWorkerRpc, mailer, siteUrl: process.env.SITE_URL ?? 'http://127.0.0.1:3000', profilesFor });
+    const digest = await runNewsDigestOnce({ rpc: priv.govWorkerRpc, mailer, room: await priv.emailRoom(), siteUrl: process.env.SITE_URL ?? 'http://127.0.0.1:3000', profilesFor });
     return new Response(JSON.stringify({ ok: true, ...summary, notifications, digest }), { status: 200, headers });
   } catch (err) {
     console.error('gov worker run failed', { name: (err as Error).name });

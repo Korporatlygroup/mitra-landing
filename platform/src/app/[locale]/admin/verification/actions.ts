@@ -7,7 +7,7 @@ import { parseForm } from '@/lib/form';
 import { failure, success, type FormState } from '@/lib/form-state';
 import { decisionSchema, startReviewSchema, uuidSchema } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/server';
-import { getMailer } from '@/server/mailer';
+import { getMailer } from '@/server/tracked-mailer';
 import * as priv from '@/server/privileged';
 import { runScanQueue } from '@/server/scan-queue';
 import { scanBytes, scannerConfigured, scansInSweep } from '@/server/scanner';
@@ -56,7 +56,7 @@ export async function decideAction(_prev: FormState, formData: FormData): Promis
   if (claim) {
     try {
       const recipients = await priv.recipientEmails(claim.org_id);
-      const mailer = getMailer();
+      const mailer = getMailer(priv.recordEmail);
       let failed = 0;
       for (const to of recipients) {
         try {

@@ -90,12 +90,16 @@ describe('Journey E: notifications', () => {
     expect(sent[0]!.text).toMatch(/independent platform/);
     const r4 = await runNotificationsOnce(deps(ok));
     expect(r4.emailJobs).toBe(0);
+    await emit('programme_updated', 4);
+    expect((await runNotificationsOnce(deps(ok))).emailJobs).toBe(0); // at most one programme email a day; the notice is in the app
     expect(sent).toHaveLength(1);
     expect((await sql(`select email_status from public.gov_outbox where programme_id = $1 and version_no = 3`, [progId]))[0]).toMatchObject({ email_status: 'sent' });
   });
 
   it('two overlapping workers deliver one email and one in-app notification (row locks, not luck)', async () => {
     await owner.client.rpc('gov_set_prefs', { p_data: { channel_email: true } });
+    // One programme email a day: the one from the previous case was yesterday.
+    await sql(`update public.gov_outbox set processed_at = now() - interval '25 hours' where user_id = $1 and email_status = 'sent'`, [owner.user.id]);
     const before = (await inApp()).length;
     await emit('programme_updated', 5);
     const sent: { to: string }[] = [];

@@ -19,7 +19,8 @@ import {
   uuidSchema,
 } from '@/lib/schemas';
 import { actionUser } from '@/server/action-user';
-import { getMailer } from '@/server/mailer';
+import { recordEmail } from '@/server/privileged';
+import { getMailer } from '@/server/tracked-mailer';
 import { buildPartnerInviteEmail } from '@/server/partner-invite-email';
 import {
   approvePartner,
@@ -48,7 +49,7 @@ const landOn = (locale: string, path: string, key: string): never => redirect(`/
 /** Mails the owner invitation. The token never leaves the server: it is not returned, stored or logged. */
 async function mailOwnerInvite(args: { to: string; orgName: string; locale: string; token: string }): Promise<boolean> {
   try {
-    await getMailer().send(buildPartnerInviteEmail({ ...args, siteUrl: getSiteUrl() }));
+    await getMailer(recordEmail).send(buildPartnerInviteEmail({ ...args, siteUrl: getSiteUrl() }));
     return true;
   } catch (e) {
     console.error('partner invitation email failed', e instanceof Error ? e.name : 'error');

@@ -71,6 +71,9 @@ describe('privileged (service-role) boundary', () => {
       'completeMessageAttachmentPurge',
       'signedObjectUrl',
       // Phase 7: monitoring worker (whitelisted RPCs only)
+      // Daily email budget: read the room, count a send
+      'emailRoom',
+      'recordEmail',
       'notifyEmailRpc',
       'govWorkerRpc',
       // Help & Feedback (migration 430): files, scans and the support email queue (three whitelisted RPCs only)
