@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation';
 import ActionForm from '@/components/ActionForm';
 import { SelectField, TextArea } from '@/components/Field';
 import ListingView from '@/components/ListingView';
+import BusinessUpdates from '@/components/posts/BusinessUpdates';
+import FollowButton from '@/components/posts/FollowButton';
+import { getBusinessFollow, getPostSocial, getPublicPosts } from '@/server/services/posts';
 import EnquiryDialog from '@/components/public/EnquiryDialog';
 import Icon from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
@@ -39,7 +42,8 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
   const r = await getListing(supabase, slug);
   if (!r.ok) notFound();
   const b = r.data;
-  const [{ data: publishedReviews }, products, media] = await Promise.all([supabase.rpc('list_published_business_reviews', { p_slug: slug }), listPublicProducts(supabase, slug), publicMedia(supabase, [slug])]);
+  const [{ data: publishedReviews }, products, media, posts] = await Promise.all([supabase.rpc('list_published_business_reviews', { p_slug: slug }), listPublicProducts(supabase, slug), publicMedia(supabase, [slug]), getPublicPosts(supabase, slug)]);
+  const [follow, social] = await Promise.all([getBusinessFollow(supabase, slug), getPostSocial(supabase, posts.ok ? posts.data.posts.map((p) => p.id) : [])]);
 
   const memberships = user ? await listMyMemberships(supabase, user.id) : [];
   const orgs = eligibleBuyerOrgs(memberships);
@@ -82,8 +86,24 @@ export default async function ListingPage({ params, searchParams }: { params: Pr
             {t('dir2.back')}
           </Link>
         }
-        actions={<EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} autoOpen={ask} />}
+        actions={
+          <>
+            <EnquiryDialog slug={slug} name={b.name} accepting={b.accepting_requests} signedIn={Boolean(user)} orgs={orgs.map((m) => ({ id: m.org.id, name: m.org.name }))} autoOpen={ask} />
+            {!follow.ok ? null : follow.data.own ? (
+              <span className="mut follow-count" data-testid="follower-count">
+                {t('social.followers', { n: follow.data.followers })}
+              </span>
+            ) : (
+              <FollowButton slug={slug} initial={follow.data.following} followers={follow.data.followers} signedIn={Boolean(user)} showCount />
+            )}
+          </>
+        }
         reviews={reviewList}
+        updates={
+          posts.ok && posts.data.posts.length > 0 ? (
+            <BusinessUpdates slug={slug} business={posts.data.business} initial={posts.data.posts} total={posts.data.total} accepting={b.accepting_requests} signedIn={Boolean(user)} social={social.ok ? social.data : {}} />
+          ) : undefined
+        }
       />
 
       <section aria-labelledby="rep-h" className="wide" style={{ marginTop: 28 }}>

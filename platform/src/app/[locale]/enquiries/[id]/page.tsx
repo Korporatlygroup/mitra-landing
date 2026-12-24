@@ -144,7 +144,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
 
           <p className="mut dpanel-help"><strong>{d('helpLinks')}</strong><br />
             {p.seller_slug ? <><Link href={`/directory/${p.seller_slug}`} locale={locale}>{d('verifyLink')}</Link><br /></> : null}
-            <Link href="/complaints" locale={locale}>{d('reportLink')}</Link></p>
+            <Link href="/support/new?type=complaint&area=messaging" locale={locale}>{d('reportLink')}</Link></p>
           <DealSidebar db={db} enquiryId={id} side={p.you_are} />
         </DetailsPanel>
       </DealWorkspace>

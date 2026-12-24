@@ -1,5 +1,6 @@
 import { deliveryPlace } from '@/lib/request-place';
 import { getFormatter, getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import RecentActivity from '@/components/deals/RecentActivity';
 import StatusBadge from '@/components/shared/StatusBadge';
 import Icon from '@/components/ui/Icon';
@@ -27,6 +28,8 @@ interface Props {
   org: { id: string; name: string };
   isStaff: boolean;
   adminWaiting: number;
+  /** The community feed: the main column. The dashboard sits beside it, or after it on narrow screens. */
+  feed: ReactNode;
 }
 
 /**
@@ -34,7 +37,7 @@ interface Props {
  * quotations or agreements exist) sees the work waiting: enquiries, conversations, quotations, agreements, opportunities, activity and
  * next actions. Every figure is a count of stored rows the member may read, and a tile is only shown when it has something to count.
  */
-export default async function BusinessDashboard({ locale, db, userId, userName, org, isStaff, adminWaiting }: Props) {
+export default async function BusinessDashboard({ locale, db, userId, userName, org, isStaff, adminWaiting, feed }: Props) {
   const t = await getTranslations({ locale });
   const fmt = await getFormatter({ locale });
   const u = (k: string, v?: Record<string, string | number>) => t(`uiBiz.home.${k}`, v);
@@ -153,10 +156,21 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
     </div>
   );
 
+  const layout = (side: ReactNode) => (
+    <div className="wide biz-dash">
+      {header}
+      <div className="home-cols">
+        <div className="home-main">{feed}</div>
+        <aside className="home-side" id="home-side" data-testid="home-side" aria-label={t('feed.side')}>
+          {side}
+        </aside>
+      </div>
+    </div>
+  );
+
   if (!established) {
-    return (
-      <div className="wide biz-dash">
-        {header}
+    return layout(
+      <>
         {panel}
         {tasks.some((x) => x.key === 'info') ? (
           <p className="banner" role="note">
@@ -173,13 +187,12 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
             <span className="mut">{t('deals.homeDealsText')}</span>
           </Link>
         </div>
-      </div>
+      </>,
     );
   }
 
-  return (
-    <div className="wide biz-dash">
-      {header}
+  return layout(
+    <>
       {checklist && !checklist.complete ? panel : null}
       {tiles.length > 0 || showMedianReply(m) ? (
         <section aria-label={u('numbersLabel')} className="biz-tiles">
@@ -334,6 +347,6 @@ export default async function BusinessDashboard({ locale, db, userId, userName, 
         </aside>
       </div>
       {checklist?.complete ? panel : null}
-    </div>
+    </>,
   );
 }

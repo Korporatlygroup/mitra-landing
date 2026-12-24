@@ -2,7 +2,7 @@
 // NEXT_PUBLIC_* values are inlined into the bundle, so a build made with the local development stack's URL or the wrong
 // project would ship to the Worker. Process environment variables win over .env files, so set them in the shell
 // (see docs/cloudflare-deployment-runbook.md). Usage: node scripts/cf-build.mjs staging
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
 const STAGING_REF = 'udxzukodfqjzdukweygy'; // Supabase project mitra-staging
@@ -38,7 +38,9 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`cf-build: building for ${target} against ${expected}`);
-const r = spawnSync('npx opennextjs-cloudflare build', { stdio: 'inherit', shell: true, env: process.env });
+// The version shown in Help & Feedback reports.
+const release = execFileSync('git', ['rev-parse', '--short=8', 'HEAD'], { encoding: 'utf8' }).trim();
+const r = spawnSync('npx opennextjs-cloudflare build', { stdio: 'inherit', shell: true, env: { ...process.env, NEXT_PUBLIC_RELEASE: release } });
 if (r.status !== 0) process.exit(r.status ?? 1);
 
 // After the build: the baked environment may contain NEXT_PUBLIC_* values only.

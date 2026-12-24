@@ -209,7 +209,7 @@ export async function auditCount(action: string, orgId: string): Promise<number>
 export interface Reviewer extends TestUser {
   secret: string | null;
 }
-export async function createReviewer(role: 'admin_review' | 'admin_ops' | 'admin_super' = 'admin_review', prefix = 'rev'): Promise<Reviewer> {
+export async function createReviewer(role: 'admin_review' | 'admin_ops' | 'admin_super' | 'admin_support' = 'admin_review', prefix = 'rev'): Promise<Reviewer> {
   const u = await createUser(`${prefix}-${role}`, { name: `Reviewer ${uniq(prefix)}` });
   await addMitraMember(u.id, role);
   return { ...u, secret: null };

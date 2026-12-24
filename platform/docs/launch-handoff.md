@@ -112,8 +112,8 @@ Branch `feat/billplz-payments`. **Off by default:** nothing changes for free use
 - The membership record isn't read by any feature yet. Nothing is restricted for unpaid users.
 
 **Migration and rollback:**
-- Migration: `20260701000430_payments.sql`. Rollback: `supabase/rollback/000430_down.sql`. Test: `55_payments.test.sql`.
-- **Roll back 400 first**, then the earlier ones in reverse order (390, 380, 370, 360, 334, 333, 332, 331).
+- Migration: `20260701000440_payments.sql`. Rollback: `supabase/rollback/000440_down.sql`. Test: `55_payments.test.sql`.
+- **Roll back 440 first**, then the earlier ones in reverse order (430, 420, 410, 400, 390, 380, 370, 360, 334, 333, 332, 331).
 - The rollback drops all payment rows: export them first if any real payment exists.
 
 ## 7. Notes

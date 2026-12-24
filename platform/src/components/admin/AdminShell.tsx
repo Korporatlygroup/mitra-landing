@@ -9,6 +9,7 @@ import { listListingQueue } from '@/server/services/directory';
 import { adminListProducts } from '@/server/services/biz-products';
 import { listMyMemberships } from '@/server/services/orgs';
 import { getOptionalUser } from '@/server/session';
+import { adminOpenTicketCount } from '@/server/services/support';
 import { queueCounts } from '@/server/services/verification';
 import AdminSide from './AdminSide';
 import AdminNav, { type AdminGroup } from './AdminNav';
@@ -21,7 +22,7 @@ export default async function AdminShell({ locale, children }: { locale: string;
   if (!memberships.some((m) => m.org.type === 'mitra')) return <>{children}</>;
   const t = await getTranslations({ locale });
 
-  const [verif, listings, products] = await Promise.all([queueCounts(supabase).catch(() => ({}) as Record<string, number>), listListingQueue(supabase, 'pending').catch(() => []), adminListProducts(supabase, 'in_review')]);
+  const [verif, listings, products, tickets] = await Promise.all([queueCounts(supabase).catch(() => ({}) as Record<string, number>), listListingQueue(supabase, 'pending').catch(() => []), adminListProducts(supabase, 'in_review'), adminOpenTicketCount(supabase)]);
   const waiting = (verif.submitted ?? 0) + (verif.in_review ?? 0);
   const a = (k: string) => t(`adm.${k}`);
 
@@ -38,6 +39,7 @@ export default async function AdminShell({ locale, children }: { locale: string;
       key: 'review',
       label: a('gReview'),
       items: [
+        { key: 'support', href: '/admin/support', label: a('support'), icon: 'message', match: ['/admin/support'], count: tickets || undefined },
         { key: 'verification', href: '/admin/verification', label: a('verification'), icon: 'shield', match: ['/admin/verification'], count: waiting || undefined },
         { key: 'listings', href: '/admin/listings', label: a('listings'), icon: 'store', match: ['/admin/listings'], count: listings.length || undefined },
         { key: 'issues', href: '/admin/issues', label: a('orderIssues'), icon: 'flag', match: ['/admin/issues'] },
@@ -58,6 +60,7 @@ export default async function AdminShell({ locale, children }: { locale: string;
       key: 'content',
       label: a('gContent'),
       items: [
+        { key: 'posts', href: '/admin/posts', label: a('posts'), icon: 'message', match: ['/admin/posts'] },
         { key: 'programmes', href: '/admin/business-help', label: a('programmes'), icon: 'target', match: ['/admin/business-help'] },
         { key: 'news', href: '/admin/news', label: a('news'), icon: 'news', match: ['/admin/news'] },
       ],

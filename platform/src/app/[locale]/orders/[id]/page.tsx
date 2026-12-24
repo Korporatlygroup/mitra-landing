@@ -161,7 +161,7 @@ export default async function OrderPage({ params }: { params: Promise<{ locale: 
                 return m.action === 'dispute' ? <details key={m.action} className="dorder-issue"><summary className="btn btn-secondary">{d('act_dispute')}</summary>{form}</details> : form;
               })}
             </div>
-            <p className="mut dorder-help"><Link href="/complaints" locale={locale}>{d('reportLink')}</Link></p>
+            <p className="mut dorder-help"><Link href="/support/new?type=complaint&area=quotations" locale={locale}>{d('reportLink')}</Link></p>
           </section>
 
           {side === 'seller' && o.status === 'agreed' && !o.terms_locked ? (

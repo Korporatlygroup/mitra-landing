@@ -211,7 +211,7 @@ select is((select count(*)::int from pg_constraint c
                                  'public.business_listings'::regclass, 'public.business_profiles'::regclass)
              ),
           0, 'E0 no foreign key from a public table to organisations, users, enquiries or requests blocks deletion (NO ACTION / RESTRICT)');
--- E0f: the agreements tables (000231) and the Billplz payments table (000430, payment records are kept on purpose) are the ONLY known exceptions to E0. They are pinned exactly, so this test fails the moment they change or any other
+-- E0f: the agreements tables (000231) and the Billplz payments table (000440, payment records are kept on purpose) are the ONLY known exceptions to E0. They are pinned exactly, so this test fails the moment they change or any other
 -- table joins them. This is a tracked open issue (privacy erasure of agreements needs a policy decision), not a pass: remove E0f and the E0 exclusion when it is decided.
 select is((select array_agg(c.conrelid::regclass::text || '.' || c.conname order by c.conname) from pg_constraint c
            where c.contype = 'f' and c.connamespace = 'public'::regnamespace and c.confdeltype in ('a', 'r') and c.conrelid in ('public.orders'::regclass, 'public.deal_events'::regclass, 'public.payments'::regclass)),

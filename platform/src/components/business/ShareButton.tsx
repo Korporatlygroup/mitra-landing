@@ -5,12 +5,12 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 /** Shares the public page: the phone's share sheet where there is one, otherwise the address is copied. */
-export default function ShareButton({ title }: { title: string }) {
+export default function ShareButton({ title, path }: { title: string; path?: string }) {
   const t = useTranslations();
   const [note, setNote] = useState<'copied' | 'failed' | null>(null);
   const share = async () => {
     setNote(null);
-    const url = window.location.origin + window.location.pathname;
+    const url = window.location.origin + (path ?? window.location.pathname);
     try {
       if (navigator.share) return await navigator.share({ title, url });
       await navigator.clipboard.writeText(url);

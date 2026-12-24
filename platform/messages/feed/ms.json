@@ -1,0 +1,35 @@
+{
+  "feed": {
+    "title": "Suapan komuniti",
+    "composerLabel": "Kongsi kemas kini",
+    "prompt": "Apa yang baharu di {name}?",
+    "noBusiness": "Mahu berkongsi kemas kini dengan pelanggan? Daftarkan perniagaan anda dahulu.",
+    "createBusiness": "Daftarkan perniagaan saya",
+    "jump": "Pergi ke papan pemuka anda",
+    "side": "Papan pemuka anda",
+    "tabsLabel": "Pilih hantaran yang ingin dilihat",
+    "loading": "Memuatkan hantaran…",
+    "loadFailed": "Hantaran tidak dapat dimuatkan. Sila cuba lagi.",
+    "retry": "Cuba lagi",
+    "showMore": "Tunjukkan lagi",
+    "browse": "Lihat perniagaan",
+    "hint": {
+      "photo": "Foto",
+      "video": "Klip video",
+      "document": "Dokumen"
+    },
+    "tabs": {
+      "latest": "Terkini",
+      "following": "Diikuti",
+      "saved": "Disimpan"
+    },
+    "empty": {
+      "latestTitle": "Belum ada hantaran",
+      "latestText": "Kemas kini daripada perniagaan di INOK akan muncul di sini.",
+      "followingTitle": "Tiada apa-apa daripada perniagaan yang anda ikuti",
+      "followingText": "Ikuti sebuah perniagaan untuk melihat kemas kininya di sini.",
+      "savedTitle": "Tiada hantaran disimpan",
+      "savedText": "Simpan hantaran untuk mencarinya semula di sini."
+    }
+  }
+}
