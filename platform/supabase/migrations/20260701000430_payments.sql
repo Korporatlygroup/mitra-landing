@@ -2,7 +2,7 @@
 -- A payment row is created pending by a business owner or manager. A paid membership is written ONLY by
 -- public.service_payment_callback, which the app calls after it has verified the Billplz X Signature.
 -- The amount charged comes from this migration's price map, never from the browser.
--- Rollback: supabase/rollback/000400_down.sql.
+-- Rollback: supabase/rollback/000430_down.sql.
 
 create table public.payments (
   id uuid primary key default gen_random_uuid(),

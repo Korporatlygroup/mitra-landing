@@ -1,4 +1,4 @@
--- ROLLBACK for 20260701000400_payments.sql. NOT a migration (kept outside supabase/migrations).
+-- ROLLBACK for 20260701000430_payments.sql. NOT a migration (kept outside supabase/migrations).
 -- Run it before rolling back 390, 380, 370, 360, 334, 333, 332, 331.
 -- DESTRUCTIVE: drops every payment and paid-membership row. Export both tables first if any real payment exists.
 drop function if exists public.service_payment_callback(text, boolean, text, integer, timestamptz, jsonb);
