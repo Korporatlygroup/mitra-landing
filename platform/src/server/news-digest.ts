@@ -18,6 +18,8 @@ export interface DigestDeps {
   mailer: MailerLike | null;
   siteUrl: string;
   now?: Date;
+  /** How many optional emails the daily budget still allows. */
+  room?: number;
   /** The business answers of one reader, for opportunities that state provider conditions. */
   profilesFor?: (userId: string) => Promise<AssistanceProfile[]>;
 }
@@ -86,7 +88,7 @@ export async function runNewsDigestOnce(deps: DigestDeps): Promise<DigestSummary
   const list = (cand.data ?? []) as Candidate[];
   out.candidates = list.length;
   for (const c of list) {
-    if (out.sent + out.failed >= MAX_PER_RUN) break;
+    if (out.sent + out.failed >= Math.min(MAX_PER_RUN, deps.room ?? MAX_PER_RUN)) break; // the rest waits for a later run
     if (c.topics.length === 0) {
       out.skippedNoPosts++;
       continue;

@@ -1,19 +1,20 @@
 import type { NextRequest } from 'next/server';
 import { bearerMatches } from '@/lib/http-safety';
-import { getMailer, MailConfigError } from '@/server/mailer';
+import { runActivitySummariesOnce } from '@/server/activity-summary';
+import { MailConfigError } from '@/server/mailer';
 import type { MailerLike } from '@/server/gov/notify';
 import { announceOpportunities } from '@/server/opportunity-distribution';
 import * as priv from '@/server/privileged';
 import { runSupportEmailsOnce } from '@/server/support-email';
-import { runNotificationEmailsOnce } from '@/server/transactional-email';
+import { getMailer } from '@/server/tracked-mailer';
 
 export const dynamic = 'force-dynamic';
-// One bounded batch per call (at most 25 emails). Started by the Cron Trigger every two minutes; overlapping runs are safe (row locks).
+// One bounded batch per call (at most 10 support emails and 10 summaries). Started by the Cron Trigger every two minutes; overlapping runs are safe (row locks).
 export const maxDuration = 60;
 
 const headers = { 'Cache-Control': 'no-store', 'Content-Type': 'application/json' };
 
-/** Transactional notification email run. Disabled (404) without CRON_SECRET; otherwise needs `Authorization: Bearer ${CRON_SECRET}`. */
+/** Support email and activity summary run. Disabled (404) without CRON_SECRET; otherwise needs `Authorization: Bearer ${CRON_SECRET}`. */
 export async function POST(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return new Response(JSON.stringify({ ok: false }), { status: 404, headers });
@@ -21,8 +22,10 @@ export async function POST(request: NextRequest) {
     return new Response(JSON.stringify({ ok: false }), { status: 401, headers: { ...headers, 'WWW-Authenticate': 'Bearer' } });
   }
   let mailer: MailerLike | null = null;
+  let optional: MailerLike | null = null;
   try {
-    mailer = getMailer();
+    mailer = getMailer(priv.recordEmail);
+    optional = getMailer(priv.recordEmail, 'optional');
   } catch (err) {
     if (!(err instanceof MailConfigError)) throw err;
   }
@@ -36,10 +39,10 @@ export async function POST(request: NextRequest) {
     return null;
   });
   try {
-    const summary = await runNotificationEmailsOnce({ rpc: priv.notifyEmailRpc, mailer, siteUrl });
+    const summary = await runActivitySummariesOnce({ rpc: priv.notifyEmailRpc, mailer: optional, siteUrl });
     return new Response(JSON.stringify({ ok: true, reminders, opportunities, support, ...summary }), { status: 200, headers });
   } catch (err) {
-    console.error('notification email run failed', { name: (err as Error).name });
+    console.error('activity summary run failed', { name: (err as Error).name });
     return new Response(JSON.stringify({ ok: false }), { status: 500, headers });
   }
 }

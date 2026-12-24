@@ -1,0 +1,25 @@
+{
+  "emailPrefs": {
+    "intro": "Everything still shows in the app straight away. These emails are only for things you have not opened after an hour.",
+    "activity": {
+      "title": "Business activity summaries",
+      "text": "Quotations, agreements, requests and approvals waiting for you"
+    },
+    "messages": {
+      "title": "Unread message reminders",
+      "text": "Messages and enquiries you have not read"
+    },
+    "programmes": {
+      "title": "Government programme reminders",
+      "text": "Dates and changes for programmes you saved"
+    },
+    "frequency": {
+      "title": "How often",
+      "text": "All your activity comes in one summary email",
+      "daily": "At most once a day",
+      "weekly": "At most once a week"
+    },
+    "always": "Sign-in, password, security, invitation and support emails are always sent.",
+    "saved": "Your email choices were saved."
+  }
+}

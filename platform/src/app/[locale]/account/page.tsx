@@ -18,8 +18,9 @@ import { hasCurrentConsents } from '@/server/services/consent';
 import { getMfaStatus } from '@/server/services/mfa';
 import { requireSession } from '@/server/session';
 import { getWorkspace } from '@/server/workspace';
-import { hasEmailNotifications, hasMarketingConsent, listMyPrivacyRequests, PRIVACY_REQUEST_TYPES } from '@/server/services/privacy';
-import { changePasswordAction, grantConsentAction, setEmailNotificationsAction, setMarketingAction, signOutAction, submitPrivacyRequestAction, updateProfileAction } from './actions';
+import EmailPreferencesForm from '@/components/account/EmailPreferencesForm';
+import { getEmailPreferences, hasMarketingConsent, listMyPrivacyRequests, PRIVACY_REQUEST_TYPES } from '@/server/services/privacy';
+import { changePasswordAction, grantConsentAction, setEmailPreferencesAction, setMarketingAction, signOutAction, submitPrivacyRequestAction, updateProfileAction } from './actions';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return pageTitle((await params).locale, 'uiNav.settings.title');
@@ -66,12 +67,12 @@ export default async function AccountPage({
   const mb = await getTranslations({ locale, namespace: 'membershipBilling' });
   const c = await getTranslations({ locale, namespace: 'consent' });
   const signup = await getTranslations({ locale, namespace: 'signup' });
-  const [mfa, consented, marketing, myRequests, emailNotif, ws] = await Promise.all([
+  const [mfa, consented, marketing, myRequests, emailPrefs, ws] = await Promise.all([
     getMfaStatus(s.supabase),
     hasCurrentConsents(s.supabase, s.user.id),
     hasMarketingConsent(s.supabase, s.user.id),
     listMyPrivacyRequests(s.supabase),
-    hasEmailNotifications(s.supabase, s.user.id),
+    getEmailPreferences(s.supabase, s.user.id),
     getWorkspace(),
   ]);
   const next = safeRedirectPath(typeof sp.next === 'string' ? sp.next : null, '');
@@ -246,7 +247,7 @@ export default async function AccountPage({
                 <h3 id="en-h" style={{ margin: 0 }}>
                   {u('emailGroup')}
                 </h3>
-                <SwitchSettingForm action={setEmailNotificationsAction} id="notify" name="notify" title={t('emailNotifTitle')} description={t('emailNotifIntro')} saved={emailNotif} hidden={{ locale }} />
+                <EmailPreferencesForm key={JSON.stringify(emailPrefs)} action={setEmailPreferencesAction} saved={emailPrefs} locale={locale} />
                 <SwitchSettingForm action={setMarketingAction} id="marketing" name="marketing" title={t('marketingTitle')} description={t('marketingIntro')} saved={marketing} hidden={{ locale }} />
               </section>
               <SettingsLinks

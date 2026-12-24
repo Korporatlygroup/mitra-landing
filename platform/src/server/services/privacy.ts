@@ -1,3 +1,4 @@
+import type { EmailPreferences } from '@/lib/email-preferences';
 import { failFrom, ok, type Db, type Result } from './result';
 
 export const PRIVACY_REQUEST_TYPES = ['access', 'correction', 'deletion', 'portability', 'consent_withdrawal', 'complaint', 'other'] as const;
@@ -24,15 +25,26 @@ export async function hasMarketingConsent(supabase: Db, userId: string): Promise
   return (data ?? []).length > 0;
 }
 
-/** Transactional email notifications are ON unless the person switched them off (no row means on). */
-export async function hasEmailNotifications(supabase: Db, userId: string): Promise<boolean> {
-  const { data } = await supabase.from('email_preferences').select('transactional').eq('user_id', userId).maybeSingle();
-  return data ? data.transactional === true : true;
+/** Summaries and message reminders are on unless the person switched them off (no row means on); programme reminders are off until chosen. */
+export async function getEmailPreferences(supabase: Db, userId: string): Promise<EmailPreferences> {
+  const [mail, gov] = await Promise.all([
+    supabase.from('email_preferences').select('transactional, messages, frequency').eq('user_id', userId).maybeSingle(),
+    supabase.rpc('gov_get_prefs'),
+  ]);
+  const p = mail.data;
+  return {
+    activity: p ? p.transactional === true : true,
+    messages: p ? p.messages === true : true,
+    programmes: (gov.data as { channel_email?: unknown } | null)?.channel_email === true,
+    frequency: p?.frequency === 'weekly' ? 'weekly' : 'daily',
+  };
 }
 
-export async function setEmailNotifications(supabase: Db, on: boolean): Promise<Result<null>> {
-  const { error } = await supabase.rpc('set_email_notifications', { p_on: on });
-  return error ? failFrom(error) : ok(null);
+export async function setEmailPreferences(supabase: Db, p: EmailPreferences): Promise<Result<null>> {
+  const { error } = await supabase.rpc('set_email_preferences', { p_activity: p.activity, p_messages: p.messages, p_frequency: p.frequency });
+  if (error) return failFrom(error);
+  const gov = await supabase.rpc('gov_set_prefs', { p_data: { channel_email: p.programmes } });
+  return gov.error ? failFrom(gov.error) : ok(null);
 }
 
 export async function setMarketingConsent(supabase: Db, on: boolean): Promise<Result<null>> {

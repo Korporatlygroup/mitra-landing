@@ -1,0 +1,25 @@
+{
+  "emailPrefs": {
+    "intro": "Semuanya masih dipaparkan dalam aplikasi serta-merta. E-mel ini hanya untuk perkara yang belum anda buka selepas sejam.",
+    "activity": {
+      "title": "Ringkasan aktiviti perniagaan",
+      "text": "Sebut harga, perjanjian, permintaan dan kelulusan yang menunggu anda"
+    },
+    "messages": {
+      "title": "Peringatan mesej belum dibaca",
+      "text": "Mesej dan pertanyaan yang belum anda baca"
+    },
+    "programmes": {
+      "title": "Peringatan program kerajaan",
+      "text": "Tarikh dan perubahan bagi program yang anda simpan"
+    },
+    "frequency": {
+      "title": "Kekerapan",
+      "text": "Semua aktiviti anda dihantar dalam satu e-mel ringkasan",
+      "daily": "Paling banyak sekali sehari",
+      "weekly": "Paling banyak sekali seminggu"
+    },
+    "always": "E-mel log masuk, kata laluan, keselamatan, jemputan dan sokongan sentiasa dihantar.",
+    "saved": "Pilihan e-mel anda telah disimpan."
+  }
+}

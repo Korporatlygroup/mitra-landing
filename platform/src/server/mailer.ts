@@ -18,8 +18,9 @@ export interface Mailer {
 
 /** Thrown when Resend refuses or cannot be reached. Carries only a status code, never the response body or the message. */
 export class MailSendError extends Error {
-  constructor(public readonly status: number) {
-    super(`resend_${status}`);
+  /** `quota`: the account's daily or monthly limit is used up (not the short per-second limit, which is also a 429). */
+  constructor(public readonly status: number, public readonly quota = false) {
+    super(quota ? 'quota_exceeded' : `resend_${status}`);
     this.name = 'MailSendError';
   }
 }
@@ -63,7 +64,7 @@ const DEFAULT_RESEND_FROM = 'INOK <no-reply@mail.inok.my>';
  * Resend over HTTPS (works on Workers; no raw TCP). The key is a server-side secret and is only ever sent in the Authorization header.
  * The sender must belong to the verified `mail.inok.my` domain; MAIL_FROM overrides the default.
  */
-export function createResendMailer(env: Record<string, string | undefined> = process.env, fetchImpl: typeof fetch = fetch): Mailer {
+export function createResendMailer(env: Record<string, string | undefined> = process.env, fetchImpl: typeof fetch = fetch, onUsed?: (used: number) => void): Mailer {
   const key = env.RESEND_API_KEY;
   if (!key) throw new MailConfigError('RESEND_API_KEY is not configured');
   const from = env.MAIL_FROM || DEFAULT_RESEND_FROM;
@@ -84,14 +85,15 @@ export function createResendMailer(env: Record<string, string | undefined> = pro
       } catch {
         throw new MailSendError(0);
       }
-      if (!res.ok) throw new MailSendError(res.status);
+      // Free plans report how many emails the whole account used today, other applications included.
+      const used = Number.parseInt(res.headers.get('x-resend-daily-quota') ?? '', 10);
+      if (used >= 0) onUsed?.(used);
+      if (!res.ok) {
+        const reason = res.status === 429 ? ((await res.json().catch(() => null)) as { name?: unknown } | null)?.name : null;
+        throw new MailSendError(res.status, reason === 'daily_quota_exceeded' || reason === 'monthly_quota_exceeded');
+      }
       const body = (await res.json().catch(() => null)) as { id?: unknown } | null;
       return typeof body?.id === 'string' ? body.id : undefined;
     },
   };
-}
-
-/** Resend when its key is configured, otherwise SMTP (local development and tests). */
-export function getMailer(): Mailer {
-  return process.env.RESEND_API_KEY ? createResendMailer() : createSmtpMailer();
 }

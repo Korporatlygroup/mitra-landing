@@ -48,37 +48,42 @@ export async function runNotificationsOnce(deps: NotifyDeps): Promise<NotifySumm
   if (disp.error) throw new Error(`dispatch: ${disp.error.message}`);
   const jobs = (disp.data ?? []) as EmailJob[];
   out.emailJobs = jobs.length;
-  for (const job of jobs) {
+  // Everything for one person goes into one email.
+  const byPerson = new Map<string, EmailJob[]>();
+  for (const job of jobs) byPerson.set(job.email, [...(byPerson.get(job.email) ?? []), job]);
+  for (const [email, list] of byPerson) {
+    const mark = async (accepted: boolean, error?: string) => {
+      for (const job of list) await deps.rpc('gov_mark_email', { p_outbox: job.outbox_id, p_accepted: accepted, ...(error ? { p_error: error } : {}) });
+    };
     if (!deps.mailer) {
       out.email_unavailable = true;
-      await deps.rpc('gov_mark_email', { p_outbox: job.outbox_id, p_accepted: false, p_error: 'mailer_not_configured' });
+      await mark(false, 'mailer_not_configured');
       continue;
     }
     // No token means the address bounced or complained: nothing more is sent to it.
-    const recipient = await deps.rpc('email_recipient', { p_email: job.email });
+    const recipient = await deps.rpc('email_recipient', { p_email: email });
     if (recipient.error || typeof recipient.data !== 'string') {
-      await deps.rpc('gov_mark_email', { p_outbox: job.outbox_id, p_accepted: false, p_error: 'recipient_suppressed' });
+      await mark(false, 'recipient_suppressed');
       out.emailsFailed += 1;
       continue;
     }
     const stop = unsubscribeUrls(deps.siteUrl, recipient.data);
     try {
       await deps.mailer.send({
-        to: job.email,
+        to: email,
         headers: stop.headers,
-        idempotencyKey: `gov:${job.outbox_id}`,
+        idempotencyKey: `gov:${list.map((j) => j.outbox_id).sort()[0]}:${list.length}`,
         subject: 'INOK: an update about business help',
         text:
-          `${BODY[job.category] ?? 'There is an update'}.\n\n${job.programme_name}\n` +
-          `${deps.siteUrl}/en/business-help/${job.programme_slug}\n\n` +
+          list.map((j) => `${BODY[j.category] ?? 'There is an update'}.\n\n${j.programme_name}\n${deps.siteUrl}/en/business-help/${j.programme_slug}\n\n`).join('') +
           'INOK is an independent platform. It is not a government agency and cannot apply on your behalf. ' +
           'Check requirements and apply only on the official agency channel.\n\n' +
           `You can change these emails in your notification settings, or stop them here: ${stop.page}`,
       });
-      await deps.rpc('gov_mark_email', { p_outbox: job.outbox_id, p_accepted: true });
+      await mark(true);
       out.emailsAccepted += 1;
     } catch (err) {
-      await deps.rpc('gov_mark_email', { p_outbox: job.outbox_id, p_accepted: false, p_error: `send_failed:${(err as Error).name}`.slice(0, 200) });
+      await mark(false, `send_failed:${(err as Error).name}`.slice(0, 200));
       out.emailsFailed += 1;
     }
   }
