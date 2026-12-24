@@ -32,11 +32,12 @@
   .feed-item { animation: feed-in 260ms ease-out both; }
   .feed-prompt, .feed-hints button, .feed-tabs [role='tab'] { transition: border-color 0.15s, background-color 0.15s, color 0.15s; }
 }
-@keyframes feed-in { from { opacity: 0; transform: translateY(8px); } }
+/* Movement only: fading would make the text too faint to read while it runs. */
+@keyframes feed-in { from { transform: translateY(8px); } }
 
 /* The dashboard in its narrow column: one column, tighter cards, nothing removed. */
 .home-side .biz-dash-split { grid-template-columns: minmax(0, 1fr); }
-.home-side .acard, .home-side .dcard, .home-side .ocard, .home-side .ncard, .home-side .lcard { padding: 14px; min-width: 0; }
+.home-side .acard, .home-side .dcard, .home-side .ocard, .home-side .ncard:not(.icard), .home-side .lcard { padding: 14px; min-width: 0; }
 .home-side .xgrid { gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .home-side .home-search { flex-wrap: wrap; padding: 8px 10px; }
 .home-side .home-search input { flex: 1 1 calc(100% - 44px); }
@@ -48,8 +49,6 @@
 }
 /* Long Malay and Tamil labels wrap inside the narrow column instead of widening the page. */
 .home-side .btn { max-width: 100%; white-space: normal; text-align: center; }
-.home-side :is(.row, .acard, .dcard, .ncard) { flex-wrap: wrap; min-width: 0; }
-.home-side :is(.row, .acard, .dcard, .ncard) > * { min-width: 0; max-width: 100%; }
 .home-side .biz-setup li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 .home-side .biz-setup .biz-step-text { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
-.home-side .biz-setup .btn { max-width: 100%; white-space: normal; height: auto; text-align: center; }
+.home-side .biz-setup .btn { margin-left: 0; max-width: 100%; white-space: normal; height: auto; text-align: center; }
