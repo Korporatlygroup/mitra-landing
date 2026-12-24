@@ -78,6 +78,7 @@
 }
 
 .post-head-action { margin-inline-start: auto; }
+.feed-own { display: flex; gap: 8px; }
 @media (max-width: 480px) {
   /* Two by two, so long Tamil and Malay labels never break mid-word. */
   .post-bar { display: grid; grid-template-columns: 1fr 1fr; }

@@ -9,9 +9,9 @@
     "emptyTitle": "No posts yet",
     "emptyText": "Share news, photos, a video or a document with your customers.",
     "hiddenNote": "INOK has hidden this post. Reason:",
-    "removeTitle": "Remove this post?",
-    "removeText": "The post and its files will be removed. You cannot undo this.",
-    "removeYes": "Yes, remove",
+    "removeTitle": "Delete this post?",
+    "removeText": "The post and its files will be deleted. You cannot undo this.",
+    "removeYes": "Yes, delete",
     "status": {
       "draft": "Draft",
       "published": "Published",
@@ -27,14 +27,14 @@
       "unpublish": "Unpublish",
       "pin": "Pin to top",
       "unpin": "Unpin",
-      "remove": "Remove"
+      "remove": "Delete"
     },
     "done": {
       "draft": "Draft saved.",
       "changes": "Your changes are saved.",
       "publish": "Your post is published.",
       "unpublish": "The post is no longer public.",
-      "remove": "Post removed.",
+      "remove": "Post deleted.",
       "pin": "Pinned to the top.",
       "unpin": "Unpinned."
     },
