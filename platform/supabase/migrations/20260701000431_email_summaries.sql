@@ -352,6 +352,10 @@ begin
   -- A crash between the provider accepting a message and our report leaves a row queued: after 15 minutes it is offered again (at most 5 attempts).
   update public.gov_outbox set email_status = case when attempts >= 5 then 'failed' else 'pending' end, last_error = 'queued_timeout'
    where email_status = 'queued' and processed_at < now() - interval '15 minutes';
+  -- Switched off while waiting for tomorrow's email: cancelled now, not kept for later.
+  update public.gov_outbox g set email_status = 'skipped', processed_at = now()
+   where g.email_status = 'pending' and g.in_app_status <> 'pending'
+     and not exists (select 1 from public.gov_notification_prefs p where p.user_id = g.user_id and p.channel_email and p.email_unsubscribed_at is null);
   for o in select * from public.gov_outbox g where (in_app_status = 'pending' or (email_status = 'pending' and v_room > 0
              and not exists (select 1 from public.gov_outbox y where y.user_id = g.user_id and y.email_status in ('queued', 'sent') and y.processed_at > now() - v_gap)))
            order by created_at for update skip locked limit greatest(1, least(p_limit, 200)) loop
